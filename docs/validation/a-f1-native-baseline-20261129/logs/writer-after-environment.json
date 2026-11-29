@@ -1,0 +1,23 @@
+{
+  "label": "writer-after-environment",
+  "command": [
+    "python",
+    "/workspace/a-f1-native-baseline-20261129/container.py",
+    "cargo",
+    "test",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "schema_v5_migration::experience_write::tests",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T20:08:59.850069+00:00",
+  "finished_at": "2026-11-28T20:14:22.548261+00:00",
+  "duration_seconds": 322.698,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-native-baseline-20261129/logs/writer-after-environment.log"
+}

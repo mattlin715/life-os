@@ -1,0 +1,13 @@
+{
+  "label": "start-native-session",
+  "command": [
+    "python",
+    "/workspace/a-f1-native-baseline-20261129/start_session.py"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T20:09:27.226260+00:00",
+  "finished_at": "2026-11-28T20:09:48.258222+00:00",
+  "duration_seconds": 21.032,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-native-baseline-20261129/logs/start-native-session.log"
+}

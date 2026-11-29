@@ -1,0 +1,19 @@
+{
+  "label": "image-build",
+  "command": [
+    "python",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "build",
+    "--progress",
+    "plain",
+    "--tag",
+    "a-f1-native-baseline:20261129-0e8e464",
+    "/workspace/a-f1-native-baseline-20261129/image"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T20:05:53.864614+00:00",
+  "finished_at": "2026-11-28T20:07:04.507898+00:00",
+  "duration_seconds": 70.643,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-native-baseline-20261129/logs/image-build.log"
+}

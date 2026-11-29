@@ -1,0 +1,32 @@
+{
+  "original_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "original_protected_files_checked": 1163,
+  "original_changed_files": [],
+  "original_git_equal": {
+    "status": true,
+    "diff": true,
+    "index-diff": true
+  },
+  "original_index_sha256": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "prior_evidence_files_checked": 78,
+  "prior_evidence_changed": [],
+  "fixed_source_files_checked": 1146,
+  "fixed_source_changed_files": [],
+  "original_workflow_state": {
+    "sprint_id": "a-f1-host-feasibility-20261128",
+    "status": "intake",
+    "state_revision": 1,
+    "last_event_hash": "64b77b2e374391fab9dc2a66342eedadc96169f18e25c4458b25d25efe25f153",
+    "artifacts": {
+      "current_mission": "draft",
+      "product_review": "pending",
+      "engineering_plan": "pending",
+      "engineering_report": "pending",
+      "theory_alignment_review": "pending",
+      "decision_required": "not_required",
+      "sprint_report": "pending"
+    }
+  },
+  "history_receipt_files_unchanged": 655,
+  "original_writer_log_sha256": "bb24c3b017eefe59528850aafb5c61dce71e6cd65c09d3235170b45c624e00eb"
+}

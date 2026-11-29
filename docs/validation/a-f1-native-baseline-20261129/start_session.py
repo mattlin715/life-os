@@ -1,0 +1,5 @@
+from pathlib import Path
+import sys,os
+b=Path(__file__).resolve().parent
+args=['run','--detach','--name','a-f1-native-0e8e464-20261129','--user','1000:1000','--workdir','/source','--mount','type=bind,src='+str(b/'source')+',dst=/source,readonly','--mount','type=bind,src='+str(b/'tools')+',dst=/opt/a-f1-tools,readonly','--mount','type=bind,src='+str(b/'cargo-home')+',dst=/cache/cargo-home','--mount','type=bind,src='+str(b/'cargo-target')+',dst=/cache/target','--mount','type=bind,src='+str(b/'generated-schemas')+',dst=/source/src-tauri/gen/schemas','--env','PATH=/opt/a-f1-tools/rust-1.96.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin','--env','CARGO_HOME=/cache/cargo-home','--env','CARGO_TARGET_DIR=/cache/target','--env','RUSTC=/opt/a-f1-tools/rust-1.96.1/bin/rustc','--env','RUSTDOC=/opt/a-f1-tools/rust-1.96.1/bin/rustdoc','--env','RUSTUP_TOOLCHAIN=1.96.1','--env','CARGO_NET_OFFLINE=true','sha256:16ee4c465976df4b8bbd941595f9938d110b58d36f97f0c149bbeb219acb3d65','sleep','infinity']
+os.execv(sys.executable,[sys.executable,str(b/'docker.py'),*args])

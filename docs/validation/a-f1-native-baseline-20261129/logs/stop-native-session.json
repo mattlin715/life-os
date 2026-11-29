@@ -1,0 +1,15 @@
+{
+  "label": "stop-native-session",
+  "command": [
+    "python",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "stop",
+    "a-f1-native-0e8e464-20261129"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T20:18:39.792919+00:00",
+  "finished_at": "2026-11-28T20:18:50.091644+00:00",
+  "duration_seconds": 10.299,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-native-baseline-20261129/logs/stop-native-session.log"
+}

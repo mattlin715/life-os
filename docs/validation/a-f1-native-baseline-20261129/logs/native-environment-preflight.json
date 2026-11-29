@@ -1,0 +1,16 @@
+{
+  "label": "native-environment-preflight",
+  "command": [
+    "python",
+    "/workspace/a-f1-native-baseline-20261129/container.py",
+    "sh",
+    "-c",
+    "set -eu; id; cat /etc/os-release; uname -m; rustc -Vv; cargo -Vv; node --version; node /opt/a-f1-tools/pnpm-11.10.0/node_modules/pnpm/bin/pnpm.cjs --version; pkg-config --modversion glib-2.0 gtk+-3.0 webkit2gtk-4.1 javascriptcoregtk-4.1 libsoup-3.0; dpkg-query -W -f=\"${binary:Package}\\t${Version}\\n\" build-essential pkg-config libglib2.0-dev libgtk-3-dev libwebkit2gtk-4.1-dev libjavascriptcoregtk-4.1-dev libsoup-3.0-dev libayatana-appindicator3-dev librsvg2-dev libssl-dev; cc --version"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T20:07:29.087978+00:00",
+  "finished_at": "2026-11-28T20:07:47.396321+00:00",
+  "duration_seconds": 18.308,
+  "exit_code": 2,
+  "log": "/workspace/a-f1-native-baseline-20261129/logs/native-environment-preflight.log"
+}

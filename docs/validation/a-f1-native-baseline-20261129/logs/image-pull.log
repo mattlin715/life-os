@@ -1,0 +1,39 @@
+24.18.0-bookworm: Pulling from library/node
+c4013e1e3834: Pulling fs layer
+bd0ec93c9c52: Pulling fs layer
+2dd2dd4f152b: Pulling fs layer
+34e7f1cb7a29: Pulling fs layer
+1d16e26333c5: Pulling fs layer
+2a516ff37099: Pulling fs layer
+1b351d1b9ffd: Pulling fs layer
+7bf355e8dbdb: Pulling fs layer
+34e7f1cb7a29: Waiting
+1d16e26333c5: Waiting
+2a516ff37099: Waiting
+1b351d1b9ffd: Waiting
+7bf355e8dbdb: Waiting
+bd0ec93c9c52: Verifying Checksum
+bd0ec93c9c52: Download complete
+c4013e1e3834: Download complete
+1d16e26333c5: Verifying Checksum
+1d16e26333c5: Download complete
+2dd2dd4f152b: Verifying Checksum
+2dd2dd4f152b: Download complete
+c4013e1e3834: Pull complete
+1b351d1b9ffd: Download complete
+7bf355e8dbdb: Verifying Checksum
+7bf355e8dbdb: Download complete
+bd0ec93c9c52: Pull complete
+2dd2dd4f152b: Pull complete
+2a516ff37099: Verifying Checksum
+2a516ff37099: Download complete
+34e7f1cb7a29: Verifying Checksum
+34e7f1cb7a29: Download complete
+34e7f1cb7a29: Pull complete
+1d16e26333c5: Pull complete
+2a516ff37099: Pull complete
+1b351d1b9ffd: Pull complete
+7bf355e8dbdb: Pull complete
+Digest: sha256:5711a0d445a1af54af9589066c646df387d1831a608226f4cd694fc59e745059
+Status: Downloaded newer image for node:24.18.0-bookworm
+docker.io/library/node:24.18.0-bookworm

@@ -1,0 +1,18 @@
+{
+  "kind": "normal Tauri generated build metadata overlay; never copied back to source",
+  "all_output_hashes": {
+    "android-schema.json": "f68a9c570ecff07ac6826145d33b966d6fc02f7d680967f44437268b08a6ba78",
+    "capabilities.json": "6702c2458e670b69fe24c62ba46dc04db5c15472e6af36f51aaa5ff9ad765b25",
+    "desktop-schema.json": "ba770902ca0fb00bd7e63404c4e4a44d6224abb9d8599edc3de60dc094c8298f",
+    "windows-schema.json": "ba770902ca0fb00bd7e63404c4e4a44d6224abb9d8599edc3de60dc094c8298f",
+    "acl-manifests.json": "f1bab066b3333bd35d2c6531139e0a44b3485dfdca5978a137be2aaddbd2e4cb",
+    "linux-schema.json": "ba770902ca0fb00bd7e63404c4e4a44d6224abb9d8599edc3de60dc094c8298f",
+    "mobile-schema.json": "f68a9c570ecff07ac6826145d33b966d6fc02f7d680967f44437268b08a6ba78"
+  },
+  "differences_from_fixed_source": {
+    "linux-schema.json": {
+      "source_sha256": null,
+      "generated_sha256": "ba770902ca0fb00bd7e63404c4e4a44d6224abb9d8599edc3de60dc094c8298f"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "label": "native-founder-activation",
+  "command": [
+    "python",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "--workdir",
+    "/source",
+    "--user",
+    "1000:1000",
+    "a-f1-native-0e8e464-20261129",
+    "cargo",
+    "test",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "--features",
+    "founder-schema-v5",
+    "schema_v5_founder_activation",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T20:15:39.385596+00:00",
+  "finished_at": "2026-11-28T20:16:47.664159+00:00",
+  "duration_seconds": 68.279,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-native-baseline-20261129/logs/native-founder-activation.log"
+}

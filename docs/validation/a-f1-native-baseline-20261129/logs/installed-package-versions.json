@@ -1,0 +1,17 @@
+{
+  "label": "installed-package-versions",
+  "command": [
+    "python",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "a-f1-native-0e8e464-20261129",
+    "dpkg-query",
+    "-W"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T20:10:19.468922+00:00",
+  "finished_at": "2026-11-28T20:10:19.702412+00:00",
+  "duration_seconds": 0.234,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-native-baseline-20261129/logs/installed-package-versions.log"
+}

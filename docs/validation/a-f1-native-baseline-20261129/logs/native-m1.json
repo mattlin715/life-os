@@ -1,0 +1,29 @@
+{
+  "label": "native-m1",
+  "command": [
+    "python",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "--workdir",
+    "/source",
+    "--user",
+    "1000:1000",
+    "a-f1-native-0e8e464-20261129",
+    "cargo",
+    "test",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "android_m1::tests",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T20:15:32.294065+00:00",
+  "finished_at": "2026-11-28T20:15:33.487642+00:00",
+  "duration_seconds": 1.194,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-native-baseline-20261129/logs/native-m1.log"
+}
