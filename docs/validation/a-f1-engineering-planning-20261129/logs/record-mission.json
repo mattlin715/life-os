@@ -1,0 +1,22 @@
+{
+  "label": "record-mission",
+  "command": [
+    "/workspace/a-f1-linux-baseline-20261129/tools/node-v24.18.0-linux-x64/bin/node",
+    "/workspace/r3-governance-source/scripts/ai-workflow.mjs",
+    "record-artifact",
+    "--artifact",
+    "current_mission",
+    "--status",
+    "ready",
+    "--expected-sequence",
+    "1",
+    "--root",
+    "/workspace/r3-governance-source"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-11-29T15:21:34.948871+00:00",
+  "finished_at": "2026-11-29T15:21:35.277567+00:00",
+  "duration_seconds": 0.329,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-engineering-planning-20261129/logs/record-mission.log"
+}

@@ -1,0 +1,10 @@
+{
+  "action": "enter-engineering-planning",
+  "exit_code": 0,
+  "before_sequence": 4,
+  "after_sequence": 5,
+  "before_phase": "product_review",
+  "after_phase": "engineering_planning",
+  "original_event_prefix_preserved": true,
+  "timestamp_utc": "2026-11-29T15:21:50.245440+00:00"
+}

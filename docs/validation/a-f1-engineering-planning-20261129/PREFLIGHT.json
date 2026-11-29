@@ -1,0 +1,24 @@
+{
+  "timestamp_utc": "2026-11-29T15:12:43.041138+00:00",
+  "root": "/workspace/r3-governance-source",
+  "head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "sprint": "a-f1-host-feasibility-20261128",
+  "sequence": 1,
+  "events_sha256": "f38f5c2b6e2311d4e0abaf9b274345de0f91a3bf782c65486b2716c375d84d98",
+  "all_existing_files_match": 1163,
+  "tool_hashes": {
+    "scripts/ai-workflow.mjs": "f6cf42f11a7c9ad7975397ad2436a2c0a8ce977a7d2efc9d4ecaa6a8100c3833",
+    "scripts/ai-workflow-governance.mjs": "83d53e163a02605cb662d970731eae087a504e21451c0cf2e1a2e2e93a212ed1",
+    ".ai/workflow/WORKFLOW_CONTRACT.json": "87a51f7a819348f0aec5a4ef82173a8a7d0539979006be67f9894b255812f6a2",
+    ".ai/templates/product-review.template.md": "11cd7ac692ab581bc35e65da0dacbd7658f9d496ecf05f58eadf8092cf6f4e18",
+    ".ai/templates/engineering-plan.template.md": "1ff01696be784ef544be5f73ad15d4ce726e39a3fc0d06d8b005a09fafd5243c"
+  },
+  "conflicts": [],
+  "observed_competing_workflow_or_git_writers": [],
+  "single_writer_scope": "current host process and file checks; this engineering session is sole authorized writer; no claim of cross-machine lease",
+  "node_path": "/workspace/a-f1-linux-baseline-20261129/tools/node-v24.18.0-linux-x64/bin/node",
+  "node_version": "v24.18.0",
+  "native_evidence_commit": "54634d87ee91fe660d123b084a55f0bb501362a7",
+  "git_mutation_authorized": false,
+  "test_reruns_authorized": false
+}

@@ -1,0 +1,10 @@
+{
+  "action": "record-mission",
+  "exit_code": 0,
+  "before_sequence": 1,
+  "after_sequence": 2,
+  "before_phase": "intake",
+  "after_phase": "intake",
+  "original_event_prefix_preserved": true,
+  "timestamp_utc": "2026-11-29T15:21:35.285935+00:00"
+}

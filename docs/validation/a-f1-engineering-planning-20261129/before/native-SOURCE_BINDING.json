@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/mattlin715/life-os",
+  "commit": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "acquisition": "GIT_OPTIONAL_LOCKS=0 git archive --format=tar <exact commit> from original object store; no checkout/fetch/index mutation",
+  "source_snapshot": "/workspace/a-f1-native-baseline-20261129/source",
+  "source_file_count": 1146,
+  "source_archive_sha256": "2e4c37f4e837d71b4ebe2094d4c9c0ca56cdb45de9bf5bf694dd122d2e45cf95",
+  "source_mount": "/source read-only",
+  "generated_build_outputs": "/source/src-tauri/gen/schemas overlays separate generated-schemas directory; never copied back",
+  "active_workflow_mounts": [],
+  "workflow_commands_executed": [],
+  "original_writer_failure_sha256": "bb24c3b017eefe59528850aafb5c61dce71e6cd65c09d3235170b45c624e00eb",
+  "git_archive_pax_commit": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "writer_after_environment_log_sha256": "d728cbb76418bd5cbb9e618888f672f60f626e6b9fe7518c6211e0966327560f"
+}

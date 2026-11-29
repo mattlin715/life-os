@@ -1,0 +1,16 @@
+{
+  "label": "final-validate",
+  "command": [
+    "/workspace/a-f1-linux-baseline-20261129/tools/node-v24.18.0-linux-x64/bin/node",
+    "scripts/ai-workflow.mjs",
+    "validate",
+    "--root",
+    "/workspace/r3-governance-source"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-11-29T15:22:25.682436+00:00",
+  "finished_at": "2026-11-29T15:22:25.777904+00:00",
+  "duration_seconds": 0.095,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-engineering-planning-20261129/logs/final-validate.log"
+}

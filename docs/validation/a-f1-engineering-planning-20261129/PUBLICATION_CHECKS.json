@@ -1,0 +1,786 @@
+{
+  "kind": "publication-only byte-copy verification; no workflow or test execution",
+  "base_commit": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "branch": "codex/a-f1-engineering-plan-evidence-20261129",
+  "authorized_prefix": "docs/validation/a-f1-engineering-planning-20261129/",
+  "copied_original_file_count": 147,
+  "copy_map": [
+    {
+      "path": "AUTHORIZATION.md",
+      "bytes": 1354,
+      "sha256": "885c2bb28d02b2c0e33df22a3e63bb060ec1228bc62061c523afc654fc51554b"
+    },
+    {
+      "path": "INDEX.md",
+      "bytes": 969,
+      "sha256": "c1c88d57e56ce4fda1fbed2003f406a962266a399240268f88559092f868764b"
+    },
+    {
+      "path": "LAST_OBSERVED_HASHES.json",
+      "bytes": 458,
+      "sha256": "c0d42164030251187be330313f5bb34deb0a12b947245b2d1502320b888a7227"
+    },
+    {
+      "path": "PREFLIGHT.json",
+      "bytes": 1411,
+      "sha256": "2309cb05ea841688da252a50bda06b035b0d5ec14fce85fc5fb9c00cf0e9c181"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 5751,
+      "sha256": "4f4c1069b31c27e3129846a8c3a6f7059c00ba30f93896c20e449e601e05303e"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 7379,
+      "sha256": "c75988a0db2a02cc9723c9df8dd90c07cbef0eb2379049b95e72fc7385ecef44"
+    },
+    {
+      "path": "after/CURRENT_MISSION.md",
+      "bytes": 6340,
+      "sha256": "11eb94c3dc382da68e8cc403f899ffc2d31f56d56680995b4f60a77dbc31d05f"
+    },
+    {
+      "path": "after/ENGINEERING_PLAN.md",
+      "bytes": 21682,
+      "sha256": "c2bc82cc927faae991de5a3ca42a2f0a81e9f8877e7b65fcbb91514430d8f87d"
+    },
+    {
+      "path": "after/EVENTS.jsonl",
+      "bytes": 4271,
+      "sha256": "00efc6ec333330ca0a30f01393973f7f5db663768f2fa9bdc1bb999f941ade1e"
+    },
+    {
+      "path": "after/FILE_HASHES.json",
+      "bytes": 168800,
+      "sha256": "2c5f7664acb959be2a6bf2f2cb7a2b9427006312aaad803fc14905d109b01a85"
+    },
+    {
+      "path": "after/PRODUCT_REVIEW.md",
+      "bytes": 11721,
+      "sha256": "18d680294e60a4155b4167f0e7eb9bbf342067983a87156d7cacecbcb92a0c52"
+    },
+    {
+      "path": "after/WORKFLOW_STATE.json",
+      "bytes": 1709,
+      "sha256": "fdc226897abac92bc458c75b631271e2a54936885cb4b80de40f493808815bc6"
+    },
+    {
+      "path": "after/branch.txt",
+      "bytes": 37,
+      "sha256": "a7282a3413faed61a6f0288e61ada1aa74c9fb1ff5611842a2e5db1dd676760b"
+    },
+    {
+      "path": "after/diff.txt",
+      "bytes": 141549,
+      "sha256": "38bfb41efef2bb774ea02c6420e91ef7418ac64dd48a5d0becd1a6ff733c59bd"
+    },
+    {
+      "path": "after/head.txt",
+      "bytes": 41,
+      "sha256": "b6659f1b10c300dc8a72c2566060c6997d932cfa74e349878c36d7648022ad47"
+    },
+    {
+      "path": "after/index-diff.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "after/status.txt",
+      "bytes": 1560,
+      "sha256": "216ed706f44ebd138361f73c1c0f49904be45819fb662dade9d7eab96726421c"
+    },
+    {
+      "path": "before/CURRENT_MISSION.md",
+      "bytes": 6602,
+      "sha256": "fc78b7c0373de8dad1371072266d80b601adc81d57bf10025cfd40d7e733a04e"
+    },
+    {
+      "path": "before/ENGINEERING_PLAN.md",
+      "bytes": 1510,
+      "sha256": "1ff01696be784ef544be5f73ad15d4ce726e39a3fc0d06d8b005a09fafd5243c"
+    },
+    {
+      "path": "before/EVENTS.jsonl",
+      "bytes": 782,
+      "sha256": "f38f5c2b6e2311d4e0abaf9b274345de0f91a3bf782c65486b2716c375d84d98"
+    },
+    {
+      "path": "before/FILE_HASHES.json",
+      "bytes": 168800,
+      "sha256": "54179e8d46413c0937117a6b3c871fb0d58326f0b58f78a48b744c0f50a30b3d"
+    },
+    {
+      "path": "before/PRODUCT_REVIEW.md",
+      "bytes": 1450,
+      "sha256": "11cd7ac692ab581bc35e65da0dacbd7658f9d496ecf05f58eadf8092cf6f4e18"
+    },
+    {
+      "path": "before/WORKFLOW_STATE.json",
+      "bytes": 1680,
+      "sha256": "02ae468edfc4b49513a9cd3938be22c71732f66b69d4610029353bfd202dff7e"
+    },
+    {
+      "path": "before/branch.txt",
+      "bytes": 37,
+      "sha256": "a7282a3413faed61a6f0288e61ada1aa74c9fb1ff5611842a2e5db1dd676760b"
+    },
+    {
+      "path": "before/diff.txt",
+      "bytes": 107602,
+      "sha256": "30860392d3cffcc00ff978b95e71cb59d60b9a86aaaa282e486b614af1d08b1b"
+    },
+    {
+      "path": "before/head.txt",
+      "bytes": 41,
+      "sha256": "b6659f1b10c300dc8a72c2566060c6997d932cfa74e349878c36d7648022ad47"
+    },
+    {
+      "path": "before/index-diff.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "before/index-sha256.txt",
+      "bytes": 65,
+      "sha256": "446314a81f82c97dc0180b43dffe0bc5c6ce6ce5b3a45ba3ba73820e49e060d9"
+    },
+    {
+      "path": "before/native-BASELINE_RESULTS.json",
+      "bytes": 13964,
+      "sha256": "ec1b1d32bcc1631616464dfd8a286b1badf84f378d8455ff540f367e447fa4d9"
+    },
+    {
+      "path": "before/native-ENVIRONMENT.json",
+      "bytes": 1620,
+      "sha256": "bb2ae3cb7f89df13842ac95ceec116bfebeb4ad7b006851367012513e31122d0"
+    },
+    {
+      "path": "before/native-PUBLICATION.md",
+      "bytes": 2626,
+      "sha256": "64d497ade5f1a589310b54fea8863d8c4eaea94ac84f6baa713599334d761693"
+    },
+    {
+      "path": "before/native-REPORT.md",
+      "bytes": 9149,
+      "sha256": "06f2849540b1df73983b7ffdf0b8f487fa2d7471be55053653b91da266c18a48"
+    },
+    {
+      "path": "before/native-SOURCE_BINDING.json",
+      "bytes": 973,
+      "sha256": "3baeb72a97646c32e9f953c7f0214194fe4d04208a132e9077598f2ccb19f735"
+    },
+    {
+      "path": "before/status.txt",
+      "bytes": 1560,
+      "sha256": "216ed706f44ebd138361f73c1c0f49904be45819fb662dade9d7eab96726421c"
+    },
+    {
+      "path": "commands.jsonl",
+      "bytes": 3788,
+      "sha256": "e9a11f57d680ec89cf226ca2e21b10403c2a3e871b744fea01455a64812588af"
+    },
+    {
+      "path": "logs/enter-engineering-planning.json",
+      "bytes": 649,
+      "sha256": "b2555f299f404d9fbb65fa3f3a8a48f0e4e6eb94fae5a6b27f5616e0b5bee5f8"
+    },
+    {
+      "path": "logs/enter-engineering-planning.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/enter-product-review.json",
+      "bytes": 631,
+      "sha256": "caa374f490542f86e7db129f88b8e4b02bbb96a31646e0adc24997243b279dca"
+    },
+    {
+      "path": "logs/enter-product-review.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/final-status.json",
+      "bytes": 508,
+      "sha256": "d4ec9c6c75fb38bbef79a062f8fe9d5f57c575c78078031b2a7b2baa0d6e4de8"
+    },
+    {
+      "path": "logs/final-status.log",
+      "bytes": 251,
+      "sha256": "588ffbeb9470930479305d201c68df7e8e4d6c436abe1cb6d1c6c2fd04393106"
+    },
+    {
+      "path": "logs/final-validate.json",
+      "bytes": 515,
+      "sha256": "6d3678523eedadca982e6cf54690a7f0388606bb55e20efc1eb71fcbf26c2063"
+    },
+    {
+      "path": "logs/final-validate.log",
+      "bytes": 31,
+      "sha256": "e3231cf1aac4ae9863ef4be2fc50ab353a4fa87508df596109d6cc3892bd1600"
+    },
+    {
+      "path": "logs/preflight-validate.json",
+      "bytes": 523,
+      "sha256": "9e1f6a14672b5fc77501ebcf168ebdc2168d2badffd3376328457d537941739b"
+    },
+    {
+      "path": "logs/preflight-validate.log",
+      "bytes": 31,
+      "sha256": "e3231cf1aac4ae9863ef4be2fc50ab353a4fa87508df596109d6cc3892bd1600"
+    },
+    {
+      "path": "logs/record-mission.json",
+      "bytes": 660,
+      "sha256": "872ae9dfe94438904d9973cd39f7ce855173e390d35d8cfae77d4b0fd5ac2c0b"
+    },
+    {
+      "path": "logs/record-mission.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/record-product-review.json",
+      "bytes": 676,
+      "sha256": "1444d4db9ea05fa6aa568f91d1d3a45c9024baa44659c80bc06807f92b2cd6bb"
+    },
+    {
+      "path": "logs/record-product-review.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "operate.py",
+      "bytes": 6244,
+      "sha256": "fc46ad99d9eac062c8f1029c3a5f84f0b7fe9a65ca8c51f2325d464e1e7bacdb"
+    },
+    {
+      "path": "prepared/CURRENT_MISSION.md",
+      "bytes": 6315,
+      "sha256": "cd24d31704d1ad4982371deadae0afdf99658c8a8df8b604e0a389addd41e2ba"
+    },
+    {
+      "path": "prepared/ENGINEERING_PLAN.md",
+      "bytes": 21682,
+      "sha256": "c2bc82cc927faae991de5a3ca42a2f0a81e9f8877e7b65fcbb91514430d8f87d"
+    },
+    {
+      "path": "prepared/PRODUCT_REVIEW.md",
+      "bytes": 11721,
+      "sha256": "18d680294e60a4155b4167f0e7eb9bbf342067983a87156d7cacecbcb92a0c52"
+    },
+    {
+      "path": "run_logged.py",
+      "bytes": 1053,
+      "sha256": "2d618943ab14850c1abfa7b22f490b60cf2739d223a8d852f6a96a9f8c32f396"
+    },
+    {
+      "path": "steps/align-mission-metadata/after/CURRENT_MISSION.md",
+      "bytes": 6340,
+      "sha256": "11eb94c3dc382da68e8cc403f899ffc2d31f56d56680995b4f60a77dbc31d05f"
+    },
+    {
+      "path": "steps/align-mission-metadata/after/ENGINEERING_PLAN.md",
+      "bytes": 21682,
+      "sha256": "c2bc82cc927faae991de5a3ca42a2f0a81e9f8877e7b65fcbb91514430d8f87d"
+    },
+    {
+      "path": "steps/align-mission-metadata/after/EVENTS.jsonl",
+      "bytes": 4271,
+      "sha256": "00efc6ec333330ca0a30f01393973f7f5db663768f2fa9bdc1bb999f941ade1e"
+    },
+    {
+      "path": "steps/align-mission-metadata/after/PRODUCT_REVIEW.md",
+      "bytes": 11721,
+      "sha256": "18d680294e60a4155b4167f0e7eb9bbf342067983a87156d7cacecbcb92a0c52"
+    },
+    {
+      "path": "steps/align-mission-metadata/after/WORKFLOW_STATE.json",
+      "bytes": 1709,
+      "sha256": "fdc226897abac92bc458c75b631271e2a54936885cb4b80de40f493808815bc6"
+    },
+    {
+      "path": "steps/align-mission-metadata/before/CURRENT_MISSION.md",
+      "bytes": 6315,
+      "sha256": "cd24d31704d1ad4982371deadae0afdf99658c8a8df8b604e0a389addd41e2ba"
+    },
+    {
+      "path": "steps/align-mission-metadata/before/ENGINEERING_PLAN.md",
+      "bytes": 21682,
+      "sha256": "c2bc82cc927faae991de5a3ca42a2f0a81e9f8877e7b65fcbb91514430d8f87d"
+    },
+    {
+      "path": "steps/align-mission-metadata/before/EVENTS.jsonl",
+      "bytes": 4271,
+      "sha256": "00efc6ec333330ca0a30f01393973f7f5db663768f2fa9bdc1bb999f941ade1e"
+    },
+    {
+      "path": "steps/align-mission-metadata/before/PRODUCT_REVIEW.md",
+      "bytes": 11721,
+      "sha256": "18d680294e60a4155b4167f0e7eb9bbf342067983a87156d7cacecbcb92a0c52"
+    },
+    {
+      "path": "steps/align-mission-metadata/before/WORKFLOW_STATE.json",
+      "bytes": 1709,
+      "sha256": "fdc226897abac92bc458c75b631271e2a54936885cb4b80de40f493808815bc6"
+    },
+    {
+      "path": "steps/align-mission-metadata/result.json",
+      "bytes": 287,
+      "sha256": "4ee08c0f643cc2b119740a7aeb68fa1355fab4c99a4ab7ca73d6c62522353095"
+    },
+    {
+      "path": "steps/align-mission-metadata/write.json",
+      "bytes": 287,
+      "sha256": "d461cb088617d613c4a23515c60bfb28566f673270c119a89bd6ec2569e37e60"
+    },
+    {
+      "path": "steps/enter-engineering-planning/after/CURRENT_MISSION.md",
+      "bytes": 6315,
+      "sha256": "cd24d31704d1ad4982371deadae0afdf99658c8a8df8b604e0a389addd41e2ba"
+    },
+    {
+      "path": "steps/enter-engineering-planning/after/ENGINEERING_PLAN.md",
+      "bytes": 1510,
+      "sha256": "1ff01696be784ef544be5f73ad15d4ce726e39a3fc0d06d8b005a09fafd5243c"
+    },
+    {
+      "path": "steps/enter-engineering-planning/after/EVENTS.jsonl",
+      "bytes": 4271,
+      "sha256": "00efc6ec333330ca0a30f01393973f7f5db663768f2fa9bdc1bb999f941ade1e"
+    },
+    {
+      "path": "steps/enter-engineering-planning/after/PRODUCT_REVIEW.md",
+      "bytes": 11721,
+      "sha256": "18d680294e60a4155b4167f0e7eb9bbf342067983a87156d7cacecbcb92a0c52"
+    },
+    {
+      "path": "steps/enter-engineering-planning/after/WORKFLOW_STATE.json",
+      "bytes": 1709,
+      "sha256": "fdc226897abac92bc458c75b631271e2a54936885cb4b80de40f493808815bc6"
+    },
+    {
+      "path": "steps/enter-engineering-planning/before/CURRENT_MISSION.md",
+      "bytes": 6315,
+      "sha256": "cd24d31704d1ad4982371deadae0afdf99658c8a8df8b604e0a389addd41e2ba"
+    },
+    {
+      "path": "steps/enter-engineering-planning/before/ENGINEERING_PLAN.md",
+      "bytes": 1510,
+      "sha256": "1ff01696be784ef544be5f73ad15d4ce726e39a3fc0d06d8b005a09fafd5243c"
+    },
+    {
+      "path": "steps/enter-engineering-planning/before/EVENTS.jsonl",
+      "bytes": 3413,
+      "sha256": "a951fcb0850fd30f39d4d139802d8de2d3acd83fa350f5738a4b2ef9ca4203e3"
+    },
+    {
+      "path": "steps/enter-engineering-planning/before/PRODUCT_REVIEW.md",
+      "bytes": 11721,
+      "sha256": "18d680294e60a4155b4167f0e7eb9bbf342067983a87156d7cacecbcb92a0c52"
+    },
+    {
+      "path": "steps/enter-engineering-planning/before/WORKFLOW_STATE.json",
+      "bytes": 1688,
+      "sha256": "5fcdb913f4c002d7833121981b6180ca2891bde912f497e1f8e158757c2f7a82"
+    },
+    {
+      "path": "steps/enter-engineering-planning/result.json",
+      "bytes": 285,
+      "sha256": "3efa4cc77c9a04ffca5dc48d936a512a63b3199a2b503d497ee16a6b4874db7d"
+    },
+    {
+      "path": "steps/enter-product-review/after/CURRENT_MISSION.md",
+      "bytes": 6315,
+      "sha256": "cd24d31704d1ad4982371deadae0afdf99658c8a8df8b604e0a389addd41e2ba"
+    },
+    {
+      "path": "steps/enter-product-review/after/ENGINEERING_PLAN.md",
+      "bytes": 1510,
+      "sha256": "1ff01696be784ef544be5f73ad15d4ce726e39a3fc0d06d8b005a09fafd5243c"
+    },
+    {
+      "path": "steps/enter-product-review/after/EVENTS.jsonl",
+      "bytes": 2504,
+      "sha256": "2373ed203a5b5892d16f409fb62bc03373998028b8de9612eeffd88cc5074ca1"
+    },
+    {
+      "path": "steps/enter-product-review/after/PRODUCT_REVIEW.md",
+      "bytes": 1450,
+      "sha256": "11cd7ac692ab581bc35e65da0dacbd7658f9d496ecf05f58eadf8092cf6f4e18"
+    },
+    {
+      "path": "steps/enter-product-review/after/WORKFLOW_STATE.json",
+      "bytes": 1687,
+      "sha256": "b2b1673dc3aff782869e28d24883aed01364c71b99abe88be437184fd96df5a7"
+    },
+    {
+      "path": "steps/enter-product-review/before/CURRENT_MISSION.md",
+      "bytes": 6315,
+      "sha256": "cd24d31704d1ad4982371deadae0afdf99658c8a8df8b604e0a389addd41e2ba"
+    },
+    {
+      "path": "steps/enter-product-review/before/ENGINEERING_PLAN.md",
+      "bytes": 1510,
+      "sha256": "1ff01696be784ef544be5f73ad15d4ce726e39a3fc0d06d8b005a09fafd5243c"
+    },
+    {
+      "path": "steps/enter-product-review/before/EVENTS.jsonl",
+      "bytes": 1661,
+      "sha256": "e534ad353ce01d113a872e19d597bfa71c537da15e53c771fcc19c37b5889a56"
+    },
+    {
+      "path": "steps/enter-product-review/before/PRODUCT_REVIEW.md",
+      "bytes": 1450,
+      "sha256": "11cd7ac692ab581bc35e65da0dacbd7658f9d496ecf05f58eadf8092cf6f4e18"
+    },
+    {
+      "path": "steps/enter-product-review/before/WORKFLOW_STATE.json",
+      "bytes": 1680,
+      "sha256": "464914943719d6b23c7bfd78b32eded85fdc314b05f256f85c9807194afdbd0b"
+    },
+    {
+      "path": "steps/enter-product-review/result.json",
+      "bytes": 265,
+      "sha256": "ec2efa2425dede3acd8e371d701dd58db0f920ccecceac1a7ae55cf44f15ccde"
+    },
+    {
+      "path": "steps/record-mission/after/CURRENT_MISSION.md",
+      "bytes": 6315,
+      "sha256": "cd24d31704d1ad4982371deadae0afdf99658c8a8df8b604e0a389addd41e2ba"
+    },
+    {
+      "path": "steps/record-mission/after/ENGINEERING_PLAN.md",
+      "bytes": 1510,
+      "sha256": "1ff01696be784ef544be5f73ad15d4ce726e39a3fc0d06d8b005a09fafd5243c"
+    },
+    {
+      "path": "steps/record-mission/after/EVENTS.jsonl",
+      "bytes": 1661,
+      "sha256": "e534ad353ce01d113a872e19d597bfa71c537da15e53c771fcc19c37b5889a56"
+    },
+    {
+      "path": "steps/record-mission/after/PRODUCT_REVIEW.md",
+      "bytes": 1450,
+      "sha256": "11cd7ac692ab581bc35e65da0dacbd7658f9d496ecf05f58eadf8092cf6f4e18"
+    },
+    {
+      "path": "steps/record-mission/after/WORKFLOW_STATE.json",
+      "bytes": 1680,
+      "sha256": "464914943719d6b23c7bfd78b32eded85fdc314b05f256f85c9807194afdbd0b"
+    },
+    {
+      "path": "steps/record-mission/before/CURRENT_MISSION.md",
+      "bytes": 6315,
+      "sha256": "cd24d31704d1ad4982371deadae0afdf99658c8a8df8b604e0a389addd41e2ba"
+    },
+    {
+      "path": "steps/record-mission/before/ENGINEERING_PLAN.md",
+      "bytes": 1510,
+      "sha256": "1ff01696be784ef544be5f73ad15d4ce726e39a3fc0d06d8b005a09fafd5243c"
+    },
+    {
+      "path": "steps/record-mission/before/EVENTS.jsonl",
+      "bytes": 782,
+      "sha256": "f38f5c2b6e2311d4e0abaf9b274345de0f91a3bf782c65486b2716c375d84d98"
+    },
+    {
+      "path": "steps/record-mission/before/PRODUCT_REVIEW.md",
+      "bytes": 1450,
+      "sha256": "11cd7ac692ab581bc35e65da0dacbd7658f9d496ecf05f58eadf8092cf6f4e18"
+    },
+    {
+      "path": "steps/record-mission/before/WORKFLOW_STATE.json",
+      "bytes": 1680,
+      "sha256": "02ae468edfc4b49513a9cd3938be22c71732f66b69d4610029353bfd202dff7e"
+    },
+    {
+      "path": "steps/record-mission/result.json",
+      "bytes": 251,
+      "sha256": "ee94489a0f98cab6438c9786b1e91e9a66722568538074856449d310d5ae7860"
+    },
+    {
+      "path": "steps/record-product-review/after/CURRENT_MISSION.md",
+      "bytes": 6315,
+      "sha256": "cd24d31704d1ad4982371deadae0afdf99658c8a8df8b604e0a389addd41e2ba"
+    },
+    {
+      "path": "steps/record-product-review/after/ENGINEERING_PLAN.md",
+      "bytes": 1510,
+      "sha256": "1ff01696be784ef544be5f73ad15d4ce726e39a3fc0d06d8b005a09fafd5243c"
+    },
+    {
+      "path": "steps/record-product-review/after/EVENTS.jsonl",
+      "bytes": 3413,
+      "sha256": "a951fcb0850fd30f39d4d139802d8de2d3acd83fa350f5738a4b2ef9ca4203e3"
+    },
+    {
+      "path": "steps/record-product-review/after/PRODUCT_REVIEW.md",
+      "bytes": 11721,
+      "sha256": "18d680294e60a4155b4167f0e7eb9bbf342067983a87156d7cacecbcb92a0c52"
+    },
+    {
+      "path": "steps/record-product-review/after/WORKFLOW_STATE.json",
+      "bytes": 1688,
+      "sha256": "5fcdb913f4c002d7833121981b6180ca2891bde912f497e1f8e158757c2f7a82"
+    },
+    {
+      "path": "steps/record-product-review/before/CURRENT_MISSION.md",
+      "bytes": 6315,
+      "sha256": "cd24d31704d1ad4982371deadae0afdf99658c8a8df8b604e0a389addd41e2ba"
+    },
+    {
+      "path": "steps/record-product-review/before/ENGINEERING_PLAN.md",
+      "bytes": 1510,
+      "sha256": "1ff01696be784ef544be5f73ad15d4ce726e39a3fc0d06d8b005a09fafd5243c"
+    },
+    {
+      "path": "steps/record-product-review/before/EVENTS.jsonl",
+      "bytes": 2504,
+      "sha256": "2373ed203a5b5892d16f409fb62bc03373998028b8de9612eeffd88cc5074ca1"
+    },
+    {
+      "path": "steps/record-product-review/before/PRODUCT_REVIEW.md",
+      "bytes": 11721,
+      "sha256": "18d680294e60a4155b4167f0e7eb9bbf342067983a87156d7cacecbcb92a0c52"
+    },
+    {
+      "path": "steps/record-product-review/before/WORKFLOW_STATE.json",
+      "bytes": 1687,
+      "sha256": "b2b1673dc3aff782869e28d24883aed01364c71b99abe88be437184fd96df5a7"
+    },
+    {
+      "path": "steps/record-product-review/result.json",
+      "bytes": 274,
+      "sha256": "f538be3e2b5127624c11df47f4e01308ed3b74e26fb62f99508a5f06b1777f26"
+    },
+    {
+      "path": "steps/write-mission/after/CURRENT_MISSION.md",
+      "bytes": 6315,
+      "sha256": "cd24d31704d1ad4982371deadae0afdf99658c8a8df8b604e0a389addd41e2ba"
+    },
+    {
+      "path": "steps/write-mission/after/ENGINEERING_PLAN.md",
+      "bytes": 1510,
+      "sha256": "1ff01696be784ef544be5f73ad15d4ce726e39a3fc0d06d8b005a09fafd5243c"
+    },
+    {
+      "path": "steps/write-mission/after/EVENTS.jsonl",
+      "bytes": 782,
+      "sha256": "f38f5c2b6e2311d4e0abaf9b274345de0f91a3bf782c65486b2716c375d84d98"
+    },
+    {
+      "path": "steps/write-mission/after/PRODUCT_REVIEW.md",
+      "bytes": 1450,
+      "sha256": "11cd7ac692ab581bc35e65da0dacbd7658f9d496ecf05f58eadf8092cf6f4e18"
+    },
+    {
+      "path": "steps/write-mission/after/WORKFLOW_STATE.json",
+      "bytes": 1680,
+      "sha256": "02ae468edfc4b49513a9cd3938be22c71732f66b69d4610029353bfd202dff7e"
+    },
+    {
+      "path": "steps/write-mission/before/CURRENT_MISSION.md",
+      "bytes": 6602,
+      "sha256": "fc78b7c0373de8dad1371072266d80b601adc81d57bf10025cfd40d7e733a04e"
+    },
+    {
+      "path": "steps/write-mission/before/ENGINEERING_PLAN.md",
+      "bytes": 1510,
+      "sha256": "1ff01696be784ef544be5f73ad15d4ce726e39a3fc0d06d8b005a09fafd5243c"
+    },
+    {
+      "path": "steps/write-mission/before/EVENTS.jsonl",
+      "bytes": 782,
+      "sha256": "f38f5c2b6e2311d4e0abaf9b274345de0f91a3bf782c65486b2716c375d84d98"
+    },
+    {
+      "path": "steps/write-mission/before/PRODUCT_REVIEW.md",
+      "bytes": 1450,
+      "sha256": "11cd7ac692ab581bc35e65da0dacbd7658f9d496ecf05f58eadf8092cf6f4e18"
+    },
+    {
+      "path": "steps/write-mission/before/WORKFLOW_STATE.json",
+      "bytes": 1680,
+      "sha256": "02ae468edfc4b49513a9cd3938be22c71732f66b69d4610029353bfd202dff7e"
+    },
+    {
+      "path": "steps/write-mission/result.json",
+      "bytes": 250,
+      "sha256": "768d8692c9a4a8c04e1e4205d22537acc0218120829b75957d90457f31f8daab"
+    },
+    {
+      "path": "steps/write-mission/write.json",
+      "bytes": 287,
+      "sha256": "4d9f731f6915c764166c6e9f681b7ecfbc120c6eac31e649ca49d846dc24a3e3"
+    },
+    {
+      "path": "steps/write-plan/after/CURRENT_MISSION.md",
+      "bytes": 6315,
+      "sha256": "cd24d31704d1ad4982371deadae0afdf99658c8a8df8b604e0a389addd41e2ba"
+    },
+    {
+      "path": "steps/write-plan/after/ENGINEERING_PLAN.md",
+      "bytes": 21682,
+      "sha256": "c2bc82cc927faae991de5a3ca42a2f0a81e9f8877e7b65fcbb91514430d8f87d"
+    },
+    {
+      "path": "steps/write-plan/after/EVENTS.jsonl",
+      "bytes": 4271,
+      "sha256": "00efc6ec333330ca0a30f01393973f7f5db663768f2fa9bdc1bb999f941ade1e"
+    },
+    {
+      "path": "steps/write-plan/after/PRODUCT_REVIEW.md",
+      "bytes": 11721,
+      "sha256": "18d680294e60a4155b4167f0e7eb9bbf342067983a87156d7cacecbcb92a0c52"
+    },
+    {
+      "path": "steps/write-plan/after/WORKFLOW_STATE.json",
+      "bytes": 1709,
+      "sha256": "fdc226897abac92bc458c75b631271e2a54936885cb4b80de40f493808815bc6"
+    },
+    {
+      "path": "steps/write-plan/before/CURRENT_MISSION.md",
+      "bytes": 6315,
+      "sha256": "cd24d31704d1ad4982371deadae0afdf99658c8a8df8b604e0a389addd41e2ba"
+    },
+    {
+      "path": "steps/write-plan/before/ENGINEERING_PLAN.md",
+      "bytes": 1510,
+      "sha256": "1ff01696be784ef544be5f73ad15d4ce726e39a3fc0d06d8b005a09fafd5243c"
+    },
+    {
+      "path": "steps/write-plan/before/EVENTS.jsonl",
+      "bytes": 4271,
+      "sha256": "00efc6ec333330ca0a30f01393973f7f5db663768f2fa9bdc1bb999f941ade1e"
+    },
+    {
+      "path": "steps/write-plan/before/PRODUCT_REVIEW.md",
+      "bytes": 11721,
+      "sha256": "18d680294e60a4155b4167f0e7eb9bbf342067983a87156d7cacecbcb92a0c52"
+    },
+    {
+      "path": "steps/write-plan/before/WORKFLOW_STATE.json",
+      "bytes": 1709,
+      "sha256": "fdc226897abac92bc458c75b631271e2a54936885cb4b80de40f493808815bc6"
+    },
+    {
+      "path": "steps/write-plan/result.json",
+      "bytes": 275,
+      "sha256": "b474a61669574cd8ac5c4f7fc5abf9cdc6d766804466b311aae84325c0ac06d4"
+    },
+    {
+      "path": "steps/write-plan/write.json",
+      "bytes": 288,
+      "sha256": "364f1cfc175c0f5c9f0fe8beba648f9c3af9992eccc4b20c400e49f9dbb4e769"
+    },
+    {
+      "path": "steps/write-product-review/after/CURRENT_MISSION.md",
+      "bytes": 6315,
+      "sha256": "cd24d31704d1ad4982371deadae0afdf99658c8a8df8b604e0a389addd41e2ba"
+    },
+    {
+      "path": "steps/write-product-review/after/ENGINEERING_PLAN.md",
+      "bytes": 1510,
+      "sha256": "1ff01696be784ef544be5f73ad15d4ce726e39a3fc0d06d8b005a09fafd5243c"
+    },
+    {
+      "path": "steps/write-product-review/after/EVENTS.jsonl",
+      "bytes": 2504,
+      "sha256": "2373ed203a5b5892d16f409fb62bc03373998028b8de9612eeffd88cc5074ca1"
+    },
+    {
+      "path": "steps/write-product-review/after/PRODUCT_REVIEW.md",
+      "bytes": 11721,
+      "sha256": "18d680294e60a4155b4167f0e7eb9bbf342067983a87156d7cacecbcb92a0c52"
+    },
+    {
+      "path": "steps/write-product-review/after/WORKFLOW_STATE.json",
+      "bytes": 1687,
+      "sha256": "b2b1673dc3aff782869e28d24883aed01364c71b99abe88be437184fd96df5a7"
+    },
+    {
+      "path": "steps/write-product-review/before/CURRENT_MISSION.md",
+      "bytes": 6315,
+      "sha256": "cd24d31704d1ad4982371deadae0afdf99658c8a8df8b604e0a389addd41e2ba"
+    },
+    {
+      "path": "steps/write-product-review/before/ENGINEERING_PLAN.md",
+      "bytes": 1510,
+      "sha256": "1ff01696be784ef544be5f73ad15d4ce726e39a3fc0d06d8b005a09fafd5243c"
+    },
+    {
+      "path": "steps/write-product-review/before/EVENTS.jsonl",
+      "bytes": 2504,
+      "sha256": "2373ed203a5b5892d16f409fb62bc03373998028b8de9612eeffd88cc5074ca1"
+    },
+    {
+      "path": "steps/write-product-review/before/PRODUCT_REVIEW.md",
+      "bytes": 1450,
+      "sha256": "11cd7ac692ab581bc35e65da0dacbd7658f9d496ecf05f58eadf8092cf6f4e18"
+    },
+    {
+      "path": "steps/write-product-review/before/WORKFLOW_STATE.json",
+      "bytes": 1687,
+      "sha256": "b2b1673dc3aff782869e28d24883aed01364c71b99abe88be437184fd96df5a7"
+    },
+    {
+      "path": "steps/write-product-review/result.json",
+      "bytes": 273,
+      "sha256": "0abaf7e215d369667b446161bb1cb6b3483abee59ad300c5b98d5e89487c5b6a"
+    },
+    {
+      "path": "steps/write-product-review/write.json",
+      "bytes": 286,
+      "sha256": "464644504d8498f552b05af4c3c79f6ee9f39a6abfb63a9f7f0875cfec8e0b16"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 15306,
+      "sha256": "5a3e82f1acc978036bb6116d6ec1f42c32e953ce7e9e6aacdabd240d28b10b9d"
+    }
+  ],
+  "document_hashes": {
+    "CURRENT_MISSION.md": "11eb94c3dc382da68e8cc403f899ffc2d31f56d56680995b4f60a77dbc31d05f",
+    "PRODUCT_REVIEW.md": "18d680294e60a4155b4167f0e7eb9bbf342067983a87156d7cacecbcb92a0c52",
+    "ENGINEERING_PLAN.md": "c2bc82cc927faae991de5a3ca42a2f0a81e9f8877e7b65fcbb91514430d8f87d"
+  },
+  "zero_byte_original_logs": [
+    "logs/enter-engineering-planning.log",
+    "logs/enter-product-review.log",
+    "logs/record-mission.log",
+    "logs/record-product-review.log"
+  ],
+  "formal_checkout_control": {
+    "sprint_id": "a-f1-host-feasibility-20261128",
+    "status": "engineering_planning",
+    "state_revision": 5,
+    "artifacts": {
+      "current_mission": "ready",
+      "product_review": "approved",
+      "engineering_plan": "pending",
+      "engineering_report": "pending",
+      "theory_alignment_review": "pending",
+      "decision_required": "not_required",
+      "sprint_report": "pending"
+    }
+  },
+  "publication_branch_baseline_control": {
+    "sprint_id": "android-pilot-byo-gemini-r1",
+    "status": "human_decision_required",
+    "state_revision": 56
+  },
+  "workflow_commands_executed_for_publication": [],
+  "tests_executed_for_publication": [],
+  "missing_original_manifest_files": [],
+  "staged_original_payload_hashes_match": true,
+  "staged_added_file_count": 151,
+  "staged_changes_only_authorized_directory": true,
+  "git_diff_cached_check": {
+    "exit_code": 2,
+    "stdout": "docs/validation/a-f1-engineering-planning-20261129/after/diff.txt:6: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:8: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:96: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:107: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:109: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:116: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:118: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:124: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:127: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:133: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:136: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:146: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:151: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:158: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:160: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:186: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:190: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:193: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:198: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:200: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:204: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:206: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:209: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:211: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:214: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:216: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:219: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:221: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:224: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:226: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:235: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:238: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:253: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:255: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:264: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:266: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:273: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:275: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:290: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:292: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:339: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:341: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:349: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:351: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:354: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:356: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:359: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:361: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:364: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:366: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:369: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:371: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:374: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:376: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:379: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:381: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:384: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:386: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:436: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:438: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:443: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:445: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:448: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:450: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:455: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:457: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:462: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:464: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:469: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:471: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:474: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:476: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:554: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:557: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:573: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:575: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:616: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:619: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:637: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:639: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:646: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:648: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:677: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:679: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:683: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:685: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:922: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:925: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:941: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:943: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:948: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:950: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:953: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:955: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:958: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:960: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:967: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:969: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:976: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:978: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:985: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:987: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:992: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:994: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:999: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1001: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1010: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1012: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1025: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1027: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1032: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1034: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1037: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1039: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1042: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1044: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1047: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1049: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1052: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1054: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1062: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1064: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1067: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1069: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1072: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1074: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1077: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1079: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1082: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1084: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1132: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1135: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1147: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1149: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1152: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1154: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1160: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1162: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1167: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1169: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1176: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1178: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1183: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1185: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1192: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1194: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1208: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1210: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1216: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1218: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1236: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1238: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1252: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1254: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1260: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1262: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1274: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1276: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1283: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1285: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1291: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1293: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1299: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1301: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1308: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1310: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1316: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1318: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1325: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1327: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1333: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1335: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1341: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1343: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1347: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1349: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1355: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1357: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1366: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/after/diff.txt:1368: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:7: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:10: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:42: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:45: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:58: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:90: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:101: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:103: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:110: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:112: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:118: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:121: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:127: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:130: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:140: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:145: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:152: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:154: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:180: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:184: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:187: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:192: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:194: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:198: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:200: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:203: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:205: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:208: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:210: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:213: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:215: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:218: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:220: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:229: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:232: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:248: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:250: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:253: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:255: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:258: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:260: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:263: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:265: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:268: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:270: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:273: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:275: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:278: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:280: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:283: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:285: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:288: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:290: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:293: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:295: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:298: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:300: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:303: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:305: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:308: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:310: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:313: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:315: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:318: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:320: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:323: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:325: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:328: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:330: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:333: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:335: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:338: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:340: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:343: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:345: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:419: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:422: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:438: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:440: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:481: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:484: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:502: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:504: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:511: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:513: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:542: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:544: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:548: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:550: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:783: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:786: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:802: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:804: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:807: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:809: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:812: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:814: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:817: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:819: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:822: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:824: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:827: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:829: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:833: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:835: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:838: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:840: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:843: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:845: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:848: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:850: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:853: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:855: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:858: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:860: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:863: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:865: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:868: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:870: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:873: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:875: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:878: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:880: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:883: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:885: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:888: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:890: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:893: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:895: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:898: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:900: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:903: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:905: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:953: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:956: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:968: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:970: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:973: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:975: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:981: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:983: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:988: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:990: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:997: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:999: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1004: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1006: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1013: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1015: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1029: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1031: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1037: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1039: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1057: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1059: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1073: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1075: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1081: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1083: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1095: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1097: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1104: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1106: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1112: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1114: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1120: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1122: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1129: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1131: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1137: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1139: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1146: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1148: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1154: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1156: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1162: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1164: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1168: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1170: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1176: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1178: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1187: trailing whitespace.\n+ \ndocs/validation/a-f1-engineering-planning-20261129/before/diff.txt:1189: trailing whitespace.\n+ \n",
+    "stderr": "",
+    "interpretation": "original evidence whitespace retained byte-for-byte; not a workflow or test result"
+  }
+}

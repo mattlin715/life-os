@@ -1,0 +1,214 @@
+{
+  "source_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "native_evidence_sha": "54634d87ee91fe660d123b084a55f0bb501362a7",
+  "final_state": {
+    "schema_version": "1.1",
+    "state_revision": 5,
+    "last_event_id": "a-f1-host-feasibility-20261128:0005",
+    "last_event_hash": "549f07a7089d852e38bbebe1e05175c49dfd3cc03d4506c9eba1c180e99aac53",
+    "sprint_id": "a-f1-host-feasibility-20261128",
+    "mission_title": "A-F1\uff5c\u96e2\u7dda\u5408\u6210 host \u4ea4\u6613\u8207\u9650\u5b9a R1 \u53ef\u884c\u6027",
+    "status": "engineering_planning",
+    "current_phase": "engineering_planning",
+    "current_role": "senior_product_engineer",
+    "review_cycle": 0,
+    "max_review_cycles": 3,
+    "human_approval_required": false,
+    "blocking_reason": null,
+    "blocked_phase": null,
+    "resume_phase": null,
+    "active_decision_ids": [],
+    "decision_resolution": null,
+    "last_completed_phase": "product_review",
+    "next_action": null,
+    "base_branch": "develop",
+    "working_branch": "codex/r3-gov-01-governance-candidate",
+    "repository_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+    "working_tree_digest": "ed391a8bfe0af446f5022635cf415976ecfcd8cdbf5e7a5f7103c508eca4d27a",
+    "artifacts": {
+      "current_mission": "ready",
+      "product_review": "approved",
+      "engineering_plan": "pending",
+      "engineering_report": "pending",
+      "theory_alignment_review": "pending",
+      "decision_required": "not_required",
+      "sprint_report": "pending"
+    },
+    "verification": {
+      "repository_verify": {
+        "status": "not_run",
+        "command": null,
+        "exit_code": null,
+        "completed_at": null,
+        "repository_head": null,
+        "working_tree_digest": null
+      },
+      "manual_ui": {
+        "status": "not_run",
+        "owner": "founder",
+        "completed_at": null,
+        "evidence_reference": null
+      }
+    },
+    "created_at": "2026-11-28T17:53:52.448Z",
+    "updated_at": "2026-11-29T15:21:50.191Z"
+  },
+  "official_mutations": [
+    {
+      "label": "record-mission",
+      "command": [
+        "/workspace/a-f1-linux-baseline-20261129/tools/node-v24.18.0-linux-x64/bin/node",
+        "/workspace/r3-governance-source/scripts/ai-workflow.mjs",
+        "record-artifact",
+        "--artifact",
+        "current_mission",
+        "--status",
+        "ready",
+        "--expected-sequence",
+        "1",
+        "--root",
+        "/workspace/r3-governance-source"
+      ],
+      "cwd": "/workspace/r3-governance-source",
+      "started_at": "2026-11-29T15:21:34.948871+00:00",
+      "finished_at": "2026-11-29T15:21:35.277567+00:00",
+      "duration_seconds": 0.329,
+      "exit_code": 0,
+      "log": "/workspace/a-f1-engineering-planning-20261129/logs/record-mission.log"
+    },
+    {
+      "label": "enter-product-review",
+      "command": [
+        "/workspace/a-f1-linux-baseline-20261129/tools/node-v24.18.0-linux-x64/bin/node",
+        "/workspace/r3-governance-source/scripts/ai-workflow.mjs",
+        "transition",
+        "--to",
+        "product_review",
+        "--expected-sequence",
+        "2",
+        "--root",
+        "/workspace/r3-governance-source"
+      ],
+      "cwd": "/workspace/r3-governance-source",
+      "started_at": "2026-11-29T15:21:38.810335+00:00",
+      "finished_at": "2026-11-29T15:21:39.083975+00:00",
+      "duration_seconds": 0.274,
+      "exit_code": 0,
+      "log": "/workspace/a-f1-engineering-planning-20261129/logs/enter-product-review.log"
+    },
+    {
+      "label": "record-product-review",
+      "command": [
+        "/workspace/a-f1-linux-baseline-20261129/tools/node-v24.18.0-linux-x64/bin/node",
+        "/workspace/r3-governance-source/scripts/ai-workflow.mjs",
+        "record-artifact",
+        "--artifact",
+        "product_review",
+        "--status",
+        "approved",
+        "--expected-sequence",
+        "3",
+        "--root",
+        "/workspace/r3-governance-source"
+      ],
+      "cwd": "/workspace/r3-governance-source",
+      "started_at": "2026-11-29T15:21:46.138238+00:00",
+      "finished_at": "2026-11-29T15:21:46.221648+00:00",
+      "duration_seconds": 0.083,
+      "exit_code": 0,
+      "log": "/workspace/a-f1-engineering-planning-20261129/logs/record-product-review.log"
+    },
+    {
+      "label": "enter-engineering-planning",
+      "command": [
+        "/workspace/a-f1-linux-baseline-20261129/tools/node-v24.18.0-linux-x64/bin/node",
+        "/workspace/r3-governance-source/scripts/ai-workflow.mjs",
+        "transition",
+        "--to",
+        "engineering_planning",
+        "--expected-sequence",
+        "4",
+        "--root",
+        "/workspace/r3-governance-source"
+      ],
+      "cwd": "/workspace/r3-governance-source",
+      "started_at": "2026-11-29T15:21:50.073731+00:00",
+      "finished_at": "2026-11-29T15:21:50.236888+00:00",
+      "duration_seconds": 0.163,
+      "exit_code": 0,
+      "log": "/workspace/a-f1-engineering-planning-20261129/logs/enter-engineering-planning.log"
+    }
+  ],
+  "changed_files_since_preflight": [
+    ".ai/workflow/CURRENT_MISSION.md",
+    ".ai/workflow/ENGINEERING_PLAN.md",
+    ".ai/workflow/EVENTS.jsonl",
+    ".ai/workflow/PRODUCT_REVIEW.md",
+    ".ai/workflow/WORKFLOW_STATE.json"
+  ],
+  "unchanged_protected_file_count": 1158,
+  "history_receipt_file_count_unchanged": 655,
+  "index_sha256_unchanged": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "source_branch_and_head_unchanged": true,
+  "original_git_status_bytes_unchanged": true,
+  "original_event_prefix_sha256": "f38f5c2b6e2311d4e0abaf9b274345de0f91a3bf782c65486b2716c375d84d98",
+  "original_event_prefix_preserved": true,
+  "appended_event_count": 4,
+  "event_summary": [
+    {
+      "id": "a-f1-host-feasibility-20261128:0001",
+      "sequence": 1,
+      "type": "transition",
+      "from": "idle",
+      "to": "intake",
+      "artifact_key": null,
+      "artifact_status": null
+    },
+    {
+      "id": "a-f1-host-feasibility-20261128:0002",
+      "sequence": 2,
+      "type": "artifact_recorded",
+      "from": "intake",
+      "to": "intake",
+      "artifact_key": "current_mission",
+      "artifact_status": "ready"
+    },
+    {
+      "id": "a-f1-host-feasibility-20261128:0003",
+      "sequence": 3,
+      "type": "transition",
+      "from": "intake",
+      "to": "product_review",
+      "artifact_key": null,
+      "artifact_status": null
+    },
+    {
+      "id": "a-f1-host-feasibility-20261128:0004",
+      "sequence": 4,
+      "type": "artifact_recorded",
+      "from": "product_review",
+      "to": "product_review",
+      "artifact_key": "product_review",
+      "artifact_status": "approved"
+    },
+    {
+      "id": "a-f1-host-feasibility-20261128:0005",
+      "sequence": 5,
+      "type": "transition",
+      "from": "product_review",
+      "to": "engineering_planning",
+      "artifact_key": null,
+      "artifact_status": null
+    }
+  ],
+  "document_hashes": {
+    "CURRENT_MISSION.md": "11eb94c3dc382da68e8cc403f899ffc2d31f56d56680995b4f60a77dbc31d05f",
+    "PRODUCT_REVIEW.md": "18d680294e60a4155b4167f0e7eb9bbf342067983a87156d7cacecbcb92a0c52",
+    "ENGINEERING_PLAN.md": "c2bc82cc927faae991de5a3ca42a2f0a81e9f8877e7b65fcbb91514430d8f87d"
+  },
+  "native_or_node_tests_rerun": false,
+  "git_mutations": false,
+  "engineering_plan_approved": false,
+  "implementation_started": false,
+  "stop": "\u6b63\u5f0f\u5de5\u7a0b\u8a08\u756b\u5f85\u5be9"
+}

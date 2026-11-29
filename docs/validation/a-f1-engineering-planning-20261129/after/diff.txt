@@ -1,0 +1,1463 @@
+diff --git a/.ai/workflow/CURRENT_MISSION.md b/.ai/workflow/CURRENT_MISSION.md
+index 9502298..e471273 100644
+--- a/.ai/workflow/CURRENT_MISSION.md
++++ b/.ai/workflow/CURRENT_MISSION.md
+@@ -2,35 +2,54 @@
+ 
+ Status: ready
+ 
+-- Sprint ID: android-pilot-byo-gemini-r1
+-- Mission title: Android Pilot settings and one Gemini question
++- Sprint ID: a-f1-host-feasibility-20261128
++- Mission title: A-F1｜離線合成 host 交易與限定 R1 可行性
+ - Origin: founder_request
+ - Base branch: develop
+-- Starting commit: 869a25e217cb1297bd0569964b2b69b56fe9650d
+-- Background: Synthetic offline Android Pilot; Founder requested same-screen live trial on Zenfone 10.
+-- Problem: Desktop provider sends more context than the trial permits; Android has no BYOK path.
+-- Intended outcome: One explicitly confirmed synthetic line of evidence yields one optional, unsaved reflection question.
+-- Initial scope: Source implementation and mock host verification; optional connected Pilot variant; session-only key.
+-- Explicit non-scope: No live call, build, signing, install, history, real data, desktop changes, sync, distribution or commit.
+-- Relevant Book Zero definitions: Constitution, Reflection, Privacy, Memory, AI, Harness.
+-- Relevant ADRs: ADR-0005, ADR-0007, ADR-0009, ADR-0012 (no status changes).
+-- Relevant architecture documents: Android M2-C architecture 24 and runbook 15, existing offline evidence remains unchanged.
+-- Relevant code areas: Android Pilot renderer, isolated native provider adapter and explicit manifest overlay.
+-- Constraints: Follow AGENTS.md and .ai/workflow/WORKFLOW.md.
+-- Current owner: orchestrator
+-- Current phase: intake
+-- Created at: 2026-11-14T17:26:26.627Z
+-
+-## Current checkpoint — 2026-11-18 JST
+-
+-The initial scope/phase fields above describe R1 intake, not the current state.
+-R2 3101 was separately packaged/signed and Founder-reported installed/used.
+-R3 UI cleanup and remembered-key source/host checks are retained; durable
+-feedback and supplement turns are not implemented. Current control state:
+-human_decision_required, resume engineering_planning, open
+-ANDROID-M3-GEMINI-R3-TYPED-MODEL-SCHEMA. ADR-0013 is Proposed, not accepted.
+-
+-Founder requested closeout while considering the draft. Read SPRINT_REPORT.md
+-for the source/host/package boundaries, exact evidence and continuation steps.
+-No new development, package, device action, credential access, commit or push.
+-Do not archive/reset the active workflow or infer approval from this closeout.
++- Starting commit: 0e8e464c2a6057ec557f315571f3e9e0c80f550f
++- Background: R3 已獨立 cancelled／archive，證據 5df116fc8327c184bed057ba0ac54c45d7a5d751；此後官方 start 一次建立本 mission。既有 intake 證據 8f77fa0ba4bdd20dc3fc928fd768505046530d5f 已完成限定產品邊界審閱。
++- Problem: 在不削弱 v5 gates 的前提下，規劃 A 獨立契約、來源／理解／關聯／receipt 的唯一 Tx E 及限定 R1 的合成 host 可行性；尚未實作。
++- Intended outcome: Mission 的既定後續目標是可獨立審閱的 A-F1 host 工程候選；本輪僅完成 ready、Product Review 正式登記、engineering_planning 及 pending Engineering Plan，停待工程計畫審閱。
++- Initial scope: 私有 v5 Migration／DirectFresh 等價 effects、A 15001 exact verifier／最小 host 操作、Tx P／單一 Tx E、非正文 receipts、限定 R1 與合成測例之工程規劃。未取得後續實作授權前不改產品來源。
++- Explicit non-scope: 不重開 A1–A4／Exact02／限定 R1；不實作產品或改治理工具、接受 ADR、重做 R3、操作模型／金鑰／真實資料、真實資料遷移／升級／匯出／同步、UI／Android 建包／裝置／B/C／M2-D／036；不登記工程計畫 approved、不進 implementation，不 stage／commit／push／merge／release。
++- Relevant Book Zero definitions: docs/00_Constitution.md; docs/00_Index.md; docs/02_Philosophy.md; docs/03_Principles.md; docs/06_Memory.md; docs/Reflection.md; docs/09_AI.md; docs/10_Privacy.md. No definitions or behavior policies changed.
++- Relevant ADRs: docs/adr/ADR-0007-persist-reviewed-ai-artifacts-with-provenance.md; docs/adr/ADR-0011-establish-append-only-artifact-lifecycle-and-portable-provenance.md; docs/adr/ADR-0012-android-app-private-schema-v5-storage-and-stable-identity.md. ADR-0013 remains Proposed; ANDROID-M3-GEMINI-R3-TYPED-MODEL-SCHEMA remains unresolved. No ADR acceptance is authorized.
++- Relevant architecture documents: docs/architecture/01_Local_Evidence_Store.md; docs/architecture/13_Phase_3C_Schema_v5_Migration_and_Cutover_Plan.md; docs/architecture/24_Android_M2C_Offline_Synthetic_Daily_Reflection.md; docs/handoffs/v15-cloud-20261126/02_DECISION_LEDGER.md; 04_CLOUD_ENGINEERING_SCOPE.md; docs/handoffs/v15-cloud-20261126/originals/exact-design-02/01_CANDIDATE_AND_SCHEMA.md; 02_TRANSACTIONS_AND_RECOVERY.md; 03_VERIFICATION_AND_STOP.md; 04_SQLITE_RECOVERY_ADMISSION.md; 05_WRITER_EXTRACTION_PLAN.md.
++- Relevant code areas: src-tauri/src/schema_v5_experience_write.rs; schema_v5_runtime.rs; schema_v5_direct_init.rs; schema_v5_migration.rs; associated activation／Reflection／M1／M2-A／B／C callers. New A host module paths in the pending plan are proposals, not implemented files.
++- Constraints: Follow AGENTS.md and .ai/workflow/WORKFLOW.md. This ready status grants no implementation authority.
++- Current owner: senior_product_engineer
++- Current phase: engineering_planning
++- Created at: 2026-11-28T17:53:52.448Z
++- Updated at: 2026-11-29T15:21:56.916422+00:00
++
++## Current authorization and stop
++
++Founder 本輪明確授權：
++
++> 授權原工程 session 在核對來源及 intake／sequence 1 後，補齊並標記 mission ready，保存完整 PRODUCT_REVIEW，依 reviewer 已審結論登記限定產品邊界 approved，使用官方入口依序進入 engineering_planning。保存包含 A-X04、W-04 修正及本次 native 基線參照的 ENGINEERING_PLAN，維持 pending。
++>
++> 保留原事件、R3 archive／receipts 與既有變更，保存實際操作證據。不得登記工程計畫 approved、進入 implementation、修改產品或工具、接受 ADR、執行 Git 寫入或重跑已結案驗證。漂移、衝突或操作結果不明即保全停止。
++
++- 原工程 checkout：/workspace/r3-governance-source；實際 branch：codex/r3-gov-01-governance-candidate；HEAD 固定 0e8e464c2a6057ec557f315571f3e9e0c80f550f。Base branch develop 為 integration metadata，不代表切換 branch。
++- 起始狀態已核對 intake／draft、sequence 1。後續 sequence／phase 僅由官方 record-artifact／transition 更新；不手改 state/events。
++- 只保存及登記本輪 artifacts；工程計畫維持 pending，停止於「正式工程計畫待審」。
++
++## Existing decisions and precise clarifications
++
++- A1–A4、Exact02、限定 R1 沿用既有核定，不重開或擴大。
++- 「禁止真實資料遷移」不排除已核定的 v5 Migration 合成等價回歸。
++- A-X04：同一有效 handle、相同輸入的並發提交共享進度／結果，僅產生一次 effect；同 handle 異輸入、失效或舊程序 handle、以 op_id 重送 mutation，以及 stale CAS，分別按契約拒絕。
++- W-04：建立 A 前，先通過 v5 抽取等價性及適用 caller 回歸；建立 A 契約後，再完成 A／v5 交叉拒絕，才能宣稱完整 W-04 通過。
++- 既有 ENGINEER 的原型走讀／Founder 理解回述前置沿用；不以 R3 治理審閱或本登記冒充其證據。
++
++## Existing baseline and limits
++
++- 引用完整受審 native 證據 SHA：54634d87ee91fe660d123b084a55f0bb501362a7，docs/validation/a-f1-native-baseline-20261129/PUBLICATION.md、REPORT.md、BASELINE_RESULTS.json。
++- 固定程式在 Linux rootless Docker 的 12 次 native 命令、146 次測試執行通過；保留跨 feature 重複計數及原 exit 101，未修改程式求通過。本輪不重跑。
++- 此為抽取前基線，不是 A／新 W／R1 完成；Windows canonical、Android／裝置、人工 UI、跨平台斷電耐久性仍未驗。
++
++## Intake history and R3 separation
++
++原始 start 與 draft 完成紀錄保留於 8f77fa0ba4bdd20dc3fc928fd768505046530d5f；原始 draft bytes 另在本輪操作證據 before/CURRENT_MISSION.md 保存。原授權當時僅允許 start 一次及 draft intake，該歷史不改寫為已允許實作。
++
++R3 archive／兩個治理 receipts 與歷史驗證保留；取消不代表功能完成、PASS、方向否決、schema 解決或 ADR-0013 接受。本 mission 不繼承其產品權限。證據 branch 的基準控制面仍是處置前 R3，不得拿來重做取消、封存、start 或回填活動 state/events。
+diff --git a/.ai/workflow/DECISION_REQUIRED.md b/.ai/workflow/DECISION_REQUIRED.md
+index 48f2e9c..d4e0040 100644
+--- a/.ai/workflow/DECISION_REQUIRED.md
++++ b/.ai/workflow/DECISION_REQUIRED.md
+@@ -1,81 +1,93 @@
+ # Decision Required
+ 
+-Status: open
+-- Sprint ID: android-pilot-byo-gemini-r1
++Status: not_required
++
++- Sprint ID: required
+ - Artifact schema: 1.0
+ - Authoring role: orchestrator
+-- Updated at: 2026-11-18 JST
++- Created at: required
++- Updated at: required
+ 
+ ## Decision ID
+ 
+-ANDROID-M3-GEMINI-R3-TYPED-MODEL-SCHEMA
++Required.
++
++## Sprint ID
++
++Required.
+ 
+ ## Decision Summary
+ 
+-R3 user-flow items 1,5,6 were approved for sources/host tests. Item 1 is
+-implemented and host-tested; items 5 and 6 require the now-concrete schema
+-decision described in proposed ADR-0013. Do not mistake this for another
+-request to approve the same flow, or a completed R3 implementation.
++Required.
+ 
+-## Concrete Blocker
++## Why Automation Stopped
+ 
+-Current v5 kinds, provenance/dependency roles and exact schema/version checks
+-cannot express independent feedback and supplement chains. Patterns require
+-Evidence; Reflection cannot be repurposed as arbitrary dialog. Neither a
+-fake artifact nor JSON sidecar is an acceptable shortcut.
++Required.
+ 
+-## Proposed Decision
++## Relevant Constitution Clauses
+ 
+-Approve or revise ADR-0013's isolated Model Pilot v6 design: retain same app
+-identity/store and old question/answer data; add normalized typed model-turn
+-revisions, content, provenance, dependencies, lifecycle and separate upgrade
+-receipt. Correcting or deleting sources/answers/turns invalidates dependents;
+-parent deletion purges content. Preserve v5 history, require exact pre/post
+-upgrade verification, and refuse unsafe automatic downgrade. Then complete
+-the exact DDL/upgrade engineering artifact before enabling migration code.
+-Offline/desktop remain v5.
++Required; cite without proposing unauthorized edits.
+ 
+-## Default Safe Action
++## Relevant Primary Definitions
++
++Required.
+ 
+-Leave installed 3101 and all user content unchanged; keep feedback ephemeral.
+-Do not build a credential-only APK, add storage bypasses, accept an ADR
+-automatically, execute a migration or ask for secrets.
++## Relevant ADRs
++
++Required.
+ 
+ ## Available Options
+ 
+-A. Accept the proposed Model Pilot v6 design and proceed with its exact
+-schema/upgrade plan under the already approved source/host scope.
++Required, mutually understandable alternatives.
++
++## Benefits
++
++Required per option.
++
++## Risks
++
++Required per option.
++
++## Reversibility
++
++Required per option.
++
++## Data And Privacy Impact
++
++Required.
++
++## Orchestrator Recommendation
++
++Required; recommendation is not approval.
++
++## Default Safe Action
+ 
+-B. Revise the storage/upgrade boundary before implementing feedback save
+-and supplements. Existing credential/UI source work remains preserved.
++Required.
+ 
+-## Out of Scope
++## Blocked Files Or Phases
+ 
+-APK/sign/install, actual API, real journals, cross-moment Pattern feature,
+-migration execution on a profile, destructive recovery, signing-secret
+-access, commit/push. Canonical local pnpm failure is not waived.
++Required.
+ 
+ ## Exact Founder Response Needed
+ 
+-Accept or revise the concrete typed model-turn/schema-v6 design in
+-`docs/adr/ADR-0013-proposed-model-pilot-feedback-and-supplement-lifecycle.md`.
++Required. Silence never resolves the decision.
+ 
+ ## Resolution Status
+ 
+-open
++Required: `open`, `resolved`, or `cancelled`.
+ 
+ ## Exact Founder Response
+ 
+-Not recorded.
++Required after resolution; preserve the response without inferring authority.
+ 
+ ## Selected Option And Authorized Scope
+ 
+-Not recorded.
++Required after resolution.
+ 
+ ## Decided At And Evidence Reference
+ 
+-Not recorded.
++Required after resolution.
+ 
+ ## Resume Phase
+ 
+-engineering_planning
++Required after resolution and must match workflow state.
+diff --git a/.ai/workflow/ENGINEERING_PLAN.md b/.ai/workflow/ENGINEERING_PLAN.md
+index 3e84499..9f8ee37 100644
+--- a/.ai/workflow/ENGINEERING_PLAN.md
++++ b/.ai/workflow/ENGINEERING_PLAN.md
+@@ -1,156 +1,223 @@
+ # Engineering Plan
+ 
+-Status: approved
++Status: pending
+ 
+-- Sprint ID: android-pilot-byo-gemini-r1
++- Sprint ID: a-f1-host-feasibility-20261128
+ - Artifact schema: 1.0
+ - Authoring role: senior_product_engineer
+-- Repository HEAD reviewed: 869a25e217cb1297bd0569964b2b69b56fe9650d
+-- Working-tree digest reviewed: ac4029e060d2349c1433b1eddd81abf3e1b21b3d6747bd5ebc29f48f5592aff4
+-- Created at: 2026-11-15 JST
+-- Updated at: 2026-11-15 JST
++- Repository HEAD reviewed: 0e8e464c2a6057ec557f315571f3e9e0c80f550f
++- Working-tree digest reviewed: ed391a8bfe0af446f5022635cf415976ecfcd8cdbf5e7a5f7103c508eca4d27a
++- Created at: 2026-11-29T15:19:13.404008+00:00
++- Updated at: 2026-11-29T15:19:13.404008+00:00
++- Product Review: approved，限定產品邊界；本計畫尚未核准。
++- Native baseline reference: 54634d87ee91fe660d123b084a55f0bb501362a7
+ 
+ ## Approved Product Boundary
+ 
+-Product Review approved_with_conditions; all synthetic-only, explicit-consent and no-persistence conditions carry through.
++沿用 A1–A4、Exact02 與限定 R1。主依據為 docs/handoffs/v15-cloud-20261126/02_DECISION_LEDGER.md、04_CLOUD_ENGINEERING_SCOPE.md 及 originals/exact-design-02/01_CANDIDATE_AND_SCHEMA.md、02_TRANSACTIONS_AND_RECOVERY.md、03_VERIFICATION_AND_STOP.md、04_SQLITE_RECOVERY_ADMISSION.md、05_WRITER_EXTRACTION_PLAN.md。hand-off commit 固定 a9433c4e3a979110e5d159d60e2bfea6a536a1f2；程式固定為 0e8e464c2a6057ec557f315571f3e9e0c80f550f，不改用 latest tip。
++
++PRODUCT_REVIEW.md 依既有 reviewer 原文登記 approved，允許規劃 v5 等價 effects、A 獨立 15001、Tx P／唯一 Tx E、非正文 receipt、限定 R1 合成 host 可行性。本輪 Founder 只授權正式文件及流程登記，保存此 pending plan；未授權 implementation、計畫 approved、產品／工具修改或 Git 寫入。
++
++「禁止真實資料遷移」不排除已核定的 v5 Migration 合成等價回歸。它不增加 A 的 upgrade／import／export／sync，也不重開設計。
++
++非範圍維持完整 A UI、B/C、跨理解來源、AI artifacts 擴張、真實模型／金鑰／資料／profile、真實資料遷移、production activation、Android packaging／裝置／M2-D／036、治理工具修改、ADR 接受及 Git／release。
+ 
+ ## Existing Implementation Understanding
+ 
+-Reuse Android M2-C locale and existing approval/persistence; desktop AIProvider deliberately excluded.
++schema_v5_experience_write.rs 的 execute_disposable（1626）、execute_direct_fresh（1641）都呼叫 execute_with_adapter（1523），自行 connect、驗證、BEGIN、prepare、commit／rollback、close 及 reopen reconcile。runtime create façade 提交後另從 path 讀回；不能作為 A transaction-local helper，不能先 commit 舊 writer 再補 link。
++
++apply_command（1107）的 Create／Update／Delete 大部分效果已沿傳入 SqliteConnection 執行，是抽取線索，尚未證明可安全用於 15001。prepare_write（1462）、verify_exact_v5_with_origin（346）、verify_experience_database（1442）及下游 origin-specific Pattern／Reflection／Evidence／ContextRecovery checks 必須完整留在 v5 caller。DirectFresh 的 sidecar／readiness／receipt gates 與 Migration 不可混用。
++
++目前 A host、A DDL、private transaction capability、新 receipt 或 R1 產品入口皆未實作。基線通過不等於抽取後等價或 A 完成。
+ 
+ ## Affected Modules
+ 
+-AndroidM2CApp and ReflectionJourney; isolated model settings/preview adapter; Android-only native transport and release manifest overlay; add one M3-gated atomic operation reusing canonical writes.
++下列是未來獨立獲授權後的最小預定面；本輪只寫治理 Markdown，不改它們。
++
++| 類別／實際檔案 | 抽取點或用途 |
++| --- | --- |
++| src-tauri/src/schema_v5_experience_write.rs | validators 約 111–178；current_source 375；Create 的 insert_source_revision／link_user_provenance／create_source 761–902；依賴收集、失效及歷史 parity／刪除 491、635、904、1052；apply_command 1107 三分支；guard 715／736、projection 272 與真正同構 checks。Import 留原 v5 dispatcher。 |
++| src-tauri/src/schema_v5_migration.rs | 在既有 crate／private module 邊界接線，保留 user_version=5、SCHEMA_V5_DDL、manifest 與所有 v5 origin gates。必要 private bridge 不曝露任意 SQL 或 path writer。 |
++| 擬新增 src-tauri/src/a_f1_host.rs、src-tauri/schema/schema_a_f1.sql | 私有 host-only A adapter、精確 15001 DDL／verifier、admission、固定操作及測試；不是已存在／已批准實作檔案。優先作既有 migration 模組的私有子模組，不加 app IPC、Android entry 或新 public API。 |
++| 擬新增 src-tauri/tests/fixtures/a_f1/ 及既有 Rust test 邊界 | 全新合成 fixtures、真實 journal／子程序故障點；helper 可沿原 crate/test executable，若需新 dependency／feature／runner 改動先停報原因。 |
++| src-tauri/src/schema_v5_runtime.rs、schema_v5_founder_activation.rs | caller／readback／activation 回歸面；不預設修改業務語意。 |
++| src-tauri/src/android_m1.rs、android_m2a.rs、android_m2b.rs、android_m2c.rs、schema_v5_android_reflection.rs | M1 Migration、M2-A/B/C DirectFresh、Reflection 更正失效／刪除 purge／readback 回歸。M2-C 沒有獨立 tests module，不用零命中 filter 代替覆蓋。 |
++| src-tauri/src/schema_v5_direct_init.rs、schema_v5_pattern_write.rs、schema_v5_context_recovery_write.rs 及下游 | 核對 exact verifier 的硬綁與可分離 checks；不直接挪用整包 verifier 到 A，不忽略它對 15001 的拒絕。 |
++
++src-tauri/src/lib.rs 僅在既有私有 test 接線確有必要時列入最小影響，不擴大 generate_handler、capabilities、Android/build 註冊。既有 schema_v5.sql、Constitution、Book Zero、immutable handoff、CI／verifier、Cargo／pnpm dependencies／lockfiles 不為通過而修改。
+ 
+ ## Proposed Design
+ 
+-Keep the main subtree mounted under Settings. Gate the narrow IPC and network manifest separately for android-pilot-online. Store key only in native state; exact preview text and locale sent to native only once. Block stale replies and concurrent sends.
++### 等價性先行順序
++
++1. 引用已結案、未改程式的 native 基線；本輪不重跑。
++2. 後續獲實作授權後，先只抽 v5 Create／Update／Delete effects；原 dispatcher 等價委派。擬用 apply_create_core／apply_update_core／apply_delete_core，名稱不是既有 API。
++3. 在 A 尚未建立前，比較 Migration／DirectFresh 的全部舊 gates、manifest、結果／錯誤分類及 callers；新差異導致失敗先停該抽取路徑。不能用第二份 A 變體遮掩等價問題。
++4. 等價性通過後，才建立獨立 A contract／exact DDL／verifier、最小 S0–S3 admission，並驗正常 host 操作。
++5. 接 Tx P／單一 Tx E、W-01～03、receipt／stale／重入／刪除；再驗真實 journal／跨程序鎖的 R-01～07；其餘 A-X 映射 host 或明列 not_run。
++6. A 建立後完成 A／v5 交叉拒絕，才可合併兩階段證據稱完整 W-04 通過。工程候選仍需獨立審閱，不宣布整體 A/v15 可用。
++
++### 私有、同 connection 的 effects
++
++v5 與 A 各自有完整正向前驗，只在已驗 transaction 內構造私有 typed capability／借用。effects 不拿 path、不開連線、不 commit、不接任意 SQL；IPC 或未 gated connection 不得構造它。不用 skip_verify、relaxed flag、新 A origin 或雙 authority 讓 v5 接受 15001。
++
++共享的固定 SQL／checks 必須真的同構；保留 CAS、strict timestamp、作者／前任、history parity、全部 ordinary／historical 相依失效／purge、guard、projection／content／integrity。不能因 A fixtures 預期某表為空而刪掉安全檢查。若借用、guard、DDL 或下游 checks 無法乾淨保持，停止該路徑並列精確差異。
++
++### Tx P、Tx E、查回
++
++- S3 通過且持同一 native 排他 owner 後，Tx P 的 BEGIN IMMEDIATE 只插入非正文 pending metadata 並 commit；它不寫片刻、理解、關聯或 core guard。未確認 Tx P 結果，不開始 Tx E。
++- Tx E 同一 SqliteConnection BEGIN IMMEDIATE，重驗 A exact contract、空 guard、pending/op、完整輸入、來源／目標版次、刪除預覽及 graph，才取得 private core capability。
++- moment_create_linked：Create core 加 link；head／refs 不被偷偷改。link 失敗連 Create 一起 rollback，不自動改成單存片刻。
++- moment_correct：完整 Update core 的 CAS、失效、provenance、projection；舊 A refs 維持精確舊版，不重綁。
++- moment_delete：同交易轉 refs 為 removed、清指標／links／receipt 結果識別，再執行完整 Delete core；StaleRevision／NotFound／失敗使 A 先前清理一起 rollback，不接受 A-only 成功。
++- 理解 create／revise／delete 用 A 固定 SQL；刪理解清歷史、refs／links／result IDs，不刪來源片刻／原問答。
++- 提交前完成 core 與 A graph 後驗、刪除 scrub、清 guard、pending→committed 一筆 CAS，完整 post-state 驗證後只有一次 COMMIT。Tx E 是唯一業務 durable 邊界。
++- durable commit 後由 A gate 查回 receipt 及結果一致才回已存。ACK 遺失不 replay，不能用輸入 digest 重製 request；unknown 保全並阻止新 mutation。
++
++### Receipts 與 concurrency
++
++A receipt 不是 R3 治理 receipt，也不是 v5 initializer／migration receipt。它不保存正文、正文 digest、來源集合、renderer token、預期版次或舊 payload。最多 64 筆未結案、最多一筆 pending、沒有 TTL／覆蓋未知；只有明確核對 terminal 才結案刪除。刪除結果識別同 Tx E scrub，失敗不得提前清。
++
++pending 依 owner 可能 in_progress 或 unknown；not_applied 只在確證 rollback／已排除舊 writer 且完整 S3 證明沒有在途效果時成立。committed 查回區分 current／superseded／deleted／result_removed；not_found 不能推定未保存或允許重送。
++
++A-X04 reviewer 原文：
++
++> 同一有效 handle、相同輸入的並發提交共享進度／結果，僅產生一次 effect；同 handle 異輸入、失效或舊程序 handle、以 op_id 重送 mutation，以及 stale CAS，分別按契約拒絕。
++
++### 限定 R1
++
++S0 為 bounded、非 SQLite 的路徑／identity／header／receipt／sidecar 預檢，不透過 SQLite catalog／pragma 決定准入。取得既有 OS lock 後重查；既有 profile 不補建或替換 lockfile。
++
++S1 對 Vacant、clean、mixed、未知 journal、WAL／SHM／super-journal、contention 分類；mixed／未知保全，不 open。clean 走 normal-locking read-only/no-create 完整 S3；唯讀途中要求 rollback／出現側檔時停止，不自動切 rw。
++
++S2 只在已核定的受控 A 合成原件、匹配的單一 DELETE journal 及信任條件成立時，以 normal VFS rw/no-create 讓 SQLite engine rollback；不改 pragma／DDL、attach、業務資料或 receipt，不手清／搬 journal，不自動重試。BUSY／LOCKED／corrupt／未知即停。
++
++S3 完整核對 exact schema、identity／manifest、guard、FK／integrity、core provenance／projection、A 六表／links／receipts；全部通過才 Ready。引擎可能先改原件再 S3 拒絕，須記 blocked_after_recovery_attempt 與實際 bytes 變化，保留恢復後現況、不自動修復。不是業務 pending 的 replay，也不是通用備份／跨機 lease 框架。
+ 
+ ## Alternatives Considered
+ 
+-Desktop AIProvider exports excess data; WebView fetch would expose credentials in renderer/session and depend on CORS; proxy expressly excluded.
++- path façade commit 後補 A link：破壞唯一交易，拒絕。
++- 複製另一份 core writer、放寬 v5 verifier 或混用 authority：無法證明等價且易漏 gates，拒絕。
++- 先做 UI／IPC／Android feature 註冊：不是驗 host 原子性所需，排除。
++- 以假 journal、process Mutex／lockfile 存在、mock DB 代替真實鎖／崩潰：不能證明契約，排除。
++- generic backup／自動修復／TTL 清 unknown：超出限定 R1 及 agency／receipt 規則，排除。
++- 保持私有固定 effects、獨立 exact gates、最小合成 host 切片：作為待審方向，尚未實作。
+ 
+ ## Data Lifecycle Impact
+ 
+-Session-only key and unsaved draft; explicit Save atomically persists the exact Gemini question and user response in a new M3-only synthetic store. Offline identity and data remain untouched.
++本人理解 append revision、精確 refs、明確 follow-up link；更正來源不重綁舊 refs。刪源轉非內容 removed 並清系統副本與指標；本人理解文字可保留。刪理解清全部 revisions／links／results，不刪片刻／問答。程序草稿不持久化，重啟只讀已存與可查 metadata，無 replay。實際 native 證明仍待後續實作。
+ 
+ ## SQLite Or Migration Impact
+ 
+-No DDL or migration; reuse canonical direct-v5 transaction to create the prompt and save its response in one commit; verified reread and exact retry identity.
++A 15001、單一 authoritative A DB、獨立 contract／manifest／verifier；不得加入既有 v5 accepted list 或雙寫 authority。core table／guard／trigger 的精確相容性仍待證。現有 v5 Migration 合成回歸保留；沒有真實資料遷移、A upgrade／import 或 production profile 啟動。限定 R1 僅 engine rollback，不變成一般 restore。
+ 
+ ## Provenance Impact
+ 
+-Persist exact prompt provenance (AI/Gemini/pinned model) and separate user response provenance. No promotion to evidence.
++維持原有 source revision／作者／前任、legacy／normalized 歷史 parity、ordinary dependencies、失效與 parent-delete 行為。理解 author=user，refs 指精確來源版次，link 不成為 Evidence。沒有將 AI 候選升格為本人確認內容；A 不新增 AI artifact 持久化。
+ 
+ ## Historical Context Impact
+ 
+-None; narrow request shape lacks history.
++不開啟新歷史分析或跨理解來源。原 v5 歷史清理／一致性 checks 即使在合成 A 中預期空也必驗；R3 未決 schema、事件與驗證留原 archive，不被 A 產品批准解決或繼承。
+ 
+ ## Consent Impact
+ 
+-Explicit synthetic-only acknowledgement and frozen destination/text preview; no automatic fallback or resend.
++無新的 consent 政策或背景處理。本人明確操作、stale 重新確認、刪除告知與 terminal 結案語意沿用。本人自寫摘錄可能保留於理解的既有告知不改，不能宣稱刪源會刪掉所有本人文字。
+ 
+ ## Provider Transmission Impact
+ 
+-One fixed HTTPS destination, endpoint, and default model; POST exactly one clue plus bounded instruction; mock only this turn.
++none：範圍為離線合成 host，無模型／API key／provider 呼叫、歷史外送或 debug payload 傳輸。既有 caller 回歸不授權連網 Pilot 或真實模型。
+ 
+ ## Import And Export Impact
+ 
+-None; no changes to portability or backups.
++無 A 理解匯出／匯入、升級／同步擴張。v5 Import 分支留原 caller，含 batch rollback 回歸；它不成為 A import 入口。既有片刻 export 範圍／刪除不得復現內容的限制不變。
+ 
+ ## Test Strategy
+ 
+-Exercise consent, no retries/fallback, exact payload, stale fencing, key clear, state continuity, and locale persistence in mocks; inspect offline exclusions.
++### 已保存基線，不在本輪重跑
++
++完整受審 SHA：**54634d87ee91fe660d123b084a55f0bb501362a7**。
++
++https://github.com/mattlin715/life-os/blob/54634d87ee91fe660d123b084a55f0bb501362a7/docs/validation/a-f1-native-baseline-20261129/PUBLICATION.md
++
++程式基準仍 0e8e464c2a6057ec557f315571f3e9e0c80f550f；Linux Debian 12 rootless Docker；Rust/Cargo 1.96.1、Node 24.18.0、pnpm 11.10.0；GLib 2.74.6、GTK 3.24.38、WebKitGTK 2.50.6。容器已停止，image／套件版本／原命令／完整 logs／hashes 在該 commit 的證據目錄。
++
++共同原命令前綴為 cargo test --locked --jobs 2 --manifest-path src-tauri/Cargo.toml，各 filter 後接 -- --nocapture。
++
++| 組合 | filter／feature 參數 | 命中／通過 | exit |
++| --- | --- | ---: | ---: |
++| default | schema_v5_migration::experience_write::tests | 22／22 | 0 |
++| default | schema_v5_migration::tests | 23／23 | 0 |
++| default | schema_v5_migration::runtime::tests | 8／8 | 0 |
++| default | schema_v5_migration::direct_init::tests | 2／2 | 0 |
++| default | schema_v5_migration::android_reflection::tests | 14／14 | 0 |
++| default | android_m1::tests | 6／6 | 0 |
++| default | android_m2a::tests | 8／8 | 0 |
++| default | android_m2b::tests | 4／4 | 0 |
++| 明示 desktop | --features desktop-schema-v5；schema_v5_founder_activation | 9／9 | 0 |
++| default+Founder | --features founder-schema-v5；schema_v5_founder_activation | 9／9 | 0 |
++| default+Founder | --features founder-schema-v5；schema_v5_migration::runtime::tests | 8／8 | 0 |
++| no-default | --no-default-features；sqlite::tests | 33／33 | 0 |
++
++146 是跨 feature 執行次數，不是 146 個不同案例；filtered-out zero binaries 不算另一組 PASS。原 exit 101 完整 log（SHA-256 bb24c3b017eefe59528850aafb5c61dce71e6cd65c09d3235170b45c624e00eb）、環境盤點 exit 2 與更正、docker top 缺獨立原始 shell log 均保留。intake 格式誤判的完整 raw error 未保存，不能宣稱獨立重驗或補造。
++
++### 後續有新程式差異且另獲授權後的測例
++
++- W-01：Create core 後／link 前失敗，全 core/A/guard 回滾，Tx P 可查但無 committed。
++- W-02：refs/link/receipt scrub 後 Delete core 失敗，全舊資料回滾；stale preview／NotFound 不得 A-only 成功。
++- W-03：graph／receipt 已寫、COMMIT 前失敗全回滾；durable COMMIT 後 ACK 遺失只查回一次結果。有 journal 先走 admission。
++- W-04 reviewer 原文：建立 A 前，先通過 v5 抽取等價性及適用 caller 回歸；建立 A 契約後，再完成 A／v5 交叉拒絕，才能宣稱完整 W-04 通過。
++- R-01：真 hot journal，R0 零 open 保全；合格 R1 engine rollback、S3 完整成功才 Ready；無側檔 commit-before-ACK 另測。
++- R-02：外部錯 contract／manifest／identity，S0 不 open／不建檔。
++- R-03：外部合格、內部錯，允許已核 R1 先 rollback 再 S3 拒絕，記修改後保全，無 Tx P/E 或結案。
++- R-04：未知 journal／額外 sidecar／WAL／SHM／super-journal，零 open、保全。
++- R-05：第二程序 OS lock 拒絕，不進 SQLite；另驗合法 open 後 BUSY／LOCKED 停止，無清鎖或規避。
++- R-06：rollback 後 FK／projection／receipt／A graph 失敗，保留 recovered bytes，不做自動修復。
++- R-07：mixed 不 open；clean read-only 要求恢復或側檔出現則停，不自動切 rw。
++- A-X01／02：理解兩版／精確 refs／作者／fallback 不持久化；新 moment+link 同交易，head/refs 不偷偷改，AI calls=0。
++- A-X03：u_create／u_revise／moment_create_linked／u_delete／moment_delete 在 Tx P/E 各點中斷；無孤兒、部分清理、正文 metadata 或 replay。
++- A-X04：依前述 reviewer 原文驗同 handle 同輸入共享一次 effect，與異輸入／舊 handle／op_id／stale 拒絕分開。
++- A-X05／06：完整 receipt states、superseded／removed、not_found 不推未存，64／一 pending／無 TTL／明確結案及同交易 scrub。
++- A-X07／08：refs 不重綁、刪源後理解可改、影響集合漂移重新預覽、刪理解完整 purge 而來源／原問答保持；host 可驗讀回不復活。
++- A-X09／10：程序內草稿、重啟無 replay、UTF-8／cursor／跨理解與來源限制；依字典標題上限 256 bytes，512-byte 為超限拒絕案例。UI／背景／裝置部分 not_run。
++
++上述新增案例與抽取後回歸全部尚未執行。真實 SQLite、真 journal、真跨程序 lock／受控子程序終止不可由 mock 或同名假檔替代；每次保留 before/after、原命令／平台／實際命中／exit／完整失敗及修正理由。
+ 
+ ## Repository Verification Strategy
+ 
+-Canonical preflight where permitted; TS, Vitest, contract tests, host native checks, Git whitespace. No APK/build packaging.
++本輪僅執行官方 workflow 的當前前後契約檢核，保存正式操作證據，不重跑已結案 native／Node 測試。未來工程差異依原 repo 適用命令驗證；不改 CI、verifier、features、工具鏈檔或 lockfiles 取得 PASS。
++
++canonical 仍是 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1，留待合格 Windows 前置獨立執行；當前 not_run。Linux tests 不改名為 canonical PASS。不可把 native 證據寫成 state.verification.repository_verify passed，或用其解開其他 phase／schema gate。
+ 
+ ## Manual UI Verification
+ 
+-Founder after separate package and device gates; no current live test.
++本輪只有文件／官方治理登記，不涉及 UI 實作，無新增 UI 驗收。本計畫未聲稱走讀、完整 A 使用旅程或 Founder 人工 UI acceptance 已完成。既有原型走讀／理解回述依原 ENGINEER 前置核對原證據；後續真正 UI／裝置驗收由 Founder 按另授權範圍執行，host contract 不代替。
+ 
+ ## Rollback Or Recovery Strategy
+ 
+-Offline Pilot unchanged; omit connected feature/overlay; no DB changes and key not persisted.
++本輪 artifact／transition 的序號與 hashes 逐步核對；命令非零、結果不明、來源漂移或競爭 writer 一律保全停止，不盲目重跑、不手改 state/events，不擴張 R3 專用 recovery 授權。
++
++未來 A 合成 fixture 依 Tx P/E rollback 與限定 R1 分流，unknown 保留 pending／原件，失敗／衝突不刪唯一復原材料。不以刪 journal、重新初始化、第二次業務 commit、拷回舊 DB 或泛化 restore 框架假裝成功；恢復不能自動啟動 mission 或產品能力。沒有宣稱跨平台斷電耐久性。
+ 
+ ## Documentation Impact
+ 
+-Record separate connected scope and packaging gates in Android Book One architecture/runbook.
++本輪只更新 CURRENT_MISSION.md、PRODUCT_REVIEW.md、ENGINEERING_PLAN.md，state/events 由官方命令更新；操作證據另存 repo 外。不改產品主定義、ADR 狀態、immutable originals、舊 archive／receipts／驗證或工具。
++
++未來獲准實作後才按實際差異保存工程報告、測例結果、tracked diff＋所有新增檔與 hashes、平台 not_run 及最小相關事實文件；不回寫舊報告為 PASS，不做未授權 Git 發布。
+ 
+ ## ADR Impact
+ 
+-No ADR change: Founder approved isolated synthetic M3 Option A via direct Founder chat. Actual outbound test/packaging still separately gated.
++本次文件及流程登記不需新增或接受 ADR，沒有重定義 Book Zero 或改 production 儲存決策。未來 v5 私有等價抽取屬既有邊界內工程細節。A 獨立合成契約不自動取得 ADR-0012 production v5／profile 權限；如果正式治理要求新的 ADR，提出 Proposed 需求並停止受 withholding 的部分，不能自任接受或以設計核定代替 ADR status。
++
++ADR-0007／0011／0012 的 provenance／lifecycle／平台邊界不放寬；ADR-0013 維持 Proposed，R3 schema 未解，不被本 Product Review 或 Linux 基線解決。
+ 
+ ## Risk Level
+ 
+-Medium: new secret and external transmission surface, isolated from the offline artifact.
++high（未來儲存及恢復工程）：跨 core/A 的原子性、完整 exact 檢查抽取、未知提交與恢復後拒絕涉及資料一致性；必須實證才能稱候選可行。當前僅受限文件／治理登記，不把該風險轉成已獲實作權限。
+ 
+ ## Escalation Decision
+ 
+-Pause for package and actual network/device approval; do not claim runtime or production authority.
+-
+-## R2 Revision Plan
+-
+-The preceding design records R1. R2 retains the connected identity and
+-strict fixed transport. A source-revision-bound question request sends
+-the exact original and optional exact excerpt. A separately consented
+-feedback request binds exact source and saved Reflection revisions;
+-only original, question and saved answer are transmitted.
+-
+-Only the feature-gated atomic Gemini version-2 answered-pair operation
+-can create a canonical record without a uses_evidence edge. It retains
+-the exact derived_from_experience edge and answers_prompt lineage; the
+-normal Evidence gate remains in place for offline/desktop generation and
+-unqualified writes. No DDL, side store, or ADR amendment. Corrections use
+-the same compare-and-set writer. Feedback remains renderer session state.
+-
+-Validate payload and consent, asynchronous invalidation, key lifetime,
+-atomic rollback/retry/readback, response correction, and source
+-replacement/deletion with host fixtures. No APK or live request.
+-
+-## R3 UI source cleanup and integrated proposal
+-
+-Only renderer presentation and regression tests change now. Remove the focus
+-entry/preview field, do not send an optional focus from the connected screen,
+-and remove the connected legacy renderer branch rather than hiding it in a
+-collapsed control. Retain the offline renderer. Genuine earlier saved model
+-questions/answers remain readable without generation or adoption controls;
+-no artifact/SQLite cleanup. Question and feedback use distinct localized
+-origin labels; the current feedback still truthfully states session-only.
+-
+-Document one R3 implementation proposal for opt-in encrypted credential
+-retention, explicit reviewed local feedback save, and same-moment follow-up
+-with new preview/consent per request. Specify source revisions, provenance,
+-correction/deletion and upgrade continuity before implementing new storage.
+-Do not add a new schema or silently reuse Pattern or generic JSON sidecars.
+-
+-Tests: all three locales, original-only preview, no connected mock actions,
+-earlier Gemini readback, distinct origin labels, plus existing frontend/
+-Android contracts. Do not build, sign, install, send, or promote Git. Canonical
+-verification remains independently required; do not weaken its preflight.
+-
+-## R3 authorized continuity: exact feasibility findings
+-
+-Founder authorizes items 1,5,6 sources and host tests; no packaging. A native-only
+-Tauri mobile bridge will manage opt-in Android Keystore AES-GCM wrapping into
+-an AtomicFile under noBackupFilesDir. There is no renderer credential getter,
+-plaintext persistence, SQLite secret or APK key. Session-only default and
+-clear/forget write a durable disabled marker before destroying the wrapping
+-key, so cleanup failure cannot silently restore an old credential.
+-
+-Schema v5 artifact_heads restricts kinds to evidence/reflection/pattern/
+-recovery_turn/historical_question; roles and relationship types are similarly
+-closed. Pattern creation requires confirmed Evidence; the R2 source-only
+-question intentionally has none. Durable independent feedback and parent-
+-feedback-bound supplements cannot be represented without a typed extension.
+-Do not masquerade them as Evidence/Reflection or widen accepted Pattern rules.
+-Draft the exact next-schema/lifecycle ADR for separate Founder review as the
+-approved proposal requires. Keep angle results session-only and supplementation
+-unimplemented until that checkpoint. Credential work can proceed independently
+-without modifying SQLite, so no interim APK is required.
+-
+-Host: pure Java injected-backend crypto/lifecycle tests (not real Keystore),
+-Java compile of the Android bridge against pinned APIs, TypeScript/frontend
+-state tests, and focused native tests/static mobile registration. Actual Android
+-Keystore, secret update continuity and secure storage cannot be proven on host.
++目前沒有新增 Founder 產品設計決策或 ADR 接受需求，沿用 reviewer 結論；本計畫 pending，待獨立工程審閱與後續明確實作授權。
++
++精確停止條件：來源／工具／受保護 hashes／sequence 漂移，pending／preparing／receipt 或單 writer 衝突；v5 新回歸失敗；無法守同 connection／私有 capability／完整 checks；A DDL／trigger 與 core SQL 不相容；離線問答需額外未證抽取；未知 commit／journal／sidecar／lock 或 S3 失敗；需要真實資料、production／Android entry、新依賴／feature／工具鏈／CI／verifier 變更或新的上位決策。一律停相應路徑、保留原件與證據，提出具體缺口，不造旁路或擴大範圍。
++
++工程計畫仍 pending；停止於「正式工程計畫待審」，不實作。
+diff --git a/.ai/workflow/ENGINEERING_REPORT.md b/.ai/workflow/ENGINEERING_REPORT.md
+index 95a768c..34b7212 100644
+--- a/.ai/workflow/ENGINEERING_REPORT.md
++++ b/.ai/workflow/ENGINEERING_REPORT.md
+@@ -1,213 +1,106 @@
+ # Engineering Report
+ 
+-Status: human_decision_required
++Status: pending
+ 
+-- Sprint ID: android-pilot-byo-gemini-r1
++- Sprint ID: required
+ - Artifact schema: 1.0
+ - Authoring role: senior_product_engineer
+-- Repository HEAD implemented: 869a25e217cb1297bd0569964b2b69b56fe9650d
+-- Planning working-tree digest (before implementation): 8360c4d4dea5a26517c7d5f2c29eada69554932b7d3b6a6162c54de866af5576
+-- Created at: 2026-11-15 JST
+-- Updated at: 2026-11-15 JST
++- Repository HEAD implemented: required
++- Working-tree digest implemented: required
++- Created at: required
++- Updated at: required
++
++Allowed final status: `completed`, `completed_with_follow_up`,
++`human_decision_required`, or `failed`.
+ 
+ ## Implementation Summary
+ 
+-Option A, synthetic M3: separate Android identity, direct-v5 storage and
+-locale preference; same phone Reflection flow. Settings retains drafts.
+-The native provider bridge holds a user-pasted key in memory, and accepts
+-a single exact previewed adopted clue. Save uses the native result ticket
+-and atomically records the Gemini question and user answer without Gemini.
++Required.
++
++## Existing System Areas Inspected
++
++Required paths.
++
++## Files Added
++
++Required; use `none` if empty.
++
++## Files Modified
++
++Required; use `none` if empty.
++
++## Files Deleted
++
++Required; use `none` if empty.
++
++## Behavior Changed
++
++Required.
++
++## Data Model Impact
++
++Required.
++
++## Migration Impact
++
++Required.
++
++## Provenance Impact
++
++Required.
++
++## Historical Context Impact
+ 
+-## Files And Verification Boundaries
++Required.
+ 
+-- Renderer/nav/orchestration: \`src/android-m2c\`; mode: \`vite.config.ts\`.
+-- Native provider, identity and canonical save: \`src-tauri\`; Android-only
+-  manifest and Tauri overlays are not applied in the offline build path.
+-- Host contracts and documentation: \`scripts/android-m2c-contract.node-test.mjs\`,
+-  Android architecture 24 and runbook 15.
+-- ADR-0012 unchanged; scope authorized via ANDROID-M3-GEMINI-LOCAL-SAVE-R1 A.
++## Consent Impact
++
++Required.
++
++## Provider Transmission Impact
++
++Required.
++
++## Tests Added
++
++Required.
+ 
+ ## Tests Executed
+ 
+-565 frontend tests, 45 Android source contract tests, TypeScript and four
+-focused Rust host tests passed. Native tests used a staged source tree, a
+-locked Cargo graph and a synthetic temporary SQLite database. Atomic failure
+-injection, same-answer retry, divergent retry rejection, provenance and
+-stale clue rejection are covered. No provider call was made.
++Required command and result list.
+ 
+ ## Verification Results
+ 
+-Full canonical verifier stopped before tool execution: project-local pnpm
+-absent. Do not record full verification as passed. The narrowed evidence
+-does not establish Android runtime, device/keyboard behavior or model quality.
++Required; distinguish pass, fail, and skipped.
++
++## Manual Verification Required
++
++Required; never claim a pass without evidence.
++
++## Documentation Updates
++
++Required.
++
++## ADR Impact
++
++Required.
++
++## Deviations From Plan
++
++Required; use `none` when exact.
++
++## Known Limitations
++
++Required.
++
++## Remaining Risks
++
++Required.
+ 
+ ## Git State
+ 
+-Working worktree only, with pre-existing changes preserved. No stage, commit,
+-push, package, signing, install, or deployment.
++Required branch, HEAD, status, staged files, and upstream state if relevant.
+ 
+ ## Engineer Completion Status
+ 
+-Source and mock-host scope complete; packaging, Android merged manifest,
+-on-device settings/draft/playback, live Google test and practical question
+-quality are not yet validated. Stop for Founder package approval.
+-
+-## R2 Revision Implementation (after the 3100 checkpoint)
+-
+-- `src/android-m2c`: connected direct-to-question path with complete
+-  original, optional verbatim focus, confirmed local save and a single next
+-  action for feedback. Prior clues and demo stay in a secondary disclosure.
+-  Three languages and settings behavior are retained. Feedback is not saved.
+-- `src-tauri/src/android_pilot_model.rs`: distinct fixed-HTTPS payloads and
+-  separate consent; pre/post checks bind exact source and saved pair.
+-  Response validates shape and a literal grounding quote or admits insufficient
+-  material. This is not a guarantee of model judgment or quality.
+-- `schema_v5_{android_reflection,reflection_write}.rs`: verified atomic
+-  source-only R2 pair, ordinary source correction/delete and same-answer
+-  reconciliation without a duplicate write. No fabricated Evidence, DDL,
+-  desktop adapter, or offline policy change. ADRs unchanged.
+-- Book One architecture 24 and Runbook 15 now document the exact two
+-  transmissions and one Founder device review.
+-
+-### R2 Host Evidence
+-
+-TypeScript and 571 Vitest tests passed; 46 Android M1/M2-A/M2-B/M2-C
+-source contracts passed. The R2 focused Rust host run passed 7 tests on the
+-final native source (including rollback, provenance, correction, invalidation,
+-deletion, exact payload, stale pair rejection, and volatile key). Broader
+-Windows host runs during this revision passed 280 connected tests and
+-275 offline tests. No Android runtime or remote request was exercised.
+-
+-Canonical verify exited 1 at preflight because repository-local pnpm was
+-missing. The optional historical M0 checks were also inspected: three expect
+-the M0-only generated paths/identity/empty command surface rather than the
+-M2-C surface already present on the base. They are not in the canonical
+-verifier and were not changed. Do not mark repository verification passed.
+-
+-R2 remains working-tree only, based on
+-`26130b9106f9efe52496ca5de659879ddc85d3e8` in
+-`codex/android-pilot-arm64-r1`. No package, sign, install, live Gemini
+-request, commit, or push. Exact phone behavior and usefulness need one
+-Founder review with fictional data after separate approval.
+-
+-## R2 authorized standalone package
+-
+-Founder approved one connected R2 package on 2026-11-16 JST.
+-Verified unsigned delivery: `D:\Lin\Project\LifeOS-Zenfone-Model-Pilot-ARM64-R2-3101-20261116\LifeOS-Model-Pilot-3101-unsigned.apk`.
+-SHA-256 `6CA2D0A0099B10B94D24FD8D76249BCB6BDC204D85591CF6AAC7D46502C8F71D`.
+-The ARM64 package retains `com.lifeos.review.pilot.model` with versionCode
+-3101. Verified embedded R2 assets, 16 KiB ELF/ZIP alignment, unsigned and
+-non-debuggable status, and exact 3100 permission continuity. See the
+-standalone RESULT.md, retained rejected-artifact evidence, and generated
+-output reconciliation. No canonical-verifier PASS, signing, installation,
+-API use, or Git promotion is implied.
+-
+-## R3 UI cleanup and consolidated proposal (2026-11-18 JST)
+-
+-### Implementation and files
+-
+-- `src/android-m2c/PilotModelPanels.tsx`: remove optional excerpt entry,
+-  drop any obsolete input focus from the renderer-created preview; distinguish
+-  question versus feedback. Current feedback remains honestly session-only.
+-- `ReflectionJourney.tsx`, `pilotModelCopy.ts`: remove connected demo
+-  controls, retain offline behavior, keep earlier genuine Gemini pairs
+-  readable and independently user-authored responses distinct. No DB cleanup.
+-- `ReflectionJourney.test.tsx` and Android source contract: nine new locale
+-  regressions; synchronize only the authorized readback-renderer block pin.
+-  Mutation handler and native storage pins remain unchanged.
+-- Product proposal `docs/product/01_Android_Model_Pilot_R3_Proposal.md`,
+-  architecture 24 and runbook 15: record Founder observations and all seven
+-  requests, proposed consolidated key/feedback/follow-up boundary, and the
+-  deferred time-range cross-moment idea routed through ADR-0010.
+-- .ai review/plan/report and journal: preserve the R2 decisions and failed
+-  canonical evidence; bounded R3 revision, no machine-state Android PASS.
+-  The scoped manual-registration command only supports Windows/mock/current-user;
+-  it was not repurposed to claim independent Android acceptance.
+-
+-### Host checks
+-
+-TypeScript, all 580 Vitest tests and 47 Android M1/M2-A/M2-B/M2-C source
+-contracts passed. Focused presentation/controller tests: 94 passed.
+-All 107 tracked native inputs match the frozen 3101 input manifest.
+-Git whitespace check passed. No native, schema, manifest or credential
+-implementation was changed by this UI-only follow-up.
+-
+-Canonical verification again stopped with exit 1: project-local pnpm
+-missing. Full verification and theory-completion were not marked passed.
+-Installed 3101 does not contain these new UI changes; no new package,
+-signing, install, live provider call, staging, commit or push occurred.
+-
+-### Deferred implementation and stop
+-
+-Remembered key, durable reviewed feedback and same-moment supplements are
+-one proposed next implementation, not three intermediate APKs. Founder
+-decision required for expanded secret retention, canonical durable-feedback
+-lifecycle/upgrade, and disclosed per-turn provider input. No automatic
+-persistence, broad history, background Pattern analysis or accepted ADR
+-status change. The cross-moment idea is record-only for later discussion.
+-
+-## Authorized R3 continuity work: partial completion and concrete schema gate
+-
+-### Completed: item 1 source and host tests
+-
+-Connected-only native Java vault and Rust bridge implement opt-in remembered
+-key with Android Keystore AES-GCM, app-private no-backup AtomicFile, session-
+-only replacement and explicit forget. No renderer getter, secret preference,
+-SQLite credential or plaintext fallback. Failures are bounded; disabled state
+-is written before wrapping-key destruction. Credential commands wait for
+-mobile-plugin work from a blocking worker rather than the WebView/UI thread.
+-
+-Settings has the three-language opt-in, success/error states, metadata-only
+-status restore, no password refill and clearing even an unreadable credential.
+-App startup restores readiness without a stale startup reply overriding a
+-later key change. Existing question/answer and session-only feedback behavior
+-are retained. The standalone source-staging guard rejects missing, linked or
+-stale native Java files before a future connected build can proceed.
+-
+-Files: AndroidM2CApp/settings/model copy and IPC, native model/lib/build,
+-new android_pilot_credentials.rs, android-pilot-online/java and README,
+-build_support/pilot_credentials_inputs.rs, Java host test and host runner.
+-Only exact feature-gated vault registration is exempted from old source
+-contracts; no general plugin exemption or schema verification relaxation.
+-
+-### Not completed: items 5 and 6
+-
+-Actual v5 constraints cannot represent independent retained feedback and
+-parent-feedback-bound supplements. Pattern requires confirmed Evidence;
+-the R2 question intentionally has none. Reflection is not arbitrary
+-conversation content. Fixed schema/version and dependency/provenance contracts
+-forbid appending improvised records while claiming exact v5. No fake Evidence,
+-answer overload, sidecar persistence, DB migration or accepted ADR amendment.
+-
+-Proposed ADR-0013 describes isolated Model Pilot v6, normalized typed model
+-turns/provenance/dependencies/events, precise original/answer/turn revision
+-binding, explicit reviewed save, transitive invalidation/deletion and owned
+-upgrade/rollback constraints. It is Proposed, not accepted. Product proposal,
+-architecture 24 and runbook 15 reflect authorization and this actual partial
+-status. The broader R3 goal is NOT complete; no key-only APK is requested.
+-
+-### Checks and evidence
+-
+-- TypeScript passed; all 587 frontend tests and 50 Android contracts passed.
+-- Java injected-backend lifecycle: 26 checks; Android adapter API compilation
+-  and the repo-owned explicit-input host runner passed.
+-- Focused native model/staging host tests: 8 passed; offline identity: 1 passed.
+-- All baseline schema/journal-writer inputs still match the frozen 3101 input.
+-- Canonical verify again exits 1 at missing local pnpm. No full PASS; no
+-  theory/completion transition. Earlier failed run evidence is preserved.
+-- First javac command failed the host's default encoding; explicit UTF-8 is
+-  now required. First all-frontend run found the old session-IPC expectation
+-  missing the new explicit false argument; synchronized that expectation and
+-  added opt-in and restore/error regressions without weakening checks.
+-- Standalone evidence: `D:\Lin\Project\LifeOS-R3-Credentials-Host-20261118\RESULT.md`;
+-  source-inputs-final.json SHA-256
+-  `188A0A65691BBC50498E84D59CCB2F2BFFC778C0CA1AC1AAF06A4EE352DA3A4D`.
+-
+-### Actual limits and Git state
+-
+-No real Android Keystore, mobile plugin runtime, secret, actual provider,
+-APK build/sign/install, device action, commit or push. Work remains in the
+-existing dirty worktree with an empty index; protected original/036 untouched.
+-Host results do not prove phone crypto storage, update continuity or the
+-new persistence/follow-up journey. Stop for the exact schema/upgrade decision;
+-do not ask Founder to repeat the already approved user-flow decisions.
++Required; must match the top-level Status.
+diff --git a/.ai/workflow/EVENTS.jsonl b/.ai/workflow/EVENTS.jsonl
+index 8cc2eba..242ee50 100644
+--- a/.ai/workflow/EVENTS.jsonl
++++ b/.ai/workflow/EVENTS.jsonl
+@@ -1,56 +1,5 @@
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0001","idempotency_key":"750ec6e4-1e0e-4b79-9c7e-45fdc6ddc01a","sprint_id":"android-pilot-byo-gemini-r1","sequence":1,"previous_event_hash":null,"event_type":"transition","from_status":"idle","to_status":"intake","role":"orchestrator","occurred_at":"2026-11-14T17:26:26.627Z","reason":"Founder mission started","decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"ac4029e060d2349c1433b1eddd81abf3e1b21b3d6747bd5ebc29f48f5592aff4","event_hash":"7472d7538a486b2404f7f3cfeaf9af4b20371393140b4187d0e64c262f3113ad"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0002","idempotency_key":"b0cf60af-d5d0-4327-82ed-aef4b03f9543","sprint_id":"android-pilot-byo-gemini-r1","sequence":2,"previous_event_hash":"7472d7538a486b2404f7f3cfeaf9af4b20371393140b4187d0e64c262f3113ad","event_type":"artifact_recorded","from_status":"intake","to_status":"intake","role":"orchestrator","occurred_at":"2026-11-14T17:26:27.188Z","reason":"current_mission recorded as ready","decision_ids":[],"decision_reference":null,"artifact_key":"current_mission","artifact_status":"ready","verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"ac4029e060d2349c1433b1eddd81abf3e1b21b3d6747bd5ebc29f48f5592aff4","event_hash":"92e27c19467203a772d9b28ed6341ad7a6ea8cfe6420287f209894f76dff4f1c"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0003","idempotency_key":"0b44e257-0ab5-4b8f-8d51-4ceff0429616","sprint_id":"android-pilot-byo-gemini-r1","sequence":3,"previous_event_hash":"92e27c19467203a772d9b28ed6341ad7a6ea8cfe6420287f209894f76dff4f1c","event_type":"transition","from_status":"intake","to_status":"product_review","role":"chief_product_theorist","occurred_at":"2026-11-14T17:26:27.691Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"ac4029e060d2349c1433b1eddd81abf3e1b21b3d6747bd5ebc29f48f5592aff4","event_hash":"af65ee38864f61ecc6a48054f1045f482c8093651fa56ed8551b4bd97ee0c011"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0004","idempotency_key":"b32959a5-52ca-458e-a1a7-00b43174e9d6","sprint_id":"android-pilot-byo-gemini-r1","sequence":4,"previous_event_hash":"af65ee38864f61ecc6a48054f1045f482c8093651fa56ed8551b4bd97ee0c011","event_type":"artifact_recorded","from_status":"product_review","to_status":"product_review","role":"chief_product_theorist","occurred_at":"2026-11-14T17:26:28.013Z","reason":"product_review recorded as approved_with_conditions","decision_ids":[],"decision_reference":null,"artifact_key":"product_review","artifact_status":"approved_with_conditions","verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"ac4029e060d2349c1433b1eddd81abf3e1b21b3d6747bd5ebc29f48f5592aff4","event_hash":"65847aed6131a7821e26e05de502b191ed9b94306df4e33844db6484bbf5c282"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0005","idempotency_key":"626979ab-00d3-44ee-bb03-72b05289e0cc","sprint_id":"android-pilot-byo-gemini-r1","sequence":5,"previous_event_hash":"65847aed6131a7821e26e05de502b191ed9b94306df4e33844db6484bbf5c282","event_type":"transition","from_status":"product_review","to_status":"engineering_planning","role":"senior_product_engineer","occurred_at":"2026-11-14T17:26:28.808Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"ac4029e060d2349c1433b1eddd81abf3e1b21b3d6747bd5ebc29f48f5592aff4","event_hash":"c3744230b6095d133296009401bdf7902ee78a8650851558cd6cba4020d49315"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0006","idempotency_key":"57fbb91f-d086-4dc5-8c0f-f60d07ac2f5b","sprint_id":"android-pilot-byo-gemini-r1","sequence":6,"previous_event_hash":"c3744230b6095d133296009401bdf7902ee78a8650851558cd6cba4020d49315","event_type":"artifact_recorded","from_status":"engineering_planning","to_status":"engineering_planning","role":"senior_product_engineer","occurred_at":"2026-11-14T17:26:29.352Z","reason":"engineering_plan recorded as approved","decision_ids":[],"decision_reference":null,"artifact_key":"engineering_plan","artifact_status":"approved","verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"ac4029e060d2349c1433b1eddd81abf3e1b21b3d6747bd5ebc29f48f5592aff4","event_hash":"98604f7cd4689e60ad21822ab8b65904a26da4a366e27bfb2a66934e791b2ab6"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0007","idempotency_key":"b1323f5e-97af-48c3-95bc-bcb8dd893f59","sprint_id":"android-pilot-byo-gemini-r1","sequence":7,"previous_event_hash":"98604f7cd4689e60ad21822ab8b65904a26da4a366e27bfb2a66934e791b2ab6","event_type":"transition","from_status":"engineering_planning","to_status":"implementation","role":"senior_product_engineer","occurred_at":"2026-11-14T17:26:30.418Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"ac4029e060d2349c1433b1eddd81abf3e1b21b3d6747bd5ebc29f48f5592aff4","event_hash":"f2b9142ecc083bf17cd8e1423fc423a58d5610197611b813e0161ed32f926e2d"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0008","idempotency_key":"61cffa9a-836d-4d66-b569-b6b262e62910","sprint_id":"android-pilot-byo-gemini-r1","sequence":8,"previous_event_hash":"f2b9142ecc083bf17cd8e1423fc423a58d5610197611b813e0161ed32f926e2d","event_type":"artifact_recorded","from_status":"implementation","to_status":"implementation","role":"orchestrator","occurred_at":"2026-11-14T17:32:09.722Z","reason":"decision_required recorded as open","decision_ids":[],"decision_reference":null,"artifact_key":"decision_required","artifact_status":"open","verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"8360c4d4dea5a26517c7d5f2c29eada69554932b7d3b6a6162c54de866af5576","event_hash":"9a7baeca6bbc80391e88d697d0077899df49ad3b30f337ca9043e38fac027fe0"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0009","idempotency_key":"e30dcbec-132b-4a6c-bdba-9876cc74fd43","sprint_id":"android-pilot-byo-gemini-r1","sequence":9,"previous_event_hash":"9a7baeca6bbc80391e88d697d0077899df49ad3b30f337ca9043e38fac027fe0","event_type":"transition","from_status":"implementation","to_status":"human_decision_required","role":"orchestrator","occurred_at":"2026-11-14T17:32:10.223Z","reason":"Founder requested durable Gemini question and answer; decide M3 provenance boundary and offline store compatibility before implementation.","decision_ids":["ANDROID-M3-GEMINI-LOCAL-SAVE-R1"],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"8360c4d4dea5a26517c7d5f2c29eada69554932b7d3b6a6162c54de866af5576","event_hash":"9bbe3b896fa2223ceb0ecec48698bbb011f64e24814683cb0b3f5d41a2ddf863"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0010","idempotency_key":"d44d08f7-26d8-45d0-b7ac-fb89221d6c8a","sprint_id":"android-pilot-byo-gemini-r1","sequence":10,"previous_event_hash":"9bbe3b896fa2223ceb0ecec48698bbb011f64e24814683cb0b3f5d41a2ddf863","event_type":"decision_resolved","from_status":"human_decision_required","to_status":"human_decision_required","role":"orchestrator","occurred_at":"2026-11-14T17:35:01.140Z","reason":"Founder decision recorded","decision_ids":["ANDROID-M3-GEMINI-LOCAL-SAVE-R1"],"decision_reference":"direct-founder-chat:ANDROID-M3-GEMINI-LOCAL-SAVE-R1","artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"8360c4d4dea5a26517c7d5f2c29eada69554932b7d3b6a6162c54de866af5576","event_hash":"e31769a881afcf46d9e204dd1b6bda3039873b29bc8cc495033178e35119dde4"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0011","idempotency_key":"b7691de2-c8a5-44e1-a497-29b1518a1127","sprint_id":"android-pilot-byo-gemini-r1","sequence":11,"previous_event_hash":"e31769a881afcf46d9e204dd1b6bda3039873b29bc8cc495033178e35119dde4","event_type":"transition","from_status":"human_decision_required","to_status":"engineering_planning","role":"senior_product_engineer","occurred_at":"2026-11-14T17:35:01.746Z","reason":null,"decision_ids":[],"decision_reference":"direct-founder-chat:ANDROID-M3-GEMINI-LOCAL-SAVE-R1","artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"8360c4d4dea5a26517c7d5f2c29eada69554932b7d3b6a6162c54de866af5576","event_hash":"3e282a4697f3a3ea523be3b40131e1dedace59e020dbb7f24dffec38a1e6d6dd"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0012","idempotency_key":"90ae0640-0534-4eed-a544-f2e79a1bc1ce","sprint_id":"android-pilot-byo-gemini-r1","sequence":12,"previous_event_hash":"3e282a4697f3a3ea523be3b40131e1dedace59e020dbb7f24dffec38a1e6d6dd","event_type":"artifact_recorded","from_status":"engineering_planning","to_status":"engineering_planning","role":"senior_product_engineer","occurred_at":"2026-11-14T17:35:02.166Z","reason":"engineering_plan recorded as approved","decision_ids":[],"decision_reference":null,"artifact_key":"engineering_plan","artifact_status":"approved","verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"8360c4d4dea5a26517c7d5f2c29eada69554932b7d3b6a6162c54de866af5576","event_hash":"46512c80d1d096ce76a3617e3b298292a38b35c5875bb70a02a1b206eab412f9"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0013","idempotency_key":"6e6dcc11-8b71-49a2-a366-ebd79fde65e8","sprint_id":"android-pilot-byo-gemini-r1","sequence":13,"previous_event_hash":"46512c80d1d096ce76a3617e3b298292a38b35c5875bb70a02a1b206eab412f9","event_type":"transition","from_status":"engineering_planning","to_status":"implementation","role":"senior_product_engineer","occurred_at":"2026-11-14T17:35:02.825Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"8360c4d4dea5a26517c7d5f2c29eada69554932b7d3b6a6162c54de866af5576","event_hash":"7bb9cf398f6dac05b9e27431017c31b2bc9ad93b21bc8af3bbd44b09eb47b0f7"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0014","idempotency_key":"899592cb-1c91-42c6-af26-02a1d5fd25bc","sprint_id":"android-pilot-byo-gemini-r1","sequence":14,"previous_event_hash":"7bb9cf398f6dac05b9e27431017c31b2bc9ad93b21bc8af3bbd44b09eb47b0f7","event_type":"artifact_recorded","from_status":"implementation","to_status":"implementation","role":"senior_product_engineer","occurred_at":"2026-11-14T17:53:12.718Z","reason":"engineering_report recorded as completed_with_follow_up","decision_ids":[],"decision_reference":null,"artifact_key":"engineering_report","artifact_status":"completed_with_follow_up","verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"5223dd4796127d5ddb36dd7c3d6f191917337901550bc216b21b8d1826e361e0","event_hash":"60e679e5819ac708c34ddff51aeec472e3a0232da797b705f5a9918fc9ad5d23"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0015","idempotency_key":"e5e1d4f5-d4ea-4533-813d-1b253707ec9c","sprint_id":"android-pilot-byo-gemini-r1","sequence":15,"previous_event_hash":"60e679e5819ac708c34ddff51aeec472e3a0232da797b705f5a9918fc9ad5d23","event_type":"transition","from_status":"implementation","to_status":"validation","role":"orchestrator","occurred_at":"2026-11-14T17:53:13.217Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"5223dd4796127d5ddb36dd7c3d6f191917337901550bc216b21b8d1826e361e0","event_hash":"ab43f29ee2632524cc048fc0c315e6a983f980cc67c84e7407e7c2d529257264"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0016","idempotency_key":"01c1e395-4b80-4c22-957e-053557d6b204","sprint_id":"android-pilot-byo-gemini-r1","sequence":16,"previous_event_hash":"ab43f29ee2632524cc048fc0c315e6a983f980cc67c84e7407e7c2d529257264","event_type":"verification_recorded","from_status":"validation","to_status":"validation","role":"orchestrator","occurred_at":"2026-11-14T17:53:13.792Z","reason":"Canonical verification result recorded","decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":"failed","repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"5223dd4796127d5ddb36dd7c3d6f191917337901550bc216b21b8d1826e361e0","event_hash":"c7247845f3e6aaa535f4531d808e3537820ff958f7da38205199175ecb36cd52"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0017","idempotency_key":"d03258dc-80e0-4e0c-9adc-67dd15fe10f9","sprint_id":"android-pilot-byo-gemini-r1","sequence":17,"previous_event_hash":"c7247845f3e6aaa535f4531d808e3537820ff958f7da38205199175ecb36cd52","event_type":"artifact_recorded","from_status":"validation","to_status":"validation","role":"senior_product_engineer","occurred_at":"2026-11-14T17:53:55.269Z","reason":"engineering_report recorded as completed_with_follow_up","decision_ids":[],"decision_reference":null,"artifact_key":"engineering_report","artifact_status":"completed_with_follow_up","verification_status":null,"repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"b54912ff45f6e1a87339a154bcac8aff0ac25107446e22ee32ff51914d631379","event_hash":"e79d3d417bc7fac86f6d5cd142589297e276f39eb1b79dd07c4288ce1bfde81f"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0018","idempotency_key":"584cf8b6-1402-4151-a21a-0b4f27747ea4","sprint_id":"android-pilot-byo-gemini-r1","sequence":18,"previous_event_hash":"e79d3d417bc7fac86f6d5cd142589297e276f39eb1b79dd07c4288ce1bfde81f","event_type":"verification_recorded","from_status":"validation","to_status":"validation","role":"orchestrator","occurred_at":"2026-11-14T17:53:55.995Z","reason":"Canonical verification result recorded","decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":"failed","repository_head":"869a25e217cb1297bd0569964b2b69b56fe9650d","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"b54912ff45f6e1a87339a154bcac8aff0ac25107446e22ee32ff51914d631379","event_hash":"3bc3dfc102b7500630a12af868474e18920f35a49be4fbba86f21c821f31725a"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0019","idempotency_key":"f1be8dae-7076-4ae8-adb7-7496dc91f259","sprint_id":"android-pilot-byo-gemini-r1","sequence":19,"previous_event_hash":"3bc3dfc102b7500630a12af868474e18920f35a49be4fbba86f21c821f31725a","event_type":"transition","from_status":"validation","to_status":"revision_required","role":"orchestrator","occurred_at":"2026-11-15T11:47:38.582Z","reason":"Founder observed that 3100 made demonstration clues a prerequisite, allowed an unrelated edited clue to replace the current source, and stopped after saving a response. Product and engineering to deliver the approved R2 main path; preserve the previous verification failure.","decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"f2f8a722e7193b9fa021c0f33802901efb9fc24a3de19278f3774fab53e2f308","event_hash":"028c782258674de2555643beb93158ded046d17a55a114384cd48ce014f66c68"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0020","idempotency_key":"c2963d27-6ec1-413d-8403-8164bae2d580","sprint_id":"android-pilot-byo-gemini-r1","sequence":20,"previous_event_hash":"028c782258674de2555643beb93158ded046d17a55a114384cd48ce014f66c68","event_type":"transition","from_status":"revision_required","to_status":"product_review","role":"chief_product_theorist","occurred_at":"2026-11-15T11:48:09.166Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"f2f8a722e7193b9fa021c0f33802901efb9fc24a3de19278f3774fab53e2f308","event_hash":"5367082c8882ca05c22a4c92b414c6a7044342ce098f26f4615604d3190bdf38"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0021","idempotency_key":"0d43e9e5-c3c9-4a18-8009-3dc9c65818ac","sprint_id":"android-pilot-byo-gemini-r1","sequence":21,"previous_event_hash":"5367082c8882ca05c22a4c92b414c6a7044342ce098f26f4615604d3190bdf38","event_type":"artifact_recorded","from_status":"product_review","to_status":"product_review","role":"chief_product_theorist","occurred_at":"2026-11-15T11:48:10.447Z","reason":"product_review recorded as approved_with_conditions","decision_ids":[],"decision_reference":null,"artifact_key":"product_review","artifact_status":"approved_with_conditions","verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"f2f8a722e7193b9fa021c0f33802901efb9fc24a3de19278f3774fab53e2f308","event_hash":"b49272b87c53d14c05626c662aaedf2ad10496334d4960086ce8923d2cdcb001"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0022","idempotency_key":"4150985f-0b05-438f-858c-5d62608e397a","sprint_id":"android-pilot-byo-gemini-r1","sequence":22,"previous_event_hash":"b49272b87c53d14c05626c662aaedf2ad10496334d4960086ce8923d2cdcb001","event_type":"transition","from_status":"product_review","to_status":"engineering_planning","role":"senior_product_engineer","occurred_at":"2026-11-15T11:48:12.525Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"f2f8a722e7193b9fa021c0f33802901efb9fc24a3de19278f3774fab53e2f308","event_hash":"1cda8348aef964d6545cf88fb22fb4f22eadc998b11e1b76a29223909b739f93"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0023","idempotency_key":"5a9a23ee-d6e3-44d8-bf1d-96068e67adfe","sprint_id":"android-pilot-byo-gemini-r1","sequence":23,"previous_event_hash":"1cda8348aef964d6545cf88fb22fb4f22eadc998b11e1b76a29223909b739f93","event_type":"artifact_recorded","from_status":"engineering_planning","to_status":"engineering_planning","role":"senior_product_engineer","occurred_at":"2026-11-15T11:48:13.608Z","reason":"engineering_plan recorded as approved","decision_ids":[],"decision_reference":null,"artifact_key":"engineering_plan","artifact_status":"approved","verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"f2f8a722e7193b9fa021c0f33802901efb9fc24a3de19278f3774fab53e2f308","event_hash":"cd22bc5c2158d4e4bdddb88778153e3a3dd9b93a24a6a138a6dfd9396ea48d02"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0024","idempotency_key":"fc3a0c42-619e-4343-8738-02f144d4b11b","sprint_id":"android-pilot-byo-gemini-r1","sequence":24,"previous_event_hash":"cd22bc5c2158d4e4bdddb88778153e3a3dd9b93a24a6a138a6dfd9396ea48d02","event_type":"transition","from_status":"engineering_planning","to_status":"implementation","role":"senior_product_engineer","occurred_at":"2026-11-15T11:48:15.548Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"f2f8a722e7193b9fa021c0f33802901efb9fc24a3de19278f3774fab53e2f308","event_hash":"c077a7ee4795ef1547b45b3e5586a7bc761a44a98f6533c9d15a999e26a51fcc"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0025","idempotency_key":"70036129-6d07-47f0-bf59-5ee123efa51e","sprint_id":"android-pilot-byo-gemini-r1","sequence":25,"previous_event_hash":"c077a7ee4795ef1547b45b3e5586a7bc761a44a98f6533c9d15a999e26a51fcc","event_type":"artifact_recorded","from_status":"implementation","to_status":"implementation","role":"senior_product_engineer","occurred_at":"2026-11-15T11:55:17.270Z","reason":"engineering_report recorded as completed_with_follow_up","decision_ids":[],"decision_reference":null,"artifact_key":"engineering_report","artifact_status":"completed_with_follow_up","verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"f8009eb7513d233ee21e69ab854213c02d8e1da57f987a6e732cfbe545306651"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0026","idempotency_key":"ce2a45eb-b99b-410d-9065-4d86af5c8eb2","sprint_id":"android-pilot-byo-gemini-r1","sequence":26,"previous_event_hash":"f8009eb7513d233ee21e69ab854213c02d8e1da57f987a6e732cfbe545306651","event_type":"transition","from_status":"implementation","to_status":"validation","role":"orchestrator","occurred_at":"2026-11-15T11:55:17.936Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"fad582022d0b0ef6cf58d49351039e939b218902d81caebc3a30eea1fcb87599"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0027","idempotency_key":"34ba07f2-9ce6-44d8-a17c-78ccf051b67c","sprint_id":"android-pilot-byo-gemini-r1","sequence":27,"previous_event_hash":"fad582022d0b0ef6cf58d49351039e939b218902d81caebc3a30eea1fcb87599","event_type":"artifact_recorded","from_status":"validation","to_status":"validation","role":"orchestrator","occurred_at":"2026-11-15T11:55:47.657Z","reason":"decision_required recorded as open","decision_ids":[],"decision_reference":null,"artifact_key":"decision_required","artifact_status":"open","verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"e3475baea6ca7f20a487ca36d1dfeca71a6ae90baabd0821017a975592d8b032"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0028","idempotency_key":"74cf7704-229e-4e2f-9747-12529d3b69cd","sprint_id":"android-pilot-byo-gemini-r1","sequence":28,"previous_event_hash":"e3475baea6ca7f20a487ca36d1dfeca71a6ae90baabd0821017a975592d8b032","event_type":"verification_recorded","from_status":"validation","to_status":"validation","role":"orchestrator","occurred_at":"2026-11-15T11:55:48.908Z","reason":"Canonical verification result recorded","decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":"failed","repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"707b7a5e8f024274271585bd415612cec7fa23142d4781b7b3caa70544880ef2"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0029","idempotency_key":"d7e67208-ba01-4a22-9e85-910b941dd261","sprint_id":"android-pilot-byo-gemini-r1","sequence":29,"previous_event_hash":"707b7a5e8f024274271585bd415612cec7fa23142d4781b7b3caa70544880ef2","event_type":"transition","from_status":"validation","to_status":"human_decision_required","role":"orchestrator","occurred_at":"2026-11-15T11:55:49.336Z","reason":"R2 source and bounded host tests completed. Canonical verifier blocked by missing repository-local pnpm; no R2 package authorized.","decision_ids":["ANDROID-M3-GEMINI-R2-PACKAGE"],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"01a6095894bdba2b199e31c115c2a9e3123dae8516e02c742a7560a5ee49fb42"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0030","idempotency_key":"55f6d20a-6bbd-40bc-92f8-805af989a996","sprint_id":"android-pilot-byo-gemini-r1","sequence":30,"previous_event_hash":"01a6095894bdba2b199e31c115c2a9e3123dae8516e02c742a7560a5ee49fb42","event_type":"decision_resolved","from_status":"human_decision_required","to_status":"human_decision_required","role":"orchestrator","occurred_at":"2026-11-15T15:52:03.896Z","reason":"Founder decision recorded","decision_ids":["ANDROID-M3-GEMINI-R2-PACKAGE"],"decision_reference":"direct-founder-chat:ANDROID-M3-GEMINI-R2-PACKAGE","artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"d1989ca9c7e8f1366ae95154e8025131c2745e98ebce79b1a2fe11b2d976c771"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0031","idempotency_key":"3821f6a6-4501-406e-ad6a-42ccc9bf9414","sprint_id":"android-pilot-byo-gemini-r1","sequence":31,"previous_event_hash":"d1989ca9c7e8f1366ae95154e8025131c2745e98ebce79b1a2fe11b2d976c771","event_type":"transition","from_status":"human_decision_required","to_status":"validation","role":"orchestrator","occurred_at":"2026-11-15T15:52:04.277Z","reason":"Prepare one standalone R2 APK; retain failed full repository verification and all other gates.","decision_ids":[],"decision_reference":"direct-founder-chat:ANDROID-M3-GEMINI-R2-PACKAGE","artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"c71e2833cc6c0e42d7a26d71911e3b1f87cb698a787015e8c87e43556751db5d"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0032","idempotency_key":"daf70aab-1ea7-477e-9908-f1c141eea692","sprint_id":"android-pilot-byo-gemini-r1","sequence":32,"previous_event_hash":"c71e2833cc6c0e42d7a26d71911e3b1f87cb698a787015e8c87e43556751db5d","event_type":"artifact_recorded","from_status":"validation","to_status":"validation","role":"senior_product_engineer","occurred_at":"2026-11-15T16:15:31.100Z","reason":"engineering_report recorded as completed_with_follow_up","decision_ids":[],"decision_reference":null,"artifact_key":"engineering_report","artifact_status":"completed_with_follow_up","verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"954722f9ec4ca4fff4877c913a7f1ca58618428f59e6e1268dbb9bba28a0aeea"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0033","idempotency_key":"ce2b585c-9d65-441a-9d05-b9fa692f63ae","sprint_id":"android-pilot-byo-gemini-r1","sequence":33,"previous_event_hash":"954722f9ec4ca4fff4877c913a7f1ca58618428f59e6e1268dbb9bba28a0aeea","event_type":"artifact_recorded","from_status":"validation","to_status":"validation","role":"orchestrator","occurred_at":"2026-11-15T16:15:31.362Z","reason":"decision_required recorded as open","decision_ids":[],"decision_reference":null,"artifact_key":"decision_required","artifact_status":"open","verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"c62d6157a938d30bacbcc3502d29b46a182712e6ca7d861a2b19307aa0bd4730"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0034","idempotency_key":"8fc39c9b-8b63-4232-a94b-41999d835202","sprint_id":"android-pilot-byo-gemini-r1","sequence":34,"previous_event_hash":"c62d6157a938d30bacbcc3502d29b46a182712e6ca7d861a2b19307aa0bd4730","event_type":"transition","from_status":"validation","to_status":"human_decision_required","role":"orchestrator","occurred_at":"2026-11-15T16:15:31.803Z","reason":"One verified unsigned ARM64 candidate delivered; signing and all phone actions require separate Founder approval.","decision_ids":["ANDROID-M3-GEMINI-R2-SIGN"],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"2fae785400f07972420d72b591bea1fc7c97e9c42ec42e96400b29b3c208f060"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0035","idempotency_key":"aaa65dba-3c0a-41b5-a5e9-9711de606a9f","sprint_id":"android-pilot-byo-gemini-r1","sequence":35,"previous_event_hash":"2fae785400f07972420d72b591bea1fc7c97e9c42ec42e96400b29b3c208f060","event_type":"decision_resolved","from_status":"human_decision_required","to_status":"human_decision_required","role":"orchestrator","occurred_at":"2026-11-17T16:20:48.916Z","reason":"Founder decision recorded","decision_ids":["ANDROID-M3-GEMINI-R2-SIGN"],"decision_reference":"direct-founder-chat:ANDROID-M3-GEMINI-R2-SIGN","artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"3f2f26740a3fdcd27f69ea14add17ea78cbd839aa15c9a042e88a1f7e6de3c4f"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0036","idempotency_key":"5f916c37-bf02-4956-8310-33abacb6f103","sprint_id":"android-pilot-byo-gemini-r1","sequence":36,"previous_event_hash":"3f2f26740a3fdcd27f69ea14add17ea78cbd839aa15c9a042e88a1f7e6de3c4f","event_type":"transition","from_status":"human_decision_required","to_status":"validation","role":"orchestrator","occurred_at":"2026-11-17T16:55:07.642Z","reason":"3101 was signed locally, statically reverified, installed by Founder, and reviewed on Zenfone 10. Preserve the original signing-only scope; phone observations are direct Founder reports, not automated evidence.","decision_ids":[],"decision_reference":"direct-founder-chat:ANDROID-M3-GEMINI-R2-SIGN","artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"4c490f7964f7cec80372a65d37f24a2f2fdcfc80babbc4de33eda180453a9e5e"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0037","idempotency_key":"3c7d94d9-558a-45d6-9b4c-55da1824b013","sprint_id":"android-pilot-byo-gemini-r1","sequence":37,"previous_event_hash":"4c490f7964f7cec80372a65d37f24a2f2fdcfc80babbc4de33eda180453a9e5e","event_type":"transition","from_status":"validation","to_status":"revision_required","role":"orchestrator","occurred_at":"2026-11-17T16:55:08.257Z","reason":"Founder requests removal of optional focus and demo actions, distinct model labels, plus an integrated proposal for remembered key, durable feedback and same-moment follow-up; cross-moment summary is record-only for later discussion.","decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"a3a4ca40aed469ccf19a4ef8823f439208fa4ca34e5e385fad9aa71670174fc3"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0038","idempotency_key":"191a9c01-37af-4a05-b59e-7caa5fb9a7d6","sprint_id":"android-pilot-byo-gemini-r1","sequence":38,"previous_event_hash":"a3a4ca40aed469ccf19a4ef8823f439208fa4ca34e5e385fad9aa71670174fc3","event_type":"transition","from_status":"revision_required","to_status":"product_review","role":"chief_product_theorist","occurred_at":"2026-11-17T16:55:08.928Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"7d24e6d9c64b3665f72147a26718813214d1fd71806a507e9137cfa7ff64bf58"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0039","idempotency_key":"e907073f-4bd3-4268-9727-ac0af2f7939e","sprint_id":"android-pilot-byo-gemini-r1","sequence":39,"previous_event_hash":"7d24e6d9c64b3665f72147a26718813214d1fd71806a507e9137cfa7ff64bf58","event_type":"artifact_recorded","from_status":"product_review","to_status":"product_review","role":"chief_product_theorist","occurred_at":"2026-11-17T16:55:09.436Z","reason":"product_review recorded as approved_with_conditions","decision_ids":[],"decision_reference":null,"artifact_key":"product_review","artifact_status":"approved_with_conditions","verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"85bce014d67a90657f2ec7b644273b20f6f1c7da7cf4894f362d6ee5f267303d"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0040","idempotency_key":"d7237888-0491-4a5f-9ee4-8fa68f475e1c","sprint_id":"android-pilot-byo-gemini-r1","sequence":40,"previous_event_hash":"85bce014d67a90657f2ec7b644273b20f6f1c7da7cf4894f362d6ee5f267303d","event_type":"transition","from_status":"product_review","to_status":"engineering_planning","role":"senior_product_engineer","occurred_at":"2026-11-17T16:55:10.318Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"6e246060f6940ff561b5ac820f01304831655ef57d9c7be802a3f3e4da740656"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0041","idempotency_key":"79b5222c-f1ea-4d01-9d5a-567c26e04f9a","sprint_id":"android-pilot-byo-gemini-r1","sequence":41,"previous_event_hash":"6e246060f6940ff561b5ac820f01304831655ef57d9c7be802a3f3e4da740656","event_type":"artifact_recorded","from_status":"engineering_planning","to_status":"engineering_planning","role":"senior_product_engineer","occurred_at":"2026-11-17T16:55:10.903Z","reason":"engineering_plan recorded as approved","decision_ids":[],"decision_reference":null,"artifact_key":"engineering_plan","artifact_status":"approved","verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"d0c1c1b07bcd1c7df3198c6d7e179d51026f71bd895aefe0a8f72b32c9ae1250"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0042","idempotency_key":"a3c73e1c-2269-4aec-beda-42bf1ec6680c","sprint_id":"android-pilot-byo-gemini-r1","sequence":42,"previous_event_hash":"d0c1c1b07bcd1c7df3198c6d7e179d51026f71bd895aefe0a8f72b32c9ae1250","event_type":"transition","from_status":"engineering_planning","to_status":"implementation","role":"senior_product_engineer","occurred_at":"2026-11-17T16:55:11.966Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"2601d621ab7602addd3d41005f68a7a7d1526797f433229b279ed14fb084f92d","event_hash":"9d6f7923aeca88abb5b1cfa95def5ed41e022db155249449bcf98ae8392a9982"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0043","idempotency_key":"66596736-1f6d-4470-b571-ac4cf8d3c058","sprint_id":"android-pilot-byo-gemini-r1","sequence":43,"previous_event_hash":"9d6f7923aeca88abb5b1cfa95def5ed41e022db155249449bcf98ae8392a9982","event_type":"artifact_recorded","from_status":"implementation","to_status":"implementation","role":"senior_product_engineer","occurred_at":"2026-11-17T17:01:25.602Z","reason":"engineering_report recorded as completed_with_follow_up","decision_ids":[],"decision_reference":null,"artifact_key":"engineering_report","artifact_status":"completed_with_follow_up","verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"d22833455a4a88e9305100857a0754bec1534049465ab20cfbcb5658d2c1fac4","event_hash":"5c7f555930285a05884c6a9a51213b486448c92e42d0b642413610b6e869cff6"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0044","idempotency_key":"caed0c8e-199a-49bf-bd0f-e4a3ddd32e3a","sprint_id":"android-pilot-byo-gemini-r1","sequence":44,"previous_event_hash":"5c7f555930285a05884c6a9a51213b486448c92e42d0b642413610b6e869cff6","event_type":"transition","from_status":"implementation","to_status":"validation","role":"orchestrator","occurred_at":"2026-11-17T17:01:26.158Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"d22833455a4a88e9305100857a0754bec1534049465ab20cfbcb5658d2c1fac4","event_hash":"f7bf64cebdd47915e346434e1b26b12a934ae8058811553a717d6efb3fae6468"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0045","idempotency_key":"83b5d354-9f66-4d0c-b4d5-703e45dd323a","sprint_id":"android-pilot-byo-gemini-r1","sequence":45,"previous_event_hash":"f7bf64cebdd47915e346434e1b26b12a934ae8058811553a717d6efb3fae6468","event_type":"verification_recorded","from_status":"validation","to_status":"validation","role":"orchestrator","occurred_at":"2026-11-17T17:01:26.738Z","reason":"Canonical verification result recorded","decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":"failed","repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"d22833455a4a88e9305100857a0754bec1534049465ab20cfbcb5658d2c1fac4","event_hash":"b3f24bee7686b9514958a7479c3e1988706d2ab8418fd1c00b3a65e9abf691cf"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0046","idempotency_key":"ed12027d-16c3-4a48-8fea-f4369c43e527","sprint_id":"android-pilot-byo-gemini-r1","sequence":46,"previous_event_hash":"b3f24bee7686b9514958a7479c3e1988706d2ab8418fd1c00b3a65e9abf691cf","event_type":"artifact_recorded","from_status":"validation","to_status":"validation","role":"orchestrator","occurred_at":"2026-11-17T17:01:26.843Z","reason":"decision_required recorded as open","decision_ids":[],"decision_reference":null,"artifact_key":"decision_required","artifact_status":"open","verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"d22833455a4a88e9305100857a0754bec1534049465ab20cfbcb5658d2c1fac4","event_hash":"ccad7e07b274cddbc62038367cf7459394434b4666e89e312119aba8cecd1d88"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0047","idempotency_key":"31dcc601-1a04-4207-ac69-4819f3c59453","sprint_id":"android-pilot-byo-gemini-r1","sequence":47,"previous_event_hash":"ccad7e07b274cddbc62038367cf7459394434b4666e89e312119aba8cecd1d88","event_type":"transition","from_status":"validation","to_status":"human_decision_required","role":"orchestrator","occurred_at":"2026-11-17T17:01:27.635Z","reason":"Requested UI simplification and host tests complete. One integrated R3 proposal needs Founder approval for remembered credentials, canonical reviewed feedback retention and same-moment follow-up. Cross-moment idea is deferred.","decision_ids":["ANDROID-M3-GEMINI-R3-CONTINUITY"],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"d22833455a4a88e9305100857a0754bec1534049465ab20cfbcb5658d2c1fac4","event_hash":"d245de1053e3d3a085b10159a99eb987293eb7d59b493d4248c5b198b5e89cd5"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0048","idempotency_key":"3ade1683-481d-41d6-b7fa-721c9c914c13","sprint_id":"android-pilot-byo-gemini-r1","sequence":48,"previous_event_hash":"d245de1053e3d3a085b10159a99eb987293eb7d59b493d4248c5b198b5e89cd5","event_type":"decision_resolved","from_status":"human_decision_required","to_status":"human_decision_required","role":"orchestrator","occurred_at":"2026-11-17T17:16:20.539Z","reason":"Founder decision recorded","decision_ids":["ANDROID-M3-GEMINI-R3-CONTINUITY"],"decision_reference":"direct-founder-chat:ANDROID-M3-GEMINI-R3-CONTINUITY","artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"d22833455a4a88e9305100857a0754bec1534049465ab20cfbcb5658d2c1fac4","event_hash":"1c91b6a8f0e773616a1bc92fc8ecacfecdb2a7be31c0de90809fdf8572b8a5ca"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0049","idempotency_key":"00e45868-b300-42c2-bf28-0b0105ac6fa9","sprint_id":"android-pilot-byo-gemini-r1","sequence":49,"previous_event_hash":"1c91b6a8f0e773616a1bc92fc8ecacfecdb2a7be31c0de90809fdf8572b8a5ca","event_type":"transition","from_status":"human_decision_required","to_status":"engineering_planning","role":"senior_product_engineer","occurred_at":"2026-11-17T17:16:20.950Z","reason":"Founder authorized source/host scope. Complete exact storage feasibility before adding new retention kinds.","decision_ids":[],"decision_reference":"direct-founder-chat:ANDROID-M3-GEMINI-R3-CONTINUITY","artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"d22833455a4a88e9305100857a0754bec1534049465ab20cfbcb5658d2c1fac4","event_hash":"716dec5d4069c6c50818c94f71091030cd6d3fd0496f83fc7f8b8fb11a3e9f07"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0050","idempotency_key":"a43237bc-54bf-4d9a-b7f7-2acbc5adbbdb","sprint_id":"android-pilot-byo-gemini-r1","sequence":50,"previous_event_hash":"716dec5d4069c6c50818c94f71091030cd6d3fd0496f83fc7f8b8fb11a3e9f07","event_type":"artifact_recorded","from_status":"engineering_planning","to_status":"engineering_planning","role":"senior_product_engineer","occurred_at":"2026-11-17T17:16:21.233Z","reason":"engineering_plan recorded as approved","decision_ids":[],"decision_reference":null,"artifact_key":"engineering_plan","artifact_status":"approved","verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"d22833455a4a88e9305100857a0754bec1534049465ab20cfbcb5658d2c1fac4","event_hash":"7e1ad9ce40134af36be44e4c1f1df1bb8b9e60aeff60dfffa40b44ab77f8b50c"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0051","idempotency_key":"df61b92d-099c-4479-a7e5-267fc3e3709a","sprint_id":"android-pilot-byo-gemini-r1","sequence":51,"previous_event_hash":"7e1ad9ce40134af36be44e4c1f1df1bb8b9e60aeff60dfffa40b44ab77f8b50c","event_type":"transition","from_status":"engineering_planning","to_status":"implementation","role":"senior_product_engineer","occurred_at":"2026-11-17T17:16:21.902Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"d22833455a4a88e9305100857a0754bec1534049465ab20cfbcb5658d2c1fac4","event_hash":"cb1d9974faa245728b9a7677db5443ebd51268af7bb8a162364221e393714ba8"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0052","idempotency_key":"fa355b94-3492-4e16-b290-b67e92d770d8","sprint_id":"android-pilot-byo-gemini-r1","sequence":52,"previous_event_hash":"cb1d9974faa245728b9a7677db5443ebd51268af7bb8a162364221e393714ba8","event_type":"artifact_recorded","from_status":"implementation","to_status":"implementation","role":"senior_product_engineer","occurred_at":"2026-11-17T17:36:41.171Z","reason":"engineering_report recorded as human_decision_required","decision_ids":[],"decision_reference":null,"artifact_key":"engineering_report","artifact_status":"human_decision_required","verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"8b1b18aef869fda10066f7d9d93ec00b52c16dab309d692938a07ef244630aec","event_hash":"bc42cba13247976da504d886dcd40f730833c417a9c00c25ae5580c016997344"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0053","idempotency_key":"3dbe0ac8-a6a7-4dc3-ab7c-b197cdf996b5","sprint_id":"android-pilot-byo-gemini-r1","sequence":53,"previous_event_hash":"bc42cba13247976da504d886dcd40f730833c417a9c00c25ae5580c016997344","event_type":"artifact_recorded","from_status":"implementation","to_status":"implementation","role":"orchestrator","occurred_at":"2026-11-17T17:36:41.822Z","reason":"decision_required recorded as open","decision_ids":[],"decision_reference":null,"artifact_key":"decision_required","artifact_status":"open","verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"8b1b18aef869fda10066f7d9d93ec00b52c16dab309d692938a07ef244630aec","event_hash":"f5ed5184ca7d6fdc6a82d25dec7adc164900bd29a11c5fa885874aaafb967a53"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0054","idempotency_key":"e70f703c-7ba3-4e15-95a4-9df5795e7e08","sprint_id":"android-pilot-byo-gemini-r1","sequence":54,"previous_event_hash":"f5ed5184ca7d6fdc6a82d25dec7adc164900bd29a11c5fa885874aaafb967a53","event_type":"transition","from_status":"implementation","to_status":"human_decision_required","role":"orchestrator","occurred_at":"2026-11-17T17:36:42.841Z","reason":"Item 1 source and bounded host tests complete; items 5/6 unimplemented because exact v5 cannot honestly represent typed feedback/supplement lineage. Proposed ADR-0013 needs Founder schema/upgrade review; no bypass or interim package.","decision_ids":["ANDROID-M3-GEMINI-R3-TYPED-MODEL-SCHEMA"],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"8b1b18aef869fda10066f7d9d93ec00b52c16dab309d692938a07ef244630aec","event_hash":"21815e9317de1c496accbf3d102ff85f4b1fab7a5efaf17de8f31df9fde113e5"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0055","idempotency_key":"8f46c9b9-d1ab-4e0c-845d-34a33e5b0be2","sprint_id":"android-pilot-byo-gemini-r1","sequence":55,"previous_event_hash":"21815e9317de1c496accbf3d102ff85f4b1fab7a5efaf17de8f31df9fde113e5","event_type":"artifact_recorded","from_status":"human_decision_required","to_status":"human_decision_required","role":"orchestrator","occurred_at":"2026-11-18T14:21:29.113Z","reason":"sprint_report recorded as human_decision_required","decision_ids":["ANDROID-M3-GEMINI-R3-TYPED-MODEL-SCHEMA"],"decision_reference":null,"artifact_key":"sprint_report","artifact_status":"human_decision_required","verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"8b1b18aef869fda10066f7d9d93ec00b52c16dab309d692938a07ef244630aec","event_hash":"59d737862e58d6044c0303e9b6ccec24c6e63687823fdfa1f955d531acd40d78"}
+-{"schema_version":"1.0","event_id":"android-pilot-byo-gemini-r1:0056","idempotency_key":"f352b087-f726-4848-a2b2-4e4ca583aeaa","sprint_id":"android-pilot-byo-gemini-r1","sequence":56,"previous_event_hash":"59d737862e58d6044c0303e9b6ccec24c6e63687823fdfa1f955d531acd40d78","event_type":"artifact_recorded","from_status":"human_decision_required","to_status":"human_decision_required","role":"orchestrator","occurred_at":"2026-11-18T14:21:29.771Z","reason":"current_mission recorded as ready","decision_ids":["ANDROID-M3-GEMINI-R3-TYPED-MODEL-SCHEMA"],"decision_reference":null,"artifact_key":"current_mission","artifact_status":"ready","verification_status":null,"repository_head":"26130b9106f9efe52496ca5de659879ddc85d3e8","working_branch":"codex/android-pilot-arm64-r1","working_tree_digest":"8b1b18aef869fda10066f7d9d93ec00b52c16dab309d692938a07ef244630aec","event_hash":"0c61f25a776dffcaf14b590f60423c9a742552efe7d17edc52672fc77516e88f"}
++{"schema_version":"1.0","event_id":"a-f1-host-feasibility-20261128:0001","idempotency_key":"dbbf690b-b9b5-4137-bf64-0ddc474b3937","sprint_id":"a-f1-host-feasibility-20261128","sequence":1,"previous_event_hash":null,"event_type":"transition","from_status":"idle","to_status":"intake","role":"orchestrator","occurred_at":"2026-11-28T17:53:52.448Z","reason":"Founder mission started","decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"0e8e464c2a6057ec557f315571f3e9e0c80f550f","working_branch":"codex/r3-gov-01-governance-candidate","working_tree_digest":"ed391a8bfe0af446f5022635cf415976ecfcd8cdbf5e7a5f7103c508eca4d27a","event_hash":"64b77b2e374391fab9dc2a66342eedadc96169f18e25c4458b25d25efe25f153"}
++{"schema_version":"1.0","event_id":"a-f1-host-feasibility-20261128:0002","idempotency_key":"9ab1ca95-aac1-4ac5-8de6-55902e6cac64","sprint_id":"a-f1-host-feasibility-20261128","sequence":2,"previous_event_hash":"64b77b2e374391fab9dc2a66342eedadc96169f18e25c4458b25d25efe25f153","event_type":"artifact_recorded","from_status":"intake","to_status":"intake","role":"orchestrator","occurred_at":"2026-11-29T15:21:35.222Z","reason":"current_mission recorded as ready","decision_ids":[],"decision_reference":null,"artifact_key":"current_mission","artifact_status":"ready","verification_status":null,"repository_head":"0e8e464c2a6057ec557f315571f3e9e0c80f550f","working_branch":"codex/r3-gov-01-governance-candidate","working_tree_digest":"ed391a8bfe0af446f5022635cf415976ecfcd8cdbf5e7a5f7103c508eca4d27a","event_hash":"735ae03bbcb53c957cd61fa8ff500b1e4184d6d92ce0c187e57a172db94e012e"}
++{"schema_version":"1.0","event_id":"a-f1-host-feasibility-20261128:0003","idempotency_key":"1f6138f1-01d9-49d4-a370-d436d6725fdc","sprint_id":"a-f1-host-feasibility-20261128","sequence":3,"previous_event_hash":"735ae03bbcb53c957cd61fa8ff500b1e4184d6d92ce0c187e57a172db94e012e","event_type":"transition","from_status":"intake","to_status":"product_review","role":"chief_product_theorist","occurred_at":"2026-11-29T15:21:39.020Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"0e8e464c2a6057ec557f315571f3e9e0c80f550f","working_branch":"codex/r3-gov-01-governance-candidate","working_tree_digest":"ed391a8bfe0af446f5022635cf415976ecfcd8cdbf5e7a5f7103c508eca4d27a","event_hash":"a5037c33d4f0491037aa61e86e257dc3b2c0f0b0f060d00edc57119d6c43aaa2"}
++{"schema_version":"1.0","event_id":"a-f1-host-feasibility-20261128:0004","idempotency_key":"cbc440ad-63e0-4bfc-8e3a-06eab2a1b027","sprint_id":"a-f1-host-feasibility-20261128","sequence":4,"previous_event_hash":"a5037c33d4f0491037aa61e86e257dc3b2c0f0b0f060d00edc57119d6c43aaa2","event_type":"artifact_recorded","from_status":"product_review","to_status":"product_review","role":"chief_product_theorist","occurred_at":"2026-11-29T15:21:46.183Z","reason":"product_review recorded as approved","decision_ids":[],"decision_reference":null,"artifact_key":"product_review","artifact_status":"approved","verification_status":null,"repository_head":"0e8e464c2a6057ec557f315571f3e9e0c80f550f","working_branch":"codex/r3-gov-01-governance-candidate","working_tree_digest":"ed391a8bfe0af446f5022635cf415976ecfcd8cdbf5e7a5f7103c508eca4d27a","event_hash":"f49c91b077e5fcdf81abf26694e671ff473c7fafe0c87d98c071aa39f3ad0e7a"}
++{"schema_version":"1.0","event_id":"a-f1-host-feasibility-20261128:0005","idempotency_key":"aab13b7e-d9b6-458b-8945-b6462926bf91","sprint_id":"a-f1-host-feasibility-20261128","sequence":5,"previous_event_hash":"f49c91b077e5fcdf81abf26694e671ff473c7fafe0c87d98c071aa39f3ad0e7a","event_type":"transition","from_status":"product_review","to_status":"engineering_planning","role":"senior_product_engineer","occurred_at":"2026-11-29T15:21:50.191Z","reason":null,"decision_ids":[],"decision_reference":null,"artifact_key":null,"artifact_status":null,"verification_status":null,"repository_head":"0e8e464c2a6057ec557f315571f3e9e0c80f550f","working_branch":"codex/r3-gov-01-governance-candidate","working_tree_digest":"ed391a8bfe0af446f5022635cf415976ecfcd8cdbf5e7a5f7103c508eca4d27a","event_hash":"549f07a7089d852e38bbebe1e05175c49dfd3cc03d4506c9eba1c180e99aac53"}
+diff --git a/.ai/workflow/PRODUCT_REVIEW.md b/.ai/workflow/PRODUCT_REVIEW.md
+index 36fa204..59b6bff 100644
+--- a/.ai/workflow/PRODUCT_REVIEW.md
++++ b/.ai/workflow/PRODUCT_REVIEW.md
+@@ -1,134 +1,139 @@
+ # Product Review
+ 
+-Status: approved_with_conditions
++Status: approved
+ 
+-- Sprint ID: android-pilot-byo-gemini-r1
++- Sprint ID: a-f1-host-feasibility-20261128
+ - Artifact schema: 1.0
+ - Authoring role: chief_product_theorist
+-- Repository HEAD reviewed: 869a25e217cb1297bd0569964b2b69b56fe9650d
+-- Working-tree digest reviewed: ac4029e060d2349c1433b1eddd81abf3e1b21b3d6747bd5ebc29f48f5592aff4
+-- Created at: 2026-11-15 JST
+-- Updated at: 2026-11-15 JST
++- Repository HEAD reviewed: 0e8e464c2a6057ec557f315571f3e9e0c80f550f
++- Working-tree digest reviewed: ed391a8bfe0af446f5022635cf415976ecfcd8cdbf5e7a5f7103c508eca4d27a
++- Created at: 2026-11-29T15:16:11.946513+00:00
++- Updated at: 2026-11-29T15:16:11.946513+00:00
++- Registration provenance: 原工程 session 依 Founder 本輪明確授權，將已提供的 reviewer 結論補成完整 artifact 並官方登記；不是另造一輪審閱、原型走讀或測試。
++- Reviewed intake evidence: 8f77fa0ba4bdd20dc3fc928fd768505046530d5f
++- Native baseline evidence: 54634d87ee91fe660d123b084a55f0bb501362a7
+ 
+ ## Mission Interpretation
+ 
+-Founder-only phone trial; one open question after explicitly adopting and previewing a synthetic clue.
++A-F1 是離線、全新合成資料的 host 可行性切片。問題是：保留既有 v5 Migration／DirectFresh 的全部 gates 後，A 獨立契約的理解、精確來源、後來片刻關聯、刪除清理及非正文 receipt 能否共用唯一 Tx E；限定 R1 能否按准入、引擎回滾及完整後驗誠實分流。
++
++本次 approved 僅限此產品邊界及進入工程規劃。Founder 本輪只授權 mission ready、登記本 Product Review、進入 engineering_planning、保存 pending Engineering Plan；未授權 implementation 或工程計畫 approved。
+ 
+ ## Problem Statement
+ 
+-Offline demo cannot establish the experience of receiving a model question; whole ContextPacket transmission is out of scope.
++現有 v5 path-based writer 自行開 connection、驗證及 commit，不能 commit 後再替 A 補 link。A 必須另有精確契約與單一效果交易，且不能藉放寬舊 verifier 取得通過。未知提交與 SQLite journal 需要保全及查回規則，不能轉為自動重送。
+ 
+ ## User Value
+ 
+-Try the interaction in the existing phone Reflection flow, without a proxy or uploading a whole journal.
++本人理解是可讀、可修訂、可刪除的本人內容；來源綁定精確版次，後來片刻的導覽關聯不偷偷重寫理解。更正、刪除、失敗及 ACK 遺失均需誠實表達保存結果，不讓 AI 或工具替使用者宣告事實、意義或身份。
+ 
+ ## Relevant Primary Definitions
+ 
+-Constitution, Reflection, Memory, AI, Privacy and Product Harness: AI offers a neutral question; the user owns interpretation and consent.
++- docs/00_Constitution.md、docs/00_Index.md：沿權威順序與主定義路由；We Build Mirrors, Not Oracles。
++- docs/02_Philosophy.md、docs/03_Principles.md：鏡映、可見不確定性及本人主體性；本 mission 不重定義。
++- docs/06_Memory.md：保存及歷史內容不自動成為真相或新的推論權限。
++- docs/Reflection.md：整理／提問不能升格成權威結論；A 的本人理解不冒充 AI 確認 Evidence。
++- docs/09_AI.md、docs/10_Privacy.md：AI 角色、明確同意、最小必要資料與本人控制；無背景 profiling、歷史外送或新 consent 行為。
+ 
+ ## Relevant ADRs
+ 
+-ADR-0005 provider-independent behavior; ADR-0007 provenance; ADR-0009 historical consent not in scope; ADR-0012 is non-authority for live traffic; direct Founder authorization is source/mock only.
++- ADR-0007：既有 AI artifacts 的保存與 provenance 界線仍有效；本次不新增 AI 持久化能力。
++- ADR-0011：既有 append-only lifecycle、作者／來源與 parent deletion 約束保留。
++- ADR-0012：production v5、單一 app-private authoritative store 及平台邊界保留；合成 A 15001 不因此取得 production activation／升級權限。
++- ADR-0013 維持 Proposed；ANDROID-M3-GEMINI-R3-TYPED-MODEL-SCHEMA 仍未解，不能用本產品批准接受 ADR 或解除 R3 schema gate。
++- docs/architecture/01_Local_Evidence_Store.md、13_Phase_3C_Schema_v5_Migration_and_Cutover_Plan.md、24_Android_M2C_Offline_Synthetic_Daily_Reflection.md 提供既有儲存、驗證及 caller 邊界。
+ 
+ ## Current Implementation Context
+ 
+-Existing isolated synthetic Pilot is offline. Shared desktop provider transports whole packets with original, identity and prior answers; not suitable.
++程式及工具固定為 0e8e464c2a6057ec557f315571f3e9e0c80f550f。A1–A4、Exact02 與限定 R1 已由 docs/handoffs/v15-cloud-20261126/02_DECISION_LEDGER.md 的 D2／D3 核定；不可因 immutable originals 的歷史待審文字重開設計。
++
++受審 native 基線完整 SHA 為 54634d87ee91fe660d123b084a55f0bb501362a7，參照 docs/validation/a-f1-native-baseline-20261129/PUBLICATION.md、REPORT.md、BASELINE_RESULTS.json、commands.jsonl 及 logs/。固定未修改程式在 Cloud 的 Debian 12 x86_64 rootless Docker，以 Rust／Cargo 1.96.1、Node 24.18.0、pnpm 11.10.0 完成 12 次既有 native 命令、146 次測試執行，exit 均 0；包含跨 feature 重複驗證，不是 146 個不同案例。本次不重跑或重新產生輸出。
++
++原環境 exit 101 仍保留，完整 log SHA-256 bb24c3b017eefe59528850aafb5c61dce71e6cd65c09d3235170b45c624e00eb。新環境修正了缺失系統依賴；沒有修正產品程式來取得 PASS。此基線不是 writer 抽取後等價性、A runtime、新 W/A-X/R1 案例、Windows canonical 或 Android 驗證。
+ 
+ ## In Scope
+ 
+-Settings, retained locale preference, memory-only key, fixed standalone Gemini transport, exact preview/confirm, unsaved trial question and response, mock host tests.
++僅既定 A-F1：私有 transaction-local Create／Update／Delete effects 與真正同構 checks；v5 等價性先行；A 15001 獨立 exact DDL／verifier、最小 host admission／固定操作；Tx P／單一 Tx E；非正文 receipts；限定 R1 的全新合成 fixtures 及故障／中斷驗證。
++
++本次實際操作只保存與登記治理 artifacts，停在 pending 工程計畫，不執行上述產品切片。
+ 
+ ## Out Of Scope
+ 
+-Live call, build package, sign/install, Git promotion, other providers, custom model/endpoint, real or historical data, automation, persistence.
++不重開 A1–A4、Exact02、限定 R1。不做完整 A UI、B/C、跨理解來源、AI artifacts 擴張、真實模型／金鑰／資料、真實資料遷移、升級、匯出／同步擴張、APK/AAB／installer／簽署／裝置／emulator／M2-D／036、治理工具修改、R3 再處置、ADR 接受、Git stage／commit／push、merge／release。
++
++「禁止真實資料遷移」不排除已核定的 v5 Migration 合成等價回歸；這是文字澄清，不需重開設計。
+ 
+ ## Product Constraints
+ 
+-Keep default/offline paths intact; explicitly enable a separate connected build mode; synthetic-only.
++- 本人理解 author=user；可修訂的版本鏈不轉成身份結論。導覽 link 不等於新增理解來源；明確修訂才加入 later source。
++- A 與 v5 契約各自 exact、交叉拒絕；不向 v5 accepted list 加 15001，不以 skip verifier／relaxed flag 或雙 authority 取得通過。
++- A-X04：同一有效 handle、相同輸入的並發提交共享進度／結果，僅產生一次 effect；同 handle 異輸入、失效或舊程序 handle、以 op_id 重送 mutation，以及 stale CAS，分別按契約拒絕。
++- W-04：建立 A 前，先通過 v5 抽取等價性及適用 caller 回歸；建立 A 契約後，再完成 A／v5 交叉拒絕，才能宣稱完整 W-04 通過。
++- Tx P 只保存非正文 pending；Tx E 的 core mutation、A graph、scrub、receipt transition 與後驗同 connection、一次 COMMIT；不能先舊 writer commit 再補關聯。
++- 至多 64 筆未結案 receipts、同時最多一筆 pending，無背景 TTL、覆蓋未知或 payload replay。ACK 遺失只能查回；not_found 不是未保存的證明。
++- 限定 R1 只處理符合既有信任模型的受控 A 合成原件；引擎可能先修改原件再被 S3 拒絕，必須披露並保留。
+ 
+ ## Evidence And Provenance Constraints
+ 
+-Only an adopted current clue can be selected; label returned question source and do not persist it.
++原 reviewer 結論由 Founder 在本 session 提供，受審 intake SHA 為 8f77fa0ba4bdd20dc3fc928fd768505046530d5f。原文如下；最後一段記載的是該結論提供時的狀態，本次另有明確登記授權，不能改寫原文為已完成操作：
++
++> A-F1 intake 證據一致性與實際 mission 的產品邊界審閱通過。 沒有需要退回修補的缺陷，也沒有新增 Founder 產品設計決策需求。
++>
++> 產品判斷： mission 正確維持 v5 等價性、A 獨立契約、單一 Tx E、非正文 receipt 與限定 R1。工程計畫應明寫：「禁止真實資料遷移」不排除已核定的 v5 Migration 合成等價回歸；這是文字澄清，不需重開設計。
++>
++> 限制仍保留：遠端即時工作樹、實際操作次數與單 writer 依工程紀錄；格式誤判的完整 raw error 未保存，不能宣稱獨立重驗。產品實作、Windows／Android 等驗證仍未完成。
++>
++> 本次結論尚未登記為 workflow 的 PRODUCT_REVIEW。正式狀態仍為 intake／draft；不自動標記 ready、推進 phase 或授權實作。
++
++這是對 reviewer 原文的正式登記，不偽造 reviewer 簽章、未保存的 raw error、走讀或原始操作輸出。native 發布中的盤點 exit 2、更正及 docker top 缺獨立 shell log 的限制照原證據保留。對跨 session 路徑及即時單 writer 的查核，僅聲明各操作當時的工程紀錄。
+ 
+ ## Historical Context Constraints
+ 
+-No history or IDs in provider payload; no retrieval.
++R3 已獨立 cancelled／archive，完整證據 5df116fc8327c184bed057ba0ac54c45d7a5d751；R3 取消不等於 schema 解決、功能完成、產品方向否決或能力授權。原 archive／receipts、事件與歷史驗證不修改，不繼承其 PASS。
++
++證據 branches 的活動控制面仍是其 parent 的處置前 R3；原工程 checkout 才是本次 A-F1 活動控制面。環境切換不得重做取消、封存、start 或手改 state/events。
+ 
+ ## Consent Constraints
+ 
+-Destination and exact text visible before a single explicit confirmed send; no background sends.
++不改既有 consent／disclosure，不外送歷史 context。新 A 本人內容只在合成 fixtures 規劃，無真實使用者同意或資料移轉。本人理解可能留有本人自寫摘錄的既有告知語意不變；刪源不代表刪除本人理解文字。
+ 
+ ## AI-Role Constraints
+ 
+-Ask one open question grounded in the clue without judgment, diagnosis, advice or inferred motives; fail visibly rather than substitute.
++本輪無模型呼叫或 AI 內容持久化。A 的本人理解、AI feedback、Evidence／Reflection 保持分界；不診斷、不提供身份定論，不以靜默／未操作當拒絕或同意。
+ 
+ ## Privacy Constraints
+ 
+-No bundled key or persistence/logs. Fixed Google HTTPS only, no redirects/retries. No sensitive, confidential, or personal material.
++receipts 不含正文、正文 digest、來源集合或可 replay input；刪除時同交易清結果識別與系統副本／引用指標。保留的核心 tombstone 不提供來源正文復原能力。未結案／unknown 不以 TTL 清除。此合成容量方案不是新的正式隱私政策。
+ 
+ ## User-Agency Constraints
+ 
+-May stay offline, cancel, clear key, answer or skip; Settings does not discard drafts.
++保存、修訂、刪除及 terminal receipt 結案均須符合明確操作。stale／unknown 顯示誠實結果，不自動重送、切到另一種保存路徑、重綁來源或修補理解。
+ 
+ ## Acceptance Criteria
+ 
+-Mock strict scope, key lifetime, duplicates, late results, language and draft continuity; then stop before packaging.
++1. v5 Migration／DirectFresh 的原 verifier、manifest、origin、readiness、guard、projection、provenance 與 uncertain-commit 語意在抽取前後等價。
++2. A 獨立契約完整正向驗證，與 v5 交叉拒絕；本人理解首版／修訂／讀回／刪除及精確 refs／link 具可驗結果。
++3. W-01～03 證同一 Tx E 原子性、rollback、durable commit-before-ACK 查回及 receipt scrub；W-04 依兩階段完成。
++4. A-X01～10 分配 host 可驗範圍，尤其 A-X04、receipt states、64／pending 邊界、stale 與刪除；UI／裝置部分明列 not_run。
++5. R-01～07 用真實 SQLite journal、跨程序 OS lock／終止，按 S0／S1／S2／S3 分流；未知與後驗失敗保全，不偽造 journal。
++6. 每項證據列來源、平台、命中數、命令、exits 與完整失敗；Linux 不抵算 Windows canonical／Android／斷電耐久性。
+ 
+ ## Risks
+ 
+-Secret exposure through telemetry or input suggestions, UI confusion, stale responses, accidental network build. Apply fail-closed feature and scope checks.
++單一 Tx E、15001 與 core SQL 相容性、private transaction capability、完整下游 checks 的抽取、未知提交及恢復後拒絕均仍須工程驗證。host 結果不足以啟用 Android；真實資料、production activation 與破壞性遷移未授權。
+ 
+ ## Open Questions
+ 
+-None for source/mock. Android packaging/device/live provider separately gated.
++沒有新增 Founder 產品設計決策需求，沒有退修缺陷。上述工程可行性及平台缺口留待之後獨立核准的實作／驗證，不藉本件宣稱已完成。既有原型走讀／Founder 理解回述前置沿用原流程；本登記不補造或聲稱另做了一次走讀，也不重開已核設計。
+ 
+ ## Human Decision Required
+ 
+-False for source/mock; live enablement and build remain separate Founder checkpoints.
++false。沒有新增 decision IDs。既有 R3 schema 未解與 ADR-0013 Proposed 保留在其歷史與治理邊界；本批准沒有解除它們。
+ 
+ ## Recommendation
+ 
+-Implement the bounded opt-in vertical slice without changing canonical policy.
++依 reviewer 結論及 Founder 本輪明確授權，登記限定產品邊界 approved，進入 engineering_planning，保存 pending Engineering Plan 待獨立審閱。不得自動進入 implementation 或將計畫標為 approved。
+ 
+ ## Review Status
+ 
+-approved_with_conditions
+-
+-## R2 Revision Review
+-
+-The earlier sections describe R1. The Founder reported that the 3100 path
+-made a demo clue mandatory, let an edited clue replace the original, and
+-offered no meaningful next step after answering. The documented R2 plan
+-supersedes that interaction for the separate connected Pilot only.
+-Explicit Founder start: **同意開始**.
+-
+-The current saved original becomes the grounding source; focus may only
+-be a verbatim excerpt. A verified local save keeps model and user
+-authorship distinct and does not send anything. A separate affirmative
+-consent can request one neutral reflection grounded in that exact original
+-and saved pair, with uncertainty and no diagnosis, prescription, identity
+-claim, longitudinal inference, or persistence of feedback. User can stop
+-after saving. Same-moment only, fictional content only; no broad packet,
+-secret persistence, connected fallback, desktop or offline change.
+-Package/device/live provider remain separate Founder decisions.
+-
+-## 3101 Founder feedback and R3 boundary (2026-11-18 JST)
+-
+-The Founder reports successful Zenfone 10 update with old moments retained,
+-direct model question, verified local answer, and a useful second angle.
+-The Founder also explicitly reports the three cancellation, mobile
+-lifecycle/draft/stale-reply, and disposable source-deletion checks OK.
+-These are bounded direct reports, not independent telemetry, crash proof,
+-a completed canonical check, or invited-user acceptance.
+-
+-Explicit source-only UI requests: remove optional focus; remove connected
+-local-demo and repeated demo-question controls; distinguish Gemini question
+-and feedback. Preserve offline mode and previously saved records. Do not
+-replace removal with an identical secondary generation path.
+-
+-Integrate remembered credentials, explicitly reviewed feedback persistence
+-and same-moment user supplements into one R3 proposal for Founder approval.
+-Do not implement broader credential, retention or provider-input authority
+-under the earlier session-only R2 permission. Time-range cross-moment
+-Pattern reflection is recorded for later discussion under ADR-0010,
+-not implemented, activated, scheduled, or granted historical consent.
++approved。僅產品邊界；不構成工程計畫核准、產品實作授權、Windows／Android 驗收或成果接受。
+diff --git a/.ai/workflow/SPRINT_REPORT.md b/.ai/workflow/SPRINT_REPORT.md
+index eeabfe5..507c323 100644
+--- a/.ai/workflow/SPRINT_REPORT.md
++++ b/.ai/workflow/SPRINT_REPORT.md
+@@ -1,214 +1,107 @@
+ # Sprint Report
+ 
+-Status: human_decision_required
++Status: pending
+ 
+ - Artifact schema: 1.0
+ - Authoring role: orchestrator
+-- Created at: 2026-11-18 JST
+-- Updated at: 2026-11-18 JST
+-- Closeout request: 「我思考一下草案，先將目前的進度收尾」
+-- This is a preserved checkpoint, not full sprint completion or release acceptance.
++- Created at: required
++- Updated at: required
++
++Allowed final status: `completed`, `completed_with_follow_up`,
++`human_decision_required`, `failed`, or `cancelled`.
+ 
+ ## Sprint ID
+ 
+-android-pilot-byo-gemini-r1
++Required.
+ 
+ ## Mission
+ 
+-Founder-only Android Model Pilot on Zenfone 10 / Android 15. Preserve the
+-integrated reflection flow and existing data while reducing unnecessary
+-interaction. The original R1 mission is historical; R2 and R3 decisions
+-and exact scopes remain recorded in EVENTS.jsonl and the Engineering Report.
++Required.
+ 
+ ## Starting Commit
+ 
+-Original sprint baseline: 869a25e217cb1297bd0569964b2b69b56fe9650d.
+-Last local committed checkpoint: 26130b9106f9efe52496ca5de659879ddc85d3e8.
+-R2/R3 work since that checkpoint remains uncommitted.
++Required.
+ 
+ ## Ending Commit Or Working-Tree State
+ 
+-Same local HEAD and branch codex/android-pilot-arm64-r1.
+-Existing dirty worktree retained; index empty. No checkout, fetch, reset,
+-cleanup, worktree/branch creation, commit or push performed for this closeout.
+-Do not confuse files saved in this worktree with a Git or remote backup.
+-The protected original D: checkout, 036 STOP and .codex-attachments remain untouched.
++Required.
+ 
+ ## Final Status
+ 
+-human_decision_required — source/host progress retained; ADR-0013 remains
+-Proposed. Founder is considering it. Do not resume implementation, migrate,
+-build or mark the overall R3 objective complete without a new instruction.
++Required; must match the top-level Status.
+ 
+ ## Product Decision
+ 
+-R3 source/host scope for items 1,5,6 was explicitly approved. The current
+-schema cannot honestly represent independent retained feedback and
+-parent-feedback-bound supplements, so its exact storage/upgrade checkpoint
+-remains unresolved. This is not a reopened vote on the already approved flow.
+-The cross-moment/time-range Pattern summary remains recorded for later discussion only.
++Required.
+ 
+ ## Engineering Summary
+ 
+-Implemented source:
+-- Existing R2 direct question -> explicit local question/answer save -> optional angle.
+-- R3 removal of optional focus and connected demo-generation controls.
+-- Distinct model-question/model-feedback/user authorship labels.
+-- Opt-in remembered credential through native-only Keystore/AES-GCM wrapping;
+-  session-only default, status restore, clear/forget and bounded failures.
+-- Exact Java source staging guard for a future connected package.
+-
+-Not implemented:
+-- Durable standalone feedback records.
+-- Saved same-moment supplements and subsequent model turns.
+-- Model-v6 schema/upgrade and its runtime activation.
++Required.
+ 
+ ## Behavior Changed
+ 
+-Installed 3101 has not been changed by the subsequent source work.
+-Its question/answer persist, and its angle feedback remains session-only.
+-The new UI/credential behavior exists in source only; do not tell the Founder
+-that re-opening the current phone app will expose these new features.
++Required.
+ 
+ ## Files Changed
+ 
+-Credential/application source:
+-src/android-m2c/AndroidM2CApp.tsx, PilotModelPanels.tsx, pilotModel.ts,
+-pilotModelCopy.ts; src-tauri/src/android_pilot_model.rs,
+-android_pilot_credentials.rs, lib.rs; src-tauri/build.rs,
+-build_support/pilot_credentials_inputs.rs and android-pilot-online/java.
+-
+-Earlier R2 and UI cleanup changes remain in the same worktree, including
+-ReflectionJourney and the exact opt-in source-only canonical reflection path.
+-No additional journal-schema or canonical-writer changes were made for R3 credentials.
+-
+-Host regressions: AndroidM2CApp/ReflectionJourney/pilotModel tests,
+-Android contract scripts, test-android-pilot-credentials.ps1 and
+-src-tauri/tests/android_credentials/CredentialStoreHostTest.java.
+-Documentation: architecture 24, runbook 15, R3 product proposal, proposed
+-ADR-0013, native overlay README and .ai records. Use git status for the
+-complete dirty-file inventory, not this grouped list as an automatic stage list.
++Required.
+ 
+ ## Tests
+ 
+-Preserved final host evidence:
+-- TypeScript passed; 587 frontend tests; 50 Android source contracts.
+-- 26 Java injected-backend lifecycle checks and Android API bridge compilation.
+-- Repo-owned explicit-input Java host runner passed.
+-- 8 focused native model/staging tests; 1 offline identity test.
+-- Git whitespace and workflow validation passed.
+-
+-Evidence: D:/Lin/Project/LifeOS-R3-Credentials-Host-20261118/RESULT.md.
+-Source manifest SHA-256:
+-188A0A65691BBC50498E84D59CCB2F2BFFC778C0CA1AC1AAF06A4EE352DA3A4D.
+-Closeout rechecked all 16 listed source hashes without rerunning product tests.
+-Original failed-run logs remain preserved; no checks were relaxed.
++Required.
+ 
+ ## Repository Verification
+ 
+-Canonical verification did not pass: local pnpm is missing, so
+-scripts/verify.ps1 stops at preflight. Targeted host PASS does not waive this.
+-Do not advance to theory/completion, silently repair tools, or claim CI/release.
+-No canonical or product test suite was rerun merely to close this checkpoint.
++Required.
+ 
+ ## Manual Verification
+ 
+-Founder directly reported that 3101 update retained old moments, real Gemini
+-question/answer worked, the angle brought a different understanding, and saved
+-question/answer remained after reopening. The Founder clarified that only
+-session-only feedback disappeared. Cancellation, phone lifecycle/draft/stale
+-result, and disposable-source deletion checks were reported OK.
+-
+-This is bounded direct chat evidence, not independent device observation.
+-No Android Keystore/runtime registration/update-continuity test was performed
+-for the new credential source. No crash/power-loss or invited-user acceptance.
+-The workflow's Windows-specific scoped-manual command was not repurposed.
++Required.
+ 
+ ## Architecture Updates
+ 
+-The integrated R3 proposal remains in
+-docs/product/01_Android_Model_Pilot_R3_Proposal.md.
+-The credential implementation and host/device limits are described in
+-src-tauri/android-pilot-online/README.md.
+-Preserve one future integrated device review, not a key-only intermediate APK.
++Required.
+ 
+ ## ADR Updates
+ 
+-ADR-0013-proposed-model-pilot-feedback-and-supplement-lifecycle.md is Proposed.
+-No accepted ADR, Constitution or Book Zero primary definition was changed.
+-It proposes Model Pilot-only v6 normalized model turns, provenance, dependencies,
+-lifecycle and separate upgrade receipt while preserving old questions/answers.
++Required.
+ 
+ ## Documentation Synchronization
+ 
+-Product proposal, architecture 24 and runbook 15 distinguish the installed
+-3101 behavior from newer source and unimplemented feedback/supplements.
+-Engineering Report contains the detailed partial-completion evidence.
+-Current Mission has a continuation pointer; Decision Required remains open.
++Required.
+ 
+ ## Data And Migration Impact
+ 
+-No new schema, journal data migration or real profile operation.
+-No access to real API/signing keys. Source uses only opt-in encrypted key
+-retention in a native no-backup area; host tests used synthetic injected
+-storage, not Android Keystore or a user's credential file.
+-No JSON sidecar, fabricated Evidence or user-answer overload was introduced.
++Required.
+ 
+ ## Provenance And Consent Impact
+ 
+-Existing separate per-request consent remains. No wider provider payload,
+-cross-moment context use, automatic model-output retention or background
+-profiling was enabled. Storage design must preserve AI/user distinctions
+-and exact source/answer/turn revisions, correction and deletion.
++Required.
+ 
+ ## Risks
+ 
+-Credential Java API/host results do not prove Android runtime registration,
+-physical-device crypto storage, secure-erasure guarantees or update continuity.
+-Future packaging must stage the exact Java overlay before Cargo; the guard
+-must refuse missing/stale inputs. Full repository verification remains blocked.
+-Uncommitted work is not protected by a pushed Git checkpoint.
++Required.
+ 
+ ## Deferred Items
+ 
+-Feedback/supplement persistence and exact Model-v6 upgrade design;
+-eventual integrated build/sign/install/device review; canonical verification;
+-cross-moment Pattern proposal for a separate later discussion.
+-No work is scheduled or running for these items.
++Required.
+ 
+ ## Human Decisions
+ 
+-Open: ANDROID-M3-GEMINI-R3-TYPED-MODEL-SCHEMA.
+-Founder is considering whether to accept or revise proposed ADR-0013.
+-Current instruction is documentation closeout, not acceptance, rejection,
+-cancellation, migration authorization or Git publication.
++Required.
+ 
+ ## Review Cycles
+ 
+-Two bounded revision cycles recorded. Do not reset the journal/counter to
+-hide review history or turn a partial R3 checkpoint into completed status.
++Required.
+ 
+ ## Workflow Lessons
+ 
+-Record the exact meaning of each successful observation. Differentiate
+-model question/answer persistence from ephemeral angle content.
+-Inspect canonical data vocabulary before promising persistence of a new
+-content type. Keep source, host, package, device, Git and later-phase gates separate.
++Required.
+ 
+ ## Recommended Next Sprint
+ 
+-No new sprint starts automatically. On the Founder's next instruction:
+-1. Read this report and the open Decision Required; verify current Git/worktree state.
+-2. If the Founder accepts/revises ADR-0013, record only that exact decision and
+-   resume engineering_planning; complete the precise DDL/upgrade artifact
+-   before enabling migration code.
+-3. Continue feedback/supplement source and host work under the approved
+-   boundaries; keep package/sign/install and real data separately gated.
++Required.
+ 
+ ## Git Status
+ 
+-HEAD remains 26130b9106f9efe52496ca5de659879ddc85d3e8 on
+-codex/android-pilot-arm64-r1. Dirty files are deliberately preserved,
+-index empty, no commit/push. No remote synchronization or freshness claim.
+-The installed 3101 signed artifact remains unchanged at SHA-256:
+-BF3F5DC440289C74D5006539FBE0EE6163645065FEC8C211D8137C0CDFF0F9F0.
++Required.
+diff --git a/.ai/workflow/WORKFLOW_STATE.json b/.ai/workflow/WORKFLOW_STATE.json
+index 5e54564..30047f0 100644
+--- a/.ai/workflow/WORKFLOW_STATE.json
++++ b/.ai/workflow/WORKFLOW_STATE.json
+@@ -1,46 +1,44 @@
+ {
+   "schema_version": "1.1",
+-  "state_revision": 56,
+-  "last_event_id": "android-pilot-byo-gemini-r1:0056",
+-  "last_event_hash": "0c61f25a776dffcaf14b590f60423c9a742552efe7d17edc52672fc77516e88f",
+-  "sprint_id": "android-pilot-byo-gemini-r1",
+-  "mission_title": "Android Pilot settings and one Gemini question",
+-  "status": "human_decision_required",
+-  "current_phase": "human_decision_required",
+-  "current_role": "orchestrator",
+-  "review_cycle": 2,
++  "state_revision": 5,
++  "last_event_id": "a-f1-host-feasibility-20261128:0005",
++  "last_event_hash": "549f07a7089d852e38bbebe1e05175c49dfd3cc03d4506c9eba1c180e99aac53",
++  "sprint_id": "a-f1-host-feasibility-20261128",
++  "mission_title": "A-F1｜離線合成 host 交易與限定 R1 可行性",
++  "status": "engineering_planning",
++  "current_phase": "engineering_planning",
++  "current_role": "senior_product_engineer",
++  "review_cycle": 0,
+   "max_review_cycles": 3,
+-  "human_approval_required": true,
+-  "blocking_reason": "Item 1 source and bounded host tests complete; items 5/6 unimplemented because exact v5 cannot honestly represent typed feedback/supplement lineage. Proposed ADR-0013 needs Founder schema/upgrade review; no bypass or interim package.",
+-  "blocked_phase": "implementation",
+-  "resume_phase": "engineering_planning",
+-  "active_decision_ids": [
+-    "ANDROID-M3-GEMINI-R3-TYPED-MODEL-SCHEMA"
+-  ],
++  "human_approval_required": false,
++  "blocking_reason": null,
++  "blocked_phase": null,
++  "resume_phase": null,
++  "active_decision_ids": [],
+   "decision_resolution": null,
+-  "last_completed_phase": "implementation",
++  "last_completed_phase": "product_review",
+   "next_action": null,
+   "base_branch": "develop",
+-  "working_branch": "codex/android-pilot-arm64-r1",
+-  "repository_head": "26130b9106f9efe52496ca5de659879ddc85d3e8",
+-  "working_tree_digest": "8b1b18aef869fda10066f7d9d93ec00b52c16dab309d692938a07ef244630aec",
++  "working_branch": "codex/r3-gov-01-governance-candidate",
++  "repository_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
++  "working_tree_digest": "ed391a8bfe0af446f5022635cf415976ecfcd8cdbf5e7a5f7103c508eca4d27a",
+   "artifacts": {
+     "current_mission": "ready",
+-    "product_review": "approved_with_conditions",
+-    "engineering_plan": "approved",
+-    "engineering_report": "human_decision_required",
++    "product_review": "approved",
++    "engineering_plan": "pending",
++    "engineering_report": "pending",
+     "theory_alignment_review": "pending",
+-    "decision_required": "open",
+-    "sprint_report": "human_decision_required"
++    "decision_required": "not_required",
++    "sprint_report": "pending"
+   },
+   "verification": {
+     "repository_verify": {
+-      "status": "failed",
+-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\verify.ps1",
+-      "exit_code": 1,
+-      "completed_at": "2026-11-17T17:01:26.738Z",
+-      "repository_head": "26130b9106f9efe52496ca5de659879ddc85d3e8",
+-      "working_tree_digest": "d22833455a4a88e9305100857a0754bec1534049465ab20cfbcb5658d2c1fac4"
++      "status": "not_run",
++      "command": null,
++      "exit_code": null,
++      "completed_at": null,
++      "repository_head": null,
++      "working_tree_digest": null
+     },
+     "manual_ui": {
+       "status": "not_run",
+@@ -49,6 +47,6 @@
+       "evidence_reference": null
+     }
+   },
+-  "created_at": "2026-11-14T17:26:26.627Z",
+-  "updated_at": "2026-11-18T14:21:29.771Z"
++  "created_at": "2026-11-28T17:53:52.448Z",
++  "updated_at": "2026-11-29T15:21:50.191Z"
+ }

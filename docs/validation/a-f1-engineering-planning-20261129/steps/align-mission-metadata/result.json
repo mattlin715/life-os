@@ -1,0 +1,10 @@
+{
+  "action": "align-mission-metadata",
+  "exit_code": 0,
+  "before_sequence": 5,
+  "after_sequence": 5,
+  "before_phase": "engineering_planning",
+  "after_phase": "engineering_planning",
+  "original_event_prefix_preserved": true,
+  "timestamp_utc": "2026-11-29T15:21:56.919084+00:00"
+}

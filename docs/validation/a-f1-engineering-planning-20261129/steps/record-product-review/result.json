@@ -1,0 +1,10 @@
+{
+  "action": "record-product-review",
+  "exit_code": 0,
+  "before_sequence": 3,
+  "after_sequence": 4,
+  "before_phase": "product_review",
+  "after_phase": "product_review",
+  "original_event_prefix_preserved": true,
+  "timestamp_utc": "2026-11-29T15:21:46.233019+00:00"
+}
