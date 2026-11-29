@@ -1,0 +1,154 @@
+# Life OS v15 — REVIEWER_RECEIPT
+
+日期：2026-11-27（Asia/Taipei）
+狀態：交接理解待 Founder 確認。這是獨立接手審閱，不是實作驗收、產品核定或工程啟動。
+
+## 1. 我的理解
+
+Life OS 要減少的是「我得先把所有記錄整理好，才有辦法理解自己」的負擔。它讓人從一個片刻或一次回看開始，看到可核對的依據和不同例子，反駁不適用的解釋，最後用自己的話留下目前的理解；後來的生活仍能改變它。因此，對話數量、AI 回覆長度或存了多少分析，都不是核心成果。We Build Mirrors, Not Oracles。
+
+故事 a：有些時候期待被理解卻沒說出口，但 11/16 說出需求後得到支持是重要反例。可以探索「在什麼關係與情境下，我擔心說出來」，不能推定「我不表達」是所有困境的根因。
+
+故事 b：我已經說過、對方仍沒有回應時，要把對方的回應、資源與權力等外在條件放回畫面。不能再要求我勇敢一次，或把記錄中沒有寫到誤認成現實中沒有做過。真實 B2 必須面對同一次實際生成的觀察及我的補充，不能改寫原片刻或原回答來製造反駁成功。
+
+故事 c：內容稀少、互相矛盾或只有既有理解時，可以不知道、先放著、沒有新發現。理解是我對生活的看法，不是另一件獨立生活事件；不能把同一理解與其來源重複計數，硬湊共同模式。
+
+「我的理解」由本人撰寫、可留空標題、可修訂，是獨立內容。AI 回饋即使被保留，也只是帶有來源與不確定性的參考，不能自動成為我的意思。全部來源刪除後，我仍有權修訂自己的理解；系統移除它保存的來源原文，顯示來源缺失，不代替我重寫本人文字。本人曾貼進理解的引文可能仍在舊版本；只改當前版本不等於清除所有歷史，A 若要移除整份歷史須刪除該理解。
+
+A 是保存與生命週期的可信基礎；B 要證明單片刻的真實 AI 陪伴與有界反駁；C 要證明跨時間回看能看見支持、反例與理解變化。A PASS 不能取代 B 的語意品質或 C 的生活價值。
+
+## 2. 精確來源與完整性
+
+- Repository：https://github.com/mattlin715/life-os
+- 指定 handoff commit：a9433c4e3a979110e5d159d60e2bfea6a536a1f2
+- 程式保存 base：388d9304988a46c548cc124fe820d61957f2c3ea
+- base tree：fa8408ed3e42e4362a8d21d5e20c93e2e336d062（由 archive 重建比對一致）
+- handoff tree：d2eeca50e8dbcab3db1b4c8c11e2fa47b132d1e9（由 archive 重建）
+- 原型 SHA256：91eb8d73442bffd109037f526344802876eff66f871e9641f8e190553547ac96
+- Design Review 02 ZIP SHA256：dd71d48ec616c82017677a6a61db37144d0788c2eb724d7526552bb0ac8c9af9
+- Exact Design 02 ZIP SHA256：9e54a4b89f2e5fb8bd5b3d900241b80168cfac3e9b164460b9941806bf142cd1
+
+使用指定 SHA 的 GitHub codeload archive，解開到 repo 外的暫存目錄；沒有切換、fetch、修改現有 checkout。現有 checkout HEAD 是 ca5f32d2bc1ab73b3aa6f8cee5d5467823b6b16e，沒有拿它代替審閱基準。
+
+原版 verify_handoff.py 實際執行 exit 0 / PASS：29 個 manifest 檔案、Design ZIP 6 檔／5 個內部 hashes、Exact ZIP 9 檔／8 個內部 hashes。這只證明交接完整性。另逐檔比較兩份 commit archive：base 1071 檔、handoff 1101 檔，僅增加 handoff 目錄的 30 檔，沒有其他修改／刪除。審閱抽出來源的 1101 檔未變。
+
+證據：handoff-verification.txt、evidence/source-verification.json、evidence/tree-verification.json。完整交接原件保存在本包 handoff/，未改寫。
+
+## 3. 已讀範圍與判讀順序
+
+已讀交接 README、01_PRODUCT_INTENT、02_DECISION_LEDGER、03_PROTOTYPE_WALKTHROUGH、04_CLOUD_ENGINEERING_SCOPE、05_TWO_SESSION_PROTOCOL、prompts/REVIEWER；Design Review 02 的 00–03 與原始 HTML；Exact Design 02 的 00–05、CHANGES_FROM_01、FILES，以及來源綁定與 manifests。
+
+已查根目錄 AGENTS.md、AI_CONTRIBUTOR_GUIDE、文件索引與相關治理路線，Constitution、Philosophy、Principles、Identity、Memory、Awareness、Growth、AI、Reflection、Privacy，Core Experience Contract、ADR-0007／0009／0010／0011／0012／0013、相關架構與 workflow 狀態。README／MVP／harness 為任務相關範圍查閱，不宣稱整個 repository 全面稽核。
+
+權威依序為 Constitution、Book Zero、已接受 ADR、Book One、harness／程式。原件中的歷史待決，僅依最新 decision ledger 明列範圍更新；不把樣品的方便寫法當成正式資料契約。
+
+## 4. 實際操作方法與限制
+
+實際以 Playwright 驅動 Chromium 156.0.8078.79，載入未修改的原始 HTML，逐次 click／fill／select。不是用程式閱讀或作者截圖代替操作。每個編號均有同次畫面 PNG 與可存取 DOM TXT，actions.jsonl 記錄輸入；evidence/index.html 可逐張查閱。
+
+有效走讀 viewport 為 390×844、deviceScaleFactor 1、hasTouch true、isMobile false，為手機寬度的桌面瀏覽器視窗，非 Android 或手機瀏覽器驗收。headless 模式仍實際執行 HTML／JS 及 UI 事件。只用虛構文字。127.0.0.1 隔離靜態服務，沒有公開匿名預覽；瀏覽器阻擋全部外部請求，Google Fonts 使用 fallback，沒有真正 AI request。
+
+原始 HTML 沒有 charset／viewport meta。初始化 001–003 曾遇伺服器預設編碼及 mobile emulation 980 CSS 寬度；改用 HTTP UTF-8 回應與上述 390 視窗，未改原檔。001–003 不作合格走讀證據。004–028、029–070、071–181 是不同瀏覽器生命週期的操作段；環境重啟後有重走。它們不是同一份資料跨程序持久保存的證據。
+
+曾有測試選取器找「上一頁」但實際是「回到這份理解」、以及找已刪來源展開項的操作失敗；均按實際畫面調整，未改樣品。026 的一次後來片刻導航未變更，049 及 164 後成功，未據單次結果判定穩定缺陷。證據編號代表觀察順序，不是 181 個獨立測例。
+
+## 5. W1–W11 實走證據表
+
+下列編號皆指 evidence/NNN.png 與 evidence/NNN.txt；詳細操作見 actions.jsonl。成功僅指原型操作，不表示 native／AI 通過。
+
+| ID | 實際入口與操作 | 看見的結果與限制 | 證據／狀態 |
+| --- | --- | --- | --- |
+| W1 | 今天→寫下虛構片刻→保存→陪我想一想→回答→寫理解；標題留白、取消保留 AI | 單片刻先問題；自己寫的理解可以獨立保存；空白標題顯示摘要。正式 title NULL 的差異另列 | 004–016、029–040；成功／差異 |
+| W2 | 回答中先到這裡→首頁接續；另開未存理解用 X 放棄；後來片刻返回再接續 | 首頁續作與回看邀請並存，回答／後來片刻草稿在本程序保留；X 沒刪已存內容 | 009–011、049–052、062–065；成功 |
+| W3 | 故事 a→回看四片刻→展開分享→一起看→有點像→回答→寫理解 | 支持例與 11/16 例外同時出現；回應保留關係與情境，不宣判單一根因；保存本人文字 | 071–080；成功（預寫內容） |
+| W4 | 故事 b→四片刻觀察→不太像→補充已向主管表達仍被交辦→保存→查看分享與回應 | 原片刻未改；分享有原內容、觀察、問題與補充；回應承認「記錄沒寫到」不等於沒做。原觀察已很克制，因此不是實際錯誤假設被撤回的 B2 證據 | 081–088；路徑成功／AI 未驗 |
+| W5 | 故事 c→一起看→先到這裡 | 顯示背景不同、資料不足，不勉強連起來；可退出，沒有被迫產生理解 | 089–092；成功（預寫內容） |
+| W6 | 理解出處→小箭頭回片刻→展開思考紀錄→返回；另走種子理解出處 | 片刻正文與理解分開，能看回答；取消保留的 AI 沒出現；返回理解保留展開狀態。未量測精確 scroll pixel／Android back | 022–025、144–145；成功／有限 |
+| W7 | 理解→記下後來發生的事→返回→接續→保存；先退出維持，再走明確修訂 | 返回保留文字與導覽；只新增片刻不自動改理解。第二輪明選更新一份理解，保存新寫法及舊版本；仍是記憶體示例 | 049–061、163–181；成功 |
+| W8 | 帶理解一起看→直接關聯一組→取消組選→個別勾選→收折／查找→分享 | 組選與個選可分開；無符合搜尋項時既有選取未消失；四片刻加兩份理解有明確標示理解不是生活事件。沒有外傳同意或真實傳送 | 053–059、134–140；成功 |
+| W9 | 故事 e：24 片刻／12 理解；兩列表搜尋、單端／雙端日期、顯示更多；打開略過／暫放項、還原理解 | 10→20 片刻、10→12 理解；片刻搜尋「天空」、理解搜尋「自在」，日期與更新日期篩選可操作；淡化項仍可閱讀，返回保有篩選 | 093–119；成功 |
+| W10 | 齒輪→回看設定關閉／14 天→取消；外觀色調／字體預覽→取消→重開套用杏橙；小提醒新增／X | 取消設定維持原值；外觀套用後返回列表且原批次保留；提醒移除不刪理解。字體為 fallback；未逐色檢查對比、未套用回看頻率或測通知 | 018–021、120–132；成功／有限 |
+| W11 | AI 保留取消仍保存；AI 起草預覽→採用→復原；刪片刻預覽／確認→看理解出處→修訂→看舊文→刪理解 | 刪源後理解留下、原文缺失標記、箭頭消失；仍可改寫，舊版仍在；刪理解後片刻列表仍在。刪除文案與正式 dependent purge 有差異；沒有 DB 清除證明 | 013–016、144–160、174–176；成功／差異 |
+
+沒有整項 W-ID 被跳過；上述未驗分支與平台限制保留，不以表中「成功」抹除。
+
+## 6. 能力分類與歷史核定更新
+
+| 分類 | 本次認定 | 依據與邊界 |
+| --- | --- | --- |
+| 已確認體驗 | 三入口；片刻先提問／跨片刻先觀察；續作與退出；本人理解；來源往返；後來片刻與明確修訂；搜尋、狀態、設定與提醒的方向 | D1 接受互動方向，加本次 W 操作。不是完整 production 能力核定 |
+| 原型示例／占位 | 固定故事日期 2026-11-28；預寫問題／觀察／補充回應；JS 記憶體保存；AI 起草與保留 checkbox；模型設定與通知相關示意 | 不是真實模型、跨程序持久化、通知、同意或 AI 保存政策。設定內未實作項仍是占位 |
+| 已核 A 限制 | A1 本人獨立可修訂理解；A2 單一 app-private canonical、精確版本、原子保存；A2-a fresh synthetic 不升級；A2-b 後來片刻只是明確導覽；A2-c A 暫不理解匯出；A2-d 非正文提交查回；A3 刪源留理解並清系統副本；A4 程序內草稿 | D2 已核，不重問。A 不匯出只是此工程階段限制，不改成永遠不可匯出產品方向 |
+| 已核 Exact02／限定 R1 | A schema 15001、獨立身分與 verifier；Tx P／Tx E；receipt 限額與未知保全；窄範圍 SQLite 恢復；writer 抽取保留 v5 gates | D3 更新 Exact 原件「R1 待核」。設計核定不等測試已執行或產品實作授權 |
+| 尚待核定／交付 | B2 真實補充反駁的六段精確輸入、用途／輸出／保留；B 草稿；AI 起草獨立用途與同意；AI 持久保留前置；C 批選／理解來源送出及檢索治理；真實私人資料與後續邀測；字體授權與正式外觀證據 | 不由 D1 或 D3 一次接受。既有 B1 有限回饋不能當 B2；正式 C 仍受 ADR-0010／架構 11、13A、14B 等適用 gates 約束 |
+| 本輪不做 | 產品與治理修改、實作、ADR 接受、Git stage／commit／push／PR／merge、建包／裝置、模型／金鑰／私人資料 | 使用者與 REVIEWER prompt 明確限定，只讀、原型操作、自己的報告 |
+
+更新對應：Design Review 02 的 A1–A4 等「待核」由 D2 在列明範圍更新；Exact02「R1 尚未核」由 D3 限定更新。D5 是當時交接保存授權，不能延伸成這個 session 的 repo／Git 寫入授權。ADR-0013 仍 Proposed；R3 human_decision_required、M2-D／036 STOP 不變。
+
+## 7. V01–V15 與固定版本程式的實際對應
+
+以下檔名／符號均在指定 handoff 的完整來源查閱；並非從目前 checkout 推測。行號僅為定位，沒有把程式閱讀當實跑 native。完整可查來源：https://github.com/mattlin715/life-os/tree/a9433c4e3a979110e5d159d60e2bfea6a536a1f2
+
+| ID／原型意圖 | 實際來源與目前證據 | A-F1 建議保護範圍（未啟動）／仍欠項 |
+| --- | --- | --- |
+| V01 首頁三入口、續作與邀請 | src/main.tsx:8 掛載 AndroidM2C；src/android-m2c/AndroidM2CApp.tsx:95、270 的 composer／list／reflection flow，沒有 v15 我的理解三入口 | 契約不破壞原 v5；三入口、續作、邀請屬後續 UX |
+| V02 單片刻先問題、跨片刻先觀察 | ReflectionJourney.tsx:188；pilotModel.ts:61 createTrial 是單來源問答；:124 createFeedback 為精確問答的回饋 | 保護原 source／問答寫入語意；跨片刻觀察是 C，未有原型等價能力 |
+| V03 暫停、接回、放棄 | AndroidM2CApp 與 ReflectionJourney 的 React state；src/app/reflectionDraft.ts:18、158 有既有保存／清草稿 helper | A4 程序內；receipt 處理未知 commit，不是草稿持久化。v15 完整續作 UX 欠項 |
+| V04 作者、原文、可反駁 | ReflectionJourney.tsx:120 canCorrectResponse 是更正已存回答；PilotModelPanels.tsx:157 PilotModelFeedback 無補充反駁入口；native android_pilot_model.rs:284、299、312 校對來源與問答 | 保護作者、精確版本與 stale 拒絕；CorrectResponse 不能冒充對 AI 提出異議，B2 未交付 |
+| V05 本人理解、命名可空 | androidM2CStore.ts:26 M2CStore 無理解 CRUD；schema_v5.sql:148 artifact_heads 列舉沒有 understanding；src／src-tauri 查無 A schema 15001／a_understanding／v15_a_ | 新 A 獨立 head／revision、nullable title、exact refs、native readback；不能把 AI artifact 改名充當理解 |
+| V06 AI 起草與復原 | pilotModel.ts:26 ModelPort 只有問答／回饋／保存，沒有理解起草 task | 延後；A-F1 不加模型 task。用途、同意與復原 UX 另審 |
+| V07 AI 可保留或不存 | pilotModel.ts:124 回饋只在 state；android_pilot_model.rs:400 回傳解析結果，:422 save 寫 question／answer ticket，非回饋持久化 | 不新增 AI artifacts 保存；預勾 checkbox 不構成授權，與 Phase 4 明確接受語意分清 |
+| V08 精確分享與當次送出 | PilotModelPanels.tsx:199–215 預覽原文／問題／答案；android_pilot_model.rs:221 feedback_body 三欄；src/app/HistoricalConsentPreflight.tsx:31 為既有 Phase 3B 流程 | 保護內容綁定與不得暗送；B2 六段、C packet 各自缺口；選取／預覽／保留均不是同意 |
+| V09 日期、母片刻、直接關聯與一層批選 | src/historicalContext/selection.ts:15 toggleHistoricalContextSelection 是顯式 ID 選取；retrieve.ts 為有界本機檢索，無理解關聯圖 | A exact refs 與導覽關聯；批選 UX、6A 外送核對、C eligibility 未完成，不能自動遞迴 |
+| V10 理解與片刻雙向、當時／現在 | schema_v5.sql:62 source_revisions、:86 heads；HistoricalProvenanceInspector.tsx:178 有既有 exact artifact provenance 查閱；無理解生命週期圖 | A 固定版本連結與來源缺失標記；雙向閱讀與返回位置仍需 UX／裝置證據 |
+| V11 後來片刻與明確修訂 | AndroidM2CApp.tsx:189／203 寫後讀回，僅既有片刻操作；無理解 revise／follow-up API | moment_create_linked 同 Tx E，導覽不變理解；u_revise 明確指定一份。跨理解來源及 C 自動分析不在 A-F1 |
+| V12 先略過／先放一放 | 現有 skipReflection 是流程離開，無 v15 片刻略過／理解暫放的對等持久欄位 | 不藉 A-F1 偷補正式欄位或 C 選材規則；後續本機 UX |
+| V13 雙列表搜尋、日期、分批 | src/app/experienceTimeline.ts:46 filterExperienceTimeline 有 NFKC 文字與建立日期篩選；:55 單端日期回 blocked/missing_dates；非 Android 理解列表 | 部分可參考，不是 v15 完成；單端日期、理解建立／更新日期、雙列表與分批後續做 |
+| V14 統一設定、字體色調、小提醒 | AndroidM2CApp 既有設定為語言／模型 key 等，無六色調與本人小提醒完整流程 | A-F1 不做主題／通知／模型提醒；正式字體與設定持久化欠項 |
+| V15 刪除影響與雙向生命週期 | schema_v5_experience_write.rs:491 dependent、:635 invalidation、:1107 apply_command；schema_v5_android_reflection.rs:1737 測例定義 source edit invalidation／delete purge | 抽取保留舊 dependent purge；新 A 刪源留理解、去除系統副本／標記缺失、receipt scrub 同 Tx E。測例只讀未跑，沒有 DB purge PASS |
+
+補充原子性定位：schema_v5_experience_write.rs:1462 prepare_write、:1523 execute_with_adapter 包含自身交易；:1626 execute_disposable／:1641 execute_direct_fresh 區別 origin。抽取應落在私有 transaction-local effects 及同構 checks，不能先呼叫已 commit 的 façade 再新增理解／關聯。android_m2a.rs:308 verify_ready、:331 create_fresh_exact_v5、:537 with_m2c_storage 是既有 v5 與 process mutex，不能直接宣稱具 A verifier 或跨程序鎖。
+
+## 8. 原型與契約的精確差異
+
+1. 刪片刻文案（147）說「已留下的理解、回答與 AI 回應會保留」。Exact A 要保留本人理解，但舊 v5 source dependent purge 不能因此被放寬；AI 回饋／共用思考紀錄的未決保存規則也不能由此接受。W11 只驗 UI 缺失顯示，未驗真正抹除。樣品與規格保留原樣，實作前用刪除矩陣逐項對照。
+2. 空白標題（079）原為空；再次選更新（177）標題欄出現正文摘要。HTML preserveInsight 使用 finalTitle，changeSaveMode 載入該值。產品與 Exact A 的 title NULL／fallback 僅顯示契約應優先：不能將顯示摘要寫成使用者命名。這是原型儲存捷徑，不是新產品決策。
+3. 原型 preserveInsight 保存複製的來源內容；canonical A 要 exact source versions／連結與受控清除，不能把 JS snapshot 當權威儲存設計。全部來源缺失仍可改寫的體驗成立，不等同其記憶體模型可移植。
+4. palettes 有六色，文字列五色；已知漏列包含晨光杏橙，125 實見。不是刪色或重開視覺設計的理由。Google Fonts 被阻擋，所以這次不核定原字體外觀或授權。
+5. 故事 b 的初次觀察已避免「沒表達」的定論，補充後又播放適當回應。可證明使用者有補充入口，不能證明模型在同一事件中真的修正了錯誤判斷。B2 必須另用真實模型及同次輸入／輸出核對。
+
+## 9. Exact02 限定 R1 與建議 A-F1
+
+A 身分 com.lifeos.review.v15.a，schema 15001；全新隔離合成資料、單一 app-private canonical SQLite、獨立精確 DDL/verifier。不把 15001 加入舊 v5 accepted schema，不升級或接入私人資料。
+
+Tx P 僅登記非正文 pending；Tx E 是唯一業務效果 commit，來源、理解、關聯、receipt 在同一交易。最多 64 筆未結案 receipt、最多一筆 pending、無背景 TTL；不存 payload／正文摘要作重放機制。ACK 遺失查回與不確定狀態須區分；not_found 不證明未提交，unknown 保全並阻擋 mutation，不自動清掉或重放。成功須 native 讀回確認。
+
+限定 R1 的程序邊界：S0 先做非 SQLite 身分／檔案邊界／header／receipt 預檢與 OS lock 內重查，S1 分類。只有已知本 A 建立、受控 fresh synthetic 原件、唯一符合條件的 rollback journal、DELETE／normal locking，無混合 WAL／SHM／super-journal、非 import／未知來源，才可能進 S2。S2 交真正 SQLite rw/no-create 回滾；SQLite 可能在完整驗證前改動原件。S3 仍須完整 exact schema、關聯、projection 等檢查，才能 Ready。後驗失敗是 blocked_after_recovery_attempt，不能說「拒絕即保證 bytes 未變」。不合格／未知狀態仍保全；不手刪 journal、不 repair、不 replay、不回退舊庫，不擴張成真實資料救援。
+
+建議下一工程任務仍為既定 A-F1：先取得 host 回歸現況；窄化抽取現有 writer，證明 Migration／DirectFresh 等價，再接 isolated A host 契約、交易、故障與 receipt 測試；真 journal、真跨程序鎖／崩潰點驗 R1。最小證據包含 Exact03 R01–R07、W01–W04，其他未跑逐案標記。Linux OS lock／SQLx／VFS 證據不能替 Android 背書；無法證明 Android 安全開庫時維持不可用。
+
+A-F1 不做完整 UI、IPC／Android 註冊、搜尋／主題、B/C、跨理解來源、AI artifacts 持久化、模型／金鑰／真實資料、遷移／匯出／同步、建包裝置或 PR。結果只能是「A-F1 工程候選待審」，不是 A 完成或可試用。本 session 尚未啟動 ENGINEER，也沒有代 Founder 接受下一階段。
+
+B1 已有有限單次回饋路徑，不能掩蓋 B2 未交付。C 還需合格的跨時間來源、支持與反例、治理與真實模型／人工驗收證據；至少三個獨立片刻、兩個時間點及兩個合格 evidence/reflection 來源等門檻不能用理解重複充數。只有兩件事時應是有界張力而非模式；首段 C 不自動送新增理解類型，完整「帶理解一起看」未交付。
+
+## 10. 最可能返工的五種偏移與最小防止方式
+
+| 我會拒絕的偏移 | 最小防止方式 |
+| --- | --- |
+| 用保存 AI 分析代替本人理解；把空白命名摘要寫成正式 title | 以本人 author、nullable title、獨立 head／revision 為契約；驗 AI 未保留也能保存／修訂 |
+| 把「你沒有表達」當共同答案；用改原回答來冒充 AI 反駁成功 | 保留同次來源／觀察／補充與作者邊界；故事 b 驗外在限制，故事 c 接受未知 |
+| 原型看起來能保存就照搬 snapshot／刪除保留政策；先舊 writer commit 再補 link | 寫前對 exact deletion／transaction 矩陣；同一 Tx E 故障測試，查本人理解保留與 source dependent scrub |
+| 把後來片刻關聯當證據或自動修訂；批選隱性遞迴並自動外送 | 導覽與精確來源分開；明選修訂；一層選取、可見 packet、用途與當次同意分開驗 |
+| 把 host PASS、合成 R1 或 A PASS 當 Android／真實 AI／核心價值完成 | 成果逐項列 platform、scope、not_run；保留 Android 停止條件與 B/C 獨立證據，不關閉舊 R3 gate |
+
+## 11. 尚缺證據與停止位置
+
+已完成：固定來源／manifest 核對、原始 HTML W1–W11 實際操作及配對證據、相關來源盤點與差異審閱。這次沒有產品程式修改，沒有新增實作測試。
+
+not_run：native A 契約與 durable reopen、Tx P／Tx E 故障注入、R1 crash／鎖／SQLite recovery、v5 回歸、Windows canonical scripts/verify.ps1、Android build／device／OS back、真實 AI B1/B2/C、實人資料、無障礙與所有色調／原字體完整驗收。交接中舊 repository_verify 的失敗紀錄不是本次重跑；不改寫成 PASS。來源中已有測試定義不代表這次執行。
+
+workflow 仍顯示 R3 human_decision_required（state_revision 56）；ADR-0013 Proposed、M2-D／036 STOP 不變。工程正式啟動時須核對適用任務入口，不能手改舊事件或造平行狀態掩蓋阻擋。
+
+本次沒有需要重開 A1–A4／R1 的新產品問題。現在只交 Founder 確認這份理解是否準確；不是請求再次核定已接受設計。待理解確認且另有明確工程指示，才由工程 session 執行限定任務。之後 reviewer 只對收到的精確來源／diff／log／測例獨立核對；沒有可讀材料就標「僅報告宣稱、未獨立核對」。
+
+允許行為只含只讀取得、核對、走讀與 repo 外報告。未修改 repo／Git／原件、未實作、未 stage／commit／push／PR／merge。交付停止於：交接理解待 Founder 確認。
