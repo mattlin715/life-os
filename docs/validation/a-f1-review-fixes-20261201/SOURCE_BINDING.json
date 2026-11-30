@@ -1,0 +1,20 @@
+{
+  "reviewed_start": "4c86fef0f02855f9be45c9005e05c3174cf1d8dc",
+  "code_origin_base": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "approved_plan": "c0c0b4640121a7f12bc2ac51b3f2c44164c9dbec",
+  "source_files": {
+    "src-tauri/src/a_f1_host.rs": "b1c0a317be55a7d14ca196644530c5119d751436fbb390c4c22866fbf6b15066",
+    "src-tauri/src/a_f1_transactions.rs": "43431212b5b41c9f4795cc2f39274e1537a4cd9d0245f4eaaeb73d8b397bd36b",
+    "src-tauri/src/a_f1_host_tests.rs": "20239922fc3131891d79cfa912d8d6b8af214d1249b587767324b93508fe1a6c"
+  },
+  "final_run_source_manifest": "FINAL_SOURCE_HASHES.json",
+  "before_fix_note": "reviewed source plus observation/fault seams and connection boundary; no admission/effect/start fixes yet. Per-stage test corrections saved separately in regression-before-fix/.",
+  "old_preflight_source_sha256": "282dc374a4d8fc391952cab084a8f95a37cf1218a81c00266e527fdbb3dbe0fe",
+  "new_preflight_source_sha256": "282dc374a4d8fc391952cab084a8f95a37cf1218a81c00266e527fdbb3dbe0fe",
+  "before_fix_tests_by_log": {
+    "regression-before-fix-after-start": "regression-before-fix/a_f1_host_tests.rs",
+    "regression-before-fix-compiled": "regression-before-fix/tests-after-private-field-correction.rs",
+    "regression-before-fix-valid-fixtures": "regression-before-fix/tests-after-fixture-guard-correction.rs",
+    "f2-before-fix-complete-fixtures": "regression-before-fix/tests-after-immutable-fixture-correction.rs"
+  }
+}

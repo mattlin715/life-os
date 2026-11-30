@@ -1,0 +1,84 @@
+warning: unused import: `execute_replacement`
+ --> src/schema_v5_founder_activation.rs:4:35
+  |
+4 |     create_owned_verified_backup, execute_replacement, inspect_readiness_filesystem,
+  |                                   ^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable statement
+   --> src/schema_v5_founder_activation.rs:808:5
+    |
+804 |       return Err("founder_restore_windows_only".into());
+    |       ------------------------------------------------- any code following this expression is unreachable
+...
+808 | /     for path in [&operation.backup, &operation.staging, &operation.state] {
+809 | |         if path.exists() {
+810 | |             fs::remove_file(path).map_err(|_| "founder_restore_cleanup_failed")?;
+811 | |         }
+812 | |     }
+    | |_____^ unreachable statement
+    |
+    = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `guard`
+   --> src/schema_v5_founder_activation.rs:790:9
+    |
+790 |     let guard = ExclusiveOperationGuard::acquire(&quiescence).map_err(|error| error.code)?;
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_guard`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `life-os` (lib) generated 3 warnings (run `cargo fix --lib -p life-os` to apply 2 suggestions)
+   Compiling life-os v0.3.0 (/source/src-tauri)
+warning: `life-os` (lib test) generated 3 warnings (3 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.31s
+     Running unittests src/lib.rs (/cache/target/debug/deps/life_os_lib-fe67727a8aa526a7)
+
+running 6 tests
+F1 effect receipt: rejected=true sqlite_opens=0 preserved=true
+F1 settle receipt: rejected=true sqlite_opens=0 preserved=true
+F1 effect journal: rejected=true sqlite_opens=0 preserved=true
+F1 settle journal: rejected=true sqlite_opens=0 preserved=true
+F1 effect wal: rejected=true sqlite_opens=0 preserved=true
+F1 settle wal: rejected=true sqlite_opens=0 preserved=true
+F1 effect db_identity: rejected=true sqlite_opens=0 preserved=true
+F1 settle db_identity: rejected=true sqlite_opens=0 preserved=true
+F1 effect receipt_identity: rejected=true sqlite_opens=0 preserved=true
+F1 settle receipt_identity: rejected=true sqlite_opens=0 preserved=true
+F1 effect lock_identity: rejected=true sqlite_opens=0 preserved=true
+test schema_v5_migration::a_f1_host::tests::f1_pending_to_effect_changes_refuse_before_any_further_sqlite_open ... ok
+F1 settle lock_identity: rejected=true sqlite_opens=0 preserved=true
+test schema_v5_migration::a_f1_host::tests::f1_pending_settlement_changes_refuse_before_any_sqlite_open ... ok
+test schema_v5_migration::a_f1_host::tests::f2_ack_loss_exact_readback_clears_unknown_once_without_replay ... ok
+F2 receipt_result: unknown=true next_blocked=true unchanged=true
+F2 receipt_result: status_rejects=true listing_rejects=true
+F3 writer rejects zero start=true; complete graph rejects=true
+test schema_v5_migration::a_f1_host::tests::f3_first_revision_zero_start_rejected_by_writer_and_graph_gate ... ok
+F2 graph_body: unknown=true next_blocked=true unchanged=true
+F2 graph_body: status_rejects=true listing_rejects=true
+F2 read_failure: unknown=true next_blocked=true unchanged=true
+test schema_v5_migration::a_f1_host::tests::f3_later_no_start_and_all_removed_remain_revisable ... ok
+F2 normal_ack_read_failure: unknown=true next_blocked=true unchanged=true
+test schema_v5_migration::a_f1_host::tests::f2_unknown_commit_requires_exact_effect_and_preserves_unknown_without_replay ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 289 filtered out; finished in 2.75s
+
+     Running unittests src/main.rs (/cache/target/debug/deps/life_os-e351976325b22d4a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/schema_v5_backup.rs (/cache/target/debug/deps/schema_v5_backup-70de03266d7238d1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+     Running tests/schema_v5_contract.rs (/cache/target/debug/deps/schema_v5_contract-808d5bc51124b245)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+

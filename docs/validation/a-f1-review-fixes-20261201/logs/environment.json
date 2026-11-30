@@ -1,0 +1,18 @@
+{
+  "label": "environment",
+  "command": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "a-f1-fixes-20261201",
+    "sh",
+    "-c",
+    "cat /etc/os-release; uname -m; id; rustc --version; cargo --version; node --version; pkg-config --modversion glib-2.0 gtk+-3.0 webkit2gtk-4.1"
+  ],
+  "cwd": "/workspace/life-os",
+  "started_at": "2026-11-30T16:19:13.316892+00:00",
+  "finished_at": "2026-11-30T16:19:13.567908+00:00",
+  "duration_seconds": 0.251,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-fixes-20261201/logs/environment.log"
+}

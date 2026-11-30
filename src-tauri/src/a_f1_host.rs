@@ -3,7 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 use std::sync::{
-    atomic::{AtomicBool, Ordering},
+    atomic::{AtomicBool, AtomicUsize, Ordering},
     Arc,
 };
 use std::{
@@ -399,6 +399,7 @@ struct Owner {
     _lock: Arc<File>,
     generation: String,
     poisoned: AtomicBool,
+    sqlite_opens: AtomicUsize,
     state: tokio::sync::Mutex<transactions::ProcessState>,
     execution: tokio::sync::Mutex<()>,
 }
@@ -560,6 +561,7 @@ async fn admit_with_read_hook(
             _lock: lock,
             generation: random_id("")?,
             poisoned: AtomicBool::new(false),
+            sqlite_opens: AtomicUsize::new(0),
             state: tokio::sync::Mutex::new(transactions::ProcessState::default()),
             execution: tokio::sync::Mutex::new(()),
         })

@@ -1,0 +1,948 @@
+{
+  "reviewed_start": "4c86fef0f02855f9be45c9005e05c3174cf1d8dc",
+  "status": "candidate_pending_rereview",
+  "commands": [
+    {
+      "label": "affected-host-final",
+      "command": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "exec",
+        "--env",
+        "AF1_EVIDENCE_DIR=/evidence/final",
+        "--workdir",
+        "/source",
+        "--user",
+        "1000:1000",
+        "a-f1-fixes-20261201",
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::a_f1_host::tests",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/workspace/life-os",
+      "started_at": "2026-11-30T16:23:26.381561+00:00",
+      "finished_at": "2026-11-30T16:24:00.067964+00:00",
+      "duration_seconds": 33.686,
+      "exit_code": 0,
+      "log": "logs/affected-host-final.log",
+      "log_sha256": "b51b97a18c48c0f0d3b9157ee2ff33d87d38481803d7da6434b37ee9e5da2246",
+      "summaries": [
+        {
+          "result": "ok",
+          "passed": 28,
+          "failed": 0,
+          "ignored": 1,
+          "filtered": 266
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 12
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 8
+        }
+      ],
+      "named_tests": [
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::ax01_two_revisions_nullable_title_exact_refs_reopen_and_deleted_source_still_editable",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::ax04_concurrent_same_handle_shares_once_other_inputs_old_handles_and_op_ids_rejected",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::ax05_pending_unknown_requires_proof_before_not_applied_terminal_ack_and_not_found",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::ax03_all_seven_kinds_process_termination_preserves_graph_or_refuses_unknown_journal",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::ax07_multi_source_removed_start_not_promoted_and_changed_refs_require_fresh_confirmation",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::ax08_delete_preview_drift_complete_purge_and_source_preservation",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::ax09_10_drafts_do_not_write_utf8_limits_cursor_and_cross_head_revision_reject",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f1_pending_settlement_changes_refuse_before_any_sqlite_open",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f1_pending_to_effect_changes_refuse_before_any_further_sqlite_open",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f2_ack_loss_exact_readback_clears_unknown_once_without_replay",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f2_unknown_commit_requires_exact_effect_and_preserves_unknown_without_replay",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f3_first_revision_zero_start_rejected_by_writer_and_graph_gate",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f3_later_no_start_and_all_removed_remain_revisable",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::ax06_receipt_capacity_64_no_ttl_and_explicit_terminal_release",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::initialization_each_process_interruption_preserves_mixed_or_published_bytes_without_reinitialization",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::r02_external_mismatch_and_r04_unknown_sidecars_never_open_sqlite",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::r01_real_tx_crash_r0_preserves_r1_engine_rolls_back_and_ack_crash_reads_once",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::r05_real_cross_process_os_lock_and_sqlite_lock_contention_preserve",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::r07_mixed_and_read_only_rollback_race_never_fall_back_to_writable",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::read_snapshot_holds_normal_sqlite_lock_until_closed_without_persistent_writes",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::receipt_committed_null_result_must_be_rejected_by_exact_ddl",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::receipt_null_kind_with_valid_result_ids_must_be_rejected",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::subprocess_fixture",
+          "result": "ignored"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::r03_internal_contract_and_r06_projection_reject_after_engine_attempt_preserving_recovered_bytes",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::w01_link_failure_rolls_back_core_and_ax02_link_does_not_change_understanding",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::w02_delete_scrub_failure_rolls_back_refs_links_core_and_receipt_ids",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::w04_a_and_v5_cross_reject_without_relaxing_original_gates",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::w03_precommit_rollback_and_durable_ack_loss_are_not_replayed",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::w04_same_core_story_matches_direct_fresh_and_migration_manifests",
+          "result": "ok"
+        }
+      ]
+    },
+    {
+      "label": "environment",
+      "command": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "exec",
+        "a-f1-fixes-20261201",
+        "sh",
+        "-c",
+        "cat /etc/os-release; uname -m; id; rustc --version; cargo --version; node --version; pkg-config --modversion glib-2.0 gtk+-3.0 webkit2gtk-4.1"
+      ],
+      "cwd": "/workspace/life-os",
+      "started_at": "2026-11-30T16:19:13.316892+00:00",
+      "finished_at": "2026-11-30T16:19:13.567908+00:00",
+      "duration_seconds": 0.251,
+      "exit_code": 0,
+      "log": "logs/environment.log",
+      "log_sha256": "40bbea892f8f2b1dc5e2cd85c5854959c4c4a7d43d3823b30d1d716e71199246",
+      "summaries": [],
+      "named_tests": []
+    },
+    {
+      "label": "f2-before-fix-complete-fixtures",
+      "command": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "exec",
+        "--env",
+        "AF1_EVIDENCE_DIR=/evidence/f2-before-fix-complete",
+        "--workdir",
+        "/source",
+        "--user",
+        "1000:1000",
+        "a-f1-fixes-20261201",
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::a_f1_host::tests::f2_",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/workspace/life-os",
+      "started_at": "2026-11-30T16:20:41.625859+00:00",
+      "finished_at": "2026-11-30T16:20:55.505130+00:00",
+      "duration_seconds": 13.879,
+      "exit_code": 101,
+      "log": "logs/f2-before-fix-complete-fixtures.log",
+      "log_sha256": "c0f2191942864f44fe5cba2c3dc7418d1b45fe5642b040ab8bbdf2f533ec4f57",
+      "summaries": [
+        {
+          "result": "FAILED",
+          "passed": 1,
+          "failed": 1,
+          "ignored": 0,
+          "filtered": 293
+        }
+      ],
+      "named_tests": [
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f2_ack_loss_exact_readback_clears_unknown_once_without_replay",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f2_unknown_commit_requires_exact_effect_and_preserves_unknown_without_replay",
+          "result": "FAILED"
+        }
+      ]
+    },
+    {
+      "label": "format-affected-files",
+      "command": [
+        "/workspace/a-f1-native-baseline-20261129/tools/rust-1.96.1/bin/rustfmt",
+        "--edition",
+        "2021",
+        "/workspace/r3-governance-source/src-tauri/src/a_f1_host.rs",
+        "/workspace/r3-governance-source/src-tauri/src/a_f1_transactions.rs",
+        "/workspace/r3-governance-source/src-tauri/src/a_f1_host_tests.rs"
+      ],
+      "cwd": "/workspace/life-os",
+      "started_at": "2026-11-30T16:23:25.689609+00:00",
+      "finished_at": "2026-11-30T16:23:25.838834+00:00",
+      "duration_seconds": 0.149,
+      "exit_code": 0,
+      "log": "logs/format-affected-files.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summaries": [],
+      "named_tests": []
+    },
+    {
+      "label": "necessary-v5-writer-caller",
+      "command": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "exec",
+        "--workdir",
+        "/source",
+        "--user",
+        "1000:1000",
+        "a-f1-fixes-20261201",
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::experience_write::tests",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/workspace/life-os",
+      "started_at": "2026-11-30T16:24:23.792721+00:00",
+      "finished_at": "2026-11-30T16:24:28.615425+00:00",
+      "duration_seconds": 4.823,
+      "exit_code": 0,
+      "log": "logs/necessary-v5-writer-caller.log",
+      "log_sha256": "0f8bb12a06fd22bb6d8422ec2c658ab297cc8c52796083b351452f1eb5a5e0ff",
+      "summaries": [
+        {
+          "result": "ok",
+          "passed": 22,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 273
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 12
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 8
+        }
+      ],
+      "named_tests": [
+        {
+          "test": "schema_v5_migration::experience_write::tests::ambiguous_commit_classifies_exact_post_or_pre_state_without_retry",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::create_writes_one_v5_revision_and_matching_v4_projection",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::deterministic_fixture_inputs_repeat_revision_and_manifest",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::all_create_failure_points_roll_back_authority_projection_and_guard",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::historical_representation_mismatch_fails_closed_before_source_mutation",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::import_failure_rolls_back_the_entire_new_batch",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::direct_update_delete_uncertain_commit_classifies_exact_pre_and_post_without_retry",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::import_is_atomic_duplicate_skipping_and_honest",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::malformed_v4_inconsistent_v5_and_newer_database_fail_closed",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::migration_receipt_manifests_remain_immutable_after_current_write",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::later_source_correction_preserves_already_invalidated_artifacts_without_duplicate_events",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::ordinary_consequence_failure_rolls_back_every_artifact_and_source_fact",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::parent_delete_exhaustively_purges_every_ordinary_state_fixture",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::ordinary_consequence_commit_ambiguity_accepts_only_exact_post_or_pre_state",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::parent_delete_purges_content_and_parent_scoped_records",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::stale_delete_and_missing_source_return_explicit_unchanged_outcomes",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::stale_update_rolls_back_without_revision_or_projection_change",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::update_appends_correction_and_preserves_prior_revision",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::update_and_delete_cascade_failures_roll_back_exactly",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::update_invalidates_every_supported_active_ordinary_state_and_cascades_history",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::update_invalidates_ordinary_artifact_without_rewriting_or_rebinding",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::experience_write::tests::update_preserves_adr_0009_cascade_without_rebinding",
+          "result": "ok"
+        }
+      ]
+    },
+    {
+      "label": "regression-before-fix-after-start",
+      "command": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "exec",
+        "--env",
+        "AF1_EVIDENCE_DIR=/evidence/before-fix",
+        "--workdir",
+        "/source",
+        "--user",
+        "1000:1000",
+        "a-f1-fixes-20261201",
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::a_f1_host::tests::f",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/workspace/life-os",
+      "started_at": "2026-11-30T16:17:49.680480+00:00",
+      "finished_at": "2026-11-30T16:18:05.409784+00:00",
+      "duration_seconds": 15.729,
+      "exit_code": 101,
+      "log": "logs/regression-before-fix-after-start.log",
+      "log_sha256": "ddad5604499b34c8fc4aea2be1d57aed4d6697e1d97b9baf806ece73b98a1644",
+      "summaries": [],
+      "named_tests": []
+    },
+    {
+      "label": "regression-before-fix-compiled",
+      "command": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "exec",
+        "--env",
+        "AF1_EVIDENCE_DIR=/evidence/before-fix",
+        "--workdir",
+        "/source",
+        "--user",
+        "1000:1000",
+        "a-f1-fixes-20261201",
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::a_f1_host::tests::f",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/workspace/life-os",
+      "started_at": "2026-11-30T16:18:52.308013+00:00",
+      "finished_at": "2026-11-30T16:19:22.462891+00:00",
+      "duration_seconds": 30.155,
+      "exit_code": 101,
+      "log": "logs/regression-before-fix-compiled.log",
+      "log_sha256": "e164331b6d1f99f60f91dfeedd260f5010fcebd4cb2f193cea0b7065bc456cc7",
+      "summaries": [
+        {
+          "result": "FAILED",
+          "passed": 2,
+          "failed": 4,
+          "ignored": 0,
+          "filtered": 289
+        }
+      ],
+      "named_tests": [
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f1_pending_to_effect_changes_refuse_before_any_further_sqlite_open",
+          "result": "FAILED"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f1_pending_settlement_changes_refuse_before_any_sqlite_open",
+          "result": "FAILED"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f2_ack_loss_exact_readback_clears_unknown_once_without_replay",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f3_first_revision_zero_start_rejected_by_writer_and_graph_gate",
+          "result": "FAILED"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f2_unknown_commit_requires_exact_effect_and_preserves_unknown_without_replay",
+          "result": "FAILED"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f3_later_no_start_and_all_removed_remain_revisable",
+          "result": "ok"
+        }
+      ]
+    },
+    {
+      "label": "regression-before-fix-valid-fixtures",
+      "command": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "exec",
+        "--env",
+        "AF1_EVIDENCE_DIR=/evidence/before-fix-valid-fixtures",
+        "--workdir",
+        "/source",
+        "--user",
+        "1000:1000",
+        "a-f1-fixes-20261201",
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::a_f1_host::tests::f",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/workspace/life-os",
+      "started_at": "2026-11-30T16:19:57.475757+00:00",
+      "finished_at": "2026-11-30T16:20:13.072978+00:00",
+      "duration_seconds": 15.597,
+      "exit_code": 101,
+      "log": "logs/regression-before-fix-valid-fixtures.log",
+      "log_sha256": "17bf3d800478237af8eaa1c2c1d73d2074e2c6e5631830eb22250eb25fdde890",
+      "summaries": [
+        {
+          "result": "FAILED",
+          "passed": 2,
+          "failed": 4,
+          "ignored": 0,
+          "filtered": 289
+        }
+      ],
+      "named_tests": [
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f1_pending_to_effect_changes_refuse_before_any_further_sqlite_open",
+          "result": "FAILED"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f1_pending_settlement_changes_refuse_before_any_sqlite_open",
+          "result": "FAILED"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f2_ack_loss_exact_readback_clears_unknown_once_without_replay",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f3_first_revision_zero_start_rejected_by_writer_and_graph_gate",
+          "result": "FAILED"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f2_unknown_commit_requires_exact_effect_and_preserves_unknown_without_replay",
+          "result": "FAILED"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f3_later_no_start_and_all_removed_remain_revisable",
+          "result": "ok"
+        }
+      ]
+    },
+    {
+      "label": "regression-before-fix",
+      "command": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "exec",
+        "--env",
+        "AF1_EVIDENCE_DIR=/evidence/before-fix",
+        "--workdir",
+        "/source",
+        "--user",
+        "1000:1000",
+        "a-f1-fixes-20261201",
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::a_f1_host::tests::f",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/workspace/life-os",
+      "started_at": "2026-11-30T16:17:25.227031+00:00",
+      "finished_at": "2026-11-30T16:17:25.274315+00:00",
+      "duration_seconds": 0.047,
+      "exit_code": 1,
+      "log": "logs/regression-before-fix.log",
+      "log_sha256": "320b0657d6090c506f21d2f547d503ed81b373e9e74587c8de3b8fd9de486cfe",
+      "summaries": [],
+      "named_tests": []
+    },
+    {
+      "label": "regressions-after-fix-01",
+      "command": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "exec",
+        "--env",
+        "AF1_EVIDENCE_DIR=/evidence/after-fix-01",
+        "--workdir",
+        "/source",
+        "--user",
+        "1000:1000",
+        "a-f1-fixes-20261201",
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::a_f1_host::tests::f",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/workspace/life-os",
+      "started_at": "2026-11-30T16:22:25.500537+00:00",
+      "finished_at": "2026-11-30T16:22:41.931680+00:00",
+      "duration_seconds": 16.431,
+      "exit_code": 0,
+      "log": "logs/regressions-after-fix-01.log",
+      "log_sha256": "127e04e1af269832cef5fab728b83c3156c3a4b899c2824b760d4913b23ac283",
+      "summaries": [
+        {
+          "result": "ok",
+          "passed": 6,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 289
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 12
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 8
+        }
+      ],
+      "named_tests": [
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f1_pending_to_effect_changes_refuse_before_any_further_sqlite_open",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f1_pending_settlement_changes_refuse_before_any_sqlite_open",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f2_ack_loss_exact_readback_clears_unknown_once_without_replay",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f3_first_revision_zero_start_rejected_by_writer_and_graph_gate",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f3_later_no_start_and_all_removed_remain_revisable",
+          "result": "ok"
+        },
+        {
+          "test": "schema_v5_migration::a_f1_host::tests::f2_unknown_commit_requires_exact_effect_and_preserves_unknown_without_replay",
+          "result": "ok"
+        }
+      ]
+    },
+    {
+      "label": "start-container",
+      "command": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "run",
+        "--detach",
+        "--name",
+        "a-f1-fixes-20261201",
+        "--user",
+        "1000:1000",
+        "--network",
+        "none",
+        "--workdir",
+        "/source",
+        "--mount",
+        "type=bind,src=/workspace/a-f1-fixes-20261201/source,dst=/source,readonly",
+        "--mount",
+        "type=bind,src=/workspace/a-f1-native-baseline-20261129/tools,dst=/opt/a-f1-tools,readonly",
+        "--mount",
+        "type=bind,src=/workspace/a-f1-native-baseline-20261129/cargo-home,dst=/cache/cargo-home",
+        "--mount",
+        "type=bind,src=/workspace/a-f1-native-baseline-20261129/cargo-target,dst=/cache/target",
+        "--mount",
+        "type=bind,src=/workspace/a-f1-fixes-20261201/generated-schemas,dst=/source/src-tauri/gen/schemas",
+        "--env",
+        "PATH=/opt/a-f1-tools/rust-1.96.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "--env",
+        "CARGO_HOME=/cache/cargo-home",
+        "--env",
+        "CARGO_TARGET_DIR=/cache/target",
+        "--env",
+        "RUSTC=/opt/a-f1-tools/rust-1.96.1/bin/rustc",
+        "--env",
+        "RUSTDOC=/opt/a-f1-tools/rust-1.96.1/bin/rustdoc",
+        "--env",
+        "RUSTUP_TOOLCHAIN=1.96.1",
+        "--env",
+        "CARGO_NET_OFFLINE=true",
+        "--mount",
+        "type=bind,src=/workspace/a-f1-fixes-20261201/evidence,dst=/evidence",
+        "--env",
+        "AF1_EVIDENCE_DIR=/evidence",
+        "sha256:16ee4c465976df4b8bbd941595f9938d110b58d36f97f0c149bbeb219acb3d65",
+        "sleep",
+        "infinity"
+      ],
+      "cwd": "/workspace/life-os",
+      "started_at": "2026-11-30T16:17:13.566259+00:00",
+      "finished_at": "2026-11-30T16:17:38.871982+00:00",
+      "duration_seconds": 25.306,
+      "exit_code": 0,
+      "log": "logs/start-container.log",
+      "log_sha256": "c62437bc02c79664b51b514b89aff31830c80b54a9bbe6c65e6534cafa3efb64",
+      "summaries": [],
+      "named_tests": []
+    },
+    {
+      "label": "stop-test-container",
+      "command": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "stop",
+        "a-f1-fixes-20261201"
+      ],
+      "cwd": "/workspace/life-os",
+      "started_at": "2026-11-30T16:25:27.531541+00:00",
+      "finished_at": "2026-11-30T16:25:37.627640+00:00",
+      "duration_seconds": 10.096,
+      "exit_code": 0,
+      "log": "logs/stop-test-container.log",
+      "log_sha256": "2e2c7226b651792cdd8165bb6a86d4fb1b71b4b437f4b14709f2cff1debb1b93",
+      "summaries": [],
+      "named_tests": []
+    }
+  ],
+  "final_host": {
+    "exit": 0,
+    "passed": 28,
+    "ignored_helper": 1
+  },
+  "necessary_v5_writer": {
+    "exit": 0,
+    "passed": 22
+  },
+  "targeted_six_already_included_in_final_28": true,
+  "original_unknown_journal_cases": {
+    "u_delete": {
+      "recovery": "not_run",
+      "unchanged_raw_hashes": {
+        "docs/validation/a-f1-host-feasibility-20261130/a-host/evidence/attempt-08/AX03-e-u_delete.graph.json": "c621ccc7082add2ddacce131bea3693e359b1dc43ae81c595512170ba6e017ad",
+        "docs/validation/a-f1-host-feasibility-20261130/a-host/evidence/attempt-08/AX03-e-u_delete-crashed/.v15-a.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "docs/validation/a-f1-host-feasibility-20261130/a-host/evidence/attempt-08/AX03-e-u_delete-crashed/HASHES.json": "f0d68a7aed46a2c476658f3cc425037e136166957cd3cc6aa7d3d55f5d4569f4",
+        "docs/validation/a-f1-host-feasibility-20261130/a-host/evidence/attempt-08/AX03-e-u_delete-crashed/METADATA.json": "6f2dc435b1de3a4e3d600f71a91c7a71df409ff824c515eb285e5492ec3678b9",
+        "docs/validation/a-f1-host-feasibility-20261130/a-host/evidence/attempt-08/AX03-e-u_delete-crashed/v15-a-fresh.receipt.json": "a62b8ef1def47012e93a2f63de21f8240541ef0f073ca33e76a890b56c4372b0",
+        "docs/validation/a-f1-host-feasibility-20261130/a-host/evidence/attempt-08/AX03-e-u_delete-crashed/v15-a-synthetic.db": "0d6027c7b7738c3ce1ae1505ad489e55e3c922fb316a3acdc001d088c14037d9",
+        "docs/validation/a-f1-host-feasibility-20261130/a-host/evidence/attempt-08/AX03-e-u_delete-crashed/v15-a-synthetic.db-journal": "d6d7554b235e8bf8b3eb1a43be402bcd6c94468009f521e067c7b77d69a1a45e"
+      }
+    },
+    "moment_delete": {
+      "recovery": "not_run",
+      "unchanged_raw_hashes": {
+        "docs/validation/a-f1-host-feasibility-20261130/a-host/evidence/attempt-08/AX03-e-moment_delete.graph.json": "b8b951f17750b41a1daecf269e3b4b90f9ba8ccbd5e0d964cf44010df6d1706a",
+        "docs/validation/a-f1-host-feasibility-20261130/a-host/evidence/attempt-08/AX03-e-moment_delete-crashed/.v15-a.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "docs/validation/a-f1-host-feasibility-20261130/a-host/evidence/attempt-08/AX03-e-moment_delete-crashed/HASHES.json": "70dd82c3bedfd4ed0326fb92eeea83138b0ca30c03b9709498db5dfa77035974",
+        "docs/validation/a-f1-host-feasibility-20261130/a-host/evidence/attempt-08/AX03-e-moment_delete-crashed/METADATA.json": "e64f240fc9372fae7c291943e84810425c9467bba4ff0c04f6bb3ee8632d72c5",
+        "docs/validation/a-f1-host-feasibility-20261130/a-host/evidence/attempt-08/AX03-e-moment_delete-crashed/v15-a-fresh.receipt.json": "80dc2c579a728d30a9b3dddebc1831bf1ab899424d758ff69e7c7f386ab45110",
+        "docs/validation/a-f1-host-feasibility-20261130/a-host/evidence/attempt-08/AX03-e-moment_delete-crashed/v15-a-synthetic.db": "50c40736156f48a1d9e6fbac6ae5f2582fcaa4112bf348213aab10a4f756eb4f",
+        "docs/validation/a-f1-host-feasibility-20261130/a-host/evidence/attempt-08/AX03-e-moment_delete-crashed/v15-a-synthetic.db-journal": "05dbf9d3c9086d6263b5563702385566fb59c6d12dd2ceca866a8921cce37677"
+      }
+    }
+  },
+  "journal_preflight_bytes_unchanged_from_reviewed_source": "282dc374a4d8fc391952cab084a8f95a37cf1218a81c00266e527fdbb3dbe0fe",
+  "new_AX03_run": {
+    "AX03-e-moment_correct.graph": {
+      "after": "76257d2c7300a561dee7ff5b7b4d75918f3534d9167cb863626c5528d2aa4df7",
+      "before": "76257d2c7300a561dee7ff5b7b4d75918f3534d9167cb863626c5528d2aa4df7",
+      "journal_after_crash": true,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-e-moment_create.graph": {
+      "after": "800fcf524705ad9e45666c5fc3fc3859a37a6c85be9f6ef92c047658baf649d4",
+      "before": "800fcf524705ad9e45666c5fc3fc3859a37a6c85be9f6ef92c047658baf649d4",
+      "journal_after_crash": true,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-e-moment_create_linked.graph": {
+      "after": "598aad18ac3b71a36f31e956e0314414fe34b6cc903efa0249a61396311fcdf4",
+      "before": "598aad18ac3b71a36f31e956e0314414fe34b6cc903efa0249a61396311fcdf4",
+      "journal_after_crash": true,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-e-moment_delete.graph": {
+      "after": "55553b18543ff58381cfc1ccd59191aedd54190c0a3e75c5d0409cf13990b6a6",
+      "before": "55553b18543ff58381cfc1ccd59191aedd54190c0a3e75c5d0409cf13990b6a6",
+      "journal_after_crash": true,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-e-u_create.graph": {
+      "after": "a9a27b48b52521e49e1938f1d6cdd8e8465135453518fed9991b0e08acb0f155",
+      "before": "a9a27b48b52521e49e1938f1d6cdd8e8465135453518fed9991b0e08acb0f155",
+      "journal_after_crash": true,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-e-u_delete.graph": {
+      "after": "923ab31ffc3cf723ef5c79b84f369353ae01014799cbc243fbd703c1481ad4cb",
+      "before": "923ab31ffc3cf723ef5c79b84f369353ae01014799cbc243fbd703c1481ad4cb",
+      "journal_after_crash": true,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-e-u_revise.graph": {
+      "after": "b695c5c0a5f62966db088a6ef4eb551d6df4b011cc6bd725d4f7a4ebe3b1c10d",
+      "before": "b695c5c0a5f62966db088a6ef4eb551d6df4b011cc6bd725d4f7a4ebe3b1c10d",
+      "journal_after_crash": true,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-p-moment_correct.graph": {
+      "after": "ca2106d9fd2c46833485dda00ce99c650d9a47d2d77da14dc35e5a402e66ad91",
+      "before": "ca2106d9fd2c46833485dda00ce99c650d9a47d2d77da14dc35e5a402e66ad91",
+      "journal_after_crash": false,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-p-moment_create.graph": {
+      "after": "25ea0d040f5cf2684dd13a07cecfd7cd5123cad7e36be5e1b0c1a69db6739004",
+      "before": "25ea0d040f5cf2684dd13a07cecfd7cd5123cad7e36be5e1b0c1a69db6739004",
+      "journal_after_crash": false,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-p-moment_create_linked.graph": {
+      "after": "42b4bc867add29b9660cbacaabba29738c8832a3ea1edfcd234eeb42b7d3f11f",
+      "before": "42b4bc867add29b9660cbacaabba29738c8832a3ea1edfcd234eeb42b7d3f11f",
+      "journal_after_crash": false,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-p-moment_delete.graph": {
+      "after": "7296e5b12a9f376e7d54f9df169122923e7014cece4c80d2869b4f4863a72a50",
+      "before": "7296e5b12a9f376e7d54f9df169122923e7014cece4c80d2869b4f4863a72a50",
+      "journal_after_crash": false,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-p-u_create.graph": {
+      "after": "fe4abe0b43552b208d8fb49f82d2deb09a256f4554281243e3f69c916c1c7f3c",
+      "before": "fe4abe0b43552b208d8fb49f82d2deb09a256f4554281243e3f69c916c1c7f3c",
+      "journal_after_crash": false,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-p-u_delete.graph": {
+      "after": "441b782d8a5f5e4d8dbeea977dc8a5107247a45179d53721a555f51139c78b8e",
+      "before": "441b782d8a5f5e4d8dbeea977dc8a5107247a45179d53721a555f51139c78b8e",
+      "journal_after_crash": false,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-p-u_revise.graph": {
+      "after": "8e60bca703bd227b7ee9829a905231781d5a416cb83c6600efe4e05ba287bd0f",
+      "before": "8e60bca703bd227b7ee9829a905231781d5a416cb83c6600efe4e05ba287bd0f",
+      "journal_after_crash": false,
+      "no_replay": true,
+      "status": "recovered_proven"
+    }
+  },
+  "not_run": [
+    "original two unknown-journal recovery branches",
+    "Windows canonical",
+    "Android build/device/OS/VFS",
+    "cross-platform power loss",
+    "A UI/IPC",
+    "A offline QA adapter"
+  ],
+  "not_rerun": [
+    "Node",
+    "closed governance suites",
+    "old full baseline matrix",
+    "prototype walkthrough"
+  ],
+  "active_workflow": {
+    "phase": "implementation",
+    "sequence": 7
+  }
+}

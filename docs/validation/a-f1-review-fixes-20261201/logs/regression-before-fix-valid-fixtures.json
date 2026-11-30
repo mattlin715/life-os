@@ -1,0 +1,31 @@
+{
+  "label": "regression-before-fix-valid-fixtures",
+  "command": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "--env",
+    "AF1_EVIDENCE_DIR=/evidence/before-fix-valid-fixtures",
+    "--workdir",
+    "/source",
+    "--user",
+    "1000:1000",
+    "a-f1-fixes-20261201",
+    "cargo",
+    "test",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "schema_v5_migration::a_f1_host::tests::f",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/workspace/life-os",
+  "started_at": "2026-11-30T16:19:57.475757+00:00",
+  "finished_at": "2026-11-30T16:20:13.072978+00:00",
+  "duration_seconds": 15.597,
+  "exit_code": 101,
+  "log": "/workspace/a-f1-fixes-20261201/logs/regression-before-fix-valid-fixtures.log"
+}

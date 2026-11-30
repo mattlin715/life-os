@@ -1,0 +1,17 @@
+{
+  "label": "format-affected-files",
+  "command": [
+    "/workspace/a-f1-native-baseline-20261129/tools/rust-1.96.1/bin/rustfmt",
+    "--edition",
+    "2021",
+    "/workspace/r3-governance-source/src-tauri/src/a_f1_host.rs",
+    "/workspace/r3-governance-source/src-tauri/src/a_f1_transactions.rs",
+    "/workspace/r3-governance-source/src-tauri/src/a_f1_host_tests.rs"
+  ],
+  "cwd": "/workspace/life-os",
+  "started_at": "2026-11-30T16:23:25.689609+00:00",
+  "finished_at": "2026-11-30T16:23:25.838834+00:00",
+  "duration_seconds": 0.149,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-fixes-20261201/logs/format-affected-files.log"
+}

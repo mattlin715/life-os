@@ -1,0 +1,19 @@
+{
+  "reviewed_commit": "4c86fef0f02855f9be45c9005e05c3174cf1d8dc",
+  "active_source_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "product_bindings": {
+    "src-tauri/src/schema_v5_context_recovery_write.rs": "e565dcec37685bdbfbc0e1d0ba952b8ad21b9330ff42046cfc384cf5164dd1f9",
+    "src-tauri/src/schema_v5_evidence_write.rs": "dd96a5690f43a77c20412b69e22592cfe04ed0f256834b9e72212eabbc912a3c",
+    "src-tauri/src/schema_v5_experience_write.rs": "444ee071a450f79040534c61edcbf8e8cadb692d7a8ec8e2261001a01a64a1ca",
+    "src-tauri/src/schema_v5_migration.rs": "47fe577f41e1c9a81772c08a05eec3e681d76eb905b57c919ff9b9eafb982109",
+    "src-tauri/src/schema_v5_pattern_write.rs": "c9a468ac2c013e5392d40d2b9cb0dac167b5109ffdf66fce511ca5c170f125fc",
+    "src-tauri/src/schema_v5_reflection_write.rs": "c20f079c5a1561f3781a1c039ebbbe7b724426ef4ddb8b35a19b559ec04ccd7d",
+    "src-tauri/schema/schema_a_f1.sql": "053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58",
+    "src-tauri/src/a_f1_host.rs": "44ebe9ca3622f85f7c09ef423e49e0d839ed05a28a0f1286cd099186e039360d",
+    "src-tauri/src/a_f1_transactions.rs": "35bdc1c602e3c4718998ab803af040471e123125a3a716c2585202bde70deb2a",
+    "src-tauri/src/a_f1_host_tests.rs": "070236edf20af67d1e738b5c5f34a485bd11a7aac70db48d052df62eb960ec24"
+  },
+  "saved_files": 1167,
+  "current_phase": "implementation",
+  "state_revision": 7
+}

@@ -132,6 +132,8 @@ pub(super) struct ProcessState {
     entries: HashMap<String, Entry>,
     active_op: Option<String>,
     unknown_op: Option<String>,
+    // RAM-only exact postimage. Never receipt payload or replay material.
+    expected_commit: Option<(String, String)>,
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Fault {
@@ -145,6 +147,14 @@ pub(super) enum Fault {
     CrashAfterP,
     CrashBeforeCommit,
     CrashAfterCommit,
+    CommitOutcomeUnknown,
+}
+
+// Controlled observation/fault boundary for synthetic regressions only.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Boundary {
+    AfterPending,
+    AfterCommit,
 }
 
 async fn preview(c: &mut SqliteConnection, request: &Request) -> Result<String, MigrationError> {
@@ -181,6 +191,22 @@ async fn preview(c: &mut SqliteConnection, request: &Request) -> Result<String, 
     ))
 }
 impl Owner {
+    fn check_clean(&self) -> Result<(), MigrationError> {
+        if self.poisoned.load(Ordering::SeqCst) {
+            return Err(fail("a_owner_preserved"));
+        }
+        if preflight(&self.profile)? {
+            return Err(fail("a_connection_requires_clean"));
+        }
+        Ok(())
+    }
+    async fn open_connection(&self, read_only: bool) -> Result<HostConnection<'_>, MigrationError> {
+        self.check_clean()?;
+        self.sqlite_opens.fetch_add(1, Ordering::SeqCst);
+        Ok(open(&self.profile.root.join(DB), read_only)
+            .await?
+            .bind_owner(self))
+    }
     pub(super) async fn read_connection(&self) -> Result<HostConnection<'_>, MigrationError> {
         if self.poisoned.load(Ordering::SeqCst) {
             return Err(fail("a_owner_preserved"));
@@ -188,9 +214,7 @@ impl Owner {
         if preflight(&self.profile)? {
             return Err(fail("a_read_requires_clean"));
         }
-        let mut c = open(&self.profile.root.join(DB), true)
-            .await?
-            .bind_owner(self);
+        let mut c = self.open_connection(true).await?;
         // Keep S3 and the requested multi-query read on one normal-locking
         // read-only snapshot; a concurrent deletion cannot split its graph.
         raw_sql("BEGIN").execute(&mut *c).await.map_err(sql_fail)?;
@@ -241,6 +265,21 @@ impl Owner {
         at: &str,
         fault: Fault,
     ) -> Result<ReceiptView, MigrationError> {
+        self.submit_with_hook(handle, request, at, fault, |_, _| async {})
+            .await
+    }
+    pub(super) async fn submit_with_hook<F, Fut>(
+        &self,
+        handle: &Handle,
+        request: Request,
+        at: &str,
+        fault: Fault,
+        mut hook: F,
+    ) -> Result<ReceiptView, MigrationError>
+    where
+        F: FnMut(Boundary, String) -> Fut,
+        Fut: std::future::Future<Output = ()>,
+    {
         if self.poisoned.load(Ordering::SeqCst) {
             return Err(fail("a_owner_preserved"));
         }
@@ -278,16 +317,12 @@ impl Owner {
         let result = if blocked {
             Err(fail("a_unknown_preserved"))
         } else {
-            self.execute(request, at, fault, &confirmed_preview).await
+            self.execute(request, at, fault, &confirmed_preview, &mut hook)
+                .await
         };
         let shared = result.as_ref().cloned().map_err(|e| e.code.clone());
         let mut state = self.state.lock().await;
-        if result
-            .as_ref()
-            .err()
-            .is_some_and(|e| e.code.contains("unknown"))
-            && state.active_op.is_some()
-        {
+        if result.is_err() && state.active_op.is_some() {
             state.unknown_op = state.active_op.clone()
         }
         // Waiters already own the result receiver. Completed handles and their
@@ -297,22 +332,26 @@ impl Owner {
         sender.send_replace(Some(shared));
         result
     }
-    async fn execute(
+    async fn execute<F, Fut>(
         &self,
         request: Request,
         at: &str,
         fault: Fault,
         confirmed_preview: &str,
-    ) -> Result<ReceiptView, MigrationError> {
+        hook: &mut F,
+    ) -> Result<ReceiptView, MigrationError>
+    where
+        F: FnMut(Boundary, String) -> Fut,
+        Fut: std::future::Future<Output = ()>,
+    {
         if preflight(&self.profile)? {
             return Err(fail("a_mutation_requires_clean"));
         }
-        let mut c = open(&self.profile.root.join(DB), false)
-            .await?
-            .bind_owner(self);
+        let mut c = self.open_connection(false).await?;
         verify_all(&mut c, &self.profile.receipt).await?;
         let op = random_id("ua_")?;
         let kind = request.binding().0;
+        self.check_clean()?;
         raw_sql("BEGIN IMMEDIATE")
             .execute(&mut *c)
             .await
@@ -341,6 +380,9 @@ impl Owner {
             c.close().await.map_err(sql_fail)?;
             return Err(fail("a_injected_after_p_unknown"));
         }
+        c.close().await.map_err(sql_fail)?;
+        hook(Boundary::AfterPending, op.clone()).await;
+        let mut c = self.open_connection(false).await?;
         if fault == Fault::CrashBeforeCommit {
             // Test-only pager pressure, not a recovery-open setting. Force a real rollback journal spill.
             raw_sql("PRAGMA cache_size=1; PRAGMA cache_spill=ON")
@@ -348,6 +390,7 @@ impl Owner {
                 .await
                 .map_err(sql_fail)?;
         }
+        self.check_clean()?;
         raw_sql("BEGIN IMMEDIATE")
             .execute(&mut *c)
             .await
@@ -369,67 +412,72 @@ impl Owner {
             verify_all(&mut c,&self.profile.receipt).await?;
             if fault==Fault::BeforeCommit{return Err(fail("a_injected_before_commit"))}
             if fault==Fault::CrashBeforeCommit {std::process::abort()}
-            Ok(())
+            effect_manifest(&mut c).await
         }.await;
-        if let Err(e) = effect {
-            if raw_sql("ROLLBACK").execute(&mut *c).await.is_err() {
-                return Err(fail("a_rollback_unknown"));
+        let expected = match effect {
+            Ok(expected) => expected,
+            Err(e) => {
+                if raw_sql("ROLLBACK").execute(&mut *c).await.is_err() {
+                    return Err(fail("a_rollback_unknown"));
+                }
+                c.close().await.map_err(sql_fail)?;
+                self.settle_not_applied(&op, at).await?;
+                self.state.lock().await.active_op = None;
+                return Err(e);
             }
-            c.close().await.map_err(sql_fail)?;
-            self.settle_not_applied(&op, at).await?;
-            return Err(e);
-        }
-        if raw_sql("COMMIT").execute(&mut *c).await.is_err() {
-            c.close().await.map_err(sql_fail)?;
-            self.state.lock().await.active_op = None;
+        };
+        self.state.lock().await.expected_commit = Some((op.clone(), expected));
+        let unknown_commit = raw_sql("COMMIT").execute(&mut *c).await.is_err()
+            || fault == Fault::CommitOutcomeUnknown;
+        c.close()
+            .await
+            .map_err(|_| fail("a_commit_close_unknown"))?;
+        hook(Boundary::AfterCommit, op.clone()).await;
+        if unknown_commit {
             // Reconcile without replay. The status gate may still reject/return unknown.
-            let view = self.status(&op).await?;
+            let view = self
+                .status(&op)
+                .await
+                .map_err(|_| fail("a_commit_readback_unknown"))?;
             return if view.state.starts_with("committed_") {
                 Ok(view)
             } else {
                 Err(fail("a_commit_unknown"))
             };
         }
-        c.close().await.map_err(sql_fail)?;
         if fault == Fault::CrashAfterCommit {
             std::process::abort()
         }
         if fault == Fault::AfterCommitAck {
             return Err(fail("a_ack_lost_unknown"));
         }
-        self.status(&op).await
+        self.status(&op)
+            .await
+            .map_err(|_| fail("a_commit_readback_unknown"))
     }
     pub(super) async fn status(&self, op: &str) -> Result<ReceiptView, MigrationError> {
         let mut c = self.read_connection().await?;
+        self.verify_expected(&mut c, Some(op)).await?;
         let mut result = read_receipt(&mut c, op).await?;
         if result.state == "unknown" && self.state.lock().await.active_op.as_deref() == Some(op) {
             result.state = "in_progress".into()
         }
-        if result.state.starts_with("committed_") || result.state == "not_applied" {
-            let mut state = self.state.lock().await;
-            if state.unknown_op.as_deref() == Some(op) {
-                state.unknown_op = None
-            }
-        }
         c.close().await.map_err(sql_fail)?;
+        self.clear_terminal(&result).await;
         Ok(result)
     }
     pub(super) async fn operations(&self) -> Result<Vec<OperationRecord>, MigrationError> {
         let mut c = self.read_connection().await?;
+        self.verify_expected(&mut c, None).await?;
         let rows=sqlx::query("SELECT op_id,kind,prepared_at,settled_at FROM a_operation_receipts ORDER BY prepared_at DESC,op_id DESC LIMIT 64")
             .fetch_all(&mut *c).await.map_err(sql_fail)?;
         let mut result = Vec::new();
         for row in rows {
             let id: String = row.get(0);
             let mut view = read_receipt(&mut c, &id).await?;
-            let mut state = self.state.lock().await;
+            let state = self.state.lock().await;
             if view.state == "unknown" && state.active_op.as_deref() == Some(id.as_str()) {
                 view.state = "in_progress".into()
-            }
-            if (view.state.starts_with("committed_") || view.state == "not_applied")
-                && state.unknown_op.as_deref() == Some(id.as_str())
-            {
-                state.unknown_op = None
             }
             drop(state);
             result.push(OperationRecord {
@@ -440,7 +488,38 @@ impl Owner {
             });
         }
         c.close().await.map_err(sql_fail)?;
+        for record in &result {
+            self.clear_terminal(&record.view).await;
+        }
         Ok(result)
+    }
+    async fn verify_expected(
+        &self,
+        c: &mut SqliteConnection,
+        op: Option<&str>,
+    ) -> Result<(), MigrationError> {
+        let expected = self.state.lock().await.expected_commit.clone();
+        if let Some((id, digest)) = expected {
+            if op.is_none_or(|op| op == id) && effect_manifest(c).await? != digest {
+                return Err(fail("a_commit_effect_unknown"));
+            }
+        }
+        Ok(())
+    }
+    async fn clear_terminal(&self, view: &ReceiptView) {
+        if view.state.starts_with("committed_") || view.state == "not_applied" {
+            let mut state = self.state.lock().await;
+            if state.unknown_op.as_deref() == Some(&view.op_id) {
+                state.unknown_op = None;
+            }
+            if state
+                .expected_commit
+                .as_ref()
+                .is_some_and(|(op, _)| op == &view.op_id)
+            {
+                state.expected_commit = None;
+            }
+        }
     }
     async fn settle_not_applied(&self, op: &str, at: &str) -> Result<(), MigrationError> {
         if self.poisoned.load(Ordering::SeqCst) {
@@ -449,10 +528,9 @@ impl Owner {
         if !time_ok(at) {
             return Err(fail("a_timestamp"));
         }
-        let mut c = open(&self.profile.root.join(DB), false)
-            .await?
-            .bind_owner(self);
+        let mut c = self.open_connection(false).await?;
         verify_all(&mut c, &self.profile.receipt).await?;
+        self.check_clean()?;
         raw_sql("BEGIN IMMEDIATE")
             .execute(&mut *c)
             .await
@@ -478,6 +556,13 @@ impl Owner {
         if state.unknown_op.as_deref() == Some(op) {
             state.unknown_op = None
         }
+        if state
+            .expected_commit
+            .as_ref()
+            .is_some_and(|(id, _)| id == op)
+        {
+            state.expected_commit = None;
+        }
         Ok(())
     }
     pub(super) async fn acknowledge(
@@ -489,14 +574,23 @@ impl Owner {
         if !confirmed {
             return Err(fail("a_confirmation_required"));
         }
+        if self
+            .state
+            .lock()
+            .await
+            .unknown_op
+            .as_deref()
+            .is_some_and(|id| id != op)
+        {
+            return Err(fail("a_unknown_preserved"));
+        }
         let result = self.status(op).await?;
         if result.state == "unknown" || result.state == "not_found" {
             return Err(fail("a_terminal_required"));
         }
-        let mut c = open(&self.profile.root.join(DB), false)
-            .await?
-            .bind_owner(self);
+        let mut c = self.open_connection(false).await?;
         verify_all(&mut c, &self.profile.receipt).await?;
+        self.check_clean()?;
         sqlx::query("DELETE FROM a_operation_receipts WHERE op_id=? AND state!='pending'")
             .bind(op)
             .execute(&mut *c)
@@ -874,6 +968,27 @@ async fn apply(
     }
 }
 
+async fn effect_manifest(c: &mut SqliteConnection) -> Result<String, MigrationError> {
+    // Bind every core/A effect, including exact receipt metadata, in RAM before
+    // COMMIT. A shape-valid receipt alone cannot prove this operation's result.
+    let mut parts = vec![
+        "life-os/a-f1-effect-v1".to_owned(),
+        experience_write::operation_manifest(c).await?,
+    ];
+    for query in [
+        "SELECT json_group_array(json_array(id,current_revision_id,created_at,last_saved_at)) FROM (SELECT * FROM a_understanding_heads ORDER BY id)",
+        "SELECT json_group_array(json_array(id,understanding_id,seq,predecessor_id,author,created_at)) FROM (SELECT * FROM a_understanding_revisions ORDER BY id)",
+        "SELECT json_group_array(json_array(revision_id,title,body)) FROM (SELECT * FROM a_understanding_revision_content ORDER BY revision_id)",
+        "SELECT json_group_array(json_array(understanding_revision_id,ordinal,role,state,source_id,source_revision_id)) FROM (SELECT * FROM a_understanding_revision_sources ORDER BY understanding_revision_id,ordinal)",
+        "SELECT json_group_array(json_array(id,moment_id,understanding_id,target_revision_id,created_at)) FROM (SELECT * FROM a_understanding_followup_links ORDER BY id)",
+        "SELECT json_group_array(json_array(op_id,kind,state,prepared_at,settled_at,result_kind,result_id,result_revision_id,result_removed)) FROM (SELECT * FROM a_operation_receipts ORDER BY op_id)",
+    ] {
+        parts.push(sqlx::query_scalar::<_,String>(query).fetch_one(&mut *c).await.map_err(sql_fail)?);
+    }
+    Ok(sha256_hex(
+        &serde_json::to_vec(&parts).map_err(|_| fail("a_manifest_encoding"))?,
+    ))
+}
 async fn read_receipt(c: &mut SqliteConnection, op: &str) -> Result<ReceiptView, MigrationError> {
     let row=sqlx::query("SELECT state,result_kind,result_id,result_revision_id,result_removed FROM a_operation_receipts WHERE op_id=?").bind(op).fetch_optional(&mut *c).await.map_err(sql_fail)?;
     let Some(r) = row else {
@@ -974,6 +1089,11 @@ pub(super) async fn verify_graph(c: &mut SqliteConnection) -> Result<(), Migrati
             }
             if starts > 1 {
                 return Err(fail("a_multiple_start"));
+            }
+            // Later revisions may omit start; deletion may leave the original
+            // start removed. The first revision must still carry its one role.
+            if n == 0 && starts != 1 {
+                return Err(fail("a_first_revision_start"));
             }
             previous = Some(rid.clone());
         }

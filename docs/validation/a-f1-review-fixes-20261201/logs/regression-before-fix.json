@@ -1,0 +1,31 @@
+{
+  "label": "regression-before-fix",
+  "command": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "--env",
+    "AF1_EVIDENCE_DIR=/evidence/before-fix",
+    "--workdir",
+    "/source",
+    "--user",
+    "1000:1000",
+    "a-f1-fixes-20261201",
+    "cargo",
+    "test",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "schema_v5_migration::a_f1_host::tests::f",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/workspace/life-os",
+  "started_at": "2026-11-30T16:17:25.227031+00:00",
+  "finished_at": "2026-11-30T16:17:25.274315+00:00",
+  "duration_seconds": 0.047,
+  "exit_code": 1,
+  "log": "/workspace/a-f1-fixes-20261201/logs/regression-before-fix.log"
+}

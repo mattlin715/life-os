@@ -7,6 +7,364 @@ use tempfile::TempDir;
 const AT: &str = "2026-11-30T00:00:00.000Z";
 const LATER: &str = "2026-11-30T00:00:01.000Z";
 const NEXT: &str = "2026-11-30T00:00:02.000Z";
+
+fn change_bundle(p: &SyntheticProfile, kind: &str, stash: &Path) {
+    match kind {
+        "receipt" => {
+            let mut receipt = p.receipt.clone();
+            receipt.ddl_digest = "0".repeat(64);
+            fs::write(p.root.join(RECEIPT), serde_json::to_vec(&receipt).unwrap()).unwrap();
+        }
+        "journal" | "wal" => {
+            let suffix = if kind == "journal" { "journal" } else { "wal" };
+            fresh_file(&p.root.join(format!("{DB}-{suffix}")))
+                .unwrap()
+                .write_all(&[0; 512])
+                .unwrap();
+        }
+        name => {
+            let name = match name {
+                "db_identity" => DB,
+                "receipt_identity" => RECEIPT,
+                "lock_identity" => LOCK,
+                _ => panic!("case"),
+            };
+            let path = p.root.join(name);
+            let bytes = fs::read(&path).unwrap();
+            fs::rename(&path, stash.join("original")).unwrap();
+            fresh_file(&path).unwrap().write_all(&bytes).unwrap();
+        }
+    }
+}
+
+#[tokio::test]
+async fn f1_pending_settlement_changes_refuse_before_any_sqlite_open() {
+    let mut failures = vec![];
+    for kind in [
+        "receipt",
+        "journal",
+        "wal",
+        "db_identity",
+        "receipt_identity",
+        "lock_identity",
+    ] {
+        let (_t, p, o) = fixture().await;
+        let req = Request::Moment {
+            content: "F1 synthetic pending".into(),
+        };
+        let h = o.begin(&req).await.unwrap();
+        assert!(o.submit(&h, req, AT, Fault::AfterP).await.is_err());
+        let op = o.operations().await.unwrap()[0].view.op_id.clone();
+        let stash = tempfile::tempdir().unwrap();
+        change_bundle(&p, kind, stash.path());
+        let before = snapshot(&p, &format!("F1-settle-{kind}-before"));
+        let opens = o.sqlite_opens.load(Ordering::SeqCst);
+        let result = o.resolve_pending(&op, LATER).await;
+        let opened = o.sqlite_opens.load(Ordering::SeqCst) - opens;
+        let preserved = before == snapshot(&p, &format!("F1-settle-{kind}-after"));
+        println!(
+            "F1 settle {kind}: rejected={} sqlite_opens={opened} preserved={preserved}",
+            result.is_err()
+        );
+        if result.is_ok() || opened != 0 || !preserved {
+            failures.push(kind);
+        }
+    }
+    assert!(
+        failures.is_empty(),
+        "pending settlement gate failures: {failures:?}"
+    );
+}
+
+#[tokio::test]
+async fn f1_pending_to_effect_changes_refuse_before_any_further_sqlite_open() {
+    let mut failures = vec![];
+    for kind in [
+        "receipt",
+        "journal",
+        "wal",
+        "db_identity",
+        "receipt_identity",
+        "lock_identity",
+    ] {
+        let (_t, p, o) = fixture().await;
+        let req = Request::Moment {
+            content: "F1 no effect".into(),
+        };
+        let h = o.begin(&req).await.unwrap();
+        let mark = Arc::new(AtomicUsize::new(usize::MAX));
+        let saved = Arc::new(std::sync::Mutex::new(None));
+        let stash = tempfile::tempdir().unwrap();
+        let owner = &o;
+        let result = o
+            .submit_with_hook(&h, req, AT, Fault::None, |boundary, _| {
+                let p = p.clone();
+                let mark = mark.clone();
+                let saved = saved.clone();
+                let stash = stash.path().to_owned();
+                async move {
+                    if boundary == Boundary::AfterPending {
+                        change_bundle(&p, kind, &stash);
+                        *saved.lock().unwrap() =
+                            Some(snapshot(&p, &format!("F1-effect-{kind}-before")));
+                        mark.store(owner.sqlite_opens.load(Ordering::SeqCst), Ordering::SeqCst);
+                    }
+                }
+            })
+            .await;
+        let opened = o.sqlite_opens.load(Ordering::SeqCst) - mark.load(Ordering::SeqCst);
+        let preserved = saved.lock().unwrap().as_ref().unwrap()
+            == &snapshot(&p, &format!("F1-effect-{kind}-after"));
+        println!(
+            "F1 effect {kind}: rejected={} sqlite_opens={opened} preserved={preserved}",
+            result.is_err()
+        );
+        if result.is_ok() || opened != 0 || !preserved {
+            failures.push(kind);
+        }
+    }
+    assert!(
+        failures.is_empty(),
+        "pending-to-effect gate failures: {failures:?}"
+    );
+}
+
+#[tokio::test]
+async fn f2_unknown_commit_requires_exact_effect_and_preserves_unknown_without_replay() {
+    let mut failures = vec![];
+    for kind in [
+        "receipt_result",
+        "graph_body",
+        "read_failure",
+        "normal_ack_read_failure",
+    ] {
+        let (_t, p, o) = fixture().await;
+        let m = moment(&o).await;
+        let old = submit(&o, new_u(&m), LATER).await;
+        let req = new_u(&m);
+        let h = o.begin(&req).await.unwrap();
+        let extra = Request::Moment {
+            content: "must remain blocked".into(),
+        };
+        let extra_handle = o.begin(&extra).await.unwrap();
+        let original_receipt = fs::read(p.root.join(RECEIPT)).unwrap();
+        let op_saved = Arc::new(std::sync::Mutex::new(String::new()));
+        let fault = if kind == "normal_ack_read_failure" {
+            Fault::None
+        } else {
+            Fault::CommitOutcomeUnknown
+        };
+        let result=o.submit_with_hook(&h,req,NEXT,fault,|boundary,op| {
+            let p=p.clone();let old=old.clone();let op_saved=op_saved.clone();
+            async move {
+                if boundary==Boundary::AfterCommit {
+                    *op_saved.lock().unwrap()=op.clone();
+                    if kind.ends_with("read_failure") {
+                        change_bundle(&p,"receipt",Path::new("unused"));
+                    } else {
+                        let mut c=open(&p.root.join(DB),false).await.unwrap();
+                        raw_sql("BEGIN IMMEDIATE; INSERT INTO v5_compatibility_write_guard VALUES ('fixture','fixture')").execute(&mut *c).await.unwrap();
+                        if kind=="receipt_result" {
+                            sqlx::query("UPDATE a_operation_receipts SET result_id=?,result_revision_id=? WHERE op_id=?")
+                                .bind(&old.result_id).bind(&old.revision).bind(&op).execute(&mut *c).await.unwrap();
+                        } else {
+                            // Raw corruption fixture only: restore the exact trigger SQL
+                            // before S3, so neither the candidate DDL nor verifier is weakened.
+                            let trigger_sql: String = sqlx::query_scalar("SELECT sql FROM sqlite_master WHERE type='trigger' AND name='a_content_immutable'")
+                                .fetch_one(&mut *c).await.unwrap();
+                            raw_sql("DROP TRIGGER a_content_immutable").execute(&mut *c).await.unwrap();
+                            sqlx::query("UPDATE a_understanding_revision_content SET body='different but shape-valid synthetic effect' WHERE revision_id=(SELECT result_revision_id FROM a_operation_receipts WHERE op_id=?)")
+                                .bind(&op).execute(&mut *c).await.unwrap();
+                            raw_sql(&trigger_sql).execute(&mut *c).await.unwrap();
+                        }
+                        raw_sql("DELETE FROM v5_compatibility_write_guard; COMMIT").execute(&mut *c).await.unwrap();
+                        verify_all(&mut c,&p.receipt).await.unwrap();
+                        c.close().await.unwrap();
+                    }
+                    snapshot(&p,&format!("F2-{kind}-readback"));
+                }
+            }
+        }).await;
+        if kind.ends_with("read_failure") {
+            fs::write(p.root.join(RECEIPT), &original_receipt).unwrap();
+        }
+        let before = snapshot(&p, &format!("F2-{kind}-before-next"));
+        let blocked = o.submit(&extra_handle, extra, NEXT, Fault::None).await;
+        let no_replay = before == snapshot(&p, &format!("F2-{kind}-after-next"));
+        let unknown = result
+            .as_ref()
+            .err()
+            .is_some_and(|e| e.code.contains("unknown"));
+        println!(
+            "F2 {kind}: unknown={unknown} next_blocked={} unchanged={no_replay}",
+            blocked.is_err()
+        );
+        if !unknown || blocked.is_ok() || !no_replay {
+            failures.push(kind)
+        }
+        if !kind.ends_with("read_failure") {
+            let op = op_saved.lock().unwrap().clone();
+            let status_rejects = o.status(&op).await.is_err();
+            let listing_rejects = o.operations().await.is_err();
+            println!(
+                "F2 {kind}: status_rejects={status_rejects} listing_rejects={listing_rejects}"
+            );
+            if !status_rejects || !listing_rejects {
+                failures.push(kind)
+            }
+        } else {
+            // Restoring only the external receipt enables an exact, read-only
+            // proof of the already committed effect, never mutation replay.
+            let op = op_saved.lock().unwrap().clone();
+            assert_eq!(o.status(&op).await.unwrap().state, "committed_current");
+            assert_eq!(before, snapshot(&p, &format!("F2-{kind}-proved")));
+        }
+    }
+    assert!(
+        failures.is_empty(),
+        "uncertain commit failures: {failures:?}"
+    );
+}
+
+#[tokio::test]
+async fn f2_ack_loss_exact_readback_clears_unknown_once_without_replay() {
+    let (_t, p, o) = fixture().await;
+    let req = Request::Moment {
+        content: "F2 durable ACK loss".into(),
+    };
+    let h = o.begin(&req).await.unwrap();
+    assert!(o
+        .submit(&h, req.clone(), AT, Fault::AfterCommitAck)
+        .await
+        .unwrap_err()
+        .code
+        .contains("unknown"));
+    let before = snapshot(&p, "F2-ack-before");
+    let records = o.operations().await.unwrap();
+    assert_eq!(records.len(), 1);
+    let op = &records[0].view.op_id;
+    assert_eq!(o.status(op).await.unwrap().state, "committed_current");
+    assert!(o.submit_by_op_id(op).await.is_err());
+    assert!(o.submit(&h, req, AT, Fault::None).await.is_err());
+    assert_eq!(before, snapshot(&p, "F2-ack-after"));
+    submit(
+        &o,
+        Request::Moment {
+            content: "allowed only after proof".into(),
+        },
+        LATER,
+    )
+    .await;
+    let req = Request::Moment {
+        content: "exact uncertain commit".into(),
+    };
+    let h = o.begin(&req).await.unwrap();
+    let view = o
+        .submit(&h, req, NEXT, Fault::CommitOutcomeUnknown)
+        .await
+        .unwrap();
+    assert_eq!(view.state, "committed_current");
+    assert!(o.submit_by_op_id(&view.op_id).await.is_err());
+}
+
+#[tokio::test]
+async fn f3_first_revision_zero_start_rejected_by_writer_and_graph_gate() {
+    let (_t, p, o) = fixture().await;
+    let m = moment(&o).await;
+    let mut req = new_u(&m);
+    if let Request::Create { sources, .. } = &mut req {
+        if let SourceChoice::Add { role, .. } = &mut sources[0] {
+            *role = "later".into()
+        }
+    }
+    let h = o.begin(&req).await.unwrap();
+    assert!(o
+        .submit(&h, req, LATER, Fault::None)
+        .await
+        .unwrap_err()
+        .code
+        .contains("start_source"));
+    let u = submit(&o, new_u(&m), LATER).await;
+    let mut c = open(&p.root.join(DB), false).await.unwrap();
+    raw_sql(
+        "BEGIN IMMEDIATE; INSERT INTO v5_compatibility_write_guard VALUES ('fixture','fixture')",
+    )
+    .execute(&mut *c)
+    .await
+    .unwrap();
+    sqlx::query("UPDATE a_understanding_revision_sources SET role='later' WHERE understanding_revision_id=?")
+        .bind(&u.revision).execute(&mut *c).await.unwrap();
+    raw_sql("DELETE FROM v5_compatibility_write_guard; COMMIT")
+        .execute(&mut *c)
+        .await
+        .unwrap();
+    let rejected = verify_all(&mut c, &p.receipt).await.is_err();
+    c.close().await.unwrap();
+    snapshot(&p, "F3-first-zero-start");
+    println!("F3 writer rejects zero start=true; complete graph rejects={rejected}");
+    assert!(rejected, "S3 must reject a first revision with zero start");
+}
+
+#[tokio::test]
+async fn f3_later_no_start_and_all_removed_remain_revisable() {
+    let (_t, p, o) = fixture().await;
+    let one = moment(&o).await;
+    let two = moment(&o).await;
+    let mut req = new_u(&one);
+    if let Request::Create { sources, .. } = &mut req {
+        sources.push(SourceChoice::Add {
+            source: two.result_id.clone().unwrap(),
+            revision: two.revision.clone().unwrap(),
+            role: "later".into(),
+        });
+    }
+    let u = submit(&o, req, LATER).await;
+    let id = u.result_id.unwrap();
+    let u = submit(
+        &o,
+        Request::Revise {
+            id: id.clone(),
+            expected: u.revision.unwrap(),
+            title: None,
+            body: "later without start".into(),
+            sources: vec![SourceChoice::Keep(2)],
+        },
+        NEXT,
+    )
+    .await;
+    for m in [one, two] {
+        submit(
+            &o,
+            Request::DeleteMoment {
+                id: m.result_id.unwrap(),
+                expected: m.revision.unwrap(),
+            },
+            NEXT,
+        )
+        .await;
+    }
+    let current = o.get(&id, None).await.unwrap();
+    assert_eq!(current.refs[0].role, "later");
+    assert_eq!(current.refs[0].state, "removed");
+    let u = submit(
+        &o,
+        Request::Revise {
+            id: id.clone(),
+            expected: u.revision.unwrap(),
+            title: None,
+            body: "all removed still editable".into(),
+            sources: vec![SourceChoice::Keep(1)],
+        },
+        NEXT,
+    )
+    .await;
+    assert_eq!(o.get(&id, None).await.unwrap().seq, 3);
+    assert_eq!(
+        o.get(&id, None).await.unwrap().revision,
+        u.revision.unwrap()
+    );
+    snapshot(&p, "F3-later-all-removed");
+}
 #[tokio::test]
 async fn read_snapshot_holds_normal_sqlite_lock_until_closed_without_persistent_writes() {
     let (_t, p, o) = fixture().await;
