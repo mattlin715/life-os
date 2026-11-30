@@ -1,0 +1,68 @@
+   Compiling life-os v0.3.0 (/source/src-tauri)
+warning: constant `EMPTY_V4_BASE_SCHEMA` is never used
+ --> src/schema_v5_fresh_base.rs:3:18
+  |
+3 | pub(crate) const EMPTY_V4_BASE_SCHEMA: &str = r#"
+  |                  ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `life-os` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 27.32s
+     Running unittests src/lib.rs (/cache/target/debug/deps/life_os_lib-7d2fd8c9c55f7fce)
+
+running 33 tests
+test sqlite::tests::all_typed_experience_mutations_refuse_a_newer_schema_without_writing ... ok
+test sqlite::tests::all_typed_historical_mutations_refuse_a_newer_schema_without_writing ... ok
+test sqlite::tests::historical_persistence_revalidates_actual_use_provenance_inside_transaction ... ok
+test sqlite::tests::historical_persistence_rejects_consent_destination_mismatch ... ok
+test sqlite::tests::historical_persistence_revalidates_artifact_eligibility_inside_transaction ... ok
+test sqlite::tests::historical_persistence_revalidates_reflection_evidence_dependency ... ok
+test sqlite::tests::malformed_database_inspection_fails_without_changing_bytes ... ok
+test sqlite::tests::injected_failure_rolls_back_and_keeps_version ... ok
+test sqlite::tests::missing_database_inspection_does_not_create_a_file ... ok
+test sqlite::tests::migrates_v2_and_excludes_rejected ... ok
+test sqlite::tests::newer_schema_is_refused_before_migration_ddl ... ok
+test sqlite::tests::readiness_malformed_database_fails_closed_without_raw_error_or_mutation ... ok
+test sqlite::tests::readiness_malformed_or_multiple_owned_operations_require_recovery_without_cleanup ... ok
+test sqlite::tests::readiness_missing_path_does_not_create_a_directory_or_database ... ok
+test sqlite::tests::readiness_refuses_traversal_and_hard_link_aliases ... ok
+test sqlite::tests::readiness_sidecars_are_disclosed_and_left_byte_identical ... ok
+test sqlite::tests::readiness_classifies_supported_exact_and_newer_versions_without_mutation ... ok
+test sqlite::tests::typed_artifact_save_refuses_a_newer_schema_without_writing ... ok
+test sqlite::tests::typed_artifact_bundle_replacement_preserves_v4_cascades_and_rolls_back_on_failure ... ok
+test sqlite::tests::typed_audit_cleanup_removes_only_expired_unreferenced_records ... ok
+test sqlite::tests::typed_consent_is_monotonic_and_cannot_rebind_scope ... ok
+test sqlite::tests::typed_create_and_import_preserve_exact_records_and_duplicate_counts ... ok
+test sqlite::tests::typed_delete_uses_the_existing_schema_v4_full_cascade ... ok
+test sqlite::tests::typed_import_failure_rolls_back_the_entire_batch ... ok
+test sqlite::tests::typed_historical_question_derives_dependencies_and_delete_cascades_actual_use ... ok
+test sqlite::tests::typed_transmission_and_consent_consumption_are_atomic ... ok
+test sqlite::tests::typed_update_commits_content_and_existing_provenance_cascades_atomically ... ok
+test sqlite::tests::typed_update_refuses_a_non_advancing_revision_without_invalidating_dependents ... ok
+test sqlite::tests::typed_update_revalidates_revision_before_invalidating_dependents ... ok
+test sqlite::tests::v4_adds_governance_tables_without_removing_v3_data ... ok
+test sqlite::tests::v4_inspection_is_read_only_and_reports_ready ... ok
+test sqlite::tests::v4_migration_preserves_existing_create_if_missing_behavior ... ok
+test sqlite::tests::wrong_expected_version_keeps_existing_artifacts ... ok
+
+test result: ok     Running unittests src/main.rs (/cache/target/debug/deps/life_os-7b8f7e6a026c3b76)
+. 33 passed; 0 failed; 0 ignored; 0 measured; 234 filtered out; finished in 0.24s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/schema_v5_backup.rs (/cache/target/debug/deps/schema_v5_backup-39c55ce04c1838d6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+     Running tests/schema_v5_contract.rs (/cache/target/debug/deps/schema_v5_contract-03c0e3a9bb094523)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+

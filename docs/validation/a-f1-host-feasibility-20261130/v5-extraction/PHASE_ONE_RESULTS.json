@@ -1,0 +1,652 @@
+{
+  "status": "passed",
+  "before_A": true,
+  "executions": 146,
+  "distinct_tests_not_claimed": true,
+  "results": [
+    {
+      "label": "native-migration",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "schema_v5_migration::tests",
+      "features": [
+        "default:desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "executed_tests": 23,
+      "summaries": [
+        {
+          "result": "ok",
+          "passed": 23,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 243
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 12
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 8
+        }
+      ],
+      "log": "logs/native-migration.log"
+    },
+    {
+      "label": "native-runtime",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::runtime::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "schema_v5_migration::runtime::tests",
+      "features": [
+        "default:desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "executed_tests": 8,
+      "summaries": [
+        {
+          "result": "ok",
+          "passed": 8,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 258
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 12
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 8
+        }
+      ],
+      "log": "logs/native-runtime.log"
+    },
+    {
+      "label": "native-direct-init",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::direct_init::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "schema_v5_migration::direct_init::tests",
+      "features": [
+        "default:desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "executed_tests": 2,
+      "summaries": [
+        {
+          "result": "ok",
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 264
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 12
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 8
+        }
+      ],
+      "log": "logs/native-direct-init.log"
+    },
+    {
+      "label": "native-reflection",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::android_reflection::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "schema_v5_migration::android_reflection::tests",
+      "features": [
+        "default:desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "executed_tests": 14,
+      "summaries": [
+        {
+          "result": "ok",
+          "passed": 14,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 252
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 12
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 8
+        }
+      ],
+      "log": "logs/native-reflection.log"
+    },
+    {
+      "label": "native-m1",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "android_m1::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "android_m1::tests",
+      "features": [
+        "default:desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "executed_tests": 6,
+      "summaries": [
+        {
+          "result": "ok",
+          "passed": 6,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 260
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 12
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 8
+        }
+      ],
+      "log": "logs/native-m1.log"
+    },
+    {
+      "label": "native-m2a",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "android_m2a::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "android_m2a::tests",
+      "features": [
+        "default:desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "executed_tests": 8,
+      "summaries": [
+        {
+          "result": "ok",
+          "passed": 8,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 258
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 12
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 8
+        }
+      ],
+      "log": "logs/native-m2a.log"
+    },
+    {
+      "label": "native-m2b",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "android_m2b::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "android_m2b::tests",
+      "features": [
+        "default:desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "executed_tests": 4,
+      "summaries": [
+        {
+          "result": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 262
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 12
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 8
+        }
+      ],
+      "log": "logs/native-m2b.log"
+    },
+    {
+      "label": "native-desktop-activation",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--features",
+        "desktop-schema-v5",
+        "schema_v5_founder_activation",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "schema_v5_founder_activation",
+      "features": [
+        "--features",
+        "desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "executed_tests": 9,
+      "summaries": [
+        {
+          "result": "ok",
+          "passed": 9,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 257
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 12
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 8
+        }
+      ],
+      "log": "logs/native-desktop-activation.log"
+    },
+    {
+      "label": "native-founder-activation",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--features",
+        "founder-schema-v5",
+        "schema_v5_founder_activation",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "schema_v5_founder_activation",
+      "features": [
+        "--features",
+        "founder-schema-v5"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "executed_tests": 9,
+      "summaries": [
+        {
+          "result": "ok",
+          "passed": 9,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 258
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 12
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 8
+        }
+      ],
+      "log": "logs/native-founder-activation.log"
+    },
+    {
+      "label": "native-founder-runtime",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--features",
+        "founder-schema-v5",
+        "schema_v5_migration::runtime::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "schema_v5_migration::runtime::tests",
+      "features": [
+        "--features",
+        "founder-schema-v5"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "executed_tests": 8,
+      "summaries": [
+        {
+          "result": "ok",
+          "passed": 8,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 259
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 12
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 8
+        }
+      ],
+      "log": "logs/native-founder-runtime.log"
+    },
+    {
+      "label": "native-legacy-refusal",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--no-default-features",
+        "sqlite::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "sqlite::tests",
+      "features": [
+        "--no-default-features"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "executed_tests": 33,
+      "summaries": [
+        {
+          "result": "ok",
+          "passed": 33,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 212
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 12
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 8
+        }
+      ],
+      "log": "logs/native-legacy-refusal.log"
+    },
+    {
+      "label": "native-writer",
+      "executed_tests": 22,
+      "exit_code": 0,
+      "status": "passed",
+      "log": "logs/native-writer.log"
+    }
+  ]
+}

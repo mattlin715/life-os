@@ -1,0 +1,32 @@
+{
+  "label": "a-host-attempt-02-receipt-negative",
+  "command": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "--env",
+    "AF1_EVIDENCE_DIR=/evidence/attempt-02",
+    "--workdir",
+    "/source",
+    "--user",
+    "1000:1000",
+    "a-f1-host-20261130",
+    "cargo",
+    "test",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "schema_v5_migration::a_f1_host::tests::receipt_committed_null_result_must_be_rejected_by_exact_ddl",
+    "--",
+    "--exact",
+    "--nocapture"
+  ],
+  "cwd": "/workspace/life-os",
+  "started_at": "2026-11-30T11:09:32.630120+00:00",
+  "finished_at": "2026-11-30T11:09:43.777960+00:00",
+  "duration_seconds": 11.148,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-implementation-20261130/a-host/logs/a-host-attempt-02-receipt-negative.log"
+}

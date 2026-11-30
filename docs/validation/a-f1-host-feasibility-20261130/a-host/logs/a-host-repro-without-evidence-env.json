@@ -1,0 +1,33 @@
+{
+  "label": "a-host-repro-without-evidence-env",
+  "command": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "--workdir",
+    "/source",
+    "--user",
+    "1000:1000",
+    "a-f1-host-20261130",
+    "env",
+    "-u",
+    "AF1_EVIDENCE_DIR",
+    "cargo",
+    "test",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "schema_v5_migration::a_f1_host::tests::r07_mixed_and_read_only_rollback_race_never_fall_back_to_writable",
+    "--",
+    "--exact",
+    "--nocapture"
+  ],
+  "cwd": "/workspace/life-os",
+  "started_at": "2026-11-30T11:31:23.806086+00:00",
+  "finished_at": "2026-11-30T11:31:24.782123+00:00",
+  "duration_seconds": 0.976,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-implementation-20261130/a-host/logs/a-host-repro-without-evidence-env.log"
+}

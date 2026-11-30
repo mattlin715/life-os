@@ -1,0 +1,81 @@
+warning: unused import: `execute_replacement`
+ --> src/schema_v5_founder_activation.rs:4:35
+  |
+4 |     create_owned_verified_backup, execute_replacement, inspect_readiness_filesystem,
+  |                                   ^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable statement
+   --> src/schema_v5_founder_activation.rs:808:5
+    |
+804 |       return Err("founder_restore_windows_only".into());
+    |       ------------------------------------------------- any code following this expression is unreachable
+...
+808 | /     for path in [&operation.backup, &operation.staging, &operation.state] {
+809 | |         if path.exists() {
+810 | |             fs::remove_file(path).map_err(|_| "founder_restore_cleanup_failed")?;
+811 | |         }
+812 | |     }
+    | |_____^ unreachable statement
+    |
+    = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `guard`
+   --> src/schema_v5_founder_activation.rs:790:9
+    |
+790 |     let guard = ExclusiveOperationGuard::acquire(&quiescence).map_err(|error| error.code)?;
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_guard`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `life-os` (lib) generated 3 warnings (run `cargo fix --lib -p life-os` to apply 2 suggestions)
+   Compiling life-os v0.3.0 (/source/src-tauri)
+warning: `life-os` (lib test) generated 3 warnings (3 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.41s
+     Running unittests src/lib.rs (/cache/target/debug/deps/life_os_lib-fe67727a8aa526a7)
+
+running 22 tests
+test schema_v5_migration::a_f1_host::tests::ax01_two_revisions_nullable_title_exact_refs_reopen_and_deleted_source_still_editable ... ok
+test schema_v5_migration::a_f1_host::tests::ax04_concurrent_same_handle_shares_once_other_inputs_old_handles_and_op_ids_rejected ... ok
+test schema_v5_migration::a_f1_host::tests::ax05_pending_unknown_requires_proof_before_not_applied_terminal_ack_and_not_found ... ok
+test schema_v5_migration::a_f1_host::tests::ax03_all_seven_kinds_process_termination_preserves_graph_or_refuses_unknown_journal ... ok
+test schema_v5_migration::a_f1_host::tests::ax07_multi_source_removed_start_not_promoted_and_changed_refs_require_fresh_confirmation ... ok
+test schema_v5_migration::a_f1_host::tests::ax08_delete_preview_drift_complete_purge_and_source_preservation ... ok
+test schema_v5_migration::a_f1_host::tests::ax09_10_drafts_do_not_write_utf8_limits_cursor_and_cross_head_revision_reject ... ok
+test schema_v5_migration::a_f1_host::tests::initialization_each_process_interruption_preserves_mixed_or_published_bytes_without_reinitialization ... ok
+test schema_v5_migration::a_f1_host::tests::r01_real_tx_crash_r0_preserves_r1_engine_rolls_back_and_ack_crash_reads_once ... ok
+test schema_v5_migration::a_f1_host::tests::r02_external_mismatch_and_r04_unknown_sidecars_never_open_sqlite ... ok
+test schema_v5_migration::a_f1_host::tests::r03_internal_contract_and_r06_projection_reject_after_engine_attempt_preserving_recovered_bytes ... ok
+test schema_v5_migration::a_f1_host::tests::r05_real_cross_process_os_lock_and_sqlite_lock_contention_preserve ... ok
+test schema_v5_migration::a_f1_host::tests::r07_mixed_and_read_only_rollback_race_never_fall_back_to_writable ... ok
+test schema_v5_migration::a_f1_host::tests::receipt_committed_null_result_must_be_rejected_by_exact_ddl ... ok
+test schema_v5_migration::a_f1_host::tests::receipt_null_kind_with_valid_result_ids_must_be_rejected ... ok
+test schema_v5_migration::a_f1_host::tests::subprocess_fixture ... ignored, subprocess fault/locking helper; not an independent acceptance case
+test schema_v5_migration::a_f1_host::tests::w01_link_failure_rolls_back_core_and_ax02_link_does_not_change_understanding ... ok
+test schema_v5_migration::a_f1_host::tests::w02_delete_scrub_failure_rolls_back_refs_links_core_and_receipt_ids ... ok
+test schema_v5_migration::a_f1_host::tests::w03_precommit_rollback_and_durable_ack_loss_are_not_replayed ... ok
+test schema_v5_migration::a_f1_host::tests::w04_a_and_v5_cross_reject_without_relaxing_original_gates ... ok
+test schema_v5_migration::a_f1_host::tests::ax06_receipt_capacity_64_no_ttl_and_explicit_terminal_release ... ok
+test schema_v5_migration::a_f1_host::tests::w04_same_core_story_matches_direct_fresh_and_migration_manifests ... ok
+
+test result: ok. 21 passed; 0 failed; 1 ignored; 0 measured; 266 filtered out; finished in 15.65s
+
+     Running unittests src/main.rs (/cache/target/debug/deps/life_os-e351976325b22d4a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/schema_v5_backup.rs (/cache/target/debug/deps/schema_v5_backup-70de03266d7238d1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+     Running tests/schema_v5_contract.rs (/cache/target/debug/deps/schema_v5_contract-808d5bc51124b245)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+

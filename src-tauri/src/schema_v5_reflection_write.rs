@@ -2578,7 +2578,7 @@ async fn apply_command(
     }
 }
 
-async fn verify_reflection_projection(
+pub(super) async fn verify_reflection_projection(
     connection: &mut SqliteConnection,
 ) -> Result<(), MigrationError> {
     let heads = sqlx::query(

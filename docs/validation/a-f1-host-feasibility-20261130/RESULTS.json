@@ -1,0 +1,294 @@
+{
+  "status": "candidate_pending_independent_review",
+  "not_full_A_acceptance": true,
+  "walkthrough": {
+    "steps": "W1-W11",
+    "screenshot_dom_text_sets": 74,
+    "action_records": 249,
+    "interruption_replay_actions": 24,
+    "preserved_action_mistakes": 6,
+    "sandbox_enabled": true
+  },
+  "phase_one_v5": {
+    "commands": 12,
+    "executions": 146,
+    "before_A": true,
+    "cargo_exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "distinct_cases_claimed": false
+  },
+  "final_v5_callers": {
+    "commands": 12,
+    "executions": 146,
+    "cargo_exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aggregator_exit": 3,
+    "count_correction": "MATRIX_RESULTS.corrected.json; raw child logs unchanged",
+    "distinct_cases_claimed": false
+  },
+  "final_A": {
+    "attempt": "08",
+    "exit": 0,
+    "passed": 22,
+    "failed": 0,
+    "ignored_helper": 1,
+    "tests": [
+      {
+        "test": "ax01_two_revisions_nullable_title_exact_refs_reopen_and_deleted_source_still_editable",
+        "result": "ok"
+      },
+      {
+        "test": "ax04_concurrent_same_handle_shares_once_other_inputs_old_handles_and_op_ids_rejected",
+        "result": "ok"
+      },
+      {
+        "test": "ax05_pending_unknown_requires_proof_before_not_applied_terminal_ack_and_not_found",
+        "result": "ok"
+      },
+      {
+        "test": "ax03_all_seven_kinds_process_termination_preserves_graph_or_refuses_unknown_journal",
+        "result": "ok"
+      },
+      {
+        "test": "ax07_multi_source_removed_start_not_promoted_and_changed_refs_require_fresh_confirmation",
+        "result": "ok"
+      },
+      {
+        "test": "ax08_delete_preview_drift_complete_purge_and_source_preservation",
+        "result": "ok"
+      },
+      {
+        "test": "ax09_10_drafts_do_not_write_utf8_limits_cursor_and_cross_head_revision_reject",
+        "result": "ok"
+      },
+      {
+        "test": "initialization_each_process_interruption_preserves_mixed_or_published_bytes_without_reinitialization",
+        "result": "ok"
+      },
+      {
+        "test": "r01_real_tx_crash_r0_preserves_r1_engine_rolls_back_and_ack_crash_reads_once",
+        "result": "ok"
+      },
+      {
+        "test": "r02_external_mismatch_and_r04_unknown_sidecars_never_open_sqlite",
+        "result": "ok"
+      },
+      {
+        "test": "r03_internal_contract_and_r06_projection_reject_after_engine_attempt_preserving_recovered_bytes",
+        "result": "ok"
+      },
+      {
+        "test": "r05_real_cross_process_os_lock_and_sqlite_lock_contention_preserve",
+        "result": "ok"
+      },
+      {
+        "test": "r07_mixed_and_read_only_rollback_race_never_fall_back_to_writable",
+        "result": "ok"
+      },
+      {
+        "test": "read_snapshot_holds_normal_sqlite_lock_until_closed_without_persistent_writes",
+        "result": "ok"
+      },
+      {
+        "test": "receipt_committed_null_result_must_be_rejected_by_exact_ddl",
+        "result": "ok"
+      },
+      {
+        "test": "receipt_null_kind_with_valid_result_ids_must_be_rejected",
+        "result": "ok"
+      },
+      {
+        "test": "subprocess_fixture",
+        "result": "ignored, subprocess fault/locking helper; not an independent acceptance case"
+      },
+      {
+        "test": "w01_link_failure_rolls_back_core_and_ax02_link_does_not_change_understanding",
+        "result": "ok"
+      },
+      {
+        "test": "ax06_receipt_capacity_64_no_ttl_and_explicit_terminal_release",
+        "result": "ok"
+      },
+      {
+        "test": "w02_delete_scrub_failure_rolls_back_refs_links_core_and_receipt_ids",
+        "result": "ok"
+      },
+      {
+        "test": "w04_a_and_v5_cross_reject_without_relaxing_original_gates",
+        "result": "ok"
+      },
+      {
+        "test": "w03_precommit_rollback_and_durable_ack_loss_are_not_replayed",
+        "result": "ok"
+      },
+      {
+        "test": "w04_same_core_story_matches_direct_fresh_and_migration_manifests",
+        "result": "ok"
+      }
+    ],
+    "controlled_child_signals": {
+      "6": 33,
+      "9": 2
+    }
+  },
+  "AX03_subcases": {
+    "AX03-e-moment_correct.graph": {
+      "after": "969a3a7a8e19f664377caea0e114cef9bdface2bfc0c0d4c273d17f0369e0acd",
+      "before": "969a3a7a8e19f664377caea0e114cef9bdface2bfc0c0d4c273d17f0369e0acd",
+      "journal_after_crash": true,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-e-moment_create.graph": {
+      "after": "c16e682db509823ba062aae904ab03ca70d3d3ad570133ececd90ec22dcf88c5",
+      "before": "c16e682db509823ba062aae904ab03ca70d3d3ad570133ececd90ec22dcf88c5",
+      "journal_after_crash": true,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-e-moment_create_linked.graph": {
+      "after": "9b602e884027e46d6008ab5ea1f3e3cc989c3413b04c7b1630b5b94be789d6f3",
+      "before": "9b602e884027e46d6008ab5ea1f3e3cc989c3413b04c7b1630b5b94be789d6f3",
+      "journal_after_crash": true,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-e-moment_delete.graph": {
+      "after": null,
+      "before": "9ce01ec2bac63126778c8470172d77342c97261b1eb20b9e303a33e79669ab21",
+      "journal_after_crash": true,
+      "no_replay": true,
+      "no_sqlite_open": true,
+      "recovery": "not_run",
+      "status": "blocked_preserved"
+    },
+    "AX03-e-u_create.graph": {
+      "after": "bacb5cee898ac4e69632b227b56c05af7508cf97cbf35d8ccbfc8aaf4713bbff",
+      "before": "bacb5cee898ac4e69632b227b56c05af7508cf97cbf35d8ccbfc8aaf4713bbff",
+      "journal_after_crash": true,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-e-u_delete.graph": {
+      "after": null,
+      "before": "1050824ed67e248705a0a39391f2cbc5296650865e3f649a5519d1690b32dcff",
+      "journal_after_crash": true,
+      "no_replay": true,
+      "no_sqlite_open": true,
+      "recovery": "not_run",
+      "status": "blocked_preserved"
+    },
+    "AX03-e-u_revise.graph": {
+      "after": "18ba2cf844019ca831a79d13a0663d0232099ac7696e68d47b18d9464428241b",
+      "before": "18ba2cf844019ca831a79d13a0663d0232099ac7696e68d47b18d9464428241b",
+      "journal_after_crash": true,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-p-moment_correct.graph": {
+      "after": "c0bafa799069b150006f389078f2f06faa7e47048829747ece00624390eb9bed",
+      "before": "c0bafa799069b150006f389078f2f06faa7e47048829747ece00624390eb9bed",
+      "journal_after_crash": false,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-p-moment_create.graph": {
+      "after": "2d719d7ce8325e21823f47880ffe724bf69e134e7ff463bd6e8f15eb13e030ea",
+      "before": "2d719d7ce8325e21823f47880ffe724bf69e134e7ff463bd6e8f15eb13e030ea",
+      "journal_after_crash": false,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-p-moment_create_linked.graph": {
+      "after": "e92fba5bb9fb49209ca4526f8fffe8bbf43ee1a7621c87c2af312128c1a352a8",
+      "before": "e92fba5bb9fb49209ca4526f8fffe8bbf43ee1a7621c87c2af312128c1a352a8",
+      "journal_after_crash": false,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-p-moment_delete.graph": {
+      "after": "2a637cc87caf17a6f9f6475d18f4e467d8a955033154366fe7514371b00d9d54",
+      "before": "2a637cc87caf17a6f9f6475d18f4e467d8a955033154366fe7514371b00d9d54",
+      "journal_after_crash": false,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-p-u_create.graph": {
+      "after": "ac2cd3a7bd29c6139c75abfc1b5e910a8739a57c8d25cd99f3d6f894b6075cc1",
+      "before": "ac2cd3a7bd29c6139c75abfc1b5e910a8739a57c8d25cd99f3d6f894b6075cc1",
+      "journal_after_crash": false,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-p-u_delete.graph": {
+      "after": "bc3a20ab7266ba0eba5ba2f6384d7f61d904b456fbc0a42f01f442a522596e01",
+      "before": "bc3a20ab7266ba0eba5ba2f6384d7f61d904b456fbc0a42f01f442a522596e01",
+      "journal_after_crash": false,
+      "no_replay": true,
+      "status": "recovered_proven"
+    },
+    "AX03-p-u_revise.graph": {
+      "after": "1e7051ea03178b0ab5d473091a1d1587453dfafe23ae5356458a94c70cf09c41",
+      "before": "1e7051ea03178b0ab5d473091a1d1587453dfafe23ae5356458a94c70cf09c41",
+      "journal_after_crash": false,
+      "no_replay": true,
+      "status": "recovered_proven"
+    }
+  },
+  "blocked_recovery_subcases": [
+    "AX03-e-u_delete",
+    "AX03-e-moment_delete"
+  ],
+  "initial_failures": {
+    "prior_missing_GLib_exit": 101,
+    "prior_missing_GLib_log_sha256": "bb24c3b017eefe59528850aafb5c61dce71e6cd65c09d3235170b45c624e00eb",
+    "A_receipt_NULL_exit": 101,
+    "A_compile_imports_exit": 101,
+    "A_unknown_journal_blanket_expectation_exit": 101,
+    "phase_one_environment_premature_probe_exit": 1
+  },
+  "handoff_integrity": {
+    "exit": 0,
+    "files": 29,
+    "product_or_browser_test": false
+  },
+  "not_run": [
+    "Windows canonical",
+    "Android build/device/OS/VFS",
+    "cross-platform power-loss durability",
+    "A UI/background/cache integration",
+    "A-specific offline QA adapter",
+    "32/33 source boundary dedicated test",
+    "async future cancellation and forced SQLx close failure"
+  ],
+  "active_workflow": {
+    "phase": "implementation",
+    "sequence": 7,
+    "not_copied_into_candidate_control_plane": true
+  },
+  "ADR_0013": "Proposed; R3 schema unresolved"
+}

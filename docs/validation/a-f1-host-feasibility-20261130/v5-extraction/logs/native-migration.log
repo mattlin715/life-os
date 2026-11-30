@@ -1,0 +1,82 @@
+   Compiling life-os v0.3.0 (/source/src-tauri)
+warning: unused import: `execute_replacement`
+ --> src/schema_v5_founder_activation.rs:4:35
+  |
+4 |     create_owned_verified_backup, execute_replacement, inspect_readiness_filesystem,
+  |                                   ^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable statement
+   --> src/schema_v5_founder_activation.rs:808:5
+    |
+804 |       return Err("founder_restore_windows_only".into());
+    |       ------------------------------------------------- any code following this expression is unreachable
+...
+808 | /     for path in [&operation.backup, &operation.staging, &operation.state] {
+809 | |         if path.exists() {
+810 | |             fs::remove_file(path).map_err(|_| "founder_restore_cleanup_failed")?;
+811 | |         }
+812 | |     }
+    | |_____^ unreachable statement
+    |
+    = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `guard`
+   --> src/schema_v5_founder_activation.rs:790:9
+    |
+790 |     let guard = ExclusiveOperationGuard::acquire(&quiescence).map_err(|error| error.code)?;
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_guard`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `life-os` (lib test) generated 3 warnings (3 duplicates)
+warning: `life-os` (lib) generated 3 warnings (run `cargo fix --lib -p life-os` to apply 2 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 29.75s
+     Running unittests src/lib.rs (/cache/target/debug/deps/life_os_lib-fe67727a8aa526a7)
+
+running 23 tests
+test schema_v5_migration::tests::actual_post_commit_schema_drift_is_blocked_without_automatic_action ... ok
+test schema_v5_migration::tests::altered_or_missing_verified_backup_blocks_restart_without_touching_live ... ok
+test schema_v5_migration::tests::ambiguous_commit_with_durable_v4_fails_closed_without_retry_or_rollback ... ok
+test schema_v5_migration::tests::ambiguous_commit_with_valid_durable_v5_is_classified_from_read_only_evidence ... ok
+test schema_v5_migration::tests::definite_noncommit_and_rollback_failure_preserve_durable_v4_backup ... ok
+test schema_v5_migration::tests::deterministic_ids_and_manifests_repeat_across_independent_fixtures ... ok
+test schema_v5_migration::tests::exact_v4_candidate_verifier_binds_the_source_schema_representation ... ok
+test schema_v5_migration::tests::exact_v4_migrates_all_baselines_without_changing_raw_or_adr_0009_bytes ... ok
+test schema_v5_migration::tests::incomplete_or_mismatched_durable_receipt_evidence_is_recovery_required ... ok
+test schema_v5_migration::tests::malformed_old_existing_and_newer_versions_refuse_without_mutation ... ok
+test schema_v5_migration::tests::missing_malformed_contradictory_and_multiple_operation_evidence_fail_closed ... ok
+test schema_v5_migration::tests::post_commit_verification_failure_is_recovery_required_without_repair ... ok
+test schema_v5_migration::tests::postcommit_block_preserves_verified_backup_without_automatic_restore ... ok
+test schema_v5_migration::tests::precommit_interruption_with_rollback_failure_reopens_as_exact_v4 ... ok
+test schema_v5_migration::tests::receipt_is_immutable_and_lifecycle_export_remain_disabled ... ok
+test schema_v5_migration::tests::receipt_version_accepts_promoted_candidate_and_current_app_only ... ok
+test schema_v5_migration::tests::rejected_or_stale_dependency_fails_closed_with_v4_unchanged ... ok
+test schema_v5_migration::tests::restart_after_commit_before_state_update_recovers_valid_v5_without_writes ... ok
+test schema_v5_migration::tests::restart_classifies_prepared_and_backup_verified_without_mutation ... ok
+test schema_v5_migration::tests::shared_ddl_matches_the_fixed_contract_and_orders_guards_last ... ok
+test schema_v5_migration::tests::source_payload_or_timestamp_change_after_manifest_capture_is_refused ... ok
+test schema_v5_migration::tests::valid_v5_with_receipt_contract_or_schema_drift_is_restore_available_only ... ok
+test schema_v5_migration::tests::every_ddl_and_transaction_boundary_rolls_back_to_logical_exact_v4 ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 243 filtered out; finished in 5.47s
+
+     Running unittests src/main.rs (/cache/target/debug/deps/life_os-e351976325b22d4a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/schema_v5_backup.rs (/cache/target/debug/deps/schema_v5_backup-70de03266d7238d1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+     Running tests/schema_v5_contract.rs (/cache/target/debug/deps/schema_v5_contract-808d5bc51124b245)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+

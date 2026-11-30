@@ -1,0 +1,29 @@
+{
+  "label": "native-writer-final",
+  "command": [
+    "python",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "--workdir",
+    "/source",
+    "--user",
+    "1000:1000",
+    "a-f1-host-20261130",
+    "cargo",
+    "test",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "schema_v5_migration::experience_write::tests",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/workspace/life-os",
+  "started_at": "2026-11-30T11:31:22.536428+00:00",
+  "finished_at": "2026-11-30T11:31:27.229977+00:00",
+  "duration_seconds": 4.694,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-implementation-20261130/a-host/logs/native-writer-final.log"
+}

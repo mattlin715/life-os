@@ -1,0 +1,35 @@
+{
+  ".v15-a-init.pending.db": {
+    "dev": 27,
+    "gid": 1000,
+    "inode": 2018462,
+    "links": 1,
+    "mode": 33152,
+    "regular": true,
+    "size": 0,
+    "symlink": false,
+    "uid": 1000
+  },
+  ".v15-a-init.pending.db-journal": {
+    "dev": 27,
+    "gid": 1000,
+    "inode": 2018463,
+    "links": 1,
+    "mode": 33152,
+    "regular": true,
+    "size": 512,
+    "symlink": false,
+    "uid": 1000
+  },
+  ".v15-a.lock": {
+    "dev": 27,
+    "gid": 1000,
+    "inode": 2018461,
+    "links": 1,
+    "mode": 33152,
+    "regular": true,
+    "size": 0,
+    "symlink": false,
+    "uid": 1000
+  }
+}

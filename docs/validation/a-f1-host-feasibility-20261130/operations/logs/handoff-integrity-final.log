@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "manifest_files": 29,
+  "original_packages": {
+    "archives/life-os-v15-design-review-02.zip": {
+      "zip_files": 6,
+      "inner_hashes": 5
+    },
+    "archives/life-os-v15-a-exact-design-02.zip": {
+      "zip_files": 9,
+      "inner_hashes": 8
+    }
+  },
+  "prototype_sha256": "91eb8d73442bffd109037f526344802876eff66f871e9641f8e190553547ac96",
+  "scope": "handoff integrity only; no product tests or browser walkthrough"
+}

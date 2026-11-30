@@ -1,0 +1,18 @@
+{
+  "label": "environment",
+  "command": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "a-f1-v5-extraction-20261130",
+    "sh",
+    "-c",
+    "rustc --version && cargo --version && node --version && pkg-config --modversion glib-2.0 gtk+-3.0 webkit2gtk-4.1"
+  ],
+  "cwd": "/workspace/life-os",
+  "started_at": "2026-11-30T10:49:38.020641+00:00",
+  "finished_at": "2026-11-30T10:49:38.068384+00:00",
+  "duration_seconds": 0.048,
+  "exit_code": 1,
+  "log": "/workspace/a-f1-implementation-20261130/v5-extraction/logs/environment.log"
+}

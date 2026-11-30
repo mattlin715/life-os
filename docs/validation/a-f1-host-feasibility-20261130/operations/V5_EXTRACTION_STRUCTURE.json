@@ -1,0 +1,21 @@
+{
+  "create": {
+    "original_body_sha256": "11f6680d1622ce0d723f833a0a4b86d3209d6ec99c1c5755e543983449face3c",
+    "extracted_body_sha256": "11f6680d1622ce0d723f833a0a4b86d3209d6ec99c1c5755e543983449face3c",
+    "only_indentation_changed": true
+  },
+  "update": {
+    "original_body_sha256": "0e46cd25337e3e9056b67a0d954df23f2b99488318fa090045e22a8b4c1bc3c5",
+    "extracted_body_sha256": "0e46cd25337e3e9056b67a0d954df23f2b99488318fa090045e22a8b4c1bc3c5",
+    "only_indentation_changed": true
+  },
+  "delete": {
+    "original_body_sha256": "f157ff0fdf345502779d1e654545a025e77000632b0850d98bc565664969b2fd",
+    "extracted_body_sha256": "f157ff0fdf345502779d1e654545a025e77000632b0850d98bc565664969b2fd",
+    "only_indentation_changed": true
+  },
+  "source_base": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "original_source_sha256": "847b2b290e1d826bf68b560cb993d11427bdbfe352dceb7a3b3abe086a81bd72",
+  "extracted_source_sha256": "6903a810047b4bac248dbdc876de0c90e480eb446764db8d0a7c56b1bdfb19a1",
+  "import_body_unchanged": true
+}

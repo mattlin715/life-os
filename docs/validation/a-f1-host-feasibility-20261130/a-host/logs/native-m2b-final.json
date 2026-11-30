@@ -1,0 +1,29 @@
+{
+  "label": "native-m2b-final",
+  "command": [
+    "python",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "--workdir",
+    "/source",
+    "--user",
+    "1000:1000",
+    "a-f1-host-20261130",
+    "cargo",
+    "test",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "android_m2b::tests",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/workspace/life-os",
+  "started_at": "2026-11-30T11:31:48.404268+00:00",
+  "finished_at": "2026-11-30T11:31:50.569228+00:00",
+  "duration_seconds": 2.165,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-implementation-20261130/a-host/logs/native-m2b-final.log"
+}

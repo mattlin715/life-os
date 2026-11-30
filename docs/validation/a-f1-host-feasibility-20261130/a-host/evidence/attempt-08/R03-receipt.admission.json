@@ -1,0 +1,5 @@
+{
+  "code": "blocked_after_recovery_attempt:a_receipt_result_missing",
+  "recovery_attempted": true,
+  "sqlite_open_attempts": 2
+}

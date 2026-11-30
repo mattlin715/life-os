@@ -1,0 +1,29 @@
+{
+  "label": "native-m2a",
+  "command": [
+    "python",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "--workdir",
+    "/source",
+    "--user",
+    "1000:1000",
+    "a-f1-v5-extraction-20261130",
+    "cargo",
+    "test",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "android_m2a::tests",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/workspace/life-os",
+  "started_at": "2026-11-30T10:50:54.404175+00:00",
+  "finished_at": "2026-11-30T10:50:55.313714+00:00",
+  "duration_seconds": 0.91,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-implementation-20261130/v5-extraction/logs/native-m2a.log"
+}

@@ -1,0 +1,80 @@
+warning: unused import: `execute_replacement`
+ --> src/schema_v5_founder_activation.rs:4:35
+  |
+4 |     create_owned_verified_backup, execute_replacement, inspect_readiness_filesystem,
+  |                                   ^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable statement
+   --> src/schema_v5_founder_activation.rs:808:5
+    |
+804 |       return Err("founder_restore_windows_only".into());
+    |       ------------------------------------------------- any code following this expression is unreachable
+...
+808 | /     for path in [&operation.backup, &operation.staging, &operation.state] {
+809 | |         if path.exists() {
+810 | |             fs::remove_file(path).map_err(|_| "founder_restore_cleanup_failed")?;
+811 | |         }
+812 | |     }
+    | |_____^ unreachable statement
+    |
+    = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `guard`
+   --> src/schema_v5_founder_activation.rs:790:9
+    |
+790 |     let guard = ExclusiveOperationGuard::acquire(&quiescence).map_err(|error| error.code)?;
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_guard`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `life-os` (lib) generated 3 warnings (run `cargo fix --lib -p life-os` to apply 2 suggestions)
+warning: `life-os` (lib test) generated 3 warnings (3 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.52s
+     Running unittests src/lib.rs (/cache/target/debug/deps/life_os_lib-fe67727a8aa526a7)
+
+running 22 tests
+test schema_v5_migration::experience_write::tests::ambiguous_commit_classifies_exact_post_or_pre_state_without_retry ... ok
+test schema_v5_migration::experience_write::tests::create_writes_one_v5_revision_and_matching_v4_projection ... ok
+test schema_v5_migration::experience_write::tests::deterministic_fixture_inputs_repeat_revision_and_manifest ... ok
+test schema_v5_migration::experience_write::tests::all_create_failure_points_roll_back_authority_projection_and_guard ... ok
+test schema_v5_migration::experience_write::tests::historical_representation_mismatch_fails_closed_before_source_mutation ... ok
+test schema_v5_migration::experience_write::tests::import_failure_rolls_back_the_entire_new_batch ... ok
+test schema_v5_migration::experience_write::tests::import_is_atomic_duplicate_skipping_and_honest ... ok
+test schema_v5_migration::experience_write::tests::direct_update_delete_uncertain_commit_classifies_exact_pre_and_post_without_retry ... ok
+test schema_v5_migration::experience_write::tests::malformed_v4_inconsistent_v5_and_newer_database_fail_closed ... ok
+test schema_v5_migration::experience_write::tests::later_source_correction_preserves_already_invalidated_artifacts_without_duplicate_events ... ok
+test schema_v5_migration::experience_write::tests::migration_receipt_manifests_remain_immutable_after_current_write ... ok
+test schema_v5_migration::experience_write::tests::ordinary_consequence_failure_rolls_back_every_artifact_and_source_fact ... ok
+test schema_v5_migration::experience_write::tests::parent_delete_exhaustively_purges_every_ordinary_state_fixture ... ok
+test schema_v5_migration::experience_write::tests::ordinary_consequence_commit_ambiguity_accepts_only_exact_post_or_pre_state ... ok
+test schema_v5_migration::experience_write::tests::parent_delete_purges_content_and_parent_scoped_records ... ok
+test schema_v5_migration::experience_write::tests::stale_delete_and_missing_source_return_explicit_unchanged_outcomes ... ok
+test schema_v5_migration::experience_write::tests::stale_update_rolls_back_without_revision_or_projection_change ... ok
+test schema_v5_migration::experience_write::tests::update_appends_correction_and_preserves_prior_revision ... ok
+test schema_v5_migration::experience_write::tests::update_and_delete_cascade_failures_roll_back_exactly ... ok
+test schema_v5_migration::experience_write::tests::update_invalidates_every_supported_active_ordinary_state_and_cascades_history ... ok
+test schema_v5_migration::experience_write::tests::update_invalidates_ordinary_artifact_without_rewriting_or_rebinding ... ok
+test schema_v5_migration::experience_write::tests::update_preserves_adr_0009_cascade_without_rebinding ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 266 filtered out; finished in 3.98s
+
+     Running unittests src/main.rs (/cache/target/debug/deps/life_os-e351976325b22d4a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/schema_v5_backup.rs (/cache/target/debug/deps/schema_v5_backup-70de03266d7238d1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+     Running tests/schema_v5_contract.rs (/cache/target/debug/deps/schema_v5_contract-808d5bc51124b245)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+

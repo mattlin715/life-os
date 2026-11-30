@@ -1,0 +1,6 @@
+{
+  "ddl_sha256": "abfc5264560ebe322ce5707675beb412cba06ad25bd09849f1cb85921dbf78a2",
+  "object_manifest_sha256": "9fd21708e22594989dafb871be76808b5c5025c2583ded24af709202f501a6bb",
+  "core_objects_reused_except_single_A_contract": true,
+  "sqlite_authoring_version": "3.53.1"
+}

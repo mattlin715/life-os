@@ -1,0 +1,5 @@
+{
+  "ddl_sha256": "053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58",
+  "object_manifest_sha256": "a8d383bfd708933a0f980a2bc6351feb80228e6d5180cd2680b027965151ae20",
+  "reason": "strict receipt predicate rejects SQL NULL; removed result restricted to original ID-bearing kinds; integral seq/ordinal"
+}

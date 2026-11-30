@@ -1,0 +1,492 @@
+{
+  "executions": 146,
+  "results": [
+    {
+      "label": "native-writer-final",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::experience_write::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "schema_v5_migration::experience_write::tests",
+      "features": [
+        "default:desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "executed_tests": 22,
+      "status": "passed",
+      "test_names": [
+        "schema_v5_migration::experience_write::tests::ambiguous_commit_classifies_exact_post_or_pre_state_without_retry",
+        "schema_v5_migration::experience_write::tests::create_writes_one_v5_revision_and_matching_v4_projection",
+        "schema_v5_migration::experience_write::tests::deterministic_fixture_inputs_repeat_revision_and_manifest",
+        "schema_v5_migration::experience_write::tests::all_create_failure_points_roll_back_authority_projection_and_guard",
+        "schema_v5_migration::experience_write::tests::historical_representation_mismatch_fails_closed_before_source_mutation",
+        "schema_v5_migration::experience_write::tests::import_failure_rolls_back_the_entire_new_batch",
+        "schema_v5_migration::experience_write::tests::import_is_atomic_duplicate_skipping_and_honest",
+        "schema_v5_migration::experience_write::tests::direct_update_delete_uncertain_commit_classifies_exact_pre_and_post_without_retry",
+        "schema_v5_migration::experience_write::tests::malformed_v4_inconsistent_v5_and_newer_database_fail_closed",
+        "schema_v5_migration::experience_write::tests::later_source_correction_preserves_already_invalidated_artifacts_without_duplicate_events",
+        "schema_v5_migration::experience_write::tests::migration_receipt_manifests_remain_immutable_after_current_write",
+        "schema_v5_migration::experience_write::tests::ordinary_consequence_failure_rolls_back_every_artifact_and_source_fact",
+        "schema_v5_migration::experience_write::tests::parent_delete_exhaustively_purges_every_ordinary_state_fixture",
+        "schema_v5_migration::experience_write::tests::ordinary_consequence_commit_ambiguity_accepts_only_exact_post_or_pre_state",
+        "schema_v5_migration::experience_write::tests::parent_delete_purges_content_and_parent_scoped_records",
+        "schema_v5_migration::experience_write::tests::stale_delete_and_missing_source_return_explicit_unchanged_outcomes",
+        "schema_v5_migration::experience_write::tests::stale_update_rolls_back_without_revision_or_projection_change",
+        "schema_v5_migration::experience_write::tests::update_appends_correction_and_preserves_prior_revision",
+        "schema_v5_migration::experience_write::tests::update_and_delete_cascade_failures_roll_back_exactly",
+        "schema_v5_migration::experience_write::tests::update_invalidates_every_supported_active_ordinary_state_and_cascades_history",
+        "schema_v5_migration::experience_write::tests::update_invalidates_ordinary_artifact_without_rewriting_or_rebinding",
+        "schema_v5_migration::experience_write::tests::update_preserves_adr_0009_cascade_without_rebinding"
+      ],
+      "log": "logs/native-writer-final.log",
+      "log_sha256": "30549cc9daa41079de88d64e4c7826f828cf5d6690ad1d69b099244dc0f7c9c6"
+    },
+    {
+      "label": "native-migration-final",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "schema_v5_migration::tests",
+      "features": [
+        "default:desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "executed_tests": 23,
+      "status": "passed",
+      "test_names": [
+        "schema_v5_migration::tests::actual_post_commit_schema_drift_is_blocked_without_automatic_action",
+        "schema_v5_migration::tests::altered_or_missing_verified_backup_blocks_restart_without_touching_live",
+        "schema_v5_migration::tests::ambiguous_commit_with_durable_v4_fails_closed_without_retry_or_rollback",
+        "schema_v5_migration::tests::ambiguous_commit_with_valid_durable_v5_is_classified_from_read_only_evidence",
+        "schema_v5_migration::tests::deterministic_ids_and_manifests_repeat_across_independent_fixtures",
+        "schema_v5_migration::tests::definite_noncommit_and_rollback_failure_preserve_durable_v4_backup",
+        "schema_v5_migration::tests::exact_v4_candidate_verifier_binds_the_source_schema_representation",
+        "schema_v5_migration::tests::exact_v4_migrates_all_baselines_without_changing_raw_or_adr_0009_bytes",
+        "schema_v5_migration::tests::incomplete_or_mismatched_durable_receipt_evidence_is_recovery_required",
+        "schema_v5_migration::tests::malformed_old_existing_and_newer_versions_refuse_without_mutation",
+        "schema_v5_migration::tests::missing_malformed_contradictory_and_multiple_operation_evidence_fail_closed",
+        "schema_v5_migration::tests::post_commit_verification_failure_is_recovery_required_without_repair",
+        "schema_v5_migration::tests::postcommit_block_preserves_verified_backup_without_automatic_restore",
+        "schema_v5_migration::tests::precommit_interruption_with_rollback_failure_reopens_as_exact_v4",
+        "schema_v5_migration::tests::receipt_is_immutable_and_lifecycle_export_remain_disabled",
+        "schema_v5_migration::tests::receipt_version_accepts_promoted_candidate_and_current_app_only",
+        "schema_v5_migration::tests::rejected_or_stale_dependency_fails_closed_with_v4_unchanged",
+        "schema_v5_migration::tests::restart_after_commit_before_state_update_recovers_valid_v5_without_writes",
+        "schema_v5_migration::tests::restart_classifies_prepared_and_backup_verified_without_mutation",
+        "schema_v5_migration::tests::shared_ddl_matches_the_fixed_contract_and_orders_guards_last",
+        "schema_v5_migration::tests::source_payload_or_timestamp_change_after_manifest_capture_is_refused",
+        "schema_v5_migration::tests::valid_v5_with_receipt_contract_or_schema_drift_is_restore_available_only",
+        "schema_v5_migration::tests::every_ddl_and_transaction_boundary_rolls_back_to_logical_exact_v4"
+      ],
+      "log": "logs/native-migration-final.log",
+      "log_sha256": "f62b39e22e5ff97754de9a8a908562ad83223ec20710831b377065aff057b71b"
+    },
+    {
+      "label": "native-runtime-final",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::runtime::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "schema_v5_migration::runtime::tests",
+      "features": [
+        "default:desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "executed_tests": 8,
+      "status": "passed",
+      "test_names": [
+        "schema_v5_migration::runtime::tests::desktop_reflection_frontend_first_save_returns_committed",
+        "schema_v5_migration::runtime::tests::desktop_reflection_frontend_correction_returns_committed",
+        "schema_v5_migration::runtime::tests::desktop_reflection_null_shapes_reopen_lineage_and_source_delete",
+        "schema_v5_migration::runtime::tests::typed_context_recovery_route_creates_and_answers_through_real_facade",
+        "schema_v5_migration::runtime::tests::typed_context_recovery_route_rejects_contradictory_user_provenance_without_write",
+        "schema_v5_migration::runtime::tests::typed_evidence_batch_and_review_route_is_atomic_and_stale_safe",
+        "schema_v5_migration::runtime::tests::typed_experience_route_preserves_v5_authority_and_projection",
+        "schema_v5_migration::runtime::tests::desktop_reflection_invalid_requests_never_mutate"
+      ],
+      "log": "logs/native-runtime-final.log",
+      "log_sha256": "b1bcba1bb55c822822081fc3dc92d6f2b5d4bc18ac0265b5156111e4e91bb405"
+    },
+    {
+      "label": "native-direct-init-final",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::direct_init::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "schema_v5_migration::direct_init::tests",
+      "features": [
+        "default:desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "executed_tests": 2,
+      "status": "passed",
+      "test_names": [
+        "schema_v5_migration::direct_init::tests::direct_origin_does_not_weaken_historical_migration_verifier",
+        "schema_v5_migration::direct_init::tests::commit_outcome_unknown_accepts_only_exact_durable_direct_v5"
+      ],
+      "log": "logs/native-direct-init-final.log",
+      "log_sha256": "a3da72dbde694d3a9be07a3d7e2bf4499a3975a4859f85e565b12e30e45dc6c1"
+    },
+    {
+      "label": "native-reflection-final",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "schema_v5_migration::android_reflection::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "schema_v5_migration::android_reflection::tests",
+      "features": [
+        "default:desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "executed_tests": 14,
+      "status": "passed",
+      "test_names": [
+        "schema_v5_migration::android_reflection::tests::batch_create_append_reopen_and_parent_delete",
+        "schema_v5_migration::android_reflection::tests::batch_rejects_stale_skip_changed_evidence_and_partial_visibility",
+        "schema_v5_migration::android_reflection::tests::direct_origin_does_not_relax_migration_default_verification",
+        "schema_v5_migration::android_reflection::tests::complete_direct_journey_restart_provenance_and_double_submissions",
+        "schema_v5_migration::android_reflection::tests::foreign_evidence_and_cross_source_graph_refused_without_mutation",
+        "schema_v5_migration::android_reflection::tests::response_correction_identity_matches_typescript_contract",
+        "schema_v5_migration::android_reflection::tests::pending_correction_fresh_review_stale_confirmation_and_rejection_purge",
+        "schema_v5_migration::android_reflection::tests::response_correction_refused_after_evidence_loss_or_source_change",
+        "schema_v5_migration::android_reflection::tests::response_correction_repeated_reopen_lineage_and_authorship",
+        "schema_v5_migration::android_reflection::tests::rollback_exact_prior_graph_and_request_identity_refusal",
+        "schema_v5_migration::android_reflection::tests::response_correction_rollback_unchanged_blank_stale_and_identity_guards",
+        "schema_v5_migration::android_reflection::tests::skip_drafts_and_no_action_are_not_user_response_context",
+        "schema_v5_migration::android_reflection::tests::unsupported_question_and_stale_evidence_do_not_write_or_reassign",
+        "schema_v5_migration::android_reflection::tests::source_edit_invalidates_and_delete_atomically_purges_dependents"
+      ],
+      "log": "logs/native-reflection-final.log",
+      "log_sha256": "85dceb2d510d9a7ed9c458e07b8fe7ebc846c31f3e81f74bb382c69e91fff46c"
+    },
+    {
+      "label": "native-m1-final",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "android_m1::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "android_m1::tests",
+      "features": [
+        "default:desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "executed_tests": 6,
+      "status": "passed",
+      "test_names": [
+        "android_m1::tests::database_open_failure_is_truthful_and_non_destructive",
+        "android_m1::tests::concurrent_initialization_serializes_to_one_exact_database",
+        "android_m1::tests::interrupted_schema_transaction_rolls_back_without_claiming_v5",
+        "android_m1::tests::locale_preference_is_app_private_non_content_and_bounded",
+        "android_m1::tests::pending_malformed_and_newer_states_are_preserved_and_refused",
+        "android_m1::tests::fresh_exact_v5_reopens_and_preserves_cjk_with_idempotent_request"
+      ],
+      "log": "logs/native-m1-final.log",
+      "log_sha256": "d9dfef222eac060ccb498aed5707a395f0571bced3eeaf8e4097443819df489c"
+    },
+    {
+      "label": "native-m2a-final",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "android_m2a::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "android_m2a::tests",
+      "features": [
+        "default:desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "executed_tests": 8,
+      "status": "passed",
+      "test_names": [
+        "android_m2a::tests::database_open_failure_is_truthful_and_non_destructive",
+        "android_m2a::tests::concurrent_initialization_serializes_to_one_direct_database",
+        "android_m2a::tests::interrupted_direct_transactions_remain_pending_and_never_claim_ready",
+        "android_m2a::tests::locale_preference_is_app_private_non_content_and_bounded",
+        "android_m2a::tests::no_replace_publication_preserves_existing_destination",
+        "android_m2a::tests::direct_fresh_v5_has_truthful_origin_and_preserves_exact_cjk",
+        "android_m2a::tests::publication_failures_preserve_every_observed_name_and_block_reopen",
+        "android_m2a::tests::pending_partial_malformed_newer_receipt_and_sidecars_are_preserved"
+      ],
+      "log": "logs/native-m2a-final.log",
+      "log_sha256": "d1cd31e1221284a39593864f5edbf655090557acb75bac3b8e4459619af8341a"
+    },
+    {
+      "label": "native-m2b-final",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "android_m2b::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "android_m2b::tests",
+      "features": [
+        "default:desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "executed_tests": 4,
+      "status": "passed",
+      "test_names": [
+        "android_m2b::tests::dependency_inventory_is_read_only_and_error_text_is_content_free",
+        "android_m2b::tests::exact_cjk_revision_identity_predecessor_and_same_text_contract",
+        "android_m2b::tests::two_editors_duplicate_identity_conflict_and_edit_delete_race",
+        "android_m2b::tests::update_and_delete_rollback_preserve_exact_prior_state"
+      ],
+      "log": "logs/native-m2b-final.log",
+      "log_sha256": "6e9b4cbddc95353e7b27e624fcdac3715c9a7179b8cfab46936c902b5e77b2b1"
+    },
+    {
+      "label": "native-desktop-activation-final",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--features",
+        "desktop-schema-v5",
+        "schema_v5_founder_activation",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "schema_v5_founder_activation",
+      "features": [
+        "--features",
+        "desktop-schema-v5"
+      ],
+      "exit_code": 0,
+      "executed_tests": 9,
+      "status": "passed",
+      "test_names": [
+        "schema_v5_founder_activation::tests::exact_v4_activation_uses_the_owned_canonical_live_identity",
+        "schema_v5_founder_activation::tests::existing_destination_refuses_fresh_initialization_without_change",
+        "schema_v5_founder_activation::tests::exact_v4_activation_resumes_only_after_explicit_action_from_verified_backup",
+        "schema_v5_founder_activation::tests::malformed_source_fails_closed_before_operation",
+        "schema_v5_founder_activation::tests::missing_disposable_profile_initializes_exact_v5",
+        "schema_v5_founder_activation::tests::historical_frontend_v4_schema_manifest_migrates_and_supports_typed_writes",
+        "schema_v5_founder_activation::tests::persistent_wal_with_uncheckpointed_sidecars_fails_closed_before_operation",
+        "schema_v5_founder_activation::tests::persistent_wal_exact_v4_migrates_with_verified_backup_without_source_sidecars",
+        "schema_v5_founder_activation::tests::promoted_runtime_v4_schema_manifest_migrates_and_verifies_exact_v5"
+      ],
+      "log": "logs/native-desktop-activation-final.log",
+      "log_sha256": "f3f2c3af6a143508d81a2e4331f6c28e9c7851fd3bb63d9d57f9bec88c395a77"
+    },
+    {
+      "label": "native-founder-activation-final",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--features",
+        "founder-schema-v5",
+        "schema_v5_founder_activation",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "schema_v5_founder_activation",
+      "features": [
+        "--features",
+        "founder-schema-v5"
+      ],
+      "exit_code": 0,
+      "executed_tests": 9,
+      "status": "passed",
+      "test_names": [
+        "schema_v5_founder_activation::tests::exact_v4_activation_uses_the_owned_canonical_live_identity",
+        "schema_v5_founder_activation::tests::existing_destination_refuses_fresh_initialization_without_change",
+        "schema_v5_founder_activation::tests::exact_v4_activation_resumes_only_after_explicit_action_from_verified_backup",
+        "schema_v5_founder_activation::tests::malformed_source_fails_closed_before_operation",
+        "schema_v5_founder_activation::tests::missing_disposable_profile_initializes_exact_v5",
+        "schema_v5_founder_activation::tests::historical_frontend_v4_schema_manifest_migrates_and_supports_typed_writes",
+        "schema_v5_founder_activation::tests::persistent_wal_with_uncheckpointed_sidecars_fails_closed_before_operation",
+        "schema_v5_founder_activation::tests::persistent_wal_exact_v4_migrates_with_verified_backup_without_source_sidecars",
+        "schema_v5_founder_activation::tests::promoted_runtime_v4_schema_manifest_migrates_and_verifies_exact_v5"
+      ],
+      "log": "logs/native-founder-activation-final.log",
+      "log_sha256": "cc6a93590135850bd5e9ef44acf4ceb97488564f4181a247cc1edc24e93336cc"
+    },
+    {
+      "label": "native-founder-runtime-final",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--features",
+        "founder-schema-v5",
+        "schema_v5_migration::runtime::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "schema_v5_migration::runtime::tests",
+      "features": [
+        "--features",
+        "founder-schema-v5"
+      ],
+      "exit_code": 0,
+      "executed_tests": 8,
+      "status": "passed",
+      "test_names": [
+        "schema_v5_migration::runtime::tests::desktop_reflection_frontend_first_save_returns_committed",
+        "schema_v5_migration::runtime::tests::desktop_reflection_frontend_correction_returns_committed",
+        "schema_v5_migration::runtime::tests::desktop_reflection_null_shapes_reopen_lineage_and_source_delete",
+        "schema_v5_migration::runtime::tests::typed_context_recovery_route_creates_and_answers_through_real_facade",
+        "schema_v5_migration::runtime::tests::typed_context_recovery_route_rejects_contradictory_user_provenance_without_write",
+        "schema_v5_migration::runtime::tests::typed_evidence_batch_and_review_route_is_atomic_and_stale_safe",
+        "schema_v5_migration::runtime::tests::desktop_reflection_invalid_requests_never_mutate",
+        "schema_v5_migration::runtime::tests::typed_experience_route_preserves_v5_authority_and_projection"
+      ],
+      "log": "logs/native-founder-runtime-final.log",
+      "log_sha256": "e162dbb00ea724afd88478f387e1c7244b4136ff2595598a47d64e4b81ca1749"
+    },
+    {
+      "label": "native-legacy-refusal-final",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "src-tauri/Cargo.toml",
+        "--no-default-features",
+        "sqlite::tests",
+        "--",
+        "--nocapture"
+      ],
+      "filter": "sqlite::tests",
+      "features": [
+        "--no-default-features"
+      ],
+      "exit_code": 0,
+      "executed_tests": 33,
+      "status": "passed",
+      "test_names": [
+        "sqlite::tests::all_typed_experience_mutations_refuse_a_newer_schema_without_writing",
+        "sqlite::tests::all_typed_historical_mutations_refuse_a_newer_schema_without_writing",
+        "sqlite::tests::historical_persistence_revalidates_actual_use_provenance_inside_transaction",
+        "sqlite::tests::historical_persistence_rejects_consent_destination_mismatch",
+        "sqlite::tests::historical_persistence_revalidates_artifact_eligibility_inside_transaction",
+        "sqlite::tests::historical_persistence_revalidates_reflection_evidence_dependency",
+        "sqlite::tests::malformed_database_inspection_fails_without_changing_bytes",
+        "sqlite::tests::injected_failure_rolls_back_and_keeps_version",
+        "sqlite::tests::missing_database_inspection_does_not_create_a_file",
+        "sqlite::tests::migrates_v2_and_excludes_rejected",
+        "sqlite::tests::newer_schema_is_refused_before_migration_ddl",
+        "sqlite::tests::readiness_malformed_database_fails_closed_without_raw_error_or_mutation",
+        "sqlite::tests::readiness_malformed_or_multiple_owned_operations_require_recovery_without_cleanup",
+        "sqlite::tests::readiness_missing_path_does_not_create_a_directory_or_database",
+        "sqlite::tests::readiness_refuses_traversal_and_hard_link_aliases",
+        "sqlite::tests::readiness_sidecars_are_disclosed_and_left_byte_identical",
+        "sqlite::tests::readiness_classifies_supported_exact_and_newer_versions_without_mutation",
+        "sqlite::tests::typed_artifact_save_refuses_a_newer_schema_without_writing",
+        "sqlite::tests::typed_artifact_bundle_replacement_preserves_v4_cascades_and_rolls_back_on_failure",
+        "sqlite::tests::typed_audit_cleanup_removes_only_expired_unreferenced_records",
+        "sqlite::tests::typed_consent_is_monotonic_and_cannot_rebind_scope",
+        "sqlite::tests::typed_create_and_import_preserve_exact_records_and_duplicate_counts",
+        "sqlite::tests::typed_delete_uses_the_existing_schema_v4_full_cascade",
+        "sqlite::tests::typed_import_failure_rolls_back_the_entire_batch",
+        "sqlite::tests::typed_historical_question_derives_dependencies_and_delete_cascades_actual_use",
+        "sqlite::tests::typed_transmission_and_consent_consumption_are_atomic",
+        "sqlite::tests::typed_update_commits_content_and_existing_provenance_cascades_atomically",
+        "sqlite::tests::typed_update_refuses_a_non_advancing_revision_without_invalidating_dependents",
+        "sqlite::tests::typed_update_revalidates_revision_before_invalidating_dependents",
+        "sqlite::tests::v4_adds_governance_tables_without_removing_v3_data",
+        "sqlite::tests::v4_inspection_is_read_only_and_reports_ready",
+        "sqlite::tests::v4_migration_preserves_existing_create_if_missing_behavior",
+        "sqlite::tests::wrong_expected_version_keeps_existing_artifacts"
+      ],
+      "log": "logs/native-legacy-refusal-final.log",
+      "log_sha256": "86f601c97c263523f72747f5d19f591cd003e471c8800015e0eb5ed9e7ab8756"
+    }
+  ],
+  "correction": {
+    "aggregator_exit_code": 3,
+    "cargo_exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cause": "Cargo stderr Running line split the final stdout test-result line; raw log has 33 individually named passed tests. Raw logs unchanged. Independent named-case count matches repaired in-memory summary.",
+    "not_a_verifier_or_source_change": true
+  }
+}

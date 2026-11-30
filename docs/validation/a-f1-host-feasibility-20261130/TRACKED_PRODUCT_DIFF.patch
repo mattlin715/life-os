@@ -1,0 +1,698 @@
+diff --git a/src-tauri/src/schema_v5_context_recovery_write.rs b/src-tauri/src/schema_v5_context_recovery_write.rs
+index 4f0aef2..7a6727e 100644
+--- a/src-tauri/src/schema_v5_context_recovery_write.rs
++++ b/src-tauri/src/schema_v5_context_recovery_write.rs
+@@ -1504,7 +1504,7 @@ fn verify_response_provenance(
+         .map_err(|_| recovery_error("context_recovery_response_generated_at_invalid"))
+ }
+ 
+-async fn verify_context_recovery_projection(
++pub(super) async fn verify_context_recovery_projection(
+     connection: &mut SqliteConnection,
+ ) -> Result<(), MigrationError> {
+     let heads = sqlx::query(
+diff --git a/src-tauri/src/schema_v5_evidence_write.rs b/src-tauri/src/schema_v5_evidence_write.rs
+index 79fd47f..46e8744 100644
+--- a/src-tauri/src/schema_v5_evidence_write.rs
++++ b/src-tauri/src/schema_v5_evidence_write.rs
+@@ -874,7 +874,7 @@ async fn write_projection(
+     Ok(())
+ }
+ 
+-async fn verify_evidence_projection(
++pub(super) async fn verify_evidence_projection(
+     connection: &mut SqliteConnection,
+ ) -> Result<(), MigrationError> {
+     let heads = sqlx::query(
+diff --git a/src-tauri/src/schema_v5_experience_write.rs b/src-tauri/src/schema_v5_experience_write.rs
+index 3d2fdc2..055e19e 100644
+--- a/src-tauri/src/schema_v5_experience_write.rs
++++ b/src-tauri/src/schema_v5_experience_write.rs
+@@ -269,7 +269,7 @@ async fn verify_receipt_and_contract(
+     Ok(())
+ }
+ 
+-async fn verify_source_projection(connection: &mut SqliteConnection) -> Result<(), MigrationError> {
++pub(super) async fn verify_source_projection(connection: &mut SqliteConnection) -> Result<(), MigrationError> {
+     let heads = sqlx::query(
+         "SELECT id, current_revision_id, lifecycle_state, created_at, updated_at \
+          FROM source_heads ORDER BY id",
+@@ -712,7 +712,7 @@ async fn invalidate_ordinary_dependents(
+     Ok(invalidated)
+ }
+ 
+-async fn insert_guard(
++pub(super) async fn insert_guard(
+     connection: &mut SqliteConnection,
+     context: &ExperienceWriteContext<'_>,
+ ) -> Result<(), MigrationError> {
+@@ -733,7 +733,7 @@ async fn insert_guard(
+     )
+ }
+ 
+-async fn remove_guard(
++pub(super) async fn remove_guard(
+     connection: &mut SqliteConnection,
+     context: &ExperienceWriteContext<'_>,
+ ) -> Result<(), MigrationError> {
+@@ -1104,272 +1104,329 @@ async fn delete_historical_questions(
+     Ok(())
+ }
+ 
+-async fn apply_command(
+-    connection: &mut SqliteConnection,
+-    command: &ExperienceWriteCommand,
+-    context: &ExperienceWriteContext<'_>,
+-) -> Result<ExperienceWriteOutcome, MigrationError> {
+-    match command {
+-        ExperienceWriteCommand::Create(input) => {
+-            let revision_id =
+-                create_source(connection, input, context, "created", "utf8-text-v1").await?;
+-            Ok(ExperienceWriteOutcome {
+-                status: ExperienceWriteStatus::Committed,
+-                revision_id: Some(revision_id),
+-                imported_count: 0,
+-                skipped_count: 0,
+-                operation_manifest: String::new(),
+-            })
+-        }
+-        ExperienceWriteCommand::Update {
+-            id,
+-            expected_revision_id,
+-            content,
+-            updated_at,
+-        } => {
+-            validate_identifier(id, "id")?;
+-            validate_identifier(expected_revision_id, "expected_revision_id")?;
+-            validate_content(content)?;
+-            validate_timestamp(updated_at, "updated_at")?;
+-            let Some(current) = current_source(connection, id).await? else {
+-                let exists: bool =
+-                    sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM source_heads WHERE id = ?)")
+-                        .bind(id)
+-                        .fetch_one(&mut *connection)
+-                        .await
+-                        .map_err(|error| {
+-                            migration_error("experience_write_source_exists_failed", error)
+-                        })?;
+-                return Ok(ExperienceWriteOutcome {
+-                    status: if exists {
+-                        ExperienceWriteStatus::StaleRevision
+-                    } else {
+-                        ExperienceWriteStatus::NotFound
+-                    },
+-                    revision_id: None,
+-                    imported_count: 0,
+-                    skipped_count: 0,
+-                    operation_manifest: String::new(),
+-                });
+-            };
+-            if &current.revision_id != expected_revision_id {
+-                return Ok(ExperienceWriteOutcome {
+-                    status: ExperienceWriteStatus::StaleRevision,
+-                    revision_id: None,
+-                    imported_count: 0,
+-                    skipped_count: 0,
+-                    operation_manifest: String::new(),
+-                });
+-            }
+-            if updated_at <= &current.updated_at {
+-                return Err(write_error("experience_revision_must_advance"));
+-            }
+-            let dependents =
+-                collect_ordinary_dependents(connection, id, &current.revision_id).await?;
+-            let historical_ids =
+-                collect_historical_questions_for_source(connection, id, &current.revision_id)
+-                    .await?;
+-            inject(
+-                context.failure_point,
+-                ExperienceWriteFailurePoint::AfterHistoricalParity,
+-            )?;
+-
+-            let input = ExperienceWriteInput {
+-                id: id.clone(),
+-                content: content.clone(),
+-                created_at: current.created_at.clone(),
+-                updated_at: updated_at.clone(),
+-            };
+-            let revision_id = insert_source_revision(
+-                connection,
+-                &input,
+-                current.revision_number + 1,
+-                Some(&current.revision_id),
+-                "corrected",
+-                "utf8-text-v1",
+-                context,
+-            )
+-            .await?;
+-            let advanced = sqlx::query(
+-                "UPDATE source_heads SET current_revision_id = ?, updated_at = ? \
+-                 WHERE id = ? AND current_revision_id = ? AND lifecycle_state = 'active'",
+-            )
+-            .bind(&revision_id)
+-            .bind(updated_at)
+-            .bind(id)
+-            .bind(expected_revision_id)
+-            .execute(&mut *connection)
+-            .await
+-            .map_err(|error| migration_error("experience_write_head_update_failed", error))?;
+-            if advanced.rows_affected() != 1 {
+-                return Err(recovery_error("experience_write_head_update_mismatch"));
+-            }
+-            inject(
+-                context.failure_point,
+-                ExperienceWriteFailurePoint::AfterHead,
+-            )?;
+-            link_user_provenance(connection, id, &revision_id, context).await?;
+-            invalidate_ordinary_dependents(connection, &dependents, context).await?;
+-            delete_historical_questions(connection, &historical_ids).await?;
+-            inject(
+-                context.failure_point,
+-                ExperienceWriteFailurePoint::AfterHistoricalCascade,
+-            )?;
+-            let updated = sqlx::query(
+-                "UPDATE experience_entries SET content = ?, updated_at = ? \
+-                 WHERE id = ? AND content = ? AND created_at = ? AND updated_at = ?",
+-            )
+-            .bind(content)
+-            .bind(updated_at)
+-            .bind(id)
+-            .bind(&current.content)
+-            .bind(&current.created_at)
+-            .bind(&current.updated_at)
++// A connection-local borrow, constructed only after the caller's complete
++// positive gate and guard setup. It cannot open a database or commit a write.
++// Keep this type and its fields private: IPC/path writers cannot manufacture it.
++pub(super) struct CoreTransaction<'a> {
++    connection: &'a mut SqliteConnection,
++}
++
++impl<'a> CoreTransaction<'a> {
++    #[cfg(all(test, target_os = "linux"))]
++    pub(super) fn from_verified_a(verified: super::a_f1_host::VerifiedCore<'a>) -> Self {
++        Self { connection: verified.into_connection() }
++    }
++
++    #[cfg(all(test, target_os = "linux"))]
++    pub(super) fn connection_for_a(&mut self) -> &mut SqliteConnection {
++        self.connection
++    }
++
++    async fn verified_v5(
++        connection: &'a mut SqliteConnection,
++        origin: ExperienceOriginContract,
++        context: &ExperienceWriteContext<'_>,
++    ) -> Result<Self, MigrationError> {
++        verify_experience_database(connection, origin).await?;
++        raw_sql("PRAGMA defer_foreign_keys = ON")
+             .execute(&mut *connection)
+             .await
+-            .map_err(|error| migration_error("experience_write_projection_update_failed", error))?;
+-            if updated.rows_affected() != 1 {
+-                return Err(recovery_error(
+-                    "experience_write_projection_update_mismatch",
+-                ));
+-            }
+-            inject(
+-                context.failure_point,
+-                ExperienceWriteFailurePoint::AfterProjection,
+-            )?;
+-            Ok(ExperienceWriteOutcome {
+-                status: ExperienceWriteStatus::Committed,
+-                revision_id: Some(revision_id),
+-                imported_count: 0,
+-                skipped_count: 0,
+-                operation_manifest: String::new(),
+-            })
+-        }
+-        ExperienceWriteCommand::Delete {
+-            id,
+-            expected_revision_id,
+-        } => {
+-            validate_identifier(id, "id")?;
+-            validate_identifier(expected_revision_id, "expected_revision_id")?;
+-            let Some(current) = current_source(connection, id).await? else {
+-                let exists: bool =
+-                    sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM source_heads WHERE id = ?)")
+-                        .bind(id)
+-                        .fetch_one(&mut *connection)
+-                        .await
+-                        .map_err(|error| {
+-                            migration_error("experience_write_source_exists_failed", error)
+-                        })?;
+-                return Ok(ExperienceWriteOutcome {
+-                    status: if exists {
+-                        ExperienceWriteStatus::StaleRevision
+-                    } else {
+-                        ExperienceWriteStatus::NotFound
+-                    },
+-                    revision_id: None,
+-                    imported_count: 0,
+-                    skipped_count: 0,
+-                    operation_manifest: String::new(),
+-                });
+-            };
+-            if &current.revision_id != expected_revision_id {
+-                return Ok(ExperienceWriteOutcome {
+-                    status: ExperienceWriteStatus::StaleRevision,
+-                    revision_id: None,
+-                    imported_count: 0,
+-                    skipped_count: 0,
+-                    operation_manifest: String::new(),
+-                });
+-            }
+-            if context.occurred_at <= current.updated_at.as_str() {
+-                return Err(write_error("experience_revision_must_advance"));
+-            }
+-            let _dependents =
+-                collect_ordinary_dependents(connection, id, &current.revision_id).await?;
+-            let historical_ids =
+-                collect_historical_questions_for_source(connection, id, &current.revision_id)
+-                    .await?;
+-            inject(
+-                context.failure_point,
+-                ExperienceWriteFailurePoint::AfterHistoricalParity,
+-            )?;
+-            delete_historical_questions(connection, &historical_ids).await?;
+-            inject(
+-                context.failure_point,
+-                ExperienceWriteFailurePoint::AfterHistoricalCascade,
+-            )?;
+-            sqlx::query("DELETE FROM artifact_heads WHERE source_id = ?")
+-                .bind(id)
+-                .execute(&mut *connection)
+-                .await
+-                .map_err(|error| {
+-                    migration_error("experience_write_artifact_delete_failed", error)
+-                })?;
+-            sqlx::query("DELETE FROM persisted_artifacts WHERE source_entry_id = ?")
+-                .bind(id)
+-                .execute(&mut *connection)
+-                .await
+-                .map_err(|error| {
+-                    migration_error("experience_write_projection_artifact_delete_failed", error)
+-                })?;
+-            sqlx::query("DELETE FROM content_tombstones WHERE source_id = ?")
++            .map_err(|error| migration_error("experience_write_deferred_fk_failed", error))?;
++        insert_guard(connection, context).await?;
++        Ok(Self { connection })
++    }
++}
++
++pub(super) async fn apply_create_core(
++    transaction: &mut CoreTransaction<'_>,
++    input: &ExperienceWriteInput,
++    context: &ExperienceWriteContext<'_>,
++) -> Result<ExperienceWriteOutcome, MigrationError> {
++    let connection = &mut *transaction.connection;
++    let revision_id =
++        create_source(connection, input, context, "created", "utf8-text-v1").await?;
++    Ok(ExperienceWriteOutcome {
++        status: ExperienceWriteStatus::Committed,
++        revision_id: Some(revision_id),
++        imported_count: 0,
++        skipped_count: 0,
++        operation_manifest: String::new(),
++    })
++}
++
++pub(super) async fn apply_update_core(
++    transaction: &mut CoreTransaction<'_>,
++    id: &String,
++    expected_revision_id: &String,
++    content: &String,
++    updated_at: &String,
++    context: &ExperienceWriteContext<'_>,
++) -> Result<ExperienceWriteOutcome, MigrationError> {
++    let connection = &mut *transaction.connection;
++    validate_identifier(id, "id")?;
++    validate_identifier(expected_revision_id, "expected_revision_id")?;
++    validate_content(content)?;
++    validate_timestamp(updated_at, "updated_at")?;
++    let Some(current) = current_source(connection, id).await? else {
++        let exists: bool =
++            sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM source_heads WHERE id = ?)")
+                 .bind(id)
+-                .execute(&mut *connection)
++                .fetch_one(&mut *connection)
+                 .await
+                 .map_err(|error| {
+-                    migration_error("experience_write_source_tombstone_delete_failed", error)
++                    migration_error("experience_write_source_exists_failed", error)
+                 })?;
+-            inject(
+-                context.failure_point,
+-                ExperienceWriteFailurePoint::AfterArtifactCascade,
+-            )?;
+-            let cleared = sqlx::query(
+-                "UPDATE source_heads SET current_revision_id = NULL, \
+-                 lifecycle_state = 'deleted', updated_at = ? \
+-                 WHERE id = ? AND current_revision_id = ? AND lifecycle_state = 'active'",
+-            )
+-            .bind(context.occurred_at)
+-            .bind(id)
+-            .bind(expected_revision_id)
+-            .execute(&mut *connection)
+-            .await
+-            .map_err(|error| migration_error("experience_write_source_delete_failed", error))?;
+-            if cleared.rows_affected() != 1 {
+-                return Err(recovery_error("experience_write_source_delete_mismatch"));
+-            }
+-            sqlx::query(
+-                "DELETE FROM source_revision_content \
+-                 WHERE revision_id IN (SELECT id FROM source_revisions WHERE source_id = ?)",
+-            )
+-            .bind(id)
+-            .execute(&mut *connection)
+-            .await
+-            .map_err(|error| migration_error("experience_write_source_purge_failed", error))?;
+-            let projected = sqlx::query("DELETE FROM experience_entries WHERE id = ?")
++        return Ok(ExperienceWriteOutcome {
++            status: if exists {
++                ExperienceWriteStatus::StaleRevision
++            } else {
++                ExperienceWriteStatus::NotFound
++            },
++            revision_id: None,
++            imported_count: 0,
++            skipped_count: 0,
++            operation_manifest: String::new(),
++        });
++    };
++    if &current.revision_id != expected_revision_id {
++        return Ok(ExperienceWriteOutcome {
++            status: ExperienceWriteStatus::StaleRevision,
++            revision_id: None,
++            imported_count: 0,
++            skipped_count: 0,
++            operation_manifest: String::new(),
++        });
++    }
++    if updated_at <= &current.updated_at {
++        return Err(write_error("experience_revision_must_advance"));
++    }
++    let dependents =
++        collect_ordinary_dependents(connection, id, &current.revision_id).await?;
++    let historical_ids =
++        collect_historical_questions_for_source(connection, id, &current.revision_id)
++            .await?;
++    inject(
++        context.failure_point,
++        ExperienceWriteFailurePoint::AfterHistoricalParity,
++    )?;
++
++    let input = ExperienceWriteInput {
++        id: id.clone(),
++        content: content.clone(),
++        created_at: current.created_at.clone(),
++        updated_at: updated_at.clone(),
++    };
++    let revision_id = insert_source_revision(
++        connection,
++        &input,
++        current.revision_number + 1,
++        Some(&current.revision_id),
++        "corrected",
++        "utf8-text-v1",
++        context,
++    )
++    .await?;
++    let advanced = sqlx::query(
++        "UPDATE source_heads SET current_revision_id = ?, updated_at = ? \
++         WHERE id = ? AND current_revision_id = ? AND lifecycle_state = 'active'",
++    )
++    .bind(&revision_id)
++    .bind(updated_at)
++    .bind(id)
++    .bind(expected_revision_id)
++    .execute(&mut *connection)
++    .await
++    .map_err(|error| migration_error("experience_write_head_update_failed", error))?;
++    if advanced.rows_affected() != 1 {
++        return Err(recovery_error("experience_write_head_update_mismatch"));
++    }
++    inject(
++        context.failure_point,
++        ExperienceWriteFailurePoint::AfterHead,
++    )?;
++    link_user_provenance(connection, id, &revision_id, context).await?;
++    invalidate_ordinary_dependents(connection, &dependents, context).await?;
++    delete_historical_questions(connection, &historical_ids).await?;
++    inject(
++        context.failure_point,
++        ExperienceWriteFailurePoint::AfterHistoricalCascade,
++    )?;
++    let updated = sqlx::query(
++        "UPDATE experience_entries SET content = ?, updated_at = ? \
++         WHERE id = ? AND content = ? AND created_at = ? AND updated_at = ?",
++    )
++    .bind(content)
++    .bind(updated_at)
++    .bind(id)
++    .bind(&current.content)
++    .bind(&current.created_at)
++    .bind(&current.updated_at)
++    .execute(&mut *connection)
++    .await
++    .map_err(|error| migration_error("experience_write_projection_update_failed", error))?;
++    if updated.rows_affected() != 1 {
++        return Err(recovery_error(
++            "experience_write_projection_update_mismatch",
++        ));
++    }
++    inject(
++        context.failure_point,
++        ExperienceWriteFailurePoint::AfterProjection,
++    )?;
++    Ok(ExperienceWriteOutcome {
++        status: ExperienceWriteStatus::Committed,
++        revision_id: Some(revision_id),
++        imported_count: 0,
++        skipped_count: 0,
++        operation_manifest: String::new(),
++    })
++}
++
++pub(super) async fn apply_delete_core(
++    transaction: &mut CoreTransaction<'_>,
++    id: &String,
++    expected_revision_id: &String,
++    context: &ExperienceWriteContext<'_>,
++) -> Result<ExperienceWriteOutcome, MigrationError> {
++    let connection = &mut *transaction.connection;
++    validate_identifier(id, "id")?;
++    validate_identifier(expected_revision_id, "expected_revision_id")?;
++    let Some(current) = current_source(connection, id).await? else {
++        let exists: bool =
++            sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM source_heads WHERE id = ?)")
+                 .bind(id)
+-                .execute(&mut *connection)
++                .fetch_one(&mut *connection)
+                 .await
+                 .map_err(|error| {
+-                    migration_error("experience_write_projection_delete_failed", error)
++                    migration_error("experience_write_source_exists_failed", error)
+                 })?;
+-            if projected.rows_affected() != 1 {
+-                return Err(recovery_error(
+-                    "experience_write_projection_delete_mismatch",
+-                ));
+-            }
+-            inject(
+-                context.failure_point,
+-                ExperienceWriteFailurePoint::AfterProjection,
+-            )?;
+-            Ok(ExperienceWriteOutcome {
+-                status: ExperienceWriteStatus::Committed,
+-                revision_id: None,
+-                imported_count: 0,
+-                skipped_count: 0,
+-                operation_manifest: String::new(),
+-            })
++        return Ok(ExperienceWriteOutcome {
++            status: if exists {
++                ExperienceWriteStatus::StaleRevision
++            } else {
++                ExperienceWriteStatus::NotFound
++            },
++            revision_id: None,
++            imported_count: 0,
++            skipped_count: 0,
++            operation_manifest: String::new(),
++        });
++    };
++    if &current.revision_id != expected_revision_id {
++        return Ok(ExperienceWriteOutcome {
++            status: ExperienceWriteStatus::StaleRevision,
++            revision_id: None,
++            imported_count: 0,
++            skipped_count: 0,
++            operation_manifest: String::new(),
++        });
++    }
++    if context.occurred_at <= current.updated_at.as_str() {
++        return Err(write_error("experience_revision_must_advance"));
++    }
++    let _dependents =
++        collect_ordinary_dependents(connection, id, &current.revision_id).await?;
++    let historical_ids =
++        collect_historical_questions_for_source(connection, id, &current.revision_id)
++            .await?;
++    inject(
++        context.failure_point,
++        ExperienceWriteFailurePoint::AfterHistoricalParity,
++    )?;
++    delete_historical_questions(connection, &historical_ids).await?;
++    inject(
++        context.failure_point,
++        ExperienceWriteFailurePoint::AfterHistoricalCascade,
++    )?;
++    sqlx::query("DELETE FROM artifact_heads WHERE source_id = ?")
++        .bind(id)
++        .execute(&mut *connection)
++        .await
++        .map_err(|error| {
++            migration_error("experience_write_artifact_delete_failed", error)
++        })?;
++    sqlx::query("DELETE FROM persisted_artifacts WHERE source_entry_id = ?")
++        .bind(id)
++        .execute(&mut *connection)
++        .await
++        .map_err(|error| {
++            migration_error("experience_write_projection_artifact_delete_failed", error)
++        })?;
++    sqlx::query("DELETE FROM content_tombstones WHERE source_id = ?")
++        .bind(id)
++        .execute(&mut *connection)
++        .await
++        .map_err(|error| {
++            migration_error("experience_write_source_tombstone_delete_failed", error)
++        })?;
++    inject(
++        context.failure_point,
++        ExperienceWriteFailurePoint::AfterArtifactCascade,
++    )?;
++    let cleared = sqlx::query(
++        "UPDATE source_heads SET current_revision_id = NULL, \
++         lifecycle_state = 'deleted', updated_at = ? \
++         WHERE id = ? AND current_revision_id = ? AND lifecycle_state = 'active'",
++    )
++    .bind(context.occurred_at)
++    .bind(id)
++    .bind(expected_revision_id)
++    .execute(&mut *connection)
++    .await
++    .map_err(|error| migration_error("experience_write_source_delete_failed", error))?;
++    if cleared.rows_affected() != 1 {
++        return Err(recovery_error("experience_write_source_delete_mismatch"));
++    }
++    sqlx::query(
++        "DELETE FROM source_revision_content \
++         WHERE revision_id IN (SELECT id FROM source_revisions WHERE source_id = ?)",
++    )
++    .bind(id)
++    .execute(&mut *connection)
++    .await
++    .map_err(|error| migration_error("experience_write_source_purge_failed", error))?;
++    let projected = sqlx::query("DELETE FROM experience_entries WHERE id = ?")
++        .bind(id)
++        .execute(&mut *connection)
++        .await
++        .map_err(|error| {
++            migration_error("experience_write_projection_delete_failed", error)
++        })?;
++    if projected.rows_affected() != 1 {
++        return Err(recovery_error(
++            "experience_write_projection_delete_mismatch",
++        ));
++    }
++    inject(
++        context.failure_point,
++        ExperienceWriteFailurePoint::AfterProjection,
++    )?;
++    Ok(ExperienceWriteOutcome {
++        status: ExperienceWriteStatus::Committed,
++        revision_id: None,
++        imported_count: 0,
++        skipped_count: 0,
++        operation_manifest: String::new(),
++    })
++}
++
++async fn apply_command(
++    transaction: &mut CoreTransaction<'_>,
++    command: &ExperienceWriteCommand,
++    context: &ExperienceWriteContext<'_>,
++) -> Result<ExperienceWriteOutcome, MigrationError> {
++    match command {
++        ExperienceWriteCommand::Create(input) => {
++            apply_create_core(transaction, input, context).await
++        }
++        ExperienceWriteCommand::Update { id, expected_revision_id, content, updated_at } => {
++            apply_update_core(transaction, id, expected_revision_id, content, updated_at, context).await
++        }
++        ExperienceWriteCommand::Delete { id, expected_revision_id } => {
++            apply_delete_core(transaction, id, expected_revision_id, context).await
+         }
+         ExperienceWriteCommand::Import(inputs) => {
++            let connection = &mut *transaction.connection;
+             let mut imported_count = 0_u64;
+             let mut skipped_count = 0_u64;
+             let mut seen = HashSet::new();
+@@ -1465,13 +1522,9 @@ async fn prepare_write(
+     context: &ExperienceWriteContext<'_>,
+     origin: ExperienceOriginContract,
+ ) -> Result<PreparedWriteResult, MigrationError> {
+-    verify_experience_database(connection, origin).await?;
+-    raw_sql("PRAGMA defer_foreign_keys = ON")
+-        .execute(&mut *connection)
+-        .await
+-        .map_err(|error| migration_error("experience_write_deferred_fk_failed", error))?;
+-    insert_guard(connection, context).await?;
+-    let mut outcome = apply_command(connection, command, context).await?;
++    let mut transaction = CoreTransaction::verified_v5(connection, origin, context).await?;
++    let mut outcome = apply_command(&mut transaction, command, context).await?;
++    drop(transaction);
+     if outcome.status != ExperienceWriteStatus::Committed {
+         return Ok(PreparedWriteResult::NoChange(outcome));
+     }
+diff --git a/src-tauri/src/schema_v5_migration.rs b/src-tauri/src/schema_v5_migration.rs
+index 26a5ff0..e4041aa 100644
+--- a/src-tauri/src/schema_v5_migration.rs
++++ b/src-tauri/src/schema_v5_migration.rs
+@@ -21,6 +21,9 @@ mod evidence_lifecycle;
+ mod evidence_write;
+ #[path = "schema_v5_experience_write.rs"]
+ mod experience_write;
++#[cfg(all(test, target_os = "linux"))]
++#[path = "a_f1_host.rs"]
++mod a_f1_host;
+ #[path = "schema_v5_historical_question_write.rs"]
+ mod historical_question_write;
+ #[path = "schema_v5_pattern_write.rs"]
+diff --git a/src-tauri/src/schema_v5_pattern_write.rs b/src-tauri/src/schema_v5_pattern_write.rs
+index 2affabc..604b380 100644
+--- a/src-tauri/src/schema_v5_pattern_write.rs
++++ b/src-tauri/src/schema_v5_pattern_write.rs
+@@ -1068,7 +1068,7 @@ async fn write_projection(
+     Ok(())
+ }
+ 
+-async fn verify_pattern_projection(
++pub(super) async fn verify_pattern_projection(
+     connection: &mut SqliteConnection,
+ ) -> Result<(), MigrationError> {
+     let heads = sqlx::query(
+diff --git a/src-tauri/src/schema_v5_reflection_write.rs b/src-tauri/src/schema_v5_reflection_write.rs
+index 3ed6316..ddcaddb 100644
+--- a/src-tauri/src/schema_v5_reflection_write.rs
++++ b/src-tauri/src/schema_v5_reflection_write.rs
+@@ -2578,7 +2578,7 @@ async fn apply_command(
+     }
+ }
+ 
+-async fn verify_reflection_projection(
++pub(super) async fn verify_reflection_projection(
+     connection: &mut SqliteConnection,
+ ) -> Result<(), MigrationError> {
+     let heads = sqlx::query(

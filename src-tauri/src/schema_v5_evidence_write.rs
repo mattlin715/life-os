@@ -874,7 +874,7 @@ async fn write_projection(
     Ok(())
 }
 
-async fn verify_evidence_projection(
+pub(super) async fn verify_evidence_projection(
     connection: &mut SqliteConnection,
 ) -> Result<(), MigrationError> {
     let heads = sqlx::query(

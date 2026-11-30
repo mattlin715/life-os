@@ -1,0 +1,240 @@
+[
+  {
+    "label": "native-writer-final",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--jobs",
+      "2",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "schema_v5_migration::experience_write::tests",
+      "--",
+      "--nocapture"
+    ],
+    "filter": "schema_v5_migration::experience_write::tests",
+    "features": [
+      "default:desktop-schema-v5"
+    ]
+  },
+  {
+    "label": "native-migration-final",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--jobs",
+      "2",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "schema_v5_migration::tests",
+      "--",
+      "--nocapture"
+    ],
+    "filter": "schema_v5_migration::tests",
+    "features": [
+      "default:desktop-schema-v5"
+    ]
+  },
+  {
+    "label": "native-runtime-final",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--jobs",
+      "2",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "schema_v5_migration::runtime::tests",
+      "--",
+      "--nocapture"
+    ],
+    "filter": "schema_v5_migration::runtime::tests",
+    "features": [
+      "default:desktop-schema-v5"
+    ]
+  },
+  {
+    "label": "native-direct-init-final",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--jobs",
+      "2",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "schema_v5_migration::direct_init::tests",
+      "--",
+      "--nocapture"
+    ],
+    "filter": "schema_v5_migration::direct_init::tests",
+    "features": [
+      "default:desktop-schema-v5"
+    ]
+  },
+  {
+    "label": "native-reflection-final",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--jobs",
+      "2",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "schema_v5_migration::android_reflection::tests",
+      "--",
+      "--nocapture"
+    ],
+    "filter": "schema_v5_migration::android_reflection::tests",
+    "features": [
+      "default:desktop-schema-v5"
+    ]
+  },
+  {
+    "label": "native-m1-final",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--jobs",
+      "2",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "android_m1::tests",
+      "--",
+      "--nocapture"
+    ],
+    "filter": "android_m1::tests",
+    "features": [
+      "default:desktop-schema-v5"
+    ]
+  },
+  {
+    "label": "native-m2a-final",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--jobs",
+      "2",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "android_m2a::tests",
+      "--",
+      "--nocapture"
+    ],
+    "filter": "android_m2a::tests",
+    "features": [
+      "default:desktop-schema-v5"
+    ]
+  },
+  {
+    "label": "native-m2b-final",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--jobs",
+      "2",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "android_m2b::tests",
+      "--",
+      "--nocapture"
+    ],
+    "filter": "android_m2b::tests",
+    "features": [
+      "default:desktop-schema-v5"
+    ]
+  },
+  {
+    "label": "native-desktop-activation-final",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--jobs",
+      "2",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--features",
+      "desktop-schema-v5",
+      "schema_v5_founder_activation",
+      "--",
+      "--nocapture"
+    ],
+    "filter": "schema_v5_founder_activation",
+    "features": [
+      "--features",
+      "desktop-schema-v5"
+    ]
+  },
+  {
+    "label": "native-founder-activation-final",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--jobs",
+      "2",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--features",
+      "founder-schema-v5",
+      "schema_v5_founder_activation",
+      "--",
+      "--nocapture"
+    ],
+    "filter": "schema_v5_founder_activation",
+    "features": [
+      "--features",
+      "founder-schema-v5"
+    ]
+  },
+  {
+    "label": "native-founder-runtime-final",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--jobs",
+      "2",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--features",
+      "founder-schema-v5",
+      "schema_v5_migration::runtime::tests",
+      "--",
+      "--nocapture"
+    ],
+    "filter": "schema_v5_migration::runtime::tests",
+    "features": [
+      "--features",
+      "founder-schema-v5"
+    ]
+  },
+  {
+    "label": "native-legacy-refusal-final",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--jobs",
+      "2",
+      "--manifest-path",
+      "src-tauri/Cargo.toml",
+      "--no-default-features",
+      "sqlite::tests",
+      "--",
+      "--nocapture"
+    ],
+    "filter": "sqlite::tests",
+    "features": [
+      "--no-default-features"
+    ]
+  }
+]

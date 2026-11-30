@@ -1068,7 +1068,7 @@ async fn write_projection(
     Ok(())
 }
 
-async fn verify_pattern_projection(
+pub(super) async fn verify_pattern_projection(
     connection: &mut SqliteConnection,
 ) -> Result<(), MigrationError> {
     let heads = sqlx::query(

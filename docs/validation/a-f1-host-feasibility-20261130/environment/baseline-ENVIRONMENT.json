@@ -1,0 +1,37 @@
+{
+  "runtime": "isolated Linux x86_64 container on existing Cloud rootless Docker; not a newly published managed configuration",
+  "docker": "29.9.2",
+  "security_options": [
+    "seccomp builtin",
+    "rootless",
+    "cgroupns"
+  ],
+  "base_image": "node:24.18.0-bookworm@sha256:5711a0d445a1af54af9589066c646df387d1831a608226f4cd694fc59e745059",
+  "native_image_id": "sha256:16ee4c465976df4b8bbd941595f9938d110b58d36f97f0c149bbeb219acb3d65",
+  "container_id": "7a3cbf79e004b11eddca1652e098dd0a68b2958b3d39c20bb0ad31951dc8843f",
+  "os": "Debian GNU/Linux 12 (bookworm)",
+  "user": "uid=1000(node) gid=1000(node)",
+  "rustc": "1.96.1 (31fca3adb 2026-06-26)",
+  "cargo": "1.96.1 (356927216 2026-06-26)",
+  "node": "24.18.0",
+  "pnpm": "11.10.0",
+  "metadata_versions": {
+    "glib-2.0": "2.74.6",
+    "gtk+-3.0": "3.24.38",
+    "webkit2gtk-4.1": "2.50.6",
+    "javascriptcoregtk-4.1": "2.50.6",
+    "libsoup-3.0": "3.2.3"
+  },
+  "compiler": "Debian GCC 12.2.0-14+deb12u1",
+  "package_versions_log": "logs/installed-package-versions.log",
+  "package_setup": "existing CI package set plus pkg-config and necessary package-manager dependencies, installed in image only",
+  "source_read_only": true,
+  "offline_locked_crates": true,
+  "cargo_home": "/cache/cargo-home",
+  "cargo_target_dir": "/cache/target",
+  "rustc_path": "/opt/a-f1-tools/rust-1.96.1/bin/rustc",
+  "rustup_toolchain_env": "1.96.1",
+  "memory_limit_bytes": 8589934592,
+  "cloud_environment_id": "ccarenv_b64_Y2NhcmVudl80YzFjNjhlYjFjYWM4MTkxODY5ZWI5OTI2YmE3ZmIxYg",
+  "container_final_status": "stopped after all tests; local image and artifacts retained"
+}

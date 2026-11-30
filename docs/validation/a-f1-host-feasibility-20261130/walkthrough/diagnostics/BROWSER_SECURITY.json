@@ -1,0 +1,9 @@
+{
+  "browser_version": "156.0.8078.79",
+  "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "launch_chromium_sandbox": true,
+  "no_no_sandbox_flag": true,
+  "no_disable_setuid_sandbox_flag": true,
+  "chromium_launcher_sha256": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+  "scope": "separate security probe with same launch parameters as walkthrough; no walkthrough replay"
+}

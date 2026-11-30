@@ -1504,7 +1504,7 @@ fn verify_response_provenance(
         .map_err(|_| recovery_error("context_recovery_response_generated_at_invalid"))
 }
 
-async fn verify_context_recovery_projection(
+pub(super) async fn verify_context_recovery_projection(
     connection: &mut SqliteConnection,
 ) -> Result<(), MigrationError> {
     let heads = sqlx::query(
