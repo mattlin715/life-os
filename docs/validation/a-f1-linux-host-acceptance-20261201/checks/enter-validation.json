@@ -1,0 +1,30 @@
+{
+  "original_event_prefix_preserved": true,
+  "exactly_one_event_appended": true,
+  "verification_unchanged": true,
+  "only_authorized_three_files_changed": true,
+  "index_unchanged": true,
+  "checked_event": {
+    "schema_version": "1.0",
+    "event_id": "a-f1-host-feasibility-20261128:0009",
+    "idempotency_key": "2db822a0-3c69-4ce3-a36f-62f13a9d57de",
+    "sprint_id": "a-f1-host-feasibility-20261128",
+    "sequence": 9,
+    "previous_event_hash": "b6521c17f16fb9ec98f35798cfbbbece83b88f8f973c7a88424ba753a135a542",
+    "event_type": "transition",
+    "from_status": "implementation",
+    "to_status": "validation",
+    "role": "orchestrator",
+    "occurred_at": "2026-12-01T15:45:16.269Z",
+    "reason": null,
+    "decision_ids": [],
+    "decision_reference": null,
+    "artifact_key": null,
+    "artifact_status": null,
+    "verification_status": null,
+    "repository_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+    "working_branch": "codex/r3-gov-01-governance-candidate",
+    "working_tree_digest": "db42940e8f1538079388754144b54df8b0cf140332609e6ff35ea3be173c316d",
+    "event_hash": "69bc1e0faf8cfc653b68e05ac14b8379e42ec780ef74fa51d3ca9cca6d7d29f6"
+  }
+}

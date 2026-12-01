@@ -1,0 +1,35 @@
+M .ai/workflow/CURRENT_MISSION.md
+ M .ai/workflow/DECISION_REQUIRED.md
+ M .ai/workflow/ENGINEERING_PLAN.md
+ M .ai/workflow/ENGINEERING_REPORT.md
+ M .ai/workflow/EVENTS.jsonl
+ M .ai/workflow/PRODUCT_REVIEW.md
+ M .ai/workflow/SPRINT_REPORT.md
+ M .ai/workflow/WORKFLOW_STATE.json
+ M src-tauri/src/schema_v5_context_recovery_write.rs
+ M src-tauri/src/schema_v5_evidence_write.rs
+ M src-tauri/src/schema_v5_experience_write.rs
+ M src-tauri/src/schema_v5_migration.rs
+ M src-tauri/src/schema_v5_pattern_write.rs
+ M src-tauri/src/schema_v5_reflection_write.rs
+?? .ai/workflow/.governance-receipts/760892ec-e514-4b95-8d33-8d66cbb19806/operation.json
+?? .ai/workflow/.governance-receipts/85f42815-c703-4a00-af8a-5c00d0607945/operation.json
+?? .ai/workflow/HISTORY/android-pilot-byo-gemini-r1/ARCHIVE_MANIFEST.json
+?? .ai/workflow/HISTORY/android-pilot-byo-gemini-r1/CANCELLATION_CHECKPOINT.json
+?? .ai/workflow/HISTORY/android-pilot-byo-gemini-r1/CURRENT_MISSION.md
+?? .ai/workflow/HISTORY/android-pilot-byo-gemini-r1/DECISION_REQUIRED.md
+?? .ai/workflow/HISTORY/android-pilot-byo-gemini-r1/ENGINEERING_PLAN.md
+?? .ai/workflow/HISTORY/android-pilot-byo-gemini-r1/ENGINEERING_REPORT.md
+?? .ai/workflow/HISTORY/android-pilot-byo-gemini-r1/EVENTS.jsonl
+?? .ai/workflow/HISTORY/android-pilot-byo-gemini-r1/PRODUCT_REVIEW.md
+?? .ai/workflow/HISTORY/android-pilot-byo-gemini-r1/SPRINT_DISPOSITION.json
+?? .ai/workflow/HISTORY/android-pilot-byo-gemini-r1/SPRINT_DISPOSITION_EVIDENCE.json
+?? .ai/workflow/HISTORY/android-pilot-byo-gemini-r1/SPRINT_REPORT.md
+?? .ai/workflow/HISTORY/android-pilot-byo-gemini-r1/THEORY_ALIGNMENT_REVIEW.md
+?? .ai/workflow/HISTORY/android-pilot-byo-gemini-r1/WORKFLOW_CONTRACT.json
+?? .ai/workflow/HISTORY/android-pilot-byo-gemini-r1/WORKFLOW_STATE.json
+?? docs/validation/r3-disposition-20261128/founder-disposition.json
+?? src-tauri/schema/schema_a_f1.sql
+?? src-tauri/src/a_f1_host.rs
+?? src-tauri/src/a_f1_host_tests.rs
+?? src-tauri/src/a_f1_transactions.rs

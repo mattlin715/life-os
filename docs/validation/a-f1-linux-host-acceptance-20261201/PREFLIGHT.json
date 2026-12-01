@@ -1,0 +1,50 @@
+{
+  "at_utc": "2026-12-01T15:34:13.187067+00:00",
+  "candidate_sha": "82e8b46765042856818f84db20437b0c6af8460d",
+  "snapshot": {
+    "head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+    "branch": "codex/r3-gov-01-governance-candidate",
+    "working_tree_digest": "db42940e8f1538079388754144b54df8b0cf140332609e6ff35ea3be173c316d"
+  },
+  "state_sequence": 7,
+  "state_phase": "implementation",
+  "index_sha256": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "product_hashes": {
+    "src-tauri/src/schema_v5_context_recovery_write.rs": "e565dcec37685bdbfbc0e1d0ba952b8ad21b9330ff42046cfc384cf5164dd1f9",
+    "src-tauri/src/schema_v5_evidence_write.rs": "dd96a5690f43a77c20412b69e22592cfe04ed0f256834b9e72212eabbc912a3c",
+    "src-tauri/src/schema_v5_experience_write.rs": "444ee071a450f79040534c61edcbf8e8cadb692d7a8ec8e2261001a01a64a1ca",
+    "src-tauri/src/schema_v5_migration.rs": "47fe577f41e1c9a81772c08a05eec3e681d76eb905b57c919ff9b9eafb982109",
+    "src-tauri/src/schema_v5_pattern_write.rs": "c9a468ac2c013e5392d40d2b9cb0dac167b5109ffdf66fce511ca5c170f125fc",
+    "src-tauri/src/schema_v5_reflection_write.rs": "c20f079c5a1561f3781a1c039ebbbe7b724426ef4ddb8b35a19b559ec04ccd7d",
+    "src-tauri/schema/schema_a_f1.sql": "053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58",
+    "src-tauri/src/a_f1_host.rs": "b1c0a317be55a7d14ca196644530c5119d751436fbb390c4c22866fbf6b15066",
+    "src-tauri/src/a_f1_transactions.rs": "43431212b5b41c9f4795cc2f39274e1537a4cd9d0245f4eaaeb73d8b397bd36b",
+    "src-tauri/src/a_f1_host_tests.rs": "7e52166f2f99435d6d3688d383e98e783b15f3e924748fcfb051d871d4ed8834"
+  },
+  "tool_hashes": {
+    "scripts/ai-workflow.mjs": "f6cf42f11a7c9ad7975397ad2436a2c0a8ce977a7d2efc9d4ecaa6a8100c3833",
+    "scripts/ai-workflow-governance.mjs": "83d53e163a02605cb662d970731eae087a504e21451c0cf2e1a2e2e93a212ed1",
+    ".ai/workflow/WORKFLOW_CONTRACT.json": "87a51f7a819348f0aec5a4ef82173a8a7d0539979006be67f9894b255812f6a2",
+    "scripts/verify.ps1": "bc7abf59c7ec65680e3f1c1d4b9917aedcfa64a04337cb656ed73e30489fa716"
+  },
+  "protected_files": 655,
+  "pending_preparing": [],
+  "other_workflow_processes": [],
+  "single_writer_observation": "No other node/python workflow operator observed; no cross-machine lease claimed. Rechecked hashes and sequence before each mutation.",
+  "verification_before": {
+    "repository_verify": {
+      "status": "not_run",
+      "command": null,
+      "exit_code": null,
+      "completed_at": null,
+      "repository_head": null,
+      "working_tree_digest": null
+    },
+    "manual_ui": {
+      "status": "not_run",
+      "owner": "founder",
+      "completed_at": null,
+      "evidence_reference": null
+    }
+  }
+}

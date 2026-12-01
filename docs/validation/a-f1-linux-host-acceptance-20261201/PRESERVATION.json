@@ -1,0 +1,35 @@
+{
+  "completed_at_utc": "2026-12-01T15:46:23.175810+00:00",
+  "accepted_candidate_sha": "82e8b46765042856818f84db20437b0c6af8460d",
+  "formal_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "formal_branch": "codex/r3-gov-01-governance-candidate",
+  "phase": "validation",
+  "sequence": 9,
+  "engineering_report": "completed_with_follow_up",
+  "theory_alignment_review": "pending",
+  "repository_verify": "not_run",
+  "manual_ui": "not_run",
+  "changed_only": [
+    ".ai/workflow/ENGINEERING_REPORT.md",
+    ".ai/workflow/EVENTS.jsonl",
+    ".ai/workflow/WORKFLOW_STATE.json"
+  ],
+  "all_other_existing_files_unchanged": 1164,
+  "protected_files_unchanged": 655,
+  "product_files_unchanged": 10,
+  "tools_unchanged": true,
+  "original_index_unchanged": true,
+  "original_index_sha256": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "original_event_prefix_preserved": true,
+  "appended_event_count": 2,
+  "final_hashes": {
+    ".ai/workflow/ENGINEERING_REPORT.md": "345acbbe4282d6cfcd809ca47abc324d2c620d07987117110cd0896cb10f650b",
+    ".ai/workflow/EVENTS.jsonl": "54930f6b25a11d102663160d22838fbdcb24d5cb9e294e6c510332c136d98215",
+    ".ai/workflow/WORKFLOW_STATE.json": "beea4a861310fd56a6e3c926c7bf40d52399c30873ca0be94996995aacf8b559"
+  },
+  "candidate_checkout_unchanged": true,
+  "tests_or_verifier_rerun": false,
+  "git_writes": false,
+  "pending_preparing": [],
+  "scope": "only report registration and transition to validation; no completed/archive/ADR/product/tool action"
+}

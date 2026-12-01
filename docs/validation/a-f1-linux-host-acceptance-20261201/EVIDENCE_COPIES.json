@@ -1,0 +1,247 @@
+[
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/AUTHORIZATION.md",
+    "original_manifest_path": "AUTHORIZATION.md",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/AUTHORIZATION.md",
+    "bytes": 1323,
+    "sha256": "2d656875465d7f536c56c60836bd93bb53bbb4eac0f27f7161444463d22e29ef"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/after/workflow/ENGINEERING_REPORT.md",
+    "original_manifest_path": "after/workflow/ENGINEERING_REPORT.md",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/ENGINEERING_REPORT.md",
+    "bytes": 15201,
+    "sha256": "345acbbe4282d6cfcd809ca47abc324d2c620d07987117110cd0896cb10f650b"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/PREFLIGHT.json",
+    "original_manifest_path": "PREFLIGHT.json",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/PREFLIGHT.json",
+    "bytes": 2709,
+    "sha256": "7383483f755b0436690cff6cd96406dc0f329504dd662435059493a921bb6d30"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/FINAL_RESULT.json",
+    "original_manifest_path": "FINAL_RESULT.json",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/FINAL_RESULT.json",
+    "bytes": 3830,
+    "sha256": "e1eebdb26b7cfc55bed3f3adfb1275dde7bf42fa53c816e70f70093a1d804661"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/PRESERVATION.json",
+    "original_manifest_path": "PRESERVATION.json",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/PRESERVATION.json",
+    "bytes": 1514,
+    "sha256": "8e1c6c362cd813dab0239387340ed73cdd40bdbce8c30b230b8c17d9a77e8d68"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/DIAGNOSTIC_NOTES.md",
+    "original_manifest_path": "DIAGNOSTIC_NOTES.md",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/DIAGNOSTIC_NOTES.md",
+    "bytes": 715,
+    "sha256": "f94c8bd6e5a2a4daf8089b0d9ad2893c7487504747496247f12e046fffe0f46f"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/PREPARED_REPORT.sha256",
+    "original_manifest_path": "PREPARED_REPORT.sha256",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/PREPARED_REPORT.sha256",
+    "bytes": 65,
+    "sha256": "15d5687403605aedadbe67b0439e0a9622b1f5012643af9b6c0835841499054d"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/before/workflow/ENGINEERING_REPORT.md",
+    "original_manifest_path": "before/workflow/ENGINEERING_REPORT.md",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/before/ENGINEERING_REPORT.md",
+    "bytes": 1433,
+    "sha256": "8e35a3b97ac4e75f6595aba1f5b0113a302d93427c6b8a8645d5e8c49ae0751d"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/before/workflow/WORKFLOW_STATE.json",
+    "original_manifest_path": "before/workflow/WORKFLOW_STATE.json",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/before/WORKFLOW_STATE.json",
+    "bytes": 1704,
+    "sha256": "80b054c5722c09a7bd8d91d7f8cebcc786c8269ca5f688f6545e5ee1329b86a9"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/before/workflow/EVENTS.jsonl",
+    "original_manifest_path": "before/workflow/EVENTS.jsonl",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/before/EVENTS.jsonl",
+    "bytes": 6055,
+    "sha256": "78c45dfea33068b39cdfd5cae9258fe1760a2509ba60eef771785a1c6549b41f"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/steps/record-engineering-report/after/WORKFLOW_STATE.json",
+    "original_manifest_path": "steps/record-engineering-report/after/WORKFLOW_STATE.json",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/after-record/WORKFLOW_STATE.json",
+    "bytes": 1721,
+    "sha256": "26aacc7d33a7d23abb8a0015db1573ec79e30d94c8dd1d41f5b2ff92b1a1d8e7"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/steps/record-engineering-report/after/EVENTS.jsonl",
+    "original_manifest_path": "steps/record-engineering-report/after/EVENTS.jsonl",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/after-record/EVENTS.jsonl",
+    "bytes": 7005,
+    "sha256": "b99eb22108397ca7eefe7e3fd4fe4b624d3fb0cb6a1607e02079fa5ca95c3a03"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/after/workflow/WORKFLOW_STATE.json",
+    "original_manifest_path": "after/workflow/WORKFLOW_STATE.json",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/after/WORKFLOW_STATE.json",
+    "bytes": 1696,
+    "sha256": "beea4a861310fd56a6e3c926c7bf40d52399c30873ca0be94996995aacf8b559"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/after/workflow/EVENTS.jsonl",
+    "original_manifest_path": "after/workflow/EVENTS.jsonl",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/after/EVENTS.jsonl",
+    "bytes": 7842,
+    "sha256": "54930f6b25a11d102663160d22838fbdcb24d5cb9e294e6c510332c136d98215"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/steps/record-engineering-report/CHECKS.json",
+    "original_manifest_path": "steps/record-engineering-report/CHECKS.json",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/checks/record-engineering-report.json",
+    "bytes": 1291,
+    "sha256": "ff57cdf96d8787ecd2bb6f2bc02962e51df50c6b6f05762091caf4ba2106de23"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/steps/enter-validation/CHECKS.json",
+    "original_manifest_path": "steps/enter-validation/CHECKS.json",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/checks/enter-validation.json",
+    "bytes": 1178,
+    "sha256": "628b8578f0009e8a15373b067d0ad415a70cdf17d529c282e1997cba4cacd01c"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/before/ALL_HASHES.json",
+    "original_manifest_path": "before/ALL_HASHES.json",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/before/ALL_HASHES.json",
+    "bytes": 169220,
+    "sha256": "3e16eb9552e6f7120e8820dcd4238abb29667d1db89fc429b4a80a9328e98bff"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/after/ALL_HASHES.json",
+    "original_manifest_path": "after/ALL_HASHES.json",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/after/ALL_HASHES.json",
+    "bytes": 169220,
+    "sha256": "2f5d417e98ecb091f961c29f1e18e2b868e0b1980dc99fd996235cc0a8b5a1cc"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/before/PROTECTED_HASHES.json",
+    "original_manifest_path": "before/PROTECTED_HASHES.json",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/before/PROTECTED_HASHES.json",
+    "bytes": 108872,
+    "sha256": "324c1ce0789da484385c07b02c45e6d6a285243b27b63f73b5cf0f2753e54871"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/before/status.txt",
+    "original_manifest_path": "before/status.txt",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/before/status.txt",
+    "bytes": 1975,
+    "sha256": "30229b664fddaa30f8af2f7adab0256f60cc2c1c0b48273241d18b7913de0eec"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/after/status.txt",
+    "original_manifest_path": "after/status.txt",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/after/status.txt",
+    "bytes": 1976,
+    "sha256": "e0a1b75fae4f748e06f736f4bea07a73d7983073ab9dc68a6de3f8848390aae3"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/before/head.txt",
+    "original_manifest_path": "before/head.txt",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/before/head.txt",
+    "bytes": 41,
+    "sha256": "b6659f1b10c300dc8a72c2566060c6997d932cfa74e349878c36d7648022ad47"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/before/branch.txt",
+    "original_manifest_path": "before/branch.txt",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/before/branch.txt",
+    "bytes": 37,
+    "sha256": "a7282a3413faed61a6f0288e61ada1aa74c9fb1ff5611842a2e5db1dd676760b"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/before/index-diff.txt",
+    "original_manifest_path": "before/index-diff.txt",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/before/index-diff.txt",
+    "bytes": 1,
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/after/index-diff.txt",
+    "original_manifest_path": "after/index-diff.txt",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/after/index-diff.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/after/INDEX.sha256",
+    "original_manifest_path": "after/INDEX.sha256",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/after/INDEX.sha256",
+    "bytes": 65,
+    "sha256": "446314a81f82c97dc0180b43dffe0bc5c6ce6ce5b3a45ba3ba73820e49e060d9"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/logs/write-report.json",
+    "original_manifest_path": "logs/write-report.json",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/logs/write-report.json",
+    "bytes": 917,
+    "sha256": "b8987092edb4b176f82e368ae61a7182d47d4a9303247c59f4d9a6149d0c46d1"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/logs/write-report.stdout.log",
+    "original_manifest_path": "logs/write-report.stdout.log",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/logs/write-report.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/logs/write-report.stderr.log",
+    "original_manifest_path": "logs/write-report.stderr.log",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/logs/write-report.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/logs/record-engineering-report.json",
+    "original_manifest_path": "logs/record-engineering-report.json",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/logs/record-engineering-report.json",
+    "bytes": 1068,
+    "sha256": "bbecc00a0558144b0e505ba3011545852c9b363f6b01c5ff16ad6adae70bffd5"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/logs/record-engineering-report.stdout.log",
+    "original_manifest_path": "logs/record-engineering-report.stdout.log",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/logs/record-engineering-report.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/logs/record-engineering-report.stderr.log",
+    "original_manifest_path": "logs/record-engineering-report.stderr.log",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/logs/record-engineering-report.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/logs/enter-validation.json",
+    "original_manifest_path": "logs/enter-validation.json",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/logs/enter-validation.json",
+    "bytes": 970,
+    "sha256": "555a43d390204a36c0dfc4f072c574a689e80d1bc24626a15cd7771069b42077"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/logs/enter-validation.stdout.log",
+    "original_manifest_path": "logs/enter-validation.stdout.log",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/logs/enter-validation.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_local_path": "/workspace/a-f1-linux-host-acceptance-20261201/logs/enter-validation.stderr.log",
+    "original_manifest_path": "logs/enter-validation.stderr.log",
+    "published_path": "docs/validation/a-f1-linux-host-acceptance-20261201/logs/enter-validation.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

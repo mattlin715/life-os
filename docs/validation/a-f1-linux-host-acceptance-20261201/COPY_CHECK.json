@@ -1,0 +1,16 @@
+{
+  "at_utc": "2026-12-01T16:16:19.348197+00:00",
+  "scope": "publication byte/hash integrity only; not operation rerun or acceptance",
+  "copied_original_files": 35,
+  "all_copies_match_original_bytes_and_existing_manifest": true,
+  "sequence_images": [
+    7,
+    8,
+    9
+  ],
+  "both_official_exits": 0,
+  "original_events_prefix_preserved": true,
+  "repository_verify_and_manual_ui_unchanged": true,
+  "formal_control_matches_preserved_after_image": true,
+  "draft_theory_review_not_saved": true
+}

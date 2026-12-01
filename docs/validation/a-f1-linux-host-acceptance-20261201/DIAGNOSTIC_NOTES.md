@@ -1,0 +1,5 @@
+# 本次操作前診斷限制
+
+最初只讀程序掃描誤把本身父bash的整段命令字串（PID 8742）當成workflow程序；該PID與內容為本次查核自身，並非另一writer。修正為只識別node/python的實際腳本argv後，未觀察到其他workflow operator，並在每次操作前再核對完整hashes與sequence。此為局部觀察，不宣稱跨機lease。原誤判trace僅留session工具輸出，沒有獨立raw log；本目錄不補造它。
+
+官方兩次命令的stdout/stderr原始檔均完整保存（成功時為零bytes），實際exit及前後state/events另存result.json。未執行任何額外測試或canonical驗證；官方命令內建契約檢查是操作的一部分。
