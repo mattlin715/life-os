@@ -1,0 +1,14 @@
+{
+  "reviewed_start": "5e9ec73685310fefc77d7535c65965c74fa13f04",
+  "changed_only": [
+    "src-tauri/src/a_f1_host_tests.rs"
+  ],
+  "implementation_files_unchanged": true,
+  "original_files_compared": 1167,
+  "all_other_original_files_unchanged": 1166,
+  "protected_files_unchanged": 655,
+  "original_index_sha256": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "control_state_and_events_bytes_unchanged": true,
+  "current_phase": "implementation",
+  "sequence": 7
+}

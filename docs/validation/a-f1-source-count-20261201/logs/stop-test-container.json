@@ -1,0 +1,15 @@
+{
+  "label": "stop-test-container",
+  "command": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "stop",
+    "a-f1-source-count-20261201"
+  ],
+  "cwd": "/workspace/life-os",
+  "started_at": "2026-12-01T13:58:35.670894+00:00",
+  "finished_at": "2026-12-01T13:58:45.758111+00:00",
+  "duration_seconds": 10.087,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-source-count-20261201/logs/stop-test-container.log"
+}

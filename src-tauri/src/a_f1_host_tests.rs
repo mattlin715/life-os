@@ -8,6 +8,254 @@ const AT: &str = "2026-11-30T00:00:00.000Z";
 const LATER: &str = "2026-11-30T00:00:01.000Z";
 const NEXT: &str = "2026-11-30T00:00:02.000Z";
 
+fn ax10_record(label: &str, value: serde_json::Value) {
+    println!("AX10 {label}: {value}");
+    if let Some(dir) = std::env::var_os("AF1_EVIDENCE_DIR") {
+        fs::create_dir_all(&dir).unwrap();
+        let path = PathBuf::from(dir).join(format!("{label}.json"));
+        assert!(!path.exists(), "refuse evidence overwrite");
+        fs::write(path, serde_json::to_vec_pretty(&value).unwrap()).unwrap();
+    }
+}
+async fn ax10_sources(owner: &Owner) -> Vec<ReceiptView> {
+    let mut result = vec![];
+    for _ in 0..33 {
+        result.push(moment(owner).await);
+    }
+    assert_eq!(
+        result
+            .iter()
+            .map(|m| m.result_id.clone().unwrap())
+            .collect::<BTreeSet<_>>()
+            .len(),
+        33
+    );
+    // Independently exclude stale/missing/duplicate sources as rejection reasons.
+    let mut c = owner.read_connection().await.unwrap();
+    for m in &result {
+        let current: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM source_heads h JOIN source_revision_content c ON c.revision_id=h.current_revision_id WHERE h.id=? AND h.current_revision_id=? AND h.lifecycle_state='active')")
+            .bind(&m.result_id).bind(&m.revision).fetch_one(&mut *c).await.unwrap();
+        assert!(current);
+    }
+    c.close().await.unwrap();
+    result
+}
+fn ax10_choices(sources: &[ReceiptView]) -> Vec<SourceChoice> {
+    sources
+        .iter()
+        .enumerate()
+        .map(|(n, m)| SourceChoice::Add {
+            source: m.result_id.clone().unwrap(),
+            revision: m.revision.clone().unwrap(),
+            role: if n == 0 { "start" } else { "later" }.into(),
+        })
+        .collect()
+}
+fn ax10_refs_json(refs: &[Ref]) -> serde_json::Value {
+    json!(refs.iter().map(|r| json!({"ordinal":r.ordinal,"role":r.role,"state":r.state,"source":r.source,"revision":r.revision})).collect::<Vec<_>>())
+}
+async fn ax10_receipts(owner: &Owner) -> std::collections::BTreeMap<String, serde_json::Value> {
+    owner.operations().await.unwrap().into_iter().map(|r| (r.view.op_id.clone(),json!({
+        "kind":r.kind,"state":r.view.state,"result_id":r.view.result_id,"revision":r.view.revision,
+        "prepared_at":r.prepared_at,"settled_at":r.settled_at
+    }))).collect()
+}
+async fn ax10_reject_count(
+    owner: &Owner,
+    profile: &SyntheticProfile,
+    request: Request,
+    label: &str,
+    count: usize,
+    removed: usize,
+) {
+    let (kind, expected_revision) = match &request {
+        Request::Create { sources, .. } => {
+            assert_eq!(sources.len(), count);
+            ("u_create", None)
+        }
+        Request::Revise {
+            id,
+            expected,
+            sources,
+            ..
+        } => {
+            assert_eq!(sources.len(), count);
+            assert_eq!(owner.get(id, None).await.unwrap().revision, *expected);
+            ("u_revise", Some(expected.clone()))
+        }
+        _ => panic!("source count operation"),
+    };
+    let business_before = product_digest(owner).await;
+    let receipts_before = ax10_receipts(owner).await;
+    let raw_before = snapshot(profile, &format!("{label}-before"));
+    // Begin must accept the otherwise valid target/intent. The count error is
+    // required from the real Tx P/Tx E path, not a stale/start/duplicate error.
+    let handle = owner.begin(&request).await.unwrap();
+    let error = owner
+        .submit(&handle, request, NEXT, Fault::None)
+        .await
+        .unwrap_err();
+    assert_eq!(error.code, "a_source_count");
+    let business_after = product_digest(owner).await;
+    assert_eq!(business_before, business_after);
+    let receipts_after = ax10_receipts(owner).await;
+    assert_eq!(receipts_after.len(), receipts_before.len() + 1);
+    for (id, value) in &receipts_before {
+        assert_eq!(receipts_after.get(id), Some(value));
+    }
+    let added = receipts_after
+        .iter()
+        .filter(|(id, _)| !receipts_before.contains_key(*id))
+        .collect::<Vec<_>>();
+    assert_eq!(added.len(), 1);
+    let (op, receipt) = added[0];
+    assert_eq!(receipt["kind"], kind);
+    assert_eq!(receipt["state"], "not_applied");
+    assert_eq!(receipt["prepared_at"], NEXT);
+    assert_eq!(receipt["settled_at"], NEXT);
+    assert!(receipt["result_id"].is_null() && receipt["revision"].is_null());
+    assert_eq!(owner.status(op).await.unwrap().state, "not_applied");
+    let raw_after = snapshot(profile, &format!("{label}-after"));
+    ax10_record(
+        label,
+        json!({"input_count":count,"removed_count":removed,"bound_count":count-removed,
+        "expected_revision":expected_revision,"begin_accepted":true,"error":error.code,
+        "business_before":business_before,"business_after":business_after,"business_unchanged":true,
+        "old_receipts_unchanged":true,"new_receipt":{"op_id":op,"metadata":receipt},
+        "raw_db_bytes_changed":raw_before.get(DB)!=raw_after.get(DB),
+        "raw_change_is_expected_metadata_not_business_effect":true}),
+    );
+}
+
+#[tokio::test]
+async fn ax10_source_count_create_32_exact_readback_and_0_33_refusal() {
+    let (_t, p, o) = fixture().await;
+    let sources = ax10_sources(&o).await;
+    let request = |sources| Request::Create {
+        title: None,
+        body: "AX10 legal synthetic understanding".into(),
+        sources,
+    };
+    ax10_reject_count(&o, &p, request(vec![]), "AX10-create-0", 0, 0).await;
+    let saved = submit(&o, request(ax10_choices(&sources[..32])), LATER).await;
+    let id = saved.result_id.unwrap();
+    let expected = sources[..32]
+        .iter()
+        .enumerate()
+        .map(|(n, m)| Ref {
+            ordinal: (n + 1) as i64,
+            role: if n == 0 { "start" } else { "later" }.into(),
+            state: "bound".into(),
+            source: m.result_id.clone(),
+            revision: m.revision.clone(),
+        })
+        .collect::<Vec<_>>();
+    let current = o.get(&id, None).await.unwrap();
+    assert_eq!(current.refs, expected);
+    assert_eq!(current.seq, 1);
+    assert_eq!(Some(current.revision.clone()), saved.revision);
+    drop(o);
+    let o = admit(&p, Recovery::Preserve).await.unwrap();
+    assert_eq!(o.get(&id, None).await.unwrap(), current);
+    ax10_record(
+        "AX10-create-32",
+        json!({"input_count":32,"removed_count":0,"bound_count":32,
+        "readback_count":current.refs.len(),"understanding":id,"revision":current.revision,
+        "refs":ax10_refs_json(&current.refs),"exact_source_revision_and_ordinal":true,"clean_reopen_equal":true,
+        "receipt":o.status(&saved.op_id).await.unwrap().state}),
+    );
+    snapshot(&p, "AX10-create-32-readback");
+    ax10_reject_count(
+        &o,
+        &p,
+        request(ax10_choices(&sources)),
+        "AX10-create-33",
+        33,
+        0,
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn ax10_source_count_revise_32_including_removed_and_0_33_refusal() {
+    let (_t, p, o) = fixture().await;
+    let sources = ax10_sources(&o).await;
+    let initial = submit(
+        &o,
+        Request::Create {
+            title: None,
+            body: "AX10 initial understanding".into(),
+            sources: ax10_choices(&sources[..32]),
+        },
+        LATER,
+    )
+    .await;
+    let id = initial.result_id.unwrap();
+    submit(
+        &o,
+        Request::DeleteMoment {
+            id: sources[0].result_id.clone().unwrap(),
+            expected: sources[0].revision.clone().unwrap(),
+        },
+        NEXT,
+    )
+    .await;
+    let prior = o.get(&id, None).await.unwrap();
+    assert_eq!(prior.refs.len(), 32);
+    assert_eq!(
+        prior.refs.iter().filter(|r| r.state == "removed").count(),
+        1
+    );
+    assert_eq!(prior.refs[0].role, "start");
+    assert!(prior.refs[0].source.is_none() && prior.refs[0].revision.is_none());
+    let choices = (1..=32).map(SourceChoice::Keep).collect::<Vec<_>>();
+    let revised = submit(
+        &o,
+        Request::Revise {
+            id: id.clone(),
+            expected: prior.revision,
+            title: None,
+            body: "AX10 legal revision retains removed".into(),
+            sources: choices.clone(),
+        },
+        NEXT,
+    )
+    .await;
+    let current = o.get(&id, None).await.unwrap();
+    assert_eq!(current.seq, 2);
+    assert_eq!(current.refs, prior.refs);
+    assert_eq!(Some(current.revision.clone()), revised.revision);
+    drop(o);
+    let o = admit(&p, Recovery::Preserve).await.unwrap();
+    assert_eq!(o.get(&id, None).await.unwrap(), current);
+    ax10_record(
+        "AX10-revise-32",
+        json!({"input_count":32,"removed_count":1,"bound_count":31,
+        "readback_count":current.refs.len(),"understanding":id,"revision":current.revision,
+        "refs":ax10_refs_json(&current.refs),"exact_source_revision_and_ordinal":true,"clean_reopen_equal":true,
+        "receipt":o.status(&revised.op_id).await.unwrap().state}),
+    );
+    snapshot(&p, "AX10-revise-32-readback");
+    let request = |sources| Request::Revise {
+        id: id.clone(),
+        expected: current.revision.clone(),
+        title: None,
+        body: "AX10 otherwise legal revision".into(),
+        sources,
+    };
+    ax10_reject_count(&o, &p, request(vec![]), "AX10-revise-0", 0, 0).await;
+    let mut too_many = choices;
+    too_many.push(SourceChoice::Add {
+        source: sources[32].result_id.clone().unwrap(),
+        revision: sources[32].revision.clone().unwrap(),
+        role: "later".into(),
+    });
+    // One retained removed + 32 distinct, live bound refs. Ignoring removed
+    // would incorrectly admit this otherwise legal 33-entry revision.
+    assert_eq!(too_many.len(), 33);
+    ax10_reject_count(&o, &p, request(too_many), "AX10-revise-33", 33, 1).await;
+}
+
 fn change_bundle(p: &SyntheticProfile, kind: &str, stash: &Path) {
     match kind {
         "receipt" => {

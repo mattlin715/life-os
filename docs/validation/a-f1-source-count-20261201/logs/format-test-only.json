@@ -1,0 +1,15 @@
+{
+  "label": "format-test-only",
+  "command": [
+    "/workspace/a-f1-native-baseline-20261129/tools/rust-1.96.1/bin/rustfmt",
+    "--edition",
+    "2021",
+    "/workspace/r3-governance-source/src-tauri/src/a_f1_host_tests.rs"
+  ],
+  "cwd": "/workspace/life-os",
+  "started_at": "2026-12-01T13:56:07.088276+00:00",
+  "finished_at": "2026-12-01T13:56:08.044747+00:00",
+  "duration_seconds": 0.956,
+  "exit_code": 0,
+  "log": "/workspace/a-f1-source-count-20261201/logs/format-test-only.log"
+}

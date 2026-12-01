@@ -1,0 +1,7 @@
+{
+  "raw_copy_records_compared": 136,
+  "snapshot_manifests_verified": 20,
+  "tested_candidate_test_bytes_match": true,
+  "implementation_files_unchanged": true,
+  "scope": "read-only evidence integrity; not native/canonical verification"
+}

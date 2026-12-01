@@ -1,0 +1,20 @@
+{
+  "reviewed_start": "5e9ec73685310fefc77d7535c65965c74fa13f04",
+  "implementation_files_unchanged": {
+    "src-tauri/src/schema_v5_context_recovery_write.rs": "e565dcec37685bdbfbc0e1d0ba952b8ad21b9330ff42046cfc384cf5164dd1f9",
+    "src-tauri/src/schema_v5_evidence_write.rs": "dd96a5690f43a77c20412b69e22592cfe04ed0f256834b9e72212eabbc912a3c",
+    "src-tauri/src/schema_v5_experience_write.rs": "444ee071a450f79040534c61edcbf8e8cadb692d7a8ec8e2261001a01a64a1ca",
+    "src-tauri/src/schema_v5_migration.rs": "47fe577f41e1c9a81772c08a05eec3e681d76eb905b57c919ff9b9eafb982109",
+    "src-tauri/src/schema_v5_pattern_write.rs": "c9a468ac2c013e5392d40d2b9cb0dac167b5109ffdf66fce511ca5c170f125fc",
+    "src-tauri/src/schema_v5_reflection_write.rs": "c20f079c5a1561f3781a1c039ebbbe7b724426ef4ddb8b35a19b559ec04ccd7d",
+    "src-tauri/schema/schema_a_f1.sql": "053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58",
+    "src-tauri/src/a_f1_host.rs": "b1c0a317be55a7d14ca196644530c5119d751436fbb390c4c22866fbf6b15066",
+    "src-tauri/src/a_f1_transactions.rs": "43431212b5b41c9f4795cc2f39274e1537a4cd9d0245f4eaaeb73d8b397bd36b"
+  },
+  "modified_test_file": {
+    "src-tauri/src/a_f1_host_tests.rs": "7e52166f2f99435d6d3688d383e98e783b15f3e924748fcfb051d871d4ed8834"
+  },
+  "tested_source_matches_candidate": true,
+  "source_manifest": "FINAL_SOURCE_HASHES.json",
+  "fixed_image": "sha256:16ee4c465976df4b8bbd941595f9938d110b58d36f97f0c149bbeb219acb3d65"
+}
