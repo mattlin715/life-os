@@ -1,0 +1,19 @@
+{
+  "label": "p3-browser-real-native-03",
+  "command": [
+    "python3",
+    "tests/android-a/browser_native.py",
+    "--native-command",
+    "/workspace/a-android-stage-20261202/BROWSER_NATIVE_COMMAND_03.json",
+    "--base-url",
+    "http://127.0.0.1:3006",
+    "--evidence-dir",
+    "/workspace/a-android-stage-20261202/evidence/browser-03"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T16:49:24.423474+00:00",
+  "finished_at": "2026-12-02T16:49:50.339221+00:00",
+  "duration_seconds": 25.916,
+  "exit_code": 1,
+  "log": "/workspace/a-android-stage-20261202/logs/p3-browser-real-native-03.log"
+}

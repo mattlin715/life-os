@@ -1,0 +1,26 @@
+[
+  {
+    "path": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/liblife_os_lib.a",
+    "size": 492280750,
+    "sha256": "8091917850940934079888b1f71f8d3a968ce78d589c51de84d1975aeac17424",
+    "reason": "unused static/rlib build cache only; retain packaged .so, source and all test/operation evidence"
+  },
+  {
+    "path": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/deps/liblife_os_lib.a",
+    "size": 492280750,
+    "sha256": "8091917850940934079888b1f71f8d3a968ce78d589c51de84d1975aeac17424",
+    "reason": "unused static/rlib build cache only; retain packaged .so, source and all test/operation evidence"
+  },
+  {
+    "path": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/liblife_os_lib.rlib",
+    "size": 161048234,
+    "sha256": "f111d5f25424a25ac6f7014d46a2cae21fdd4b17bb420fc6b87c2a95b1644ca7",
+    "reason": "unused static/rlib build cache only; retain packaged .so, source and all test/operation evidence"
+  },
+  {
+    "path": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/deps/liblife_os_lib.rlib",
+    "size": 161048234,
+    "sha256": "f111d5f25424a25ac6f7014d46a2cae21fdd4b17bb420fc6b87c2a95b1644ca7",
+    "reason": "unused static/rlib build cache only; retain packaged .so, source and all test/operation evidence"
+  }
+]

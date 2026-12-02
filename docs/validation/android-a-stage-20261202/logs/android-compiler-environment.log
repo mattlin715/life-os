@@ -1,0 +1,21 @@
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+VERSION_CODENAME=bookworm
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+uid=1000(node) gid=1000(node) groups=1000(node)
+rustc 1.96.1 (31fca3adb 2026-06-26)
+cargo 1.96.1 (356927216 2026-06-26)
+v24.18.0
+Android (16134705, +pgo, +bolt, +lto, +mlgo, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin
+Pkg.Desc = Android NDK
+Pkg.Revision = 30.0.16248370
+Pkg.BaseRevision = 30.0.16248370
+Pkg.ReleaseName = r30

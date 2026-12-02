@@ -1,0 +1,58 @@
+{
+  "platform": "Linux Chromium sandbox enabled, viewport 393x852; real Rust Api + SQLite synthetic stdin fixture; NOT Android IPC/device",
+  "native_exit": 0,
+  "cases": [
+    {
+      "case": "01-moment-saved",
+      "status": "passed"
+    },
+    {
+      "case": "02-understanding-saved",
+      "status": "passed"
+    },
+    {
+      "case": "03-revision-saved",
+      "status": "passed"
+    },
+    {
+      "case": "04-followup-exact-target",
+      "status": "passed"
+    },
+    {
+      "case": "05-renderer-reload-native-readback",
+      "status": "passed"
+    },
+    {
+      "case": "06-delete-impact",
+      "status": "passed"
+    },
+    {
+      "case": "07-source-removed-own-view-retained",
+      "status": "passed"
+    },
+    {
+      "case": "08-all-removed-revision",
+      "status": "passed"
+    },
+    {
+      "case": "09-explicit-terminal-close",
+      "status": "passed"
+    },
+    {
+      "case": "10-committed-delete-lost-closure-reply",
+      "status": "passed"
+    },
+    {
+      "case": "11-draft-ram-only",
+      "status": "passed"
+    },
+    {
+      "case": "12-capacity-blocks-new-intent",
+      "status": "passed"
+    },
+    {
+      "case": "13-terminal-close-releases-capacity",
+      "status": "passed"
+    }
+  ]
+}

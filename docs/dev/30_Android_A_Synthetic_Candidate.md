@@ -1,0 +1,124 @@
+# Android A synthetic candidate
+
+Status: engineering candidate; Android device acceptance pending.
+
+This independent, offline application uses `com.lifeos.review.v15.a`, feature
+`android-v15-understanding-a`, capability `v15-understanding-a`, schema 15001.
+It is for fictional content only. It supplies no provider, credentials, import,
+backup/restore, migration, durable drafts, or A-specific question adapter.
+The accepted Linux milestone remains independent; Android compilation and Linux
+browser evidence do not replace Windows canonical or device verification.
+
+## User journey
+
+Save a moment, write an understanding against its exact revision, revise that
+understanding, then add a later moment linked atomically to the chosen understanding
+revision. Reopen lists and exact historical sources. Correcting a source never
+silently changes an existing understanding's reference. A blank title remains NULL;
+its display uses the current body prefix. Removed sources retain their ordinal and
+role, count toward the 1–32 limit, and cannot reveal deleted source content.
+
+Delete begins with a native snapshot-bound impact preview. Confirmation must still
+match its CAS and preview. Deleting a source removes system pointers while retaining
+user-written understanding text. Deleting an understanding removes all its revisions
+and links while retaining moments. Receipt result identifiers are scrubbed under the
+existing contract. No undo is offered.
+
+The separate “確認保存結果” page queries native receipts, never replays a mutation.
+At 64 unsettled receipts, new work is blocked until a known terminal receipt is
+explicitly closed. Unknown/pending work is not acknowledged as terminal.
+
+**terminal 結案：**僅對已核對的 terminal receipt，經使用者明確確認後結案。結案後查詢可為 not_found；不得以該 op_id 重送原 mutation，但不禁止使用新 handle 發起合法的新操作。
+
+**結案失敗／回覆遺失：**區分結案刪除尚未提交、已提交但回覆遺失，以及結果不明。確證未提交時保留 receipt；已提交時允許查得 not_found，但不能據此推定原業務未保存、重建 receipt 或重送業務。結果不明時顯示「結案待確認」並依契約查回，不先宣稱結案成功。產品保存結果與 receipt 結案結果分開呈現。
+
+## Native admission and execution
+
+`a_f1_host.rs` accepts a private capability created from the native Tauri AppHandle.
+It checks both the configured identity and the OS data-directory package name,
+then uses its fixed private `v15-a` child. The renderer cannot provide a path.
+An empty controlled root may initialize; existing content must pass bounded receipt,
+header, file/identity, sidecar and lock checks before SQLite opens. Restart reconstructs
+per-process identities under the existing controlled-root/cooperative-writer trust
+model; a copyable receipt is not authenticated provenance. No new marker/second DB
+is introduced. Root/same-UID noncooperating replacement remains outside that model.
+Android-specific paths, permissions, SELinux, VFS and process death require device
+proof and fail closed when unsupported.
+
+The original full S3 verification, Tx P, single Tx E, exact effect readback, F1–F3,
+CAS, receipt cap, and limited R1 remain in use. DDL and accepted v5 gates are unchanged.
+`a_f1_api.rs` is the fixed typed adapter. Android registers only 13 `v15_a_*`
+commands, validates the main window and application identity, and keeps native clock,
+randomness, handles and cursors in native code. `op_id` is query/closure-only.
+The A renderer capability grants no generic core/path/filesystem/sql permission.
+Custom handlers are also guarded in Rust. No test fixture transport is shipped.
+
+Existing SQLx verification futures are run locally by an owned Tauri blocking
+worker. Dropping the IPC waiter does not cancel the native job or release its owner
+lock. There is no unsafe Send assertion, replay queue, new executor, or UI-thread
+blocking. The admission result is latched for the process; failed opening is not
+repeated automatically. RAM drafts, handle and cursor tokens disappear on restart.
+
+## Build inputs and isolated packaging
+
+Use Rust/Cargo 1.96.1 with `aarch64-linux-android`, Node 24.18.0, pnpm 11.10.0,
+full JDK 21, SDK 36, build-tools 36.0.0, NDK 30.0.16248370, Gradle 8.14.3,
+AGP 8.11.0 and Kotlin Android plugin 1.9.25. The wrapper's embedded Kotlin version
+is not the Android plugin version. Preserve both lockfiles and the tracked Android
+M2C/Pilot project. Do not update dependencies or skip metadata checks for a PASS.
+
+Use a fresh disposable source mirror without `.git` or `.ai` and with exact source
+hashes. Build the A web entry (`pnpm run build:android:a:web`), then invoke the locked
+Tauri CLI directly via Node for `android init --ci --skip-targets-install --config
+src-tauri/tauri.android-a.conf.json`. Generate the A namespace, not the old package.
+Run `python3 scripts/prepare-android-a-gradle.py --project <fresh-external-project>
+--preserve-original <new-external-originals>` from the source checkout. It preserves
+the initial scaffold and pins both app and library build-tools to 36.0.0, disables
+implicit SDK downloads, and keeps the repository's existing build foundation,
+ARM64-only, no cleartext, no network or
+FileProvider entry, backup/transfer disabled. Retain the existing backup exclusion
+resources. Resolve the final merged manifest rather than assuming scaffold content
+proves the APK's permissions.
+
+Build Rust explicitly with the A config in `TAURI_CONFIG`, the generated A project
+in `TAURI_ANDROID_PROJECT_PATH`, correct A `WRY_ANDROID_PACKAGE`, library
+`life_os_lib`, Kotlin output directory, NDK API-24 clang/linker, and pinned Cargo:
+
+```
+cargo build --locked --jobs 2 --manifest-path src-tauri/Cargo.toml \
+  --target aarch64-linux-android --no-default-features \
+  --features android-v15-understanding-a --lib
+```
+
+Only after success, copy that exact hash-verified `.so` into the isolated project's
+`app/src/main/jniLibs/arm64-v8a/`. The Rust build generates Tauri's Gradle glue.
+Ordinary `./gradlew :app:assembleDebug --no-daemon --max-workers=2` then packages it;
+removing the unused scaffold Rust Gradle plugin does not replace the mandatory
+Rust build. Inspect actual package/JNI identity, native-library hashes, permissions,
+backup rules, embedded A assets, signing certificate and ARM64 alignment. Preserve
+all actual failures. If pinned native/Gradle dependencies are incompatible, stop
+packaging rather than upgrading the foundation or weakening checks.
+
+A local debug/review signing key is never source or delivery evidence. An APK may
+remain local until a concrete upload destination is authorized. Device validation
+requires a specifically available authorized ARM64 device, installation/control,
+screen and log access, and synthetic-only test isolation. Do not probe for devices
+or imply those permissions exist merely because a local build is possible.
+
+## Validation boundaries
+
+Targeted A host tests include P0 fresh-process entry, sidecar/identity zero-open
+rejection, actual limited-R1 journal handling, the original A-X/W/R/F1–F3 cases,
+and native API and owned-worker cancellation tests. Frontend flow/draft/view tests
+cover result/closure separation, lost ACK, no replay, limits, roles and fallback.
+The optional `tests/android-a/browser_native.py` uses sandboxed Linux Chromium and
+an explicitly injected test-only loopback bridge to a fresh real Rust/SQLite
+fixture. It is not Tauri IPC or Android execution. Each attempt retains its own
+raw logs, DOM and screenshots; native admission/restart has separate process tests.
+
+Android Activity/background/back integration, real process death/force-stop,
+normal APK reopening, private-root/SELinux/VFS behavior, Android WebView IPC,
+accessibility/font scaling and device layouts remain not_run until observed on a
+specified device. Windows canonical remains independently not_run. Neither result
+can be inferred from the Linux or ARM64 build. See the candidate evidence index
+for actual commands, exits, counts, raw failures and per-stage limits.

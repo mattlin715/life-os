@@ -1,0 +1,21 @@
+{
+  "label": "jdk-package-metadata",
+  "command": [
+    "curl",
+    "--fail",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "60",
+    "--output",
+    "/workspace/a-android-stage-20261202/environment/debian-security-Packages.xz",
+    "https://deb.debian.org/debian-security/dists/trixie-security/main/binary-amd64/Packages.xz"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T15:46:33.222667+00:00",
+  "finished_at": "2026-12-02T15:46:33.366282+00:00",
+  "duration_seconds": 0.144,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/jdk-package-metadata.log"
+}

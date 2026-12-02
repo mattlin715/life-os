@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.1",
+  "state_revision": 10,
+  "last_event_id": "a-f1-host-feasibility-20261128:0010",
+  "last_event_hash": "44e14c20bd15a15504b419c1393dfd1eba45213ce85b5e13110c27770ce3ed93",
+  "sprint_id": "a-f1-host-feasibility-20261128",
+  "mission_title": "A-F1｜離線合成 host 交易與限定 R1 可行性",
+  "status": "validation",
+  "current_phase": "validation",
+  "current_role": "orchestrator",
+  "review_cycle": 0,
+  "max_review_cycles": 3,
+  "human_approval_required": false,
+  "blocking_reason": null,
+  "blocked_phase": null,
+  "resume_phase": null,
+  "active_decision_ids": [],
+  "decision_resolution": null,
+  "last_completed_phase": "implementation",
+  "next_action": null,
+  "base_branch": "develop",
+  "working_branch": "codex/r3-gov-01-governance-candidate",
+  "repository_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "working_tree_digest": "db42940e8f1538079388754144b54df8b0cf140332609e6ff35ea3be173c316d",
+  "artifacts": {
+    "current_mission": "ready",
+    "product_review": "approved",
+    "engineering_plan": "approved",
+    "engineering_report": "completed_with_follow_up",
+    "theory_alignment_review": "pending",
+    "decision_required": "open",
+    "sprint_report": "pending"
+  },
+  "verification": {
+    "repository_verify": {
+      "status": "not_run",
+      "command": null,
+      "exit_code": null,
+      "completed_at": null,
+      "repository_head": null,
+      "working_tree_digest": null
+    },
+    "manual_ui": {
+      "status": "not_run",
+      "owner": "founder",
+      "completed_at": null,
+      "evidence_reference": null
+    }
+  },
+  "created_at": "2026-11-28T17:53:52.448Z",
+  "updated_at": "2026-12-02T15:32:42.819Z"
+}

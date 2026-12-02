@@ -1,0 +1,58 @@
+   Compiling life-os v0.3.0 (/source/src-tauri)
+warning: unused import: `execute_replacement`
+ --> src/schema_v5_founder_activation.rs:4:35
+  |
+4 |     create_owned_verified_backup, execute_replacement, inspect_readiness_filesystem,
+  |                                   ^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable statement
+   --> src/schema_v5_founder_activation.rs:808:5
+    |
+804 |       return Err("founder_restore_windows_only".into());
+    |       ------------------------------------------------- any code following this expression is unreachable
+...
+808 | /     for path in [&operation.backup, &operation.staging, &operation.state] {
+809 | |         if path.exists() {
+810 | |             fs::remove_file(path).map_err(|_| "founder_restore_cleanup_failed")?;
+811 | |         }
+812 | |     }
+    | |_____^ unreachable statement
+    |
+    = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `guard`
+   --> src/schema_v5_founder_activation.rs:790:9
+    |
+790 |     let guard = ExclusiveOperationGuard::acquire(&quiescence).map_err(|error| error.code)?;
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_guard`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `life-os` (lib test) generated 3 warnings (run `cargo fix --lib -p life-os --tests` to apply 2 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.00s
+     Running unittests src/lib.rs (/cache/target/debug/deps/life_os_lib-fe67727a8aa526a7)
+
+running 5 tests
+P0-refuse-receipt_app: {"code":"a_external_contract_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-receipt_format: {"code":"a_external_contract_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-receipt_profile: {"code":"a_external_contract_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-receipt_oversize: {"code":"a_receipt_size","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-clean: {"body":"本人自寫的合成理解","business":"8e5c98cbafce51e4dac9ae11da3a7972d8f123c4bfd3f2091e8fbd3a489705a3","ready":true,"refs":[{"ordinal":1,"revision":"v5sr_7304a7b3b568e7a6231dd8f5d3df05df55e397a58a97f3b2ee3b47c9088a67be","role":"start","source":"a-moment-17eb91906eba0fe72f13f0bb722bf457","state":"bound"}],"revision":"ur_9b4058b05aa82b51091e5a6e2be5f9e1"}
+test schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability ... ok
+P0-refuse-missing_lock: {"code":"blocked_publication_or_sidecar_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-mixed: {"code":"blocked_publication_or_sidecar_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-unknown_journal: {"code":"a_unknown_journal_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-busy: {"code":"storage_busy_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+test schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite ... ok
+P0-pending: {"body":"本人自寫的合成理解","business":"5138fb4b1ca97f4c3a96a178d67fe9bcab3c79829c8dd4dfd921b09f43738dd4","ready":true,"refs":[{"ordinal":1,"revision":"v5sr_02e538bd333cb88e49ea75ace45739fefe42b9b118c0da540ca083cbcc240bb8","role":"start","source":"a-moment-0e41c78989dda720e735243471953c8d","state":"bound"}],"revision":"ur_c56757516a85143e1ae47baaf5e4ac1b"}
+test schema_v5_migration::a_f1_host::tests::p0_new_process_pending_reconciles_metadata_without_business_replay ... ok
+P0-unknown: {"code":"blocked_publication_or_sidecar_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+test schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write ... ok
+P0-real-journal: {"body":"本人自寫的合成理解","business":"b21cbf4bf4ce5762315d56433c971f8a685e247913cf22bc5e236356116e04d5","ready":true,"refs":[{"ordinal":1,"revision":"v5sr_d1d51e6b0f4f46ae24b7c51a7707ab208cb87d7227815ad8a03b19e277c0d06d","role":"start","source":"a-moment-f8d361877c9bed45ec2674199b3fcf0c","state":"bound"}],"revision":"ur_d2eb54eea21f2a9961c7f68e856c0a94"}
+P0 real journal: engine rollback and S3 verified on Linux, no replay
+test schema_v5_migration::a_f1_host::tests::p0_new_process_real_journal_uses_limited_r1_or_preserves_unknown_original ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 298 filtered out; finished in 1.10s
+

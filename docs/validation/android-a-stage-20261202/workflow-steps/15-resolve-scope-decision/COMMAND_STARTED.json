@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "node",
+    "scripts/ai-workflow.mjs",
+    "resolve-decision",
+    "--decision-reference",
+    "/workspace/a-android-stage-20261202/AUTHORIZATION.md",
+    "--founder-response",
+    "我核定「Android A 階段草案 r1」，並納入 reviewer 本次提供的兩段 terminal 結案修正文句；以下流程登記、實作／環境、候選發布及條件式裝置操作授權，均以此修正版為準。P0 在既有信任模型內通過後，可依計畫續作；停止條件成立時僅停止受影響路徑，不自行擴張權限。",
+    "--selected-option",
+    "A: same mission Android stage",
+    "--authorized-scope",
+    "Android A r1 with both verbatim terminal corrections; P0-P6 subject to stop conditions; workflow registration, implementation/environment, candidate Git publication; device and APK upload only when concrete access/destination exists; no theory/completed/archive/ADR/merge/release",
+    "--expected-sequence",
+    "15"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "env_override": {
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "started_at_utc": "2026-12-02T15:32:43.784981+00:00",
+  "before_sequence": 15
+}

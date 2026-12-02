@@ -1,5 +1,5 @@
-//! Linux synthetic host feasibility only. No application/IPC/Android entry.
-//! The trusted profile capability is minted exclusively by fresh initialization.
+//! Private synthetic A core. Android admission is bound to native app context;
+//! Linux tests supply an explicitly fixture-owned root, never renderer paths.
 use super::*;
 use serde::{Deserialize, Serialize};
 use std::sync::{
@@ -16,9 +16,15 @@ use std::{
 };
 
 #[path = "a_f1_host_tests.rs"]
+#[cfg(test)]
 mod tests;
 #[path = "a_f1_transactions.rs"]
 mod transactions;
+#[path = "a_f1_api.rs"]
+mod api;
+#[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
+#[path = "android_v15_a.rs"]
+pub(crate) mod android;
 
 const DDL: &str = include_str!("../schema/schema_a_f1.sql");
 const DDL_HASH: &str = "053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58";
@@ -122,6 +128,121 @@ struct SyntheticProfile {
     receipt: FreshReceipt,
     // Stable identities established by our fresh publication; never accepted from a request.
     identities: Vec<(String, u64, u64)>,
+}
+// This is a native-context capability, NOT a renderer path or an authenticated
+// receipt. Its production constructor must bind the fixed A package's private,
+// non-importable synthetic directory. The existing R1 threat model excludes
+// root/non-cooperating same-UID replacement; a receipt cannot prove provenance.
+struct ControlledSyntheticRoot {
+    root: PathBuf,
+}
+fn native_identity_matches(application_id: &str, data_dir: &Path) -> bool {
+    // Tauri 2.11.5 PathPlugin.getDataDir returns activity.dataDir (the OS
+    // installation directory), not a renderer path or config-derived suffix.
+    application_id == APP && data_dir.file_name() == Some(std::ffi::OsStr::new(APP))
+}
+impl ControlledSyntheticRoot {
+    #[cfg(test)]
+    fn fixture_native_context(root: &Path) -> Self {
+        Self { root: root.into() }
+    }
+
+    #[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
+    fn from_app(app: &tauri::AppHandle) -> Result<Self, MigrationError> {
+        use tauri::Manager;
+        use std::os::unix::fs::DirBuilderExt;
+        if app.config().identifier != APP {
+            return Err(fail("a_application_identity_preserved"));
+        }
+        let base = app.path().app_data_dir().map_err(|_| fail("a_private_path_unavailable"))?;
+        if !native_identity_matches(&app.config().identifier, &base) {
+            return Err(fail("a_application_identity_preserved"));
+        }
+        // Do not canonicalize away symlinks or silently change the storage root.
+        // Actual device path/UID/SELinux/VFS behavior remains a device gate.
+        if !base.is_absolute() || base.ancestors().any(|p| fs::symlink_metadata(p)
+            .map(|m| !m.is_dir() || m.file_type().is_symlink()).unwrap_or(true)) {
+            return Err(fail("a_root_path_preserved"));
+        }
+        let root = base.join("v15-a");
+        match fs::symlink_metadata(&root) {
+            Ok(_) => {},
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                fs::DirBuilder::new().mode(0o700).create(&root).map_err(io_fail)?;
+            }
+            Err(e) => return Err(io_fail(e)),
+        }
+        Ok(Self { root })
+    }
+}
+
+#[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
+async fn android_owner(app: &tauri::AppHandle) -> Result<Owner, AdmissionFailure> {
+    let bootstrap = async {
+        let root = ControlledSyntheticRoot::from_app(app)?;
+        let vacant = fs::read_dir(&root.root).map_err(io_fail)?.next().is_none();
+        if vacant {
+            let at = api::clock()?;
+            initialize(&root.root, &at).await
+        } else {
+            reopen_controlled_profile(&root)
+        }
+    }.await.map_err(|e| AdmissionFailure { code: e.code, sqlite_opens: 0, recovery_attempted: false })?;
+    admit(&bootstrap, Recovery::TrustedR1).await
+}
+
+// Re-establish per-process identities only inside that native-controlled root.
+// Nothing is initialized, repaired, persisted or opened through SQLite here.
+// Acquire the existing OS lock before interpreting the receipt, then run the
+// ordinary bounded preflight. admit() reacquires and rechecks before S2/S3.
+fn reopen_controlled_profile(
+    controlled: &ControlledSyntheticRoot,
+) -> Result<SyntheticProfile, MigrationError> {
+    let root = &controlled.root;
+    if !root.is_absolute()
+        || root.ancestors().any(|p| fs::symlink_metadata(p)
+            .map(|m| !m.is_dir() || m.file_type().is_symlink()).unwrap_or(true))
+    {
+        return Err(fail("a_root_path_preserved"));
+    }
+    let meta = fs::symlink_metadata(root).map_err(io_fail)?;
+    if meta.permissions().mode() & 0o077 != 0 {
+        return Err(fail("a_root_shape_preserved"));
+    }
+    let entries = fs::read_dir(root).map_err(io_fail)?.take(8)
+        .map(|e| e.map(|e| e.file_name().to_string_lossy().into_owned()))
+        .collect::<Result<BTreeSet<_>, _>>().map_err(io_fail)?;
+    let clean: BTreeSet<String> = [DB, RECEIPT, LOCK].into_iter().map(str::to_owned).collect();
+    let mut journal = clean.clone(); journal.insert(format!("{DB}-journal"));
+    if entries != clean && entries != journal {
+        return Err(fail("blocked_publication_or_sidecar_preserved"));
+    }
+    let identities = [DB, RECEIPT, LOCK].into_iter().map(|name| {
+        let (dev, ino) = file_identity(&root.join(name))?;
+        if fs::symlink_metadata(root.join(name)).map_err(io_fail)?.uid() != meta.uid() {
+            return Err(fail("a_bundle_identity_preserved"));
+        }
+        Ok((name.into(), dev, ino))
+    }).collect::<Result<Vec<_>, MigrationError>>()?;
+    let lock = OpenOptions::new().read(true).write(true).open(root.join(LOCK)).map_err(io_fail)?;
+    lock.try_lock().map_err(|_| fail("storage_busy_preserved"))?;
+    let bytes = File::open(root.join(RECEIPT)).map_err(io_fail)?
+        .take(16385).bytes().collect::<Result<Vec<_>, _>>().map_err(io_fail)?;
+    if bytes.len() > 16384 { return Err(fail("a_receipt_size")); }
+    let receipt: FreshReceipt = serde_json::from_slice(&bytes)
+        .map_err(|_| fail("a_receipt_shape_preserved"))?;
+    if receipt.format != FORMAT || receipt.contract_id != CONTRACT
+        || receipt.application_id != APP || receipt.schema_version != 15001
+        || !id_ok(&receipt.profile_id, "") || !time_ok(&receipt.initialized_at)
+        || receipt.ddl_digest != DDL_HASH || receipt.object_manifest_digest != OBJECT_HASH
+        || receipt.empty_data_manifest_digest != empty_digest()
+    {
+        return Err(fail("a_external_contract_preserved"));
+    }
+    let profile = SyntheticProfile { root: root.clone(), receipt, identities };
+    preflight(&profile)?;
+    drop(lock);
+    Ok(profile)
 }
 fn file_identity(path: &Path) -> Result<(u64, u64), MigrationError> {
     let m = fs::symlink_metadata(path).map_err(io_fail)?;

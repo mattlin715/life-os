@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "caa69fa3b1a7029e2da0392ff9a68b4805c277fbde4f432a34c7cd5be43fc440",
+  "assertions": {
+    "all_inspection_commands_exit0": true,
+    "actual_apk_id": true,
+    "actual_min24": true,
+    "actual_target36": true,
+    "actual_no_network_permission": true,
+    "actual_no_file_provider": true,
+    "only_arm64_library": true,
+    "exact_built_native_bytes": true,
+    "merged_backup_disabled": true,
+    "merged_cleartext_disabled": true
+  },
+  "correction": {
+    "original_sha256": "b445fb362167f6cbdea0cf7a9a05ee5432db938aba51d383b64a56f549b15cf4",
+    "reason": "aapt2 emits minSdkVersion rather than sdkVersion; original aggregate inspection exit1 was parser error. Both saved badging and xmltree prove24. SDK commands were all exit0. No rebuild or inspection rerun.",
+    "performed_from_saved_raw_only": true
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "text": "標題（可留空）",
+    "html": "<label>標題（可留空）<input value=\"\" style=\"\"></label>"
+  },
+  {
+    "text": "我的理解合成：我可以先整理想法，不急著替自己下結論。",
+    "html": "<label>我的理解<textarea rows=\"8\" style=\"\">合成：我可以先整理想法，不急著替自己下結論。</textarea></label>"
+  },
+  {
+    "text": "當時引用的片刻版本 · 起點",
+    "html": "<label class=\"a-choice\"><input type=\"checkbox\" checked=\"\" style=\"\"><span>當時引用的片刻版本 · 起點</span></label>"
+  }
+]

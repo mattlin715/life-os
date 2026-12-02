@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "after_sequence": 15,
+  "after_phase": "human_decision_required",
+  "finished_at_utc": "2026-12-02T15:32:43.720872+00:00",
+  "raw_logs": {
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

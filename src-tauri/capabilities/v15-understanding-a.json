@@ -1,0 +1,12 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "v15-understanding-a",
+  "description": "Only the fixed A application handler; no generic core path, filesystem, SQL, provider or external navigation grants.",
+  "windows": [
+    "main"
+  ],
+  "platforms": [
+    "android"
+  ],
+  "permissions": []
+}

@@ -1,0 +1,32 @@
+{
+  "label": "p1-arm64-native-check",
+  "command": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "--workdir",
+    "/source",
+    "--user",
+    "1000:1000",
+    "a-android-compile-20261202",
+    "cargo",
+    "check",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "--target",
+    "aarch64-linux-android",
+    "--no-default-features",
+    "--features",
+    "android-v15-understanding-a",
+    "--lib"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T15:44:44.998045+00:00",
+  "finished_at": "2026-12-02T15:46:38.925156+00:00",
+  "duration_seconds": 113.927,
+  "exit_code": 101,
+  "log": "/workspace/a-android-stage-20261202/logs/p1-arm64-native-check.log"
+}

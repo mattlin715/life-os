@@ -1,0 +1,69 @@
+{
+  "observed_at_utc": "2026-12-02T17:37:13.551718+00:00",
+  "official_snapshot": {
+    "head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+    "branch": "codex/r3-gov-01-governance-candidate",
+    "working_tree_digest": "5e70a3aaf421f345d7191f120413cd5bd66e3fddd15919be9276498ae35e8b07"
+  },
+  "state_status": "implementation",
+  "sequence": 23,
+  "last_event_hash": "b90d151b29064f5619d7d06242176b2ddc234ffa1c32da8b7e83b11e294bd8c9",
+  "original_event_prefix_bytes": 7842,
+  "original_event_prefix_sha256": "54930f6b25a11d102663160d22838fbdcb24d5cb9e294e6c510332c136d98215",
+  "prefix_unchanged": true,
+  "index_sha256": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "preexisting_file_count": 1167,
+  "unchanged_preexisting_files": 1149,
+  "authorized_changed_files": [
+    ".ai/workflow/CURRENT_MISSION.md",
+    ".ai/workflow/DECISION_REQUIRED.md",
+    ".ai/workflow/ENGINEERING_PLAN.md",
+    ".ai/workflow/ENGINEERING_REPORT.md",
+    ".ai/workflow/EVENTS.jsonl",
+    ".ai/workflow/PRODUCT_REVIEW.md",
+    ".ai/workflow/WORKFLOW_STATE.json",
+    "package.json",
+    "src-tauri/Cargo.toml",
+    "src-tauri/src/a_f1_host.rs",
+    "src-tauri/src/a_f1_host_tests.rs",
+    "src-tauri/src/a_f1_transactions.rs",
+    "src-tauri/src/lib.rs",
+    "src-tauri/src/schema_v5_experience_write.rs",
+    "src-tauri/src/schema_v5_migration.rs",
+    "src/main.tsx",
+    "src/vite-env.d.ts",
+    "vite.config.ts"
+  ],
+  "unexpected_changed_files": [],
+  "missing": [],
+  "r3_protected_file_count": 656,
+  "r3_all_preserved": true,
+  "linux_originals_preserved": true,
+  "pending_preparing": [],
+  "state_artifacts": {
+    "current_mission": "ready",
+    "product_review": "approved",
+    "engineering_plan": "approved",
+    "engineering_report": "in_progress",
+    "theory_alignment_review": "pending",
+    "decision_required": "resolved",
+    "sprint_report": "pending"
+  },
+  "state_verification": {
+    "repository_verify": {
+      "status": "not_run",
+      "command": null,
+      "exit_code": null,
+      "completed_at": null,
+      "repository_head": null,
+      "working_tree_digest": null
+    },
+    "manual_ui": {
+      "status": "not_run",
+      "owner": "founder",
+      "completed_at": null,
+      "evidence_reference": null
+    }
+  },
+  "no_workflow_mutation_after_sequence23": true
+}

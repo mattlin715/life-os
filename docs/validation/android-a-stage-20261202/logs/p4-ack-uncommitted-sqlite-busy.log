@@ -1,0 +1,41 @@
+   Compiling life-os v0.3.0 (/source/src-tauri)
+warning: unused import: `execute_replacement`
+ --> src/schema_v5_founder_activation.rs:4:35
+  |
+4 |     create_owned_verified_backup, execute_replacement, inspect_readiness_filesystem,
+  |                                   ^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable statement
+   --> src/schema_v5_founder_activation.rs:808:5
+    |
+804 |       return Err("founder_restore_windows_only".into());
+    |       ------------------------------------------------- any code following this expression is unreachable
+...
+808 | /     for path in [&operation.backup, &operation.staging, &operation.state] {
+809 | |         if path.exists() {
+810 | |             fs::remove_file(path).map_err(|_| "founder_restore_cleanup_failed")?;
+811 | |         }
+812 | |     }
+    | |_____^ unreachable statement
+    |
+    = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `guard`
+   --> src/schema_v5_founder_activation.rs:790:9
+    |
+790 |     let guard = ExclusiveOperationGuard::acquire(&quiescence).map_err(|error| error.code)?;
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_guard`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `life-os` (lib test) generated 3 warnings (run `cargo fix --lib -p life-os --tests` to apply 2 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.30s
+     Running unittests src/lib.rs (/cache/target/debug/deps/life_os_lib-fe67727a8aa526a7)
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::application::p4_terminal_receipt_delete_not_committed_on_sqlite_busy_preserves_business ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 310 filtered out; finished in 0.21s
+

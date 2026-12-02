@@ -52,7 +52,34 @@ pub fn run() {
 #[cfg(all(target_os = "android", feature = "android-pilot", debug_assertions))]
 compile_error!("The Android pilot must be built without debug assertions.");
 
-#[cfg(target_os = "android")]
+#[cfg(all(feature = "android-v15-understanding-a", any(feature = "android-pilot", feature = "android-pilot-online", feature = "desktop-schema-v5", feature = "founder-schema-v5")))]
+compile_error!("The isolated Android A feature cannot be combined with Pilot, desktop or Founder activation.");
+
+#[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    tauri::Builder::default()
+        .manage(std::sync::Arc::new(schema_v5_migration::a_f1_host::android::AndroidState::default()))
+        .invoke_handler(tauri::generate_handler![
+            schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+            schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+            schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+            schema_v5_migration::a_f1_host::android::v15_a_understanding_list,
+            schema_v5_migration::a_f1_host::android::v15_a_understanding_get,
+            schema_v5_migration::a_f1_host::android::v15_a_understanding_by_moment,
+            schema_v5_migration::a_f1_host::android::v15_a_begin_edit,
+            schema_v5_migration::a_f1_host::android::v15_a_abandon_edit,
+            schema_v5_migration::a_f1_host::android::v15_a_submit,
+            schema_v5_migration::a_f1_host::android::v15_a_operation_status,
+            schema_v5_migration::a_f1_host::android::v15_a_operation_list,
+            schema_v5_migration::a_f1_host::android::v15_a_resolve_pending,
+            schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+        ])
+        .run(tauri::generate_context!())
+        .expect("error while running the isolated synthetic Android A candidate");
+}
+
+#[cfg(all(target_os = "android", not(feature = "android-v15-understanding-a")))]
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let builder = tauri::Builder::default();

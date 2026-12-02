@@ -1,0 +1,6 @@
+{
+  "observed_at_utc": "2026-12-02T17:38:01.335871+00:00",
+  "observed_workflow_processes": [],
+  "scope": "Current Cloud host observation only; no cross-machine lease claim",
+  "publication_checkout_distinct": true
+}

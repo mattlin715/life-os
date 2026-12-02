@@ -1,0 +1,21 @@
+{
+  "label": "rust-toolchain-metadata",
+  "command": [
+    "curl",
+    "--fail",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "60",
+    "--output",
+    "/workspace/a-android-stage-20261202/environment/channel-rust-1.96.1.toml",
+    "https://static.rust-lang.org/dist/channel-rust-1.96.1.toml"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T15:39:54.727306+00:00",
+  "finished_at": "2026-12-02T15:39:54.846951+00:00",
+  "duration_seconds": 0.12,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/rust-toolchain-metadata.log"
+}

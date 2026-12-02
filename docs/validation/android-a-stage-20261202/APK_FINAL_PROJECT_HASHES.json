@@ -1,0 +1,11 @@
+{
+  "app/build.gradle.kts": "5b855596ec95dc1a47753709b64b2671a07c4b529796a110370909e328fd7024",
+  "build.gradle.kts": "2a4283a642bccb9375f084bbeaae0301ae31b5fd25feb21d7d6050d0dd04bddf",
+  "gradle.properties": "07a643c45a59fb0647cafe6e2b928b6b68c2be6914bf1490dd4a429553f1374a",
+  "app/src/main/AndroidManifest.xml": "e45d11f0903ceae3d624a3c8fa40b9234a7b748125df749e988d45c41e1d34f6",
+  "app/src/main/res/xml/backup_rules.xml": "865cae97840e81b9950d70457a05c5c1125a68364b0a83f44cd3daa030bc7e96",
+  "app/src/main/res/xml/data_extraction_rules.xml": "cb029b35db0e976c087100424e16e14a6256b46962398887520e51508c3b5842",
+  "gradle/wrapper/gradle-wrapper.properties": "5f8448f8760a88f7dfa64fad849012828706c6ce8e11041bb0640faa1e230f0e",
+  "gradle/wrapper/gradle-wrapper.jar": "e996d452d2645e70c01c11143ca2d3742734a28da2bf61f25c82bdc288c9e637",
+  "gradlew": "63135287117a1e6d12c84580f1f49c61d1ba02218ecd28660605e97f976e7d65"
+}

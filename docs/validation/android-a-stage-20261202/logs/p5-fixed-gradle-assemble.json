@@ -1,0 +1,13 @@
+{
+  "label": "p5-fixed-gradle-assemble",
+  "command": [
+    "python3",
+    "/workspace/a-android-stage-20261202/assemble_apk.py"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T17:23:39.416289+00:00",
+  "finished_at": "2026-12-02T17:27:15.310974+00:00",
+  "duration_seconds": 215.895,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/p5-fixed-gradle-assemble.log"
+}

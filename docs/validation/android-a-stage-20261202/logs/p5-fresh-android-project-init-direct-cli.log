@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-android-stage-20261202/apk-source/node_modules/@tauri-apps/cli/tauri.js",
+    "android",
+    "init",
+    "--ci",
+    "--skip-targets-install",
+    "--config",
+    "src-tauri/tauri.android-a.conf.json"
+  ],
+  "cwd": "/workspace/a-android-stage-20261202/apk-source",
+  "explicit_environment": {
+    "JAVA_HOME": "/workspace/a-android-stage-20261202/tools/jdk-21.0.13.1/usr/lib/jvm/java-21-openjdk-amd64",
+    "ANDROID_HOME": "/workspace/a-android-stage-20261202/tools/android-sdk",
+    "ANDROID_NDK_HOME": "/workspace/a-android-stage-20261202/tools/android-ndk-r30",
+    "RUSTC": "/workspace/a-android-stage-20261202/tools/rust-1.96.1/bin/rustc",
+    "GRADLE_USER_HOME": "/workspace/a-android-stage-20261202/gradle-user-home"
+  }
+}
+        Info Using installed NDK: /workspace/a-android-stage-20261202/tools/android-ndk-r30
+Generating Android Studio project...
+        Info "/workspace/a-android-stage-20261202/apk-source/src-tauri" relative to "/workspace/a-android-stage-20261202/apk-source/src-tauri/gen/android/life_os" is "../../../"
+victory: Project generated successfully!
+    Make cool apps! 🌻 🐕 🎉

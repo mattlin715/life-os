@@ -1,0 +1,16 @@
+{
+  "label": "reuse-node-24-binary",
+  "command": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "cp",
+    "a-android-stage-20261202:/usr/local/bin/node",
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T15:48:07.574839+00:00",
+  "finished_at": "2026-12-02T15:48:08.337751+00:00",
+  "duration_seconds": 0.763,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/reuse-node-24-binary.log"
+}

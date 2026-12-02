@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.1",
+  "state_revision": 22,
+  "last_event_id": "a-f1-host-feasibility-20261128:0022",
+  "last_event_hash": "7cfdbd050d6d56332c2b70b707074f4a30b130ea0d44abc66343a35dc36b6c69",
+  "sprint_id": "a-f1-host-feasibility-20261128",
+  "mission_title": "A-F1｜離線合成 host 交易與限定 R1 可行性",
+  "status": "implementation",
+  "current_phase": "implementation",
+  "current_role": "senior_product_engineer",
+  "review_cycle": 0,
+  "max_review_cycles": 3,
+  "human_approval_required": false,
+  "blocking_reason": null,
+  "blocked_phase": null,
+  "resume_phase": null,
+  "active_decision_ids": [],
+  "decision_resolution": {
+    "status": "resolved",
+    "exact_founder_response": "我核定「Android A 階段草案 r1」，並納入 reviewer 本次提供的兩段 terminal 結案修正文句；以下流程登記、實作／環境、候選發布及條件式裝置操作授權，均以此修正版為準。P0 在既有信任模型內通過後，可依計畫續作；停止條件成立時僅停止受影響路徑，不自行擴張權限。",
+    "selected_option": "A: same mission Android stage",
+    "authorized_scope": "Android A r1 with both verbatim terminal corrections; P0-P6 subject to stop conditions; workflow registration, implementation/environment, candidate Git publication; device and APK upload only when concrete access/destination exists; no theory/completed/archive/ADR/merge/release",
+    "decided_at": "2026-12-02T15:32:43.820Z",
+    "evidence_reference": "/workspace/a-android-stage-20261202/AUTHORIZATION.md"
+  },
+  "last_completed_phase": "engineering_planning",
+  "next_action": null,
+  "base_branch": "develop",
+  "working_branch": "codex/r3-gov-01-governance-candidate",
+  "repository_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "working_tree_digest": "db42940e8f1538079388754144b54df8b0cf140332609e6ff35ea3be173c316d",
+  "artifacts": {
+    "current_mission": "ready",
+    "product_review": "approved",
+    "engineering_plan": "approved",
+    "engineering_report": "pending",
+    "theory_alignment_review": "pending",
+    "decision_required": "resolved",
+    "sprint_report": "pending"
+  },
+  "verification": {
+    "repository_verify": {
+      "status": "not_run",
+      "command": null,
+      "exit_code": null,
+      "completed_at": null,
+      "repository_head": null,
+      "working_tree_digest": null
+    },
+    "manual_ui": {
+      "status": "not_run",
+      "owner": "founder",
+      "completed_at": null,
+      "evidence_reference": null
+    }
+  },
+  "created_at": "2026-11-28T17:53:52.448Z",
+  "updated_at": "2026-12-02T15:32:44.746Z"
+}

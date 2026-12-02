@@ -1,0 +1,5 @@
+{
+  "code": "blocked_after_recovery_attempt:a_head_not_latest",
+  "recovery_attempted": true,
+  "sqlite_open_attempts": 2
+}

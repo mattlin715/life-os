@@ -1,0 +1,21 @@
+{
+  "label": "rust-android-target-download",
+  "command": [
+    "curl",
+    "--fail",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "180",
+    "--output",
+    "/workspace/a-android-stage-20261202/environment/rust-std-1.96.1-aarch64-linux-android.tar.xz",
+    "https://static.rust-lang.org/dist/2026-06-30/rust-std-1.96.1-aarch64-linux-android.tar.xz"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T15:41:09.026280+00:00",
+  "finished_at": "2026-12-02T15:41:09.645060+00:00",
+  "duration_seconds": 0.619,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/rust-android-target-download.log"
+}

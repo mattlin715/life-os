@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/a-android-stage-20261202/verify_staged.py", line 3, in <module>
+    r=Path('/workspace/a-android-publish-20261202');e=r/'docs/validation/android-a-stage-20261202';prefix=str(e.relative_to(r))+'/';products=json.loads((e/'SOURCE_HASHES.json').read_text());files=[p for p in subprocess.check_output(['git','diff','--cached','--name-only','-z'],cwd=r).decode().split('\0') if p];assert all(p in products or p.startswith(prefix) for p in files);assert len(files)==len(products)+sum(1 for p in e.rglob('*') if p.is_file())
+                                                                                                                                                                                                                                                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

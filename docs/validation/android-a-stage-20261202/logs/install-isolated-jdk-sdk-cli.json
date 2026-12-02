@@ -1,0 +1,13 @@
+{
+  "label": "install-isolated-jdk-sdk-cli",
+  "command": [
+    "python3",
+    "/workspace/a-android-stage-20261202/setup_sdk.py"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T15:59:46.954183+00:00",
+  "finished_at": "2026-12-02T16:00:05.423391+00:00",
+  "duration_seconds": 18.469,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/install-isolated-jdk-sdk-cli.log"
+}

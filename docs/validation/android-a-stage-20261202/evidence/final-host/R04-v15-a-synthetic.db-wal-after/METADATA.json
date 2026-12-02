@@ -1,0 +1,46 @@
+{
+  ".v15-a.lock": {
+    "dev": 27,
+    "gid": 1000,
+    "inode": 1899952,
+    "links": 1,
+    "mode": 33152,
+    "regular": true,
+    "size": 0,
+    "symlink": false,
+    "uid": 1000
+  },
+  "v15-a-fresh.receipt.json": {
+    "dev": 27,
+    "gid": 1000,
+    "inode": 1899954,
+    "links": 1,
+    "mode": 33152,
+    "regular": true,
+    "size": 522,
+    "symlink": false,
+    "uid": 1000
+  },
+  "v15-a-synthetic.db": {
+    "dev": 27,
+    "gid": 1000,
+    "inode": 1899953,
+    "links": 1,
+    "mode": 33152,
+    "regular": true,
+    "size": 430080,
+    "symlink": false,
+    "uid": 1000
+  },
+  "v15-a-synthetic.db-wal": {
+    "dev": 27,
+    "gid": 1000,
+    "inode": 1900002,
+    "links": 1,
+    "mode": 33206,
+    "regular": true,
+    "size": 19,
+    "symlink": false,
+    "uid": 1000
+  }
+}

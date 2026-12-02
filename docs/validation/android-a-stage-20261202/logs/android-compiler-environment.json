@@ -1,0 +1,18 @@
+{
+  "label": "android-compiler-environment",
+  "command": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "a-android-compile-20261202",
+    "sh",
+    "-c",
+    "cat /etc/os-release; id; rustc --version; cargo --version; node --version; /tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --version; cat /tools/android-ndk-r30/source.properties"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T15:45:54.430617+00:00",
+  "finished_at": "2026-12-02T15:45:55.054810+00:00",
+  "duration_seconds": 0.624,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/android-compiler-environment.log"
+}

@@ -1,0 +1,11 @@
+{
+  "observed_at_utc": "2026-12-02T17:37:13.551718+00:00",
+  "argv": [
+    "node",
+    "--version"
+  ],
+  "exit": 0,
+  "stdout": "v24.22.3\n",
+  "stderr": "",
+  "limitation": "Observation now, not retroactive execution-time evidence for the 14 official PATH-node operations"
+}

@@ -1,0 +1,21 @@
+{
+  "label": "android-repository-metadata",
+  "command": [
+    "curl",
+    "--fail",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "60",
+    "--output",
+    "/workspace/a-android-stage-20261202/environment/repository2-3.xml",
+    "https://dl.google.com/android/repository/repository2-3.xml"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T15:38:45.141815+00:00",
+  "finished_at": "2026-12-02T15:38:45.474974+00:00",
+  "duration_seconds": 0.333,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/android-repository-metadata.log"
+}

@@ -4,9 +4,181 @@ use super::*;
 use std::process::{Command, Stdio};
 use tempfile::TempDir;
 
+#[path = "a_f1_api_tests.rs"]
+mod application;
+
 const AT: &str = "2026-11-30T00:00:00.000Z";
 const LATER: &str = "2026-11-30T00:00:01.000Z";
 const NEXT: &str = "2026-11-30T00:00:02.000Z";
+
+// A separate process gets a fixture-owned native root, never the parent's
+// receipt/identities. Production must mint this capability from AppHandle.
+async fn p0_restart_entry(root: &Path) -> Result<Owner, AdmissionFailure> {
+    let p = reopen_controlled_profile(&ControlledSyntheticRoot::fixture_native_context(root)).map_err(|e| AdmissionFailure {
+        code: e.code,
+        sqlite_opens: 0,
+        recovery_attempted: false,
+    })?;
+    admit(&p, Recovery::TrustedR1).await
+}
+
+#[test]
+fn p0_native_package_binding_uses_os_data_dir_not_receipt_claim() {
+    assert!(native_identity_matches(APP, Path::new("/data/user/0/com.lifeos.review.v15.a")));
+    assert!(native_identity_matches(APP, Path::new("/data/user/10/com.lifeos.review.v15.a")));
+    assert!(!native_identity_matches(APP, Path::new("/data/user/0/com.lifeos.review.m2c")));
+    assert!(!native_identity_matches("com.lifeos.review.m2c", Path::new("/data/user/0/com.lifeos.review.v15.a")));
+}
+
+#[test]
+#[ignore = "P0 separate-process helper, not a standalone acceptance case"]
+fn p0_restart_child() {
+    assert!(std::env::var_os("AF1_CHILD_RECEIPT").is_none());
+    assert!(std::env::var_os("AF1_CHILD_IDENTITIES").is_none());
+    let root = PathBuf::from(std::env::var_os("P0_ROOT").unwrap());
+    let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let result = runtime.block_on(async {
+        match p0_restart_entry(&root).await {
+            Err(e) => json!({"ready":false,"code":e.code,"sqlite_opens":e.sqlite_opens,"recovery_attempted":e.recovery_attempted}),
+            Ok(o) => {
+                let pending = std::env::var("P0_PENDING").ok();
+                if let Some(op) = pending {
+                    assert_eq!(o.status(&op).await.unwrap().state, "unknown");
+                    o.resolve_pending(&op, NEXT).await.unwrap();
+                    assert_eq!(o.status(&op).await.unwrap().state, "not_applied");
+                }
+                let id = std::env::var("P0_UNDERSTANDING").unwrap();
+                let u = o.get(&id, None).await.unwrap();
+                json!({"ready":true,"body":u.body,"revision":u.revision,"refs":ax10_refs_json(&u.refs),"business":product_digest(&o).await})
+            }
+        }
+    });
+    println!("P0_RESULT {}", result);
+}
+
+fn p0_child(root: &Path, id: &str, pending: Option<&str>, label: &str) -> serde_json::Value {
+    let mut cmd = Command::new(std::env::current_exe().unwrap());
+    cmd.args(["--exact", "schema_v5_migration::a_f1_host::tests::p0_restart_child", "--ignored", "--nocapture"])
+        .env("P0_ROOT", root).env("P0_UNDERSTANDING", id)
+        .env_remove("AF1_CHILD_RECEIPT").env_remove("AF1_CHILD_IDENTITIES").env_remove("P0_PENDING");
+    if let Some(op) = pending { cmd.env("P0_PENDING", op); }
+    let output = cmd.output().unwrap();
+    if let Some(dir) = std::env::var_os("AF1_EVIDENCE_DIR") {
+        let d=PathBuf::from(dir);
+        fs::write(d.join(format!("{label}.child.stdout.log")), &output.stdout).unwrap();
+        fs::write(d.join(format!("{label}.child.stderr.log")), &output.stderr).unwrap();
+        fs::write(d.join(format!("{label}.child.command.txt")),format!("{cmd:?}\nexit={:?}\n",output.status.code())).unwrap();
+    }
+    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    let text=String::from_utf8(output.stdout).unwrap();
+    let result=serde_json::from_str(text.lines().find_map(|s| s.strip_prefix("P0_RESULT ")).unwrap()).unwrap();
+    println!("{label}: {result}");
+    result
+}
+
+#[tokio::test]
+async fn p0_new_process_clean_reopen_without_inherited_capability() {
+    let (_t, p, o) = fixture().await;
+    let m=moment(&o).await;
+    let saved=submit(&o,new_u(&m),LATER).await;
+    let u=o.get(saved.result_id.as_ref().unwrap(),None).await.unwrap();
+    let business=product_digest(&o).await;
+    drop(o);
+    let before=snapshot(&p,"P0-clean-before");
+    let result=p0_child(&p.root,&u.id,None,"P0-clean");
+    assert_eq!(result["ready"],true,"new process cannot reopen: {result}");
+    assert_eq!(result["body"],u.body);
+    assert_eq!(result["revision"],u.revision);
+    assert_eq!(result["business"],business);
+    assert_eq!(result["refs"],ax10_refs_json(&u.refs));
+    assert_eq!(before,snapshot(&p,"P0-clean-after"));
+}
+
+#[tokio::test]
+async fn p0_new_process_pending_reconciles_metadata_without_business_replay() {
+    let (_t,p,o)=fixture().await;
+    let m=moment(&o).await;
+    let u=submit(&o,new_u(&m),LATER).await;
+    let request=Request::Moment{content:"must never replay after restart".into()};
+    let h=o.begin(&request).await.unwrap();
+    assert!(o.submit(&h,request,NEXT,Fault::AfterP).await.is_err());
+    let op=o.operations().await.unwrap().into_iter().find(|r|r.view.state=="unknown").unwrap().view.op_id;
+    let business=product_digest(&o).await;
+    drop(o);
+    let result=p0_child(&p.root,u.result_id.as_ref().unwrap(),Some(&op),"P0-pending");
+    assert_eq!(result["ready"],true,"new process pending is not admitted: {result}");
+    assert_eq!(result["business"],business);
+}
+
+#[tokio::test]
+async fn p0_new_process_unknown_sidecar_refuses_without_open_or_write() {
+    let (_t,p,o)=fixture().await;
+    drop(o);
+    fs::write(p.root.join(format!("{DB}-wal")),b"unknown original fixture").unwrap();
+    let before=snapshot(&p,"P0-unknown-before");
+    let result=p0_child(&p.root,"unused",None,"P0-unknown");
+    assert_eq!(result["ready"],false);
+    assert_eq!(result["sqlite_opens"],0);
+    assert_eq!(result["recovery_attempted"],false);
+    assert_eq!(before,snapshot(&p,"P0-unknown-after"));
+}
+
+#[tokio::test]
+async fn p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite() {
+    for kind in ["receipt_app", "receipt_format", "receipt_profile", "receipt_oversize", "missing_lock", "mixed", "unknown_journal", "busy"] {
+        let (_t,p,o)=fixture().await;
+        if kind != "busy" { drop(o); }
+        match kind {
+            "receipt_app" | "receipt_format" | "receipt_profile" => {
+                let mut r=p.receipt.clone();
+                match kind {
+                    "receipt_app"=>r.application_id="com.lifeos.review.m2c".into(),
+                    "receipt_format"=>r.format="unrecognized".into(),
+                    _=>r.profile_id="not-an-A-profile".into(),
+                }
+                fs::write(p.root.join(RECEIPT),serde_json::to_vec(&r).unwrap()).unwrap();
+            }
+            "receipt_oversize"=>fs::write(p.root.join(RECEIPT),vec![b' ';16385]).unwrap(),
+            "missing_lock"=>fs::remove_file(p.root.join(LOCK)).unwrap(),
+            "mixed"=>fs::write(p.root.join(".v15-a-init.pending.db"),b"original mixed").unwrap(),
+            "unknown_journal"=>{
+                let path=p.root.join(format!("{DB}-journal"));
+                fs::write(&path,[0u8;28]).unwrap();
+                fs::set_permissions(path,fs::Permissions::from_mode(0o600)).unwrap();
+            }
+            _=>{}
+        }
+        let label=format!("P0-refuse-{kind}");
+        let before=snapshot(&p,&format!("{label}-before"));
+        let result=p0_child(&p.root,"unused",None,&label);
+        assert_eq!(result["ready"],false,"{kind}");
+        assert_eq!(result["sqlite_opens"],0,"{kind}");
+        assert_eq!(result["recovery_attempted"],false,"{kind}");
+        assert_eq!(before,snapshot(&p,&format!("{label}-after")),"{kind}");
+    }
+}
+
+#[tokio::test]
+async fn p0_new_process_real_journal_uses_limited_r1_or_preserves_unknown_original() {
+    let (_t,p,o)=fixture().await;
+    let m=moment(&o).await;
+    let u=submit(&o,new_u(&m),LATER).await;
+    let business=product_digest(&o).await;
+    drop(o);
+    crash(&p,"raw_hot","P0-real-journal-crash");
+    let before=snapshot(&p,"P0-real-journal-before");
+    let result=p0_child(&p.root,u.result_id.as_ref().unwrap(),None,"P0-real-journal");
+    if result["ready"]==true {
+        assert_eq!(result["business"],business);
+        assert!(!p.root.join(format!("{DB}-journal")).exists());
+        println!("P0 real journal: engine rollback and S3 verified on Linux, no replay");
+    } else {
+        assert_eq!(result["code"],"a_unknown_journal_preserved");
+        assert_eq!(result["sqlite_opens"],0);
+        assert_eq!(before,snapshot(&p,"P0-real-journal-unknown-preserved"));
+        println!("P0 real journal: recovery not_run; unknown original preserved");
+    }
+}
 
 fn ax10_record(label: &str, value: serde_json::Value) {
     println!("AX10 {label}: {value}");

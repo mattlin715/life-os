@@ -1,0 +1,31 @@
+{
+  "actions": [
+    {
+      "argv": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "stop",
+        "--time",
+        "3",
+        "a-android-stage-20261202"
+      ],
+      "exit": 0,
+      "stdout": "Flag --time has been deprecated, use --timeout instead\na-android-stage-20261202\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "stop",
+        "--time",
+        "3",
+        "a-android-compile-20261202"
+      ],
+      "exit": 0,
+      "stdout": "Flag --time has been deprecated, use --timeout instead\na-android-compile-20261202\n",
+      "stderr": ""
+    }
+  ],
+  "interpretation": "Service container cleanup exit/state does not change the captured native test command exits"
+}

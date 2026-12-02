@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit": 2,
+      "scope": "entire-staged",
+      "stdout_sha256": "23f5485800619b985e666e82f068ddc9734fc0a84ac11cd2dc940b3af6b4fccc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        "docs/dev/30_Android_A_Synthetic_Candidate.md",
+        "package.json",
+        "scripts/prepare-android-a-gradle.py",
+        "src-tauri/Cargo.toml",
+        "src-tauri/capabilities/v15-understanding-a.json",
+        "src-tauri/src/a_f1_api.rs",
+        "src-tauri/src/a_f1_api_tests.rs",
+        "src-tauri/src/a_f1_host.rs",
+        "src-tauri/src/a_f1_host_tests.rs",
+        "src-tauri/src/a_f1_transactions.rs",
+        "src-tauri/src/android_v15_a.rs",
+        "src-tauri/src/lib.rs",
+        "src-tauri/src/schema_v5_experience_write.rs",
+        "src-tauri/src/schema_v5_migration.rs",
+        "src-tauri/tauri.android-a.conf.json",
+        "src/android-v15-a/AndroidAApp.tsx",
+        "src/android-v15-a/android-a.css",
+        "src/android-v15-a/client.ts",
+        "src/android-v15-a/draft.test.ts",
+        "src/android-v15-a/draft.ts",
+        "src/android-v15-a/flow.test.ts",
+        "src/android-v15-a/flow.ts",
+        "src/android-v15-a/view.test.ts",
+        "src/android-v15-a/view.ts",
+        "src/main.tsx",
+        "src/vite-env.d.ts",
+        "tests/android-a/browser_native.py",
+        "vite.config.ts"
+      ],
+      "exit": 0,
+      "scope": "product-only",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "interpretation": "Full staged check flags verbatim raw logs/DOM/generated originals and patch context whitespace; product-only check0. Raw evidence is not normalized or removed for PASS. No canonical verifier changed."
+}

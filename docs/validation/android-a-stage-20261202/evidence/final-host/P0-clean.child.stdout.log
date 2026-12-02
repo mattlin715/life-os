@@ -1,0 +1,7 @@
+
+running 1 test
+P0_RESULT {"body":"本人自寫的合成理解","business":"49a15c82c82d3b683d73d72153e4d037cf80fb0c7d352bcb2bd7978b332f01cf","ready":true,"refs":[{"ordinal":1,"revision":"v5sr_d9a3433963b65e2877b42dea31e5338e233f67291923ee4f1c12d2c483139eb4","role":"start","source":"a-moment-6af888f432a096f31cc31e90e5d4aef6","state":"bound"}],"revision":"ur_56084dcadf724a6b7c96ee15ff653d53"}
+test schema_v5_migration::a_f1_host::tests::p0_restart_child ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 309 filtered out; finished in 0.04s
+

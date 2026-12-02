@@ -1,0 +1,5 @@
+{
+  "code": "blocked_after_recovery_attempt:a_contract_or_guard",
+  "recovery_attempted": true,
+  "sqlite_open_attempts": 2
+}

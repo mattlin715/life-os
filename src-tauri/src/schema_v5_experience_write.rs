@@ -1112,12 +1112,12 @@ pub(super) struct CoreTransaction<'a> {
 }
 
 impl<'a> CoreTransaction<'a> {
-    #[cfg(all(test, target_os = "linux"))]
+    #[cfg(any(all(test, target_os = "linux"), all(target_os = "android", feature = "android-v15-understanding-a")))]
     pub(super) fn from_verified_a(verified: super::a_f1_host::VerifiedCore<'a>) -> Self {
         Self { connection: verified.into_connection() }
     }
 
-    #[cfg(all(test, target_os = "linux"))]
+    #[cfg(any(all(test, target_os = "linux"), all(target_os = "android", feature = "android-v15-understanding-a")))]
     pub(super) fn connection_for_a(&mut self) -> &mut SqliteConnection {
         self.connection
     }

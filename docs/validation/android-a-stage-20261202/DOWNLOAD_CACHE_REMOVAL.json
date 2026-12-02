@@ -1,0 +1,44 @@
+[
+  {
+    "file": "/workspace/a-android-stage-20261202/environment/openjdk-21-jdk-headless_21.0.13.1+2-1~deb13u1.deb",
+    "bytes": 83190360,
+    "sha256": "25eb699c7897c0cd4c03460723c0e7d0b5a0faeb762628fce069bc452c1567d0",
+    "reason": "extracted tool retained; remove reproducible download cache for build space, no test/operation evidence removed"
+  },
+  {
+    "file": "/workspace/a-android-stage-20261202/environment/openjdk-21-jre-headless_21.0.13.1+2-1~deb13u1.deb",
+    "bytes": 41995564,
+    "sha256": "f4d7e580da7140d3d82c6a43602aed6111839c35b76ffe2dab4a09cfcbf8aa1c",
+    "reason": "extracted tool retained; remove reproducible download cache for build space, no test/operation evidence removed"
+  },
+  {
+    "file": "/workspace/a-android-stage-20261202/environment/build-tools_r36_linux.zip",
+    "bytes": 63737259,
+    "sha256": "5d9ac77fb6ff43d9da518a337b4fcf8f9097113df531d99ccefe80ef7ce8250b",
+    "reason": "extracted tool retained; remove reproducible download cache for build space, no test/operation evidence removed"
+  },
+  {
+    "file": "/workspace/a-android-stage-20261202/environment/rust-std-1.96.1-aarch64-linux-android.tar.xz",
+    "bytes": 26313932,
+    "sha256": "41a108d0f17033681e8f235ae468df8a940d9ef30706d546423999cf108b0d50",
+    "reason": "extracted tool retained; remove reproducible download cache for build space, no test/operation evidence removed"
+  },
+  {
+    "file": "/workspace/a-android-stage-20261202/environment/commandlinetools-linux-16111833_latest.zip",
+    "bytes": 181052239,
+    "sha256": "0877a1d048fe4a24efe2eff536ca4223f7adeb58648bb81909d33c446918cfa8",
+    "reason": "extracted tool retained; remove reproducible download cache for build space, no test/operation evidence removed"
+  },
+  {
+    "file": "/workspace/a-android-stage-20261202/environment/android-ndk-r30-linux.zip",
+    "bytes": 738633529,
+    "sha256": "753611f410d002cfcd3f3dc2ef49aad532089d3180b436c060a90bf0fcb64df2",
+    "reason": "extracted tool retained; remove reproducible download cache for build space, no test/operation evidence removed"
+  },
+  {
+    "file": "/workspace/a-android-stage-20261202/environment/platform-36_r02.zip",
+    "bytes": 65878410,
+    "sha256": "37607369a28c5b640b3a7998868d45898ebcb777565a0e85f9acf36f29631d2e",
+    "reason": "extracted tool retained; remove reproducible download cache for build space, no test/operation evidence removed"
+  }
+]

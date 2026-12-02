@@ -1,0 +1,48 @@
+import { invoke } from "@tauri-apps/api/core";
+
+export type SourceChoice = { action: "add"; source: string; revision: string; role: "start" | "later" } | { action: "keep"; ordinal: number };
+export type Request =
+  | { kind: "moment_create"; content: string }
+  | { kind: "moment_correct"; id: string; expected: string; content: string }
+  | { kind: "moment_delete"; id: string; expected: string }
+  | { kind: "u_create"; title: string | null; body: string; sources: SourceChoice[] }
+  | { kind: "u_revise"; id: string; expected: string; title: string | null; body: string; sources: SourceChoice[] }
+  | { kind: "u_delete"; id: string; expected: string }
+  | { kind: "moment_create_linked"; content: string; understanding: string; expected: string };
+export type Ref = { ordinal: number; role: "start" | "later"; state: "bound" | "removed"; source: string | null; revision: string | null };
+export type Understanding = { id: string; revision: string; seq: number; title: string | null; body: string; refs: Ref[] };
+export type Moment = { id: string; revision: string; content: string; created_at: string; updated_at: string; current_revision?: string; links?: { understanding: string; revision: string }[] };
+export type Receipt = { op_id: string; state: "in_progress" | "unknown" | "not_applied" | "committed_current" | "committed_not_current" | "committed_result_removed" | "committed_deleted" | "not_found"; result_id: string | null; revision: string | null };
+export type Operation = { view: Receipt; kind: Request["kind"]; prepared_at: string; settled_at: string | null };
+export type Impact = { revisions: number; source_references: number; followups: number; receipts: number; artifacts: number; historical_dependencies: number };
+export type Edit = { handle: string; impact: Impact | null };
+export interface AClient {
+  ready(): Promise<{ state: "ready"; synthetic_only: true }>;
+  moments(cursor?: string | null): Promise<{ items: Moment[]; cursor: string | null }>;
+  moment(id: string, revision?: string | null): Promise<Moment>;
+  understandings(cursor?: string | null): Promise<{ ids: string[]; cursor: string | null }>;
+  understanding(id: string, revision?: string | null): Promise<Understanding>;
+  byMoment(id: string): Promise<string[]>;
+  begin(request: Request): Promise<Edit>;
+  abandon(handle: string): Promise<void>;
+  submit(handle: string, request: Request): Promise<Receipt>;
+  status(op: string): Promise<Receipt>;
+  operations(): Promise<Operation[]>;
+  resolve(op: string): Promise<Receipt>;
+  acknowledge(op: string): Promise<{ closure: "closed" }>;
+}
+export const client: AClient = {
+  ready: () => invoke("v15_a_storage_status"),
+  moments: (cursor = null) => invoke("v15_a_moment_list", { limit: 10, cursor }),
+  moment: (id, revision = null) => invoke("v15_a_moment_get", { id, revision }),
+  understandings: (cursor = null) => invoke("v15_a_understanding_list", { limit: 10, cursor }),
+  understanding: (id, revision = null) => invoke("v15_a_understanding_get", { id, revision }),
+  byMoment: (id) => invoke("v15_a_understanding_by_moment", { id }),
+  begin: (request) => invoke("v15_a_begin_edit", { request }),
+  abandon: (handle) => invoke("v15_a_abandon_edit", { handle }),
+  submit: (handle, request) => invoke("v15_a_submit", { handle, request }),
+  status: (opId) => invoke("v15_a_operation_status", { opId }),
+  operations: () => invoke("v15_a_operation_list"),
+  resolve: (opId) => invoke("v15_a_resolve_pending", { opId, confirmed: true }),
+  acknowledge: (opId) => invoke("v15_a_acknowledge_operation", { opId, confirmed: true }),
+};

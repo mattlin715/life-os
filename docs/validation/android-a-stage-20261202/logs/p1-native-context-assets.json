@@ -1,0 +1,20 @@
+{
+  "label": "p1-native-context-assets",
+  "command": [
+    "env",
+    "PATH=/workspace/a-android-stage-20261202/tools/node-24.18.0/bin:/usr/local/bin:/usr/bin:/bin",
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/bin/pnpm.cjs",
+    "exec",
+    "vite",
+    "build",
+    "--mode",
+    "android-m0"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T15:48:08.387399+00:00",
+  "finished_at": "2026-12-02T15:48:10.813786+00:00",
+  "duration_seconds": 2.426,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/p1-native-context-assets.log"
+}

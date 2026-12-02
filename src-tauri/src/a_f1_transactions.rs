@@ -158,6 +158,20 @@ pub(super) enum Boundary {
 }
 
 async fn preview(c: &mut SqliteConnection, request: &Request) -> Result<String, MigrationError> {
+    Ok(preview_with_impact(c, request).await?.0)
+}
+
+#[derive(Clone, Debug, serde::Serialize)]
+pub(super) struct DeleteImpact {
+    pub(super) revisions: usize,
+    pub(super) source_references: usize,
+    pub(super) followups: usize,
+    pub(super) receipts: usize,
+    pub(super) artifacts: usize,
+    pub(super) historical_dependencies: usize,
+}
+
+async fn preview_with_impact(c: &mut SqliteConnection, request: &Request) -> Result<(String, Option<DeleteImpact>), MigrationError> {
     let mut values = Vec::new();
     match request {
         Request::Revise{expected,..}=>{
@@ -184,11 +198,20 @@ async fn preview(c: &mut SqliteConnection, request: &Request) -> Result<String, 
         _=>{}
     }
     // Only in RAM; never written to a receipt/log. Counts and identifiers bind the confirmed deletion scope.
-    Ok(sha256_hex(
+    let len = |index: usize| -> Result<usize, MigrationError> {
+        serde_json::from_str::<Vec<serde_json::Value>>(&values[index])
+            .map(|v| v.len()).map_err(|_| fail("a_preview_encode"))
+    };
+    let impact = match request {
+        Request::DeleteMoment { .. } => Some(DeleteImpact { revisions: 0, source_references: len(0)?, followups: len(1)?, receipts: len(2)?, artifacts: len(3)?, historical_dependencies: len(4)? }),
+        Request::DeleteUnderstanding { .. } => Some(DeleteImpact { revisions: len(0)?, source_references: len(1)?, followups: len(2)?, receipts: len(3)?, artifacts: 0, historical_dependencies: 0 }),
+        _ => None,
+    };
+    Ok((sha256_hex(
         serde_json::to_string(&values)
             .map_err(|_| fail("a_preview_encode"))?
             .as_bytes(),
-    ))
+    ), impact))
 }
 impl Owner {
     fn check_clean(&self) -> Result<(), MigrationError> {
@@ -222,9 +245,12 @@ impl Owner {
         Ok(c)
     }
     pub(super) async fn begin(&self, request: &Request) -> Result<Handle, MigrationError> {
+        self.begin_with_impact(request).await.map(|v| v.0)
+    }
+    pub(super) async fn begin_with_impact(&self, request: &Request) -> Result<(Handle, Option<DeleteImpact>), MigrationError> {
         let mut c = self.read_connection().await?;
         check_target(&mut c, request).await?;
-        let preview = preview(&mut c, request).await?;
+        let (preview, impact) = preview_with_impact(&mut c, request).await?;
         c.close().await.map_err(sql_fail)?;
         let nonce = random_id("")?;
         self.state.lock().await.entries.insert(
@@ -235,10 +261,10 @@ impl Owner {
                 flight: None,
             },
         );
-        Ok(Handle {
+        Ok((Handle {
             generation: self.generation.clone(),
             nonce,
-        })
+        }, impact))
     }
     pub(super) async fn abandon(&self, handle: &Handle) -> Result<(), MigrationError> {
         if handle.generation != self.generation {

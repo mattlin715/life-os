@@ -1,0 +1,20 @@
+{
+  "label": "p3-focused-tests-final",
+  "command": [
+    "env",
+    "PATH=/workspace/a-android-stage-20261202/tools/node-24.18.0/bin:/usr/local/bin:/usr/bin:/bin",
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/bin/pnpm.cjs",
+    "exec",
+    "vitest",
+    "run",
+    "src/android-v15-a/flow.test.ts",
+    "src/android-v15-a/draft.test.ts"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T16:16:20.165521+00:00",
+  "finished_at": "2026-12-02T16:16:22.444805+00:00",
+  "duration_seconds": 2.279,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/p3-focused-tests-final.log"
+}

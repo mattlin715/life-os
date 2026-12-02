@@ -1,0 +1,102 @@
+{
+  "base_candidate": "82e8b46765042856818f84db20437b0c6af8460d",
+  "official_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "official_phase": "implementation",
+  "official_sequence": 23,
+  "counts": {
+    "a_host_suite": {
+      "passed": 41,
+      "ignored_helpers": 3,
+      "exit": 0
+    },
+    "additional_new_cfg_test_ack_busy": {
+      "passed": 1,
+      "exit": 0
+    },
+    "unique_a_host_cases": 42,
+    "native_m2a_m2b_callers": {
+      "passed": 12,
+      "exit": 0
+    },
+    "frontend": {
+      "passed": 23,
+      "exit": 0
+    },
+    "linux_browser_real_api_fixture_cases": {
+      "passed": 13,
+      "native_fixture_exit": 0,
+      "command_exit": 0
+    }
+  },
+  "builds": {
+    "arm64_native": 0,
+    "a_web_tsc_vite": 0,
+    "initial_gradle_tools35": 0,
+    "final_gradle_app_library_tools36": 0
+  },
+  "negative_feature_mixture": {
+    "actual_exit": 101,
+    "expected_compile_guard": true
+  },
+  "apk_inspection": {
+    "four_sdk_tool_actual_exits": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "initial_aggregate_exit": 1,
+    "correction_from_saved_raw_exit": 0,
+    "reason": "minSdkVersion field parse error; raw XML and badging both24"
+  },
+  "deduplication": "P0/P2/P4 partial runs repeat cases in 41-case suite; do not sum them. Native child helpers are not additional independent acceptance cases. 13 browser cases are Linux fixture scenarios, not Android tests. Gradle tasks are not tests.",
+  "not_run": [
+    "Windows canonical",
+    "official repository_verify",
+    "official manual_ui",
+    "Android device and WebView IPC",
+    "Android P0 paths/UID/SELinux/VFS and journal",
+    "Android background/back/Activity/process-death journey",
+    "cross-platform power-loss durability",
+    "legacy unknown-journal recovery"
+  ],
+  "not_implemented": [
+    "A-specific question adapter",
+    "production/real data/import/migration/backup/restore"
+  ],
+  "apk": {
+    "apk_path": "/workspace/a-android-stage-20261202/apk-source/src-tauri/gen/android/app/build/outputs/apk/debug/app-debug.apk",
+    "apk_size_bytes": 175767862,
+    "apk_sha256": "caa69fa3b1a7029e2da0392ff9a68b4805c277fbde4f432a34c7cd5be43fc440",
+    "library_sha256": "bfa32a99ca53b5cf207f0b6ddfd5488082c46405346fc7e62746f53f49beee58",
+    "library_entries": [
+      "lib/arm64-v8a/liblife_os_lib.so"
+    ],
+    "manifest_permissions": [
+      "com.lifeos.review.v15.a.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "assertions": {
+      "all_inspection_commands_exit0": true,
+      "actual_apk_id": true,
+      "actual_min24": true,
+      "actual_target36": true,
+      "actual_no_network_permission": true,
+      "actual_no_file_provider": true,
+      "only_arm64_library": true,
+      "exact_built_native_bytes": true,
+      "merged_backup_disabled": true,
+      "merged_cleartext_disabled": true
+    },
+    "commands": "see raw APK_INSPECTION_CORRECTED.json",
+    "status": "passed",
+    "device_runtime": "not_run",
+    "upload": "not performed; destination not supplied",
+    "correction": {
+      "original_sha256": "b445fb362167f6cbdea0cf7a9a05ee5432db938aba51d383b64a56f549b15cf4",
+      "reason": "aapt2 emits minSdkVersion rather than sdkVersion; original aggregate inspection exit1 was parser error. Both saved badging and xmltree prove24. SDK commands were all exit0. No rebuild or inspection rerun.",
+      "performed_from_saved_raw_only": true
+    }
+  },
+  "no_apk_upload": true,
+  "workflow_after23_unchanged": true
+}

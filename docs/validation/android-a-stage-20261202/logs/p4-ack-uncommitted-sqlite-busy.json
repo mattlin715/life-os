@@ -1,0 +1,32 @@
+{
+  "label": "p4-ack-uncommitted-sqlite-busy",
+  "command": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "--env",
+    "AF1_EVIDENCE_DIR=/evidence/ack-busy",
+    "--workdir",
+    "/source",
+    "--user",
+    "1000:1000",
+    "a-android-stage-20261202",
+    "cargo",
+    "test",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "--lib",
+    "schema_v5_migration::a_f1_host::tests::application::p4_terminal_receipt_delete_not_committed",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T17:32:21.181405+00:00",
+  "finished_at": "2026-12-02T17:32:36.180967+00:00",
+  "duration_seconds": 15.0,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/p4-ack-uncommitted-sqlite-busy.log"
+}

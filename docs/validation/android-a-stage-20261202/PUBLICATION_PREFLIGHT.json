@@ -1,0 +1,30 @@
+{
+  "observed_at_utc": "2026-12-02T17:47:32.746051+00:00",
+  "base": "82e8b46765042856818f84db20437b0c6af8460d",
+  "branch": "codex/a-android-synthetic-candidate",
+  "remote": {
+    "argv": [
+      "git",
+      "ls-remote",
+      "--heads",
+      "origin",
+      "codex/a-android-synthetic-candidate"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "product_files": 28,
+  "product_bytes_match_official": true,
+  "publication_root_control_plane_matches_base": true,
+  "official_status": "implementation",
+  "official_sequence": 23,
+  "original_official_index_preserved": true,
+  "no_apk_or_keystore_in_evidence": true,
+  "publication_actions_remaining": [
+    "git add evidence",
+    "git commit",
+    "git push -u origin HEAD:refs/heads/codex/a-android-synthetic-candidate"
+  ],
+  "note": "Actual commit/push result is returned after publication; not fabricated inside its own commit."
+}

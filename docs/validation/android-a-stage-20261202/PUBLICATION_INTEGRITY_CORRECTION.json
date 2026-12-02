@@ -1,0 +1,21 @@
+{
+  "initial_check_actual_exit": 1,
+  "initial_raw": "tool transcript only; not saved as a file",
+  "reproduction": {
+    "argv": [
+      "python3",
+      "/workspace/a-android-stage-20261202/verify_staged.py"
+    ],
+    "exit": 1,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "d2c0c55fb1d37266d8898f992f3b743a1401d1cf1802a148c7c372c694432817",
+    "label": "read-only reproduction before any correction, not a substitute original"
+  },
+  "cause": "Generated .gitignore ignored exactly three necessary raw Gradle files; manifested 2195 actual files but staged2192",
+  "correction": "force-add only the three exact authorized evidence paths; keep count/blob verification unchanged",
+  "missing_files": [
+    "android-project-final/app/proguard-tauri.pro",
+    "android-project-final/app/tauri.build.gradle.kts",
+    "android-project-final/tauri.settings.gradle"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "code": "blocked_after_recovery_attempt:schema_v5_reconciliation_failed:foreign_keys",
+  "recovery_attempted": true,
+  "sqlite_open_attempts": 2
+}

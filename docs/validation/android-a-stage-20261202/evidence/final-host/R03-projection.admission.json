@@ -1,0 +1,5 @@
+{
+  "code": "blocked_after_recovery_attempt:experience_write_source_projection_mismatch",
+  "recovery_attempted": true,
+  "sqlite_open_attempts": 2
+}

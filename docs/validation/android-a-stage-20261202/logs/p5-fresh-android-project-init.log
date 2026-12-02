@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/bin/pnpm.cjs",
+    "exec",
+    "tauri",
+    "android",
+    "init",
+    "--ci",
+    "--skip-targets-install",
+    "--config",
+    "src-tauri/tauri.android-a.conf.json"
+  ],
+  "cwd": "/workspace/a-android-stage-20261202/apk-source",
+  "explicit_environment": {
+    "JAVA_HOME": "/workspace/a-android-stage-20261202/tools/jdk-21.0.13.1/usr/lib/jvm/java-21-openjdk-amd64",
+    "ANDROID_HOME": "/workspace/a-android-stage-20261202/tools/android-sdk",
+    "ANDROID_NDK_HOME": "/workspace/a-android-stage-20261202/tools/android-ndk-r30",
+    "RUSTC": "/workspace/a-android-stage-20261202/tools/rust-1.96.1/bin/rustc",
+    "GRADLE_USER_HOME": "/workspace/a-android-stage-20261202/gradle-user-home"
+  }
+}
+[ENOENT] Command failed with ENOENT: pnpm install
+spawnSync pnpm ENOENT
+
+pnpm: Command failed with ENOENT: pnpm install
+spawnSync pnpm ENOENT
+    at getFinalError (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:36339:14)
+    at makeError (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:38646:21)
+    at getSyncResult (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:40490:10)
+    at spawnSubprocessSync (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:40450:14)
+    at execaCoreSync (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:40380:23)
+    at callBoundExeca (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:42908:23)
+    at boundExeca (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:42885:49)
+    at sync (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:43040:14)
+    at runPnpmCli (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:247665:5)
+    at runDepsStatusCheck (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:249406:7)

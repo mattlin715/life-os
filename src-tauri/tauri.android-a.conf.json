@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Life OS Android A Synthetic Review",
+  "identifier": "com.lifeos.review.v15.a",
+  "build": {
+    "devUrl": null,
+    "frontendDist": "../dist",
+    "beforeBuildCommand": "pnpm run build:android:a:web"
+  },
+  "app": {
+    "security": {
+      "capabilities": [
+        "v15-understanding-a"
+      ]
+    },
+    "windows": [
+      {
+        "label": "main",
+        "title": "Life OS"
+      }
+    ]
+  },
+  "bundle": {
+    "icon": [
+      "icons/icon.png"
+    ]
+  }
+}

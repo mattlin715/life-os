@@ -1,0 +1,13 @@
+{
+  "label": "install-sdk-pinned-packages",
+  "command": [
+    "python3",
+    "/workspace/a-android-stage-20261202/install_sdk_packages.py"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T16:05:01.258017+00:00",
+  "finished_at": "2026-12-02T16:05:17.252738+00:00",
+  "duration_seconds": 15.995,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/install-sdk-pinned-packages.log"
+}

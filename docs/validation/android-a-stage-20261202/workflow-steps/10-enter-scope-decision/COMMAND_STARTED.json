@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "node",
+    "scripts/ai-workflow.mjs",
+    "transition",
+    "--to",
+    "human_decision_required",
+    "--resume-phase",
+    "product_review",
+    "--decision-ids",
+    "A-ANDROID-SCOPE-20261202",
+    "--reason",
+    "Founder authorized same-mission Android scope amendment; retain accepted Linux milestone and completion gates",
+    "--expected-sequence",
+    "10"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "env_override": {
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "started_at_utc": "2026-12-02T15:32:42.966052+00:00",
+  "before_sequence": 10
+}

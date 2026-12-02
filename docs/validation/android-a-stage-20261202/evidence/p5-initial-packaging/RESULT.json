@@ -1,0 +1,11 @@
+{
+  "exit": 0,
+  "apk_sha256": "caa69fa3b1a7029e2da0392ff9a68b4805c277fbde4f432a34c7cd5be43fc440",
+  "local_apk": "/workspace/a-android-stage-20261202/local-apks/app-debug-initial-agp-tools35.apk",
+  "reason_for_new_assembly": "AGP default selected build-tools35; app+library now explicitly pinned to planned36 and automatic SDK downloads disabled",
+  "automatically_installed_auxiliary_packages": [
+    "build-tools;35.0.0",
+    "platform-tools;37.0.3"
+  ],
+  "device_operations": false
+}

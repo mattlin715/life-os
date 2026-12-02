@@ -1,0 +1,2 @@
+env -u AF1_CHILD_IDENTITIES -u AF1_CHILD_RECEIPT P0_PENDING="ua_544aff89f91d17afd7bb11a5a0697cda" P0_ROOT="/tmp/.tmpS2dEIh" P0_UNDERSTANDING="u_02c43c773421536ec88c339adc4882bb" "/cache/target/debug/deps/life_os_lib-fe67727a8aa526a7" "--exact" "schema_v5_migration::a_f1_host::tests::p0_restart_child" "--ignored" "--nocapture"
+exit=Some(0)

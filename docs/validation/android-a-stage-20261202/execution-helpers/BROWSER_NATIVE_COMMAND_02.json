@@ -1,0 +1,15 @@
+[
+  "python3",
+  "/workspace/a-f1-native-baseline-20261129/docker.py",
+  "exec",
+  "-i",
+  "--env",
+  "AF1_EVIDENCE_DIR=/evidence/browser-native-02",
+  "a-android-stage-20261202",
+  "/cache/target/debug/deps/life_os_lib-fe67727a8aa526a7",
+  "--exact",
+  "schema_v5_migration::a_f1_host::tests::application::p3_browser_native_fixture",
+  "--ignored",
+  "--nocapture",
+  "--test-threads=1"
+]

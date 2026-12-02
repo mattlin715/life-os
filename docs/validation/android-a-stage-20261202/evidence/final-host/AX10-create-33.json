@@ -1,0 +1,25 @@
+{
+  "begin_accepted": true,
+  "bound_count": 33,
+  "business_after": "07652fac7bbc11ca8b407393deb7a3a1a271bba1fa3c904cd8249db93a8ba234",
+  "business_before": "07652fac7bbc11ca8b407393deb7a3a1a271bba1fa3c904cd8249db93a8ba234",
+  "business_unchanged": true,
+  "error": "a_source_count",
+  "expected_revision": null,
+  "input_count": 33,
+  "new_receipt": {
+    "metadata": {
+      "kind": "u_create",
+      "prepared_at": "2026-11-30T00:00:02.000Z",
+      "result_id": null,
+      "revision": null,
+      "settled_at": "2026-11-30T00:00:02.000Z",
+      "state": "not_applied"
+    },
+    "op_id": "ua_5b6209d9a93f9a6d08f20b3aafda5766"
+  },
+  "old_receipts_unchanged": true,
+  "raw_change_is_expected_metadata_not_business_effect": true,
+  "raw_db_bytes_changed": true,
+  "removed_count": 0
+}

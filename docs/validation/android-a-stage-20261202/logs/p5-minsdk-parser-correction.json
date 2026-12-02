@@ -1,0 +1,13 @@
+{
+  "label": "p5-minsdk-parser-correction",
+  "command": [
+    "python3",
+    "/workspace/a-android-stage-20261202/correct_apk_inspection.py"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T17:30:22.088845+00:00",
+  "finished_at": "2026-12-02T17:30:22.125820+00:00",
+  "duration_seconds": 0.037,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/p5-minsdk-parser-correction.log"
+}

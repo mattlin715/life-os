@@ -1,0 +1,32 @@
+{
+  "apk_path": "/workspace/a-android-stage-20261202/apk-source/src-tauri/gen/android/app/build/outputs/apk/debug/app-debug.apk",
+  "apk_size_bytes": 175767862,
+  "apk_sha256": "caa69fa3b1a7029e2da0392ff9a68b4805c277fbde4f432a34c7cd5be43fc440",
+  "library_sha256": "bfa32a99ca53b5cf207f0b6ddfd5488082c46405346fc7e62746f53f49beee58",
+  "library_entries": [
+    "lib/arm64-v8a/liblife_os_lib.so"
+  ],
+  "manifest_permissions": [
+    "com.lifeos.review.v15.a.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "assertions": {
+    "all_inspection_commands_exit0": true,
+    "actual_apk_id": true,
+    "actual_min24": false,
+    "actual_target36": true,
+    "actual_no_network_permission": true,
+    "actual_no_file_provider": true,
+    "only_arm64_library": true,
+    "exact_built_native_bytes": true,
+    "merged_backup_disabled": true,
+    "merged_cleartext_disabled": true
+  },
+  "status": "failed",
+  "device_runtime": "not_run",
+  "upload": "not performed; destination not supplied"
+}
+Traceback (most recent call last):
+  File "/workspace/a-android-stage-20261202/inspect_apk.py", line 10, in <module>
+    result={'apk_path':str(apk),'apk_size_bytes':apk.stat().st_size,'apk_sha256':h(apk),'library_sha256':so_hash,'library_entries':libs,'manifest_permissions':permissions,'assertions':assertions,'commands':rows,'status':'passed' if all(assertions.values()) else 'failed','device_runtime':'not_run','upload':'not performed; destination not supplied'};(b/'evidence/APK_INSPECTION.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='commands'},indent=2));assert all(assertions.values())
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

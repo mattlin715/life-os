@@ -1,0 +1,21 @@
+{
+  "label": "download-openjdk-21-jdk-headless",
+  "command": [
+    "curl",
+    "--fail",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "180",
+    "--output",
+    "/workspace/a-android-stage-20261202/environment/openjdk-21-jdk-headless_21.0.13.1+2-1~deb13u1.deb",
+    "https://deb.debian.org/debian-security/pool/updates/main/o/openjdk-21/openjdk-21-jdk-headless_21.0.13.1+2-1~deb13u1_amd64.deb"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T15:49:39.674933+00:00",
+  "finished_at": "2026-12-02T15:49:41.249765+00:00",
+  "duration_seconds": 1.575,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/download-openjdk-21-jdk-headless.log"
+}

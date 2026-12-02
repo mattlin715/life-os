@@ -1,0 +1,32 @@
+{
+  "label": "p2-native-api",
+  "command": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "--env",
+    "AF1_EVIDENCE_DIR=/evidence/p2-api",
+    "--workdir",
+    "/source",
+    "--user",
+    "1000:1000",
+    "a-android-stage-20261202",
+    "cargo",
+    "test",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "--lib",
+    "schema_v5_migration::a_f1_host::tests::application",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T15:58:18.224145+00:00",
+  "finished_at": "2026-12-02T15:58:45.329468+00:00",
+  "duration_seconds": 27.105,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/p2-native-api.log"
+}

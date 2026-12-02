@@ -1,0 +1,8 @@
+{
+  "current_vs_build_manifest_differences": [
+    "src-tauri/src/a_f1_api_tests.rs"
+  ],
+  "interpretation": "Only cfg(test) API test added after APK build; Rust Android dep-info explicitly excludes both host test modules. All production Rust/frontend/config/DDL/lock bytes in build manifest still equal final source. New prepare script/doc are packaging instructions, not native library inputs.",
+  "android_native_dep_info_sha256": "eab000c1d01d2d4f5998704e11c0ddee81ef9d6c16abbe5b796c792811ba6fc8",
+  "all_production_input_bytes_unchanged": true
+}

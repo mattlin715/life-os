@@ -1,0 +1,13 @@
+{
+  "label": "p5-gradle-pinned-version",
+  "command": [
+    "python3",
+    "/workspace/a-android-stage-20261202/gradle_version.py"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T16:49:11.248362+00:00",
+  "finished_at": "2026-12-02T16:49:16.894323+00:00",
+  "duration_seconds": 5.646,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/p5-gradle-pinned-version.log"
+}

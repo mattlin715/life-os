@@ -1,0 +1,1887 @@
+diff --git a/docs/dev/30_Android_A_Synthetic_Candidate.md b/docs/dev/30_Android_A_Synthetic_Candidate.md
+new file mode 100644
+index 0000000..f2a444c
+--- /dev/null
++++ b/docs/dev/30_Android_A_Synthetic_Candidate.md
+@@ -0,0 +1,124 @@
++# Android A synthetic candidate
++
++Status: engineering candidate; Android device acceptance pending.
++
++This independent, offline application uses `com.lifeos.review.v15.a`, feature
++`android-v15-understanding-a`, capability `v15-understanding-a`, schema 15001.
++It is for fictional content only. It supplies no provider, credentials, import,
++backup/restore, migration, durable drafts, or A-specific question adapter.
++The accepted Linux milestone remains independent; Android compilation and Linux
++browser evidence do not replace Windows canonical or device verification.
++
++## User journey
++
++Save a moment, write an understanding against its exact revision, revise that
++understanding, then add a later moment linked atomically to the chosen understanding
++revision. Reopen lists and exact historical sources. Correcting a source never
++silently changes an existing understanding's reference. A blank title remains NULL;
++its display uses the current body prefix. Removed sources retain their ordinal and
++role, count toward the 1–32 limit, and cannot reveal deleted source content.
++
++Delete begins with a native snapshot-bound impact preview. Confirmation must still
++match its CAS and preview. Deleting a source removes system pointers while retaining
++user-written understanding text. Deleting an understanding removes all its revisions
++and links while retaining moments. Receipt result identifiers are scrubbed under the
++existing contract. No undo is offered.
++
++The separate “確認保存結果” page queries native receipts, never replays a mutation.
++At 64 unsettled receipts, new work is blocked until a known terminal receipt is
++explicitly closed. Unknown/pending work is not acknowledged as terminal.
++
++**terminal 結案：**僅對已核對的 terminal receipt，經使用者明確確認後結案。結案後查詢可為 not_found；不得以該 op_id 重送原 mutation，但不禁止使用新 handle 發起合法的新操作。
++
++**結案失敗／回覆遺失：**區分結案刪除尚未提交、已提交但回覆遺失，以及結果不明。確證未提交時保留 receipt；已提交時允許查得 not_found，但不能據此推定原業務未保存、重建 receipt 或重送業務。結果不明時顯示「結案待確認」並依契約查回，不先宣稱結案成功。產品保存結果與 receipt 結案結果分開呈現。
++
++## Native admission and execution
++
++`a_f1_host.rs` accepts a private capability created from the native Tauri AppHandle.
++It checks both the configured identity and the OS data-directory package name,
++then uses its fixed private `v15-a` child. The renderer cannot provide a path.
++An empty controlled root may initialize; existing content must pass bounded receipt,
++header, file/identity, sidecar and lock checks before SQLite opens. Restart reconstructs
++per-process identities under the existing controlled-root/cooperative-writer trust
++model; a copyable receipt is not authenticated provenance. No new marker/second DB
++is introduced. Root/same-UID noncooperating replacement remains outside that model.
++Android-specific paths, permissions, SELinux, VFS and process death require device
++proof and fail closed when unsupported.
++
++The original full S3 verification, Tx P, single Tx E, exact effect readback, F1–F3,
++CAS, receipt cap, and limited R1 remain in use. DDL and accepted v5 gates are unchanged.
++`a_f1_api.rs` is the fixed typed adapter. Android registers only 13 `v15_a_*`
++commands, validates the main window and application identity, and keeps native clock,
++randomness, handles and cursors in native code. `op_id` is query/closure-only.
++The A renderer capability grants no generic core/path/filesystem/sql permission.
++Custom handlers are also guarded in Rust. No test fixture transport is shipped.
++
++Existing SQLx verification futures are run locally by an owned Tauri blocking
++worker. Dropping the IPC waiter does not cancel the native job or release its owner
++lock. There is no unsafe Send assertion, replay queue, new executor, or UI-thread
++blocking. The admission result is latched for the process; failed opening is not
++repeated automatically. RAM drafts, handle and cursor tokens disappear on restart.
++
++## Build inputs and isolated packaging
++
++Use Rust/Cargo 1.96.1 with `aarch64-linux-android`, Node 24.18.0, pnpm 11.10.0,
++full JDK 21, SDK 36, build-tools 36.0.0, NDK 30.0.16248370, Gradle 8.14.3,
++AGP 8.11.0 and Kotlin Android plugin 1.9.25. The wrapper's embedded Kotlin version
++is not the Android plugin version. Preserve both lockfiles and the tracked Android
++M2C/Pilot project. Do not update dependencies or skip metadata checks for a PASS.
++
++Use a fresh disposable source mirror without `.git` or `.ai` and with exact source
++hashes. Build the A web entry (`pnpm run build:android:a:web`), then invoke the locked
++Tauri CLI directly via Node for `android init --ci --skip-targets-install --config
++src-tauri/tauri.android-a.conf.json`. Generate the A namespace, not the old package.
++Run `python3 scripts/prepare-android-a-gradle.py --project <fresh-external-project>
++--preserve-original <new-external-originals>` from the source checkout. It preserves
++the initial scaffold and pins both app and library build-tools to 36.0.0, disables
++implicit SDK downloads, and keeps the repository's existing build foundation,
++ARM64-only, no cleartext, no network or
++FileProvider entry, backup/transfer disabled. Retain the existing backup exclusion
++resources. Resolve the final merged manifest rather than assuming scaffold content
++proves the APK's permissions.
++
++Build Rust explicitly with the A config in `TAURI_CONFIG`, the generated A project
++in `TAURI_ANDROID_PROJECT_PATH`, correct A `WRY_ANDROID_PACKAGE`, library
++`life_os_lib`, Kotlin output directory, NDK API-24 clang/linker, and pinned Cargo:
++
++```
++cargo build --locked --jobs 2 --manifest-path src-tauri/Cargo.toml \
++  --target aarch64-linux-android --no-default-features \
++  --features android-v15-understanding-a --lib
++```
++
++Only after success, copy that exact hash-verified `.so` into the isolated project's
++`app/src/main/jniLibs/arm64-v8a/`. The Rust build generates Tauri's Gradle glue.
++Ordinary `./gradlew :app:assembleDebug --no-daemon --max-workers=2` then packages it;
++removing the unused scaffold Rust Gradle plugin does not replace the mandatory
++Rust build. Inspect actual package/JNI identity, native-library hashes, permissions,
++backup rules, embedded A assets, signing certificate and ARM64 alignment. Preserve
++all actual failures. If pinned native/Gradle dependencies are incompatible, stop
++packaging rather than upgrading the foundation or weakening checks.
++
++A local debug/review signing key is never source or delivery evidence. An APK may
++remain local until a concrete upload destination is authorized. Device validation
++requires a specifically available authorized ARM64 device, installation/control,
++screen and log access, and synthetic-only test isolation. Do not probe for devices
++or imply those permissions exist merely because a local build is possible.
++
++## Validation boundaries
++
++Targeted A host tests include P0 fresh-process entry, sidecar/identity zero-open
++rejection, actual limited-R1 journal handling, the original A-X/W/R/F1–F3 cases,
++and native API and owned-worker cancellation tests. Frontend flow/draft/view tests
++cover result/closure separation, lost ACK, no replay, limits, roles and fallback.
++The optional `tests/android-a/browser_native.py` uses sandboxed Linux Chromium and
++an explicitly injected test-only loopback bridge to a fresh real Rust/SQLite
++fixture. It is not Tauri IPC or Android execution. Each attempt retains its own
++raw logs, DOM and screenshots; native admission/restart has separate process tests.
++
++Android Activity/background/back integration, real process death/force-stop,
++normal APK reopening, private-root/SELinux/VFS behavior, Android WebView IPC,
++accessibility/font scaling and device layouts remain not_run until observed on a
++specified device. Windows canonical remains independently not_run. Neither result
++can be inferred from the Linux or ARM64 build. See the candidate evidence index
++for actual commands, exits, counts, raw failures and per-stage limits.
+diff --git a/package.json b/package.json
+index 94fb089..1109a2f 100644
+--- a/package.json
++++ b/package.json
+@@ -50,7 +50,8 @@
+     "dev:android:m2c:web": "vite --mode android-m2c",
+     "android:m2c:build": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/android-m2c.ps1 -Action Build",
+     "android:m2c:inspect": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/android-m2c.ps1 -Action Inspect",
+-    "android:m2c:native": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/android-m2c-native-review.ps1"
++    "android:m2c:native": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/android-m2c-native-review.ps1",
++    "build:android:a:web": "tsc && vite build --mode android-v15-understanding-a"
+   },
+   "dependencies": {
+     "@tauri-apps/api": "^2.0.0",
+diff --git a/scripts/prepare-android-a-gradle.py b/scripts/prepare-android-a-gradle.py
+new file mode 100644
+index 0000000..597401d
+--- /dev/null
++++ b/scripts/prepare-android-a-gradle.py
+@@ -0,0 +1,70 @@
++#!/usr/bin/env python3
++"""Harden a fresh Tauri-generated A-only project outside the source checkout.
++
++Does not build, install tools, touch workflow, or choose a device. Run after the
++locked Tauri CLI's android init and before the explicit ARM64 Cargo build.
++"""
++from pathlib import Path
++import argparse
++import hashlib
++import json
++import re
++import shutil
++
++APP = 'com.lifeos.review.v15.a'
++ROOT = Path(__file__).resolve().parents[1]
++p = argparse.ArgumentParser(description=__doc__)
++p.add_argument('--project', type=Path, required=True)
++p.add_argument('--preserve-original', type=Path, required=True)
++a = p.parse_args()
++project, backup = a.project.resolve(), a.preserve_original.resolve()
++if project.is_relative_to(ROOT) or backup.is_relative_to(ROOT) or backup.is_relative_to(project) or backup.exists():
++    raise SystemExit('Use an isolated project and a new external preservation directory')
++build = project / 'app/build.gradle.kts'
++text = build.read_text()
++if f'namespace = "{APP}"' not in text or 'ndkVersion' in text:
++    raise SystemExit('Expected fresh, unmodified A namespace scaffold')
++shutil.copytree(project, backup)
++# Keep the repository foundation; no dependency/lockfile upgrades.
++base = ROOT / 'src-tauri/gen/android'
++for name in ['build.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties',
++             'gradle/wrapper/gradle-wrapper.jar', 'gradlew']:
++    shutil.copyfile(base / name, project / name)
++(project / 'gradlew').chmod(0o755)
++root_build = project / 'build.gradle.kts'
++root_build.write_text(root_build.read_text() + '''
++// Use the plan's installed build-tools for the Tauri Android library as well.
++subprojects {
++    plugins.withId("com.android.library") {
++        extensions.configure<com.android.build.gradle.LibraryExtension> {
++            buildToolsVersion("36.0.0")
++        }
++    }
++}
++''')
++text = text.replace('    id("rust")\n', '')
++text = re.sub(r'\nrust \{\n.*?\n\}\n', '\n', text, flags=re.S)
++text = text.replace('android {', 'android {\n    ndkVersion = "30.0.16248370"\n    buildToolsVersion = "36.0.0"', 1)
++text = text.replace('    defaultConfig {', '    defaultConfig {\n        ndk { abiFilters.add("arm64-v8a") }', 1)
++text = text.replace('manifestPlaceholders["usesCleartextTraffic"] = "true"',
++                    'manifestPlaceholders["usesCleartextTraffic"] = "false"')
++build.write_text(text)
++# Rust is a mandatory explicit build with hash-verified .so copy, not skipped.
++if (project / 'buildSrc').exists():
++    shutil.rmtree(project / 'buildSrc')
++for name in ['AndroidManifest.xml', 'res/xml/backup_rules.xml', 'res/xml/data_extraction_rules.xml']:
++    target = project / 'app/src/main' / name
++    target.parent.mkdir(parents=True, exist_ok=True)
++    shutil.copyfile(base / 'app/src/main' / name, target)
++# Prevent implicit SDK-manager selection/installation during Gradle execution.
++props = project / 'gradle.properties'
++props.write_text(props.read_text() + '\nandroid.builder.sdkDownload=false\n')
++manifest = (project / 'app/src/main/AndroidManifest.xml').read_text()
++assert 'INTERNET' not in manifest and 'FileProvider' not in manifest
++assert 'android:allowBackup="false"' in manifest
++result = {'application_id': APP, 'original': str(backup),
++          'original_sha256': {str(f.relative_to(backup)): hashlib.sha256(f.read_bytes()).hexdigest()
++                              for f in backup.rglob('*') if f.is_file()},
++          'instructions': 'Explicit locked A ARM64 Cargo build must succeed before packaging its exact .so'}
++(project / 'android-a-prepared.json').write_text(json.dumps(result, indent=2) + '\n')
++print(json.dumps({'project': str(project), 'preserved_original': str(backup), 'application_id': APP}))
+diff --git a/src-tauri/Cargo.toml b/src-tauri/Cargo.toml
+index 2edb0d5..6023dad 100644
+--- a/src-tauri/Cargo.toml
++++ b/src-tauri/Cargo.toml
+@@ -15,6 +15,7 @@ desktop-schema-v5 = []
+ founder-schema-v5 = []
+ android-pilot = []
+ android-pilot-online = ["android-pilot", "dep:reqwest"]
++android-v15-understanding-a = []
+ 
+ [build-dependencies]
+ tauri-build = { version = "2", features = [] }
+@@ -34,6 +35,7 @@ sqlx = { version = "0.8.6", features = ["runtime-tokio", "sqlite"] }
+ time = { version = "0.3", features = ["formatting", "macros", "parsing"] }
+ 
+ [target.'cfg(target_os = "android")'.dependencies]
++tokio = { version = "1", features = ["rt-multi-thread", "sync"] }
+ reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false, optional = true }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+diff --git a/src-tauri/capabilities/v15-understanding-a.json b/src-tauri/capabilities/v15-understanding-a.json
+new file mode 100644
+index 0000000..ed139c1
+--- /dev/null
++++ b/src-tauri/capabilities/v15-understanding-a.json
+@@ -0,0 +1,12 @@
++{
++  "$schema": "../gen/schemas/mobile-schema.json",
++  "identifier": "v15-understanding-a",
++  "description": "Only the fixed A application handler; no generic core path, filesystem, SQL, provider or external navigation grants.",
++  "windows": [
++    "main"
++  ],
++  "platforms": [
++    "android"
++  ],
++  "permissions": []
++}
+diff --git a/src-tauri/src/a_f1_api.rs b/src-tauri/src/a_f1_api.rs
+new file mode 100644
+index 0000000..0e25723
+--- /dev/null
++++ b/src-tauri/src/a_f1_api.rs
+@@ -0,0 +1,154 @@
++//! Typed, fixed A application adapter. No path, SQL, clock, recovery policy or
++//! fault input; RAM tokens never enter receipts and op_id is read-only.
++use super::transactions::*;
++use super::*;
++use std::collections::HashMap;
++use tokio::sync::Mutex;
++
++#[derive(Clone, Debug, Deserialize)]
++#[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
++pub(crate) enum SourceInput {
++    Add { source: String, revision: String, role: String },
++    Keep { ordinal: i64 },
++}
++#[derive(Clone, Debug, Deserialize)]
++#[serde(tag = "kind", deny_unknown_fields)]
++pub(crate) enum Input {
++    #[serde(rename = "moment_create")]
++    Moment { content: String },
++    #[serde(rename = "moment_correct")]
++    CorrectMoment { id: String, expected: String, content: String },
++    #[serde(rename = "moment_delete")]
++    DeleteMoment { id: String, expected: String },
++    #[serde(rename = "u_create")]
++    Create { title: Option<String>, body: String, sources: Vec<SourceInput> },
++    #[serde(rename = "u_revise")]
++    Revise { id: String, expected: String, title: Option<String>, body: String, sources: Vec<SourceInput> },
++    #[serde(rename = "u_delete")]
++    DeleteUnderstanding { id: String, expected: String },
++    #[serde(rename = "moment_create_linked")]
++    LinkedMoment { content: String, understanding: String, expected: String },
++}
++impl Input {
++    fn request(self) -> Request {
++        let choices = |sources: Vec<SourceInput>| sources.into_iter().map(|s| match s {
++            SourceInput::Add { source, revision, role } => SourceChoice::Add { source, revision, role },
++            SourceInput::Keep { ordinal } => SourceChoice::Keep(ordinal),
++        }).collect();
++        match self {
++            Self::Moment { content } => Request::Moment { content },
++            Self::CorrectMoment { id, expected, content } => Request::CorrectMoment { id, expected, content },
++            Self::DeleteMoment { id, expected } => Request::DeleteMoment { id, expected },
++            Self::Create { title, body, sources } => Request::Create { title, body, sources: choices(sources) },
++            Self::Revise { id, expected, title, body, sources } => Request::Revise { id, expected, title, body, sources: choices(sources) },
++            Self::DeleteUnderstanding { id, expected } => Request::DeleteUnderstanding { id, expected },
++            Self::LinkedMoment { content, understanding, expected } => Request::LinkedMoment { content, understanding, expected },
++        }
++    }
++}
++fn receipt(r: ReceiptView) -> Value {
++    json!({"op_id":r.op_id,"state":r.state,"result_id":r.result_id,"revision":r.revision})
++}
++pub(super) fn clock() -> Result<String, MigrationError> {
++    let format = time::format_description::parse_borrowed::<2>("[year]-[month]-[day]T[hour]:[minute]:[second].[subsecond digits:3]Z")
++        .map_err(|_| fail("a_clock"))?;
++    time::OffsetDateTime::now_utc().format(&format).map_err(|_| fail("a_clock"))
++}
++pub(super) struct Api {
++    owner: Arc<Owner>,
++    handles: Mutex<HashMap<String, Handle>>,
++    cursors: Mutex<HashMap<String, Cursor>>,
++}
++impl Api {
++    pub(super) fn new(owner: Owner) -> Self {
++        Self { owner: Arc::new(owner), handles: Mutex::new(HashMap::new()), cursors: Mutex::new(HashMap::new()) }
++    }
++    pub(super) async fn ready(&self) -> Result<Value, MigrationError> {
++        let c = self.owner.read_connection().await?; c.close().await.map_err(sql_fail)?;
++        Ok(json!({"state":"ready","contract_id":CONTRACT,"schema_version":15001,"application_id":APP,"synthetic_only":true,"capability":"v15-understanding-a"}))
++    }
++    pub(super) async fn begin(&self, input: Input) -> Result<Value, MigrationError> {
++        let (h, impact) = self.owner.begin_with_impact(&input.request()).await?;
++        let token = random_id("edit_")?;
++        self.handles.lock().await.insert(token.clone(), h);
++        Ok(json!({"handle":token,"impact":impact}))
++    }
++    pub(super) async fn abandon(&self, token: &str) -> Result<(), MigrationError> {
++        let h = self.handles.lock().await.get(token).cloned().ok_or_else(|| fail("a_invalid_handle"))?;
++        self.owner.abandon(&h).await?;
++        self.handles.lock().await.remove(token);
++        Ok(())
++    }
++    pub(super) async fn submit(&self, token: &str, input: Input) -> Result<Value, MigrationError> {
++        let h = self.handles.lock().await.get(token).cloned().ok_or_else(|| fail("a_invalid_handle"))?;
++        Ok(receipt(self.owner.submit(&h, input.request(), &clock()?, Fault::None).await?))
++    }
++    pub(super) async fn status(&self, op: &str) -> Result<Value, MigrationError> {
++        Ok(receipt(self.owner.status(op).await?))
++    }
++    pub(super) async fn operations(&self) -> Result<Value, MigrationError> {
++        let rows = self.owner.operations().await?;
++        Ok(Value::Array(rows.into_iter().map(|r| json!({"view":receipt(r.view),"kind":r.kind,"prepared_at":r.prepared_at,"settled_at":r.settled_at})).collect()))
++    }
++    pub(super) async fn resolve(&self, op: &str) -> Result<Value, MigrationError> {
++        self.owner.resolve_pending(op, &clock()?).await?;
++        self.status(op).await
++    }
++    pub(super) async fn acknowledge(&self, op: &str, confirmed: bool) -> Result<Value, MigrationError> {
++        self.owner.acknowledge(op, confirmed).await?;
++        Ok(json!({"closure":"closed"}))
++    }
++    pub(super) async fn understanding(&self, id: &str, revision: Option<&str>) -> Result<Value, MigrationError> {
++        let u = self.owner.get(id, revision).await?;
++        let refs: Vec<_> = u.refs.into_iter().map(|r| json!({"ordinal":r.ordinal,"role":r.role,"state":r.state,"source":r.source,"revision":r.revision})).collect();
++        Ok(json!({"id":u.id,"revision":u.revision,"seq":u.seq,"title":u.title,"body":u.body,"refs":refs}))
++    }
++    pub(super) async fn understandings(&self, limit: usize, token: Option<&str>) -> Result<Value, MigrationError> {
++        let cursor = match token {
++            None => None,
++            Some(t) => Some(self.cursors.lock().await.get(t).cloned().ok_or_else(|| fail("a_cursor_or_limit"))?),
++        };
++        let (ids, next) = self.owner.list(limit, cursor.as_ref()).await?;
++        let next = match next {
++            Some(c) => { let t = random_id("page_")?; self.cursors.lock().await.insert(t.clone(), c); Some(t) },
++            None => None,
++        };
++        Ok(json!({"ids":ids,"cursor":next}))
++    }
++    pub(super) async fn by_moment(&self, id: &str) -> Result<Value, MigrationError> {
++        Ok(json!(self.owner.by_moment(id).await?))
++    }
++    pub(super) async fn moments(&self, limit: usize, before: Option<&str>) -> Result<Value, MigrationError> {
++        if !(1..=50).contains(&limit) { return Err(fail("a_cursor_or_limit")); }
++        // Opaque RAM cursor binds the active profile, range and deterministic order.
++        let cursor = match before {
++            None => None,
++            Some(t) => Some(self.cursors.lock().await.get(t).cloned().ok_or_else(|| fail("a_cursor_or_limit"))?),
++        };
++        if cursor.as_ref().is_some_and(|c| c.profile != self.owner.profile.receipt.profile_id || c.scope != "all-moments") {
++            return Err(fail("a_cursor_or_limit"));
++        }
++        let (time,id) = cursor.as_ref().map(|c| (c.saved.as_str(),c.id.as_str())).unwrap_or(("9999","~"));
++        let mut c = self.owner.read_connection().await?;
++        let rows = sqlx::query("SELECT e.id,h.current_revision_id,e.content,e.created_at,e.updated_at FROM experience_entries e JOIN source_heads h ON h.id=e.id WHERE h.lifecycle_state='active' AND (e.created_at<? OR (e.created_at=? AND e.id<?)) ORDER BY e.created_at DESC,e.id DESC LIMIT ?")
++            .bind(time).bind(time).bind(id).bind(limit as i64).fetch_all(&mut *c).await.map_err(sql_fail)?;
++        c.close().await.map_err(sql_fail)?;
++        let items: Vec<_> = rows.iter().map(|r| json!({"id":r.get::<String,_>(0),"revision":r.get::<String,_>(1),"content":r.get::<String,_>(2),"created_at":r.get::<String,_>(3),"updated_at":r.get::<String,_>(4)})).collect();
++        let next = if let Some(row)=rows.last() {
++            let t=random_id("page_")?;
++            self.cursors.lock().await.insert(t.clone(),Cursor { profile:self.owner.profile.receipt.profile_id.clone(), scope:"all-moments".into(), saved:row.get(3),id:row.get(0) });
++            Some(t)
++        } else { None };
++        Ok(json!({"items":items,"cursor":next}))
++    }
++    pub(super) async fn moment(&self, id: &str, revision: Option<&str>) -> Result<Value, MigrationError> {
++        let mut c=self.owner.read_connection().await?;
++        let row=sqlx::query("SELECT r.id,c.content,h.created_at,h.updated_at,h.current_revision_id FROM source_heads h JOIN source_revisions r ON r.source_id=h.id JOIN source_revision_content c ON c.revision_id=r.id WHERE h.id=? AND h.lifecycle_state='active' AND r.id=COALESCE(?,h.current_revision_id)")
++            .bind(id).bind(revision).fetch_optional(&mut *c).await.map_err(sql_fail)?.ok_or_else(|| fail("a_source_not_found"))?;
++        let links=sqlx::query("SELECT understanding_id,target_revision_id FROM a_understanding_followup_links WHERE moment_id=?").bind(id).fetch_all(&mut *c).await.map_err(sql_fail)?;
++        let links:Vec<_>=links.into_iter().map(|r|json!({"understanding":r.get::<String,_>(0),"revision":r.get::<String,_>(1)})).collect();
++        let result=json!({"id":id,"revision":row.get::<String,_>(0),"content":row.get::<String,_>(1),"created_at":row.get::<String,_>(2),"updated_at":row.get::<String,_>(3),"current_revision":row.get::<String,_>(4),"links":links});
++        c.close().await.map_err(sql_fail)?;
++        Ok(result)
++    }
++}
+diff --git a/src-tauri/src/a_f1_api_tests.rs b/src-tauri/src/a_f1_api_tests.rs
+new file mode 100644
+index 0000000..58f08c5
+--- /dev/null
++++ b/src-tauri/src/a_f1_api_tests.rs
+@@ -0,0 +1,186 @@
++use super::*;
++use api::{Api, Input};
++
++fn input(value: Value) -> Input { serde_json::from_value(value).unwrap() }
++
++#[test]
++#[ignore = "Fresh synthetic stdin fixture for browser tests; not Android IPC or a standalone acceptance case"]
++fn p3_browser_native_fixture() {
++    use std::io::{BufRead, Write};
++    let runtime=tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
++    let (_temp,_profile,owner)=runtime.block_on(fixture());
++    snapshot(&_profile,"P3-browser-initial");
++    let api=Api::new(owner);
++    let stdin=std::io::stdin();
++    for line in stdin.lock().lines() {
++        let line=line.unwrap();
++        let envelope:Value=serde_json::from_str(&line).unwrap();
++        if envelope["command"]=="fixture_shutdown" { snapshot(&_profile,"P3-browser-final"); break; }
++        let command=envelope["command"].as_str().unwrap();
++        let a=&envelope["args"];
++        let text=|key:&str|a[key].as_str().unwrap_or("");
++        let optional=|key:&str|a[key].as_str();
++        let result=runtime.block_on(async {
++            match command {
++                "v15_a_storage_status"=>api.ready().await,
++                "v15_a_moment_list"=>api.moments(a["limit"].as_u64().unwrap_or(10) as usize,optional("cursor")).await,
++                "v15_a_moment_get"=>api.moment(text("id"),optional("revision")).await,
++                "v15_a_understanding_list"=>api.understandings(a["limit"].as_u64().unwrap_or(10) as usize,optional("cursor")).await,
++                "v15_a_understanding_get"=>api.understanding(text("id"),optional("revision")).await,
++                "v15_a_understanding_by_moment"=>api.by_moment(text("id")).await,
++                "v15_a_begin_edit"=>match serde_json::from_value(a["request"].clone()) {Ok(r)=>api.begin(r).await,Err(_)=>Err(fail("a_invalid_input"))},
++                "v15_a_submit"=>match serde_json::from_value(a["request"].clone()) {Ok(r)=>api.submit(text("handle"),r).await,Err(_)=>Err(fail("a_invalid_input"))},
++                "v15_a_abandon_edit"=>api.abandon(text("handle")).await.map(|_|Value::Null),
++                "v15_a_operation_status"=>api.status(text("opId")).await,
++                "v15_a_operation_list"=>api.operations().await,
++                "v15_a_resolve_pending" if a["confirmed"]==true=>api.resolve(text("opId")).await,
++                "v15_a_acknowledge_operation"=>api.acknowledge(text("opId"),a["confirmed"]==true).await,
++                _=>Err(fail("a_fixed_command_only")),
++            }
++        });
++        let response=match result {Ok(v)=>json!({"ok":true,"value":v}),Err(e)=>json!({"ok":false,"code":e.code})};
++        println!("A_BRIDGE_REPLY {response}");std::io::stdout().flush().unwrap();
++    }
++}
++async fn save(api: &Api, value: Value) -> Value {
++    let request=input(value);
++    let h=api.begin(request.clone()).await.unwrap();
++    api.submit(h["handle"].as_str().unwrap(),request).await.unwrap()
++}
++
++#[test]
++fn p2_input_rejects_paths_sql_faults_op_id_and_unknown_fields() {
++    for (key,value) in [("path",json!("/other/profile")),("sql",json!("SELECT 1")),("fault",json!("after_p")),("op_id",json!("op_old")),("at",json!(AT))] {
++        let mut request=json!({"kind":"moment_create","content":"synthetic"});
++        request[key]=value;
++        assert!(serde_json::from_value::<Input>(request).is_err(),"{key}");
++    }
++    assert!(serde_json::from_value::<Input>(json!({"kind":"restore","content":"synthetic"})).is_err());
++}
++
++#[tokio::test]
++async fn p2_fixed_api_journey_exact_sources_revisions_and_followup() {
++    let (_t,_p,o)=fixture().await;
++    let api=Api::new(o);
++    assert_eq!(api.ready().await.unwrap()["schema_version"],15001);
++    let m=save(&api,json!({"kind":"moment_create","content":"synthetic first moment"})).await;
++    let sources=json!([{"action":"add","source":m["result_id"],"revision":m["revision"],"role":"start"}]);
++    let u=save(&api,json!({"kind":"u_create","title":null,"body":"my synthetic understanding","sources":sources})).await;
++    let v=save(&api,json!({"kind":"u_revise","id":u["result_id"],"expected":u["revision"],"title":null,"body":"my revised view","sources":[{"action":"keep","ordinal":1}]})).await;
++    let follow=save(&api,json!({"kind":"moment_create_linked","content":"later synthetic moment","understanding":u["result_id"],"expected":v["revision"]})).await;
++    let detail=api.moment(follow["result_id"].as_str().unwrap(),None).await.unwrap();
++    assert_eq!(detail["links"][0]["revision"],v["revision"]);
++    let current=api.understanding(u["result_id"].as_str().unwrap(),None).await.unwrap();
++    assert_eq!(current["seq"],2);assert_eq!(current["refs"].as_array().unwrap().len(),1);
++    assert_eq!(current["refs"][0]["revision"],m["revision"]);
++    assert_eq!(api.understanding(u["result_id"].as_str().unwrap(),u["revision"].as_str()).await.unwrap()["body"],"my synthetic understanding");
++    let a=api.moments(1,None).await.unwrap();
++    let b=api.moments(1,a["cursor"].as_str()).await.unwrap();
++    assert_ne!(a["items"][0]["id"],b["items"][0]["id"]);
++    assert!(api.understandings(10,a["cursor"].as_str()).await.is_err());
++    assert!(api.moment(m["result_id"].as_str().unwrap(),follow["revision"].as_str()).await.is_err());
++    assert!(api.by_moment(m["result_id"].as_str().unwrap()).await.unwrap().as_array().unwrap().contains(&u["result_id"]));
++}
++
++#[tokio::test]
++async fn p2_terminal_closure_lost_response_does_not_replay_or_forbid_new_handle() {
++    let (_t,_p,o)=fixture().await;
++    let api=Api::new(o);
++    let request=input(json!({"kind":"moment_create","content":"one original effect"}));
++    let h=api.begin(request.clone()).await.unwrap();
++    let token=h["handle"].as_str().unwrap();
++    let (one,two)=tokio::join!(api.submit(token,request.clone()),api.submit(token,request.clone()));
++    let saved=one.unwrap();assert_eq!(saved,two.unwrap());
++    let op=saved["op_id"].as_str().unwrap();
++    assert!(api.acknowledge(op,false).await.is_err());
++    assert_eq!(api.status(op).await.unwrap()["state"],"committed_current");
++    // A real receipt DELETE commits; the transport fixture discards its reply.
++    // This is deliberately labelled simulated reply loss, not a device IPC run.
++    let dropped_reply=api.acknowledge(op,true).await.unwrap();
++    assert_eq!(dropped_reply["closure"],"closed");drop(dropped_reply);
++    assert_eq!(api.status(op).await.unwrap()["state"],"not_found");
++    assert!(api.submit(op,request).await.is_err());
++    assert_eq!(api.moments(50,None).await.unwrap()["items"].as_array().unwrap().len(),1);
++    assert_eq!(api.moment(saved["result_id"].as_str().unwrap(),None).await.unwrap()["content"],"one original effect");
++    let next=save(&api,json!({"kind":"moment_create","content":"new intentional legal operation"})).await;
++    assert_ne!(saved["result_id"],next["result_id"]);
++    assert_eq!(api.moments(50,None).await.unwrap()["items"].as_array().unwrap().len(),2);
++}
++
++#[tokio::test]
++async fn p4_terminal_receipt_delete_not_committed_on_sqlite_busy_preserves_business() {
++    let (_t,p,o)=fixture().await;
++    let api=Api::new(o);
++    let saved=save(&api,json!({"kind":"moment_create","content":"synthetic saved before closure failure"})).await;
++    let op=saved["op_id"].as_str().unwrap();
++    let before=snapshot(&p,"P4-ack-busy-before");
++    // A real competing SQLite reservation refuses the DELETE before commit.
++    // This fixture owns the DB; no production IPC exposes a connection or SQL.
++    let mut blocker=open(&p.root.join(DB),false).await.unwrap();
++    sqlx::query("BEGIN IMMEDIATE").execute(&mut *blocker).await.unwrap();
++    let error=api.acknowledge(op,true).await.unwrap_err();
++    assert_eq!(error.code,"storage_busy_preserved");
++    sqlx::query("ROLLBACK").execute(&mut *blocker).await.unwrap();
++    blocker.close().await.unwrap();
++    assert_eq!(before,snapshot(&p,"P4-ack-busy-after"));
++    assert_eq!(api.status(op).await.unwrap(),saved);
++    assert_eq!(api.operations().await.unwrap().as_array().unwrap().len(),1);
++    assert_eq!(api.moments(50,None).await.unwrap()["items"].as_array().unwrap().len(),1);
++    assert_eq!(api.moment(saved["result_id"].as_str().unwrap(),None).await.unwrap()["content"],"synthetic saved before closure failure");
++}
++
++#[tokio::test]
++async fn p2_delete_preview_uses_bound_snapshot_and_removed_sources_do_not_leak() {
++    let (_t,_p,o)=fixture().await;
++    let api=Api::new(o);
++    let m=save(&api,json!({"kind":"moment_create","content":"synthetic source to remove"})).await;
++    let u=save(&api,json!({"kind":"u_create","title":null,"body":"my own retained words","sources":[{"action":"add","source":m["result_id"],"revision":m["revision"],"role":"start"}]})).await;
++    let deletion=input(json!({"kind":"moment_delete","id":m["result_id"],"expected":m["revision"]}));
++    let first=api.begin(deletion.clone()).await.unwrap();
++    assert_eq!(first["impact"]["source_references"],1);
++    let revised=save(&api,json!({"kind":"u_revise","id":u["result_id"],"expected":u["revision"],"title":null,"body":"still mine","sources":[{"action":"keep","ordinal":1}]})).await;
++    let e=api.submit(first["handle"].as_str().unwrap(),deletion.clone()).await.unwrap_err();
++    assert_eq!(e.code,"a_stale_preview");
++    assert!(api.moment(m["result_id"].as_str().unwrap(),None).await.is_ok());
++    let fresh=api.begin(deletion.clone()).await.unwrap();
++    assert_eq!(fresh["impact"]["source_references"],2);
++    api.submit(fresh["handle"].as_str().unwrap(),deletion).await.unwrap();
++    assert!(api.moment(m["result_id"].as_str().unwrap(),m["revision"].as_str()).await.is_err());
++    let current=api.understanding(u["result_id"].as_str().unwrap(),None).await.unwrap();
++    assert_eq!(current["body"],"still mine");
++    assert_eq!(current["refs"][0]["state"],"removed");assert!(current["refs"][0]["source"].is_null());
++    let d=input(json!({"kind":"u_delete","id":u["result_id"],"expected":revised["revision"]}));
++    let h=api.begin(d.clone()).await.unwrap();assert_eq!(h["impact"]["revisions"],2);
++    api.submit(h["handle"].as_str().unwrap(),d).await.unwrap();
++    assert!(api.understanding(u["result_id"].as_str().unwrap(),None).await.is_err());
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn p4_owned_worker_keeps_owner_after_ipc_waiter_abort_until_job_finishes() {
++    let (_t,p,o)=fixture().await;
++    let api=Api::new(o);
++    let (ready_tx,ready_rx)=tokio::sync::oneshot::channel();
++    let (release_tx,release_rx)=std::sync::mpsc::channel();
++    let (done_tx,done_rx)=tokio::sync::oneshot::channel();
++    let task=tauri::async_runtime::spawn_blocking(move || {
++        let saved=tauri::async_runtime::block_on(async move {
++            let saved=save(&api,json!({"kind":"moment_create","content":"one effect after lost IPC waiter"})).await;
++            ready_tx.send(saved.clone()).unwrap();
++            release_rx.recv_timeout(std::time::Duration::from_secs(10)).unwrap();
++            drop(api); // release only after all awaited SQLx connections closed
++            saved
++        });
++        done_tx.send(saved).unwrap();
++    });
++    let saved=tokio::time::timeout(std::time::Duration::from_secs(10),ready_rx).await.unwrap().unwrap();
++    task.abort(); drop(task); // abort/drop this test's waiter, not another process
++    let error=admit(&p,Recovery::Preserve).await.err().unwrap();
++    assert_eq!(error.code,"storage_busy_preserved"); assert_eq!(error.sqlite_opens,0);
++    release_tx.send(()).unwrap();
++    assert_eq!(tokio::time::timeout(std::time::Duration::from_secs(10),done_rx).await.unwrap().unwrap(),saved);
++    let owner=admit(&p,Recovery::Preserve).await.unwrap();
++    assert_eq!(owner.status(saved["op_id"].as_str().unwrap()).await.unwrap().state,"committed_current");
++    let mut c=owner.read_connection().await.unwrap();
++    assert_eq!(count(&mut c,"SELECT COUNT(*) FROM experience_entries").await.unwrap(),1);
++    c.close().await.unwrap();
++}
+diff --git a/src-tauri/src/a_f1_host.rs b/src-tauri/src/a_f1_host.rs
+index 37d037a..dc33d7b 100644
+--- a/src-tauri/src/a_f1_host.rs
++++ b/src-tauri/src/a_f1_host.rs
+@@ -1,5 +1,5 @@
+-//! Linux synthetic host feasibility only. No application/IPC/Android entry.
+-//! The trusted profile capability is minted exclusively by fresh initialization.
++//! Private synthetic A core. Android admission is bound to native app context;
++//! Linux tests supply an explicitly fixture-owned root, never renderer paths.
+ use super::*;
+ use serde::{Deserialize, Serialize};
+ use std::sync::{
+@@ -16,9 +16,15 @@ use std::{
+ };
+ 
+ #[path = "a_f1_host_tests.rs"]
++#[cfg(test)]
+ mod tests;
+ #[path = "a_f1_transactions.rs"]
+ mod transactions;
++#[path = "a_f1_api.rs"]
++mod api;
++#[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
++#[path = "android_v15_a.rs"]
++pub(crate) mod android;
+ 
+ const DDL: &str = include_str!("../schema/schema_a_f1.sql");
+ const DDL_HASH: &str = "053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58";
+@@ -123,6 +129,121 @@ struct SyntheticProfile {
+     // Stable identities established by our fresh publication; never accepted from a request.
+     identities: Vec<(String, u64, u64)>,
+ }
++// This is a native-context capability, NOT a renderer path or an authenticated
++// receipt. Its production constructor must bind the fixed A package's private,
++// non-importable synthetic directory. The existing R1 threat model excludes
++// root/non-cooperating same-UID replacement; a receipt cannot prove provenance.
++struct ControlledSyntheticRoot {
++    root: PathBuf,
++}
++fn native_identity_matches(application_id: &str, data_dir: &Path) -> bool {
++    // Tauri 2.11.5 PathPlugin.getDataDir returns activity.dataDir (the OS
++    // installation directory), not a renderer path or config-derived suffix.
++    application_id == APP && data_dir.file_name() == Some(std::ffi::OsStr::new(APP))
++}
++impl ControlledSyntheticRoot {
++    #[cfg(test)]
++    fn fixture_native_context(root: &Path) -> Self {
++        Self { root: root.into() }
++    }
++
++    #[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
++    fn from_app(app: &tauri::AppHandle) -> Result<Self, MigrationError> {
++        use tauri::Manager;
++        use std::os::unix::fs::DirBuilderExt;
++        if app.config().identifier != APP {
++            return Err(fail("a_application_identity_preserved"));
++        }
++        let base = app.path().app_data_dir().map_err(|_| fail("a_private_path_unavailable"))?;
++        if !native_identity_matches(&app.config().identifier, &base) {
++            return Err(fail("a_application_identity_preserved"));
++        }
++        // Do not canonicalize away symlinks or silently change the storage root.
++        // Actual device path/UID/SELinux/VFS behavior remains a device gate.
++        if !base.is_absolute() || base.ancestors().any(|p| fs::symlink_metadata(p)
++            .map(|m| !m.is_dir() || m.file_type().is_symlink()).unwrap_or(true)) {
++            return Err(fail("a_root_path_preserved"));
++        }
++        let root = base.join("v15-a");
++        match fs::symlink_metadata(&root) {
++            Ok(_) => {},
++            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
++                fs::DirBuilder::new().mode(0o700).create(&root).map_err(io_fail)?;
++            }
++            Err(e) => return Err(io_fail(e)),
++        }
++        Ok(Self { root })
++    }
++}
++
++#[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
++async fn android_owner(app: &tauri::AppHandle) -> Result<Owner, AdmissionFailure> {
++    let bootstrap = async {
++        let root = ControlledSyntheticRoot::from_app(app)?;
++        let vacant = fs::read_dir(&root.root).map_err(io_fail)?.next().is_none();
++        if vacant {
++            let at = api::clock()?;
++            initialize(&root.root, &at).await
++        } else {
++            reopen_controlled_profile(&root)
++        }
++    }.await.map_err(|e| AdmissionFailure { code: e.code, sqlite_opens: 0, recovery_attempted: false })?;
++    admit(&bootstrap, Recovery::TrustedR1).await
++}
++
++// Re-establish per-process identities only inside that native-controlled root.
++// Nothing is initialized, repaired, persisted or opened through SQLite here.
++// Acquire the existing OS lock before interpreting the receipt, then run the
++// ordinary bounded preflight. admit() reacquires and rechecks before S2/S3.
++fn reopen_controlled_profile(
++    controlled: &ControlledSyntheticRoot,
++) -> Result<SyntheticProfile, MigrationError> {
++    let root = &controlled.root;
++    if !root.is_absolute()
++        || root.ancestors().any(|p| fs::symlink_metadata(p)
++            .map(|m| !m.is_dir() || m.file_type().is_symlink()).unwrap_or(true))
++    {
++        return Err(fail("a_root_path_preserved"));
++    }
++    let meta = fs::symlink_metadata(root).map_err(io_fail)?;
++    if meta.permissions().mode() & 0o077 != 0 {
++        return Err(fail("a_root_shape_preserved"));
++    }
++    let entries = fs::read_dir(root).map_err(io_fail)?.take(8)
++        .map(|e| e.map(|e| e.file_name().to_string_lossy().into_owned()))
++        .collect::<Result<BTreeSet<_>, _>>().map_err(io_fail)?;
++    let clean: BTreeSet<String> = [DB, RECEIPT, LOCK].into_iter().map(str::to_owned).collect();
++    let mut journal = clean.clone(); journal.insert(format!("{DB}-journal"));
++    if entries != clean && entries != journal {
++        return Err(fail("blocked_publication_or_sidecar_preserved"));
++    }
++    let identities = [DB, RECEIPT, LOCK].into_iter().map(|name| {
++        let (dev, ino) = file_identity(&root.join(name))?;
++        if fs::symlink_metadata(root.join(name)).map_err(io_fail)?.uid() != meta.uid() {
++            return Err(fail("a_bundle_identity_preserved"));
++        }
++        Ok((name.into(), dev, ino))
++    }).collect::<Result<Vec<_>, MigrationError>>()?;
++    let lock = OpenOptions::new().read(true).write(true).open(root.join(LOCK)).map_err(io_fail)?;
++    lock.try_lock().map_err(|_| fail("storage_busy_preserved"))?;
++    let bytes = File::open(root.join(RECEIPT)).map_err(io_fail)?
++        .take(16385).bytes().collect::<Result<Vec<_>, _>>().map_err(io_fail)?;
++    if bytes.len() > 16384 { return Err(fail("a_receipt_size")); }
++    let receipt: FreshReceipt = serde_json::from_slice(&bytes)
++        .map_err(|_| fail("a_receipt_shape_preserved"))?;
++    if receipt.format != FORMAT || receipt.contract_id != CONTRACT
++        || receipt.application_id != APP || receipt.schema_version != 15001
++        || !id_ok(&receipt.profile_id, "") || !time_ok(&receipt.initialized_at)
++        || receipt.ddl_digest != DDL_HASH || receipt.object_manifest_digest != OBJECT_HASH
++        || receipt.empty_data_manifest_digest != empty_digest()
++    {
++        return Err(fail("a_external_contract_preserved"));
++    }
++    let profile = SyntheticProfile { root: root.clone(), receipt, identities };
++    preflight(&profile)?;
++    drop(lock);
++    Ok(profile)
++}
+ fn file_identity(path: &Path) -> Result<(u64, u64), MigrationError> {
+     let m = fs::symlink_metadata(path).map_err(io_fail)?;
+     if !m.is_file() || m.nlink() != 1 || m.permissions().mode() & 0o077 != 0 {
+diff --git a/src-tauri/src/a_f1_host_tests.rs b/src-tauri/src/a_f1_host_tests.rs
+index 2acd33f..9b59d26 100644
+--- a/src-tauri/src/a_f1_host_tests.rs
++++ b/src-tauri/src/a_f1_host_tests.rs
+@@ -4,10 +4,182 @@ use super::*;
+ use std::process::{Command, Stdio};
+ use tempfile::TempDir;
+ 
++#[path = "a_f1_api_tests.rs"]
++mod application;
++
+ const AT: &str = "2026-11-30T00:00:00.000Z";
+ const LATER: &str = "2026-11-30T00:00:01.000Z";
+ const NEXT: &str = "2026-11-30T00:00:02.000Z";
+ 
++// A separate process gets a fixture-owned native root, never the parent's
++// receipt/identities. Production must mint this capability from AppHandle.
++async fn p0_restart_entry(root: &Path) -> Result<Owner, AdmissionFailure> {
++    let p = reopen_controlled_profile(&ControlledSyntheticRoot::fixture_native_context(root)).map_err(|e| AdmissionFailure {
++        code: e.code,
++        sqlite_opens: 0,
++        recovery_attempted: false,
++    })?;
++    admit(&p, Recovery::TrustedR1).await
++}
++
++#[test]
++fn p0_native_package_binding_uses_os_data_dir_not_receipt_claim() {
++    assert!(native_identity_matches(APP, Path::new("/data/user/0/com.lifeos.review.v15.a")));
++    assert!(native_identity_matches(APP, Path::new("/data/user/10/com.lifeos.review.v15.a")));
++    assert!(!native_identity_matches(APP, Path::new("/data/user/0/com.lifeos.review.m2c")));
++    assert!(!native_identity_matches("com.lifeos.review.m2c", Path::new("/data/user/0/com.lifeos.review.v15.a")));
++}
++
++#[test]
++#[ignore = "P0 separate-process helper, not a standalone acceptance case"]
++fn p0_restart_child() {
++    assert!(std::env::var_os("AF1_CHILD_RECEIPT").is_none());
++    assert!(std::env::var_os("AF1_CHILD_IDENTITIES").is_none());
++    let root = PathBuf::from(std::env::var_os("P0_ROOT").unwrap());
++    let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
++    let result = runtime.block_on(async {
++        match p0_restart_entry(&root).await {
++            Err(e) => json!({"ready":false,"code":e.code,"sqlite_opens":e.sqlite_opens,"recovery_attempted":e.recovery_attempted}),
++            Ok(o) => {
++                let pending = std::env::var("P0_PENDING").ok();
++                if let Some(op) = pending {
++                    assert_eq!(o.status(&op).await.unwrap().state, "unknown");
++                    o.resolve_pending(&op, NEXT).await.unwrap();
++                    assert_eq!(o.status(&op).await.unwrap().state, "not_applied");
++                }
++                let id = std::env::var("P0_UNDERSTANDING").unwrap();
++                let u = o.get(&id, None).await.unwrap();
++                json!({"ready":true,"body":u.body,"revision":u.revision,"refs":ax10_refs_json(&u.refs),"business":product_digest(&o).await})
++            }
++        }
++    });
++    println!("P0_RESULT {}", result);
++}
++
++fn p0_child(root: &Path, id: &str, pending: Option<&str>, label: &str) -> serde_json::Value {
++    let mut cmd = Command::new(std::env::current_exe().unwrap());
++    cmd.args(["--exact", "schema_v5_migration::a_f1_host::tests::p0_restart_child", "--ignored", "--nocapture"])
++        .env("P0_ROOT", root).env("P0_UNDERSTANDING", id)
++        .env_remove("AF1_CHILD_RECEIPT").env_remove("AF1_CHILD_IDENTITIES").env_remove("P0_PENDING");
++    if let Some(op) = pending { cmd.env("P0_PENDING", op); }
++    let output = cmd.output().unwrap();
++    if let Some(dir) = std::env::var_os("AF1_EVIDENCE_DIR") {
++        let d=PathBuf::from(dir);
++        fs::write(d.join(format!("{label}.child.stdout.log")), &output.stdout).unwrap();
++        fs::write(d.join(format!("{label}.child.stderr.log")), &output.stderr).unwrap();
++        fs::write(d.join(format!("{label}.child.command.txt")),format!("{cmd:?}\nexit={:?}\n",output.status.code())).unwrap();
++    }
++    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
++    let text=String::from_utf8(output.stdout).unwrap();
++    let result=serde_json::from_str(text.lines().find_map(|s| s.strip_prefix("P0_RESULT ")).unwrap()).unwrap();
++    println!("{label}: {result}");
++    result
++}
++
++#[tokio::test]
++async fn p0_new_process_clean_reopen_without_inherited_capability() {
++    let (_t, p, o) = fixture().await;
++    let m=moment(&o).await;
++    let saved=submit(&o,new_u(&m),LATER).await;
++    let u=o.get(saved.result_id.as_ref().unwrap(),None).await.unwrap();
++    let business=product_digest(&o).await;
++    drop(o);
++    let before=snapshot(&p,"P0-clean-before");
++    let result=p0_child(&p.root,&u.id,None,"P0-clean");
++    assert_eq!(result["ready"],true,"new process cannot reopen: {result}");
++    assert_eq!(result["body"],u.body);
++    assert_eq!(result["revision"],u.revision);
++    assert_eq!(result["business"],business);
++    assert_eq!(result["refs"],ax10_refs_json(&u.refs));
++    assert_eq!(before,snapshot(&p,"P0-clean-after"));
++}
++
++#[tokio::test]
++async fn p0_new_process_pending_reconciles_metadata_without_business_replay() {
++    let (_t,p,o)=fixture().await;
++    let m=moment(&o).await;
++    let u=submit(&o,new_u(&m),LATER).await;
++    let request=Request::Moment{content:"must never replay after restart".into()};
++    let h=o.begin(&request).await.unwrap();
++    assert!(o.submit(&h,request,NEXT,Fault::AfterP).await.is_err());
++    let op=o.operations().await.unwrap().into_iter().find(|r|r.view.state=="unknown").unwrap().view.op_id;
++    let business=product_digest(&o).await;
++    drop(o);
++    let result=p0_child(&p.root,u.result_id.as_ref().unwrap(),Some(&op),"P0-pending");
++    assert_eq!(result["ready"],true,"new process pending is not admitted: {result}");
++    assert_eq!(result["business"],business);
++}
++
++#[tokio::test]
++async fn p0_new_process_unknown_sidecar_refuses_without_open_or_write() {
++    let (_t,p,o)=fixture().await;
++    drop(o);
++    fs::write(p.root.join(format!("{DB}-wal")),b"unknown original fixture").unwrap();
++    let before=snapshot(&p,"P0-unknown-before");
++    let result=p0_child(&p.root,"unused",None,"P0-unknown");
++    assert_eq!(result["ready"],false);
++    assert_eq!(result["sqlite_opens"],0);
++    assert_eq!(result["recovery_attempted"],false);
++    assert_eq!(before,snapshot(&p,"P0-unknown-after"));
++}
++
++#[tokio::test]
++async fn p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite() {
++    for kind in ["receipt_app", "receipt_format", "receipt_profile", "receipt_oversize", "missing_lock", "mixed", "unknown_journal", "busy"] {
++        let (_t,p,o)=fixture().await;
++        if kind != "busy" { drop(o); }
++        match kind {
++            "receipt_app" | "receipt_format" | "receipt_profile" => {
++                let mut r=p.receipt.clone();
++                match kind {
++                    "receipt_app"=>r.application_id="com.lifeos.review.m2c".into(),
++                    "receipt_format"=>r.format="unrecognized".into(),
++                    _=>r.profile_id="not-an-A-profile".into(),
++                }
++                fs::write(p.root.join(RECEIPT),serde_json::to_vec(&r).unwrap()).unwrap();
++            }
++            "receipt_oversize"=>fs::write(p.root.join(RECEIPT),vec![b' ';16385]).unwrap(),
++            "missing_lock"=>fs::remove_file(p.root.join(LOCK)).unwrap(),
++            "mixed"=>fs::write(p.root.join(".v15-a-init.pending.db"),b"original mixed").unwrap(),
++            "unknown_journal"=>{
++                let path=p.root.join(format!("{DB}-journal"));
++                fs::write(&path,[0u8;28]).unwrap();
++                fs::set_permissions(path,fs::Permissions::from_mode(0o600)).unwrap();
++            }
++            _=>{}
++        }
++        let label=format!("P0-refuse-{kind}");
++        let before=snapshot(&p,&format!("{label}-before"));
++        let result=p0_child(&p.root,"unused",None,&label);
++        assert_eq!(result["ready"],false,"{kind}");
++        assert_eq!(result["sqlite_opens"],0,"{kind}");
++        assert_eq!(result["recovery_attempted"],false,"{kind}");
++        assert_eq!(before,snapshot(&p,&format!("{label}-after")),"{kind}");
++    }
++}
++
++#[tokio::test]
++async fn p0_new_process_real_journal_uses_limited_r1_or_preserves_unknown_original() {
++    let (_t,p,o)=fixture().await;
++    let m=moment(&o).await;
++    let u=submit(&o,new_u(&m),LATER).await;
++    let business=product_digest(&o).await;
++    drop(o);
++    crash(&p,"raw_hot","P0-real-journal-crash");
++    let before=snapshot(&p,"P0-real-journal-before");
++    let result=p0_child(&p.root,u.result_id.as_ref().unwrap(),None,"P0-real-journal");
++    if result["ready"]==true {
++        assert_eq!(result["business"],business);
++        assert!(!p.root.join(format!("{DB}-journal")).exists());
++        println!("P0 real journal: engine rollback and S3 verified on Linux, no replay");
++    } else {
++        assert_eq!(result["code"],"a_unknown_journal_preserved");
++        assert_eq!(result["sqlite_opens"],0);
++        assert_eq!(before,snapshot(&p,"P0-real-journal-unknown-preserved"));
++        println!("P0 real journal: recovery not_run; unknown original preserved");
++    }
++}
++
+ fn ax10_record(label: &str, value: serde_json::Value) {
+     println!("AX10 {label}: {value}");
+     if let Some(dir) = std::env::var_os("AF1_EVIDENCE_DIR") {
+diff --git a/src-tauri/src/a_f1_transactions.rs b/src-tauri/src/a_f1_transactions.rs
+index 8765758..dbdc725 100644
+--- a/src-tauri/src/a_f1_transactions.rs
++++ b/src-tauri/src/a_f1_transactions.rs
+@@ -158,6 +158,20 @@ pub(super) enum Boundary {
+ }
+ 
+ async fn preview(c: &mut SqliteConnection, request: &Request) -> Result<String, MigrationError> {
++    Ok(preview_with_impact(c, request).await?.0)
++}
++
++#[derive(Clone, Debug, serde::Serialize)]
++pub(super) struct DeleteImpact {
++    pub(super) revisions: usize,
++    pub(super) source_references: usize,
++    pub(super) followups: usize,
++    pub(super) receipts: usize,
++    pub(super) artifacts: usize,
++    pub(super) historical_dependencies: usize,
++}
++
++async fn preview_with_impact(c: &mut SqliteConnection, request: &Request) -> Result<(String, Option<DeleteImpact>), MigrationError> {
+     let mut values = Vec::new();
+     match request {
+         Request::Revise{expected,..}=>{
+@@ -184,11 +198,20 @@ async fn preview(c: &mut SqliteConnection, request: &Request) -> Result<String,
+         _=>{}
+     }
+     // Only in RAM; never written to a receipt/log. Counts and identifiers bind the confirmed deletion scope.
+-    Ok(sha256_hex(
++    let len = |index: usize| -> Result<usize, MigrationError> {
++        serde_json::from_str::<Vec<serde_json::Value>>(&values[index])
++            .map(|v| v.len()).map_err(|_| fail("a_preview_encode"))
++    };
++    let impact = match request {
++        Request::DeleteMoment { .. } => Some(DeleteImpact { revisions: 0, source_references: len(0)?, followups: len(1)?, receipts: len(2)?, artifacts: len(3)?, historical_dependencies: len(4)? }),
++        Request::DeleteUnderstanding { .. } => Some(DeleteImpact { revisions: len(0)?, source_references: len(1)?, followups: len(2)?, receipts: len(3)?, artifacts: 0, historical_dependencies: 0 }),
++        _ => None,
++    };
++    Ok((sha256_hex(
+         serde_json::to_string(&values)
+             .map_err(|_| fail("a_preview_encode"))?
+             .as_bytes(),
+-    ))
++    ), impact))
+ }
+ impl Owner {
+     fn check_clean(&self) -> Result<(), MigrationError> {
+@@ -222,9 +245,12 @@ impl Owner {
+         Ok(c)
+     }
+     pub(super) async fn begin(&self, request: &Request) -> Result<Handle, MigrationError> {
++        self.begin_with_impact(request).await.map(|v| v.0)
++    }
++    pub(super) async fn begin_with_impact(&self, request: &Request) -> Result<(Handle, Option<DeleteImpact>), MigrationError> {
+         let mut c = self.read_connection().await?;
+         check_target(&mut c, request).await?;
+-        let preview = preview(&mut c, request).await?;
++        let (preview, impact) = preview_with_impact(&mut c, request).await?;
+         c.close().await.map_err(sql_fail)?;
+         let nonce = random_id("")?;
+         self.state.lock().await.entries.insert(
+@@ -235,10 +261,10 @@ impl Owner {
+                 flight: None,
+             },
+         );
+-        Ok(Handle {
++        Ok((Handle {
+             generation: self.generation.clone(),
+             nonce,
+-        })
++        }, impact))
+     }
+     pub(super) async fn abandon(&self, handle: &Handle) -> Result<(), MigrationError> {
+         if handle.generation != self.generation {
+diff --git a/src-tauri/src/android_v15_a.rs b/src-tauri/src/android_v15_a.rs
+new file mode 100644
+index 0000000..98efa07
+--- /dev/null
++++ b/src-tauri/src/android_v15_a.rs
+@@ -0,0 +1,108 @@
++//! Fixed Android A IPC. SQLx futures stay on a blocking worker, not the UI
++//! thread. Dropping an IPC waiter does not cancel/replay the owned native job.
++use super::api::{Api, Input};
++use super::*;
++use tauri::{Manager, State, WebviewWindow};
++
++#[derive(Default)]
++pub(crate) struct AndroidState {
++    // Admission failures are latched for this process, never engine-open polling.
++    init: tokio::sync::Mutex<Option<Result<Arc<Api>, String>>>,
++}
++fn public_error(e: MigrationError) -> String {
++    if e.code.len() <= 128 && e.code.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_' || b == b':') { e.code }
++    else { "blocked_preserved".into() }
++}
++async fn host(app: &tauri::AppHandle, state: &AndroidState) -> Result<Arc<Api>, String> {
++    let mut init=state.init.lock().await;
++    if init.is_none() { *init=Some(android_owner(app).await.map(|o|Arc::new(Api::new(o))).map_err(|e|e.code)); }
++    init.as_ref().unwrap().clone()
++}
++enum Call {
++    Storage,
++    Moments(usize,Option<String>), Moment(String,Option<String>),
++    Understandings(usize,Option<String>), Understanding(String,Option<String>), ByMoment(String),
++    Begin(Input), Abandon(String), Submit(String,Input),
++    Status(String), Operations, Resolve(String), Acknowledge(String,bool),
++}
++async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -> Result<Value,String> {
++    if window.label() != "main" || window.app_handle().config().identifier != APP {
++        return Err("a_application_identity_preserved".into());
++    }
++    let app=window.app_handle().clone();
++    // SQLx's existing generic verification futures do not promise Send. Running
++    // them locally on this owned worker preserves all verifiers/connections;
++    // no unsafe Send, new executor, UI-thread block_on or mutex-only lock.
++    tauri::async_runtime::spawn_blocking(move || tauri::async_runtime::block_on(async move {
++        let api=host(&app,&state).await?;
++        let result=match call {
++            Call::Storage=>api.ready().await,
++            Call::Moments(n,c)=>api.moments(n,c.as_deref()).await,
++            Call::Moment(id,r)=>api.moment(&id,r.as_deref()).await,
++            Call::Understandings(n,c)=>api.understandings(n,c.as_deref()).await,
++            Call::Understanding(id,r)=>api.understanding(&id,r.as_deref()).await,
++            Call::ByMoment(id)=>api.by_moment(&id).await,
++            Call::Begin(r)=>api.begin(r).await,
++            Call::Abandon(h)=>api.abandon(&h).await.map(|_|Value::Null),
++            Call::Submit(h,r)=>api.submit(&h,r).await,
++            Call::Status(op)=>api.status(&op).await,
++            Call::Operations=>api.operations().await,
++            Call::Resolve(op)=>api.resolve(&op).await,
++            Call::Acknowledge(op,confirmed)=>api.acknowledge(&op,confirmed).await,
++        };
++        result.map_err(public_error)
++    })).await.map_err(|_|"a_native_dispatch_unknown".to_string())?
++}
++#[tauri::command]
++pub(crate) async fn v15_a_storage_status(window: WebviewWindow, state: State<'_,Arc<AndroidState>>) -> Result<Value,String> {
++    dispatch(window,state.inner().clone(),Call::Storage).await
++}
++#[tauri::command]
++pub(crate) async fn v15_a_moment_list(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, limit: Option<usize>, cursor: Option<String>) -> Result<Value,String> {
++    dispatch(window,state.inner().clone(),Call::Moments(limit.unwrap_or(10),cursor)).await
++}
++#[tauri::command]
++pub(crate) async fn v15_a_moment_get(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, id: String, revision: Option<String>) -> Result<Value,String> {
++    dispatch(window,state.inner().clone(),Call::Moment(id,revision)).await
++}
++#[tauri::command]
++pub(crate) async fn v15_a_understanding_list(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, limit: Option<usize>, cursor: Option<String>) -> Result<Value,String> {
++    dispatch(window,state.inner().clone(),Call::Understandings(limit.unwrap_or(10),cursor)).await
++}
++#[tauri::command]
++pub(crate) async fn v15_a_understanding_get(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, id: String, revision: Option<String>) -> Result<Value,String> {
++    dispatch(window,state.inner().clone(),Call::Understanding(id,revision)).await
++}
++#[tauri::command]
++pub(crate) async fn v15_a_understanding_by_moment(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, id: String) -> Result<Value,String> {
++    dispatch(window,state.inner().clone(),Call::ByMoment(id)).await
++}
++#[tauri::command]
++pub(crate) async fn v15_a_begin_edit(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, request: Input) -> Result<Value,String> {
++    dispatch(window,state.inner().clone(),Call::Begin(request)).await
++}
++#[tauri::command]
++pub(crate) async fn v15_a_abandon_edit(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, handle: String) -> Result<Value,String> {
++    dispatch(window,state.inner().clone(),Call::Abandon(handle)).await
++}
++#[tauri::command]
++pub(crate) async fn v15_a_submit(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, handle: String, request: Input) -> Result<Value,String> {
++    dispatch(window,state.inner().clone(),Call::Submit(handle,request)).await
++}
++#[tauri::command]
++pub(crate) async fn v15_a_operation_status(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, op_id: String) -> Result<Value,String> {
++    dispatch(window,state.inner().clone(),Call::Status(op_id)).await
++}
++#[tauri::command]
++pub(crate) async fn v15_a_operation_list(window: WebviewWindow, state: State<'_,Arc<AndroidState>>) -> Result<Value,String> {
++    dispatch(window,state.inner().clone(),Call::Operations).await
++}
++#[tauri::command]
++pub(crate) async fn v15_a_resolve_pending(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, op_id: String, confirmed: bool) -> Result<Value,String> {
++    if !confirmed { return Err("a_confirmation_required".into()); }
++    dispatch(window,state.inner().clone(),Call::Resolve(op_id)).await
++}
++#[tauri::command]
++pub(crate) async fn v15_a_acknowledge_operation(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, op_id: String, confirmed: bool) -> Result<Value,String> {
++    dispatch(window,state.inner().clone(),Call::Acknowledge(op_id,confirmed)).await
++}
+diff --git a/src-tauri/src/lib.rs b/src-tauri/src/lib.rs
+index d0d2427..a152247 100644
+--- a/src-tauri/src/lib.rs
++++ b/src-tauri/src/lib.rs
+@@ -52,7 +52,34 @@ pub fn run() {
+ #[cfg(all(target_os = "android", feature = "android-pilot", debug_assertions))]
+ compile_error!("The Android pilot must be built without debug assertions.");
+ 
+-#[cfg(target_os = "android")]
++#[cfg(all(feature = "android-v15-understanding-a", any(feature = "android-pilot", feature = "android-pilot-online", feature = "desktop-schema-v5", feature = "founder-schema-v5")))]
++compile_error!("The isolated Android A feature cannot be combined with Pilot, desktop or Founder activation.");
++
++#[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
++#[cfg_attr(mobile, tauri::mobile_entry_point)]
++pub fn run() {
++    tauri::Builder::default()
++        .manage(std::sync::Arc::new(schema_v5_migration::a_f1_host::android::AndroidState::default()))
++        .invoke_handler(tauri::generate_handler![
++            schema_v5_migration::a_f1_host::android::v15_a_storage_status,
++            schema_v5_migration::a_f1_host::android::v15_a_moment_list,
++            schema_v5_migration::a_f1_host::android::v15_a_moment_get,
++            schema_v5_migration::a_f1_host::android::v15_a_understanding_list,
++            schema_v5_migration::a_f1_host::android::v15_a_understanding_get,
++            schema_v5_migration::a_f1_host::android::v15_a_understanding_by_moment,
++            schema_v5_migration::a_f1_host::android::v15_a_begin_edit,
++            schema_v5_migration::a_f1_host::android::v15_a_abandon_edit,
++            schema_v5_migration::a_f1_host::android::v15_a_submit,
++            schema_v5_migration::a_f1_host::android::v15_a_operation_status,
++            schema_v5_migration::a_f1_host::android::v15_a_operation_list,
++            schema_v5_migration::a_f1_host::android::v15_a_resolve_pending,
++            schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
++        ])
++        .run(tauri::generate_context!())
++        .expect("error while running the isolated synthetic Android A candidate");
++}
++
++#[cfg(all(target_os = "android", not(feature = "android-v15-understanding-a")))]
+ #[cfg_attr(mobile, tauri::mobile_entry_point)]
+ pub fn run() {
+     let builder = tauri::Builder::default();
+diff --git a/src-tauri/src/schema_v5_experience_write.rs b/src-tauri/src/schema_v5_experience_write.rs
+index 055e19e..b6838e6 100644
+--- a/src-tauri/src/schema_v5_experience_write.rs
++++ b/src-tauri/src/schema_v5_experience_write.rs
+@@ -1112,12 +1112,12 @@ pub(super) struct CoreTransaction<'a> {
+ }
+ 
+ impl<'a> CoreTransaction<'a> {
+-    #[cfg(all(test, target_os = "linux"))]
++    #[cfg(any(all(test, target_os = "linux"), all(target_os = "android", feature = "android-v15-understanding-a")))]
+     pub(super) fn from_verified_a(verified: super::a_f1_host::VerifiedCore<'a>) -> Self {
+         Self { connection: verified.into_connection() }
+     }
+ 
+-    #[cfg(all(test, target_os = "linux"))]
++    #[cfg(any(all(test, target_os = "linux"), all(target_os = "android", feature = "android-v15-understanding-a")))]
+     pub(super) fn connection_for_a(&mut self) -> &mut SqliteConnection {
+         self.connection
+     }
+diff --git a/src-tauri/src/schema_v5_migration.rs b/src-tauri/src/schema_v5_migration.rs
+index e4041aa..7faea42 100644
+--- a/src-tauri/src/schema_v5_migration.rs
++++ b/src-tauri/src/schema_v5_migration.rs
+@@ -21,9 +21,9 @@ mod evidence_lifecycle;
+ mod evidence_write;
+ #[path = "schema_v5_experience_write.rs"]
+ mod experience_write;
+-#[cfg(all(test, target_os = "linux"))]
++#[cfg(any(all(test, target_os = "linux"), all(target_os = "android", feature = "android-v15-understanding-a")))]
+ #[path = "a_f1_host.rs"]
+-mod a_f1_host;
++pub(crate) mod a_f1_host;
+ #[path = "schema_v5_historical_question_write.rs"]
+ mod historical_question_write;
+ #[path = "schema_v5_pattern_write.rs"]
+diff --git a/src-tauri/tauri.android-a.conf.json b/src-tauri/tauri.android-a.conf.json
+new file mode 100644
+index 0000000..7e1611e
+--- /dev/null
++++ b/src-tauri/tauri.android-a.conf.json
+@@ -0,0 +1,28 @@
++{
++  "$schema": "https://schema.tauri.app/config/2",
++  "productName": "Life OS Android A Synthetic Review",
++  "identifier": "com.lifeos.review.v15.a",
++  "build": {
++    "devUrl": null,
++    "frontendDist": "../dist",
++    "beforeBuildCommand": "pnpm run build:android:a:web"
++  },
++  "app": {
++    "security": {
++      "capabilities": [
++        "v15-understanding-a"
++      ]
++    },
++    "windows": [
++      {
++        "label": "main",
++        "title": "Life OS"
++      }
++    ]
++  },
++  "bundle": {
++    "icon": [
++      "icons/icon.png"
++    ]
++  }
++}
+diff --git a/src/android-v15-a/AndroidAApp.tsx b/src/android-v15-a/AndroidAApp.tsx
+new file mode 100644
+index 0000000..c2b3d70
+--- /dev/null
++++ b/src/android-v15-a/AndroidAApp.tsx
+@@ -0,0 +1,140 @@
++import React, { useEffect, useMemo, useRef, useState } from "react";
++import { client, type AClient, type Moment, type Operation, type Receipt, type Ref, type Request, type SourceChoice, type Understanding } from "./client";
++import { AFlow, terminal, type Prepared } from "./flow";
++import { type Draft, request, valid, moveSource } from "./draft";
++import { displayTitle } from "./view";
++import "./android-a.css";
++
++type Route = { page: "home" | "moments" | "understandings" | "edit" | "delete" | "operations" } | { page: "moment" | "understanding"; id: string; revision?: string | null };
++const date = (s: string) => new Date(s).toLocaleString("zh-TW", { hour12: false });
++const labels: Record<Receipt["state"], string> = {
++  in_progress: "仍在處理", unknown: "保存結果待確認", not_applied: "這次沒有保存", committed_current: "已讀回保存結果",
++  committed_not_current: "已保存，之後已有新版", committed_result_removed: "曾保存的內容已移除", committed_deleted: "已完成刪除", not_found: "查無此操作紀錄；不能據此判定未保存",
++};
++export function AndroidAApp({ store = client }: { store?: AClient }) {
++  const flow = useMemo(() => new AFlow(store), [store]);
++  const [, tick] = useState(0);
++  const [route, setRoute] = useState<Route>({ page: "home" });
++  const [ready, setReady] = useState(false);
++  const [blocked, setBlocked] = useState(false);
++  const [busy, setBusy] = useState(false);
++  const busyRef = useRef(false);
++  const epoch = useRef(0);
++  const [notice, setNotice] = useState("");
++  const [moments, setMoments] = useState<Moment[]>([]);
++  const [momentCursor, setMomentCursor] = useState<string | null>(null);
++  const [understandings, setUnderstandings] = useState<Understanding[]>([]);
++  const [uCursor, setUCursor] = useState<string | null>(null);
++  const [operations, setOperations] = useState<Operation[]>([]);
++  const [moment, setMoment] = useState<Moment | null>(null);
++  const [understanding, setUnderstanding] = useState<Understanding | null>(null);
++  const [related, setRelated] = useState<Understanding[]>([]);
++  const [draft, setDraft] = useState<Draft | null>(null);
++  const [prepared, setPrepared] = useState<Prepared | null>(null);
++  const [closureViews, setClosureViews] = useState<Record<string, Receipt>>({});
++  const go = (next: Route, push = true) => { ++epoch.current; setBlocked(true); setMoment(null); setUnderstanding(null); setRelated([]); if (push) window.history.pushState(next, ""); setRoute(next); };
++  useEffect(() => flow.subscribe(() => tick(n => n + 1)), [flow]);
++  useEffect(() => {
++    let live = true;
++    window.history.replaceState({ page: "home" }, "");
++    store.ready().then(() => { if (live) setReady(true); }).catch(() => { if (live) { setBlocked(true); setNotice("無法開啟儲存，原資料已保留。請保留畫面供檢查，不要清除 App 資料。"); } });
++    return () => { live = false; ++epoch.current; };
++  }, [store]);
++  useEffect(() => {
++    const back = () => {
++      if (busyRef.current) { ++epoch.current; setNotice("已送出的保存仍可能完成；請回到確認保存結果，不會自動重送。"); }
++      if (prepared && !busyRef.current) void flow.cancel(prepared).catch(() => setNotice("放棄狀態尚未確認；不會重新送出。")).finally(() => setPrepared(null));
++      go((window.history.state as Route | null) ?? { page: "home" }, false);
++    };
++    window.addEventListener("popstate", back); return () => window.removeEventListener("popstate", back);
++  }, [prepared, flow]);
++  const reload = async (token = epoch.current) => {
++    const [m, u, ops] = await Promise.all([store.moments(), store.understandings(), store.operations()]);
++    const details = await Promise.all(u.ids.map(id => store.understanding(id)));
++    if (token !== epoch.current) return;
++    setMoments(m.items); setMomentCursor(m.cursor); setUnderstandings(details); setUCursor(u.cursor); setOperations(ops); setBlocked(false);
++  };
++  useEffect(() => {
++    if (!ready) return;
++    const token = ++epoch.current;
++    void (async () => {
++      await reload(token);
++      if (route.page === "moment") {
++        const m = await store.moment(route.id, route.revision);
++        const ids = await store.byMoment(route.id);
++        const us = await Promise.all(ids.map(id => store.understanding(id)));
++        if (token === epoch.current) { setMoment(m); setRelated(us); }
++      }
++      if (route.page === "understanding") {
++        const u = await store.understanding(route.id, route.revision);
++        if (token === epoch.current) setUnderstanding(u);
++      }
++    })().catch(() => { if (token === epoch.current) { setBlocked(true); setMoment(null); setUnderstanding(null); setRelated([]); setMoments([]); setUnderstandings([]); setOperations([]); setMomentCursor(null); setUCursor(null); setNotice("目前讀回未能核對。資料已保留，請勿重送或清除資料。"); } });
++  }, [ready, route]);
++  const act = async (work: () => Promise<void>) => {
++    if (busyRef.current) return;
++    busyRef.current = true; setBusy(true);
++    try { await work(); }
++    catch {
++      setNotice("這次操作的回覆未能核對；保存與結案結果請分別查看，不會自動重送。");
++      try { setOperations(await store.operations()); } catch { setBlocked(true); }
++    }
++    finally { busyRef.current = false; setBusy(false); }
++  };
++  const beginDraft = (d: Draft) => {
++    if (draft) { setNotice("已有未保存的草稿；請先繼續或明確放棄。"); go({ page: "edit" }); return; }
++    setDraft(d); go({ page: "edit" });
++  };
++  const finish = async (r: Receipt, kind: Request["kind"]) => {
++    if (!r.state.startsWith("committed_")) { setNotice(labels[r.state]); go({ page: "operations" }); return; }
++    setDraft(null); setPrepared(null); setMoment(null); setUnderstanding(null); setRelated([]); setMoments([]); setUnderstandings([]); setOperations([]); setMomentCursor(null); setUCursor(null); setBlocked(true);
++    setNotice(labels[r.state]);
++    if (r.result_id) go({ page: kind === "u_create" || kind === "u_revise" ? "understanding" : "moment", id: r.result_id, revision: r.revision });
++    else go({ page: kind === "u_delete" ? "understandings" : "moments" });
++  };
++  const deletePreview = (r: Request) => void act(async () => {
++    if (draft) { setNotice("請先處理未保存的草稿，再開始刪除。"); return; }
++    setPrepared(await flow.prepare(r)); go({ page: "delete" });
++  });
++  const sourceText = (ref: Ref) => ref.state === "removed" ? "這個片刻已移除" : "當時引用的片刻版本";
++  const openResult = (r: Receipt, kind: Request["kind"]) => { if (r.result_id) go({ page: kind === "u_create" || kind === "u_revise" ? "understanding" : "moment", id: r.result_id, revision: r.revision }); };
++  const capacity = operations.length >= 64;
++  const unsettled = operations.some(o => o.view.state === "unknown" || o.view.state === "in_progress");
++  const canWrite = ready && !blocked && !busy && !capacity && !unsettled;
++  const loadMore = (kind: "moment" | "understanding") => void act(async () => {
++    const token = epoch.current;
++    if (kind === "moment" && momentCursor) {
++      const page = await store.moments(momentCursor); if (token !== epoch.current) return;
++      setMoments(old => [...new Map([...old, ...page.items].map(m => [m.id, m])).values()]); setMomentCursor(page.cursor);
++    } else if (kind === "understanding" && uCursor) {
++      const page = await store.understandings(uCursor); const rows = await Promise.all(page.ids.map(id => store.understanding(id))); if (token !== epoch.current) return;
++      setUnderstandings(old => [...new Map([...old, ...rows].map(u => [u.id, u])).values()]); setUCursor(page.cursor);
++    }
++  });
++  return <div className="a-shell">
++    <header className="a-header"><button onClick={() => go({ page: "home" })} disabled={busy}>Life OS</button><span>離線 · 合成資料練習版</span></header>
++    <p className="a-boundary">只輸入虛構內容。這裡沒有 AI；已存內容可重開，未存草稿可能消失。</p>
++    <nav aria-label="主要導覽">{([['home', '今天'], ['moments', '回看'], ['understandings', '我的理解']] as const).map(([page, label]) => <button key={page} aria-current={route.page === page ? "page" : undefined} disabled={busy} onClick={() => go({ page })}>{label}</button>)}</nav>
++    {notice && <p role="status" className="a-notice">{notice}<button aria-label="關閉提示" onClick={() => setNotice("")}>×</button></p>}
++    {flow.business.state === "saving" && <p role="status">保存中；離開畫面不代表取消。</p>}
++    {flow.business.state === "unknown" && <p role="alert">保存結果待確認。請核對已存內容，不要重送這份草稿。<button onClick={() => go({ page: "operations" })}>確認保存結果</button><button disabled={busy || unsettled || blocked || capacity} onClick={() => { flow.beginNewIntent(); setNotice("已另開新操作；上次保存結果並未被判定為未保存，不會自動重送。"); }}>我已檢查已存內容，另開新操作</button></p>}
++    {flow.business.state === "saved" && flow.business.result && <p role="status">保存結果：{labels[flow.business.result.state]}</p>}
++    {flow.priorUnknown && <p>先前一次保存仍須依已存內容核對；新操作不代表它沒有保存。</p>}
++    {capacity && <p role="alert">已有 64 筆待確認的操作。先核對並完成其中一筆，再新增內容。</p>}
++    {!ready && !blocked && <p>正在核對儲存…</p>}
++    {ready && route.page === "home" && <main><p className="a-eyebrow">留下片刻，也留下自己的理解</p><h1>今天，想記下什麼？</h1><button className="a-primary" disabled={!canWrite} onClick={() => beginDraft({ kind: "moment", content: "" })}>記下片刻</button>{draft && <section><h2>從上次繼續</h2><button onClick={() => go({ page: "edit" })}>繼續未保存的草稿</button></section>}<section><h2>最近留下的</h2>{moments.slice(0, 3).map(m => <button className="a-row" key={m.id} onClick={() => go({ page: "moment", id: m.id })}><time>{date(m.created_at)}</time><span>{m.content.slice(0, 100)}</span></button>)}</section><button onClick={() => go({ page: "operations" })}>確認保存結果{operations.length ? `（${operations.length}）` : ""}</button></main>}
++    {ready && route.page === "moments" && <main><h1>回看片刻</h1>{moments.map(m => <button className="a-row" key={m.id} onClick={() => go({ page: "moment", id: m.id })}><time>{date(m.created_at)}</time><span>{m.content.slice(0, 160)}</span></button>)}{momentCursor && <button disabled={busy} onClick={() => loadMore("moment")}>載入更多片刻</button>}{!moments.length && <p>還沒有留下片刻。</p>}</main>}
++    {ready && route.page === "understandings" && <main><h1>我的理解</h1>{understandings.map(u => <button className="a-row" key={u.id} onClick={() => go({ page: "understanding", id: u.id })}><strong>{displayTitle(u)}</strong><span>{u.title ? u.body.slice(0, 120) : Array.from(u.body.trimStart()).slice(36, 120).join("")}</span></button>)}{uCursor && <button disabled={busy} onClick={() => loadMore("understanding")}>載入更多理解</button>}{!understandings.length && <p>理解可以由你自己寫下，不需要先有 AI 回應。</p>}</main>}
++    {route.page === "moment" && moment && <main><h1>記下的片刻</h1><time>{date(moment.created_at)}</time><p className="a-prose">{moment.content}</p>{moment.current_revision && moment.current_revision !== moment.revision ? <><p>這是當時的版本。</p><button onClick={() => go({ page: "moment", id: moment.id })}>查看目前片刻</button></> : <><button disabled={!canWrite} onClick={() => beginDraft({ kind: "moment", content: moment.content, target: moment })}>更正片刻</button><button disabled={!canWrite} onClick={() => beginDraft({ kind: "understanding", title: "", body: "", sources: [{ action: "add", source: moment.id, revision: moment.revision, role: "start" }] })}>寫下我的理解</button><button disabled={!canWrite} onClick={() => deletePreview({ kind: "moment_delete", id: moment.id, expected: moment.revision })}>刪除片刻…</button></>}<section><h2>這個片刻的理解</h2>{related.map(u => <button className="a-row" key={u.id} onClick={() => go({ page: "understanding", id: u.id })}>{displayTitle(u)}</button>)}{moment.links?.map(l => <button key={l.revision} onClick={() => go({ page: "understanding", id: l.understanding, revision: l.revision })}>回到新增片刻時的理解版本</button>)}</section></main>}
++    {route.page === "understanding" && understanding && <main><p className="a-eyebrow">本人寫下 · 第 {understanding.seq} 版</p><h1>{displayTitle(understanding)}</h1><p className="a-prose">{understanding.body}</p>{route.revision && <button onClick={() => go({ page: "understanding", id: understanding.id })}>查看目前版本，才能編輯</button>}{!route.revision && <><button disabled={!canWrite} onClick={() => beginDraft({ kind: "understanding", target: understanding, title: understanding.title || "", body: understanding.body, sources: understanding.refs.map(r => ({ action: "keep", ordinal: r.ordinal })) })}>修訂我的理解</button><button disabled={!canWrite} onClick={() => beginDraft({ kind: "moment", content: "", linked: understanding })}>新增後來的片刻</button><button disabled={!canWrite} onClick={() => deletePreview({ kind: "u_delete", id: understanding.id, expected: understanding.revision })}>刪除這份理解…</button></>}<details><summary>這份理解的出處</summary>{understanding.refs.map(r => <div className="a-source" key={r.ordinal}><span>{r.role === "start" ? "起點 · " : ""}{sourceText(r)}</span>{r.state === "bound" && r.source && <button onClick={() => go({ page: "moment", id: r.source!, revision: r.revision })}>查看當時版本</button>}</div>)}<p>來源移除不會刪掉你自寫的文字或摘錄。</p></details></main>}
++    {route.page === "edit" && draft && <main><p className="a-eyebrow">{draft.kind === "moment" ? "記下片刻" : "留下自己的理解"}</p><h1>{draft.kind === "moment" ? draft.linked ? "後來，發生了什麼？" : "想留下什麼？" : "我現在怎麼理解這件事？"}</h1>{draft.kind === "understanding" && <><label htmlFor="a-title">給這份理解一個名字（可留白）</label><p id="a-title-help">留白時，會用內容開頭作為標題。</p><input id="a-title" aria-describedby="a-title-help" autoComplete="off" value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })} /></>}<label htmlFor="a-body">{draft.kind === "moment" ? "片刻內容" : "我的理解"}</label><textarea id="a-body" autoComplete="off" rows={8} value={draft.kind === "moment" ? draft.content : draft.body} onChange={e => setDraft(draft.kind === "moment" ? { ...draft, content: e.target.value } : { ...draft, body: e.target.value })} />{draft.kind === "moment" && draft.linked && <><p>會連回這份理解的當時版本，不改動理解或出處。</p><button onClick={() => setDraft({ kind: "moment", content: draft.content })}>改為單獨保存片刻</button></>}{draft.kind === "understanding" && <section><h2>與這份理解相關的片刻</h2><p>已選 {draft.sources.length}／32；已移除的保留出處也計入。</p><ol className="a-selected">{draft.sources.map((s, i) => {
++      const ref = s.action === "keep" ? draft.target?.refs.find(r => r.ordinal === s.ordinal) : null;
++      const source = s.action === "add" ? s.source : ref?.source;
++      const revision = s.action === "add" ? s.revision : ref?.revision;
++      return <li key={s.action === "keep" ? `keep-${s.ordinal}` : s.source}><span>{ref?.state === "removed" ? "這個片刻已移除" : "已選片刻的當時版本"}{(s.action === "add" ? s.role : ref?.role) === "start" ? " · 起點" : ""}</span>{source && <button onClick={() => go({ page: "moment", id: source, revision })}>查看當時版本</button>}<button aria-label={`上移第${i + 1}條出處`} disabled={i === 0} onClick={() => setDraft({ ...draft, sources: moveSource(draft.sources, i, i - 1) })}>↑</button><button aria-label={`下移第${i + 1}條出處`} disabled={i === draft.sources.length - 1} onClick={() => setDraft({ ...draft, sources: moveSource(draft.sources, i, i + 1) })}>↓</button></li>;
++    })}</ol><p>新建需要一條起點；修訂可以沒有起點。取消起點不會自動提升其他出處。</p>{draft.target?.refs.map(r => <label className="a-choice" key={r.ordinal}><input type="checkbox" checked={draft.sources.some(s => s.action === "keep" && s.ordinal === r.ordinal)} onChange={e => setDraft({ ...draft, sources: e.target.checked ? [...draft.sources, { action: "keep", ordinal: r.ordinal }] : draft.sources.filter(s => s.action !== "keep" || s.ordinal !== r.ordinal) })} /><span>{sourceText(r)}{r.role === "start" ? " · 起點" : ""}</span></label>)}{moments.filter(m => !draft.target?.refs.some(r => r.state === "bound" && r.source === m.id && draft.sources.some(s => s.action === "keep" && s.ordinal === r.ordinal))).map(m => { const selected = draft.sources.find(s => s.action === "add" && s.source === m.id); return <div className="a-source" key={m.id}><label className="a-choice"><input type="checkbox" checked={!!selected} onChange={e => setDraft({ ...draft, sources: e.target.checked ? [...draft.sources, { action: "add", source: m.id, revision: m.revision, role: !draft.target && draft.sources.length === 0 ? "start" : "later" }] : draft.sources.filter(s => s.action !== "add" || s.source !== m.id) })} /><span>{m.content.slice(0, 100)}</span></label>{selected?.action === "add" && <label className="a-choice"><input type="radio" name="start-source" checked={selected.role === "start"} onChange={() => setDraft({ ...draft, sources: draft.sources.map(s => s.action === "add" ? { ...s, role: s.source === m.id ? "start" : "later" } : s) })} />以這個片刻為起點</label>}</div>; })}{momentCursor && <button disabled={busy} onClick={() => loadMore("moment")}>載入更多可選片刻</button>}<p>出處固定在選取時的版本，不會自動跟著來源更正。</p></section>}<button className="a-primary" disabled={!canWrite || !valid(draft) || flow.business.state === "unknown"} onClick={() => void act(async () => { const r = request(draft); await finish(await flow.save(r), r.kind); })}>保存</button><button disabled={busy} onClick={() => go({ page: "home" })}>先放著，回到今天</button><button disabled={busy} onClick={() => { setDraft(null); setNotice("已放下草稿；不會撤銷可能已送出或已保存的內容。"); go({ page: "home" }); }}>放下這份草稿</button></main>}
++    {route.page === "delete" && prepared && <main><h1>先確認刪除影響</h1><p>{prepared.request.kind === "u_delete" ? "將刪除這份本人理解的所有版本與關聯；原片刻會保留。" : "將刪除片刻內容並移除系統出處與導覽；你自寫的理解仍會保留。"}</p><p>{prepared.request.kind === "u_delete" ? `將刪除 ${prepared.impact?.revisions ?? 0} 個理解版本，並移除 ${prepared.impact?.source_references ?? 0} 筆出處與 ${prepared.impact?.followups ?? 0} 個導覽關聯。` : `將移除 ${prepared.impact?.source_references ?? 0} 筆出處指標與 ${prepared.impact?.followups ?? 0} 個導覽關聯；本人理解版本不會被刪除。`}</p><p>相關保存確認紀錄的結果識別也會一併清理。</p><p>不提供復原。內容已變動時，必須重新預覽。</p><button className="a-danger" disabled={!canWrite} onClick={() => void act(async () => { const edit = prepared; await finish(await flow.confirm(edit), edit.request.kind); })}>確認刪除</button><button disabled={busy} onClick={() => void act(async () => { await flow.cancel(prepared); setPrepared(null); go({ page: "home" }); })}>取消，不刪除</button></main>}
++    {ready && route.page === "operations" && <main><h1>確認保存結果</h1><p>保存內容與完成這次確認是兩件事；確認不會重新送出內容。</p>{operations.map(o => <section className="a-operation" key={o.view.op_id}><time>{date(o.prepared_at)}</time><h2>{labels[o.view.state]}</h2>{o.view.result_id && <button disabled={busy} onClick={() => openResult(o.view, o.kind)}>查看已存內容</button>}{o.view.state === "unknown" && <button disabled={busy} onClick={() => void act(async () => { await store.resolve(o.view.op_id); await reload(); setNotice("已按原生契約核對；沒有重送內容。"); })}>核對這次保存</button>}{terminal(o.view) && <button disabled={busy} onClick={() => void act(async () => { setClosureViews(v => ({ ...v, [o.view.op_id]: o.view })); await flow.closeReceipt(o.view); await reload(); })}>我已核對，完成這次確認</button>}</section>)}{!operations.length && <p>目前沒有待確認的操作紀錄。查不到紀錄不代表內容沒有保存。</p>}{Object.entries(closureViews).map(([op]) => { const state = flow.closures.get(op); return state && <section className="a-operation" key={op}><p>{state === "closed" ? "這次確認已完成；原保存結果不變。" : state === "not_found" ? "已查不到這筆確認紀錄；不能據此判定原內容未保存，也不會重建或重送。" : state === "receipt_present" ? "紀錄仍在，尚未確認結案；請重新核對上方結果。" : "結案待確認；不先宣稱已完成。"}</p>{state !== "closed" && <button disabled={busy} onClick={() => void act(async () => { await flow.checkClosure(op); await reload(); })}>查回結案狀態</button>}</section>; })}</main>}
++    {ready && route.page !== "home" && route.page !== "edit" && route.page !== "delete" && <footer><button disabled={busy} onClick={() => go({ page: "operations" })}>確認保存結果</button></footer>}
++  </div>;
++}
+diff --git a/src/android-v15-a/android-a.css b/src/android-v15-a/android-a.css
+new file mode 100644
+index 0000000..1aef830
+--- /dev/null
++++ b/src/android-v15-a/android-a.css
+@@ -0,0 +1,16 @@
++.a-shell { max-width: 46rem; margin: auto; padding: max(1rem, env(safe-area-inset-top)) 1.1rem max(2rem, env(safe-area-inset-bottom)); line-height: 1.65; color: #292b29; }
++.a-header { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
++.a-header button { font-weight: 700; font-size: 1.3rem; background: none; padding-left: 0; }
++.a-header span, .a-boundary, .a-eyebrow, .a-shell time { color: #555f56; font-size: .88rem; }
++.a-shell nav { display: flex; gap: .5rem; border-bottom: 1px solid #d5d9cf; padding: .5rem 0 1rem; }
++.a-shell nav button[aria-current=page] { background: #e0e9db; color: #243e2b; font-weight: 700; }
++.a-shell main { padding: 1.4rem 0; } .a-shell h1 { font-size: clamp(1.5rem, 5.5vw, 2.1rem); line-height: 1.4; margin: .5rem 0 1.4rem; } .a-shell h2 { font-size: 1.08rem; }
++.a-shell button { cursor: pointer; min-height: 44px; border: 1px solid #b9c5b6; border-radius: .7rem; padding: .65rem .9rem; margin: .3rem .4rem .3rem 0; color: #24452f; background: #f4f7ef; font: inherit; }
++.a-shell button:disabled { cursor: default; opacity: .55; } .a-shell button:focus-visible, .a-shell input:focus-visible { outline: 3px solid #7c986a; outline-offset: 3px; }
++.a-shell .a-primary { color: white; background: #385740; border-color: #385740; } .a-shell .a-danger { color: #742b20; background: #fbede5; border-color: #b4695c; }
++.a-shell .a-row { display: flex; flex-direction: column; text-align: left; width: 100%; background: #fffdf7; overflow-wrap: anywhere; padding: 1rem; margin-bottom: .7rem; gap: .4rem; }
++.a-shell label { display: block; margin: 1rem 0; } .a-shell textarea, .a-shell input:not([type=checkbox]):not([type=radio]) { display: block; width: 100%; padding: .9rem; color: #292b29; background: #fffdf7; border: 1px solid #939f8e; border-radius: .7rem; font: inherit; line-height: 1.65; }
++.a-shell textarea { resize: vertical; min-height: 12rem; } .a-shell input[type=checkbox], .a-shell input[type=radio] { width: 1.3rem; height: 1.3rem; flex-shrink: 0; accent-color: #385740; }
++.a-shell .a-choice { display: flex; gap: .8rem; align-items: center; padding: .3rem; } .a-shell section, .a-shell details { margin: 1.7rem 0; } .a-source, .a-operation { border: 1px solid #d5d9cf; border-radius: .7rem; padding: .8rem; background: #fffdf7; }
++.a-prose { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.06rem; padding: 1rem 0; } .a-notice { background: #eaf0e3; padding: .8rem; border-radius: .6rem; } .a-notice button { float: right; min-width: 44px; margin: -.3rem; } .a-shell [role=alert] { padding: .9rem; border: 1px solid #b57b49; background: #fff1df; border-radius: .6rem; }
++.a-shell summary { cursor: pointer; min-height: 44px; padding: .5rem 0; } .a-shell footer { border-top: 1px solid #d5d9cf; padding-top: .5rem; }
+diff --git a/src/android-v15-a/client.ts b/src/android-v15-a/client.ts
+new file mode 100644
+index 0000000..cd5a744
+--- /dev/null
++++ b/src/android-v15-a/client.ts
+@@ -0,0 +1,48 @@
++import { invoke } from "@tauri-apps/api/core";
++
++export type SourceChoice = { action: "add"; source: string; revision: string; role: "start" | "later" } | { action: "keep"; ordinal: number };
++export type Request =
++  | { kind: "moment_create"; content: string }
++  | { kind: "moment_correct"; id: string; expected: string; content: string }
++  | { kind: "moment_delete"; id: string; expected: string }
++  | { kind: "u_create"; title: string | null; body: string; sources: SourceChoice[] }
++  | { kind: "u_revise"; id: string; expected: string; title: string | null; body: string; sources: SourceChoice[] }
++  | { kind: "u_delete"; id: string; expected: string }
++  | { kind: "moment_create_linked"; content: string; understanding: string; expected: string };
++export type Ref = { ordinal: number; role: "start" | "later"; state: "bound" | "removed"; source: string | null; revision: string | null };
++export type Understanding = { id: string; revision: string; seq: number; title: string | null; body: string; refs: Ref[] };
++export type Moment = { id: string; revision: string; content: string; created_at: string; updated_at: string; current_revision?: string; links?: { understanding: string; revision: string }[] };
++export type Receipt = { op_id: string; state: "in_progress" | "unknown" | "not_applied" | "committed_current" | "committed_not_current" | "committed_result_removed" | "committed_deleted" | "not_found"; result_id: string | null; revision: string | null };
++export type Operation = { view: Receipt; kind: Request["kind"]; prepared_at: string; settled_at: string | null };
++export type Impact = { revisions: number; source_references: number; followups: number; receipts: number; artifacts: number; historical_dependencies: number };
++export type Edit = { handle: string; impact: Impact | null };
++export interface AClient {
++  ready(): Promise<{ state: "ready"; synthetic_only: true }>;
++  moments(cursor?: string | null): Promise<{ items: Moment[]; cursor: string | null }>;
++  moment(id: string, revision?: string | null): Promise<Moment>;
++  understandings(cursor?: string | null): Promise<{ ids: string[]; cursor: string | null }>;
++  understanding(id: string, revision?: string | null): Promise<Understanding>;
++  byMoment(id: string): Promise<string[]>;
++  begin(request: Request): Promise<Edit>;
++  abandon(handle: string): Promise<void>;
++  submit(handle: string, request: Request): Promise<Receipt>;
++  status(op: string): Promise<Receipt>;
++  operations(): Promise<Operation[]>;
++  resolve(op: string): Promise<Receipt>;
++  acknowledge(op: string): Promise<{ closure: "closed" }>;
++}
++export const client: AClient = {
++  ready: () => invoke("v15_a_storage_status"),
++  moments: (cursor = null) => invoke("v15_a_moment_list", { limit: 10, cursor }),
++  moment: (id, revision = null) => invoke("v15_a_moment_get", { id, revision }),
++  understandings: (cursor = null) => invoke("v15_a_understanding_list", { limit: 10, cursor }),
++  understanding: (id, revision = null) => invoke("v15_a_understanding_get", { id, revision }),
++  byMoment: (id) => invoke("v15_a_understanding_by_moment", { id }),
++  begin: (request) => invoke("v15_a_begin_edit", { request }),
++  abandon: (handle) => invoke("v15_a_abandon_edit", { handle }),
++  submit: (handle, request) => invoke("v15_a_submit", { handle, request }),
++  status: (opId) => invoke("v15_a_operation_status", { opId }),
++  operations: () => invoke("v15_a_operation_list"),
++  resolve: (opId) => invoke("v15_a_resolve_pending", { opId, confirmed: true }),
++  acknowledge: (opId) => invoke("v15_a_acknowledge_operation", { opId, confirmed: true }),
++};
+diff --git a/src/android-v15-a/draft.test.ts b/src/android-v15-a/draft.test.ts
+new file mode 100644
+index 0000000..9554e19
+--- /dev/null
++++ b/src/android-v15-a/draft.test.ts
+@@ -0,0 +1,31 @@
++import { describe, expect, it } from "vitest";
++import { valid, request, moveSource, type Draft } from "./draft";
++import type { SourceChoice, Understanding } from "./client";
++const sources = (n: number): SourceChoice[] => Array.from({ length: n }, (_, i) => ({ action: "add", source: `source-${i}`, revision: `revision-${i}`, role: i === 0 ? "start" : "later" }));
++const create = (n: number): Draft => ({ kind: "understanding", title: "", body: "synthetic view", sources: sources(n) });
++describe("Android A draft contract", () => {
++  it("accepts 32 distinct exact sources and rejects zero and 33", () => { expect(valid(create(32))).toBe(true); expect(valid(create(0))).toBe(false); expect(valid(create(33))).toBe(false); });
++  it("counts removed sources and permits revisions without a start", () => {
++    const target: Understanding = { id: "u", revision: "r", seq: 1, title: null, body: "mine", refs: [{ ordinal: 1, role: "later", state: "removed", source: null, revision: null }] };
++    const d: Draft = { kind: "understanding", target, title: "", body: "still mine", sources: [{ action: "keep", ordinal: 1 }, ...sources(31).map(s => s.action === "add" ? { ...s, role: "later" as const } : s)] };
++    expect(valid(d)).toBe(true); d.sources.push({ action: "add", source: "source-32", revision: "revision-32", role: "later" }); expect(valid(d)).toBe(false);
++    d.sources = [{ action: "keep", ordinal: 1 }]; expect(valid(d)).toBe(true);
++  });
++  it("does not promote another selected source when the start is removed", () => {
++    const d = create(2); if (d.kind !== "understanding") throw new Error(); d.sources = d.sources.slice(1); expect(valid(d)).toBe(false);
++  });
++  it("enforces UTF-8 limits and does not persist a fallback title", () => {
++    const d = create(1); if (d.kind !== "understanding") throw new Error(); d.title = "字".repeat(85) + "a"; expect(valid(d)).toBe(true);
++    d.title += "a"; expect(valid(d)).toBe(false); d.title = " "; const r = request(d); expect("title" in r && r.title).toBe(null);
++    d.body = "字".repeat(10922) + "ab"; expect(valid(d)).toBe(true); d.body += "a"; expect(valid(d)).toBe(false);
++  });
++  it("submits exactly the visible selected order, without rewriting roles", () => {
++    const d = create(3); if (d.kind !== "understanding") throw new Error(); d.sources = moveSource(d.sources, 0, 2);
++    expect(d.sources.map(s => s.action === "add" ? s.source : "removed")).toEqual(["source-1", "source-2", "source-0"]);
++    expect(d.sources[2]).toMatchObject({ role: "start" }); expect(request(d)).toMatchObject({ sources: d.sources });
++  });
++  it("does not turn an explicit follow-up into a revision", () => {
++    const linked: Understanding = { id: "u", revision: "r", seq: 1, title: null, body: "mine", refs: [] };
++    expect(request({ kind: "moment", content: "later", linked })).toEqual({ kind: "moment_create_linked", content: "later", understanding: "u", expected: "r" });
++  });
++});
+diff --git a/src/android-v15-a/draft.ts b/src/android-v15-a/draft.ts
+new file mode 100644
+index 0000000..e9f656a
+--- /dev/null
++++ b/src/android-v15-a/draft.ts
+@@ -0,0 +1,29 @@
++import type { Moment, Request, SourceChoice, Understanding } from "./client";
++export type Draft = { kind: "moment"; content: string; target?: Moment; linked?: Understanding } | { kind: "understanding"; title: string; body: string; sources: SourceChoice[]; target?: Understanding };
++const bytes = (s: string) => new TextEncoder().encode(s).length;
++export function request(d: Draft): Request {
++  if (d.kind === "moment") return d.target ? { kind: "moment_correct", id: d.target.id, expected: d.target.revision, content: d.content } : d.linked ? { kind: "moment_create_linked", understanding: d.linked.id, expected: d.linked.revision, content: d.content } : { kind: "moment_create", content: d.content };
++  return d.target ? { kind: "u_revise", id: d.target.id, expected: d.target.revision, title: d.title.trim() || null, body: d.body, sources: d.sources } : { kind: "u_create", title: d.title.trim() || null, body: d.body, sources: d.sources };
++}
++export function valid(d: Draft): boolean {
++  const body = d.kind === "moment" ? d.content : d.body;
++  if (!body.trim() || body.includes("\0") || bytes(body) > 32768) return false;
++  if (d.kind === "moment") return true;
++  const ordinals = new Set<number>(), bound = new Set<string>(); let starts = 0;
++  for (const s of d.sources) {
++    if (s.action === "keep") {
++      const ref = d.target?.refs.find(r => r.ordinal === s.ordinal);
++      if (!ref || ordinals.has(s.ordinal)) return false; ordinals.add(s.ordinal);
++      if (ref.role === "start") ++starts;
++      if (ref.state === "bound" && ref.source) { if (bound.has(ref.source)) return false; bound.add(ref.source); }
++    } else {
++      if (!s.source || !s.revision || bound.has(s.source)) return false; bound.add(s.source);
++      if (s.role === "start") ++starts;
++    }
++  }
++  return bytes(d.title.trim()) <= 256 && !d.title.includes("\0") && d.sources.length >= 1 && d.sources.length <= 32 && starts <= 1 && (!!d.target || starts === 1);
++}
++export function moveSource(sources: SourceChoice[], from: number, to: number): SourceChoice[] {
++  if (from < 0 || to < 0 || from >= sources.length || to >= sources.length) return sources;
++  const next = [...sources]; const [item] = next.splice(from, 1); next.splice(to, 0, item); return next;
++}
+diff --git a/src/android-v15-a/flow.test.ts b/src/android-v15-a/flow.test.ts
+new file mode 100644
+index 0000000..a11cd4b
+--- /dev/null
++++ b/src/android-v15-a/flow.test.ts
+@@ -0,0 +1,88 @@
++import { describe, expect, it, vi } from "vitest";
++import { AFlow } from "./flow";
++import type { AClient, Receipt, Request } from "./client";
++const saved: Receipt = { op_id: "op-one", state: "committed_current", result_id: "moment-one", revision: "r-one" };
++const request: Request = { kind: "moment_create", content: "synthetic text" };
++function fixture() {
++  const store = {
++    begin: vi.fn(async () => ({ handle: "handle-one", impact: null })),
++    submit: vi.fn(async () => saved),
++    status: vi.fn(async () => saved),
++    acknowledge: vi.fn(async () => ({ closure: "closed" as const })),
++    abandon: vi.fn(async () => {}),
++  } as unknown as AClient;
++  return { store, flow: new AFlow(store) };
++}
++describe("Android A save and terminal closure are independent", () => {
++  it("shares a concurrent same-input save, including different property order", async () => {
++    const { store, flow } = fixture();
++    const [a,b] = await Promise.all([flow.save(request), flow.save({ content: "synthetic text", kind: "moment_create" })]);
++    expect(a).toEqual(b); expect(store.begin).toHaveBeenCalledTimes(1); expect(store.submit).toHaveBeenCalledTimes(1);
++  });
++  it("does not start another input while a save is active", async () => {
++    const { store, flow } = fixture(); const pending = flow.save(request);
++    await expect(flow.save({ ...request, content: "different" })).rejects.toThrow("saving_in_progress");
++    await pending; expect(store.begin).toHaveBeenCalledTimes(1);
++  });
++  it("preserves an immutable input snapshot across async preparation", async () => {
++    const { store, flow } = fixture(); const r = { ...request };
++    const promise = flow.save(r); r.content = "changed after click"; await promise;
++    expect(store.submit).toHaveBeenCalledWith("handle-one", request);
++  });
++  it("does not replay a save after an unknown transport result", async () => {
++    const { store, flow } = fixture(); vi.mocked(store.submit).mockRejectedValueOnce(new Error("reply lost"));
++    await expect(flow.save(request)).rejects.toThrow(); expect(flow.business.state).toBe("unknown");
++    await Promise.resolve(); expect(store.submit).toHaveBeenCalledTimes(1);
++  });
++  it("does not call submit if begin is refused", async () => {
++    const { store, flow } = fixture(); vi.mocked(store.begin).mockRejectedValueOnce(new Error("blocked"));
++    await expect(flow.save(request)).rejects.toThrow(); expect(store.submit).not.toHaveBeenCalled(); expect(flow.business.state).toBe("idle");
++  });
++  it("keeps the business result saved when a receipt DELETE has not committed", async () => {
++    const { store, flow } = fixture(); await flow.save(request);
++    vi.mocked(store.acknowledge).mockRejectedValueOnce(new Error("before DELETE"));
++    await flow.closeReceipt(saved); expect(flow.closures.get(saved.op_id)).toBe("pending_confirmation");
++    await flow.checkClosure(saved.op_id); expect(flow.closures.get(saved.op_id)).toBe("receipt_present"); expect(flow.business.state).toBe("saved");
++  });
++  it("accepts not_found after committed DELETE/reply loss, without replay or receipt recreation", async () => {
++    const { store, flow } = fixture(); await flow.save(request);
++    vi.mocked(store.acknowledge).mockImplementationOnce(async () => {
++      vi.mocked(store.status).mockResolvedValue({ ...saved, state: "not_found", result_id: null, revision: null });
++      throw new Error("DELETE committed, response lost");
++    });
++    await flow.closeReceipt(saved); expect(flow.closures.get(saved.op_id)).toBe("pending_confirmation");
++    await flow.checkClosure(saved.op_id); expect(flow.closures.get(saved.op_id)).toBe("not_found"); expect(flow.business).toEqual({ state: "saved", result: saved });
++    expect(store.submit).toHaveBeenCalledTimes(1); expect(store.acknowledge).toHaveBeenCalledTimes(1);
++    await flow.save({ ...request, content: "an intentional new operation" }); expect(store.begin).toHaveBeenCalledTimes(2);
++  });
++  it("keeps closure pending when status read fails", async () => {
++    const { store, flow } = fixture(); await flow.save(request);
++    vi.mocked(store.acknowledge).mockRejectedValueOnce(new Error("unknown")); await flow.closeReceipt(saved);
++    vi.mocked(store.status).mockRejectedValueOnce(new Error("read failed")); await flow.checkClosure(saved.op_id);
++    expect(flow.closures.get(saved.op_id)).toBe("pending_confirmation"); expect(flow.business.state).toBe("saved");
++  });
++  it("does not confuse a failed pre-closure read with a failed business save", async () => {
++    const { store, flow } = fixture(); await flow.save(request);
++    vi.mocked(store.status).mockRejectedValueOnce(new Error("read failed"));
++    await flow.closeReceipt(saved); expect(store.acknowledge).not.toHaveBeenCalled();
++    expect(flow.closures.get(saved.op_id)).toBe("pending_confirmation"); expect(flow.business.state).toBe("saved");
++  });
++  it("an explicit new intent preserves the previous unknown and does not itself submit", async () => {
++    const { store, flow } = fixture(); vi.mocked(store.submit).mockRejectedValueOnce(new Error("unknown"));
++    await expect(flow.save(request)).rejects.toThrow(); flow.beginNewIntent();
++    expect(flow.priorUnknown).toBe(true); expect(flow.business.state).toBe("idle"); expect(store.submit).toHaveBeenCalledTimes(1);
++    await flow.save({ ...request, content: "new explicit intent" }); expect(store.begin).toHaveBeenCalledTimes(2);
++  });
++  it.each(["unknown", "in_progress", "not_found"] as const)("does not acknowledge %s", async state => {
++    const { store, flow } = fixture(); const r = { ...saved, state }; vi.mocked(store.status).mockResolvedValue(r);
++    await flow.closeReceipt(r); expect(store.acknowledge).not.toHaveBeenCalled();
++  });
++  it("requires a new confirmation if the terminal result changed", async () => {
++    const { store, flow } = fixture(); vi.mocked(store.status).mockResolvedValue({ ...saved, state: "committed_result_removed", result_id: null, revision: null });
++    await flow.closeReceipt(saved); expect(store.acknowledge).not.toHaveBeenCalled(); expect(flow.closures.get(saved.op_id)).toBe("pending_confirmation");
++  });
++  it("never treats not_found as a failed business save", async () => {
++    const { store, flow } = fixture(); vi.mocked(store.submit).mockResolvedValue({ ...saved, state: "not_found" });
++    await flow.save(request); expect(flow.business.state).toBe("unknown");
++  });
++});
+diff --git a/src/android-v15-a/flow.ts b/src/android-v15-a/flow.ts
+new file mode 100644
+index 0000000..d544294
+--- /dev/null
++++ b/src/android-v15-a/flow.ts
+@@ -0,0 +1,81 @@
++import type { AClient, Edit, Receipt, Request } from "./client";
++
++export const terminal = (r: Receipt): boolean => r.state === "not_applied" || r.state.startsWith("committed_");
++export type Business = { state: "idle" | "saving" | "saved" | "unknown" | "not_applied"; result?: Receipt };
++export type Closure = "closing" | "closed" | "pending_confirmation" | "receipt_present" | "not_found";
++export type Prepared = Edit & { request: Request };
++// RAM-only equality/snapshot, never a persisted digest or replay record.
++function stable(value: unknown): string {
++  if (Array.isArray(value)) return `[${value.map(stable).join(",")}]`;
++  if (value && typeof value === "object") return `{${Object.entries(value).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([k, v]) => `${JSON.stringify(k)}:${stable(v)}`).join(",")}}`;
++  return JSON.stringify(value);
++}
++function snapshot(request: Request): Request {
++  const copy = JSON.parse(JSON.stringify(request)) as Request;
++  function freeze(value: unknown) { if (value && typeof value === "object") { Object.values(value).forEach(freeze); Object.freeze(value); } }
++  freeze(copy); return copy;
++}
++export class AFlow {
++  business: Business = { state: "idle" };
++  priorUnknown = false;
++  readonly closures = new Map<string, Closure>();
++  private pending: { key: string; promise: Promise<Receipt> } | null = null;
++  private listeners = new Set<() => void>();
++  constructor(readonly store: AClient) {}
++  subscribe(listener: () => void) { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; }
++  private notify() { this.listeners.forEach(fn => fn()); }
++  async prepare(request: Request): Promise<Prepared> {
++    const immutable = snapshot(request);
++    return { ...await this.store.begin(immutable), request: immutable };
++  }
++  async cancel(edit: Prepared): Promise<void> {
++    if (this.pending) throw new Error("saving_in_progress");
++    await this.store.abandon(edit.handle);
++  }
++  beginNewIntent(): void {
++    if (this.pending) throw new Error("saving_in_progress");
++    if (this.business.state === "unknown") this.priorUnknown = true;
++    this.business = { state: "idle" }; this.notify();
++    // Explicitly opening a new intent neither resolves nor replays the old one.
++  }
++  save(request: Request): Promise<Receipt> { return this.execute(stable(request), () => this.prepare(request)); }
++  confirm(edit: Prepared): Promise<Receipt> { return this.execute(edit.handle + stable(edit.request), async () => edit); }
++  private execute(key: string, prepare: () => Promise<Prepared>): Promise<Receipt> {
++    if (this.pending) return this.pending.key === key ? this.pending.promise : Promise.reject(new Error("saving_in_progress"));
++    this.business = { state: "saving" }; this.notify();
++    let submitted = false;
++    const promise = (async () => {
++      try {
++        const edit = await prepare();
++        submitted = true;
++        const result = await this.store.submit(edit.handle, edit.request);
++        this.business = result.state.startsWith("committed_") ? { state: "saved", result } : result.state === "not_applied" ? { state: "not_applied", result } : { state: "unknown", result };
++        return result;
++      } catch (error) {
++        this.business = { state: submitted ? "unknown" : "idle" };
++        throw error;
++      } finally { this.pending = null; this.notify(); }
++    })();
++    this.pending = { key, promise }; return promise;
++  }
++  async closeReceipt(view: Receipt): Promise<void> {
++    // A closure attempt NEVER changes the separately verified business result.
++    let current: Receipt;
++    try { current = await this.store.status(view.op_id); }
++    catch { this.closures.set(view.op_id, "pending_confirmation"); this.notify(); return; }
++    if (!terminal(current) || stable(current) !== stable(view)) {
++      this.closures.set(view.op_id, "pending_confirmation"); this.notify(); return;
++    }
++    this.closures.set(view.op_id, "closing"); this.notify();
++    try { await this.store.acknowledge(view.op_id); this.closures.set(view.op_id, "closed"); }
++    catch { this.closures.set(view.op_id, "pending_confirmation"); }
++    this.notify();
++  }
++  async checkClosure(op: string): Promise<void> {
++    try {
++      const current = await this.store.status(op);
++      this.closures.set(op, current.state === "not_found" ? "not_found" : terminal(current) ? "receipt_present" : "pending_confirmation");
++    } catch { this.closures.set(op, "pending_confirmation"); }
++    this.notify();
++  }
++}
+diff --git a/src/android-v15-a/view.test.ts b/src/android-v15-a/view.test.ts
+new file mode 100644
+index 0000000..b123887
+--- /dev/null
++++ b/src/android-v15-a/view.test.ts
+@@ -0,0 +1,11 @@
++import { expect, it } from "vitest";
++import { displayTitle } from "./view";
++import type { Understanding } from "./client";
++it("derives a bounded display name from current body without writing a title", () => {
++  const u: Understanding = { id: "u", revision: "r", seq: 1, title: null, body: "  本人當下的理解".repeat(10), refs: [] };
++  const before = JSON.stringify(u); expect(displayTitle(u)).toBe(Array.from(u.body.trimStart()).slice(0, 36).join("")); expect(JSON.stringify(u)).toBe(before);
++});
++it("preserves explicit titles and does not split a surrogate pair", () => {
++  const u: Understanding = { id: "u", revision: "r", seq: 1, title: "本人命名", body: "🙂".repeat(40), refs: [] };
++  expect(displayTitle(u)).toBe("本人命名"); expect(Array.from(displayTitle({ ...u, title: null }))).toHaveLength(36);
++});
+diff --git a/src/android-v15-a/view.ts b/src/android-v15-a/view.ts
+new file mode 100644
+index 0000000..57d56e5
+--- /dev/null
++++ b/src/android-v15-a/view.ts
+@@ -0,0 +1,6 @@
++import type { Understanding } from "./client";
++// Exact02: display only the beginning of the CURRENT body, never persist an
++// automatic title or summary. Bound by Unicode code points, not UTF-16 halves.
++export function displayTitle(u: Understanding): string {
++  return u.title ?? Array.from(u.body.trimStart()).slice(0, 36).join("");
++}
+diff --git a/src/main.tsx b/src/main.tsx
+index 7f3dc3d..5257f60 100644
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -5,6 +5,11 @@ import "./styles.css";
+ const root = ReactDOM.createRoot(document.getElementById("root") as HTMLElement);
+ 
+ async function mountRoot() {
++  if (import.meta.env.VITE_LIFE_OS_ANDROID_A === "1") {
++    const { AndroidAApp } = await import("./android-v15-a/AndroidAApp");
++    root.render(<React.StrictMode><AndroidAApp /></React.StrictMode>);
++    return;
++  }
+   if (import.meta.env.VITE_LIFE_OS_ANDROID_M2C === "1") {
+     const { AndroidM2CApp } = await import("./android-m2c/AndroidM2CApp");
+     await import("./android-m2c/android-m2c.css");
+diff --git a/src/vite-env.d.ts b/src/vite-env.d.ts
+index 9627141..af68945 100644
+--- a/src/vite-env.d.ts
++++ b/src/vite-env.d.ts
+@@ -1,6 +1,7 @@
+ /// <reference types="vite/client" />
+ 
+ interface ImportMetaEnv {
++  readonly VITE_LIFE_OS_ANDROID_A?: string;
+   readonly VITE_LIFE_OS_DESKTOP_SCHEMA_V5?: string;
+   readonly VITE_LIFE_OS_FOUNDER_SCHEMA_V5?: string;
+   readonly VITE_LIFE_OS_ANDROID_FEASIBILITY_M0?: string;
+diff --git a/tests/android-a/browser_native.py b/tests/android-a/browser_native.py
+new file mode 100644
+index 0000000..2ca60e6
+--- /dev/null
++++ b/tests/android-a/browser_native.py
+@@ -0,0 +1,92 @@
++"""Linux Chromium + fresh Rust stdin fixture. Never Android/device evidence.
++
++Requires the environment's existing Playwright and Chromium. The application has
++no HTTP/mock storage fallback; only this test injects the Tauri transport shim.
++"""
++import argparse, json, subprocess, threading, time, urllib.parse, shutil
++from pathlib import Path
++from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
++from playwright.sync_api import sync_playwright, expect
++
++parser=argparse.ArgumentParser();parser.add_argument('--native-command',required=True);parser.add_argument('--base-url',required=True);parser.add_argument('--evidence-dir',required=True);parser.add_argument('--rpc-port',type=int,default=3011);args=parser.parse_args()
++out=Path(args.evidence_dir);out.mkdir(parents=True,exist_ok=False)
++shutil.copyfile(__file__,out/"driver.py");shutil.copyfile(args.native_command,out/"native-command.json")
++command=json.loads(Path(args.native_command).read_text());process=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1)
++lock=threading.Lock();trace=(out/'rpc.jsonl').open('w');raw=(out/'native.stdout.log').open('w');results=[]
++def rpc(command,params=None):
++    with lock:
++        request={'command':command,'args':params or {}};trace.write(json.dumps({'request':request},ensure_ascii=False)+'\n');trace.flush()
++        process.stdin.write(json.dumps(request,ensure_ascii=False)+'\n');process.stdin.flush()
++        while True:
++            line=process.stdout.readline();raw.write(line);raw.flush()
++            if not line:raise RuntimeError('native fixture exited; preserve log, do not restart')
++            if 'A_BRIDGE_REPLY ' in line:
++                response=json.loads(line.partition('A_BRIDGE_REPLY ')[2]);trace.write(json.dumps({'response':response},ensure_ascii=False)+'\n');trace.flush()
++                if not response['ok']:raise RuntimeError(response['code'])
++                return response['value']
++class Handler(BaseHTTPRequestHandler):
++    drop_ack=False
++    def log_message(self,*unused):pass
++    def headers_common(self):
++        self.send_header('Access-Control-Allow-Origin',args.base_url.rstrip('/'));self.send_header('Access-Control-Allow-Headers','Content-Type');self.send_header('Access-Control-Allow-Methods','POST, OPTIONS');self.send_header('Cache-Control','no-store')
++    def do_OPTIONS(self):self.send_response(204);self.headers_common();self.end_headers()
++    def do_POST(self):
++        if self.path!='/rpc' or self.headers.get('Origin')!=args.base_url.rstrip('/'):self.send_error(403);return
++        try:
++            request=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
++            value=rpc(request['command'],request.get('args'))
++            if request['command']=='v15_a_acknowledge_operation' and Handler.drop_ack:
++                Handler.drop_ack=False;self.close_connection=True;return # DELETE committed; deliberately lose only the transport reply
++            body=json.dumps({'ok':True,'value':value},ensure_ascii=False).encode()
++        except Exception as e:body=json.dumps({'ok':False,'code':str(e)}).encode()
++        self.send_response(200);self.headers_common();self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
++server=ThreadingHTTPServer(('127.0.0.1',args.rpc_port),Handler);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
++def record(label,page,status="passed"):
++    page.screenshot(path=str(out/(label+'.png')),full_page=True);(out/(label+'.html')).write_text(page.content());(out/(label+'.txt')).write_text(page.locator('body').inner_text());results.append({'case':label,'status':status});print(label,status,flush=True)
++try:
++    p = sync_playwright().start()
++    if True:
++        browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,chromium_sandbox=True)
++        page=browser.new_page(viewport={'width':393,'height':852},device_scale_factor=1)
++        page.set_default_timeout(20000)
++        page.add_init_script('''window.__TAURI_INTERNALS__={invoke:async(command,args)=>{const response=await fetch("http://127.0.0.1:%d/rpc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({command,args})});const data=await response.json();if(!data.ok)throw new Error(data.code);return data.value;}};'''%args.rpc_port)
++        page.on('console',lambda msg:(out/'console.log').open('a').write(msg.type+': '+msg.text+'\n'))
++        page.goto(args.base_url,wait_until='networkidle')
++        page.get_by_role('button',name='記下片刻',exact=True).click();page.get_by_label('片刻內容',exact=True).fill('合成：會議後，我想把自己的想法說清楚。');page.get_by_role('button',name='保存',exact=True).click()
++        expect(page.get_by_role('heading',name='記下的片刻',exact=True)).to_be_visible();record('01-moment-saved',page)
++        page.get_by_role('button',name='寫下我的理解',exact=True).click();page.get_by_label('我的理解',exact=True).fill('合成：我可以先整理想法，不急著替自己下結論。');page.get_by_role('button',name='保存',exact=True).click()
++        expect(page.get_by_role('heading',name='合成：我可以先整理想法，不急著替自己下結論。',exact=True)).to_be_visible();record('02-understanding-saved',page)
++        page.get_by_role('button',name='查看目前版本，才能編輯',exact=True).click();page.get_by_role('button',name='修訂我的理解',exact=True).click();page.get_by_label('我的理解',exact=True).fill('合成：修訂後，我想先問清楚，再決定怎麼回應。');page.get_by_role('button',name='保存',exact=True).click()
++        expect(page.locator('.a-prose')).to_have_text('合成：修訂後，我想先問清楚，再決定怎麼回應。');record('03-revision-saved',page)
++        page.get_by_role('button',name='查看目前版本，才能編輯',exact=True).click();page.get_by_role('button',name='新增後來的片刻',exact=True).click();page.get_by_label('片刻內容',exact=True).fill('合成：後來我真的問了對方，也保留了自己的選擇。');page.get_by_role('button',name='保存',exact=True).click()
++        expect(page.get_by_role('button',name='回到新增片刻時的理解版本',exact=True)).to_be_visible();page.get_by_role('button',name='回到新增片刻時的理解版本',exact=True).click();expect(page.locator('.a-prose')).to_have_text('合成：修訂後，我想先問清楚，再決定怎麼回應。');record('04-followup-exact-target',page)
++        page.reload(wait_until='networkidle');page.get_by_role('button',name='我的理解',exact=True).click();page.get_by_role('button').filter(has=page.get_by_text('合成：修訂後，我想先問清楚，再決定怎麼回應。',exact=True)).click();expect(page.locator('.a-prose')).to_have_text('合成：修訂後，我想先問清楚，再決定怎麼回應。');record('05-renderer-reload-native-readback',page)
++        page.get_by_text('這份理解的出處',exact=True).click();page.get_by_role('button',name='查看當時版本',exact=True).click();page.get_by_role('button',name='刪除片刻…',exact=True).click();expect(page.get_by_role('heading',name='先確認刪除影響',exact=True)).to_be_visible();record('06-delete-impact',page)
++        page.get_by_role('button',name='確認刪除',exact=True).click();page.get_by_role('button',name='我的理解',exact=True).click();page.get_by_role('button').filter(has=page.get_by_text('合成：修訂後，我想先問清楚，再決定怎麼回應。',exact=True)).click();page.get_by_text('這份理解的出處',exact=True).click();expect(page.get_by_text('這個片刻已移除',exact=False)).to_be_visible();record('07-source-removed-own-view-retained',page)
++        page.get_by_role('button',name='修訂我的理解',exact=True).click();page.get_by_label('我的理解',exact=True).fill('合成：來源已移除，我仍能修訂自己的理解。');page.get_by_role('button',name='保存',exact=True).click();expect(page.locator('.a-prose')).to_have_text('合成：來源已移除，我仍能修訂自己的理解。');record('08-all-removed-revision',page)
++        page.get_by_role('button',name='確認保存結果',exact=True).click();finish=page.get_by_role('button',name='我已核對，完成這次確認',exact=True);finish.first.click();expect(page.get_by_text('這次確認已完成；原保存結果不變。',exact=True)).to_be_visible();record('09-explicit-terminal-close',page)
++        Handler.drop_ack=True;finish.first.click();expect(page.get_by_text('結案待確認；不先宣稱已完成。',exact=True)).to_be_visible();page.get_by_role('button',name='查回結案狀態',exact=True).first.click();expect(page.get_by_text('已查不到這筆確認紀錄；不能據此判定原內容未保存，也不會重建或重送。',exact=True)).to_be_visible();record('10-committed-delete-lost-closure-reply',page)
++        page.get_by_role('button',name='今天',exact=True).click();page.get_by_role('button',name='記下片刻',exact=True).click();page.get_by_label('片刻內容',exact=True).fill('合成：只留在記憶體的草稿。');page.get_by_role('button',name='先放著，回到今天',exact=True).click();page.get_by_role('button',name='繼續未保存的草稿',exact=True).click();expect(page.get_by_label('片刻內容',exact=True)).to_have_value('合成：只留在記憶體的草稿。');page.reload(wait_until='networkidle');expect(page.get_by_role('button',name='繼續未保存的草稿',exact=True)).to_have_count(0);record('11-draft-ram-only',page)
++        # Fill capacity only through the real fixed native API, never raw SQL.
++        while len(rpc('v15_a_operation_list'))<64:
++            request={'kind':'moment_create','content':'合成容量樣本，並非真實資料。'};h=rpc('v15_a_begin_edit',{'request':request});rpc('v15_a_submit',{'handle':h['handle'],'request':request})
++        page.get_by_role('button',name='今天',exact=True).click();expect(page.get_by_text('已有 64 筆待確認的操作。先核對並完成其中一筆，再新增內容。',exact=True)).to_be_visible();expect(page.get_by_role('button',name='記下片刻',exact=True)).to_be_disabled();record('12-capacity-blocks-new-intent',page)
++        page.get_by_role('button',name='確認保存結果（64）',exact=True).click();page.get_by_role('button',name='我已核對，完成這次確認',exact=True).first.click();page.get_by_role('button',name='今天',exact=True).click();expect(page.get_by_role('button',name='記下片刻',exact=True)).to_be_enabled();record('13-terminal-close-releases-capacity',page)
++        assert page.evaluate('localStorage.length')==0
++        browser.close()
++except BaseException as error:
++    results.append({'case':'execution','status':'failed','error':repr(error)})
++    try:
++        if 'page' in locals():record('failure-observation',page,'observation_only')
++    except Exception:pass
++    raise
++finally:
++    if 'p' in locals(): p.stop()
++    server.shutdown();server.server_close()
++    try:
++        process.stdin.write(json.dumps({'command':'fixture_shutdown'})+'\n');process.stdin.flush();process.stdin.close()
++        for line in process.stdout:raw.write(line)
++        code=process.wait(timeout=15)
++    except Exception:
++        process.terminate();code=process.wait(timeout=15)
++    raw.close();trace.close();(out/'RESULTS.json').write_text(json.dumps({'platform':'Linux Chromium sandbox enabled, viewport 393x852; real Rust Api + SQLite synthetic stdin fixture; NOT Android IPC/device','native_exit':code,'cases':results},ensure_ascii=False,indent=2)+'\n')
+diff --git a/vite.config.ts b/vite.config.ts
+index be3b1bd..73935bb 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -4,6 +4,7 @@ import react from "@vitejs/plugin-react";
+ export default defineConfig(({ mode }) => ({
+   plugins: [react()],
+   define: {
++    "import.meta.env.VITE_LIFE_OS_ANDROID_A": JSON.stringify(mode === "android-v15-understanding-a" ? "1" : "0"),
+     "import.meta.env.VITE_LIFE_OS_ANDROID_M2C": JSON.stringify(mode === "android-m2c" || mode === "android-pilot" || mode === "android-pilot-online" ? "1" : "0"),
+     "import.meta.env.VITE_LIFE_OS_ANDROID_PILOT": JSON.stringify(mode === "android-pilot" || mode === "android-pilot-online" ? "1" : "0"),
+     "import.meta.env.VITE_LIFE_OS_ANDROID_PILOT_ONLINE": JSON.stringify(mode === "android-pilot-online" ? "1" : "0"),

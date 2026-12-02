@@ -1,0 +1,11 @@
+{
+  "tools/android-sdk/build-tools/35.0.0/source.properties": {
+    "text": "Pkg.UserSrc=false\nPkg.Revision=35.0.0\n#Pkg.Revision=35.0.0 rc4\n",
+    "sha256": "084847d70abc41284feee7ea717e7c92eab0d1be05f048c27445a359cfe109d8"
+  },
+  "tools/android-sdk/platform-tools/source.properties": {
+    "text": "Pkg.UserSrc=false\nPkg.Revision=37.0.3\n",
+    "sha256": "360a713f5700c3a1b2d5bbb8ed01c6d1ade768c3f7971df668b7234c057561a9"
+  },
+  "interpretation": "Initial Gradle selected AGP default build-tools35 and installed auxiliary platform-tools37.0.3; final app and Java/Kotlin library explicitly use36.0.0. Library printed unused AGP default NDK27; no library native compilation tasks. Actual A Rust .so built by NDK30 API24 clang. No adb command executed."
+}

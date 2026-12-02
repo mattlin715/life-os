@@ -1,0 +1,18 @@
+{
+  "openjdk-21-jdk-headless": {
+    "Package": "openjdk-21-jdk-headless",
+    "Version": "21.0.13.1+2-1~deb13u1",
+    "Filename": "pool/updates/main/o/openjdk-21/openjdk-21-jdk-headless_21.0.13.1+2-1~deb13u1_amd64.deb",
+    "Size": "83190360",
+    "SHA256": "25eb699c7897c0cd4c03460723c0e7d0b5a0faeb762628fce069bc452c1567d0",
+    "Depends": "openjdk-21-jre-headless (= 21.0.13.1+2-1~deb13u1), libc6 (>= 2.34), zlib1g (>= 1:1.1.4)"
+  },
+  "openjdk-21-jre-headless": {
+    "Package": "openjdk-21-jre-headless",
+    "Version": "21.0.13.1+2-1~deb13u1",
+    "Filename": "pool/updates/main/o/openjdk-21/openjdk-21-jre-headless_21.0.13.1+2-1~deb13u1_amd64.deb",
+    "Size": "41995564",
+    "SHA256": "f4d7e580da7140d3d82c6a43602aed6111839c35b76ffe2dab4a09cfcbf8aa1c",
+    "Depends": "ca-certificates-java (>= 20190405~), java-common (>= 0.28), liblcms2-2 (>= 2.8), libjpeg62-turbo (>= 1.3.1), libnss3 (>= 2:3.17.1), util-linux (>= 2.26.2-4), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libpcsclite1 (>= 1.3.0), libstdc++6 (>= 5), zlib1g (>= 1:1.2.2)"
+  }
+}

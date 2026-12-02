@@ -1,0 +1,29 @@
+{
+  "label": "p1-feature-mix-rejected",
+  "command": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "--workdir",
+    "/source",
+    "--user",
+    "1000:1000",
+    "a-android-stage-20261202",
+    "cargo",
+    "check",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "--features",
+    "android-v15-understanding-a",
+    "--lib"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T17:18:41.735723+00:00",
+  "finished_at": "2026-12-02T17:22:28.913542+00:00",
+  "duration_seconds": 227.178,
+  "exit_code": 101,
+  "log": "/workspace/a-android-stage-20261202/logs/p1-feature-mix-rejected.log"
+}

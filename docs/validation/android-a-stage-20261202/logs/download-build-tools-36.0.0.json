@@ -1,0 +1,21 @@
+{
+  "label": "download-build-tools-36.0.0",
+  "command": [
+    "curl",
+    "--fail",
+    "--location",
+    "--connect-timeout",
+    "15",
+    "--max-time",
+    "240",
+    "--output",
+    "/workspace/a-android-stage-20261202/environment/build-tools_r36_linux.zip",
+    "https://dl.google.com/android/repository/build-tools_r36_linux.zip"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T16:00:01.748672+00:00",
+  "finished_at": "2026-12-02T16:00:04.450478+00:00",
+  "duration_seconds": 2.702,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/download-build-tools-36.0.0.log"
+}

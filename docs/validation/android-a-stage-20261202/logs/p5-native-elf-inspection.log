@@ -1,0 +1,12 @@
+{
+  "source_sha256": "bfa32a99ca53b5cf207f0b6ddfd5488082c46405346fc7e62746f53f49beee58",
+  "packaging_input_sha256": "bfa32a99ca53b5cf207f0b6ddfd5488082c46405346fc7e62746f53f49beee58",
+  "size_bytes": 168602304,
+  "assertions": {
+    "same_packaging_bytes": true,
+    "aarch64": true,
+    "a_jni_entry": true,
+    "no_pilot_jni_entry": true
+  },
+  "scope": "ELF/build inspection only, not Android load/runtime"
+}

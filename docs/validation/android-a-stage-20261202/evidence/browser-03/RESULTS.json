@@ -1,0 +1,31 @@
+{
+  "platform": "Linux Chromium sandbox enabled, viewport 393x852; real Rust Api + SQLite synthetic stdin fixture; NOT Android IPC/device",
+  "native_exit": 0,
+  "cases": [
+    {
+      "case": "01-moment-saved",
+      "status": "passed"
+    },
+    {
+      "case": "02-understanding-saved",
+      "status": "passed"
+    },
+    {
+      "case": "03-revision-saved",
+      "status": "passed"
+    },
+    {
+      "case": "04-followup-exact-target",
+      "status": "passed"
+    },
+    {
+      "case": "execution",
+      "status": "failed",
+      "error": "TimeoutError('Locator.click: Timeout 20000ms exceeded.\\nCall log:\\n  - waiting for get_by_role(\"button\", name=\"未命名的理解\", exact=True)\\n')"
+    },
+    {
+      "case": "failure-observation",
+      "status": "observation_only"
+    }
+  ]
+}

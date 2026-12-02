@@ -1,0 +1,1432 @@
+    Checking life-os v0.3.0 (/source/src-tauri)
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:27:1
+   |
+27 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&'0 mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_storage_status` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:27:1
+   |
+27 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'0>` would have to be implemented for the type `&mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_storage_status` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:27:1
+   |
+27 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&mut sqlx::SqliteConnection`
+   = note: ...but `sqlx::Executor<'0>` is actually implemented for the type `&'0 mut sqlx::SqliteConnection`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_storage_status` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:27:1
+   |
+27 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&AndroidState`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 AndroidState`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_storage_status` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:31:1
+   |
+31 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&a_f1_host::Owner`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 a_f1_host::Owner`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_moment_list` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:31:1
+   |
+31 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'0>` would have to be implemented for the type `&mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_moment_list` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:31:1
+   |
+31 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&AndroidState`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 AndroidState`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_moment_list` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:31:1
+   |
+31 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&mut sqlx::SqliteConnection`
+   = note: ...but `sqlx::Executor<'0>` is actually implemented for the type `&'0 mut sqlx::SqliteConnection`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_moment_list` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:35:1
+   |
+35 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&str`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 str`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_moment_get` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:35:1
+   |
+35 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'0>` would have to be implemented for the type `&mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_moment_get` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:35:1
+   |
+35 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&AndroidState`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 AndroidState`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_moment_get` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:35:1
+   |
+35 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&mut sqlx::SqliteConnection`
+   = note: ...but `sqlx::Executor<'0>` is actually implemented for the type `&'0 mut sqlx::SqliteConnection`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_moment_get` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:39:1
+   |
+39 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&tokio::sync::Mutex<HashMap<std::string::String, transactions::Cursor>>`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 tokio::sync::Mutex<HashMap<std::string::String, transactions::Cursor>>`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_understanding_list` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:39:1
+   |
+39 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'0>` would have to be implemented for the type `&mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_understanding_list` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:39:1
+   |
+39 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&AndroidState`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 AndroidState`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_understanding_list` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:39:1
+   |
+39 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&mut sqlx::SqliteConnection`
+   = note: ...but `sqlx::Executor<'0>` is actually implemented for the type `&'0 mut sqlx::SqliteConnection`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_understanding_list` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:39:1
+   |
+39 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&a_f1_host::Owner`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 a_f1_host::Owner`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_understanding_list` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:43:1
+   |
+43 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&str`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 str`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_understanding_get` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:43:1
+   |
+43 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'0>` would have to be implemented for the type `&mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_understanding_get` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:43:1
+   |
+43 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&a_f1_host::Owner`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 a_f1_host::Owner`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_understanding_get` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:43:1
+   |
+43 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&mut sqlx::SqliteConnection`
+   = note: ...but `sqlx::Executor<'0>` is actually implemented for the type `&'0 mut sqlx::SqliteConnection`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_understanding_get` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:43:1
+   |
+43 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&AndroidState`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 AndroidState`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_understanding_get` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:47:1
+   |
+47 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&'0 mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_understanding_by_moment` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:47:1
+   |
+47 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'0>` would have to be implemented for the type `&mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_understanding_by_moment` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:47:1
+   |
+47 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&str`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 str`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_understanding_by_moment` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:47:1
+   |
+47 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&AndroidState`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 AndroidState`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_understanding_by_moment` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:51:1
+   |
+51 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&'0 mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_begin_edit` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:51:1
+   |
+51 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'0>` would have to be implemented for the type `&mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_begin_edit` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:51:1
+   |
+51 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&std::string::String`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 std::string::String`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_begin_edit` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:51:1
+   |
+51 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&AndroidState`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 AndroidState`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_begin_edit` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:55:1
+   |
+55 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&'0 mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_abandon_edit` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:55:1
+   |
+55 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'0>` would have to be implemented for the type `&mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_abandon_edit` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:55:1
+   |
+55 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&AndroidState`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 AndroidState`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_abandon_edit` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:59:1
+   |
+59 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&str`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 str`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_submit` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:59:1
+   |
+59 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'0>` would have to be implemented for the type `&mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_submit` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:59:1
+   |
+59 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&'0 mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_submit` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:59:1
+   |
+59 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&tokio::sync::Mutex<()>`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 tokio::sync::Mutex<()>`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_submit` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:59:1
+   |
+59 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&tokio::sync::Mutex<ProcessState>`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 tokio::sync::Mutex<ProcessState>`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_submit` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:59:1
+   |
+59 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&a_f1_host::Owner`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 a_f1_host::Owner`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_submit` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:59:1
+   |
+59 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&mut sqlx::SqliteConnection`
+   = note: ...but `sqlx::Executor<'0>` is actually implemented for the type `&'0 mut sqlx::SqliteConnection`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_submit` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:59:1
+   |
+59 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&AndroidState`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 AndroidState`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_submit` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:63:1
+   |
+63 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&'0 mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_operation_status` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:63:1
+   |
+63 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'0>` would have to be implemented for the type `&mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_operation_status` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:63:1
+   |
+63 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&str`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 str`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_operation_status` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:63:1
+   |
+63 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&a_f1_host::Owner`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 a_f1_host::Owner`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_operation_status` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:63:1
+   |
+63 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&transactions::ReceiptView`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 transactions::ReceiptView`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_operation_status` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:63:1
+   |
+63 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&mut sqlx::SqliteConnection`
+   = note: ...but `sqlx::Executor<'0>` is actually implemented for the type `&'0 mut sqlx::SqliteConnection`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_operation_status` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:63:1
+   |
+63 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&AndroidState`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 AndroidState`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_operation_status` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:67:1
+   |
+67 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&'0 mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_operation_list` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:67:1
+   |
+67 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'0>` would have to be implemented for the type `&mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_operation_list` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:67:1
+   |
+67 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&AndroidState`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 AndroidState`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_operation_list` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:67:1
+   |
+67 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&mut sqlx::SqliteConnection`
+   = note: ...but `sqlx::Executor<'0>` is actually implemented for the type `&'0 mut sqlx::SqliteConnection`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_operation_list` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:67:1
+   |
+67 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&str`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 str`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_operation_list` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:71:1
+   |
+71 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&'0 mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_resolve_pending` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:71:1
+   |
+71 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'0>` would have to be implemented for the type `&mut sqlx::SqliteConnection`, for any lifetime `'0`...
+   = note: ...but `sqlx::Executor<'1>` is actually implemented for the type `&'1 mut sqlx::SqliteConnection`, for some specific lifetime `'1`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_resolve_pending` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:71:1
+   |
+71 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&AndroidState`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 AndroidState`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_resolve_pending` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:71:1
+   |
+71 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&Api`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 Api`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_resolve_pending` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:71:1
+   |
+71 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&str`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 str`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_resolve_pending` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:71:1
+   |
+71 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&mut sqlx::SqliteConnection`
+   = note: ...but `sqlx::Executor<'0>` is actually implemented for the type `&'0 mut sqlx::SqliteConnection`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_resolve_pending` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:71:1
+   |
+71 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&FreshReceipt`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 FreshReceipt`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_resolve_pending` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:76:1
+   |
+76 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&a_f1_host::Owner`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 a_f1_host::Owner`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_acknowledge_operation` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:76:1
+   |
+76 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&str`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 str`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_acknowledge_operation` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `sqlx::Executor` is not general enough
+  --> src/android_v15_a.rs:76:1
+   |
+76 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `sqlx::Executor` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `sqlx::Executor<'_>` would have to be implemented for the type `&mut sqlx::SqliteConnection`
+   = note: ...but `sqlx::Executor<'0>` is actually implemented for the type `&'0 mut sqlx::SqliteConnection`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_acknowledge_operation` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:76:1
+   |
+76 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&transactions::ReceiptView`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 transactions::ReceiptView`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_acknowledge_operation` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: implementation of `std::marker::Send` is not general enough
+  --> src/android_v15_a.rs:76:1
+   |
+76 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ implementation of `std::marker::Send` is not general enough
+   |
+  ::: src/lib.rs:63:25
+   |
+63 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+64 | |             schema_v5_migration::a_f1_host::android::v15_a_storage_status,
+65 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_list,
+66 | |             schema_v5_migration::a_f1_host::android::v15_a_moment_get,
+...  |
+76 | |             schema_v5_migration::a_f1_host::android::v15_a_acknowledge_operation,
+77 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: `std::marker::Send` would have to be implemented for the type `&AndroidState`
+   = note: ...but `std::marker::Send` is actually implemented for the type `&'0 AndroidState`, for some specific lifetime `'0`
+   = note: this error originates in the macro `schema_v5_migration::a_f1_host::android::__cmd__v15_a_acknowledge_operation` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: could not compile `life-os` (lib) due to 130 previous errors

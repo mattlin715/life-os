@@ -1,0 +1,20 @@
+{
+  "label": "tauri-android-init-help",
+  "command": [
+    "env",
+    "PATH=/workspace/a-android-stage-20261202/tools/node-24.18.0/bin:/usr/local/bin:/usr/bin:/bin",
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/bin/pnpm.cjs",
+    "exec",
+    "tauri",
+    "android",
+    "init",
+    "--help"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T16:19:49.714042+00:00",
+  "finished_at": "2026-12-02T16:19:50.822962+00:00",
+  "duration_seconds": 1.109,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/tauri-android-init-help.log"
+}

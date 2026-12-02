@@ -1,0 +1,68 @@
+{"request": {"command": "v15_a_storage_status", "args": {}}}
+{"response": {"ok": true, "value": {"application_id": "com.lifeos.review.v15.a", "capability": "v15-understanding-a", "contract_id": "life-os/android-v15-a/schema-1", "schema_version": 15001, "state": "ready", "synthetic_only": true}}}
+{"request": {"command": "v15_a_storage_status", "args": {}}}
+{"response": {"ok": true, "value": {"application_id": "com.lifeos.review.v15.a", "capability": "v15-understanding-a", "contract_id": "life-os/android-v15-a/schema-1", "schema_version": 15001, "state": "ready", "synthetic_only": true}}}
+{"request": {"command": "v15_a_moment_list", "args": {"limit": 10, "cursor": null}}}
+{"response": {"ok": true, "value": {"cursor": null, "items": []}}}
+{"request": {"command": "v15_a_understanding_list", "args": {"limit": 10, "cursor": null}}}
+{"response": {"ok": true, "value": {"cursor": null, "ids": []}}}
+{"request": {"command": "v15_a_operation_list", "args": {}}}
+{"response": {"ok": true, "value": []}}
+{"request": {"command": "v15_a_moment_list", "args": {"limit": 10, "cursor": null}}}
+{"response": {"ok": true, "value": {"cursor": null, "items": []}}}
+{"request": {"command": "v15_a_understanding_list", "args": {"limit": 10, "cursor": null}}}
+{"response": {"ok": true, "value": {"cursor": null, "ids": []}}}
+{"request": {"command": "v15_a_operation_list", "args": {}}}
+{"response": {"ok": true, "value": []}}
+{"request": {"command": "v15_a_begin_edit", "args": {"request": {"kind": "moment_create", "content": "合成：會議後，我想把自己的想法說清楚。"}}}}
+{"response": {"ok": true, "value": {"handle": "edit_7eb798d3e425d20aa3be4ef1851f7c54", "impact": null}}}
+{"request": {"command": "v15_a_submit", "args": {"handle": "edit_7eb798d3e425d20aa3be4ef1851f7c54", "request": {"kind": "moment_create", "content": "合成：會議後，我想把自己的想法說清楚。"}}}}
+{"response": {"ok": true, "value": {"op_id": "ua_c279f37ba6b9a94b120ee334e7a853d2", "result_id": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "state": "committed_current"}}}
+{"request": {"command": "v15_a_moment_list", "args": {"limit": 10, "cursor": null}}}
+{"response": {"ok": true, "value": {"cursor": "page_a61215926abf75f30884cb03087a2367", "items": [{"content": "合成：會議後，我想把自己的想法說清楚。", "created_at": "2026-12-02T16:37:52.789Z", "id": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "updated_at": "2026-12-02T16:37:52.789Z"}]}}}
+{"request": {"command": "v15_a_understanding_list", "args": {"limit": 10, "cursor": null}}}
+{"response": {"ok": true, "value": {"cursor": null, "ids": []}}}
+{"request": {"command": "v15_a_operation_list", "args": {}}}
+{"response": {"ok": true, "value": [{"kind": "moment_create", "prepared_at": "2026-12-02T16:37:52.789Z", "settled_at": "2026-12-02T16:37:52.789Z", "view": {"op_id": "ua_c279f37ba6b9a94b120ee334e7a853d2", "result_id": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "state": "committed_current"}}]}}
+{"request": {"command": "v15_a_moment_get", "args": {"id": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea"}}}
+{"response": {"ok": true, "value": {"content": "合成：會議後，我想把自己的想法說清楚。", "created_at": "2026-12-02T16:37:52.789Z", "current_revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "id": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "links": [], "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "updated_at": "2026-12-02T16:37:52.789Z"}}}
+{"request": {"command": "v15_a_understanding_by_moment", "args": {"id": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2"}}}
+{"response": {"ok": true, "value": []}}
+{"request": {"command": "v15_a_moment_list", "args": {"limit": 10, "cursor": null}}}
+{"response": {"ok": true, "value": {"cursor": "page_ebc042f298afe0a9e5961de3b5d044d5", "items": [{"content": "合成：會議後，我想把自己的想法說清楚。", "created_at": "2026-12-02T16:37:52.789Z", "id": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "updated_at": "2026-12-02T16:37:52.789Z"}]}}}
+{"request": {"command": "v15_a_understanding_list", "args": {"limit": 10, "cursor": null}}}
+{"response": {"ok": true, "value": {"cursor": null, "ids": []}}}
+{"request": {"command": "v15_a_operation_list", "args": {}}}
+{"response": {"ok": true, "value": [{"kind": "moment_create", "prepared_at": "2026-12-02T16:37:52.789Z", "settled_at": "2026-12-02T16:37:52.789Z", "view": {"op_id": "ua_c279f37ba6b9a94b120ee334e7a853d2", "result_id": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "state": "committed_current"}}]}}
+{"request": {"command": "v15_a_begin_edit", "args": {"request": {"kind": "u_create", "title": null, "body": "合成：我可以先整理想法，不急著替自己下結論。", "sources": [{"action": "add", "source": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "role": "start"}]}}}}
+{"response": {"ok": true, "value": {"handle": "edit_e1d08d6893964a3a094d04ee69f673da", "impact": null}}}
+{"request": {"command": "v15_a_submit", "args": {"handle": "edit_e1d08d6893964a3a094d04ee69f673da", "request": {"kind": "u_create", "title": null, "body": "合成：我可以先整理想法，不急著替自己下結論。", "sources": [{"action": "add", "source": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "role": "start"}]}}}}
+{"response": {"ok": true, "value": {"op_id": "ua_7fd1c6cf16f4e768255e80fd73e3f805", "result_id": "u_9f7a37047f383c41c2b2edfecd0f1069", "revision": "ur_9c62d3daa823a32b3ede67a953fdc2f3", "state": "committed_current"}}}
+{"request": {"command": "v15_a_moment_list", "args": {"limit": 10, "cursor": null}}}
+{"response": {"ok": true, "value": {"cursor": "page_6f6885f7c37653e111eca18eb1a55c20", "items": [{"content": "合成：會議後，我想把自己的想法說清楚。", "created_at": "2026-12-02T16:37:52.789Z", "id": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "updated_at": "2026-12-02T16:37:52.789Z"}]}}}
+{"request": {"command": "v15_a_operation_list", "args": {}}}
+{"response": {"ok": true, "value": [{"kind": "u_create", "prepared_at": "2026-12-02T16:37:53.250Z", "settled_at": "2026-12-02T16:37:53.250Z", "view": {"op_id": "ua_7fd1c6cf16f4e768255e80fd73e3f805", "result_id": "u_9f7a37047f383c41c2b2edfecd0f1069", "revision": "ur_9c62d3daa823a32b3ede67a953fdc2f3", "state": "committed_current"}}, {"kind": "moment_create", "prepared_at": "2026-12-02T16:37:52.789Z", "settled_at": "2026-12-02T16:37:52.789Z", "view": {"op_id": "ua_c279f37ba6b9a94b120ee334e7a853d2", "result_id": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "state": "committed_current"}}]}}
+{"request": {"command": "v15_a_understanding_list", "args": {"limit": 10, "cursor": null}}}
+{"response": {"ok": true, "value": {"cursor": "page_ec26964ec4e6b8cfef71b10256d0d14e", "ids": ["u_9f7a37047f383c41c2b2edfecd0f1069"]}}}
+{"request": {"command": "v15_a_understanding_get", "args": {"id": "u_9f7a37047f383c41c2b2edfecd0f1069", "revision": null}}}
+{"response": {"ok": true, "value": {"body": "合成：我可以先整理想法，不急著替自己下結論。", "id": "u_9f7a37047f383c41c2b2edfecd0f1069", "refs": [{"ordinal": 1, "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "role": "start", "source": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "state": "bound"}], "revision": "ur_9c62d3daa823a32b3ede67a953fdc2f3", "seq": 1, "title": null}}}
+{"request": {"command": "v15_a_understanding_get", "args": {"id": "u_9f7a37047f383c41c2b2edfecd0f1069", "revision": "ur_9c62d3daa823a32b3ede67a953fdc2f3"}}}
+{"response": {"ok": true, "value": {"body": "合成：我可以先整理想法，不急著替自己下結論。", "id": "u_9f7a37047f383c41c2b2edfecd0f1069", "refs": [{"ordinal": 1, "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "role": "start", "source": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "state": "bound"}], "revision": "ur_9c62d3daa823a32b3ede67a953fdc2f3", "seq": 1, "title": null}}}
+{"request": {"command": "v15_a_moment_list", "args": {"limit": 10, "cursor": null}}}
+{"response": {"ok": true, "value": {"cursor": "page_f68b7e58ae7eb0ec5844370c874dbe6e", "items": [{"content": "合成：會議後，我想把自己的想法說清楚。", "created_at": "2026-12-02T16:37:52.789Z", "id": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "updated_at": "2026-12-02T16:37:52.789Z"}]}}}
+{"request": {"command": "v15_a_understanding_list", "args": {"limit": 10, "cursor": null}}}
+{"response": {"ok": true, "value": {"cursor": "page_fe64920c1f66fd2804549a9b4e57be00", "ids": ["u_9f7a37047f383c41c2b2edfecd0f1069"]}}}
+{"request": {"command": "v15_a_operation_list", "args": {}}}
+{"response": {"ok": true, "value": [{"kind": "u_create", "prepared_at": "2026-12-02T16:37:53.250Z", "settled_at": "2026-12-02T16:37:53.250Z", "view": {"op_id": "ua_7fd1c6cf16f4e768255e80fd73e3f805", "result_id": "u_9f7a37047f383c41c2b2edfecd0f1069", "revision": "ur_9c62d3daa823a32b3ede67a953fdc2f3", "state": "committed_current"}}, {"kind": "moment_create", "prepared_at": "2026-12-02T16:37:52.789Z", "settled_at": "2026-12-02T16:37:52.789Z", "view": {"op_id": "ua_c279f37ba6b9a94b120ee334e7a853d2", "result_id": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "state": "committed_current"}}]}}
+{"request": {"command": "v15_a_understanding_get", "args": {"id": "u_9f7a37047f383c41c2b2edfecd0f1069", "revision": null}}}
+{"response": {"ok": true, "value": {"body": "合成：我可以先整理想法，不急著替自己下結論。", "id": "u_9f7a37047f383c41c2b2edfecd0f1069", "refs": [{"ordinal": 1, "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "role": "start", "source": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "state": "bound"}], "revision": "ur_9c62d3daa823a32b3ede67a953fdc2f3", "seq": 1, "title": null}}}
+{"request": {"command": "v15_a_understanding_get", "args": {"id": "u_9f7a37047f383c41c2b2edfecd0f1069", "revision": null}}}
+{"response": {"ok": true, "value": {"body": "合成：我可以先整理想法，不急著替自己下結論。", "id": "u_9f7a37047f383c41c2b2edfecd0f1069", "refs": [{"ordinal": 1, "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "role": "start", "source": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "state": "bound"}], "revision": "ur_9c62d3daa823a32b3ede67a953fdc2f3", "seq": 1, "title": null}}}
+{"request": {"command": "v15_a_moment_list", "args": {"limit": 10, "cursor": null}}}
+{"response": {"ok": true, "value": {"cursor": "page_b4017ef12d18492c303d3212dca65613", "items": [{"content": "合成：會議後，我想把自己的想法說清楚。", "created_at": "2026-12-02T16:37:52.789Z", "id": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "updated_at": "2026-12-02T16:37:52.789Z"}]}}}
+{"request": {"command": "v15_a_understanding_list", "args": {"limit": 10, "cursor": null}}}
+{"response": {"ok": true, "value": {"cursor": "page_cc91236057caff24ddd40c37e1dddb64", "ids": ["u_9f7a37047f383c41c2b2edfecd0f1069"]}}}
+{"request": {"command": "v15_a_operation_list", "args": {}}}
+{"response": {"ok": true, "value": [{"kind": "u_create", "prepared_at": "2026-12-02T16:37:53.250Z", "settled_at": "2026-12-02T16:37:53.250Z", "view": {"op_id": "ua_7fd1c6cf16f4e768255e80fd73e3f805", "result_id": "u_9f7a37047f383c41c2b2edfecd0f1069", "revision": "ur_9c62d3daa823a32b3ede67a953fdc2f3", "state": "committed_current"}}, {"kind": "moment_create", "prepared_at": "2026-12-02T16:37:52.789Z", "settled_at": "2026-12-02T16:37:52.789Z", "view": {"op_id": "ua_c279f37ba6b9a94b120ee334e7a853d2", "result_id": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "state": "committed_current"}}]}}
+{"request": {"command": "v15_a_understanding_get", "args": {"id": "u_9f7a37047f383c41c2b2edfecd0f1069", "revision": null}}}
+{"response": {"ok": true, "value": {"body": "合成：我可以先整理想法，不急著替自己下結論。", "id": "u_9f7a37047f383c41c2b2edfecd0f1069", "refs": [{"ordinal": 1, "revision": "v5sr_66ef3dcc7725002ec758b3db34a39aea1ae7e528fe71fcdb298ff7b9aeee73ea", "role": "start", "source": "a-moment-aa0368c87af8abf528e41d3dcf3b81f2", "state": "bound"}], "revision": "ur_9c62d3daa823a32b3ede67a953fdc2f3", "seq": 1, "title": null}}}

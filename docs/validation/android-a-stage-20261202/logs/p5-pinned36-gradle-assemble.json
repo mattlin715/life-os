@@ -1,0 +1,13 @@
+{
+  "label": "p5-pinned36-gradle-assemble",
+  "command": [
+    "python3",
+    "/workspace/a-android-stage-20261202/assemble_apk_pinned36.py"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-02T17:28:33.324054+00:00",
+  "finished_at": "2026-12-02T17:29:03.459062+00:00",
+  "duration_seconds": 30.135,
+  "exit_code": 0,
+  "log": "/workspace/a-android-stage-20261202/logs/p5-pinned36-gradle-assemble.log"
+}

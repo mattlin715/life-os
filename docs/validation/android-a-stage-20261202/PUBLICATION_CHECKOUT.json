@@ -1,0 +1,43 @@
+[
+  {
+    "argv": [
+      "git",
+      "clone",
+      "--no-hardlinks",
+      "--no-checkout",
+      "/workspace/a-f1-host-feasibility-publish-20261130",
+      "/workspace/a-android-publish-20261202"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "Cloning into '/workspace/a-android-publish-20261202'...\ndone.\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/workspace/a-android-publish-20261202",
+      "remote",
+      "set-url",
+      "origin",
+      "https://github.com/mattlin715/life-os.git"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/workspace/a-android-publish-20261202",
+      "checkout",
+      "-b",
+      "codex/a-android-synthetic-candidate",
+      "82e8b46765042856818f84db20437b0c6af8460d"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "Switched to a new branch 'codex/a-android-synthetic-candidate'\n"
+  }
+]
