@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/workspace/a-android-f1-20261203/apk-source/src-tauri/gen/android/gradlew",
+    ":app:assembleDebug",
+    "--no-daemon",
+    "--max-workers=2",
+    "--offline",
+    "--init-script",
+    "/workspace/a-android-f1-20261203/print-build-inputs.gradle"
+  ],
+  "cwd": "/workspace/a-android-f1-20261203/apk-source/src-tauri/gen/android",
+  "JAVA_HOME": "/workspace/a-android-stage-20261202/tools/jdk-21.0.13.1/usr/lib/jvm/java-21-openjdk-amd64",
+  "ANDROID_HOME": "/workspace/a-android-stage-20261202/tools/android-sdk",
+  "ANDROID_USER_HOME": "/workspace/a-android-stage-20261202/android-user-home",
+  "GRADLE_USER_HOME": "/workspace/a-android-stage-20261202/gradle-user-home"
+}
+Traceback (most recent call last):
+  File "/workspace/a-android-f1-20261203/assemble_apk.py", line 8, in <module>
+    r=subprocess.run(a,cwd=p,env=env);raise SystemExit(r.returncode)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 13] Permission denied: '/workspace/a-android-f1-20261203/apk-source/src-tauri/gen/android/gradlew'

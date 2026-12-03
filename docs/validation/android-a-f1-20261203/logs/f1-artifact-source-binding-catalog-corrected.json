@@ -1,0 +1,13 @@
+{
+  "label": "f1-artifact-source-binding-catalog-corrected",
+  "command": [
+    "python3",
+    "/workspace/a-android-f1-20261203/bind_artifacts.py"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-03T12:06:21.382260+00:00",
+  "finished_at": "2026-12-03T12:06:21.841492+00:00",
+  "duration_seconds": 0.459,
+  "exit_code": 0,
+  "log": "/workspace/a-android-f1-20261203/logs/f1-artifact-source-binding-catalog-corrected.log"
+}

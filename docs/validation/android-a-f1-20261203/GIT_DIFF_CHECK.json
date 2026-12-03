@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        "src/android-v15-a/AndroidAApp.tsx",
+        "src/android-v15-a/android-a.css",
+        "src/android-v15-a/flow.test.ts",
+        "tests/android-a/browser_delayed_save.py"
+      ],
+      "exit": 0,
+      "scope": "product-only",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit": 2,
+      "scope": "entire-staged",
+      "stdout_sha256": "1c069420a2bd7bb9af9b5d86ed87e17a2c94f998517746a0aaf0b0815c912f28",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "interpretation": "source-only check0; full evidence retains raw generated/log/patch whitespace, exit2 is not normalized away. No canonical verifier or gate changed."
+}

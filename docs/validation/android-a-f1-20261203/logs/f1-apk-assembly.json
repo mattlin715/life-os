@@ -1,0 +1,13 @@
+{
+  "label": "f1-apk-assembly",
+  "command": [
+    "python3",
+    "/workspace/a-android-f1-20261203/assemble_apk.py"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-03T11:58:54.842303+00:00",
+  "finished_at": "2026-12-03T11:58:54.912833+00:00",
+  "duration_seconds": 0.071,
+  "exit_code": 1,
+  "log": "/workspace/a-android-f1-20261203/logs/f1-apk-assembly.log"
+}

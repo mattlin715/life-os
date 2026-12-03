@@ -1,0 +1,370 @@
+diff --git a/src/android-v15-a/AndroidAApp.tsx b/src/android-v15-a/AndroidAApp.tsx
+index c2b3d70..f5f81bb 100644
+--- a/src/android-v15-a/AndroidAApp.tsx
++++ b/src/android-v15-a/AndroidAApp.tsx
+@@ -127,12 +127,12 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
+     {ready && route.page === "understandings" && <main><h1>我的理解</h1>{understandings.map(u => <button className="a-row" key={u.id} onClick={() => go({ page: "understanding", id: u.id })}><strong>{displayTitle(u)}</strong><span>{u.title ? u.body.slice(0, 120) : Array.from(u.body.trimStart()).slice(36, 120).join("")}</span></button>)}{uCursor && <button disabled={busy} onClick={() => loadMore("understanding")}>載入更多理解</button>}{!understandings.length && <p>理解可以由你自己寫下，不需要先有 AI 回應。</p>}</main>}
+     {route.page === "moment" && moment && <main><h1>記下的片刻</h1><time>{date(moment.created_at)}</time><p className="a-prose">{moment.content}</p>{moment.current_revision && moment.current_revision !== moment.revision ? <><p>這是當時的版本。</p><button onClick={() => go({ page: "moment", id: moment.id })}>查看目前片刻</button></> : <><button disabled={!canWrite} onClick={() => beginDraft({ kind: "moment", content: moment.content, target: moment })}>更正片刻</button><button disabled={!canWrite} onClick={() => beginDraft({ kind: "understanding", title: "", body: "", sources: [{ action: "add", source: moment.id, revision: moment.revision, role: "start" }] })}>寫下我的理解</button><button disabled={!canWrite} onClick={() => deletePreview({ kind: "moment_delete", id: moment.id, expected: moment.revision })}>刪除片刻…</button></>}<section><h2>這個片刻的理解</h2>{related.map(u => <button className="a-row" key={u.id} onClick={() => go({ page: "understanding", id: u.id })}>{displayTitle(u)}</button>)}{moment.links?.map(l => <button key={l.revision} onClick={() => go({ page: "understanding", id: l.understanding, revision: l.revision })}>回到新增片刻時的理解版本</button>)}</section></main>}
+     {route.page === "understanding" && understanding && <main><p className="a-eyebrow">本人寫下 · 第 {understanding.seq} 版</p><h1>{displayTitle(understanding)}</h1><p className="a-prose">{understanding.body}</p>{route.revision && <button onClick={() => go({ page: "understanding", id: understanding.id })}>查看目前版本，才能編輯</button>}{!route.revision && <><button disabled={!canWrite} onClick={() => beginDraft({ kind: "understanding", target: understanding, title: understanding.title || "", body: understanding.body, sources: understanding.refs.map(r => ({ action: "keep", ordinal: r.ordinal })) })}>修訂我的理解</button><button disabled={!canWrite} onClick={() => beginDraft({ kind: "moment", content: "", linked: understanding })}>新增後來的片刻</button><button disabled={!canWrite} onClick={() => deletePreview({ kind: "u_delete", id: understanding.id, expected: understanding.revision })}>刪除這份理解…</button></>}<details><summary>這份理解的出處</summary>{understanding.refs.map(r => <div className="a-source" key={r.ordinal}><span>{r.role === "start" ? "起點 · " : ""}{sourceText(r)}</span>{r.state === "bound" && r.source && <button onClick={() => go({ page: "moment", id: r.source!, revision: r.revision })}>查看當時版本</button>}</div>)}<p>來源移除不會刪掉你自寫的文字或摘錄。</p></details></main>}
+-    {route.page === "edit" && draft && <main><p className="a-eyebrow">{draft.kind === "moment" ? "記下片刻" : "留下自己的理解"}</p><h1>{draft.kind === "moment" ? draft.linked ? "後來，發生了什麼？" : "想留下什麼？" : "我現在怎麼理解這件事？"}</h1>{draft.kind === "understanding" && <><label htmlFor="a-title">給這份理解一個名字（可留白）</label><p id="a-title-help">留白時，會用內容開頭作為標題。</p><input id="a-title" aria-describedby="a-title-help" autoComplete="off" value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })} /></>}<label htmlFor="a-body">{draft.kind === "moment" ? "片刻內容" : "我的理解"}</label><textarea id="a-body" autoComplete="off" rows={8} value={draft.kind === "moment" ? draft.content : draft.body} onChange={e => setDraft(draft.kind === "moment" ? { ...draft, content: e.target.value } : { ...draft, body: e.target.value })} />{draft.kind === "moment" && draft.linked && <><p>會連回這份理解的當時版本，不改動理解或出處。</p><button onClick={() => setDraft({ kind: "moment", content: draft.content })}>改為單獨保存片刻</button></>}{draft.kind === "understanding" && <section><h2>與這份理解相關的片刻</h2><p>已選 {draft.sources.length}／32；已移除的保留出處也計入。</p><ol className="a-selected">{draft.sources.map((s, i) => {
++    {route.page === "edit" && draft && <main><fieldset className="a-draft-controls" disabled={busy}><p className="a-eyebrow">{draft.kind === "moment" ? "記下片刻" : "留下自己的理解"}</p><h1>{draft.kind === "moment" ? draft.linked ? "後來，發生了什麼？" : "想留下什麼？" : "我現在怎麼理解這件事？"}</h1>{draft.kind === "understanding" && <><label htmlFor="a-title">給這份理解一個名字（可留白）</label><p id="a-title-help">留白時，會用內容開頭作為標題。</p><input id="a-title" aria-describedby="a-title-help" autoComplete="off" value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })} /></>}<label htmlFor="a-body">{draft.kind === "moment" ? "片刻內容" : "我的理解"}</label><textarea id="a-body" autoComplete="off" rows={8} value={draft.kind === "moment" ? draft.content : draft.body} onChange={e => setDraft(draft.kind === "moment" ? { ...draft, content: e.target.value } : { ...draft, body: e.target.value })} />{draft.kind === "moment" && draft.linked && <><p>會連回這份理解的當時版本，不改動理解或出處。</p><button onClick={() => setDraft({ kind: "moment", content: draft.content })}>改為單獨保存片刻</button></>}{draft.kind === "understanding" && <section><h2>與這份理解相關的片刻</h2><p>已選 {draft.sources.length}／32；已移除的保留出處也計入。</p><ol className="a-selected">{draft.sources.map((s, i) => {
+       const ref = s.action === "keep" ? draft.target?.refs.find(r => r.ordinal === s.ordinal) : null;
+       const source = s.action === "add" ? s.source : ref?.source;
+       const revision = s.action === "add" ? s.revision : ref?.revision;
+       return <li key={s.action === "keep" ? `keep-${s.ordinal}` : s.source}><span>{ref?.state === "removed" ? "這個片刻已移除" : "已選片刻的當時版本"}{(s.action === "add" ? s.role : ref?.role) === "start" ? " · 起點" : ""}</span>{source && <button onClick={() => go({ page: "moment", id: source, revision })}>查看當時版本</button>}<button aria-label={`上移第${i + 1}條出處`} disabled={i === 0} onClick={() => setDraft({ ...draft, sources: moveSource(draft.sources, i, i - 1) })}>↑</button><button aria-label={`下移第${i + 1}條出處`} disabled={i === draft.sources.length - 1} onClick={() => setDraft({ ...draft, sources: moveSource(draft.sources, i, i + 1) })}>↓</button></li>;
+-    })}</ol><p>新建需要一條起點；修訂可以沒有起點。取消起點不會自動提升其他出處。</p>{draft.target?.refs.map(r => <label className="a-choice" key={r.ordinal}><input type="checkbox" checked={draft.sources.some(s => s.action === "keep" && s.ordinal === r.ordinal)} onChange={e => setDraft({ ...draft, sources: e.target.checked ? [...draft.sources, { action: "keep", ordinal: r.ordinal }] : draft.sources.filter(s => s.action !== "keep" || s.ordinal !== r.ordinal) })} /><span>{sourceText(r)}{r.role === "start" ? " · 起點" : ""}</span></label>)}{moments.filter(m => !draft.target?.refs.some(r => r.state === "bound" && r.source === m.id && draft.sources.some(s => s.action === "keep" && s.ordinal === r.ordinal))).map(m => { const selected = draft.sources.find(s => s.action === "add" && s.source === m.id); return <div className="a-source" key={m.id}><label className="a-choice"><input type="checkbox" checked={!!selected} onChange={e => setDraft({ ...draft, sources: e.target.checked ? [...draft.sources, { action: "add", source: m.id, revision: m.revision, role: !draft.target && draft.sources.length === 0 ? "start" : "later" }] : draft.sources.filter(s => s.action !== "add" || s.source !== m.id) })} /><span>{m.content.slice(0, 100)}</span></label>{selected?.action === "add" && <label className="a-choice"><input type="radio" name="start-source" checked={selected.role === "start"} onChange={() => setDraft({ ...draft, sources: draft.sources.map(s => s.action === "add" ? { ...s, role: s.source === m.id ? "start" : "later" } : s) })} />以這個片刻為起點</label>}</div>; })}{momentCursor && <button disabled={busy} onClick={() => loadMore("moment")}>載入更多可選片刻</button>}<p>出處固定在選取時的版本，不會自動跟著來源更正。</p></section>}<button className="a-primary" disabled={!canWrite || !valid(draft) || flow.business.state === "unknown"} onClick={() => void act(async () => { const r = request(draft); await finish(await flow.save(r), r.kind); })}>保存</button><button disabled={busy} onClick={() => go({ page: "home" })}>先放著，回到今天</button><button disabled={busy} onClick={() => { setDraft(null); setNotice("已放下草稿；不會撤銷可能已送出或已保存的內容。"); go({ page: "home" }); }}>放下這份草稿</button></main>}
++    })}</ol><p>新建需要一條起點；修訂可以沒有起點。取消起點不會自動提升其他出處。</p>{draft.target?.refs.map(r => <label className="a-choice" key={r.ordinal}><input type="checkbox" checked={draft.sources.some(s => s.action === "keep" && s.ordinal === r.ordinal)} onChange={e => setDraft({ ...draft, sources: e.target.checked ? [...draft.sources, { action: "keep", ordinal: r.ordinal }] : draft.sources.filter(s => s.action !== "keep" || s.ordinal !== r.ordinal) })} /><span>{sourceText(r)}{r.role === "start" ? " · 起點" : ""}</span></label>)}{moments.filter(m => !draft.target?.refs.some(r => r.state === "bound" && r.source === m.id && draft.sources.some(s => s.action === "keep" && s.ordinal === r.ordinal))).map(m => { const selected = draft.sources.find(s => s.action === "add" && s.source === m.id); return <div className="a-source" key={m.id}><label className="a-choice"><input type="checkbox" checked={!!selected} onChange={e => setDraft({ ...draft, sources: e.target.checked ? [...draft.sources, { action: "add", source: m.id, revision: m.revision, role: !draft.target && draft.sources.length === 0 ? "start" : "later" }] : draft.sources.filter(s => s.action !== "add" || s.source !== m.id) })} /><span>{m.content.slice(0, 100)}</span></label>{selected?.action === "add" && <label className="a-choice"><input type="radio" name="start-source" checked={selected.role === "start"} onChange={() => setDraft({ ...draft, sources: draft.sources.map(s => s.action === "add" ? { ...s, role: s.source === m.id ? "start" : "later" } : s) })} />以這個片刻為起點</label>}</div>; })}{momentCursor && <button disabled={busy} onClick={() => loadMore("moment")}>載入更多可選片刻</button>}<p>出處固定在選取時的版本，不會自動跟著來源更正。</p></section>}<button className="a-primary" disabled={!canWrite || !valid(draft) || flow.business.state === "unknown"} onClick={() => void act(async () => { const r = request(draft); await finish(await flow.save(r), r.kind); })}>保存</button><button disabled={busy} onClick={() => go({ page: "home" })}>先放著，回到今天</button><button disabled={busy} onClick={() => { setDraft(null); setNotice("已放下草稿；不會撤銷可能已送出或已保存的內容。"); go({ page: "home" }); }}>放下這份草稿</button></fieldset></main>}
+     {route.page === "delete" && prepared && <main><h1>先確認刪除影響</h1><p>{prepared.request.kind === "u_delete" ? "將刪除這份本人理解的所有版本與關聯；原片刻會保留。" : "將刪除片刻內容並移除系統出處與導覽；你自寫的理解仍會保留。"}</p><p>{prepared.request.kind === "u_delete" ? `將刪除 ${prepared.impact?.revisions ?? 0} 個理解版本，並移除 ${prepared.impact?.source_references ?? 0} 筆出處與 ${prepared.impact?.followups ?? 0} 個導覽關聯。` : `將移除 ${prepared.impact?.source_references ?? 0} 筆出處指標與 ${prepared.impact?.followups ?? 0} 個導覽關聯；本人理解版本不會被刪除。`}</p><p>相關保存確認紀錄的結果識別也會一併清理。</p><p>不提供復原。內容已變動時，必須重新預覽。</p><button className="a-danger" disabled={!canWrite} onClick={() => void act(async () => { const edit = prepared; await finish(await flow.confirm(edit), edit.request.kind); })}>確認刪除</button><button disabled={busy} onClick={() => void act(async () => { await flow.cancel(prepared); setPrepared(null); go({ page: "home" }); })}>取消，不刪除</button></main>}
+     {ready && route.page === "operations" && <main><h1>確認保存結果</h1><p>保存內容與完成這次確認是兩件事；確認不會重新送出內容。</p>{operations.map(o => <section className="a-operation" key={o.view.op_id}><time>{date(o.prepared_at)}</time><h2>{labels[o.view.state]}</h2>{o.view.result_id && <button disabled={busy} onClick={() => openResult(o.view, o.kind)}>查看已存內容</button>}{o.view.state === "unknown" && <button disabled={busy} onClick={() => void act(async () => { await store.resolve(o.view.op_id); await reload(); setNotice("已按原生契約核對；沒有重送內容。"); })}>核對這次保存</button>}{terminal(o.view) && <button disabled={busy} onClick={() => void act(async () => { setClosureViews(v => ({ ...v, [o.view.op_id]: o.view })); await flow.closeReceipt(o.view); await reload(); })}>我已核對，完成這次確認</button>}</section>)}{!operations.length && <p>目前沒有待確認的操作紀錄。查不到紀錄不代表內容沒有保存。</p>}{Object.entries(closureViews).map(([op]) => { const state = flow.closures.get(op); return state && <section className="a-operation" key={op}><p>{state === "closed" ? "這次確認已完成；原保存結果不變。" : state === "not_found" ? "已查不到這筆確認紀錄；不能據此判定原內容未保存，也不會重建或重送。" : state === "receipt_present" ? "紀錄仍在，尚未確認結案；請重新核對上方結果。" : "結案待確認；不先宣稱已完成。"}</p>{state !== "closed" && <button disabled={busy} onClick={() => void act(async () => { await flow.checkClosure(op); await reload(); })}>查回結案狀態</button>}</section>; })}</main>}
+     {ready && route.page !== "home" && route.page !== "edit" && route.page !== "delete" && <footer><button disabled={busy} onClick={() => go({ page: "operations" })}>確認保存結果</button></footer>}
+diff --git a/src/android-v15-a/android-a.css b/src/android-v15-a/android-a.css
+index 1aef830..82bd428 100644
+--- a/src/android-v15-a/android-a.css
++++ b/src/android-v15-a/android-a.css
+@@ -14,3 +14,5 @@
+ .a-shell .a-choice { display: flex; gap: .8rem; align-items: center; padding: .3rem; } .a-shell section, .a-shell details { margin: 1.7rem 0; } .a-source, .a-operation { border: 1px solid #d5d9cf; border-radius: .7rem; padding: .8rem; background: #fffdf7; }
+ .a-prose { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.06rem; padding: 1rem 0; } .a-notice { background: #eaf0e3; padding: .8rem; border-radius: .6rem; } .a-notice button { float: right; min-width: 44px; margin: -.3rem; } .a-shell [role=alert] { padding: .9rem; border: 1px solid #b57b49; background: #fff1df; border-radius: .6rem; }
+ .a-shell summary { cursor: pointer; min-height: 44px; padding: .5rem 0; } .a-shell footer { border-top: 1px solid #d5d9cf; padding-top: .5rem; }
++
++.a-shell .a-draft-controls { border: 0; padding: 0; margin: 0; min-width: 0; }
+diff --git a/src/android-v15-a/flow.test.ts b/src/android-v15-a/flow.test.ts
+index a11cd4b..2fa43b2 100644
+--- a/src/android-v15-a/flow.test.ts
++++ b/src/android-v15-a/flow.test.ts
+@@ -34,6 +34,14 @@ describe("Android A save and terminal closure are independent", () => {
+     await expect(flow.save(request)).rejects.toThrow(); expect(flow.business.state).toBe("unknown");
+     await Promise.resolve(); expect(store.submit).toHaveBeenCalledTimes(1);
+   });
++  it("keeps an explicit not_applied result distinct from saved and unknown without replay", async () => {
++    const { store, flow } = fixture();
++    const refused: Receipt = { ...saved, state: "not_applied", result_id: null, revision: null };
++    vi.mocked(store.submit).mockResolvedValueOnce(refused);
++    await expect(flow.save(request)).resolves.toEqual(refused);
++    expect(flow.business).toEqual({ state: "not_applied", result: refused });
++    expect(store.begin).toHaveBeenCalledTimes(1); expect(store.submit).toHaveBeenCalledTimes(1);
++  });
+   it("does not call submit if begin is refused", async () => {
+     const { store, flow } = fixture(); vi.mocked(store.begin).mockRejectedValueOnce(new Error("blocked"));
+     await expect(flow.save(request)).rejects.toThrow(); expect(store.submit).not.toHaveBeenCalled(); expect(flow.business.state).toBe("idle");
+diff --git a/tests/android-a/browser_delayed_save.py b/tests/android-a/browser_delayed_save.py
+new file mode 100644
+index 0000000..03996e9
+--- /dev/null
++++ b/tests/android-a/browser_delayed_save.py
+@@ -0,0 +1,316 @@
++"""A-ANDROID-F1: actual page controls under delayed native replies.
++
++Uses only the existing fresh synthetic Rust fixture and fixed A commands. Linux
++Chromium plus test-only HTTP transport is not Android WebView/device evidence.
++"""
++import argparse
++import json
++import shutil
++import subprocess
++import threading
++import time
++from pathlib import Path
++from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
++from playwright.sync_api import sync_playwright, expect, TimeoutError as BrowserTimeout
++
++p = argparse.ArgumentParser()
++p.add_argument('--native-command', required=True)
++p.add_argument('--base-url', required=True)
++p.add_argument('--evidence-dir', required=True)
++p.add_argument('--rpc-port', type=int, default=3012)
++a = p.parse_args()
++out = Path(a.evidence_dir)
++out.mkdir(parents=True, exist_ok=False)
++shutil.copyfile(__file__, out / 'driver.py')
++shutil.copyfile(a.native_command, out / 'native-command.json')
++command = json.loads(Path(a.native_command).read_text())
++native = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
++                          stderr=subprocess.STDOUT, text=True, bufsize=1)
++raw = (out / 'native.stdout.log').open('w')
++trace = (out / 'rpc.jsonl').open('w')
++mutex = threading.Lock()
++requests = []
++results = []
++
++
++def rpc(command, args=None):
++    with mutex:
++        request = {'command': command, 'args': args or {}}
++        requests.append(request)
++        trace.write(json.dumps({'at': time.monotonic(), 'request': request}, ensure_ascii=False) + '\n')
++        trace.flush()
++        native.stdin.write(json.dumps(request, ensure_ascii=False) + '\n')
++        native.stdin.flush()
++        while True:
++            line = native.stdout.readline()
++            raw.write(line)
++            raw.flush()
++            if not line:
++                raise RuntimeError('native fixture exited; preserve, do not restart')
++            if 'A_BRIDGE_REPLY ' in line:
++                response = json.loads(line.partition('A_BRIDGE_REPLY ')[2])
++                trace.write(json.dumps({'at': time.monotonic(), 'response': response}, ensure_ascii=False) + '\n')
++                trace.flush()
++                return response
++
++
++def value(command, args=None):
++    result = rpc(command, args)
++    assert result['ok'], result
++    return result['value']
++
++
++def save(request):
++    handle = value('v15_a_begin_edit', {'request': request})['handle']
++    return value('v15_a_submit', {'handle': handle, 'request': request})
++
++
++class Gate:
++    armed = None
++    received = threading.Event()
++    release = threading.Event()
++    request = response = None
++    drop = False
++
++    @classmethod
++    def arm(cls, command, drop=False):
++        cls.received.clear()
++        cls.release.clear()
++        cls.request = cls.response = None
++        cls.armed, cls.drop = command, drop
++
++
++class Handler(BaseHTTPRequestHandler):
++    def log_message(self, *args):
++        pass
++
++    def headers_common(self):
++        self.send_header('Access-Control-Allow-Origin', a.base_url.rstrip('/'))
++        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
++        self.send_header('Access-Control-Allow-Methods', 'POST, OPTIONS')
++        self.send_header('Cache-Control', 'no-store')
++
++    def do_OPTIONS(self):
++        self.send_response(204)
++        self.headers_common()
++        self.end_headers()
++
++    def do_POST(self):
++        if self.path != '/rpc' or self.headers.get('Origin') != a.base_url.rstrip('/'):
++            self.send_error(403)
++            return
++        envelope = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
++        response = rpc(envelope['command'], envelope.get('args'))
++        if Gate.armed == envelope['command']:
++            Gate.armed = None
++            Gate.request, Gate.response = envelope, response
++            Gate.received.set()
++            if not Gate.release.wait(timeout=30):
++                raise RuntimeError('reply gate timed out; no automatic native retry')
++            if Gate.drop:
++                self.close_connection = True
++                return  # Real native COMMIT happened; lose only the response.
++        body = json.dumps(response, ensure_ascii=False).encode()
++        self.send_response(200)
++        self.headers_common()
++        self.send_header('Content-Type', 'application/json')
++        self.send_header('Content-Length', str(len(body)))
++        self.end_headers()
++        try:
++            self.wfile.write(body)
++        except BrokenPipeError:
++            pass  # Browser reload/intentional reply loss; raw RPC is retained.
++
++
++server = ThreadingHTTPServer(('127.0.0.1', a.rpc_port), Handler)
++threading.Thread(target=server.serve_forever, daemon=True).start()
++
++
++def snapshot(page, label):
++    page.screenshot(path=str(out / (label + '.png')), full_page=True)
++    (out / (label + '.html')).write_text(page.content())
++    (out / (label + '.txt')).write_text(page.locator('body').inner_text())
++
++
++def form(page):
++    return page.locator('main').evaluate('''m => ({
++      body:m.querySelector('textarea')?.value,
++      title:m.querySelector('#a-title')?.value,
++      choices:[...m.querySelectorAll('input[type=checkbox],input[type=radio]')].map(e=>({type:e.type,checked:e.checked})),
++      order:m.querySelector('.a-selected')?.textContent,
++      linked:!![...m.querySelectorAll('button')].find(e=>e.textContent==='改為單獨保存片刻'),
++      controls:[...m.querySelectorAll('input,textarea,select,button')].map(e=>({tag:e.tagName,id:e.id,label:e.getAttribute('aria-label')||e.textContent,disabled:e.matches(':disabled')}))
++    })''')
++
++
++def edit_attempt(locator, action, text=None):
++    if not locator.count():
++        return None
++    try:
++        if action == 'fill':
++            locator.fill(text, timeout=350)
++        else:
++            locator.click(timeout=350)
++        return {'action': action, 'result': 'accepted'}
++    except BrowserTimeout:
++        return {'action': action, 'result': 'blocked_by_disabled_control'}
++
++
++def execute_case(page, label, expected, outcome='success'):
++    before = form(page)
++    before_count = len(value('v15_a_operation_list'))
++    before_submit = sum(r['command'] == 'v15_a_submit' for r in requests)
++    Gate.arm('v15_a_begin_edit' if outcome == 'refused' else 'v15_a_submit', drop=outcome == 'unknown')
++    page.get_by_role('button', name='保存', exact=True).click()
++    assert Gate.received.wait(15), 'native response gate not reached'
++    expect(page.get_by_text('保存中；離開畫面不代表取消。', exact=True)).to_be_visible()
++    pending = form(page)
++    attempts = {'body': edit_attempt(page.locator('#a-body'), 'fill', before['body'] + '【保存期間新寫但未存】')}
++    if page.locator('#a-title').count():
++        attempts['title'] = edit_attempt(page.locator('#a-title'), 'fill', '【保存期間新標題】')
++        attempts['radio'] = edit_attempt(page.locator('main input[type=radio]').last, 'click')
++        attempts['reorder'] = edit_attempt(page.get_by_role('button', name='下移第1條出處', exact=True), 'click')
++        attempts['source'] = edit_attempt(page.locator('main input[type=checkbox]').first, 'click')
++    attempts['unlink'] = edit_attempt(page.get_by_role('button', name='改為單獨保存片刻', exact=True), 'click')
++    after = form(page)
++    snapshot(page, label + '-reply-held')
++    changed = any(before.get(k) != after.get(k) for k in ['body', 'title', 'choices', 'order', 'linked'])
++    unlocked = [c for c in pending['controls'] if not c['disabled']]
++    actual_request = Gate.request['args']['request']
++    request_matches = actual_request == expected
++    Gate.release.set()
++    saved = None
++    if outcome == 'success':
++        assert Gate.response['ok'], Gate.response
++        saved = Gate.response['value']
++        expect(page.locator('.a-prose')).to_have_text(expected.get('body', expected.get('content')))
++        if expected['kind'].startswith('u_'):
++            observed = value('v15_a_understanding_get', {'id': saved['result_id'], 'revision': saved['revision']})
++            assert observed['title'] == expected['title'] and observed['body'] == expected['body']
++            assert len(observed['refs']) == len(expected['sources'])
++            assert [r['ordinal'] for r in observed['refs']] == list(range(1, len(expected['sources']) + 1))
++        else:
++            observed = value('v15_a_moment_get', {'id': saved['result_id'], 'revision': saved['revision']})
++            assert observed['content'] == expected['content']
++        snapshot(page, label + '-readback')
++        page.get_by_role('button', name='今天', exact=True).click()
++        expect(page.get_by_role('button', name='繼續未保存的草稿', exact=True)).to_have_count(0)
++        draft_cleared = True
++        assert len(value('v15_a_operation_list')) == before_count + 1
++    elif outcome == 'refused':
++        assert Gate.response['ok'] is False, Gate.response
++        expect(page.get_by_text('保存中；離開畫面不代表取消。', exact=True)).to_have_count(0)
++        expect(page.locator('#a-body')).to_be_enabled()
++        expect(page.get_by_role('button', name='保存', exact=True)).to_be_enabled()
++        assert page.locator('#a-body').input_value() == after['body']
++        assert len(value('v15_a_operation_list')) == before_count
++        snapshot(page, label + '-failure-draft-retained')
++        draft_cleared = False
++    else:
++        assert Gate.response['ok'], Gate.response
++        expect(page.get_by_text('保存結果待確認。請核對已存內容，不要重送這份草稿。', exact=False)).to_be_visible()
++        expect(page.locator('#a-body')).to_be_enabled()
++        expect(page.get_by_role('button', name='保存', exact=True)).to_be_disabled()
++        assert page.locator('#a-body').input_value() == after['body']
++        assert len(value('v15_a_operation_list')) == before_count + 1
++        snapshot(page, label + '-unknown-draft-retained')
++        draft_cleared = False
++    submits = sum(r['command'] == 'v15_a_submit' for r in requests) - before_submit
++    assert submits == (0 if outcome == 'refused' else 1), 'unexpected replay'
++    result = {'case': label, 'outcome': outcome, 'status': 'passed' if not unlocked and not changed and request_matches else 'failed',
++              'before': before, 'pending': pending, 'attempts': attempts, 'after_attempts': after,
++              'unlocked_controls': unlocked, 'draft_changed_while_saving': changed,
++              'submitted_request': actual_request, 'expected_request': expected, 'request_matches': request_matches,
++              'native_response': Gate.response, 'submit_count': submits, 'draft_cleared_after_success': draft_cleared,
++              'unsaved_edit_lost_on_success': changed and draft_cleared}
++    (out / (label + '.json')).write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
++    results.append(result)
++    print(label, result['status'], 'editable_controls', len(unlocked), 'unsaved_edit_lost', result['unsaved_edit_lost_on_success'], flush=True)
++    return saved
++
++
++def open_moment(page, body):
++    page.get_by_role('button', name='回看', exact=True).click()
++    page.get_by_role('button').filter(has=page.get_by_text(body, exact=True)).click()
++
++
++def open_understanding(page, title):
++    page.get_by_role('button', name='我的理解', exact=True).click()
++    page.get_by_role('button').filter(has=page.get_by_text(title, exact=True)).click()
++
++
++playwright = browser = page = None
++try:
++    moments = [save({'kind': 'moment_create', 'content': '合成：測試來源' + str(i)}) for i in range(1, 5)]
++    refs = [{'action': 'add', 'source': m['result_id'], 'revision': m['revision'], 'role': 'start' if i == 0 else 'later'} for i, m in enumerate(moments[:2])]
++    u = save({'kind': 'u_create', 'title': '合成：既有理解', 'body': '合成：原理解正文', 'sources': refs})
++    playwright = sync_playwright().start()
++    browser = playwright.chromium.launch(executable_path='/usr/bin/chromium', headless=True, chromium_sandbox=True)
++    page = browser.new_page(viewport={'width': 393, 'height': 852}, device_scale_factor=1)
++    page.set_default_timeout(15000)
++    page.add_init_script('''window.__TAURI_INTERNALS__={invoke:async(command,args)=>{const r=await fetch("http://127.0.0.1:%d/rpc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({command,args})});const d=await r.json();if(!d.ok)throw new Error(d.code);return d.value;}};''' % a.rpc_port)
++    page.goto(a.base_url, wait_until='networkidle')
++    page.get_by_role('button', name='記下片刻', exact=True).click()
++    page.locator('#a-body').fill('合成：新片刻待保存')
++    execute_case(page, '01-moment-create', {'kind': 'moment_create', 'content': '合成：新片刻待保存'})
++    open_moment(page, '合成：測試來源1')
++    page.get_by_role('button', name='更正片刻', exact=True).click()
++    page.locator('#a-body').fill('合成：更正片刻待保存')
++    execute_case(page, '02-moment-correct', {'kind': 'moment_correct', 'id': moments[0]['result_id'], 'expected': moments[0]['revision'], 'content': '合成：更正片刻待保存'})
++    open_moment(page, '合成：測試來源2')
++    page.get_by_role('button', name='寫下我的理解', exact=True).click()
++    page.locator('#a-title').fill('合成：新理解待保存')
++    page.locator('#a-body').fill('合成：新理解正文待保存')
++    page.get_by_label('合成：測試來源3', exact=True).check()
++    execute_case(page, '03-understanding-create', {'kind': 'u_create', 'title': '合成：新理解待保存', 'body': '合成：新理解正文待保存', 'sources': [dict(refs[1], role='start'), {'action': 'add', 'source': moments[2]['result_id'], 'revision': moments[2]['revision'], 'role': 'later'}]})
++    open_understanding(page, '合成：既有理解')
++    page.get_by_role('button', name='修訂我的理解', exact=True).click()
++    page.locator('#a-title').fill('合成：理解修訂待保存')
++    page.locator('#a-body').fill('合成：理解修訂正文待保存')
++    page.get_by_label('合成：測試來源3', exact=True).check()
++    revised = execute_case(page, '04-understanding-revise', {'kind': 'u_revise', 'id': u['result_id'], 'expected': u['revision'], 'title': '合成：理解修訂待保存', 'body': '合成：理解修訂正文待保存', 'sources': [{'action': 'keep', 'ordinal': 1}, {'action': 'keep', 'ordinal': 2}, {'action': 'add', 'source': moments[2]['result_id'], 'revision': moments[2]['revision'], 'role': 'later'}]})
++    open_understanding(page, '合成：理解修訂待保存')
++    page.get_by_role('button', name='新增後來的片刻', exact=True).click()
++    page.locator('#a-body').fill('合成：後來片刻待保存')
++    execute_case(page, '05-linked-moment', {'kind': 'moment_create_linked', 'content': '合成：後來片刻待保存', 'understanding': revised['result_id'], 'expected': revised['revision']})
++    open_moment(page, '合成：測試來源4')
++    page.get_by_role('button', name='更正片刻', exact=True).click()
++    page.locator('#a-body').fill('合成：舊版本保存應拒絕')
++    newer = save({'kind': 'moment_correct', 'id': moments[3]['result_id'], 'expected': moments[3]['revision'], 'content': '合成：測試安排的並行更正'})
++    execute_case(page, '06-known-begin-refusal', {'kind': 'moment_correct', 'id': moments[3]['result_id'], 'expected': moments[3]['revision'], 'content': '合成：舊版本保存應拒絕'}, 'refused')
++    assert value('v15_a_moment_get', {'id': newer['result_id']})['content'] == '合成：測試安排的並行更正'
++    page.get_by_role('button', name='放下這份草稿', exact=True).click()
++    page.get_by_role('button', name='記下片刻', exact=True).click()
++    page.locator('#a-body').fill('合成：提交後遺失回覆')
++    execute_case(page, '07-unknown-committed-reply-lost', {'kind': 'moment_create', 'content': '合成：提交後遺失回覆'}, 'unknown')
++    assert page.evaluate('localStorage.length') == 0
++    assert all(r['status'] == 'passed' for r in results), 'A-ANDROID-F1: editable pending draft and/or unpreserved unsaved edits'
++except BaseException as error:
++    results.append({'case': 'execution', 'status': 'failed', 'error': repr(error)})
++    if page:
++        try:
++            snapshot(page, 'failure-observation')
++        except Exception:
++            pass
++    raise
++finally:
++    Gate.release.set()
++    if browser:
++        browser.close()
++    if playwright:
++        playwright.stop()
++    server.shutdown()
++    server.server_close()
++    try:
++        native.stdin.write(json.dumps({'command': 'fixture_shutdown'}) + '\n')
++        native.stdin.flush()
++        native.stdin.close()
++        for line in native.stdout:
++            raw.write(line)
++        code = native.wait(timeout=15)
++    except Exception:
++        native.terminate()
++        code = native.wait(timeout=15)
++    raw.close()
++    trace.close()
++    (out / 'RESULTS.json').write_text(json.dumps({'platform': 'Linux sandboxed Chromium, real Rust Api/SQLite fixture; not Android device/IPC', 'native_exit': code, 'cases': results}, ensure_ascii=False, indent=2) + '\n')

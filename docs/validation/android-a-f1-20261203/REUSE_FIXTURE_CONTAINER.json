@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "start",
+    "a-android-stage-20261202"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "Error response from daemon: failed to create task for container: mkdir /home/dockerd/.local/share/docker/containerd/daemon/io.containerd.runtime.v2.task/moby/2ab3ad27010a7b71a34977a4b92db1b37921524a6c5ed5ac3547939e18575331: no space left on device\nfailed to start containers: a-android-stage-20261202\n",
+  "reason": "new VFS container failed no space; reuse existing owned stopped container and unchanged native fixture executable"
+}

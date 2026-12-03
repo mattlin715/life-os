@@ -14,3 +14,5 @@
 .a-shell .a-choice { display: flex; gap: .8rem; align-items: center; padding: .3rem; } .a-shell section, .a-shell details { margin: 1.7rem 0; } .a-source, .a-operation { border: 1px solid #d5d9cf; border-radius: .7rem; padding: .8rem; background: #fffdf7; }
 .a-prose { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.06rem; padding: 1rem 0; } .a-notice { background: #eaf0e3; padding: .8rem; border-radius: .6rem; } .a-notice button { float: right; min-width: 44px; margin: -.3rem; } .a-shell [role=alert] { padding: .9rem; border: 1px solid #b57b49; background: #fff1df; border-radius: .6rem; }
 .a-shell summary { cursor: pointer; min-height: 44px; padding: .5rem 0; } .a-shell footer { border-top: 1px solid #d5d9cf; padding-top: .5rem; }
+
+.a-shell .a-draft-controls { border: 0; padding: 0; margin: 0; min-width: 0; }

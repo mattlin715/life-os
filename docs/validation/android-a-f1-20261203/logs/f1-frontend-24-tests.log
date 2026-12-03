@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /workspace/r3-governance-source
+
+ ✓ src/android-v15-a/flow.test.ts (16 tests) 20ms
+ ✓ src/android-v15-a/draft.test.ts (6 tests) 9ms
+ ✓ src/android-v15-a/view.test.ts (2 tests) 4ms
+
+ Test Files  3 passed (3)
+      Tests  24 passed (24)
+   Start at  19:54:26
+   Duration  777ms (transform 100ms, setup 0ms, collect 136ms, tests 33ms, environment 0ms, prepare 204ms)
+

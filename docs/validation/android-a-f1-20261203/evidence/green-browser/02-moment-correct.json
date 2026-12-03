@@ -1,0 +1,138 @@
+{
+  "case": "02-moment-correct",
+  "outcome": "success",
+  "status": "passed",
+  "before": {
+    "body": "合成：更正片刻待保存",
+    "title": null,
+    "choices": [],
+    "order": null,
+    "linked": false,
+    "controls": [
+      {
+        "tag": "TEXTAREA",
+        "id": "a-body",
+        "label": "合成：更正片刻待保存",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "保存",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "先放著，回到今天",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "放下這份草稿",
+        "disabled": false
+      }
+    ]
+  },
+  "pending": {
+    "body": "合成：更正片刻待保存",
+    "title": null,
+    "choices": [],
+    "order": null,
+    "linked": false,
+    "controls": [
+      {
+        "tag": "TEXTAREA",
+        "id": "a-body",
+        "label": "合成：更正片刻待保存",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "保存",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "先放著，回到今天",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "放下這份草稿",
+        "disabled": true
+      }
+    ]
+  },
+  "attempts": {
+    "body": {
+      "action": "fill",
+      "result": "blocked_by_disabled_control"
+    },
+    "unlink": null
+  },
+  "after_attempts": {
+    "body": "合成：更正片刻待保存",
+    "title": null,
+    "choices": [],
+    "order": null,
+    "linked": false,
+    "controls": [
+      {
+        "tag": "TEXTAREA",
+        "id": "a-body",
+        "label": "合成：更正片刻待保存",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "保存",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "先放著，回到今天",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "放下這份草稿",
+        "disabled": true
+      }
+    ]
+  },
+  "unlocked_controls": [],
+  "draft_changed_while_saving": false,
+  "submitted_request": {
+    "kind": "moment_correct",
+    "id": "a-moment-5a694715c5ab117b0667e426e8e9e8ca",
+    "expected": "v5sr_e3c5c8f3589de19d9b0dc2f0c6f20ae478cfddaa6370480a2642d967804e986b",
+    "content": "合成：更正片刻待保存"
+  },
+  "expected_request": {
+    "kind": "moment_correct",
+    "id": "a-moment-5a694715c5ab117b0667e426e8e9e8ca",
+    "expected": "v5sr_e3c5c8f3589de19d9b0dc2f0c6f20ae478cfddaa6370480a2642d967804e986b",
+    "content": "合成：更正片刻待保存"
+  },
+  "request_matches": true,
+  "native_response": {
+    "ok": true,
+    "value": {
+      "op_id": "ua_3f8af8e59b7f26974f0d5e264d24fc32",
+      "result_id": "a-moment-5a694715c5ab117b0667e426e8e9e8ca",
+      "revision": "v5sr_71f2e12172989283a7fa146060471649ddfae8d16cad299b120fdf83a5c700ec",
+      "state": "committed_current"
+    }
+  },
+  "submit_count": 1,
+  "draft_cleared_after_success": true,
+  "unsaved_edit_lost_on_success": false
+}

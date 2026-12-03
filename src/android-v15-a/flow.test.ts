@@ -34,6 +34,14 @@ describe("Android A save and terminal closure are independent", () => {
     await expect(flow.save(request)).rejects.toThrow(); expect(flow.business.state).toBe("unknown");
     await Promise.resolve(); expect(store.submit).toHaveBeenCalledTimes(1);
   });
+  it("keeps an explicit not_applied result distinct from saved and unknown without replay", async () => {
+    const { store, flow } = fixture();
+    const refused: Receipt = { ...saved, state: "not_applied", result_id: null, revision: null };
+    vi.mocked(store.submit).mockResolvedValueOnce(refused);
+    await expect(flow.save(request)).resolves.toEqual(refused);
+    expect(flow.business).toEqual({ state: "not_applied", result: refused });
+    expect(store.begin).toHaveBeenCalledTimes(1); expect(store.submit).toHaveBeenCalledTimes(1);
+  });
   it("does not call submit if begin is refused", async () => {
     const { store, flow } = fixture(); vi.mocked(store.begin).mockRejectedValueOnce(new Error("blocked"));
     await expect(flow.save(request)).rejects.toThrow(); expect(store.submit).not.toHaveBeenCalled(); expect(flow.business.state).toBe("idle");

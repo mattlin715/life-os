@@ -1,0 +1,159 @@
+{
+  "case": "05-linked-moment",
+  "outcome": "success",
+  "status": "passed",
+  "before": {
+    "body": "合成：後來片刻待保存",
+    "title": null,
+    "choices": [],
+    "order": null,
+    "linked": true,
+    "controls": [
+      {
+        "tag": "TEXTAREA",
+        "id": "a-body",
+        "label": "合成：後來片刻待保存",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "改為單獨保存片刻",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "保存",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "先放著，回到今天",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "放下這份草稿",
+        "disabled": false
+      }
+    ]
+  },
+  "pending": {
+    "body": "合成：後來片刻待保存",
+    "title": null,
+    "choices": [],
+    "order": null,
+    "linked": true,
+    "controls": [
+      {
+        "tag": "TEXTAREA",
+        "id": "a-body",
+        "label": "合成：後來片刻待保存",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "改為單獨保存片刻",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "保存",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "先放著，回到今天",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "放下這份草稿",
+        "disabled": true
+      }
+    ]
+  },
+  "attempts": {
+    "body": {
+      "action": "fill",
+      "result": "blocked_by_disabled_control"
+    },
+    "unlink": {
+      "action": "click",
+      "result": "blocked_by_disabled_control"
+    }
+  },
+  "after_attempts": {
+    "body": "合成：後來片刻待保存",
+    "title": null,
+    "choices": [],
+    "order": null,
+    "linked": true,
+    "controls": [
+      {
+        "tag": "TEXTAREA",
+        "id": "a-body",
+        "label": "合成：後來片刻待保存",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "改為單獨保存片刻",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "保存",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "先放著，回到今天",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "放下這份草稿",
+        "disabled": true
+      }
+    ]
+  },
+  "unlocked_controls": [],
+  "draft_changed_while_saving": false,
+  "submitted_request": {
+    "kind": "moment_create_linked",
+    "understanding": "u_f4c541fe6d209fb374f86efe234d5ddd",
+    "expected": "ur_38dc14b13d08881cb747ccf61cf842eb",
+    "content": "合成：後來片刻待保存"
+  },
+  "expected_request": {
+    "kind": "moment_create_linked",
+    "content": "合成：後來片刻待保存",
+    "understanding": "u_f4c541fe6d209fb374f86efe234d5ddd",
+    "expected": "ur_38dc14b13d08881cb747ccf61cf842eb"
+  },
+  "request_matches": true,
+  "native_response": {
+    "ok": true,
+    "value": {
+      "op_id": "ua_1120a98316e51dc2e2ad737ef7f1c50f",
+      "result_id": "a-moment-a0b65027c7a06ce9b3039ec5a0b77d43",
+      "revision": "v5sr_bf94b8101fd750d810d4aad9466dd066bfaec84547b140fb01b813e25df1a1a6",
+      "state": "committed_current"
+    }
+  },
+  "submit_count": 1,
+  "draft_cleared_after_success": true,
+  "unsaved_edit_lost_on_success": false
+}

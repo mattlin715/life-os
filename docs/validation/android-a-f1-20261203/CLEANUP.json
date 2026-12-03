@@ -1,0 +1,20 @@
+{
+  "ui_pid": 1055,
+  "observed_ui_args": "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node /workspace/r3-governance-source/node_modules/vite/bin/vite.js --mode android-v15-understanding-a --host 127.0.0.1 --port 3006 --strictPort ",
+  "ui_signal": "SIGTERM",
+  "containers": [
+    {
+      "argv": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "stop",
+        "--timeout",
+        "3",
+        "a-android-stage-20261202"
+      ],
+      "exit": 0,
+      "stdout": "a-android-stage-20261202\n",
+      "stderr": ""
+    }
+  ]
+}

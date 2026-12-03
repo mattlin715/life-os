@@ -1,0 +1,13 @@
+{
+  "label": "f1-artifact-source-binding",
+  "command": [
+    "python3",
+    "/workspace/a-android-f1-20261203/bind_artifacts.py"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-03T12:03:52.059377+00:00",
+  "finished_at": "2026-12-03T12:03:52.149507+00:00",
+  "duration_seconds": 0.09,
+  "exit_code": 1,
+  "log": "/workspace/a-android-f1-20261203/logs/f1-artifact-source-binding.log"
+}

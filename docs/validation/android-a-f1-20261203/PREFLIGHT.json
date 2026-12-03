@@ -1,0 +1,15 @@
+{
+  "at_utc": "2026-12-03T11:48:18.236595+00:00",
+  "candidate_base": "3ae23087ee3fd9f6d06117a52e34abcbe29a31bd",
+  "official_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "official_branch": "codex/r3-gov-01-governance-candidate",
+  "status": "implementation",
+  "sequence": 23,
+  "index_sha256": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "all_28_candidate_inputs_match": true,
+  "pending_preparing": [],
+  "observed_workflow_writers": [],
+  "remote_exit": 0,
+  "remote_ref": "3ae23087ee3fd9f6d06117a52e34abcbe29a31bd\trefs/heads/codex/a-android-synthetic-candidate",
+  "preexisting_files": 1184
+}

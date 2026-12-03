@@ -1,0 +1,7 @@
+{
+  "path": "/workspace/a-f1-native-baseline-20261129/cargo-target/debug/deps/life_os_lib-fe67727a8aa526a7",
+  "size": 254054464,
+  "sha256_observed_after_tests": "d843d879d56f8dd003ec01fe780e7487c3e87bd701a4e6710b5af808b9ad089f",
+  "mtime_ns": 1796232755788370176,
+  "scope": "existing ignored stdin fixture only; no host/native/v5/governance baseline test command executed"
+}

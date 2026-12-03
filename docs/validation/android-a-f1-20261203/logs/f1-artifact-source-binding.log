@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/a-android-f1-20261203/bind_artifacts.py", line 12, in <module>
+    cap=json.loads((m/'src-tauri/gen/schemas/capabilities.json').read_text());assert set(cap)=={'v15-understanding-a'}
+                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,88 @@
+{
+  "base": "3ae23087ee3fd9f6d06117a52e34abcbe29a31bd",
+  "repair": "A-ANDROID-F1",
+  "red": {
+    "command_exit": 1,
+    "native_fixture_exit": 0,
+    "scenario_failures": 7,
+    "success_scenarios_with_unsaved_edit_loss": 5
+  },
+  "green": {
+    "command_exit": 0,
+    "native_fixture_exit": 0,
+    "cases": 7,
+    "all_locked": true,
+    "all_sent_requests_exact": true
+  },
+  "frontend": {
+    "flow": 16,
+    "draft": 6,
+    "view": 2,
+    "total": 24,
+    "exit": 0
+  },
+  "journey_regression": {
+    "cases": 13,
+    "exit": 0,
+    "native_fixture_exit": 0
+  },
+  "native_test_suite": "not_run; Rust/data-layer bytes unchanged, only existing stdin fixture used",
+  "native_build": {
+    "initial_wrapper_exit": 1,
+    "reason": "incorrect packaging output path after successful Cargo build",
+    "corrected_wrapper_exit": 0
+  },
+  "apk_build": {
+    "initial_wrapper_exit": 1,
+    "reason": "copied gradlew lacked executable mode; no Gradle build ran",
+    "corrected_exit": 0
+  },
+  "apk": {
+    "sha256": "db305d768b6500047cdc805406e8eaeac1f7b5d3a7152a2e8aba500e1c6817d6",
+    "native_sha256": "a8ad7e64292a22d26014c81858c4f55f6279fcb927935b3df6bd26c9cca86ba4",
+    "bytes": 175767854,
+    "inspection_status": "passed",
+    "sdk_inspection_commands_exits": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "binding": {
+    "candidate_base": "3ae23087ee3fd9f6d06117a52e34abcbe29a31bd",
+    "build_manifest_all_match_official_and_mirror": true,
+    "non_generated_catalog_all_match_official": true,
+    "two_generated_metadata_outputs_recorded_separately": true,
+    "new_web_assets": {
+      "index.html": "013e6f1d9ed0a179579d43bb0088f2138f1a1b1b817f0e395b6218486b27dfaa",
+      "assets/index-Cw3T7YzT.js": "21e4143030cba0e0b373b0147753e2f783d24b1d7c69e9e7a2c705e52bac80a2",
+      "assets/AndroidAApp-BH7zpi0v.css": "e9562caa9b16a447d4f509202b7ddc5b8c4bcfa2609c9334c481b12a4c91abf0",
+      "assets/AndroidAApp-DBToRFRo.js": "2c97619118c6a79ec7972fada8de9b1a2c67903d3263ff4ea470be8709f6d2d4",
+      "assets/index-OGaSFFbq.css": "541c263308b4ea2eb377ce16e99900623fc54a618c7d0981a1439e0342a22fee"
+    },
+    "old_apk_sha256": "caa69fa3b1a7029e2da0392ff9a68b4805c277fbde4f432a34c7cd5be43fc440",
+    "new_apk_sha256": "db305d768b6500047cdc805406e8eaeac1f7b5d3a7152a2e8aba500e1c6817d6",
+    "old_native_sha256": "bfa32a99ca53b5cf207f0b6ddfd5488082c46405346fc7e62746f53f49beee58",
+    "new_native_sha256": "a8ad7e64292a22d26014c81858c4f55f6279fcb927935b3df6bd26c9cca86ba4",
+    "old_original_apk_and_jni_library_preserved": true,
+    "new_apk_contains_exact_new_native_bytes": true,
+    "compiled_non_test_A_feature": true,
+    "test_transport_absent_from_web_bundles": true,
+    "device_and_upload": "not_run; no device or APK destination provided"
+  },
+  "official_status": "implementation",
+  "official_sequence": 23,
+  "workflow_registered_again": false,
+  "not_run": [
+    "Windows canonical",
+    "Android device/IPC/lifecycle",
+    "legacy unknown-journal recovery"
+  ],
+  "not_authorized": [
+    "APK upload without a concrete destination",
+    "mission/phase mutation",
+    "ADR acceptance",
+    "merge/release"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "label": "f1-arm64-native-new-assets",
+  "command": [
+    "python3",
+    "/workspace/a-android-f1-20261203/build_arm64.py"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-03T11:55:50.922230+00:00",
+  "finished_at": "2026-12-03T11:56:20.815111+00:00",
+  "duration_seconds": 29.893,
+  "exit_code": 1,
+  "log": "/workspace/a-android-f1-20261203/logs/f1-arm64-native-new-assets.log"
+}

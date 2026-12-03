@@ -1,0 +1,7 @@
+{
+  "path": "/workspace/a-android-f1-20261203/apk-source/src-tauri/gen/android/gradlew",
+  "before_mode": "0o600",
+  "after_mode": "0o755",
+  "sha256": "63135287117a1e6d12c84580f1f49c61d1ba02218ecd28660605e97f976e7d65",
+  "reason": "copy from raw evidence preserved bytes but not executable bit; restore execute mode in isolated build mirror only; repository toolchain unchanged"
+}

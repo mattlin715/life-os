@@ -1,0 +1,19 @@
+{
+  "label": "f1-browser-journey-regression",
+  "command": [
+    "python3",
+    "tests/android-a/browser_native.py",
+    "--native-command",
+    "/workspace/a-android-f1-20261203/caller-native-command.json",
+    "--base-url",
+    "http://127.0.0.1:3006",
+    "--evidence-dir",
+    "/workspace/a-android-f1-20261203/evidence/journey-browser"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-03T11:55:49.088721+00:00",
+  "finished_at": "2026-12-03T11:56:18.326286+00:00",
+  "duration_seconds": 29.238,
+  "exit_code": 0,
+  "log": "/workspace/a-android-f1-20261203/logs/f1-browser-journey-regression.log"
+}

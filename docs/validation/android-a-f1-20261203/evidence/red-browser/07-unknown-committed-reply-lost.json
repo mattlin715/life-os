@@ -1,0 +1,141 @@
+{
+  "case": "07-unknown-committed-reply-lost",
+  "outcome": "unknown",
+  "status": "failed",
+  "before": {
+    "body": "合成：提交後遺失回覆",
+    "title": null,
+    "choices": [],
+    "order": null,
+    "linked": false,
+    "controls": [
+      {
+        "tag": "TEXTAREA",
+        "id": "a-body",
+        "label": "合成：提交後遺失回覆",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "保存",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "先放著，回到今天",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "放下這份草稿",
+        "disabled": false
+      }
+    ]
+  },
+  "pending": {
+    "body": "合成：提交後遺失回覆",
+    "title": null,
+    "choices": [],
+    "order": null,
+    "linked": false,
+    "controls": [
+      {
+        "tag": "TEXTAREA",
+        "id": "a-body",
+        "label": "合成：提交後遺失回覆",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "保存",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "先放著，回到今天",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "放下這份草稿",
+        "disabled": true
+      }
+    ]
+  },
+  "attempts": {
+    "body": {
+      "action": "fill",
+      "result": "accepted"
+    },
+    "unlink": null
+  },
+  "after_attempts": {
+    "body": "合成：提交後遺失回覆【保存期間新寫但未存】",
+    "title": null,
+    "choices": [],
+    "order": null,
+    "linked": false,
+    "controls": [
+      {
+        "tag": "TEXTAREA",
+        "id": "a-body",
+        "label": "合成：提交後遺失回覆【保存期間新寫但未存】",
+        "disabled": false
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "保存",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "先放著，回到今天",
+        "disabled": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "放下這份草稿",
+        "disabled": true
+      }
+    ]
+  },
+  "unlocked_controls": [
+    {
+      "tag": "TEXTAREA",
+      "id": "a-body",
+      "label": "合成：提交後遺失回覆",
+      "disabled": false
+    }
+  ],
+  "draft_changed_while_saving": true,
+  "submitted_request": {
+    "kind": "moment_create",
+    "content": "合成：提交後遺失回覆"
+  },
+  "expected_request": {
+    "kind": "moment_create",
+    "content": "合成：提交後遺失回覆"
+  },
+  "request_matches": true,
+  "native_response": {
+    "ok": true,
+    "value": {
+      "op_id": "ua_325bc519632273565132ea0c1642beb7",
+      "result_id": "a-moment-89be481fc13cd163448f121b9baff355",
+      "revision": "v5sr_2e4165f0f7d84f52bba284a17dcb18728b02c3a36df3a04f931d5d045781c77e",
+      "state": "committed_current"
+    }
+  },
+  "submit_count": 1,
+  "draft_cleared_after_success": false,
+  "unsaved_edit_lost_on_success": false
+}

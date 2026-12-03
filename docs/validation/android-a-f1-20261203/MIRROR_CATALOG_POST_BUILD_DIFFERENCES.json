@@ -1,0 +1,14 @@
+[
+  {
+    "file": "src-tauri/gen/schemas/acl-manifests.json",
+    "initial": "f1bab066b3333bd35d2c6531139e0a44b3485dfdca5978a137be2aaddbd2e4cb",
+    "official_now": "f1bab066b3333bd35d2c6531139e0a44b3485dfdca5978a137be2aaddbd2e4cb",
+    "mirror_now": "b8665c2471bd4c59d570c77e226f37410ce396da52525383a15b5cbbff9d786e"
+  },
+  {
+    "file": "src-tauri/gen/schemas/capabilities.json",
+    "initial": "6702c2458e670b69fe24c62ba46dc04db5c15472e6af36f51aaa5ff9ad765b25",
+    "official_now": "6702c2458e670b69fe24c62ba46dc04db5c15472e6af36f51aaa5ff9ad765b25",
+    "mirror_now": "faf258845aaa525fbb9cda4657bac7ba54ae4064f53ff8b166c35ce28add77f5"
+  }
+]

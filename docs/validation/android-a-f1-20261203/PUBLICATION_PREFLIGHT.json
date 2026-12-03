@@ -1,0 +1,11 @@
+{
+  "at_utc": "2026-12-03T12:14:21.808772+00:00",
+  "base": "3ae23087ee3fd9f6d06117a52e34abcbe29a31bd",
+  "branch": "codex/a-android-synthetic-candidate",
+  "remote_exit": 0,
+  "remote_ref": "3ae23087ee3fd9f6d06117a52e34abcbe29a31bd\trefs/heads/codex/a-android-synthetic-candidate",
+  "source_matches_official": true,
+  "observed_workflow_writer_processes": [],
+  "root_control_matches_base": true,
+  "note": "commit/push result returned after publication, no circular self-SHA fiction"
+}

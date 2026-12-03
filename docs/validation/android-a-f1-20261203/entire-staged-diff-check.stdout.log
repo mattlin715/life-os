@@ -1,0 +1,90 @@
+docs/validation/android-a-f1-20261203/evidence/green-browser/01-moment-create-readback.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/green-browser/01-moment-create-reply-held.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/green-browser/02-moment-correct-readback.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/green-browser/02-moment-correct-reply-held.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/green-browser/03-understanding-create-readback.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/green-browser/03-understanding-create-reply-held.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/green-browser/04-understanding-revise-readback.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/green-browser/04-understanding-revise-reply-held.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/green-browser/05-linked-moment-readback.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/green-browser/05-linked-moment-reply-held.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/green-browser/06-known-begin-refusal-failure-draft-retained.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/green-browser/06-known-begin-refusal-reply-held.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/green-browser/07-unknown-committed-reply-lost-reply-held.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/green-browser/07-unknown-committed-reply-lost-unknown-draft-retained.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/green-browser/native.stdout.log:208: new blank line at EOF.
+docs/validation/android-a-f1-20261203/evidence/journey-browser/01-moment-saved.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/journey-browser/02-understanding-saved.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/journey-browser/03-revision-saved.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/journey-browser/04-followup-exact-target.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/journey-browser/05-renderer-reload-native-readback.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/journey-browser/06-delete-impact.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/journey-browser/07-source-removed-own-view-retained.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/journey-browser/08-all-removed-revision.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/journey-browser/09-explicit-terminal-close.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/journey-browser/10-committed-delete-lost-closure-reply.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/journey-browser/11-draft-ram-only.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/journey-browser/12-capacity-blocks-new-intent.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/journey-browser/13-terminal-close-releases-capacity.html:1471: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/journey-browser/native.stdout.log:362: new blank line at EOF.
+docs/validation/android-a-f1-20261203/evidence/red-browser/01-moment-create-readback.html:1469: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/red-browser/01-moment-create-reply-held.html:1469: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/red-browser/02-moment-correct-readback.html:1469: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/red-browser/02-moment-correct-reply-held.html:1469: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/red-browser/03-understanding-create-readback.html:1469: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/red-browser/03-understanding-create-reply-held.html:1469: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/red-browser/04-understanding-revise-readback.html:1469: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/red-browser/04-understanding-revise-reply-held.html:1469: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/red-browser/05-linked-moment-readback.html:1469: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/red-browser/05-linked-moment-reply-held.html:1469: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/red-browser/06-known-begin-refusal-failure-draft-retained.html:1469: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/red-browser/06-known-begin-refusal-reply-held.html:1469: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/red-browser/07-unknown-committed-reply-lost-reply-held.html:1469: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/red-browser/07-unknown-committed-reply-lost-unknown-draft-retained.html:1469: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/red-browser/failure-observation.html:1469: trailing whitespace.
++  
+docs/validation/android-a-f1-20261203/evidence/red-browser/native.stdout.log:208: new blank line at EOF.
+docs/validation/android-a-f1-20261203/logs/f1-apk-assembly-wrapper-executable.log:19: trailing whitespace.
++Daemon will be stopped at the end of the build 
+docs/validation/android-a-f1-20261203/logs/f1-frontend-24-tests.log:12: new blank line at EOF.

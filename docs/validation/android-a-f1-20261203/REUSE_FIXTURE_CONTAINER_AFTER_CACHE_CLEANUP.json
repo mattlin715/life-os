@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "start",
+    "a-android-stage-20261202"
+  ],
+  "exit": 0,
+  "stdout": "a-android-stage-20261202\n",
+  "stderr": ""
+}

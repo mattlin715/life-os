@@ -1,0 +1,12 @@
+01-moment-create failed editable_controls 1 unsaved_edit_lost True
+02-moment-correct failed editable_controls 1 unsaved_edit_lost True
+03-understanding-create failed editable_controls 13 unsaved_edit_lost True
+04-understanding-revise failed editable_controls 15 unsaved_edit_lost True
+05-linked-moment failed editable_controls 2 unsaved_edit_lost True
+06-known-begin-refusal failed editable_controls 1 unsaved_edit_lost False
+07-unknown-committed-reply-lost failed editable_controls 1 unsaved_edit_lost False
+Traceback (most recent call last):
+  File "/workspace/r3-governance-source/tests/android-a/browser_delayed_save.py", line 287, in <module>
+    assert all(r['status'] == 'passed' for r in results), 'A-ANDROID-F1: editable pending draft and/or unpreserved unsaved edits'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: A-ANDROID-F1: editable pending draft and/or unpreserved unsaved edits

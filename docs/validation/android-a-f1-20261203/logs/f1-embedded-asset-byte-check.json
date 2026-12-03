@@ -1,0 +1,13 @@
+{
+  "label": "f1-embedded-asset-byte-check",
+  "command": [
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-android-f1-20261203/verify_embedded_assets.mjs"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "started_at": "2026-12-03T12:06:55.850387+00:00",
+  "finished_at": "2026-12-03T12:06:56.026606+00:00",
+  "duration_seconds": 0.176,
+  "exit_code": 0,
+  "log": "/workspace/a-android-f1-20261203/logs/f1-embedded-asset-byte-check.log"
+}
