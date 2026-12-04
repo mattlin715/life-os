@@ -1,0 +1,8 @@
+{
+  "src/android-v15-a/AndroidAApp.tsx": "fedc90dc88f9676d3525dd53a4d27a762de08bc1ce55008fa1e6d4f78a31d064",
+  "src/android-v15-a/view.ts": "f783f10630ca39ddeb91bdd151a854b0957d36735175f7841171599db5c87fac",
+  "src/android-v15-a/view.test.ts": "f6f26c71fc18229126b39ce3c89d20772098224afff4637cfb8c92bb736798ca",
+  "src-tauri/tauri.android-a.conf.json": "0f995a31878210c9ff57185d07733a37ab0be8c6bac40254112c87117e0d4db5",
+  "tests/android-a/browser_startup.py": "625383eb1ec93b4b5d7bfc1fc925a451b51a8b164f5546fd965b2b07c7119a94",
+  "docs/dev/30_Android_A_Synthetic_Candidate.md": "c06c9269862c36b447f9e3290b1b84c093e1731ebb71a5189552ab3a1c8293da"
+}

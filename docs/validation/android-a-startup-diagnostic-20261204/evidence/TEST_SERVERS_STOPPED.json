@@ -1,0 +1,12 @@
+[
+  {
+    "pid": 11193,
+    "command": "python3 -m http.server 3007 --bind 127.0.0.1 --directory /workspace/a-android-offline-20261204/apk-source/dist",
+    "signal": "SIGTERM; only this turn test HTTP server"
+  },
+  {
+    "pid": 11482,
+    "command": "python3 -m http.server 3008 --bind 127.0.0.1 --directory /workspace/a-android-startup-diagnostic-20261204/apk-source/dist",
+    "signal": "SIGTERM; only this turn test HTTP server"
+  }
+]

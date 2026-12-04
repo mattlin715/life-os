@@ -1,0 +1,33 @@
+{
+  "apk_path": "/workspace/a-android-startup-diagnostic-20261204/apk-source/src-tauri/gen/android/app/build/outputs/apk/debug/app-debug.apk",
+  "apk_size_bytes": 34191654,
+  "apk_sha256": "c0703d2a438e54e5dd1bcf88dfb22bfe1f266d9df36e2385fe2da9e7888ecd16",
+  "library_sha256": "44ec8ea13ee5dd846b8f50381ee6f667490e47b99a01d290984dfe7c5d0dae8f",
+  "library_entries": [
+    "lib/arm64-v8a/liblife_os_lib.so"
+  ],
+  "manifest_permissions": [
+    "com.lifeos.review.v15.a.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "assertions": {
+    "all_inspection_commands_exit0": true,
+    "actual_apk_id": true,
+    "actual_min24": true,
+    "actual_target36": true,
+    "actual_no_network_permission": true,
+    "actual_no_file_provider": true,
+    "only_arm64_library": true,
+    "exact_built_native_bytes": true,
+    "merged_backup_disabled": true,
+    "merged_cleartext_disabled": true,
+    "version_code_increased": true,
+    "version_name": true,
+    "same_signer_certificate": true,
+    "direct_upload_under_100MiB": true,
+    "new_apk_bytes": true,
+    "new_native_bytes": true
+  },
+  "status": "passed",
+  "device_runtime": "not_run",
+  "upload": "pending authorized restricted Drive upload"
+}

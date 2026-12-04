@@ -1,0 +1,13 @@
+{
+  "label": "diagnostic-source-and-control-preservation",
+  "command": [
+    "python3",
+    "/workspace/a-android-startup-diagnostic-20261204/verify_preservation.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T15:50:04.911156+00:00",
+  "finished_at": "2026-12-04T15:50:05.804886+00:00",
+  "duration_seconds": 0.894,
+  "exit_code": 0,
+  "log": "/workspace/a-android-startup-diagnostic-20261204/logs/diagnostic-source-and-control-preservation.log"
+}

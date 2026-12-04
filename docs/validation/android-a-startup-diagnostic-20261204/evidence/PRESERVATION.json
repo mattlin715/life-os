@@ -1,0 +1,30 @@
+{
+  "at_utc": "2026-12-04T15:50:05.789165+00:00",
+  "status": "passed",
+  "official_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "official_phase": "implementation",
+  "sequence": 23,
+  "official_file_count": 1185,
+  "official_all_files_exact": true,
+  "official_index_exact": true,
+  "official_git_status_exact": true,
+  "reference_manifest_sha256": "01fca6b9858ac1e28c56722574d1ff2bb96ad1561dd3b40d1da21bb5ea2f3d9c",
+  "reference_manifest_commit": "19b1c5cec0a9ad9ef1585ef774e312bec6ff7280",
+  "reference_manifest_path": "docs/validation/android-a-offline-startup-20261204/PREFLIGHT.json",
+  "candidate_baseline_control_files_exact": true,
+  "original_failed_and_version2_APKs_preserved": true,
+  "native_runtime_source_and_A_contract_and_lockfiles_exact": true,
+  "compiled_source_inputs_exact": true,
+  "new_assets_embedded_exact": true,
+  "drive_APK_and_checksum_SHA256_MD5_size_parent_exact": true,
+  "restricted_owner_only": true,
+  "download_back_sha256": "not_run: 34191654 bytes > workspace downloader 33554432-byte cap; provider SHA256/MD5 compared to local; no full-download claim",
+  "device_native_failure_code": "not captured by version2 catch-all; awaiting version3 manual observation",
+  "device_P0": "failed/unresolved; diagnostic release is not admission success",
+  "platform_not_run": [
+    "new APK device startup/admission/P0",
+    "device minimal journey/receipt/delete/lifecycle",
+    "Windows canonical",
+    "legacy unknown-journal recovery"
+  ]
+}

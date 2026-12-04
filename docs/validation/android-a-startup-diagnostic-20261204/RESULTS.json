@@ -1,0 +1,164 @@
+{
+  "base": "19b1c5cec0a9ad9ef1585ef774e312bec6ff7280",
+  "purpose": "diagnostic candidate; storage failure unresolved",
+  "frontend_units": {
+    "tests": 26,
+    "exit": 0,
+    "typecheck_exit": 0,
+    "web_build_exit": 0
+  },
+  "browser": {
+    "passed_cases": 3,
+    "exit": 0,
+    "transport": "test-only synthetic startup responses, no Android IPC or native storage evidence"
+  },
+  "no_test_transport_in_shipped_JS": true,
+  "commands": [
+    {
+      "label": "red-startup-error-visibility",
+      "argv": [
+        "python3",
+        "tests/android-a/browser_startup.py",
+        "--base-url",
+        "http://127.0.0.1:3007",
+        "--evidence-dir",
+        "/workspace/a-android-startup-diagnostic-20261204/evidence/red-browser"
+      ],
+      "exit": 1,
+      "raw_log": "logs/red-startup-error-visibility.log"
+    },
+    {
+      "label": "frontend-tests-and-assets",
+      "argv": [
+        "python3",
+        "/workspace/a-android-startup-diagnostic-20261204/frontend.py"
+      ],
+      "exit": 2,
+      "raw_log": "logs/frontend-tests-and-assets.log"
+    },
+    {
+      "label": "native-diagnostic-assets",
+      "argv": [
+        "python3",
+        "/workspace/a-android-startup-diagnostic-20261204/build_arm64.py"
+      ],
+      "exit": 1,
+      "raw_log": "logs/native-diagnostic-assets.log"
+    },
+    {
+      "label": "green-startup-controls",
+      "argv": [
+        "python3",
+        "tests/android-a/browser_startup.py",
+        "--base-url",
+        "http://127.0.0.1:3008",
+        "--evidence-dir",
+        "/workspace/a-android-startup-diagnostic-20261204/evidence/green-browser"
+      ],
+      "exit": 1,
+      "raw_log": "logs/green-startup-controls.log"
+    },
+    {
+      "label": "frontend-build-complete-fixtures",
+      "argv": [
+        "python3",
+        "/workspace/a-android-startup-diagnostic-20261204/frontend.py"
+      ],
+      "exit": 1,
+      "raw_log": "logs/frontend-build-complete-fixtures.log"
+    },
+    {
+      "label": "frontend-assets-complete-entry",
+      "argv": [
+        "python3",
+        "/workspace/a-android-startup-diagnostic-20261204/frontend.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/frontend-assets-complete-entry.log"
+    },
+    {
+      "label": "green-startup-controls-complete-assets",
+      "argv": [
+        "python3",
+        "tests/android-a/browser_startup.py",
+        "--base-url",
+        "http://127.0.0.1:3008",
+        "--evidence-dir",
+        "/workspace/a-android-startup-diagnostic-20261204/evidence/green-browser-complete-assets"
+      ],
+      "exit": 0,
+      "raw_log": "logs/green-startup-controls-complete-assets.log"
+    },
+    {
+      "label": "native-with-complete-diagnostic-assets",
+      "argv": [
+        "python3",
+        "/workspace/a-android-startup-diagnostic-20261204/build_arm64.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/native-with-complete-diagnostic-assets.log"
+    },
+    {
+      "label": "compiled-diagnostic-assets",
+      "argv": [
+        "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+        "/workspace/a-android-startup-diagnostic-20261204/verify_embedded_assets.mjs"
+      ],
+      "exit": 0,
+      "raw_log": "logs/compiled-diagnostic-assets.log"
+    },
+    {
+      "label": "diagnostic-native-staging",
+      "argv": [
+        "python3",
+        "/workspace/a-android-startup-diagnostic-20261204/stage_native.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/diagnostic-native-staging.log"
+    },
+    {
+      "label": "diagnostic-apk-inspection",
+      "argv": [
+        "python3",
+        "/workspace/a-android-startup-diagnostic-20261204/inspect_apk.py"
+      ],
+      "exit": 1,
+      "raw_log": "logs/diagnostic-apk-inspection.log"
+    },
+    {
+      "label": "diagnostic-apk-assembly",
+      "argv": [
+        "python3",
+        "/workspace/a-android-startup-diagnostic-20261204/assemble_apk.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/diagnostic-apk-assembly.log"
+    },
+    {
+      "label": "diagnostic-apk-inspection-after-assembly",
+      "argv": [
+        "python3",
+        "/workspace/a-android-startup-diagnostic-20261204/inspect_apk.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/diagnostic-apk-inspection-after-assembly.log"
+    },
+    {
+      "label": "diagnostic-source-and-control-preservation",
+      "argv": [
+        "python3",
+        "/workspace/a-android-startup-diagnostic-20261204/verify_preservation.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/diagnostic-source-and-control-preservation.log"
+    }
+  ],
+  "new_device_outcome": "not_run; awaiting actual error code",
+  "device_P0": "failed/unresolved",
+  "workflow": "implementation/23 preserved",
+  "not_run": [
+    "Windows canonical",
+    "Android new APK startup/P0/minimal journey/receipt/delete/lifecycle",
+    "legacy unknown-journal recovery"
+  ]
+}

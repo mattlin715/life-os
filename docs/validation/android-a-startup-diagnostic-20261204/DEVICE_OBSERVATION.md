@@ -1,0 +1,3 @@
+Founder supplied an in-chat Zenfone 10 screenshot and reported navigation buttons did not respond. Screenshot shows the Android A synthetic renderer and the exact notice: 無法開啟儲存，原資料已保留。請保留畫面供檢查，不要清除 App 資料。
+The notice is the renderer startup catch-all, not a saved native error. It does not prove why admission failed or the device database state. Screenshot image is present in this chat; no local original image bytes or logcat were provided. VersionCode 2 is the intended latest candidate; installed-phone APK hash not independently measured.
+Result: offline renderer load observed; storage initialization / P0 failed; minimum journey not started. No device writes by engineering.

@@ -1,0 +1,226 @@
+{
+  "command": [
+    "/workspace/a-android-stage-20261202/tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip",
+    "--strip-debug",
+    "/workspace/a-android-startup-diagnostic-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so"
+  ],
+  "exit": 0,
+  "unstripped_path": "/workspace/a-android-startup-diagnostic-20261204/native-symbols/liblife_os_lib.so",
+  "unstripped_bytes": 155746888,
+  "unstripped_sha256": "ff552e85bc47ec956d4ef165bbcd00ac7539ec98b0bc0b7b925cf0edb9de7338",
+  "staged_path": "/workspace/a-android-startup-diagnostic-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+  "staged_bytes": 27026096,
+  "staged_sha256": "44ec8ea13ee5dd846b8f50381ee6f667490e47b99a01d290984dfe7c5d0dae8f",
+  "all_allocated_sections_identical": true,
+  "dynamic_symbols_and_strings_identical": true,
+  "allocated_sections": {
+    ".note.android.ident": {
+      "type": 7,
+      "flags": 2,
+      "address": 568,
+      "size": 152,
+      "alignment": 4,
+      "entry_size": 0,
+      "sha256": "b9f64cc9d33480f867cb59768b885e2b4098ef1ee741867fa82f414fccb3972a"
+    },
+    ".dynsym": {
+      "type": 11,
+      "flags": 2,
+      "address": 720,
+      "size": 3864,
+      "alignment": 8,
+      "entry_size": 24,
+      "sha256": "b2fe4cdbadcfd72c06c31c96e7fd0496c95827758c134b6a92f34e3bf33280c9"
+    },
+    ".gnu.version": {
+      "type": 1879048191,
+      "flags": 2,
+      "address": 4584,
+      "size": 322,
+      "alignment": 2,
+      "entry_size": 2,
+      "sha256": "ef5ad5cf30cbc44326f097bde9cc0e4c07cd8c2e61f49f1dec1f8366d26551a7"
+    },
+    ".gnu.version_r": {
+      "type": 1879048190,
+      "flags": 2,
+      "address": 4908,
+      "size": 96,
+      "alignment": 4,
+      "entry_size": 0,
+      "sha256": "a28ab332a97680b5795dca4e0fc7625467fe390cb9206c1269a4069a6cb039f9"
+    },
+    ".gnu.hash": {
+      "type": 1879048182,
+      "flags": 2,
+      "address": 5008,
+      "size": 200,
+      "alignment": 8,
+      "entry_size": 0,
+      "sha256": "44e3e7861baa99720410e382d135fc6ab53e8a1d3de49d784b30351b0d0a1c34"
+    },
+    ".dynstr": {
+      "type": 3,
+      "flags": 2,
+      "address": 5208,
+      "size": 2648,
+      "alignment": 1,
+      "entry_size": 0,
+      "sha256": "26aef0a0104089653e56247100db22b99f0b4236939c8228bc9f458908899743"
+    },
+    ".rela.dyn": {
+      "type": 4,
+      "flags": 2,
+      "address": 7856,
+      "size": 683904,
+      "alignment": 8,
+      "entry_size": 24,
+      "sha256": "88906d18b804bc6773fb3f64ca5fa646164d931833ea1c17616eefeccf4e23c2"
+    },
+    ".rela.plt": {
+      "type": 4,
+      "flags": 66,
+      "address": 691760,
+      "size": 3000,
+      "alignment": 8,
+      "entry_size": 24,
+      "sha256": "f65cc769c6c5c3162a49880e5d8a6856bbdbb26930a918d60655c94ebee10523"
+    },
+    ".gcc_except_table": {
+      "type": 1,
+      "flags": 2,
+      "address": 694760,
+      "size": 915904,
+      "alignment": 4,
+      "entry_size": 0,
+      "sha256": "d1474c8e9f9df545ab86ad83ede43e3c73f8e572b10be6d0ac6c0c49c4ce597a"
+    },
+    ".rodata": {
+      "type": 1,
+      "flags": 50,
+      "address": 1610688,
+      "size": 1297488,
+      "alignment": 64,
+      "entry_size": 0,
+      "sha256": "16aab5a45e202a626daaf807c52b839ffe18a569b321bdb80d7f7ad8d8137cd0"
+    },
+    ".eh_frame_hdr": {
+      "type": 1,
+      "flags": 2,
+      "address": 2908176,
+      "size": 405380,
+      "alignment": 4,
+      "entry_size": 0,
+      "sha256": "be39cab1d18c21f254bb9ae7ea0c2a4d2f3a6e86121cec70a455731bef707009"
+    },
+    ".eh_frame": {
+      "type": 1,
+      "flags": 2,
+      "address": 3313560,
+      "size": 2062508,
+      "alignment": 8,
+      "entry_size": 0,
+      "sha256": "b03e658729659b79fcf3f9359f9911198807f175135aea10af0cf22d817577ad"
+    },
+    ".text": {
+      "type": 1,
+      "flags": 6,
+      "address": 5376068,
+      "size": 11628936,
+      "alignment": 4,
+      "entry_size": 0,
+      "sha256": "58179ca003a30f34707b57507f9fc87b756beed59f96d872dd78e3af8af71bf8"
+    },
+    ".plt": {
+      "type": 1,
+      "flags": 536870918,
+      "address": 17005008,
+      "size": 2032,
+      "alignment": 16,
+      "entry_size": 0,
+      "sha256": "8791bd40a33a48f1770729cd5dab599cac430f4f1d9383791fcbe03820a510be"
+    },
+    ".data.rel.ro": {
+      "type": 1,
+      "flags": 3,
+      "address": 17023424,
+      "size": 609648,
+      "alignment": 8,
+      "entry_size": 0,
+      "sha256": "86dd2364fb8bc1ff04d556c5fec465a211f36a85e69a6caae80ce0df2b87a693"
+    },
+    ".fini_array": {
+      "type": 15,
+      "flags": 3,
+      "address": 17633072,
+      "size": 16,
+      "alignment": 8,
+      "entry_size": 0,
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    ".init_array": {
+      "type": 14,
+      "flags": 2097155,
+      "address": 17633088,
+      "size": 8,
+      "alignment": 8,
+      "entry_size": 0,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    ".dynamic": {
+      "type": 6,
+      "flags": 3,
+      "address": 17633096,
+      "size": 448,
+      "alignment": 8,
+      "entry_size": 16,
+      "sha256": "ad39a5e5f6ec62b84d258b444398a40b2b7a5444fd40878f2f8d789666664557"
+    },
+    ".got": {
+      "type": 1,
+      "flags": 3,
+      "address": 17633544,
+      "size": 3776,
+      "alignment": 8,
+      "entry_size": 0,
+      "sha256": "0762a4678ac1a3275480f3a6a8e523bdb8b4dab9e7138add7adb03ed1f4edd06"
+    },
+    ".got.plt": {
+      "type": 1,
+      "flags": 3,
+      "address": 17637320,
+      "size": 1024,
+      "alignment": 8,
+      "entry_size": 0,
+      "sha256": "3472e883353a4cbda3dd856922f0988f51cfca60b2d1c0b110004089e7f68f8e"
+    },
+    ".relro_padding": {
+      "type": 8,
+      "flags": 3,
+      "address": 17638344,
+      "size": 3128,
+      "alignment": 1,
+      "entry_size": 0,
+      "sha256": null
+    },
+    ".data": {
+      "type": 1,
+      "flags": 2097155,
+      "address": 17654728,
+      "size": 26384,
+      "alignment": 8,
+      "entry_size": 0,
+      "sha256": "1ed2029438efa22bdf25b3d328c309ea262b27ac10e89cb976daf8f7f3d17b04"
+    },
+    ".bss": {
+      "type": 8,
+      "flags": 3,
+      "address": 17681152,
+      "size": 12160,
+      "alignment": 128,
+      "entry_size": 0,
+      "sha256": null
+    }
+  },
+  "version_properties": "tauri.android.versionCode=3\ntauri.android.versionName=0.3.2\n"
+}

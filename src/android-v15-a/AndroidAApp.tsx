@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { client, type AClient, type Moment, type Operation, type Receipt, type Ref, type Request, type SourceChoice, type Understanding } from "./client";
 import { AFlow, terminal, type Prepared } from "./flow";
 import { type Draft, request, valid, moveSource } from "./draft";
-import { displayTitle } from "./view";
+import { displayTitle, storageFailureCode } from "./view";
 import "./android-a.css";
 
 type Route = { page: "home" | "moments" | "understandings" | "edit" | "delete" | "operations" } | { page: "moment" | "understanding"; id: string; revision?: string | null };
@@ -37,7 +37,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
   useEffect(() => {
     let live = true;
     window.history.replaceState({ page: "home" }, "");
-    store.ready().then(() => { if (live) setReady(true); }).catch(() => { if (live) { setBlocked(true); setNotice("無法開啟儲存，原資料已保留。請保留畫面供檢查，不要清除 App 資料。"); } });
+    store.ready().then(() => { if (live) setReady(true); }).catch(error => { if (live) { setBlocked(true); setNotice(`無法開啟儲存，操作已暫停。代碼：${storageFailureCode(error)}。請保留畫面供檢查，不要清除 App 資料。`); } });
     return () => { live = false; ++epoch.current; };
   }, [store]);
   useEffect(() => {
@@ -112,9 +112,9 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
     }
   });
   return <div className="a-shell">
-    <header className="a-header"><button onClick={() => go({ page: "home" })} disabled={busy}>Life OS</button><span>離線 · 合成資料練習版</span></header>
+    <header className="a-header"><button onClick={() => go({ page: "home" })} disabled={busy || !ready}>Life OS</button><span>離線 · 合成資料練習版</span></header>
     <p className="a-boundary">只輸入虛構內容。這裡沒有 AI；已存內容可重開，未存草稿可能消失。</p>
-    <nav aria-label="主要導覽">{([['home', '今天'], ['moments', '回看'], ['understandings', '我的理解']] as const).map(([page, label]) => <button key={page} aria-current={route.page === page ? "page" : undefined} disabled={busy} onClick={() => go({ page })}>{label}</button>)}</nav>
+    <nav aria-label="主要導覽">{([['home', '今天'], ['moments', '回看'], ['understandings', '我的理解']] as const).map(([page, label]) => <button key={page} aria-current={route.page === page ? "page" : undefined} disabled={busy || !ready} onClick={() => go({ page })}>{label}</button>)}</nav>
     {notice && <p role="status" className="a-notice">{notice}<button aria-label="關閉提示" onClick={() => setNotice("")}>×</button></p>}
     {flow.business.state === "saving" && <p role="status">保存中；離開畫面不代表取消。</p>}
     {flow.business.state === "unknown" && <p role="alert">保存結果待確認。請核對已存內容，不要重送這份草稿。<button onClick={() => go({ page: "operations" })}>確認保存結果</button><button disabled={busy || unsettled || blocked || capacity} onClick={() => { flow.beginNewIntent(); setNotice("已另開新操作；上次保存結果並未被判定為未保存，不會自動重送。"); }}>我已檢查已存內容，另開新操作</button></p>}

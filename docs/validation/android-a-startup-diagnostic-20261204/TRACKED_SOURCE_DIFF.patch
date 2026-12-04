@@ -1,0 +1,116 @@
+diff --git a/docs/dev/30_Android_A_Synthetic_Candidate.md b/docs/dev/30_Android_A_Synthetic_Candidate.md
+index 3df4a01..b4ddb8d 100644
+--- a/docs/dev/30_Android_A_Synthetic_Candidate.md
++++ b/docs/dev/30_Android_A_Synthetic_Candidate.md
+@@ -66,8 +66,14 @@ compile-time assertion rejects Tauri's mobile dev-server proxy. A debug APK can
+ still serve embedded offline assets; Cargo's debug profile does not imply that
+ the Tauri `dev` configuration is appropriate for this candidate. Do not work
+ around a page-load failure by enabling network access or a development server.
+-The A config sets versionCode 2 / versionName 0.3.1 for an in-place update of
+-the original versionCode 1 candidate using the same application ID and signer.
++The A config sets versionCode 3 / versionName 0.3.2 for an in-place update using
++the same application ID and signer. VersionCode 2 repaired offline asset loading;
++its first device run then exposed an unclassified storage-startup failure.
++VersionCode 3 displays only a bounded native error code and disables navigation
++until storage is ready. This is diagnostic UI, not a relaxation of admission or
++proof that Android storage/P0 has passed. Arbitrary IPC messages, paths and content
++are not shown, persisted or retried. The complete v15 interface remains outside
++this minimal Android A synthetic journey.
+ 
+ Use Rust/Cargo 1.96.1 with `aarch64-linux-android`, Node 24.18.0, pnpm 11.10.0,
+ full JDK 21, SDK 36, build-tools 36.0.0, NDK 30.0.16248370, Gradle 8.14.3,
+diff --git a/src-tauri/tauri.android-a.conf.json b/src-tauri/tauri.android-a.conf.json
+index 7341b09..a5b1149 100644
+--- a/src-tauri/tauri.android-a.conf.json
++++ b/src-tauri/tauri.android-a.conf.json
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://schema.tauri.app/config/2",
+   "productName": "Life OS Android A Synthetic Review",
+-  "version": "0.3.1",
++  "version": "0.3.2",
+   "identifier": "com.lifeos.review.v15.a",
+   "build": {
+     "devUrl": null,
+@@ -23,7 +23,7 @@
+   },
+   "bundle": {
+     "android": {
+-      "versionCode": 2
++      "versionCode": 3
+     },
+     "icon": [
+       "icons/icon.png"
+diff --git a/src/android-v15-a/AndroidAApp.tsx b/src/android-v15-a/AndroidAApp.tsx
+index f5f81bb..8ff71c0 100644
+--- a/src/android-v15-a/AndroidAApp.tsx
++++ b/src/android-v15-a/AndroidAApp.tsx
+@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
+ import { client, type AClient, type Moment, type Operation, type Receipt, type Ref, type Request, type SourceChoice, type Understanding } from "./client";
+ import { AFlow, terminal, type Prepared } from "./flow";
+ import { type Draft, request, valid, moveSource } from "./draft";
+-import { displayTitle } from "./view";
++import { displayTitle, storageFailureCode } from "./view";
+ import "./android-a.css";
+ 
+ type Route = { page: "home" | "moments" | "understandings" | "edit" | "delete" | "operations" } | { page: "moment" | "understanding"; id: string; revision?: string | null };
+@@ -37,7 +37,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
+   useEffect(() => {
+     let live = true;
+     window.history.replaceState({ page: "home" }, "");
+-    store.ready().then(() => { if (live) setReady(true); }).catch(() => { if (live) { setBlocked(true); setNotice("無法開啟儲存，原資料已保留。請保留畫面供檢查，不要清除 App 資料。"); } });
++    store.ready().then(() => { if (live) setReady(true); }).catch(error => { if (live) { setBlocked(true); setNotice(`無法開啟儲存，操作已暫停。代碼：${storageFailureCode(error)}。請保留畫面供檢查，不要清除 App 資料。`); } });
+     return () => { live = false; ++epoch.current; };
+   }, [store]);
+   useEffect(() => {
+@@ -112,9 +112,9 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
+     }
+   });
+   return <div className="a-shell">
+-    <header className="a-header"><button onClick={() => go({ page: "home" })} disabled={busy}>Life OS</button><span>離線 · 合成資料練習版</span></header>
++    <header className="a-header"><button onClick={() => go({ page: "home" })} disabled={busy || !ready}>Life OS</button><span>離線 · 合成資料練習版</span></header>
+     <p className="a-boundary">只輸入虛構內容。這裡沒有 AI；已存內容可重開，未存草稿可能消失。</p>
+-    <nav aria-label="主要導覽">{([['home', '今天'], ['moments', '回看'], ['understandings', '我的理解']] as const).map(([page, label]) => <button key={page} aria-current={route.page === page ? "page" : undefined} disabled={busy} onClick={() => go({ page })}>{label}</button>)}</nav>
++    <nav aria-label="主要導覽">{([['home', '今天'], ['moments', '回看'], ['understandings', '我的理解']] as const).map(([page, label]) => <button key={page} aria-current={route.page === page ? "page" : undefined} disabled={busy || !ready} onClick={() => go({ page })}>{label}</button>)}</nav>
+     {notice && <p role="status" className="a-notice">{notice}<button aria-label="關閉提示" onClick={() => setNotice("")}>×</button></p>}
+     {flow.business.state === "saving" && <p role="status">保存中；離開畫面不代表取消。</p>}
+     {flow.business.state === "unknown" && <p role="alert">保存結果待確認。請核對已存內容，不要重送這份草稿。<button onClick={() => go({ page: "operations" })}>確認保存結果</button><button disabled={busy || unsettled || blocked || capacity} onClick={() => { flow.beginNewIntent(); setNotice("已另開新操作；上次保存結果並未被判定為未保存，不會自動重送。"); }}>我已檢查已存內容，另開新操作</button></p>}
+diff --git a/src/android-v15-a/view.test.ts b/src/android-v15-a/view.test.ts
+index b123887..1bab201 100644
+--- a/src/android-v15-a/view.test.ts
++++ b/src/android-v15-a/view.test.ts
+@@ -1,5 +1,5 @@
+ import { expect, it } from "vitest";
+-import { displayTitle } from "./view";
++import { displayTitle, storageFailureCode } from "./view";
+ import type { Understanding } from "./client";
+ it("derives a bounded display name from current body without writing a title", () => {
+   const u: Understanding = { id: "u", revision: "r", seq: 1, title: null, body: "  本人當下的理解".repeat(10), refs: [] };
+@@ -9,3 +9,12 @@ it("preserves explicit titles and does not split a surrogate pair", () => {
+   const u: Understanding = { id: "u", revision: "r", seq: 1, title: "本人命名", body: "🙂".repeat(40), refs: [] };
+   expect(displayTitle(u)).toBe("本人命名"); expect(Array.from(displayTitle({ ...u, title: null }))).toHaveLength(36);
+ });
++it("shows the exact bounded native startup code from Tauri or a wrapped error", () => {
++  expect(storageFailureCode("a_root_path_preserved")).toBe("a_root_path_preserved");
++  expect(storageFailureCode(new Error("a_private_path_unavailable"))).toBe("a_private_path_unavailable");
++});
++it("does not disclose arbitrary IPC errors, paths or data in the UI", () => {
++  for (const error of [null, {}, new Error("SQL error: private content"), "/data/user/0/private", "x".repeat(129)]) {
++    expect(storageFailureCode(error)).toBe("startup_error_unclassified");
++  }
++});
+diff --git a/src/android-v15-a/view.ts b/src/android-v15-a/view.ts
+index 57d56e5..d478c02 100644
+--- a/src/android-v15-a/view.ts
++++ b/src/android-v15-a/view.ts
+@@ -4,3 +4,10 @@ import type { Understanding } from "./client";
+ export function displayTitle(u: Understanding): string {
+   return u.title ?? Array.from(u.body.trimStart()).slice(0, 36).join("");
+ }
++
++// Display only bounded native code identifiers, never arbitrary IPC messages,
++// SQL, filesystem paths or user content. This does not retry or change admission.
++export function storageFailureCode(error: unknown): string {
++  const value = typeof error === "string" ? error : error instanceof Error ? error.message : "";
++  return /^[a-z][a-z0-9_:]{0,127}$/.test(value) ? value : "startup_error_unclassified";
++}

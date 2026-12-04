@@ -1,0 +1,13 @@
+{
+  "label": "frontend-assets-complete-entry",
+  "command": [
+    "python3",
+    "/workspace/a-android-startup-diagnostic-20261204/frontend.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T15:43:43.582248+00:00",
+  "finished_at": "2026-12-04T15:43:45.348435+00:00",
+  "duration_seconds": 1.766,
+  "exit_code": 0,
+  "log": "/workspace/a-android-startup-diagnostic-20261204/logs/frontend-assets-complete-entry.log"
+}

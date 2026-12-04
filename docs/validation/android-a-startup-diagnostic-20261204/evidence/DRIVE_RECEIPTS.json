@@ -1,0 +1,467 @@
+{
+  "diag_profile": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "id": "112558800881640957104",
+      "name": "Matt Lin",
+      "email": "a7152001@gmail.com",
+      "nickname": null,
+      "picture": "https://lh3.googleusercontent.com/a/ACg8ocKjaFs-VQf36FnfcWXCMChNE8AJVnNBt0OBfDv8OS-U8eF1si-p=s96-c",
+      "workspace_id": null,
+      "workspace_name": null,
+      "workspace_picture": null
+    },
+    "isError": false
+  },
+  "diag_folder": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5",
+      "title": "Life OS APK",
+      "mime_type": "application/vnd.google-apps.folder",
+      "size": null,
+      "url": null,
+      "file_or_folder": "folder",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": null,
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": [
+        {
+          "type": "user",
+          "role": "owner",
+          "emailAddress": "a7152001@gmail.com",
+          "domain": null,
+          "displayName": null,
+          "allowFileDiscovery": null
+        }
+      ],
+      "source_visibility_status": "permission_metadata_available"
+    },
+    "isError": false
+  },
+  "diag_listing_before_upload": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "files": [
+        {
+          "id": "1OBATtiJmQrL4p6HLygz2DXmgazakhgP3",
+          "title": "LifeOS-Android-A-0.3.1-vc2-arm64-4f012690f84a.apk.sha256",
+          "mime_type": "text/plain",
+          "size": "116",
+          "url": "https://drive.google.com/file/d/1OBATtiJmQrL4p6HLygz2DXmgazakhgP3/view?usp=drivesdk",
+          "display_url": "https://drive.google.com/file/d/1OBATtiJmQrL4p6HLygz2DXmgazakhgP3/view?usp=drivesdk",
+          "file_or_folder": "file",
+          "created_time": "2026-12-04T14:49:00.299Z",
+          "modified_time": "2026-12-04T14:49:00.299Z",
+          "parent_ids": null,
+          "drive_id": null,
+          "current_user_can_share": null,
+          "has_augmented_permissions": null,
+          "shared": false,
+          "permissions": null,
+          "source_visibility_status": "not_shared",
+          "can_download": true,
+          "can_list_children": false
+        },
+        {
+          "id": "1IjidI5CCs6y8lc7Gc0YJ6sJUoG2fgOxE",
+          "title": "LifeOS-Android-A-0.3.1-vc2-arm64-4f012690f84a.apk",
+          "mime_type": "application/vnd.android.package-archive",
+          "size": "61228348",
+          "url": "https://drive.google.com/file/d/1IjidI5CCs6y8lc7Gc0YJ6sJUoG2fgOxE/view?usp=drivesdk",
+          "display_url": "https://drive.google.com/file/d/1IjidI5CCs6y8lc7Gc0YJ6sJUoG2fgOxE/view?usp=drivesdk",
+          "file_or_folder": "file",
+          "created_time": "2026-12-04T14:48:41.689Z",
+          "modified_time": "2026-12-04T14:48:41.689Z",
+          "parent_ids": null,
+          "drive_id": null,
+          "current_user_can_share": null,
+          "has_augmented_permissions": null,
+          "shared": false,
+          "permissions": null,
+          "source_visibility_status": "not_shared",
+          "can_download": true,
+          "can_list_children": false
+        },
+        {
+          "id": "1HxFo9WdwwkUSzQyJRzbAsIqI9St0QXZw",
+          "title": "LifeOS-Android-A-synthetic-arm64-783edbe009944ff079a944ac4be8b52456629b4c.apk (Unzipped Files)",
+          "mime_type": "application/vnd.google-apps.folder",
+          "size": null,
+          "url": "https://drive.google.com/drive/folders/1HxFo9WdwwkUSzQyJRzbAsIqI9St0QXZw",
+          "display_url": "https://drive.google.com/drive/folders/1HxFo9WdwwkUSzQyJRzbAsIqI9St0QXZw",
+          "file_or_folder": "folder",
+          "created_time": "2026-12-04T14:30:22.523Z",
+          "modified_time": "2026-12-04T14:30:22.523Z",
+          "parent_ids": null,
+          "drive_id": null,
+          "current_user_can_share": null,
+          "has_augmented_permissions": null,
+          "shared": false,
+          "permissions": null,
+          "source_visibility_status": "not_shared",
+          "can_download": true,
+          "can_list_children": true
+        },
+        {
+          "id": "128vSy56fq5RKGcOp5ocbM0YCPiWBP1ut",
+          "title": "LifeOS-Model-Pilot-3101-signed.apk",
+          "mime_type": "application/vnd.android.package-archive",
+          "size": "24344407",
+          "url": "https://drive.google.com/file/d/128vSy56fq5RKGcOp5ocbM0YCPiWBP1ut/view?usp=drivesdk",
+          "display_url": "https://drive.google.com/file/d/128vSy56fq5RKGcOp5ocbM0YCPiWBP1ut/view?usp=drivesdk",
+          "file_or_folder": "file",
+          "created_time": "2026-11-17T16:25:56.463Z",
+          "modified_time": "2026-11-17T16:21:53.443Z",
+          "parent_ids": null,
+          "drive_id": null,
+          "current_user_can_share": null,
+          "has_augmented_permissions": null,
+          "shared": false,
+          "permissions": null,
+          "source_visibility_status": "not_shared",
+          "can_download": true,
+          "can_list_children": false
+        },
+        {
+          "id": "1EbxI7FfNp47DoNT4wlKRB9DSPo8Tvegk",
+          "title": "LifeOS-Model-Pilot-3100-signed.apk",
+          "mime_type": "application/vnd.android.package-archive",
+          "size": "24188759",
+          "url": "https://drive.google.com/file/d/1EbxI7FfNp47DoNT4wlKRB9DSPo8Tvegk/view?usp=drivesdk",
+          "display_url": "https://drive.google.com/file/d/1EbxI7FfNp47DoNT4wlKRB9DSPo8Tvegk/view?usp=drivesdk",
+          "file_or_folder": "file",
+          "created_time": "2026-11-15T10:28:28.698Z",
+          "modified_time": "2026-11-14T19:34:32.558Z",
+          "parent_ids": null,
+          "drive_id": null,
+          "current_user_can_share": null,
+          "has_augmented_permissions": null,
+          "shared": false,
+          "permissions": null,
+          "source_visibility_status": "not_shared",
+          "can_download": true,
+          "can_list_children": false
+        },
+        {
+          "id": "1g5Yb5Cnyhc6UezikOxdx9dtLmYOGCdzD",
+          "title": "LifeOS-Synthetic-Pilot-3007-signed.apk",
+          "mime_type": "application/vnd.android.package-archive",
+          "size": "20596567",
+          "url": "https://drive.google.com/file/d/1g5Yb5Cnyhc6UezikOxdx9dtLmYOGCdzD/view?usp=drivesdk",
+          "display_url": "https://drive.google.com/file/d/1g5Yb5Cnyhc6UezikOxdx9dtLmYOGCdzD/view?usp=drivesdk",
+          "file_or_folder": "file",
+          "created_time": "2026-11-14T15:32:09.539Z",
+          "modified_time": "2026-11-14T15:30:38.154Z",
+          "parent_ids": null,
+          "drive_id": null,
+          "current_user_can_share": null,
+          "has_augmented_permissions": null,
+          "shared": false,
+          "permissions": null,
+          "source_visibility_status": "not_shared",
+          "can_download": true,
+          "can_list_children": false
+        },
+        {
+          "id": "1i-LZ-Vbi3W6fb9P1HIypydFpDkKolRWX",
+          "title": "LifeOS-Synthetic-Pilot-3006-signed.apk",
+          "mime_type": "application/vnd.android.package-archive",
+          "size": "20596567",
+          "url": "https://drive.google.com/file/d/1i-LZ-Vbi3W6fb9P1HIypydFpDkKolRWX/view?usp=drivesdk",
+          "display_url": "https://drive.google.com/file/d/1i-LZ-Vbi3W6fb9P1HIypydFpDkKolRWX/view?usp=drivesdk",
+          "file_or_folder": "file",
+          "created_time": "2026-11-14T14:45:52.911Z",
+          "modified_time": "2026-11-14T14:45:32.978Z",
+          "parent_ids": null,
+          "drive_id": null,
+          "current_user_can_share": null,
+          "has_augmented_permissions": null,
+          "shared": false,
+          "permissions": null,
+          "source_visibility_status": "not_shared",
+          "can_download": true,
+          "can_list_children": false
+        },
+        {
+          "id": "17VeYpKy10NfO7gmaHoaDNL1c_gPy4CKV",
+          "title": "LifeOS-Synthetic-Pilot-3005-signed.apk",
+          "mime_type": "application/vnd.android.package-archive",
+          "size": "20596567",
+          "url": "https://drive.google.com/file/d/17VeYpKy10NfO7gmaHoaDNL1c_gPy4CKV/view?usp=drivesdk",
+          "display_url": "https://drive.google.com/file/d/17VeYpKy10NfO7gmaHoaDNL1c_gPy4CKV/view?usp=drivesdk",
+          "file_or_folder": "file",
+          "created_time": "2026-11-14T14:06:56.893Z",
+          "modified_time": "2026-11-14T14:01:14.646Z",
+          "parent_ids": null,
+          "drive_id": null,
+          "current_user_can_share": null,
+          "has_augmented_permissions": null,
+          "shared": false,
+          "permissions": null,
+          "source_visibility_status": "not_shared",
+          "can_download": true,
+          "can_list_children": false
+        },
+        {
+          "id": "19f5Qsi-GGnWunmgnc3Gqd7CFjALUFDuA",
+          "title": "LifeOS-Synthetic-Pilot-3004-signed.apk",
+          "mime_type": "application/vnd.android.package-archive",
+          "size": "20596567",
+          "url": "https://drive.google.com/file/d/19f5Qsi-GGnWunmgnc3Gqd7CFjALUFDuA/view?usp=drivesdk",
+          "display_url": "https://drive.google.com/file/d/19f5Qsi-GGnWunmgnc3Gqd7CFjALUFDuA/view?usp=drivesdk",
+          "file_or_folder": "file",
+          "created_time": "2026-11-14T12:46:40.211Z",
+          "modified_time": "2026-11-14T12:45:14.471Z",
+          "parent_ids": null,
+          "drive_id": null,
+          "current_user_can_share": null,
+          "has_augmented_permissions": null,
+          "shared": false,
+          "permissions": null,
+          "source_visibility_status": "not_shared",
+          "can_download": true,
+          "can_list_children": false
+        },
+        {
+          "id": "1aH-xd-1OYkKp69xdQ5vi-KGvXJjaWYS8",
+          "title": "LifeOS-Synthetic-Pilot-3003-signed.apk",
+          "mime_type": "application/vnd.android.package-archive",
+          "size": "20596567",
+          "url": "https://drive.google.com/file/d/1aH-xd-1OYkKp69xdQ5vi-KGvXJjaWYS8/view?usp=drivesdk",
+          "display_url": "https://drive.google.com/file/d/1aH-xd-1OYkKp69xdQ5vi-KGvXJjaWYS8/view?usp=drivesdk",
+          "file_or_folder": "file",
+          "created_time": "2026-11-14T11:51:01.540Z",
+          "modified_time": "2026-11-14T11:48:59.647Z",
+          "parent_ids": null,
+          "drive_id": null,
+          "current_user_can_share": null,
+          "has_augmented_permissions": null,
+          "shared": false,
+          "permissions": null,
+          "source_visibility_status": "not_shared",
+          "can_download": true,
+          "can_list_children": false
+        },
+        {
+          "id": "1r8mQtZRatomDCIo4itW1GPwIxQMv7jem",
+          "title": "LifeOS-Synthetic-Pilot-3002-signed.apk",
+          "mime_type": "application/vnd.android.package-archive",
+          "size": "20596567",
+          "url": "https://drive.google.com/file/d/1r8mQtZRatomDCIo4itW1GPwIxQMv7jem/view?usp=drivesdk",
+          "display_url": "https://drive.google.com/file/d/1r8mQtZRatomDCIo4itW1GPwIxQMv7jem/view?usp=drivesdk",
+          "file_or_folder": "file",
+          "created_time": "2026-11-14T09:32:01.313Z",
+          "modified_time": "2026-11-14T09:29:33.808Z",
+          "parent_ids": null,
+          "drive_id": null,
+          "current_user_can_share": null,
+          "has_augmented_permissions": null,
+          "shared": false,
+          "permissions": null,
+          "source_visibility_status": "not_shared",
+          "can_download": true,
+          "can_list_children": false
+        },
+        {
+          "id": "1JcK4IA71if-YksrtJYIxA1mbANCat0ZU",
+          "title": "LifeOS-Synthetic-Pilot-3001-signed.apk",
+          "mime_type": "application/vnd.android.package-archive",
+          "size": "20592471",
+          "url": "https://drive.google.com/file/d/1JcK4IA71if-YksrtJYIxA1mbANCat0ZU/view?usp=drivesdk",
+          "display_url": "https://drive.google.com/file/d/1JcK4IA71if-YksrtJYIxA1mbANCat0ZU/view?usp=drivesdk",
+          "file_or_folder": "file",
+          "created_time": "2026-11-14T07:17:14.864Z",
+          "modified_time": "2026-11-14T06:59:59.357Z",
+          "parent_ids": null,
+          "drive_id": null,
+          "current_user_can_share": null,
+          "has_augmented_permissions": null,
+          "shared": false,
+          "permissions": null,
+          "source_visibility_status": "not_shared",
+          "can_download": true,
+          "can_list_children": false
+        },
+        {
+          "id": "1ndt4BJeOO-w1PeN1Ymsj4PJeacHOXpwY",
+          "title": "LifeOS-Synthetic-Pilot-3000-signed.apk",
+          "mime_type": "application/vnd.android.package-archive",
+          "size": "20531031",
+          "url": "https://drive.google.com/file/d/1ndt4BJeOO-w1PeN1Ymsj4PJeacHOXpwY/view?usp=drivesdk",
+          "display_url": "https://drive.google.com/file/d/1ndt4BJeOO-w1PeN1Ymsj4PJeacHOXpwY/view?usp=drivesdk",
+          "file_or_folder": "file",
+          "created_time": "2026-11-14T06:11:44.233Z",
+          "modified_time": "2026-11-10T12:46:35.761Z",
+          "parent_ids": null,
+          "drive_id": null,
+          "current_user_can_share": null,
+          "has_augmented_permissions": null,
+          "shared": false,
+          "permissions": null,
+          "source_visibility_status": "not_shared",
+          "can_download": true,
+          "can_list_children": false
+        }
+      ]
+    },
+    "isError": false
+  },
+  "diag_apk_upload": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "19xiZ1Oj9woiM0waNzMYQj1Aug0Y-WWFv",
+      "title": "LifeOS-Android-A-0.3.2-vc3-diagnostic-c0703d2a438e.apk",
+      "file_name": "LifeOS-Android-A-0.3.2-vc3-diagnostic-c0703d2a438e.apk",
+      "mime_type": "application/vnd.android.package-archive",
+      "url": "https://drive.google.com/file/d/19xiZ1Oj9woiM0waNzMYQj1Aug0Y-WWFv/view?usp=drivesdk",
+      "parent_id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "19xiZ1Oj9woiM0waNzMYQj1Aug0Y-WWFv",
+        "title": "LifeOS-Android-A-0.3.2-vc3-diagnostic-c0703d2a438e.apk",
+        "file_name": "LifeOS-Android-A-0.3.2-vc3-diagnostic-c0703d2a438e.apk",
+        "mime_type": "application/vnd.android.package-archive",
+        "url": "https://drive.google.com/file/d/19xiZ1Oj9woiM0waNzMYQj1Aug0Y-WWFv/view?usp=drivesdk",
+        "parent_id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+      }
+    },
+    "isError": false
+  },
+  "diag_apk_metadata": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "id": "19xiZ1Oj9woiM0waNzMYQj1Aug0Y-WWFv",
+      "title": "LifeOS-Android-A-0.3.2-vc3-diagnostic-c0703d2a438e.apk",
+      "mime_type": "application/vnd.android.package-archive",
+      "size": "34191654",
+      "url": "https://drive.google.com/file/d/19xiZ1Oj9woiM0waNzMYQj1Aug0Y-WWFv/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/19xiZ1Oj9woiM0waNzMYQj1Aug0Y-WWFv/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": [
+        {
+          "type": "user",
+          "role": "owner",
+          "emailAddress": "a7152001@gmail.com",
+          "domain": null,
+          "displayName": null,
+          "allowFileDiscovery": null
+        }
+      ],
+      "source_visibility_status": "permission_metadata_available",
+      "md5_checksum": "033e665665086ad009849caa90a3ec0b",
+      "sha256_checksum": "c0703d2a438e54e5dd1bcf88dfb22bfe1f266d9df36e2385fe2da9e7888ecd16"
+    },
+    "isError": false
+  },
+  "diag_checksum_upload": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1Pv8vpbqfNZHhEZM3b1yfHRpaAf4L9Goo",
+      "title": "LifeOS-Android-A-0.3.2-vc3-diagnostic-c0703d2a438e.apk.sha256",
+      "file_name": "LifeOS-Android-A-0.3.2-vc3-diagnostic-c0703d2a438e.apk.sha256",
+      "mime_type": "text/plain",
+      "url": "https://drive.google.com/file/d/1Pv8vpbqfNZHhEZM3b1yfHRpaAf4L9Goo/view?usp=drivesdk",
+      "parent_id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1Pv8vpbqfNZHhEZM3b1yfHRpaAf4L9Goo",
+        "title": "LifeOS-Android-A-0.3.2-vc3-diagnostic-c0703d2a438e.apk.sha256",
+        "file_name": "LifeOS-Android-A-0.3.2-vc3-diagnostic-c0703d2a438e.apk.sha256",
+        "mime_type": "text/plain",
+        "url": "https://drive.google.com/file/d/1Pv8vpbqfNZHhEZM3b1yfHRpaAf4L9Goo/view?usp=drivesdk",
+        "parent_id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+      }
+    },
+    "isError": false
+  },
+  "diag_checksum_metadata": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "id": "1Pv8vpbqfNZHhEZM3b1yfHRpaAf4L9Goo",
+      "title": "LifeOS-Android-A-0.3.2-vc3-diagnostic-c0703d2a438e.apk.sha256",
+      "mime_type": "text/plain",
+      "size": "121",
+      "url": "https://drive.google.com/file/d/1Pv8vpbqfNZHhEZM3b1yfHRpaAf4L9Goo/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1Pv8vpbqfNZHhEZM3b1yfHRpaAf4L9Goo/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": [
+        {
+          "type": "user",
+          "role": "owner",
+          "emailAddress": "a7152001@gmail.com",
+          "domain": null,
+          "displayName": null,
+          "allowFileDiscovery": null
+        }
+      ],
+      "source_visibility_status": "permission_metadata_available",
+      "md5_checksum": "67540bd8cc5bddc71a12a770b8ad395f",
+      "sha256_checksum": "a9a31147d2e4dc6ac99697b0bb857d6332a15e625f491a7329503eb7bec8d490"
+    },
+    "isError": false
+  }
+}

@@ -66,8 +66,14 @@ compile-time assertion rejects Tauri's mobile dev-server proxy. A debug APK can
 still serve embedded offline assets; Cargo's debug profile does not imply that
 the Tauri `dev` configuration is appropriate for this candidate. Do not work
 around a page-load failure by enabling network access or a development server.
-The A config sets versionCode 2 / versionName 0.3.1 for an in-place update of
-the original versionCode 1 candidate using the same application ID and signer.
+The A config sets versionCode 3 / versionName 0.3.2 for an in-place update using
+the same application ID and signer. VersionCode 2 repaired offline asset loading;
+its first device run then exposed an unclassified storage-startup failure.
+VersionCode 3 displays only a bounded native error code and disables navigation
+until storage is ready. This is diagnostic UI, not a relaxation of admission or
+proof that Android storage/P0 has passed. Arbitrary IPC messages, paths and content
+are not shown, persisted or retried. The complete v15 interface remains outside
+this minimal Android A synthetic journey.
 
 Use Rust/Cargo 1.96.1 with `aarch64-linux-android`, Node 24.18.0, pnpm 11.10.0,
 full JDK 21, SDK 36, build-tools 36.0.0, NDK 30.0.16248370, Gradle 8.14.3,

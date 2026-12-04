@@ -1,0 +1,20 @@
+{"argv": ["/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node", "node_modules/vitest/vitest.mjs", "run", "src/android-v15-a/view.test.ts", "src/android-v15-a/flow.test.ts", "src/android-v15-a/draft.test.ts", "--maxWorkers=2"], "cwd": "/workspace/a-android-startup-diagnostic-20261204/apk-source"}
+
+ RUN  v3.2.7 /workspace/a-android-startup-diagnostic-20261204/apk-source
+
+ ✓ src/android-v15-a/draft.test.ts (6 tests) 7ms
+ ✓ src/android-v15-a/flow.test.ts (16 tests) 34ms
+ ✓ src/android-v15-a/view.test.ts (4 tests) 3ms
+
+ Test Files  3 passed (3)
+      Tests  26 passed (26)
+   Start at  23:42:11
+   Duration  678ms (transform 124ms, setup 0ms, collect 163ms, tests 43ms, environment 0ms, prepare 244ms)
+
+actual exit 0
+{"argv": ["/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node", "node_modules/typescript/bin/tsc"], "cwd": "/workspace/a-android-startup-diagnostic-20261204/apk-source"}
+src/shared/storage/reflectionGenerationCapture.test.ts(2,21): error TS2307: Cannot find module '../../../src-tauri/tests/fixtures/schema_v5/reflection_generation_capture.json' or its corresponding type declarations.
+src/shared/storage/sqlite/founderReflectionGeneration.test.ts(2,22): error TS2307: Cannot find module '../../../../src-tauri/tests/fixtures/schema_v5/desktop_reflection_answers.json' or its corresponding type declarations.
+src/shared/storage/sqlite/founderSchemaV5LocalEvidenceStore.test.ts(2,29): error TS2307: Cannot find module '../../../../src-tauri/tests/fixtures/schema_v5/desktop_reflection_answers.json' or its corresponding type declarations.
+src/shared/storage/sqlite/reflectionProjectionOrdering.test.ts(2,30): error TS2307: Cannot find module '../../../../src-tauri/tests/fixtures/schema_v5/reflection_projection_ordering.json' or its corresponding type declarations.
+actual exit 2

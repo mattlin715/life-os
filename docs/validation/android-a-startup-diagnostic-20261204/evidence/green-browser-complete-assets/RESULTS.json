@@ -1,0 +1,35 @@
+{
+  "platform": "Linux sandboxed Chromium, injected startup transport only; no Android IPC or native admission evidence",
+  "cases": [
+    {
+      "case": "native-code",
+      "status": "passed",
+      "calls": [
+        "v15_a_storage_status"
+      ]
+    },
+    {
+      "case": "private-message-redacted",
+      "status": "passed",
+      "calls": [
+        "v15_a_storage_status"
+      ]
+    },
+    {
+      "case": "pending-then-ready-navigation",
+      "status": "passed",
+      "calls": [
+        "v15_a_storage_status",
+        "v15_a_moment_list",
+        "v15_a_understanding_list",
+        "v15_a_operation_list",
+        "v15_a_moment_list",
+        "v15_a_understanding_list",
+        "v15_a_operation_list",
+        "v15_a_moment_list",
+        "v15_a_understanding_list",
+        "v15_a_operation_list"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "platform": "Linux sandboxed Chromium, injected startup transport only; no Android IPC or native admission evidence",
+  "cases": [
+    {
+      "case": "execution",
+      "status": "failed",
+      "error": "AssertionError('Locator expected to contain text \\'代碼：a_root_path_preserved\\'\\nActual value: None\\nError: element(s) not found \\nCall log:\\n  - Expect \"to_contain_text\" with timeout 5000ms\\n  - waiting for get_by_role(\"status\")\\n\\nAria snapshot:\\n- heading \"Error response\" [level=1]\\n- paragraph: \"Error code: 404\"\\n- paragraph: \"Message: File not found.\"\\n- paragraph: \"Error code explanation: 404 - Nothing matches the given URI.\"')"
+    }
+  ]
+}

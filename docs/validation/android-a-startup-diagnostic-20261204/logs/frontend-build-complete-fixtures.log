@@ -1,0 +1,13 @@
+{"argv": ["/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node", "node_modules/typescript/bin/tsc"], "cwd": "/workspace/a-android-startup-diagnostic-20261204/apk-source"}
+actual exit 0
+{"argv": ["/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node", "node_modules/vite/bin/vite.js", "build", "--mode", "android-v15-understanding-a"], "cwd": "/workspace/a-android-startup-diagnostic-20261204/apk-source"}
+vite v5.4.21 building for android-v15-understanding-a...
+✓ 0 modules transformed.
+x Build failed in 8ms
+error during build:
+Could not resolve entry module "index.html".
+    at getRollupError (file:///workspace/r3-governance-source/node_modules/.pnpm/rollup@4.62.2/node_modules/rollup/dist/es/shared/parseAst.js:317:41)
+    at error (file:///workspace/r3-governance-source/node_modules/.pnpm/rollup@4.62.2/node_modules/rollup/dist/es/shared/parseAst.js:313:42)
+    at ModuleLoader.loadEntryModule (file:///workspace/r3-governance-source/node_modules/.pnpm/rollup@4.62.2/node_modules/rollup/dist/es/shared/node-entry.js:22188:20)
+    at async Promise.all (index 0)
+actual exit 1

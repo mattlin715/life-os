@@ -1,0 +1,17 @@
+{
+  "label": "green-startup-controls-complete-assets",
+  "command": [
+    "python3",
+    "tests/android-a/browser_startup.py",
+    "--base-url",
+    "http://127.0.0.1:3008",
+    "--evidence-dir",
+    "/workspace/a-android-startup-diagnostic-20261204/evidence/green-browser-complete-assets"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T15:44:12.905929+00:00",
+  "finished_at": "2026-12-04T15:44:17.888860+00:00",
+  "duration_seconds": 4.983,
+  "exit_code": 0,
+  "log": "/workspace/a-android-startup-diagnostic-20261204/logs/green-startup-controls-complete-assets.log"
+}

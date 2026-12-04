@@ -1,0 +1,17 @@
+{
+  "label": "red-startup-error-visibility",
+  "command": [
+    "python3",
+    "tests/android-a/browser_startup.py",
+    "--base-url",
+    "http://127.0.0.1:3007",
+    "--evidence-dir",
+    "/workspace/a-android-startup-diagnostic-20261204/evidence/red-browser"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T15:41:35.005860+00:00",
+  "finished_at": "2026-12-04T15:41:42.597420+00:00",
+  "duration_seconds": 7.592,
+  "exit_code": 1,
+  "log": "/workspace/a-android-startup-diagnostic-20261204/logs/red-startup-error-visibility.log"
+}

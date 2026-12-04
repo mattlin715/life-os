@@ -1,0 +1,13 @@
+{
+  "label": "native-with-complete-diagnostic-assets",
+  "command": [
+    "python3",
+    "/workspace/a-android-startup-diagnostic-20261204/build_arm64.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T15:44:12.915766+00:00",
+  "finished_at": "2026-12-04T15:44:38.503320+00:00",
+  "duration_seconds": 25.588,
+  "exit_code": 0,
+  "log": "/workspace/a-android-startup-diagnostic-20261204/logs/native-with-complete-diagnostic-assets.log"
+}

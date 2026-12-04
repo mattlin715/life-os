@@ -1,0 +1,13 @@
+{
+  "label": "diagnostic-apk-assembly",
+  "command": [
+    "python3",
+    "/workspace/a-android-startup-diagnostic-20261204/assemble_apk.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T15:46:24.747871+00:00",
+  "finished_at": "2026-12-04T15:47:12.034593+00:00",
+  "duration_seconds": 47.287,
+  "exit_code": 0,
+  "log": "/workspace/a-android-startup-diagnostic-20261204/logs/diagnostic-apk-assembly.log"
+}
