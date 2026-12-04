@@ -1,0 +1,43 @@
+{
+  "argv": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--user",
+    "1000:1000",
+    "--workdir",
+    "/source",
+    "--mount",
+    "type=bind,src=/workspace/a-android-publish-20261202,dst=/source,readonly",
+    "--mount",
+    "type=bind,src=/workspace/a-android-root-diagnostic-20261204/generated-schemas,dst=/source/src-tauri/gen/schemas",
+    "--mount",
+    "type=bind,src=/workspace/a-android-root-diagnostic-20261204/evidence,dst=/evidence",
+    "--mount",
+    "type=bind,src=/workspace/a-f1-native-baseline-20261129/cargo-home,dst=/cache/cargo-home",
+    "--mount",
+    "type=bind,src=/workspace/a-f1-native-baseline-20261129/cargo-target,dst=/cache/target",
+    "--mount",
+    "type=bind,src=/workspace/a-f1-native-baseline-20261129/tools,dst=/opt/a-f1-tools,readonly",
+    "--env",
+    "CARGO_HOME=/cache/cargo-home",
+    "--env",
+    "CARGO_TARGET_DIR=/cache/target",
+    "--env",
+    "CARGO_NET_OFFLINE=true",
+    "--env",
+    "CARGO_INCREMENTAL=0",
+    "--env",
+    "AF1_EVIDENCE_DIR=/evidence/host/fixtures",
+    "sha256:16ee4c465976df4b8bbd941595f9938d110b58d36f97f0c149bbeb219acb3d65",
+    "bash",
+    "-c",
+    "set -eu\ncargo --version\ncargo test --locked --jobs 2 --manifest-path src-tauri/Cargo.toml --lib --no-run --message-format=json > /evidence/host/build.jsonl\npython3 - <<'INNER'\nimport json,subprocess,pathlib,sys\nrows=[json.loads(x) for x in pathlib.Path('/evidence/host/build.jsonl').read_text().splitlines() if x.startswith('{')]\nbins=[x['executable'] for x in rows if x.get('reason')=='compiler-artifact' and x.get('executable') and x['target']['name']=='life_os_lib']\nassert len(bins)==1,bins\nfilters=['schema_v5_migration::a_f1_host::root_path::tests','schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim','schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability','schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write','schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite']\nresults=[]\nfor i,f in enumerate(filters):\n argv=[bins[0],f,'--nocapture','--test-threads=1']\n if i:argv.append('--exact')\n r=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);p=pathlib.Path('/evidence/host')/('case-'+str(i)+'.log');p.write_bytes(r.stdout);print(r.stdout.decode(errors='replace'),flush=True)\n expected=4 if i==0 else 1\n assert r.returncode==0 and ('test result: ok. '+str(expected)+' passed;') in r.stdout.decode(),(f,r.returncode)\n results.append({'filter':f,'argv':argv,'exit':r.returncode,'actual_passed':expected,'raw_log':p.name})\npathlib.Path('/evidence/host/RESULTS.json').write_text(json.dumps(results,indent=2)+'\\n')\nINNER\n"
+  ]
+}
+docker: Error response from daemon: mkdir /home/dockerd/.local/share/docker/vfs/dir/39ca5a9227bbc8eff2f0b8340dd55a86191af9a8916e172d584fea8d0cc82958-init/usr/lib/x86_64-linux-gnu/libwmf: no space left on device
+
+Run 'docker run --help' for more information

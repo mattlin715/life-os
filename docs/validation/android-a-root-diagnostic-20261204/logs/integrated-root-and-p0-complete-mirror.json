@@ -1,0 +1,13 @@
+{
+  "label": "integrated-root-and-p0-complete-mirror",
+  "command": [
+    "python3",
+    "/workspace/a-android-root-diagnostic-20261204/run_host_existing.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T16:34:38.264043+00:00",
+  "finished_at": "2026-12-04T16:35:05.665226+00:00",
+  "duration_seconds": 27.401,
+  "exit_code": 0,
+  "log": "/workspace/a-android-root-diagnostic-20261204/logs/integrated-root-and-p0-complete-mirror.log"
+}

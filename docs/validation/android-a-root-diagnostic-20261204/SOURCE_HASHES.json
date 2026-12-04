@@ -1,0 +1,6 @@
+{
+  "src-tauri/src/a_f1_host.rs": "a5a9adeb7b0f9ab93e0eff889ce9c64bc0b32f7bcccc46bba30f94399fb01d78",
+  "src-tauri/src/a_f1_root_path.rs": "eb10f363851fde7fc34b2f734746431b76bdeaa86f3a6e74501badca46314a51",
+  "src-tauri/tauri.android-a.conf.json": "4e48c04640eeb571a3031d7fbed3c2fe8dec7c0f9f093d85523e0a3f7c3d356e",
+  "docs/dev/30_Android_A_Synthetic_Candidate.md": "3a267797345963260ab2de2f008be446fcff9040eb4f6152c10a35e6a902ef67"
+}

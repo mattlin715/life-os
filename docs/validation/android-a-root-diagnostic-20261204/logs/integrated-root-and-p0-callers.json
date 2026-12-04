@@ -1,0 +1,13 @@
+{
+  "label": "integrated-root-and-p0-callers",
+  "command": [
+    "python3",
+    "/workspace/a-android-root-diagnostic-20261204/host_regressions.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T16:26:22.796453+00:00",
+  "finished_at": "2026-12-04T16:26:27.733888+00:00",
+  "duration_seconds": 4.937,
+  "exit_code": 125,
+  "log": "/workspace/a-android-root-diagnostic-20261204/logs/integrated-root-and-p0-callers.log"
+}

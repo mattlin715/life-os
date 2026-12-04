@@ -1,0 +1,13 @@
+{
+  "label": "root-diagnostic-source-control-delivery",
+  "command": [
+    "python3",
+    "/workspace/a-android-root-diagnostic-20261204/verify_preservation.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T16:44:21.955888+00:00",
+  "finished_at": "2026-12-04T16:44:23.625284+00:00",
+  "duration_seconds": 1.669,
+  "exit_code": 0,
+  "log": "/workspace/a-android-root-diagnostic-20261204/logs/root-diagnostic-source-control-delivery.log"
+}

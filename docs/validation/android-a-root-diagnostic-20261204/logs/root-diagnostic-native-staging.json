@@ -1,0 +1,13 @@
+{
+  "label": "root-diagnostic-native-staging",
+  "command": [
+    "python3",
+    "/workspace/a-android-root-diagnostic-20261204/stage_native.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T16:38:27.368430+00:00",
+  "finished_at": "2026-12-04T16:38:28.932569+00:00",
+  "duration_seconds": 1.564,
+  "exit_code": 0,
+  "log": "/workspace/a-android-root-diagnostic-20261204/logs/root-diagnostic-native-staging.log"
+}

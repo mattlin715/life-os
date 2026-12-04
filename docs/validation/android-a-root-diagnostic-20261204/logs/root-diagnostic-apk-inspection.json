@@ -1,0 +1,13 @@
+{
+  "label": "root-diagnostic-apk-inspection",
+  "command": [
+    "python3",
+    "/workspace/a-android-root-diagnostic-20261204/inspect_apk.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T16:39:37.913172+00:00",
+  "finished_at": "2026-12-04T16:39:38.705752+00:00",
+  "duration_seconds": 0.793,
+  "exit_code": 0,
+  "log": "/workspace/a-android-root-diagnostic-20261204/logs/root-diagnostic-apk-inspection.log"
+}

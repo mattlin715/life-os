@@ -1,0 +1,5 @@
+{
+  "removed_only_rebuildable_our_crate_incremental_caches": [],
+  "preserved": "test executables, native libraries, APKs, dep-info, codegen assets, source and raw evidence",
+  "free_bytes": 227819520
+}

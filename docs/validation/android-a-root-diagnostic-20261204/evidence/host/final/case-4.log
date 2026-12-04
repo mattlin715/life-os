@@ -1,0 +1,14 @@
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite ... P0-refuse-receipt_app: {"code":"a_external_contract_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-receipt_format: {"code":"a_external_contract_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-receipt_profile: {"code":"a_external_contract_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-receipt_oversize: {"code":"a_receipt_size","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-missing_lock: {"code":"blocked_publication_or_sidecar_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-mixed: {"code":"blocked_publication_or_sidecar_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-unknown_journal: {"code":"a_unknown_journal_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-busy: {"code":"storage_busy_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 314 filtered out; finished in 0.69s
+

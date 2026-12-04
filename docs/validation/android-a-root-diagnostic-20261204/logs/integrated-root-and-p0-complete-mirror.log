@@ -1,0 +1,70 @@
+[
+  "python3",
+  "/workspace/a-f1-native-baseline-20261129/docker.py",
+  "exec",
+  "--env",
+  "CARGO_INCREMENTAL=0",
+  "--env",
+  "CARGO_NET_OFFLINE=true",
+  "--env",
+  "AF1_EVIDENCE_DIR=/evidence/root-path-20261204/results/fixtures",
+  "--workdir",
+  "/evidence/root-path-20261204/source",
+  "--user",
+  "1000:1000",
+  "a-android-stage-20261202",
+  "bash",
+  "-c",
+  "set -eu\ncargo --version\ncargo test --config 'profile.test.package.life-os.debug=0' --config 'profile.test.package.life-os.strip=\"debuginfo\"' --locked --jobs 2 --manifest-path src-tauri/Cargo.toml --lib --no-run --message-format=json > /evidence/root-path-20261204/results/build.jsonl\npython3 - <<'INNER'\nimport json,subprocess,pathlib,sys\nrows=[json.loads(x) for x in pathlib.Path('/evidence/root-path-20261204/results/build.jsonl').read_text().splitlines() if x.startswith('{')]\nbins=[x['executable'] for x in rows if x.get('reason')=='compiler-artifact' and x.get('executable') and x['target']['name']=='life_os_lib']\nassert len(bins)==1,bins\nprofiles=[x['profile'] for x in rows if x.get('executable') in bins]\nassert all(x['debug_assertions'] and str(x['opt_level'])=='0' for x in profiles), profiles\nfilters=['schema_v5_migration::a_f1_host::root_path::tests','schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim','schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability','schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write','schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite']\nresults=[]\nfor i,f in enumerate(filters):\n argv=[bins[0],f,'--nocapture','--test-threads=1']\n if i:argv.append('--exact')\n r=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);p=pathlib.Path('/evidence/root-path-20261204/results')/('case-'+str(i)+'.log');p.write_bytes(r.stdout);print(r.stdout.decode(errors='replace'),flush=True)\n expected=4 if i==0 else 1\n assert r.returncode==0 and ('test result: ok. '+str(expected)+' passed;') in r.stdout.decode(),(f,r.returncode)\n results.append({'filter':f,'argv':argv,'exit':r.returncode,'actual_passed':expected,'raw_log':p.name})\npathlib.Path('/evidence/root-path-20261204/results/RESULTS.json').write_text(json.dumps(results,indent=2))\nINNER\n"
+]
+cargo 1.96.1 (356927216 2026-06-26)
+   Compiling life-os v0.3.0 (/evidence/root-path-20261204/source/src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 26.02s
+
+running 4 tests
+test schema_v5_migration::a_f1_host::root_path::tests::denied_ancestor_is_preserved_and_stops_at_the_same_probe ... ok
+test schema_v5_migration::a_f1_host::root_path::tests::diagnostics_never_include_path_or_os_error_message ... ok
+test schema_v5_migration::a_f1_host::root_path::tests::relative_path_never_probes_filesystem ... ok
+test schema_v5_migration::a_f1_host::root_path::tests::same_acceptance_and_rejection_as_original_predicate ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 311 filtered out; finished in 0.00s
+
+
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 314 filtered out; finished in 0.00s
+
+
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability ... P0-clean: {"body":"本人自寫的合成理解","business":"1f7159c3622bce43cdc23a2e38a755bb6c7654f5caf510836e0eb4715518df53","ready":true,"refs":[{"ordinal":1,"revision":"v5sr_195feafe2923a987a53f0d11150a778f69c19b3e0e782158878de607f238014d","role":"start","source":"a-moment-5c976d8082702bd6d70d0bccc1b0c76e","state":"bound"}],"revision":"ur_bf9bc0a66304fd2bcfa49ba1ee70cc97"}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 314 filtered out; finished in 0.29s
+
+
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write ... P0-unknown: {"code":"blocked_publication_or_sidecar_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 314 filtered out; finished in 0.07s
+
+
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite ... P0-refuse-receipt_app: {"code":"a_external_contract_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-receipt_format: {"code":"a_external_contract_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-receipt_profile: {"code":"a_external_contract_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-receipt_oversize: {"code":"a_receipt_size","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-missing_lock: {"code":"blocked_publication_or_sidecar_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-mixed: {"code":"blocked_publication_or_sidecar_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-unknown_journal: {"code":"a_unknown_journal_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-busy: {"code":"storage_busy_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 314 filtered out; finished in 0.69s
+
+

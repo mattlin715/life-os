@@ -1,0 +1,20 @@
+[
+  {
+    "paths": [
+      "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/liblife_os_lib.a",
+      "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/deps/liblife_os_lib.a"
+    ],
+    "bytes_one_inode": 457752794,
+    "sha256": "a3d3a0573c2be91f6a8ed2c0d044845d20fdda55b2bcef675b9287092a95a629",
+    "reason": "unused own-crate static/Rust archives; Android APK consumes only .so; all .so, APK and symbol originals retained"
+  },
+  {
+    "paths": [
+      "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/liblife_os_lib.rlib",
+      "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/deps/liblife_os_lib.rlib"
+    ],
+    "bytes_one_inode": 155848706,
+    "sha256": "44bce79c2eef1bd8465a8928f87cdf8a570e94dc3c5589626747ee1d6bcb3a34",
+    "reason": "unused own-crate static/Rust archives; Android APK consumes only .so; all .so, APK and symbol originals retained"
+  }
+]

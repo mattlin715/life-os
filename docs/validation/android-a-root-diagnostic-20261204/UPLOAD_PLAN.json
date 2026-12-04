@@ -1,0 +1,10 @@
+{
+  "name": "LifeOS-Android-A-0.3.3-vc4-rootdiag-2a48eaed3ba9.apk",
+  "path": "/workspace/a-android-root-diagnostic-20261204/LifeOS-Android-A-0.3.3-vc4-rootdiag-2a48eaed3ba9.apk",
+  "bytes": 34083306,
+  "sha256": "2a48eaed3ba9aaa9f1c9258406abc30c0fadccbc431fe0f90fa2b429757cd963",
+  "md5": "e4ca626c2cef7178fd57b21ac07a87b7",
+  "checksum_path": "/workspace/a-android-root-diagnostic-20261204/LifeOS-Android-A-0.3.3-vc4-rootdiag-2a48eaed3ba9.apk.sha256",
+  "folder_id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5",
+  "purpose": "same root rejection, precise branch only; no gate relaxation; device failure unresolved"
+}

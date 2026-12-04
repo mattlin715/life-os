@@ -1,0 +1,9 @@
+{
+  "removed_only_rebuildable_incremental_cache_directories": [
+    "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/incremental/life_os_lib-3aic3ubsyj727",
+    "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/incremental/life_os_lib-2j106eyuor1f1",
+    "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/incremental/life_os_lib-346vdbcxitovu"
+  ],
+  "preserved": "source, all APKs, native .so outputs/symbol copies, compiler dep-info/codegen caches, logs and evidence",
+  "free_bytes": 1368002560
+}

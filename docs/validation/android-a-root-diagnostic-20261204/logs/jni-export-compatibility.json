@@ -1,0 +1,13 @@
+{
+  "label": "jni-export-compatibility",
+  "command": [
+    "python3",
+    "/workspace/a-android-root-diagnostic-20261204/check_jni.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T16:42:49.602265+00:00",
+  "finished_at": "2026-12-04T16:42:49.700752+00:00",
+  "duration_seconds": 0.098,
+  "exit_code": 0,
+  "log": "/workspace/a-android-root-diagnostic-20261204/logs/jni-export-compatibility.log"
+}

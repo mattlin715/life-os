@@ -1,0 +1,210 @@
+{
+  "base": "b371a614659e27b330f73dc3027615dcf8d80831",
+  "status": "root rejection diagnostic candidate; actual Android condition unresolved",
+  "standalone_root_tests": {
+    "passed": 4,
+    "exit": 0
+  },
+  "integrated_root_tests": {
+    "passed": 4,
+    "exit": 0,
+    "same_cases_as_standalone": true
+  },
+  "existing_P0_callers": {
+    "exact_cases": 4,
+    "passed": 4,
+    "exit_each": 0
+  },
+  "unique_native_test_cases": 8,
+  "test_executions": 12,
+  "commands": [
+    {
+      "label": "path-equivalence-regression-compile",
+      "argv": [
+        "/workspace/a-android-stage-20261202/tools/rust-1.96.1/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "/workspace/a-android-root-diagnostic-20261204/root_path_harness.rs",
+        "-o",
+        "/workspace/a-android-root-diagnostic-20261204/root-path-tests"
+      ],
+      "exit": 0,
+      "raw_log": "logs/path-equivalence-regression-compile.log"
+    },
+    {
+      "label": "path-equivalence-regressions",
+      "argv": [
+        "/workspace/a-android-root-diagnostic-20261204/root-path-tests",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "raw_log": "logs/path-equivalence-regressions.log"
+    },
+    {
+      "label": "integrated-root-and-p0-callers",
+      "argv": [
+        "python3",
+        "/workspace/a-android-root-diagnostic-20261204/host_regressions.py"
+      ],
+      "exit": 125,
+      "raw_log": "logs/integrated-root-and-p0-callers.log"
+    },
+    {
+      "label": "integrated-root-and-p0-existing-environment",
+      "argv": [
+        "python3",
+        "/workspace/a-android-root-diagnostic-20261204/run_host_existing.py"
+      ],
+      "exit": 101,
+      "raw_log": "logs/integrated-root-and-p0-existing-environment.log"
+    },
+    {
+      "label": "integrated-root-and-p0-complete-mirror",
+      "argv": [
+        "python3",
+        "/workspace/a-android-root-diagnostic-20261204/run_host_existing.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/integrated-root-and-p0-complete-mirror.log"
+    },
+    {
+      "label": "root-diagnostic-arm64-cdylib",
+      "argv": [
+        "python3",
+        "/workspace/a-android-root-diagnostic-20261204/build_arm64.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/root-diagnostic-arm64-cdylib.log"
+    },
+    {
+      "label": "root-diagnostic-native-staging",
+      "argv": [
+        "python3",
+        "/workspace/a-android-root-diagnostic-20261204/stage_native.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/root-diagnostic-native-staging.log"
+    },
+    {
+      "label": "root-diagnostic-assets-binding",
+      "argv": [
+        "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+        "/workspace/a-android-root-diagnostic-20261204/verify_embedded_assets.mjs"
+      ],
+      "exit": 0,
+      "raw_log": "logs/root-diagnostic-assets-binding.log"
+    },
+    {
+      "label": "root-diagnostic-apk-assembly",
+      "argv": [
+        "python3",
+        "/workspace/a-android-root-diagnostic-20261204/assemble_apk.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/root-diagnostic-apk-assembly.log"
+    },
+    {
+      "label": "root-diagnostic-apk-inspection",
+      "argv": [
+        "python3",
+        "/workspace/a-android-root-diagnostic-20261204/inspect_apk.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/root-diagnostic-apk-inspection.log"
+    },
+    {
+      "label": "jni-export-compatibility",
+      "argv": [
+        "python3",
+        "/workspace/a-android-root-diagnostic-20261204/check_jni.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/jni-export-compatibility.log"
+    },
+    {
+      "label": "root-diagnostic-source-control-delivery",
+      "argv": [
+        "python3",
+        "/workspace/a-android-root-diagnostic-20261204/verify_preservation.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/root-diagnostic-source-control-delivery.log"
+    }
+  ],
+  "host_cases": [
+    {
+      "filter": "schema_v5_migration::a_f1_host::root_path::tests",
+      "argv": [
+        "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+        "schema_v5_migration::a_f1_host::root_path::tests",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "actual_passed": 4,
+      "raw_log": "case-0.log"
+    },
+    {
+      "filter": "schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim",
+      "argv": [
+        "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+        "schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim",
+        "--nocapture",
+        "--test-threads=1",
+        "--exact"
+      ],
+      "exit": 0,
+      "actual_passed": 1,
+      "raw_log": "case-1.log"
+    },
+    {
+      "filter": "schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability",
+      "argv": [
+        "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+        "schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability",
+        "--nocapture",
+        "--test-threads=1",
+        "--exact"
+      ],
+      "exit": 0,
+      "actual_passed": 1,
+      "raw_log": "case-2.log"
+    },
+    {
+      "filter": "schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write",
+      "argv": [
+        "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+        "schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write",
+        "--nocapture",
+        "--test-threads=1",
+        "--exact"
+      ],
+      "exit": 0,
+      "actual_passed": 1,
+      "raw_log": "case-3.log"
+    },
+    {
+      "filter": "schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite",
+      "argv": [
+        "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+        "schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite",
+        "--nocapture",
+        "--test-threads=1",
+        "--exact"
+      ],
+      "exit": 0,
+      "actual_passed": 1,
+      "raw_log": "case-4.log"
+    }
+  ],
+  "device_observed_code": "a_root_path_preserved",
+  "next_required_evidence": "version4 code including stage/hop/kind; not yet observed",
+  "device_P0": "failed/unresolved",
+  "unknown_journal": "new Linux unknown-journal rejection fixture is not legacy unknown-journal recovery validation; original recovery not_run retained",
+  "not_run": [
+    "Windows canonical",
+    "version4 Android startup/P0/minimal journey/receipt/delete/lifecycle",
+    "legacy unknown-journal recovery"
+  ],
+  "workflow": "implementation/23 unchanged"
+}

@@ -1,0 +1,13 @@
+{
+  "label": "root-diagnostic-assets-binding",
+  "command": [
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-android-root-diagnostic-20261204/verify_embedded_assets.mjs"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T16:38:28.742751+00:00",
+  "finished_at": "2026-12-04T16:38:29.054370+00:00",
+  "duration_seconds": 0.312,
+  "exit_code": 0,
+  "log": "/workspace/a-android-root-diagnostic-20261204/logs/root-diagnostic-assets-binding.log"
+}

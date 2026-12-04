@@ -1,0 +1,13 @@
+{
+  "label": "root-diagnostic-arm64-cdylib",
+  "command": [
+    "python3",
+    "/workspace/a-android-root-diagnostic-20261204/build_arm64.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T16:36:41.699490+00:00",
+  "finished_at": "2026-12-04T16:37:02.402111+00:00",
+  "duration_seconds": 20.703,
+  "exit_code": 0,
+  "log": "/workspace/a-android-root-diagnostic-20261204/logs/root-diagnostic-arm64-cdylib.log"
+}

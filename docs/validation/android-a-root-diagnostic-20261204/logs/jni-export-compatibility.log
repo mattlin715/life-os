@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "JNI_export_count_each": 24,
+  "same_exported_JNI_names": true,
+  "limit": "ABI symbol names only; no device runtime claim"
+}

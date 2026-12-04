@@ -66,13 +66,21 @@ compile-time assertion rejects Tauri's mobile dev-server proxy. A debug APK can
 still serve embedded offline assets; Cargo's debug profile does not imply that
 the Tauri `dev` configuration is appropriate for this candidate. Do not work
 around a page-load failure by enabling network access or a development server.
-The A config sets versionCode 3 / versionName 0.3.2 for an in-place update using
+The A config sets versionCode 4 / versionName 0.3.3 for an in-place update using
 the same application ID and signer. VersionCode 2 repaired offline asset loading;
 its first device run then exposed an unclassified storage-startup failure.
 VersionCode 3 displays only a bounded native error code and disables navigation
 until storage is ready. This is diagnostic UI, not a relaxation of admission or
 proof that Android storage/P0 has passed. Arbitrary IPC messages, paths and content
-are not shown, persisted or retried. The complete v15 interface remains outside
+are not shown, persisted or retried. VersionCode 4 retains the same ancestor
+rejection predicate and distinguishes safe root-path diagnostics: `b` native
+base, `i` initialization, `r` reopening, `p` preflight; the number is the relative
+ancestor hop (0 is the checked path), followed by `symlink`, `not_dir`, `denied`,
+`missing`, `io` or `relative`. For example, a synthetic `b2_denied` means metadata
+at the second ancestor was denied, not that a specific phone has that condition.
+No actual path, OS error message, canonicalization, permission relaxation or
+automatic repair is introduced. Android root admission remains unresolved until
+the device supplies its exact branch. The complete v15 interface remains outside
 this minimal Android A synthetic journey.
 
 Use Rust/Cargo 1.96.1 with `aarch64-linux-android`, Node 24.18.0, pnpm 11.10.0,

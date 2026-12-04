@@ -1,0 +1,66 @@
+[
+  {
+    "filter": "schema_v5_migration::a_f1_host::root_path::tests",
+    "argv": [
+      "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+      "schema_v5_migration::a_f1_host::root_path::tests",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "actual_passed": 4,
+    "raw_log": "case-0.log"
+  },
+  {
+    "filter": "schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim",
+    "argv": [
+      "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+      "schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim",
+      "--nocapture",
+      "--test-threads=1",
+      "--exact"
+    ],
+    "exit": 0,
+    "actual_passed": 1,
+    "raw_log": "case-1.log"
+  },
+  {
+    "filter": "schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability",
+    "argv": [
+      "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+      "schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability",
+      "--nocapture",
+      "--test-threads=1",
+      "--exact"
+    ],
+    "exit": 0,
+    "actual_passed": 1,
+    "raw_log": "case-2.log"
+  },
+  {
+    "filter": "schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write",
+    "argv": [
+      "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+      "schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write",
+      "--nocapture",
+      "--test-threads=1",
+      "--exact"
+    ],
+    "exit": 0,
+    "actual_passed": 1,
+    "raw_log": "case-3.log"
+  },
+  {
+    "filter": "schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite",
+    "argv": [
+      "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+      "schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite",
+      "--nocapture",
+      "--test-threads=1",
+      "--exact"
+    ],
+    "exit": 0,
+    "actual_passed": 1,
+    "raw_log": "case-4.log"
+  }
+]

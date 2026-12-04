@@ -1,0 +1,9 @@
+
+running 4 tests
+test schema_v5_migration::a_f1_host::root_path::tests::denied_ancestor_is_preserved_and_stops_at_the_same_probe ... ok
+test schema_v5_migration::a_f1_host::root_path::tests::diagnostics_never_include_path_or_os_error_message ... ok
+test schema_v5_migration::a_f1_host::root_path::tests::relative_path_never_probes_filesystem ... ok
+test schema_v5_migration::a_f1_host::root_path::tests::same_acceptance_and_rejection_as_original_predicate ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 311 filtered out; finished in 0.00s
+

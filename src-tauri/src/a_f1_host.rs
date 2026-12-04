@@ -35,6 +35,9 @@ const FORMAT: &str = "life-os/android-v15-a/direct-fresh-1";
 const DB: &str = "v15-a-synthetic.db";
 const RECEIPT: &str = "v15-a-fresh.receipt.json";
 const LOCK: &str = ".v15-a.lock";
+#[path = "a_f1_root_path.rs"]
+mod root_path;
+
 const A_TABLES: [&str; 6] = [
     "a_understanding_heads",
     "a_understanding_revisions",
@@ -160,10 +163,7 @@ impl ControlledSyntheticRoot {
         }
         // Do not canonicalize away symlinks or silently change the storage root.
         // Actual device path/UID/SELinux/VFS behavior remains a device gate.
-        if !base.is_absolute() || base.ancestors().any(|p| fs::symlink_metadata(p)
-            .map(|m| !m.is_dir() || m.file_type().is_symlink()).unwrap_or(true)) {
-            return Err(fail("a_root_path_preserved"));
-        }
+        root_path::check(&base, root_path::Stage::Base).map_err(|code| fail(&code))?;
         let root = base.join("v15-a");
         match fs::symlink_metadata(&root) {
             Ok(_) => {},
@@ -199,12 +199,7 @@ fn reopen_controlled_profile(
     controlled: &ControlledSyntheticRoot,
 ) -> Result<SyntheticProfile, MigrationError> {
     let root = &controlled.root;
-    if !root.is_absolute()
-        || root.ancestors().any(|p| fs::symlink_metadata(p)
-            .map(|m| !m.is_dir() || m.file_type().is_symlink()).unwrap_or(true))
-    {
-        return Err(fail("a_root_path_preserved"));
-    }
+    root_path::check(root, root_path::Stage::Reopen).map_err(|code| fail(&code))?;
     let meta = fs::symlink_metadata(root).map_err(io_fail)?;
     if meta.permissions().mode() & 0o077 != 0 {
         return Err(fail("a_root_shape_preserved"));
@@ -393,15 +388,7 @@ async fn initialize_with_hook(
     if !time_ok(at) || sha256_hex(DDL.as_bytes()) != DDL_HASH {
         return Err(fail("a_initialization_input"));
     }
-    if !root.is_absolute()
-        || root.ancestors().any(|p| {
-            fs::symlink_metadata(p)
-                .map(|m| !m.is_dir() || m.file_type().is_symlink())
-                .unwrap_or(true)
-        })
-    {
-        return Err(fail("a_root_path_preserved"));
-    }
+    root_path::check(root, root_path::Stage::Initialize).map_err(|code| fail(&code))?;
     let m = fs::symlink_metadata(root).map_err(io_fail)?;
     if !m.is_dir()
         || m.file_type().is_symlink()
@@ -547,15 +534,7 @@ impl std::fmt::Debug for AdmissionFailure {
 }
 fn preflight(profile: &SyntheticProfile) -> Result<bool, MigrationError> {
     let root = &profile.root;
-    if !root.is_absolute()
-        || root.ancestors().any(|p| {
-            fs::symlink_metadata(p)
-                .map(|m| !m.is_dir() || m.file_type().is_symlink())
-                .unwrap_or(true)
-        })
-    {
-        return Err(fail("a_root_path_preserved"));
-    }
+    root_path::check(root, root_path::Stage::Preflight).map_err(|code| fail(&code))?;
     let m = fs::symlink_metadata(root).map_err(io_fail)?;
     if !m.is_dir() || m.file_type().is_symlink() || m.permissions().mode() & 0o077 != 0 {
         return Err(fail("a_root_shape_preserved"));

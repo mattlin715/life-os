@@ -1,0 +1,6 @@
+{
+  "host_source": "/workspace/a-android-stage-20261202/evidence/root-path-20261204/source",
+  "container_source": "/evidence/root-path-20261204/source",
+  "read_only_official_mount": "unused; unchanged",
+  "existing_stopped_container_started": "a-android-stage-20261202; entrypoint inspected, only sleep infinity"
+}
