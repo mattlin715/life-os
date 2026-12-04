@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "JNI_export_count_each": 24,
+  "same_exported_JNI_names": true,
+  "commands": [
+    {
+      "argv": [
+        "/workspace/a-android-stage-20261202/tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm",
+        "--dynamic",
+        "--defined-only",
+        "/workspace/a-android-startup-diagnostic-20261204/native-symbols/liblife_os_lib.so"
+      ],
+      "exit": 0,
+      "stdout": "000000000063a314 T Java_app_tauri_plugin_PluginManager_handlePluginResponse\n000000000063a35c T Java_app_tauri_plugin_PluginManager_sendChannelData\n000000000063a39c T Java_com_lifeos_review_v15_a_Rust_assetLoaderDomain\n000000000063a3e0 T Java_com_lifeos_review_v15_a_Rust_create\n000000000063a424 T Java_com_lifeos_review_v15_a_Rust_handleReceivedTitle\n000000000063a468 T Java_com_lifeos_review_v15_a_Rust_handleRequest\n000000000063a4b8 T Java_com_lifeos_review_v15_a_Rust_ipc\n000000000063a504 T Java_com_lifeos_review_v15_a_Rust_onActivityCreate\n000000000063a55c T Java_com_lifeos_review_v15_a_Rust_onActivityDestroy\n000000000063a598 T Java_com_lifeos_review_v15_a_Rust_onActivityLowMemory\n000000000063a5d4 T Java_com_lifeos_review_v15_a_Rust_onActivitySaveInstanceState\n000000000063a610 T Java_com_lifeos_review_v15_a_Rust_onEval\n000000000063a658 T Java_com_lifeos_review_v15_a_Rust_onNewIntent\n000000000063a694 T Java_com_lifeos_review_v15_a_Rust_onPageLoaded\n000000000063a6d8 T Java_com_lifeos_review_v15_a_Rust_onPageLoading\n000000000063a71c T Java_com_lifeos_review_v15_a_Rust_onWebviewDestroy\n000000000063a760 T Java_com_lifeos_review_v15_a_Rust_onWindowFocusChanged\n000000000063a7a0 T Java_com_lifeos_review_v15_a_Rust_pause\n000000000063a7dc T Java_com_lifeos_review_v15_a_Rust_resume\n000000000063a818 T Java_com_lifeos_review_v15_a_Rust_shouldOverride\n000000000063a864 T Java_com_lifeos_review_v15_a_Rust_start\n000000000063a8a0 T Java_com_lifeos_review_v15_a_Rust_stop\n000000000063a8dc T Java_com_lifeos_review_v15_a_Rust_withAssetLoader\n000000000063a920 T Java_com_lifeos_review_v15_a_Rust_wryCreate\n",
+      "stderr": "",
+      "JNI_exports": [
+        "Java_app_tauri_plugin_PluginManager_handlePluginResponse",
+        "Java_app_tauri_plugin_PluginManager_sendChannelData",
+        "Java_com_lifeos_review_v15_a_Rust_assetLoaderDomain",
+        "Java_com_lifeos_review_v15_a_Rust_create",
+        "Java_com_lifeos_review_v15_a_Rust_handleReceivedTitle",
+        "Java_com_lifeos_review_v15_a_Rust_handleRequest",
+        "Java_com_lifeos_review_v15_a_Rust_ipc",
+        "Java_com_lifeos_review_v15_a_Rust_onActivityCreate",
+        "Java_com_lifeos_review_v15_a_Rust_onActivityDestroy",
+        "Java_com_lifeos_review_v15_a_Rust_onActivityLowMemory",
+        "Java_com_lifeos_review_v15_a_Rust_onActivitySaveInstanceState",
+        "Java_com_lifeos_review_v15_a_Rust_onEval",
+        "Java_com_lifeos_review_v15_a_Rust_onNewIntent",
+        "Java_com_lifeos_review_v15_a_Rust_onPageLoaded",
+        "Java_com_lifeos_review_v15_a_Rust_onPageLoading",
+        "Java_com_lifeos_review_v15_a_Rust_onWebviewDestroy",
+        "Java_com_lifeos_review_v15_a_Rust_onWindowFocusChanged",
+        "Java_com_lifeos_review_v15_a_Rust_pause",
+        "Java_com_lifeos_review_v15_a_Rust_resume",
+        "Java_com_lifeos_review_v15_a_Rust_shouldOverride",
+        "Java_com_lifeos_review_v15_a_Rust_start",
+        "Java_com_lifeos_review_v15_a_Rust_stop",
+        "Java_com_lifeos_review_v15_a_Rust_withAssetLoader",
+        "Java_com_lifeos_review_v15_a_Rust_wryCreate"
+      ]
+    },
+    {
+      "argv": [
+        "/workspace/a-android-stage-20261202/tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm",
+        "--dynamic",
+        "--defined-only",
+        "/workspace/a-android-init-repair-20261205/native-symbols/liblife_os_lib.so"
+      ],
+      "exit": 0,
+      "stdout": "00000000006008e0 T Java_app_tauri_plugin_PluginManager_handlePluginResponse\n0000000000600928 T Java_app_tauri_plugin_PluginManager_sendChannelData\n0000000000600968 T Java_com_lifeos_review_v15_a_Rust_assetLoaderDomain\n00000000006009ac T Java_com_lifeos_review_v15_a_Rust_create\n00000000006009f0 T Java_com_lifeos_review_v15_a_Rust_handleReceivedTitle\n0000000000600a34 T Java_com_lifeos_review_v15_a_Rust_handleRequest\n0000000000600a84 T Java_com_lifeos_review_v15_a_Rust_ipc\n0000000000600ad0 T Java_com_lifeos_review_v15_a_Rust_onActivityCreate\n0000000000600b28 T Java_com_lifeos_review_v15_a_Rust_onActivityDestroy\n0000000000600b64 T Java_com_lifeos_review_v15_a_Rust_onActivityLowMemory\n0000000000600ba0 T Java_com_lifeos_review_v15_a_Rust_onActivitySaveInstanceState\n0000000000600bdc T Java_com_lifeos_review_v15_a_Rust_onEval\n0000000000600c24 T Java_com_lifeos_review_v15_a_Rust_onNewIntent\n0000000000600c60 T Java_com_lifeos_review_v15_a_Rust_onPageLoaded\n0000000000600ca4 T Java_com_lifeos_review_v15_a_Rust_onPageLoading\n0000000000600ce8 T Java_com_lifeos_review_v15_a_Rust_onWebviewDestroy\n0000000000600d2c T Java_com_lifeos_review_v15_a_Rust_onWindowFocusChanged\n0000000000600d6c T Java_com_lifeos_review_v15_a_Rust_pause\n0000000000600da8 T Java_com_lifeos_review_v15_a_Rust_resume\n0000000000600de4 T Java_com_lifeos_review_v15_a_Rust_shouldOverride\n0000000000600e30 T Java_com_lifeos_review_v15_a_Rust_start\n0000000000600e6c T Java_com_lifeos_review_v15_a_Rust_stop\n0000000000600ea8 T Java_com_lifeos_review_v15_a_Rust_withAssetLoader\n0000000000600eec T Java_com_lifeos_review_v15_a_Rust_wryCreate\n",
+      "stderr": "",
+      "JNI_exports": [
+        "Java_app_tauri_plugin_PluginManager_handlePluginResponse",
+        "Java_app_tauri_plugin_PluginManager_sendChannelData",
+        "Java_com_lifeos_review_v15_a_Rust_assetLoaderDomain",
+        "Java_com_lifeos_review_v15_a_Rust_create",
+        "Java_com_lifeos_review_v15_a_Rust_handleReceivedTitle",
+        "Java_com_lifeos_review_v15_a_Rust_handleRequest",
+        "Java_com_lifeos_review_v15_a_Rust_ipc",
+        "Java_com_lifeos_review_v15_a_Rust_onActivityCreate",
+        "Java_com_lifeos_review_v15_a_Rust_onActivityDestroy",
+        "Java_com_lifeos_review_v15_a_Rust_onActivityLowMemory",
+        "Java_com_lifeos_review_v15_a_Rust_onActivitySaveInstanceState",
+        "Java_com_lifeos_review_v15_a_Rust_onEval",
+        "Java_com_lifeos_review_v15_a_Rust_onNewIntent",
+        "Java_com_lifeos_review_v15_a_Rust_onPageLoaded",
+        "Java_com_lifeos_review_v15_a_Rust_onPageLoading",
+        "Java_com_lifeos_review_v15_a_Rust_onWebviewDestroy",
+        "Java_com_lifeos_review_v15_a_Rust_onWindowFocusChanged",
+        "Java_com_lifeos_review_v15_a_Rust_pause",
+        "Java_com_lifeos_review_v15_a_Rust_resume",
+        "Java_com_lifeos_review_v15_a_Rust_shouldOverride",
+        "Java_com_lifeos_review_v15_a_Rust_start",
+        "Java_com_lifeos_review_v15_a_Rust_stop",
+        "Java_com_lifeos_review_v15_a_Rust_withAssetLoader",
+        "Java_com_lifeos_review_v15_a_Rust_wryCreate"
+      ]
+    }
+  ],
+  "limit": "ABI symbol names only; no device runtime claim"
+}

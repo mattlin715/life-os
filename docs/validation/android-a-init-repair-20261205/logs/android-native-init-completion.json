@@ -1,0 +1,13 @@
+{
+  "label": "android-native-init-completion",
+  "command": [
+    "python3",
+    "/workspace/a-android-init-repair-20261205/build_arm64.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T19:12:00.900729+00:00",
+  "finished_at": "2026-12-04T19:12:20.598162+00:00",
+  "duration_seconds": 19.697,
+  "exit_code": 0,
+  "log": "/workspace/a-android-init-repair-20261205/logs/android-native-init-completion.log"
+}

@@ -1,0 +1,66 @@
+{
+  "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.7\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+  "reads": [
+    {
+      "argv": [
+        "uname",
+        "-a"
+      ],
+      "exit": 0,
+      "stdout": "Linux 35bd71f88035 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "id"
+      ],
+      "exit": 0,
+      "stdout": "uid=1000(agent) gid=1000(agent) groups=1000(agent)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/a-android-stage-20261202/tools/rust-1.96.1/bin/rustc",
+        "-Vv"
+      ],
+      "exit": 0,
+      "stdout": "rustc 1.96.1 (31fca3adb 2026-06-26)\nbinary: rustc\ncommit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd\ncommit-date: 2026-06-26\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.1\nLLVM version: 22.1.2\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/a-android-stage-20261202/tools/rust-1.96.1/bin/cargo",
+        "-V"
+      ],
+      "exit": 0,
+      "stdout": "cargo 1.96.1 (356927216 2026-06-26)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+        "-v"
+      ],
+      "exit": 0,
+      "stdout": "v24.18.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "exec",
+        "--user",
+        "1000:1000",
+        "a-android-stage-20261202",
+        "bash",
+        "-c",
+        "umask; id; uname -m"
+      ],
+      "exit": 0,
+      "stdout": "0000\nuid=1000(node) gid=1000(node) groups=1000(node)\nx86_64\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "existing tools only; Rust/Cargo 1.96.1, Node24.18.0, JDK21, SDK36/build-tools36.0.0, NDKr30, locked Gradle8.14.3; no dependency install/update"
+}

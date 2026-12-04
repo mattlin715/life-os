@@ -1,0 +1,26 @@
+[
+  {
+    "filter": "schema_v5_migration::a_f1_host::tests::initialization_repair::",
+    "argv": [
+      "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+      "schema_v5_migration::a_f1_host::tests::initialization_repair::",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "actual_passed": 8,
+    "raw_log": "case-0.log"
+  },
+  {
+    "filter": "schema_v5_migration::a_f1_host::init_repair::tests::",
+    "argv": [
+      "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+      "schema_v5_migration::a_f1_host::init_repair::tests::",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "actual_passed": 1,
+    "raw_log": "case-1.log"
+  }
+]

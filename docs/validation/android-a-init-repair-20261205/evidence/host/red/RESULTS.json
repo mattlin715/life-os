@@ -1,0 +1,15 @@
+[
+  {
+    "filter": "schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_valid_lock_only_reuses_inode_and_reopens",
+    "argv": [
+      "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+      "schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_valid_lock_only_reuses_inode_and_reopens",
+      "--nocapture",
+      "--test-threads=1",
+      "--exact"
+    ],
+    "exit": 101,
+    "actual_passed": 1,
+    "raw_log": "case-0.log"
+  }
+]

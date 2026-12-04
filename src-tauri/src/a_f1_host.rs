@@ -39,6 +39,8 @@ const LOCK: &str = ".v15-a.lock";
 mod root_path;
 #[path = "a_f1_file_lock.rs"]
 mod file_lock;
+#[path = "a_f1_initialization_repair.rs"]
+mod init_repair;
 #[cfg(all(unix, any(test, all(target_os = "android", feature = "android-v15-understanding-a"))))]
 #[path = "a_f1_android_alias.rs"]
 mod android_alias;
@@ -185,15 +187,19 @@ impl ControlledSyntheticRoot {
 async fn android_owner(app: &tauri::AppHandle) -> Result<Owner, AdmissionFailure> {
     let bootstrap = async {
         let root = ControlledSyntheticRoot::from_app(app)?;
-        let vacant = fs::read_dir(&root.root).map_err(io_fail)?.next().is_none();
-        if vacant {
-            let at = api::clock()?;
-            initialize(&root.root, &at).await
-        } else {
-            reopen_controlled_profile(&root)
-        }
+        bootstrap_controlled(&root, &api::clock()?).await
     }.await.map_err(|e| AdmissionFailure { code: e.code, sqlite_opens: 0, recovery_attempted: false })?;
     admit(&bootstrap, Recovery::TrustedR1).await
+}
+
+async fn bootstrap_controlled(root: &ControlledSyntheticRoot, at: &str) -> Result<SyntheticProfile, MigrationError> {
+    let vacant = fs::read_dir(&root.root).map_err(io_fail)?.next().is_none();
+    if vacant { return initialize(&root.root, at).await; }
+    match reopen_controlled_profile(root) {
+        Err(e) if e.code == "a_initialization_lock_only_preserved" =>
+            init_repair::complete_with_hook(root, at, |_| Ok(())).await,
+        result => result,
+    }
 }
 
 // Re-establish per-process identities only inside that native-controlled root.
@@ -393,7 +399,7 @@ async fn initialize(root: &Path, at: &str) -> Result<SyntheticProfile, Migration
 async fn initialize_with_hook(
     root: &Path,
     at: &str,
-    mut hook: impl FnMut(&str) -> Result<(), MigrationError>,
+    hook: impl FnMut(&str) -> Result<(), MigrationError>,
 ) -> Result<SyntheticProfile, MigrationError> {
     if !time_ok(at) || sha256_hex(DDL.as_bytes()) != DDL_HASH {
         return Err(fail("a_initialization_input"));
@@ -410,6 +416,17 @@ async fn initialize_with_hook(
     let lock = Arc::new(fresh_file(&root.join(LOCK))?);
     file_lock::try_lock(&lock)
         .map_err(|e| fail(file_lock::code(e)))?;
+    initialize_held(root, at, lock, hook).await
+}
+
+// Both callers already own this exact OS lock. The publication/DDL/verification
+// body is shared verbatim; repair never treats a partial database as fresh.
+async fn initialize_held(
+    root: &Path,
+    at: &str,
+    lock: Arc<File>,
+    mut hook: impl FnMut(&str) -> Result<(), MigrationError>,
+) -> Result<SyntheticProfile, MigrationError> {
     hook("after_lock")?;
     let entries = fs::read_dir(root)
         .map_err(io_fail)?

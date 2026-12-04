@@ -1,0 +1,13 @@
+{
+  "label": "apk-assembly",
+  "command": [
+    "python3",
+    "/workspace/a-android-init-repair-20261205/assemble_apk.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T21:17:59.588083+00:00",
+  "finished_at": "2026-12-04T21:18:45.822376+00:00",
+  "duration_seconds": 46.234,
+  "exit_code": 0,
+  "log": "/workspace/a-android-init-repair-20261205/logs/apk-assembly.log"
+}

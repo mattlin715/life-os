@@ -1,0 +1,74 @@
+[
+  "python3",
+  "/workspace/a-f1-native-baseline-20261129/docker.py",
+  "exec",
+  "--env",
+  "CARGO_INCREMENTAL=0",
+  "--env",
+  "CARGO_NET_OFFLINE=true",
+  "--env",
+  "AF1_EVIDENCE_DIR=/evidence/init-repair-20261205/green/fixtures",
+  "--workdir",
+  "/evidence/init-repair-20261205/source",
+  "--user",
+  "1000:1000",
+  "a-android-stage-20261202",
+  "bash",
+  "-c",
+  "set -eu\ncargo --version\ncargo test --config 'profile.test.package.life-os.debug=0' --config 'profile.test.package.life-os.strip=\"debuginfo\"' --locked --jobs 2 --manifest-path src-tauri/Cargo.toml --lib --no-run --message-format=json > /evidence/init-repair-20261205/green/build.jsonl\npython3 - <<'INNER'\nimport json,subprocess,pathlib,sys\nrows=[json.loads(x) for x in pathlib.Path('/evidence/init-repair-20261205/green/build.jsonl').read_text().splitlines() if x.startswith('{')]\nbins=[x['executable'] for x in rows if x.get('reason')=='compiler-artifact' and x.get('executable') and x['target']['name']=='life_os_lib']\nassert len(bins)==1,bins\nprofiles=[x['profile'] for x in rows if x.get('executable') in bins]\nassert all(x['debug_assertions'] and str(x['opt_level'])=='0' for x in profiles), profiles\nfilters=['schema_v5_migration::a_f1_host::tests::initialization_repair::', 'schema_v5_migration::a_f1_host::init_repair::tests::', 'schema_v5_migration::a_f1_host::file_lock::tests::', 'schema_v5_migration::a_f1_host::tests::p0_lock_only_failed_initialization_preserved_without_open_or_retry', 'schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability', 'schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite', 'schema_v5_migration::a_f1_host::tests::initialization_each_process_interruption_preserves_mixed_or_published_bytes_without_reinitialization', 'schema_v5_migration::a_f1_host::tests::application::p2_fixed_api_journey_exact_sources_revisions_and_followup']\nresults=[]\nfor i,f in enumerate(filters):\n argv=[bins[0],f,'--nocapture','--test-threads=1']\n if i>=3:argv.append('--exact')\n r=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);p=pathlib.Path('/evidence/init-repair-20261205/green')/('case-'+str(i)+'.log');p.write_bytes(r.stdout);print(r.stdout.decode(errors='replace'),flush=True)\n expected=[8,1,5,1,1,1,1,1][i]\n assert r.returncode==0 and ('test result: ok. '+str(expected)+' passed;') in r.stdout.decode(),(f,r.returncode)\n results.append({'filter':f,'argv':argv,'exit':r.returncode,'actual_passed':expected,'raw_log':p.name})\npathlib.Path('/evidence/init-repair-20261205/green/RESULTS.json').write_text(json.dumps(results,indent=2))\nINNER\n"
+]
+cargo 1.96.1 (356927216 2026-06-26)
+   Compiling life-os v0.3.0 (/evidence/init-repair-20261205/source/src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.00s
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+AssertionError: ('schema_v5_migration::a_f1_host::tests::initialization_repair::', 101)
+
+running 7 tests
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_busy_and_existing_evidence_preserved ... 
+thread 'schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_busy_and_existing_evidence_preserved' (577) panicked at src/a_f1_initialization_repair_tests.rs:83:5:
+assertion `left == right` failed
+  left: "a_init_repair_shape_preserved"
+ right: "storage_busy_preserved"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_evidence_publication_conflict_never_overwrites_or_opens_database ... 
+thread 'schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_evidence_publication_conflict_never_overwrites_or_opens_database' (578) panicked at src/a_f1_initialization_repair_tests.rs:177:59:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+FAILED
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_failure_is_not_retried_and_original_lock_stays_owned ... 
+thread 'schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_failure_is_not_retried_and_original_lock_stays_owned' (579) panicked at src/a_f1_initialization_repair_tests.rs:135:9:
+assertion `left == right` failed
+  left: "a_init_repair_shape_preserved"
+ right: "fixture_repair_stop"
+FAILED
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_identity_and_inventory_races_stop_before_database ... 
+thread 'schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_identity_and_inventory_races_stop_before_database' (580) panicked at src/a_f1_initialization_repair_tests.rs:118:32:
+called `Option::unwrap()` on a `None` value
+FAILED
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_real_process_interruption_blocks_retry_or_reopens_complete_profile ... 
+thread 'schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_real_process_interruption_blocks_retry_or_reopens_complete_profile' (581) panicked at src/a_f1_host_tests.rs:996:5:
+assertion `left == right` failed
+  left: None
+ right: Some(6)
+FAILED
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_unknown_contents_and_bad_shapes_zero_database_writes ... 6 unexpected-content + 6 shape cases: no DB writes, all bytes/identities preserved
+ok
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_valid_lock_only_reuses_inode_and_reopens ... 
+thread 'schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_valid_lock_only_reuses_inode_and_reopens' (587) panicked at src/a_f1_initialization_repair_tests.rs:15:57:
+authorized lock-only initialization must complete: MigrationError { code: "a_init_repair_shape_preserved", recovery_required: false }
+FAILED
+
+failures:
+
+failures:
+    schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_busy_and_existing_evidence_preserved
+    schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_evidence_publication_conflict_never_overwrites_or_opens_database
+    schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_failure_is_not_retried_and_original_lock_stays_owned
+    schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_identity_and_inventory_races_stop_before_database
+    schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_real_process_interruption_blocks_retry_or_reopens_complete_profile
+    schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_valid_lock_only_reuses_inode_and_reopens
+
+test result: FAILED. 1 passed; 6 failed; 0 ignored; 0 measured; 332 filtered out; finished in 0.08s
+
+

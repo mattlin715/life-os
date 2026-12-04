@@ -1,0 +1,13 @@
+{
+  "label": "native-green-repair-and-callers",
+  "command": [
+    "python3",
+    "/workspace/a-android-init-repair-20261205/run_green.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T19:07:39.912530+00:00",
+  "finished_at": "2026-12-04T19:08:02.358294+00:00",
+  "duration_seconds": 22.446,
+  "exit_code": 1,
+  "log": "/workspace/a-android-init-repair-20261205/logs/native-green-repair-and-callers.log"
+}

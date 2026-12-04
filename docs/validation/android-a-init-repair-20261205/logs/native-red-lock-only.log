@@ -1,0 +1,38 @@
+[
+  "python3",
+  "/workspace/a-f1-native-baseline-20261129/docker.py",
+  "exec",
+  "--env",
+  "CARGO_INCREMENTAL=0",
+  "--env",
+  "CARGO_NET_OFFLINE=true",
+  "--env",
+  "AF1_EVIDENCE_DIR=/evidence/init-repair-20261205/red/fixtures",
+  "--workdir",
+  "/evidence/init-repair-20261205/source",
+  "--user",
+  "1000:1000",
+  "a-android-stage-20261202",
+  "bash",
+  "-c",
+  "set -eu\ncargo --version\ncargo test --config 'profile.test.package.life-os.debug=0' --config 'profile.test.package.life-os.strip=\"debuginfo\"' --locked --jobs 2 --manifest-path src-tauri/Cargo.toml --lib --no-run --message-format=json > /evidence/init-repair-20261205/red/build.jsonl\npython3 - <<'INNER'\nimport json,subprocess,pathlib,sys\nrows=[json.loads(x) for x in pathlib.Path('/evidence/init-repair-20261205/red/build.jsonl').read_text().splitlines() if x.startswith('{')]\nbins=[x['executable'] for x in rows if x.get('reason')=='compiler-artifact' and x.get('executable') and x['target']['name']=='life_os_lib']\nassert len(bins)==1,bins\nprofiles=[x['profile'] for x in rows if x.get('executable') in bins]\nassert all(x['debug_assertions'] and str(x['opt_level'])=='0' for x in profiles), profiles\nfilters=['schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_valid_lock_only_reuses_inode_and_reopens']\nresults=[]\nfor i,f in enumerate(filters):\n argv=[bins[0],f,'--nocapture','--test-threads=1']\n argv.append('--exact')\n r=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);p=pathlib.Path('/evidence/init-repair-20261205/red')/('case-'+str(i)+'.log');p.write_bytes(r.stdout);print(r.stdout.decode(errors='replace'),flush=True)\n expected=1\n assert r.returncode==101 and 'a_initialization_lock_only_preserved' in r.stdout.decode(),(f,r.returncode)\n results.append({'filter':f,'argv':argv,'exit':r.returncode,'actual_passed':expected,'raw_log':p.name})\npathlib.Path('/evidence/init-repair-20261205/red/RESULTS.json').write_text(json.dumps(results,indent=2))\nINNER\n"
+]
+cargo 1.96.1 (356927216 2026-06-26)
+   Compiling life-os v0.3.0 (/evidence/init-repair-20261205/source/src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 27.65s
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_valid_lock_only_reuses_inode_and_reopens ... 
+thread 'schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_valid_lock_only_reuses_inode_and_reopens' (535) panicked at src/a_f1_initialization_repair_tests.rs:15:57:
+authorized lock-only initialization must complete: MigrationError { code: "a_initialization_lock_only_preserved", recovery_required: false }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_valid_lock_only_reuses_inode_and_reopens
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 331 filtered out; finished in 0.00s
+
+

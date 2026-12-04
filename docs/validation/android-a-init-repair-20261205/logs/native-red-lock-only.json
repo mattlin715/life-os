@@ -1,0 +1,13 @@
+{
+  "label": "native-red-lock-only",
+  "command": [
+    "python3",
+    "/workspace/a-android-init-repair-20261205/run_red.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T19:02:47.273727+00:00",
+  "finished_at": "2026-12-04T19:03:15.253130+00:00",
+  "duration_seconds": 27.979,
+  "exit_code": 0,
+  "log": "/workspace/a-android-init-repair-20261205/logs/native-red-lock-only.log"
+}

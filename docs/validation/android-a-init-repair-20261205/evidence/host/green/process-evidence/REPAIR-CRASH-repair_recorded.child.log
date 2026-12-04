@@ -1,0 +1,15 @@
+
+running 1 test
+
+thread 'schema_v5_migration::a_f1_host::tests::subprocess_fixture' (585) panicked at src/a_f1_host_tests.rs:1032:118:
+called `Result::unwrap()` on an `Err` value: MigrationError { code: "a_init_repair_shape_preserved", recovery_required: false }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test schema_v5_migration::a_f1_host::tests::subprocess_fixture ... FAILED
+
+failures:
+
+failures:
+    schema_v5_migration::a_f1_host::tests::subprocess_fixture
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 338 filtered out; finished in 0.00s
+

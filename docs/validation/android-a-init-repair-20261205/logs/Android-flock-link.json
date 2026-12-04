@@ -1,0 +1,13 @@
+{
+  "label": "Android-flock-link",
+  "command": [
+    "python3",
+    "/workspace/a-android-init-repair-20261205/check_flock.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T21:19:43.743014+00:00",
+  "finished_at": "2026-12-04T21:19:44.237735+00:00",
+  "duration_seconds": 0.495,
+  "exit_code": 0,
+  "log": "/workspace/a-android-init-repair-20261205/logs/Android-flock-link.log"
+}

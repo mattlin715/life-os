@@ -1,0 +1,13 @@
+{
+  "label": "JNI-exports",
+  "command": [
+    "python3",
+    "/workspace/a-android-init-repair-20261205/check_jni.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T21:19:43.638866+00:00",
+  "finished_at": "2026-12-04T21:19:43.698840+00:00",
+  "duration_seconds": 0.06,
+  "exit_code": 0,
+  "log": "/workspace/a-android-init-repair-20261205/logs/JNI-exports.log"
+}

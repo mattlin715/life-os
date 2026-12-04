@@ -60,7 +60,25 @@ failures have distinct bounded codes and all refuse storage admission. A root
 containing only `.v15-a.lock` reports `a_initialization_lock_only_preserved`;
 it remains an incomplete publication, with zero SQLite opens and no automatic
 deletion, initialization retry or migration. Repair of that state is not authorized
-by a lock compatibility change.
+by a lock compatibility change. The Founder separately authorized the narrow
+completion on 2026-12-05. VersionCode 7 implements it only for the native fixed A
+root containing one owned, ordinary, single-link, zero-length mode-0600 lock file
+inside its mode-0700 profile. The native base/root/lock identities are checked before
+and after acquiring the nonblocking OS lock and again before creating a database.
+No existing DB, receipt, journal, pending file or unknown entry is admissible.
+
+That completion reuses the original file and retains its lock while executing the
+unchanged initializer publication body. Before any DB write it creates and syncs
+`v15-a-init-repair-20261205.jsonl` in the native app directory, outside `v15-a`.
+The intent preserves original metadata, the exact empty lock bytes/hash and scope;
+the final entry records published or stopped. This is bounded operation evidence,
+not profile provenance or a second business database. Any pre-existing record,
+including unknown, empty or incomplete bytes, blocks another completion attempt.
+Failures and interrupted publications are not repaired or replayed. A complete
+publication still reopens through ordinary receipt/header/S3 admission; it does
+not repeat initialization. Linux process-interruption evidence does not establish
+Android or cross-platform power-loss durability. Other Unix platforms refuse this
+new completion path; no recovery capability is claimed for them.
 
 The original full S3 verification, Tx P, single Tx E, exact effect readback, F1–F3,
 CAS, receipt cap, and limited R1 remain in use. DDL and accepted v5 gates are unchanged.
@@ -83,7 +101,7 @@ compile-time assertion rejects Tauri's mobile dev-server proxy. A debug APK can
 still serve embedded offline assets; Cargo's debug profile does not imply that
 the Tauri `dev` configuration is appropriate for this candidate. Do not work
 around a page-load failure by enabling network access or a development server.
-The A config sets versionCode 6 / versionName 0.3.5 for an in-place update using
+The A config sets versionCode 7 / versionName 0.3.6 for an in-place update using
 the same application ID and signer. VersionCode 2 repaired offline asset loading;
 its first device run then exposed an unclassified storage-startup failure.
 VersionCode 3 displays only a bounded native error code and disables navigation
@@ -101,6 +119,9 @@ implements only the verified same-directory OS alias handling described above.
 The next device observation was `storage_busy_preserved`. VersionCode 6 replaces
 the Android-unsupported standard lock with the native lock above and distinguishes
 lock-only initialization preservation. Existing incomplete files remain preserved.
+The next device observation was `a_initialization_lock_only_preserved`. VersionCode
+7 adds only the separately authorized completion above; unknown or partial business
+data remain preserved and blocked. Device startup/P0 still requires observation.
 Actual Android admission and the user journey remain pending device observation;
 source or Linux-test success is not device acceptance. The complete v15 interface remains outside
 this minimal Android A synthetic journey.

@@ -6,6 +6,8 @@ use tempfile::TempDir;
 
 #[path = "a_f1_api_tests.rs"]
 mod application;
+#[path = "a_f1_initialization_repair_tests.rs"]
+mod initialization_repair;
 
 const AT: &str = "2026-11-30T00:00:00.000Z";
 const LATER: &str = "2026-11-30T00:00:01.000Z";
@@ -1025,6 +1027,10 @@ fn subprocess_fixture() {
         .build()
         .unwrap();
     runtime.block_on(async {
+        if let Some(stage)=mode.strip_prefix("repair_") {
+            let control=ControlledSyntheticRoot::fixture_native_context(&p.root);
+            init_repair::complete_with_hook(&control,AT,|point|{if point==stage{std::process::abort()}Ok(())}).await.unwrap();return
+        }
         if let Some(stage)=mode.strip_prefix("init_"){
             initialize_with_hook(&p.root,AT,|point|{if point==stage{std::process::abort()}Ok(())}).await.unwrap();return
         }

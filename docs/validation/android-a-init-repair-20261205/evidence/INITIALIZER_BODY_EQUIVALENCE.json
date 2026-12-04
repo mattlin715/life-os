@@ -1,0 +1,10 @@
+{
+  "prior_commit": "8a7c74c189f2f2591f8c6361f167f47bd7810d7e",
+  "path": "src-tauri/src/a_f1_host.rs",
+  "body_from": "hook(after_lock)",
+  "body_through": "initializer return; before Recovery enum",
+  "exact_bytes_equal": true,
+  "sha256": "05a4892e3b2314f11bf82976bce59cf6b8cc5140c33ad236a7c59fd008363b87",
+  "bytes": 3619,
+  "scope": "publication DDL, verification, emptiness checks, DB/receipt publication and durability calls unchanged; new wrapper only qualifies existing lock"
+}

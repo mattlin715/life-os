@@ -1,0 +1,15 @@
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_valid_lock_only_reuses_inode_and_reopens ... 
+thread 'schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_valid_lock_only_reuses_inode_and_reopens' (535) panicked at src/a_f1_initialization_repair_tests.rs:15:57:
+authorized lock-only initialization must complete: MigrationError { code: "a_initialization_lock_only_preserved", recovery_required: false }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_valid_lock_only_reuses_inode_and_reopens
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 331 filtered out; finished in 0.00s
+
