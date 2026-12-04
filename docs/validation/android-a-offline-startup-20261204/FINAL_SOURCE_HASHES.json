@@ -1,0 +1,8 @@
+{
+  "src-tauri/Cargo.toml": "bf1b68332a0ae9cb93c63245c2ac6b1914b8ef764e50c06cea7cba00aa532ff9",
+  "src-tauri/src/lib.rs": "a54f2b04a39d425b284b7b36d6ad7da809a500aa3c3d8fd36cbcc1981e25e3e7",
+  "src-tauri/tauri.android-a.conf.json": "5abb3c20bf32c54cb1c1c683a8e23c5be8e2f28da3f1ff6cb7a50d4988e8bb32",
+  "scripts/prepare-android-a-gradle.py": "37fc2edb516334529fb82e00ce06419bd3cdae7ff58ebfa68f8f22260aee0449",
+  "docs/dev/30_Android_A_Synthetic_Candidate.md": "d148ecb5dd97a3a3add55189e604828467cf176d865702a8e78a3eeb57c686ed",
+  "tests/android-a/test_packaging.py": "ea208c52110f801718ad17029b9f8744a981182c4ef037980052980858bc70a8"
+}

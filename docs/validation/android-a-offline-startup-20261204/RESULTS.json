@@ -1,0 +1,197 @@
+{
+  "base": "783edbe009944ff079a944ac4be8b52456629b4c",
+  "apk_sha256": "4f012690f84a705a1223ef30246aa47baf03bb1693300c39de4bcc0381d5c406",
+  "apk_size_bytes": 61228348,
+  "same_application_id": "com.lifeos.review.v15.a",
+  "same_signer_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+  "version_code": 2,
+  "version_name": "0.3.1",
+  "commands": [
+    {
+      "label": "red-offline-native-guard",
+      "exit": 1,
+      "command": [
+        "python3",
+        "/workspace/a-android-offline-20261204/build_arm64.py"
+      ],
+      "raw_log": "logs/red-offline-native-guard.log"
+    },
+    {
+      "label": "red-offline-native-guard-corrected",
+      "exit": 101,
+      "command": [
+        "python3",
+        "/workspace/a-android-offline-20261204/build_arm64.py"
+      ],
+      "raw_log": "logs/red-offline-native-guard-corrected.log"
+    },
+    {
+      "label": "green-offline-native",
+      "exit": 0,
+      "command": [
+        "python3",
+        "/workspace/a-android-offline-20261204/build_arm64.py"
+      ],
+      "raw_log": "logs/green-offline-native.log"
+    },
+    {
+      "label": "packaging-regression",
+      "exit": 1,
+      "command": [
+        "python3",
+        "tests/android-a/test_packaging.py"
+      ],
+      "raw_log": "logs/packaging-regression.log"
+    },
+    {
+      "label": "packaging-regression-corrected-fixture",
+      "exit": 1,
+      "command": [
+        "python3",
+        "tests/android-a/test_packaging.py"
+      ],
+      "raw_log": "logs/packaging-regression-corrected-fixture.log"
+    },
+    {
+      "label": "native-debug-info-staging",
+      "exit": 0,
+      "command": [
+        "python3",
+        "/workspace/a-android-offline-20261204/stage_native.py"
+      ],
+      "raw_log": "logs/native-debug-info-staging.log"
+    },
+    {
+      "label": "packaging-regression-complete-fixture",
+      "exit": 0,
+      "command": [
+        "python3",
+        "tests/android-a/test_packaging.py"
+      ],
+      "raw_log": "logs/packaging-regression-complete-fixture.log"
+    },
+    {
+      "label": "offline-apk-assembly",
+      "exit": 0,
+      "command": [
+        "python3",
+        "/workspace/a-android-offline-20261204/assemble_apk.py"
+      ],
+      "raw_log": "logs/offline-apk-assembly.log"
+    },
+    {
+      "label": "reject-wrong-asset-binding",
+      "exit": 1,
+      "command": [
+        "python3",
+        "/workspace/a-android-offline-20261204/check_asset_sources.py"
+      ],
+      "raw_log": "logs/reject-wrong-asset-binding.log"
+    },
+    {
+      "label": "green-offline-native-exact-assets",
+      "exit": 0,
+      "command": [
+        "python3",
+        "/workspace/a-android-offline-20261204/build_arm64.py"
+      ],
+      "raw_log": "logs/green-offline-native-exact-assets.log"
+    },
+    {
+      "label": "exact-assets-native-staging",
+      "exit": 0,
+      "command": [
+        "python3",
+        "/workspace/a-android-offline-20261204/stage_native.py"
+      ],
+      "raw_log": "logs/exact-assets-native-staging.log"
+    },
+    {
+      "label": "compiled-offline-asset-byte-binding",
+      "exit": 0,
+      "command": [
+        "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+        "/workspace/a-android-offline-20261204/verify_embedded_assets.mjs"
+      ],
+      "raw_log": "logs/compiled-offline-asset-byte-binding.log"
+    },
+    {
+      "label": "reviewed-frontend-asset-binding",
+      "exit": 0,
+      "command": [
+        "python3",
+        "/workspace/a-android-offline-20261204/check_asset_sources.py"
+      ],
+      "raw_log": "logs/reviewed-frontend-asset-binding.log"
+    },
+    {
+      "label": "exact-assets-apk-assembly",
+      "exit": 0,
+      "command": [
+        "python3",
+        "/workspace/a-android-offline-20261204/assemble_apk.py"
+      ],
+      "raw_log": "logs/exact-assets-apk-assembly.log"
+    },
+    {
+      "label": "apk-inspection",
+      "exit": 0,
+      "command": [
+        "python3",
+        "/workspace/a-android-offline-20261204/inspect_apk.py"
+      ],
+      "raw_log": "logs/apk-inspection.log"
+    },
+    {
+      "label": "final-source-preservation-and-delivery",
+      "exit": 0,
+      "command": [
+        "python3",
+        "/workspace/a-android-offline-20261204/verify_and_collect.py"
+      ],
+      "raw_log": "logs/final-source-preservation-and-delivery.log"
+    },
+    {
+      "label": "git-staged-diff-check-with-raw-evidence",
+      "exit": 2,
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "raw_log": "logs/git-staged-diff-check-with-raw-evidence.log"
+    },
+    {
+      "label": "git-source-diff-check",
+      "exit": 0,
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        "docs/dev/30_Android_A_Synthetic_Candidate.md",
+        "scripts/prepare-android-a-gradle.py",
+        "src-tauri/Cargo.toml",
+        "src-tauri/src/lib.rs",
+        "src-tauri/tauri.android-a.conf.json",
+        "tests/android-a/test_packaging.py"
+      ],
+      "raw_log": "logs/git-source-diff-check.log"
+    }
+  ],
+  "device_result": "awaiting Founder manual update/launch; original first launch failed; new P0 not_run",
+  "workflow": "implementation/23 unchanged; publication branch retains baseline R3 control files",
+  "not_run": [
+    "new device install/launch/P0/journey",
+    "Windows canonical",
+    "legacy unknown-journal recovery"
+  ],
+  "no_rerun": [
+    "v5 baseline",
+    "governance baseline",
+    "closed A host suites",
+    "frontend suites (renderer source unchanged)"
+  ]
+}

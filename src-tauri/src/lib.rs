@@ -56,6 +56,12 @@ compile_error!("The Android pilot must be built without debug assertions.");
 compile_error!("The isolated Android A feature cannot be combined with Pilot, desktop or Founder activation.");
 
 #[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
+const _: () = assert!(
+    !tauri::is_dev(),
+    "The offline Android A APK must use Tauri custom-protocol, not the mobile dev-server proxy."
+);
+
+#[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()

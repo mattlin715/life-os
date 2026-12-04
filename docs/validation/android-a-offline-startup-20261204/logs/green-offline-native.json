@@ -1,0 +1,13 @@
+{
+  "label": "green-offline-native",
+  "command": [
+    "python3",
+    "/workspace/a-android-offline-20261204/build_arm64.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T14:43:45.586966+00:00",
+  "finished_at": "2026-12-04T14:44:09.759548+00:00",
+  "duration_seconds": 24.173,
+  "exit_code": 0,
+  "log": "/workspace/a-android-offline-20261204/logs/green-offline-native.log"
+}

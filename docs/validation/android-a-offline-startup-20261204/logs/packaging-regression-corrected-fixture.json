@@ -1,0 +1,13 @@
+{
+  "label": "packaging-regression-corrected-fixture",
+  "command": [
+    "python3",
+    "tests/android-a/test_packaging.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T14:44:53.676930+00:00",
+  "finished_at": "2026-12-04T14:44:53.822056+00:00",
+  "duration_seconds": 0.145,
+  "exit_code": 1,
+  "log": "/workspace/a-android-offline-20261204/logs/packaging-regression-corrected-fixture.log"
+}

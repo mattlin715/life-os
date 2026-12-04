@@ -1,0 +1,15 @@
+{
+  "label": "git-staged-diff-check-with-raw-evidence",
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T14:52:56.818895+00:00",
+  "finished_at": "2026-12-04T14:52:56.846539+00:00",
+  "duration_seconds": 0.028,
+  "exit_code": 2,
+  "log": "/workspace/a-android-offline-20261204/logs/git-staged-diff-check-with-raw-evidence.log"
+}

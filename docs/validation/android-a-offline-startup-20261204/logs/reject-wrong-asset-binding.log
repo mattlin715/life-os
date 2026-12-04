@@ -1,0 +1,27 @@
+{
+  "expected_reviewed_web_candidate": "783edbe009944ff079a944ac4be8b52456629b4c",
+  "files": 5,
+  "mismatches": [
+    {
+      "path": "index.html",
+      "expected": "013e6f1d9ed0a179579d43bb0088f2138f1a1b1b817f0e395b6218486b27dfaa",
+      "actual": "32012463a603ce94795c76107441be6984a14502bbe03193068bce2ed464b0cb"
+    },
+    {
+      "path": "assets/index-Cw3T7YzT.js",
+      "expected": "21e4143030cba0e0b373b0147753e2f783d24b1d7c69e9e7a2c705e52bac80a2",
+      "actual": null
+    },
+    {
+      "path": "assets/AndroidAApp-BH7zpi0v.css",
+      "expected": "e9562caa9b16a447d4f509202b7ddc5b8c4bcfa2609c9334c481b12a4c91abf0",
+      "actual": null
+    },
+    {
+      "path": "assets/AndroidAApp-DBToRFRo.js",
+      "expected": "2c97619118c6a79ec7972fada8de9b1a2c67903d3263ff4ea470be8709f6d2d4",
+      "actual": null
+    }
+  ],
+  "status": "failed"
+}

@@ -1,0 +1,122 @@
+diff --git a/docs/dev/30_Android_A_Synthetic_Candidate.md b/docs/dev/30_Android_A_Synthetic_Candidate.md
+index f2a444c..3df4a01 100644
+--- a/docs/dev/30_Android_A_Synthetic_Candidate.md
++++ b/docs/dev/30_Android_A_Synthetic_Candidate.md
+@@ -61,6 +61,14 @@ repeated automatically. RAM drafts, handle and cursor tokens disappear on restar
+ 
+ ## Build inputs and isolated packaging
+ 
++The A feature enables `tauri/custom-protocol` unconditionally. An Android-only
++compile-time assertion rejects Tauri's mobile dev-server proxy. A debug APK can
++still serve embedded offline assets; Cargo's debug profile does not imply that
++the Tauri `dev` configuration is appropriate for this candidate. Do not work
++around a page-load failure by enabling network access or a development server.
++The A config sets versionCode 2 / versionName 0.3.1 for an in-place update of
++the original versionCode 1 candidate using the same application ID and signer.
++
+ Use Rust/Cargo 1.96.1 with `aarch64-linux-android`, Node 24.18.0, pnpm 11.10.0,
+ full JDK 21, SDK 36, build-tools 36.0.0, NDK 30.0.16248370, Gradle 8.14.3,
+ AGP 8.11.0 and Kotlin Android plugin 1.9.25. The wrapper's embedded Kotlin version
+@@ -90,8 +98,15 @@ cargo build --locked --jobs 2 --manifest-path src-tauri/Cargo.toml \
+   --features android-v15-understanding-a --lib
+ ```
+ 
+-Only after success, copy that exact hash-verified `.so` into the isolated project's
+-`app/src/main/jniLibs/arm64-v8a/`. The Rust build generates Tauri's Gradle glue.
++Only after success, preserve the unstripped library and its hash, then copy it into
++the isolated project's `app/src/main/jniLibs/arm64-v8a/`. To deliver a direct APK
++within the connected Drive tool's 100 MiB limit, the pinned NDK's `llvm-strip
++--strip-debug` may remove only debug information from that staging copy before
++Gradle packaging. Record both hashes, verify all ELF allocated sections and
++dynamic symbols remain identical, and compare the APK's library to the exact
++staged bytes. Do not strip or overwrite the preserved failed APK or the original
++unstripped library. This is APK packaging, not an outer ZIP or a change of signer.
++The Rust build generates Tauri's Gradle glue.
+ Ordinary `./gradlew :app:assembleDebug --no-daemon --max-workers=2` then packages it;
+ removing the unused scaffold Rust Gradle plugin does not replace the mandatory
+ Rust build. Inspect actual package/JNI identity, native-library hashes, permissions,
+@@ -99,6 +114,14 @@ backup rules, embedded A assets, signing certificate and ARM64 alignment. Preser
+ all actual failures. If pinned native/Gradle dependencies are incompatible, stop
+ packaging rather than upgrading the foundation or weakening checks.
+ 
++For standalone Gradle, `app/tauri.properties` must contain the A config's exact
++versionCode and versionName; `prepare-android-a-gradle.py` writes these values
++for a fresh scaffold. Existing isolated prepared projects may update only that
++generated file from the same config. Verify actual APK versions and the exact
++signer certificate against the previous APK before offering an update. Never
++resolve an update conflict by uninstalling, clearing data, downgrading or using
++a different signing key without separate authorization.
++
+ A local debug/review signing key is never source or delivery evidence. An APK may
+ remain local until a concrete upload destination is authorized. Device validation
+ requires a specifically available authorized ARM64 device, installation/control,
+diff --git a/scripts/prepare-android-a-gradle.py b/scripts/prepare-android-a-gradle.py
+index 597401d..bdcc9cf 100644
+--- a/scripts/prepare-android-a-gradle.py
++++ b/scripts/prepare-android-a-gradle.py
+@@ -49,6 +49,13 @@ text = text.replace('    defaultConfig {', '    defaultConfig {\n        ndk { a
+ text = text.replace('manifestPlaceholders["usesCleartextTraffic"] = "true"',
+                     'manifestPlaceholders["usesCleartextTraffic"] = "false"')
+ build.write_text(text)
++# Standalone Gradle packaging must use the same version as the A config rather
++# than the generated scaffold's fallback versionCode=1 / versionName=1.0.
++config = json.loads((ROOT / 'src-tauri/tauri.android-a.conf.json').read_text())
++(project / 'app/tauri.properties').write_text(
++    f'tauri.android.versionCode={config["bundle"]["android"]["versionCode"]}\n'
++    f'tauri.android.versionName={config["version"]}\n'
++)
+ # Rust is a mandatory explicit build with hash-verified .so copy, not skipped.
+ if (project / 'buildSrc').exists():
+     shutil.rmtree(project / 'buildSrc')
+diff --git a/src-tauri/Cargo.toml b/src-tauri/Cargo.toml
+index 6023dad..fba20e3 100644
+--- a/src-tauri/Cargo.toml
++++ b/src-tauri/Cargo.toml
+@@ -15,7 +15,7 @@ desktop-schema-v5 = []
+ founder-schema-v5 = []
+ android-pilot = []
+ android-pilot-online = ["android-pilot", "dep:reqwest"]
+-android-v15-understanding-a = []
++android-v15-understanding-a = ["tauri/custom-protocol"]
+ 
+ [build-dependencies]
+ tauri-build = { version = "2", features = [] }
+diff --git a/src-tauri/src/lib.rs b/src-tauri/src/lib.rs
+index a152247..11c5236 100644
+--- a/src-tauri/src/lib.rs
++++ b/src-tauri/src/lib.rs
+@@ -55,6 +55,12 @@ compile_error!("The Android pilot must be built without debug assertions.");
+ #[cfg(all(feature = "android-v15-understanding-a", any(feature = "android-pilot", feature = "android-pilot-online", feature = "desktop-schema-v5", feature = "founder-schema-v5")))]
+ compile_error!("The isolated Android A feature cannot be combined with Pilot, desktop or Founder activation.");
+ 
++#[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
++const _: () = assert!(
++    !tauri::is_dev(),
++    "The offline Android A APK must use Tauri custom-protocol, not the mobile dev-server proxy."
++);
++
+ #[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
+ #[cfg_attr(mobile, tauri::mobile_entry_point)]
+ pub fn run() {
+diff --git a/src-tauri/tauri.android-a.conf.json b/src-tauri/tauri.android-a.conf.json
+index 7e1611e..7341b09 100644
+--- a/src-tauri/tauri.android-a.conf.json
++++ b/src-tauri/tauri.android-a.conf.json
+@@ -1,6 +1,7 @@
+ {
+   "$schema": "https://schema.tauri.app/config/2",
+   "productName": "Life OS Android A Synthetic Review",
++  "version": "0.3.1",
+   "identifier": "com.lifeos.review.v15.a",
+   "build": {
+     "devUrl": null,
+@@ -21,6 +22,9 @@
+     ]
+   },
+   "bundle": {
++    "android": {
++      "versionCode": 2
++    },
+     "icon": [
+       "icons/icon.png"
+     ]

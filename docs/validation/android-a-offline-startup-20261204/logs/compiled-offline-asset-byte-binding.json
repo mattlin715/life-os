@@ -1,0 +1,13 @@
+{
+  "label": "compiled-offline-asset-byte-binding",
+  "command": [
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-android-offline-20261204/verify_embedded_assets.mjs"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T14:47:16.022256+00:00",
+  "finished_at": "2026-12-04T14:47:16.392608+00:00",
+  "duration_seconds": 0.37,
+  "exit_code": 0,
+  "log": "/workspace/a-android-offline-20261204/logs/compiled-offline-asset-byte-binding.log"
+}

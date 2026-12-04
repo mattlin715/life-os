@@ -1,0 +1,6 @@
+Founder manual report on Zenfone 10; no ADB/device raw log captured.
+Exact reported text:
+Failed to request http://tauri.localhost/: error sending request for url (http://tauri.localhost/)
+打開應用出現這行
+
+Result: startup failed; device P0 not passed; no claim about database state.

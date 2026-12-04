@@ -1,0 +1,13 @@
+{
+  "label": "exact-assets-apk-assembly",
+  "command": [
+    "python3",
+    "/workspace/a-android-offline-20261204/assemble_apk.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T14:47:14.600542+00:00",
+  "finished_at": "2026-12-04T14:47:29.551758+00:00",
+  "duration_seconds": 14.951,
+  "exit_code": 0,
+  "log": "/workspace/a-android-offline-20261204/logs/exact-assets-apk-assembly.log"
+}

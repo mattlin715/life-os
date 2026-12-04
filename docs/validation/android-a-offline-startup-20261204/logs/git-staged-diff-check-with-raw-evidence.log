@@ -1,0 +1,16 @@
+docs/validation/android-a-offline-startup-20261204/SOURCE_DIFF.patch:6: trailing whitespace.
++ 
+docs/validation/android-a-offline-startup-20261204/SOURCE_DIFF.patch:8: trailing whitespace.
++ 
+docs/validation/android-a-offline-startup-20261204/SOURCE_DIFF.patch:23: trailing whitespace.
++ 
+docs/validation/android-a-offline-startup-20261204/SOURCE_DIFF.patch:41: trailing whitespace.
++ 
+docs/validation/android-a-offline-startup-20261204/SOURCE_DIFF.patch:81: trailing whitespace.
++ 
+docs/validation/android-a-offline-startup-20261204/SOURCE_DIFF.patch:91: trailing whitespace.
++ 
+docs/validation/android-a-offline-startup-20261204/logs/exact-assets-apk-assembly.log:19: trailing whitespace.
++Daemon will be stopped at the end of the build 
+docs/validation/android-a-offline-startup-20261204/logs/offline-apk-assembly.log:19: trailing whitespace.
++Daemon will be stopped at the end of the build 

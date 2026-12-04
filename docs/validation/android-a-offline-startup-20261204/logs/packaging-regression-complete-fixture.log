@@ -1,0 +1,7 @@
+test_preparation_preserves_original_and_binds_update_version (__main__.AndroidAPackaging.test_preparation_preserves_original_and_binds_update_version) ... ok
+test_reentry_refuses_to_replace_preserved_scaffold (__main__.AndroidAPackaging.test_reentry_refuses_to_replace_preserved_scaffold) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.095s
+
+OK

@@ -1,0 +1,45 @@
+test_preparation_preserves_original_and_binds_update_version (__main__.AndroidAPackaging.test_preparation_preserves_original_and_binds_update_version) ... FAIL
+test_reentry_refuses_to_replace_preserved_scaffold (__main__.AndroidAPackaging.test_reentry_refuses_to_replace_preserved_scaffold) ... FAIL
+
+======================================================================
+FAIL: test_preparation_preserves_original_and_binds_update_version (__main__.AndroidAPackaging.test_preparation_preserves_original_and_binds_update_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/a-android-publish-20261202/tests/android-a/test_packaging.py", line 36, in test_preparation_preserves_original_and_binds_update_version
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/workspace/a-android-publish-20261202/scripts/prepare-android-a-gradle.py", line 68, in <module>
+    props.write_text(props.read_text() + '\nandroid.builder.sdkDownload=false\n')
+                     ^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/android-a-packaging-eveb_rts/project/gradle.properties'
+
+
+======================================================================
+FAIL: test_reentry_refuses_to_replace_preserved_scaffold (__main__.AndroidAPackaging.test_reentry_refuses_to_replace_preserved_scaffold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/a-android-publish-20261202/tests/android-a/test_packaging.py", line 51, in test_reentry_refuses_to_replace_preserved_scaffold
+    self.assertEqual(first.returncode, 0, first.stdout + first.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/workspace/a-android-publish-20261202/scripts/prepare-android-a-gradle.py", line 68, in <module>
+    props.write_text(props.read_text() + '\nandroid.builder.sdkDownload=false\n')
+                     ^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/android-a-packaging-j4wwel2h/project/gradle.properties'
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.073s
+
+FAILED (failures=2)

@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip",
+    "--strip-debug",
+    "/workspace/a-android-offline-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so"
+  ],
+  "purpose": "remove only nonruntime debug information from new staging copy; retain original symbol library"
+}
+{
+  "command": [
+    "/workspace/a-android-stage-20261202/tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip",
+    "--strip-debug",
+    "/workspace/a-android-offline-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so"
+  ],
+  "exit": 0,
+  "unstripped_path": "/workspace/a-android-offline-20261204/native-symbols/liblife_os_lib.so",
+  "unstripped_bytes": 155746632,
+  "unstripped_sha256": "0eb7d6904a9f32be4aba0122cfdca53996d0bdb1831e7e954f809037d562e76d",
+  "staged_path": "/workspace/a-android-offline-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+  "staged_bytes": 27025856,
+  "staged_sha256": "9ce9c6ae12b2e0e45858520fedbcb7de2ef9c4654a82d826af02a2bb12f98a37",
+  "all_allocated_sections_identical": true,
+  "dynamic_symbols_and_strings_identical": true,
+  "version_properties": "tauri.android.versionCode=2\ntauri.android.versionName=0.3.1\n"
+}

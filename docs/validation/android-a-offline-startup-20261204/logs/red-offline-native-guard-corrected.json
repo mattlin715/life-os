@@ -1,0 +1,13 @@
+{
+  "label": "red-offline-native-guard-corrected",
+  "command": [
+    "python3",
+    "/workspace/a-android-offline-20261204/build_arm64.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T14:42:28.270208+00:00",
+  "finished_at": "2026-12-04T14:42:41.870971+00:00",
+  "duration_seconds": 13.601,
+  "exit_code": 101,
+  "log": "/workspace/a-android-offline-20261204/logs/red-offline-native-guard-corrected.log"
+}

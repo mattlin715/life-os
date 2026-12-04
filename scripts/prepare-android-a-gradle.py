@@ -49,6 +49,13 @@ text = text.replace('    defaultConfig {', '    defaultConfig {\n        ndk { a
 text = text.replace('manifestPlaceholders["usesCleartextTraffic"] = "true"',
                     'manifestPlaceholders["usesCleartextTraffic"] = "false"')
 build.write_text(text)
+# Standalone Gradle packaging must use the same version as the A config rather
+# than the generated scaffold's fallback versionCode=1 / versionName=1.0.
+config = json.loads((ROOT / 'src-tauri/tauri.android-a.conf.json').read_text())
+(project / 'app/tauri.properties').write_text(
+    f'tauri.android.versionCode={config["bundle"]["android"]["versionCode"]}\n'
+    f'tauri.android.versionName={config["version"]}\n'
+)
 # Rust is a mandatory explicit build with hash-verified .so copy, not skipped.
 if (project / 'buildSrc').exists():
     shutil.rmtree(project / 'buildSrc')

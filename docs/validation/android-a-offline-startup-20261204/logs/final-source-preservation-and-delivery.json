@@ -1,0 +1,13 @@
+{
+  "label": "final-source-preservation-and-delivery",
+  "command": [
+    "python3",
+    "/workspace/a-android-offline-20261204/verify_and_collect.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T14:50:05.944869+00:00",
+  "finished_at": "2026-12-04T14:50:06.756194+00:00",
+  "duration_seconds": 0.811,
+  "exit_code": 0,
+  "log": "/workspace/a-android-offline-20261204/logs/final-source-preservation-and-delivery.log"
+}

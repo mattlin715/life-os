@@ -1,0 +1,27 @@
+[
+  {
+    "original_compiler_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-93fea2f76b9a564e/out/tauri-codegen-assets/e55e8e4a990fc56eebcf038c23b98ca4f9bfbba93887b2b98c162996381da8bd.js",
+    "evidence_file": "compiled-asset-cache/49b2614130eaf6fe3c21404aa1e22ab9c02a7130f94f78a743ebae2adbafff24.js",
+    "sha256": "49b2614130eaf6fe3c21404aa1e22ab9c02a7130f94f78a743ebae2adbafff24"
+  },
+  {
+    "original_compiler_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-93fea2f76b9a564e/out/tauri-codegen-assets/02d66ffb3ec242367a5c21b1eda871eaeadbce32b6339f06a5413cab871ff661.css",
+    "evidence_file": "compiled-asset-cache/e76a3aa78bcba55c4f803c28adf702214a975d2d13d4d0a2cc3bf8f4d4cad265.css",
+    "sha256": "e76a3aa78bcba55c4f803c28adf702214a975d2d13d4d0a2cc3bf8f4d4cad265"
+  },
+  {
+    "original_compiler_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-93fea2f76b9a564e/out/tauri-codegen-assets/b2750346e5d5c623d93c2798d8ffa289e877e9d739033f3e2988017f6ba61a13.js",
+    "evidence_file": "compiled-asset-cache/35220954dbdfab155416cec356c90f1c82f9b51df7586a843ccc67b9568e6493.js",
+    "sha256": "35220954dbdfab155416cec356c90f1c82f9b51df7586a843ccc67b9568e6493"
+  },
+  {
+    "original_compiler_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-93fea2f76b9a564e/out/tauri-codegen-assets/cab1b10e4bc7fdba65f105670a082bf95761cc321d14232ab7216e9fdb8fcc55.css",
+    "evidence_file": "compiled-asset-cache/9aeee43b01fa1f22c78effd2c57040720491d9f789fe940b5036ceef0ace66e0.css",
+    "sha256": "9aeee43b01fa1f22c78effd2c57040720491d9f789fe940b5036ceef0ace66e0"
+  },
+  {
+    "original_compiler_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-93fea2f76b9a564e/out/tauri-codegen-assets/4ffbb796d042c7e3ae8300eda434661ed6fe746c22935ef1ce8aa65f500a390f.html",
+    "evidence_file": "compiled-asset-cache/fede5b948c592022a42cfa34b720d14a418f0bb4ee634db8f6b1cad64f49a233.html",
+    "sha256": "fede5b948c592022a42cfa34b720d14a418f0bb4ee634db8f6b1cad64f49a233"
+  }
+]

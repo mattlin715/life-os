@@ -1,0 +1,8 @@
+{
+  "status": "rejected_before_delivery",
+  "reason": "build wrapper reused original stage dist rather than reviewed F1 dist; exact asset hashes rejected the artifact",
+  "apk_path": "/workspace/a-android-offline-20261204/rejected-artifacts/wrong-frontend-assets.apk",
+  "apk_sha256": "96cafb469922e5e0899e51edf817311575df697bc519a435dc811f58e04efbb9",
+  "device_or_drive_delivery": false,
+  "initial_interactive_assertion": "exit 1, Traceback <stdin> line 16 AssertionError; full interactive output remains in chat, later logged checker records the precise mismatch"
+}

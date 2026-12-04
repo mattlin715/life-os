@@ -15,7 +15,7 @@ desktop-schema-v5 = []
 founder-schema-v5 = []
 android-pilot = []
 android-pilot-online = ["android-pilot", "dep:reqwest"]
-android-v15-understanding-a = []
+android-v15-understanding-a = ["tauri/custom-protocol"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

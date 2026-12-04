@@ -61,6 +61,14 @@ repeated automatically. RAM drafts, handle and cursor tokens disappear on restar
 
 ## Build inputs and isolated packaging
 
+The A feature enables `tauri/custom-protocol` unconditionally. An Android-only
+compile-time assertion rejects Tauri's mobile dev-server proxy. A debug APK can
+still serve embedded offline assets; Cargo's debug profile does not imply that
+the Tauri `dev` configuration is appropriate for this candidate. Do not work
+around a page-load failure by enabling network access or a development server.
+The A config sets versionCode 2 / versionName 0.3.1 for an in-place update of
+the original versionCode 1 candidate using the same application ID and signer.
+
 Use Rust/Cargo 1.96.1 with `aarch64-linux-android`, Node 24.18.0, pnpm 11.10.0,
 full JDK 21, SDK 36, build-tools 36.0.0, NDK 30.0.16248370, Gradle 8.14.3,
 AGP 8.11.0 and Kotlin Android plugin 1.9.25. The wrapper's embedded Kotlin version
@@ -90,14 +98,29 @@ cargo build --locked --jobs 2 --manifest-path src-tauri/Cargo.toml \
   --features android-v15-understanding-a --lib
 ```
 
-Only after success, copy that exact hash-verified `.so` into the isolated project's
-`app/src/main/jniLibs/arm64-v8a/`. The Rust build generates Tauri's Gradle glue.
+Only after success, preserve the unstripped library and its hash, then copy it into
+the isolated project's `app/src/main/jniLibs/arm64-v8a/`. To deliver a direct APK
+within the connected Drive tool's 100 MiB limit, the pinned NDK's `llvm-strip
+--strip-debug` may remove only debug information from that staging copy before
+Gradle packaging. Record both hashes, verify all ELF allocated sections and
+dynamic symbols remain identical, and compare the APK's library to the exact
+staged bytes. Do not strip or overwrite the preserved failed APK or the original
+unstripped library. This is APK packaging, not an outer ZIP or a change of signer.
+The Rust build generates Tauri's Gradle glue.
 Ordinary `./gradlew :app:assembleDebug --no-daemon --max-workers=2` then packages it;
 removing the unused scaffold Rust Gradle plugin does not replace the mandatory
 Rust build. Inspect actual package/JNI identity, native-library hashes, permissions,
 backup rules, embedded A assets, signing certificate and ARM64 alignment. Preserve
 all actual failures. If pinned native/Gradle dependencies are incompatible, stop
 packaging rather than upgrading the foundation or weakening checks.
+
+For standalone Gradle, `app/tauri.properties` must contain the A config's exact
+versionCode and versionName; `prepare-android-a-gradle.py` writes these values
+for a fresh scaffold. Existing isolated prepared projects may update only that
+generated file from the same config. Verify actual APK versions and the exact
+signer certificate against the previous APK before offering an update. Never
+resolve an update conflict by uninstalling, clearing data, downgrading or using
+a different signing key without separate authorization.
 
 A local debug/review signing key is never source or delivery evidence. An APK may
 remain local until a concrete upload destination is authorized. Device validation

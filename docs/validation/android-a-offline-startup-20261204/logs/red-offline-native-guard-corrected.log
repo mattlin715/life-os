@@ -1,0 +1,51 @@
+{
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/rust-1.96.1/bin/cargo",
+    "build",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "src-tauri/Cargo.toml",
+    "--target",
+    "aarch64-linux-android",
+    "--no-default-features",
+    "--features",
+    "android-v15-understanding-a",
+    "--lib"
+  ],
+  "cwd": "/workspace/a-android-offline-20261204/apk-source",
+  "explicit_env": {
+    "PATH": "/workspace/a-android-stage-20261202/tools/rust-1.96.1/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "CARGO_HOME": "/workspace/a-f1-native-baseline-20261129/cargo-home",
+    "CARGO_TARGET_DIR": "/workspace/a-android-stage-20261202/android-target",
+    "RUSTC": "/workspace/a-android-stage-20261202/tools/rust-1.96.1/bin/rustc",
+    "RUSTDOC": "/workspace/a-android-stage-20261202/tools/rust-1.96.1/bin/rustdoc",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER": "/workspace/a-android-stage-20261202/tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang",
+    "CC_aarch64_linux_android": "/workspace/a-android-stage-20261202/tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang",
+    "AR_aarch64_linux_android": "/workspace/a-android-stage-20261202/tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar",
+    "TAURI_CONFIG": "{\n  \"$schema\": \"https://schema.tauri.app/config/2\",\n  \"productName\": \"Life OS Android A Synthetic Review\",\n  \"identifier\": \"com.lifeos.review.v15.a\",\n  \"build\": {\n    \"devUrl\": null,\n    \"frontendDist\": \"../dist\",\n    \"beforeBuildCommand\": \"pnpm run build:android:a:web\"\n  },\n  \"app\": {\n    \"security\": {\n      \"capabilities\": [\n        \"v15-understanding-a\"\n      ]\n    },\n    \"windows\": [\n      {\n        \"label\": \"main\",\n        \"title\": \"Life OS\"\n      }\n    ]\n  },\n  \"bundle\": {\n    \"icon\": [\n      \"icons/icon.png\"\n    ]\n  }\n}\n",
+    "TAURI_ANDROID_PROJECT_PATH": "/workspace/a-android-offline-20261204/apk-source/src-tauri/gen/android",
+    "WRY_ANDROID_PACKAGE": "com.lifeos.review.v15.a",
+    "WRY_ANDROID_LIBRARY": "life_os_lib",
+    "WRY_ANDROID_KOTLIN_FILES_OUT_DIR": "/workspace/a-android-offline-20261204/apk-source/src-tauri/gen/android/app/src/main/java/com/lifeos/review/v15/a",
+    "TAURI_ANDROID_PACKAGE_UNESCAPED": "com.lifeos.review.v15.a"
+  }
+}
+   Compiling wry v0.55.1
+   Compiling life-os v0.3.0 (/workspace/a-android-offline-20261204/apk-source/src-tauri)
+   Compiling tauri-runtime-wry v2.11.4
+   Compiling tauri v2.11.5
+error[E0080]: evaluation panicked: The offline Android A APK must use Tauri custom-protocol, not the mobile dev-server proxy.
+  --> src/lib.rs:59:15
+   |
+59 |   const _: () = assert!(
+   |  _______________^
+60 | |     !tauri::is_dev(),
+61 | |     "The offline Android A APK must use Tauri custom-protocol, not the mobile dev-server proxy."
+62 | | );
+   | |_^ evaluation of `_` failed here
+
+For more information about this error, try `rustc --explain E0080`.
+error: could not compile `life-os` (lib) due to 1 previous error

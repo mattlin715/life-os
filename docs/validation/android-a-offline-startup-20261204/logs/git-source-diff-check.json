@@ -1,0 +1,22 @@
+{
+  "label": "git-source-diff-check",
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    "docs/dev/30_Android_A_Synthetic_Candidate.md",
+    "scripts/prepare-android-a-gradle.py",
+    "src-tauri/Cargo.toml",
+    "src-tauri/src/lib.rs",
+    "src-tauri/tauri.android-a.conf.json",
+    "tests/android-a/test_packaging.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T14:52:57.061590+00:00",
+  "finished_at": "2026-12-04T14:52:57.074411+00:00",
+  "duration_seconds": 0.013,
+  "exit_code": 0,
+  "log": "/workspace/a-android-offline-20261204/logs/git-source-diff-check.log"
+}

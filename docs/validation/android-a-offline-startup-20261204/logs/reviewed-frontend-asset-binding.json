@@ -1,0 +1,13 @@
+{
+  "label": "reviewed-frontend-asset-binding",
+  "command": [
+    "python3",
+    "/workspace/a-android-offline-20261204/check_asset_sources.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T14:47:16.432684+00:00",
+  "finished_at": "2026-12-04T14:47:16.489608+00:00",
+  "duration_seconds": 0.057,
+  "exit_code": 0,
+  "log": "/workspace/a-android-offline-20261204/logs/reviewed-frontend-asset-binding.log"
+}

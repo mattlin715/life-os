@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "method": "decode only compiler dep-info referenced cache files using Node built-in Brotli; compare exact SHA-256 with frozen new web assets",
+  "matches": [
+    {
+      "web_asset": "assets/index-Cw3T7YzT.js",
+      "sha256": "21e4143030cba0e0b373b0147753e2f783d24b1d7c69e9e7a2c705e52bac80a2",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-93fea2f76b9a564e/out/tauri-codegen-assets/e55e8e4a990fc56eebcf038c23b98ca4f9bfbba93887b2b98c162996381da8bd.js",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "49b2614130eaf6fe3c21404aa1e22ab9c02a7130f94f78a743ebae2adbafff24"
+    },
+    {
+      "web_asset": "assets/AndroidAApp-BH7zpi0v.css",
+      "sha256": "e9562caa9b16a447d4f509202b7ddc5b8c4bcfa2609c9334c481b12a4c91abf0",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-93fea2f76b9a564e/out/tauri-codegen-assets/02d66ffb3ec242367a5c21b1eda871eaeadbce32b6339f06a5413cab871ff661.css",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "e76a3aa78bcba55c4f803c28adf702214a975d2d13d4d0a2cc3bf8f4d4cad265"
+    },
+    {
+      "web_asset": "assets/AndroidAApp-DBToRFRo.js",
+      "sha256": "2c97619118c6a79ec7972fada8de9b1a2c67903d3263ff4ea470be8709f6d2d4",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-93fea2f76b9a564e/out/tauri-codegen-assets/b2750346e5d5c623d93c2798d8ffa289e877e9d739033f3e2988017f6ba61a13.js",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "35220954dbdfab155416cec356c90f1c82f9b51df7586a843ccc67b9568e6493"
+    },
+    {
+      "web_asset": "assets/index-OGaSFFbq.css",
+      "sha256": "541c263308b4ea2eb377ce16e99900623fc54a618c7d0981a1439e0342a22fee",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-93fea2f76b9a564e/out/tauri-codegen-assets/cab1b10e4bc7fdba65f105670a082bf95761cc321d14232ab7216e9fdb8fcc55.css",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "9aeee43b01fa1f22c78effd2c57040720491d9f789fe940b5036ceef0ace66e0"
+    }
+  ],
+  "compiled_html": {
+    "file": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-93fea2f76b9a564e/out/tauri-codegen-assets/4ffbb796d042c7e3ae8300eda434661ed6fe746c22935ef1ce8aa65f500a390f.html",
+    "decoded_sha256": "013e6f1d9ed0a179579d43bb0088f2138f1a1b1b817f0e395b6218486b27dfaa",
+    "contains_new_entry_bundle": true
+  },
+  "cache_files_referenced": 5,
+  "interpretation": "Other old files remaining in the codegen cache are not claimed as embedded. HTML may be transformed by Tauri; raw input and compiler bytes are both preserved."
+}

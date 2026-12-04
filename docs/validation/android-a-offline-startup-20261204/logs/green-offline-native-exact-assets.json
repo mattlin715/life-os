@@ -1,0 +1,13 @@
+{
+  "label": "green-offline-native-exact-assets",
+  "command": [
+    "python3",
+    "/workspace/a-android-offline-20261204/build_arm64.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T14:46:30.960062+00:00",
+  "finished_at": "2026-12-04T14:46:38.645978+00:00",
+  "duration_seconds": 7.686,
+  "exit_code": 0,
+  "log": "/workspace/a-android-offline-20261204/logs/green-offline-native-exact-assets.log"
+}
