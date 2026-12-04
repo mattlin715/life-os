@@ -1,0 +1,157 @@
+diff --git a/docs/dev/30_Android_A_Synthetic_Candidate.md b/docs/dev/30_Android_A_Synthetic_Candidate.md
+index 6a1a147..734f97c 100644
+--- a/docs/dev/30_Android_A_Synthetic_Candidate.md
++++ b/docs/dev/30_Android_A_Synthetic_Candidate.md
+@@ -52,6 +52,16 @@ is introduced. Root/same-UID noncooperating replacement remains outside that mod
+ Android-specific paths, permissions, SELinux, VFS and process death require device
+ proof and fail closed when unsupported.
+ 
++Linux and Android use a nonblocking native `flock(LOCK_EX | LOCK_NB)` on the same
++existing owner file. Rust 1.96.1's standard File lock is unsupported on Android;
++the adapter preserves the lock lifetime through the last shared File owner and
++adds no dependency or mutex-only fallback. Contention, unsupported and other I/O
++failures have distinct bounded codes and all refuse storage admission. A root
++containing only `.v15-a.lock` reports `a_initialization_lock_only_preserved`;
++it remains an incomplete publication, with zero SQLite opens and no automatic
++deletion, initialization retry or migration. Repair of that state is not authorized
++by a lock compatibility change.
++
+ The original full S3 verification, Tx P, single Tx E, exact effect readback, F1–F3,
+ CAS, receipt cap, and limited R1 remain in use. DDL and accepted v5 gates are unchanged.
+ `a_f1_api.rs` is the fixed typed adapter. Android registers only 13 `v15_a_*`
+@@ -73,7 +83,7 @@ compile-time assertion rejects Tauri's mobile dev-server proxy. A debug APK can
+ still serve embedded offline assets; Cargo's debug profile does not imply that
+ the Tauri `dev` configuration is appropriate for this candidate. Do not work
+ around a page-load failure by enabling network access or a development server.
+-The A config sets versionCode 5 / versionName 0.3.4 for an in-place update using
++The A config sets versionCode 6 / versionName 0.3.5 for an in-place update using
+ the same application ID and signer. VersionCode 2 repaired offline asset loading;
+ its first device run then exposed an unclassified storage-startup failure.
+ VersionCode 3 displays only a bounded native error code and disables navigation
+@@ -88,6 +98,9 @@ at the second ancestor was denied, not that a specific phone has that condition.
+ No actual path, OS error message, canonicalization, permission relaxation or
+ automatic repair is introduced. The device then reported `b1_symlink`; version 5
+ implements only the verified same-directory OS alias handling described above.
++The next device observation was `storage_busy_preserved`. VersionCode 6 replaces
++the Android-unsupported standard lock with the native lock above and distinguishes
++lock-only initialization preservation. Existing incomplete files remain preserved.
+ Actual Android admission and the user journey remain pending device observation;
+ source or Linux-test success is not device acceptance. The complete v15 interface remains outside
+ this minimal Android A synthetic journey.
+diff --git a/src-tauri/src/a_f1_host.rs b/src-tauri/src/a_f1_host.rs
+index af6af22..b926d88 100644
+--- a/src-tauri/src/a_f1_host.rs
++++ b/src-tauri/src/a_f1_host.rs
+@@ -37,6 +37,8 @@ const RECEIPT: &str = "v15-a-fresh.receipt.json";
+ const LOCK: &str = ".v15-a.lock";
+ #[path = "a_f1_root_path.rs"]
+ mod root_path;
++#[path = "a_f1_file_lock.rs"]
++mod file_lock;
+ #[cfg(all(unix, any(test, all(target_os = "android", feature = "android-v15-understanding-a"))))]
+ #[path = "a_f1_android_alias.rs"]
+ mod android_alias;
+@@ -212,6 +214,11 @@ fn reopen_controlled_profile(
+         .collect::<Result<BTreeSet<_>, _>>().map_err(io_fail)?;
+     let clean: BTreeSet<String> = [DB, RECEIPT, LOCK].into_iter().map(str::to_owned).collect();
+     let mut journal = clean.clone(); journal.insert(format!("{DB}-journal"));
++    // An interrupted fresh initialization is not an empty profile. Preserve it;
++    // a lock compatibility fix does not authorize recovery or reinitialization.
++    if entries == [LOCK.to_string()].into_iter().collect() {
++        return Err(fail("a_initialization_lock_only_preserved"));
++    }
+     if entries != clean && entries != journal {
+         return Err(fail("blocked_publication_or_sidecar_preserved"));
+     }
+@@ -223,7 +230,7 @@ fn reopen_controlled_profile(
+         Ok((name.into(), dev, ino))
+     }).collect::<Result<Vec<_>, MigrationError>>()?;
+     let lock = OpenOptions::new().read(true).write(true).open(root.join(LOCK)).map_err(io_fail)?;
+-    lock.try_lock().map_err(|_| fail("storage_busy_preserved"))?;
++    file_lock::try_lock(&lock).map_err(|e| fail(file_lock::code(e)))?;
+     let bytes = File::open(root.join(RECEIPT)).map_err(io_fail)?
+         .take(16385).bytes().collect::<Result<Vec<_>, _>>().map_err(io_fail)?;
+     if bytes.len() > 16384 { return Err(fail("a_receipt_size")); }
+@@ -401,8 +408,8 @@ async fn initialize_with_hook(
+         return Err(fail("blocked_publication_preserved"));
+     }
+     let lock = Arc::new(fresh_file(&root.join(LOCK))?);
+-    lock.try_lock()
+-        .map_err(|_| fail("storage_busy_preserved"))?;
++    file_lock::try_lock(&lock)
++        .map_err(|e| fail(file_lock::code(e)))?;
+     hook("after_lock")?;
+     let entries = fs::read_dir(root)
+         .map_err(io_fail)?
+@@ -631,8 +638,8 @@ async fn admit_with_read_hook(
+                 .open(profile.root.join(LOCK))
+                 .map_err(io_fail)?,
+         );
+-        lock.try_lock()
+-            .map_err(|_| fail("storage_busy_preserved"))?;
++        file_lock::try_lock(&lock)
++            .map_err(|e| fail(file_lock::code(e)))?;
+         let has_journal = preflight(profile)?;
+         if has_journal {
+             if policy == Recovery::Preserve {
+diff --git a/src-tauri/src/a_f1_host_tests.rs b/src-tauri/src/a_f1_host_tests.rs
+index e49c30a..5f3c09c 100644
+--- a/src-tauri/src/a_f1_host_tests.rs
++++ b/src-tauri/src/a_f1_host_tests.rs
+@@ -30,6 +30,25 @@ fn p0_native_package_binding_uses_os_data_dir_not_receipt_claim() {
+     assert!(!native_identity_matches("com.lifeos.review.m2c", Path::new("/data/user/0/com.lifeos.review.v15.a")));
+ }
+ 
++#[tokio::test]
++async fn p0_lock_only_failed_initialization_preserved_without_open_or_retry() {
++    let root=tempfile::tempdir().unwrap();
++    fs::set_permissions(root.path(),fs::Permissions::from_mode(0o700)).unwrap();
++    // Exact first durable effect of the previous Android Unsupported failure.
++    let lock=fresh_file(&root.path().join(LOCK)).unwrap();drop(lock);
++    let bytes=fs::read(root.path().join(LOCK)).unwrap();
++    let identity=file_identity(&root.path().join(LOCK)).unwrap();
++    let failed=p0_restart_entry(root.path()).await.err().unwrap();
++    trace_admission("P0-lock-only",&failed);
++    assert_eq!(failed.code,"a_initialization_lock_only_preserved");
++    assert_eq!(failed.sqlite_opens,0);assert!(!failed.recovery_attempted);
++    assert!(initialize(root.path(),AT).await.is_err());
++    assert_eq!(fs::read_dir(root.path()).unwrap().count(),1);
++    assert_eq!(bytes,fs::read(root.path().join(LOCK)).unwrap());
++    assert_eq!(identity,file_identity(&root.path().join(LOCK)).unwrap());
++    println!("lock-only bytes and inode preserved; SQLite opens=0; no initialization retry");
++}
++
+ #[tokio::test]
+ async fn p0_android_os_alias_never_authorizes_private_profile_symlink() {
+     use std::os::unix::fs::symlink;
+@@ -984,7 +1003,7 @@ async fn raw_hot(p: &SyntheticProfile, cooperative: bool) {
+         .open(p.root.join(LOCK))
+         .unwrap();
+     if cooperative {
+-        lock.try_lock().unwrap();
++        file_lock::try_lock(&lock).unwrap();
+     }
+     let mut c = open(&p.root.join(DB), false).await.unwrap();
+     raw_sql("PRAGMA cache_size=1; PRAGMA cache_spill=ON; BEGIN IMMEDIATE; CREATE TABLE fixture_uncommitted(payload BLOB); INSERT INTO fixture_uncommitted VALUES(zeroblob(524288));")
+diff --git a/src-tauri/tauri.android-a.conf.json b/src-tauri/tauri.android-a.conf.json
+index 8e908e6..8546be2 100644
+--- a/src-tauri/tauri.android-a.conf.json
++++ b/src-tauri/tauri.android-a.conf.json
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://schema.tauri.app/config/2",
+   "productName": "Life OS Android A Synthetic Review",
+-  "version": "0.3.4",
++  "version": "0.3.5",
+   "identifier": "com.lifeos.review.v15.a",
+   "build": {
+     "devUrl": null,
+@@ -23,7 +23,7 @@
+   },
+   "bundle": {
+     "android": {
+-      "versionCode": 5
++      "versionCode": 6
+     },
+     "icon": [
+       "icons/icon.png"

@@ -1,0 +1,6 @@
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::application::p2_fixed_api_journey_exact_sources_revisions_and_followup ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 330 filtered out; finished in 0.53s
+

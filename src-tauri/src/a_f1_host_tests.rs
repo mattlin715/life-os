@@ -31,6 +31,25 @@ fn p0_native_package_binding_uses_os_data_dir_not_receipt_claim() {
 }
 
 #[tokio::test]
+async fn p0_lock_only_failed_initialization_preserved_without_open_or_retry() {
+    let root=tempfile::tempdir().unwrap();
+    fs::set_permissions(root.path(),fs::Permissions::from_mode(0o700)).unwrap();
+    // Exact first durable effect of the previous Android Unsupported failure.
+    let lock=fresh_file(&root.path().join(LOCK)).unwrap();drop(lock);
+    let bytes=fs::read(root.path().join(LOCK)).unwrap();
+    let identity=file_identity(&root.path().join(LOCK)).unwrap();
+    let failed=p0_restart_entry(root.path()).await.err().unwrap();
+    trace_admission("P0-lock-only",&failed);
+    assert_eq!(failed.code,"a_initialization_lock_only_preserved");
+    assert_eq!(failed.sqlite_opens,0);assert!(!failed.recovery_attempted);
+    assert!(initialize(root.path(),AT).await.is_err());
+    assert_eq!(fs::read_dir(root.path()).unwrap().count(),1);
+    assert_eq!(bytes,fs::read(root.path().join(LOCK)).unwrap());
+    assert_eq!(identity,file_identity(&root.path().join(LOCK)).unwrap());
+    println!("lock-only bytes and inode preserved; SQLite opens=0; no initialization retry");
+}
+
+#[tokio::test]
 async fn p0_android_os_alias_never_authorizes_private_profile_symlink() {
     use std::os::unix::fs::symlink;
     let (_temp, profile, owner) = fixture().await;
@@ -984,7 +1003,7 @@ async fn raw_hot(p: &SyntheticProfile, cooperative: bool) {
         .open(p.root.join(LOCK))
         .unwrap();
     if cooperative {
-        lock.try_lock().unwrap();
+        file_lock::try_lock(&lock).unwrap();
     }
     let mut c = open(&p.root.join(DB), false).await.unwrap();
     raw_sql("PRAGMA cache_size=1; PRAGMA cache_spill=ON; BEGIN IMMEDIATE; CREATE TABLE fixture_uncommitted(payload BLOB); INSERT INTO fixture_uncommitted VALUES(zeroblob(524288));")

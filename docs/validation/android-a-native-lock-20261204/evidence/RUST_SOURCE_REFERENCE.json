@@ -1,0 +1,7 @@
+{
+  "url": "https://raw.githubusercontent.com/rust-lang/rust/31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd/library/std/src/sys/fs/unix.rs",
+  "rustc_commit": "31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd",
+  "sha256": "a25523228b0ba0dbf53aaa478b52e42021513d6563df033a34896ed31a20c3a5",
+  "android_try_lock": "Unsupported; target_os android absent from supported cfg list",
+  "observed_phone": "storage_busy_preserved; user screenshot; no device filesystem dump"
+}

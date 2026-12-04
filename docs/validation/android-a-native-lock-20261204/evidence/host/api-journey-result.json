@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+    "schema_v5_migration::a_f1_host::tests::application::p2_fixed_api_journey_exact_sources_revisions_and_followup",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "exit": 0,
+  "expected": 1
+}

@@ -1,0 +1,7 @@
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_lock_only_failed_initialization_preserved_without_open_or_retry ... lock-only bytes and inode preserved; SQLite opens=0; no initialization retry
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 330 filtered out; finished in 0.00s
+

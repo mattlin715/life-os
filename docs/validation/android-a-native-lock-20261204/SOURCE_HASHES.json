@@ -1,0 +1,7 @@
+{
+  "src-tauri/src/a_f1_file_lock.rs": "15317f1c6fa804c34d60184488f810fdf269ca6c4fe91196641ad7ac6cb890de",
+  "src-tauri/src/a_f1_host.rs": "332801f7e1155b0a732b99322f1eeee5e256e8ba789df67a968ccbef1fcc267a",
+  "src-tauri/src/a_f1_host_tests.rs": "454e63bd5b0e52fb8182e8f7bcec2d93b2a8db6064d1c12973eb381480e97b50",
+  "src-tauri/tauri.android-a.conf.json": "4b06fd2eca311e936e7a79517bed61f12ff569f4cfbaadb2e391d87973a7ba29",
+  "docs/dev/30_Android_A_Synthetic_Candidate.md": "7ac99bbcd475f50da871b3c5996e6edab516c54f01bfe053d76c567125fd7749"
+}

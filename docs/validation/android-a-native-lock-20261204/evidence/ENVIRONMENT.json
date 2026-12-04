@@ -1,0 +1,10 @@
+{
+  "platform": "Linux 35bd71f88035 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux",
+  "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.7\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+  "user": "uid=1000(agent) gid=1000(agent) groups=1000(agent)",
+  "rustc": "rustc 1.96.1 (31fca3adb 2026-06-26)\nbinary: rustc\ncommit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd\ncommit-date: 2026-06-26\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.1\nLLVM version: 22.1.2\n",
+  "cargo": "cargo 1.96.1 (356927216 2026-06-26)",
+  "node": "v24.18.0",
+  "tools": "existing JDK21, SDK36, build-tools36.0.0, NDKr30, locked Gradle8.14.3; no package install or dependency update",
+  "native_host_environment": "existing a-android-stage-20261202 container; same lock source exercised on Linux; no claim of Android execution"
+}

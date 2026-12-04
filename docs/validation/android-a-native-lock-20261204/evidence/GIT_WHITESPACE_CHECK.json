@@ -1,0 +1,30 @@
+[
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit": 2,
+    "stdout": "docs/validation/android-a-native-lock-20261204/TRACKED_SOURCE_DIFF.patch:8: trailing whitespace.\n+ \ndocs/validation/android-a-native-lock-20261204/TRACKED_SOURCE_DIFF.patch:104: trailing whitespace.\n+ \ndocs/validation/android-a-native-lock-20261204/evidence/host/api-journey.log:6: new blank line at EOF.\ndocs/validation/android-a-native-lock-20261204/evidence/host/case-0.log:10: new blank line at EOF.\ndocs/validation/android-a-native-lock-20261204/evidence/host/case-1.log:7: new blank line at EOF.\ndocs/validation/android-a-native-lock-20261204/evidence/host/case-2.log:7: new blank line at EOF.\ndocs/validation/android-a-native-lock-20261204/evidence/host/case-3.log:14: new blank line at EOF.\ndocs/validation/android-a-native-lock-20261204/evidence/host/case-4.log:6: new blank line at EOF.\ndocs/validation/android-a-native-lock-20261204/evidence/host/case-5.log:6: new blank line at EOF.\ndocs/validation/android-a-native-lock-20261204/logs/apk-assembly.log:19: trailing whitespace.\n+Daemon will be stopped at the end of the build \ndocs/validation/android-a-native-lock-20261204/logs/lock-green-tests.log:10: new blank line at EOF.\ndocs/validation/android-a-native-lock-20261204/logs/lock-red-tests.log:4: trailing whitespace.\n+test file_lock::tests::io_failure_is_not_contention ... \ndocs/validation/android-a-native-lock-20261204/logs/lock-red-tests.log:13: trailing whitespace.\n+test file_lock::tests::unsupported_is_not_contention ... \ndocs/validation/android-a-native-lock-20261204/logs/lock-red-tests.log:27: new blank line at EOF.\ndocs/validation/android-a-native-lock-20261204/logs/native-api-journey.log:7: new blank line at EOF.\ndocs/validation/android-a-native-lock-20261204/logs/native-lock-and-p0-callers.log:77: new blank line at EOF.\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      "src-tauri/src/a_f1_file_lock.rs",
+      "src-tauri/src/a_f1_host.rs",
+      "src-tauri/src/a_f1_host_tests.rs",
+      "src-tauri/tauri.android-a.conf.json",
+      "docs/dev/30_Android_A_Synthetic_Candidate.md"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "label": "JNI-exports",
+  "command": [
+    "python3",
+    "/workspace/a-android-native-lock-20261204/check_jni.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T18:38:14.087616+00:00",
+  "finished_at": "2026-12-04T18:38:14.305727+00:00",
+  "duration_seconds": 0.218,
+  "exit_code": 0,
+  "log": "/workspace/a-android-native-lock-20261204/logs/JNI-exports.log"
+}

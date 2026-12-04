@@ -37,6 +37,8 @@ const RECEIPT: &str = "v15-a-fresh.receipt.json";
 const LOCK: &str = ".v15-a.lock";
 #[path = "a_f1_root_path.rs"]
 mod root_path;
+#[path = "a_f1_file_lock.rs"]
+mod file_lock;
 #[cfg(all(unix, any(test, all(target_os = "android", feature = "android-v15-understanding-a"))))]
 #[path = "a_f1_android_alias.rs"]
 mod android_alias;
@@ -212,6 +214,11 @@ fn reopen_controlled_profile(
         .collect::<Result<BTreeSet<_>, _>>().map_err(io_fail)?;
     let clean: BTreeSet<String> = [DB, RECEIPT, LOCK].into_iter().map(str::to_owned).collect();
     let mut journal = clean.clone(); journal.insert(format!("{DB}-journal"));
+    // An interrupted fresh initialization is not an empty profile. Preserve it;
+    // a lock compatibility fix does not authorize recovery or reinitialization.
+    if entries == [LOCK.to_string()].into_iter().collect() {
+        return Err(fail("a_initialization_lock_only_preserved"));
+    }
     if entries != clean && entries != journal {
         return Err(fail("blocked_publication_or_sidecar_preserved"));
     }
@@ -223,7 +230,7 @@ fn reopen_controlled_profile(
         Ok((name.into(), dev, ino))
     }).collect::<Result<Vec<_>, MigrationError>>()?;
     let lock = OpenOptions::new().read(true).write(true).open(root.join(LOCK)).map_err(io_fail)?;
-    lock.try_lock().map_err(|_| fail("storage_busy_preserved"))?;
+    file_lock::try_lock(&lock).map_err(|e| fail(file_lock::code(e)))?;
     let bytes = File::open(root.join(RECEIPT)).map_err(io_fail)?
         .take(16385).bytes().collect::<Result<Vec<_>, _>>().map_err(io_fail)?;
     if bytes.len() > 16384 { return Err(fail("a_receipt_size")); }
@@ -401,8 +408,8 @@ async fn initialize_with_hook(
         return Err(fail("blocked_publication_preserved"));
     }
     let lock = Arc::new(fresh_file(&root.join(LOCK))?);
-    lock.try_lock()
-        .map_err(|_| fail("storage_busy_preserved"))?;
+    file_lock::try_lock(&lock)
+        .map_err(|e| fail(file_lock::code(e)))?;
     hook("after_lock")?;
     let entries = fs::read_dir(root)
         .map_err(io_fail)?
@@ -631,8 +638,8 @@ async fn admit_with_read_hook(
                 .open(profile.root.join(LOCK))
                 .map_err(io_fail)?,
         );
-        lock.try_lock()
-            .map_err(|_| fail("storage_busy_preserved"))?;
+        file_lock::try_lock(&lock)
+            .map_err(|e| fail(file_lock::code(e)))?;
         let has_journal = preflight(profile)?;
         if has_journal {
             if policy == Recovery::Preserve {

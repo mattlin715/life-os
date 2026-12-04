@@ -1,0 +1,19 @@
+[
+  "python3",
+  "/workspace/a-f1-native-baseline-20261129/docker.py",
+  "exec",
+  "--env",
+  "CARGO_INCREMENTAL=0",
+  "--env",
+  "CARGO_NET_OFFLINE=true",
+  "--env",
+  "AF1_EVIDENCE_DIR=/evidence/native-lock-20261204/results/fixtures",
+  "--workdir",
+  "/evidence/native-lock-20261204/source",
+  "--user",
+  "1000:1000",
+  "a-android-stage-20261202",
+  "bash",
+  "-c",
+  "set -eu\npython3 - <<'INNER'\nimport json,pathlib,subprocess\np=pathlib.Path('/evidence/native-lock-20261204/results')\nrows=[json.loads(x) for x in (p/'build.jsonl').read_text().splitlines() if x.startswith('{')]\nbins=[x['executable'] for x in rows if x.get('reason')=='compiler-artifact' and x.get('executable') and x['target']['name']=='life_os_lib'];assert len(bins)==1\nf='schema_v5_migration::a_f1_host::tests::application::p2_fixed_api_journey_exact_sources_revisions_and_followup'\na=[bins[0],f,'--exact','--nocapture','--test-threads=1'];r=subprocess.run(a,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);(p/'api-journey.log').write_bytes(r.stdout);print(r.stdout.decode(),flush=True)\n(p/'api-journey-result.json').write_text(json.dumps({'argv':a,'exit':r.returncode,'expected':1},indent=2)+'\\n');assert r.returncode==0 and 'test result: ok. 1 passed;' in r.stdout.decode()\nINNER\n"
+]

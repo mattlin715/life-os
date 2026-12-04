@@ -1,0 +1,13 @@
+{
+  "label": "Android-flock-link",
+  "command": [
+    "python3",
+    "/workspace/a-android-native-lock-20261204/check_flock.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T18:38:42.858452+00:00",
+  "finished_at": "2026-12-04T18:38:43.162706+00:00",
+  "duration_seconds": 0.304,
+  "exit_code": 0,
+  "log": "/workspace/a-android-native-lock-20261204/logs/Android-flock-link.log"
+}

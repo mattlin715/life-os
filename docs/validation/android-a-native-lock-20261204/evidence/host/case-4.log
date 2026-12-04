@@ -1,0 +1,6 @@
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::r05_real_cross_process_os_lock_and_sqlite_lock_contention_preserve ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 330 filtered out; finished in 0.14s
+

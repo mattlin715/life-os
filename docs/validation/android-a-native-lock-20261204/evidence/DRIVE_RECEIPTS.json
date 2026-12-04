@@ -1,0 +1,195 @@
+{
+  "profile": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "id": "112558800881640957104",
+      "name": "Matt Lin",
+      "email": "a7152001@gmail.com",
+      "nickname": null,
+      "picture": "https://lh3.googleusercontent.com/a/ACg8ocKjaFs-VQf36FnfcWXCMChNE8AJVnNBt0OBfDv8OS-U8eF1si-p=s96-c",
+      "workspace_id": null,
+      "workspace_name": null,
+      "workspace_picture": null
+    },
+    "isError": false
+  },
+  "folder": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5",
+      "title": "Life OS APK",
+      "mime_type": "application/vnd.google-apps.folder",
+      "size": null,
+      "url": "https://drive.google.com/drive/folders/1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5",
+      "display_url": "https://drive.google.com/drive/folders/1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5",
+      "file_or_folder": "folder",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": null,
+      "drive_id": null,
+      "current_user_can_share": true,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": [
+        {
+          "type": "user",
+          "role": "owner",
+          "emailAddress": "a7152001@gmail.com",
+          "domain": null,
+          "displayName": "Matt Lin",
+          "allowFileDiscovery": null
+        }
+      ],
+      "source_visibility_status": "permission_metadata_available"
+    },
+    "isError": false
+  },
+  "apk_upload": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1TmOTsuiYgm3Q6oA9pdsya6rDIzrOGVOs",
+      "title": "LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk",
+      "file_name": "LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk",
+      "mime_type": "application/vnd.android.package-archive",
+      "url": "https://drive.google.com/file/d/1TmOTsuiYgm3Q6oA9pdsya6rDIzrOGVOs/view?usp=drivesdk",
+      "parent_id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1TmOTsuiYgm3Q6oA9pdsya6rDIzrOGVOs",
+        "title": "LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk",
+        "file_name": "LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk",
+        "mime_type": "application/vnd.android.package-archive",
+        "url": "https://drive.google.com/file/d/1TmOTsuiYgm3Q6oA9pdsya6rDIzrOGVOs/view?usp=drivesdk",
+        "parent_id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+      }
+    },
+    "isError": false
+  },
+  "apk_metadata": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "id": "1TmOTsuiYgm3Q6oA9pdsya6rDIzrOGVOs",
+      "title": "LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk",
+      "mime_type": "application/vnd.android.package-archive",
+      "size": "34124594",
+      "url": "https://drive.google.com/file/d/1TmOTsuiYgm3Q6oA9pdsya6rDIzrOGVOs/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1TmOTsuiYgm3Q6oA9pdsya6rDIzrOGVOs/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": [
+        {
+          "type": "user",
+          "role": "owner",
+          "emailAddress": "a7152001@gmail.com",
+          "domain": null,
+          "displayName": "Matt Lin",
+          "allowFileDiscovery": null
+        }
+      ],
+      "source_visibility_status": "permission_metadata_available",
+      "md5_checksum": "cbef8ab5b49e2c7d347b9481e0d04132",
+      "sha256_checksum": "5fe80bd1e351f5d82d507b42044cf76d7353733b6f6b591a00e9b6b335e964b7"
+    },
+    "isError": false
+  },
+  "checksum_upload": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1z6n_k1zP_xCWG1HOm-3F9jaeIDP7ACtx",
+      "title": "LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk.sha256",
+      "file_name": "LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk.sha256",
+      "mime_type": "text/plain",
+      "url": "https://drive.google.com/file/d/1z6n_k1zP_xCWG1HOm-3F9jaeIDP7ACtx/view?usp=drivesdk",
+      "parent_id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1z6n_k1zP_xCWG1HOm-3F9jaeIDP7ACtx",
+        "title": "LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk.sha256",
+        "file_name": "LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk.sha256",
+        "mime_type": "text/plain",
+        "url": "https://drive.google.com/file/d/1z6n_k1zP_xCWG1HOm-3F9jaeIDP7ACtx/view?usp=drivesdk",
+        "parent_id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+      }
+    },
+    "isError": false
+  },
+  "checksum_metadata": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "id": "1z6n_k1zP_xCWG1HOm-3F9jaeIDP7ACtx",
+      "title": "LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk.sha256",
+      "mime_type": "text/plain",
+      "size": "116",
+      "url": "https://drive.google.com/file/d/1z6n_k1zP_xCWG1HOm-3F9jaeIDP7ACtx/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1z6n_k1zP_xCWG1HOm-3F9jaeIDP7ACtx/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": [
+        {
+          "type": "user",
+          "role": "owner",
+          "emailAddress": "a7152001@gmail.com",
+          "domain": null,
+          "displayName": "Matt Lin",
+          "allowFileDiscovery": null
+        }
+      ],
+      "source_visibility_status": "permission_metadata_available",
+      "md5_checksum": "52f3855ddc335c4e9b3ae2db67be21a9",
+      "sha256_checksum": "025448ee7f6c573f8733c9b0925f2bbf9e6100b2dc0efd54a078e5ef9ff21290"
+    },
+    "isError": false
+  }
+}

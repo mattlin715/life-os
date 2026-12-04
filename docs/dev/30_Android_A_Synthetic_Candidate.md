@@ -52,6 +52,16 @@ is introduced. Root/same-UID noncooperating replacement remains outside that mod
 Android-specific paths, permissions, SELinux, VFS and process death require device
 proof and fail closed when unsupported.
 
+Linux and Android use a nonblocking native `flock(LOCK_EX | LOCK_NB)` on the same
+existing owner file. Rust 1.96.1's standard File lock is unsupported on Android;
+the adapter preserves the lock lifetime through the last shared File owner and
+adds no dependency or mutex-only fallback. Contention, unsupported and other I/O
+failures have distinct bounded codes and all refuse storage admission. A root
+containing only `.v15-a.lock` reports `a_initialization_lock_only_preserved`;
+it remains an incomplete publication, with zero SQLite opens and no automatic
+deletion, initialization retry or migration. Repair of that state is not authorized
+by a lock compatibility change.
+
 The original full S3 verification, Tx P, single Tx E, exact effect readback, F1–F3,
 CAS, receipt cap, and limited R1 remain in use. DDL and accepted v5 gates are unchanged.
 `a_f1_api.rs` is the fixed typed adapter. Android registers only 13 `v15_a_*`
@@ -73,7 +83,7 @@ compile-time assertion rejects Tauri's mobile dev-server proxy. A debug APK can
 still serve embedded offline assets; Cargo's debug profile does not imply that
 the Tauri `dev` configuration is appropriate for this candidate. Do not work
 around a page-load failure by enabling network access or a development server.
-The A config sets versionCode 5 / versionName 0.3.4 for an in-place update using
+The A config sets versionCode 6 / versionName 0.3.5 for an in-place update using
 the same application ID and signer. VersionCode 2 repaired offline asset loading;
 its first device run then exposed an unclassified storage-startup failure.
 VersionCode 3 displays only a bounded native error code and disables navigation
@@ -88,6 +98,9 @@ at the second ancestor was denied, not that a specific phone has that condition.
 No actual path, OS error message, canonicalization, permission relaxation or
 automatic repair is introduced. The device then reported `b1_symlink`; version 5
 implements only the verified same-directory OS alias handling described above.
+The next device observation was `storage_busy_preserved`. VersionCode 6 replaces
+the Android-unsupported standard lock with the native lock above and distinguishes
+lock-only initialization preservation. Existing incomplete files remain preserved.
 Actual Android admission and the user journey remain pending device observation;
 source or Linux-test success is not device acceptance. The complete v15 interface remains outside
 this minimal Android A synthetic journey.

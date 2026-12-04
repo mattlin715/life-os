@@ -1,0 +1,27 @@
+
+running 5 tests
+test file_lock::tests::contention_remains_busy ... ok
+test file_lock::tests::io_failure_is_not_contention ... 
+thread 'file_lock::tests::io_failure_is_not_contention' (15338) panicked at /workspace/a-android-publish-20261202/src-tauri/src/a_f1_file_lock.rs:23:9:
+assertion `left == right` failed
+  left: "storage_busy_preserved"
+ right: "a_os_lock_io_preserved"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test file_lock::tests::native_and_std_locks_interoperate_both_directions ... ok
+test file_lock::tests::separate_open_blocks_until_last_owner_clone_closes ... ok
+test file_lock::tests::unsupported_is_not_contention ... 
+thread 'file_lock::tests::unsupported_is_not_contention' (15341) panicked at /workspace/a-android-publish-20261202/src-tauri/src/a_f1_file_lock.rs:19:9:
+assertion `left == right` failed
+  left: "storage_busy_preserved"
+ right: "a_os_lock_unsupported_preserved"
+FAILED
+
+failures:
+
+failures:
+    file_lock::tests::io_failure_is_not_contention
+    file_lock::tests::unsupported_is_not_contention
+
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

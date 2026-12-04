@@ -1,0 +1,13 @@
+{
+  "label": "native-lock-and-p0-callers",
+  "command": [
+    "python3",
+    "/workspace/a-android-native-lock-20261204/run_host.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T18:36:41.423129+00:00",
+  "finished_at": "2026-12-04T18:37:06.823295+00:00",
+  "duration_seconds": 25.4,
+  "exit_code": 0,
+  "log": "/workspace/a-android-native-lock-20261204/logs/native-lock-and-p0-callers.log"
+}

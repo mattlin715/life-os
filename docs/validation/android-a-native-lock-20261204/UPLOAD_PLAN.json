@@ -1,0 +1,10 @@
+{
+  "name": "LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk",
+  "path": "/workspace/a-android-native-lock-20261204/LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk",
+  "bytes": 34124594,
+  "sha256": "5fe80bd1e351f5d82d507b42044cf76d7353733b6f6b591a00e9b6b335e964b7",
+  "md5": "cbef8ab5b49e2c7d347b9481e0d04132",
+  "checksum_path": "/workspace/a-android-native-lock-20261204/LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk.sha256",
+  "folder_id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5",
+  "purpose": "native Android flock compatibility; incomplete initialization remains preserved; startup/device acceptance pending"
+}

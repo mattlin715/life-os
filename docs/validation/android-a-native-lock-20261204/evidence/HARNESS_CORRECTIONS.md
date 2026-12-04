@@ -1,0 +1,2 @@
+1. The first ELF assertion compared the dynamic symbol literally to flock. NDK versioned ELF names it flock@LIBC. It exited 1 before saving its output; the tool response retained AssertionError but no separate raw log. Corrected parser strips the @ symbol-version suffix and retains full llvm-nm output; native library was not changed for this check.
+2. The first asset-binding command used a nonexistent Node path. Raw log and exit 127 preserved. Corrected only the path to the verified existing node-24.18.0 installation; no install, version change or new web build.

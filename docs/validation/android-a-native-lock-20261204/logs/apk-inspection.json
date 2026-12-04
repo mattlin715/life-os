@@ -1,0 +1,13 @@
+{
+  "label": "apk-inspection",
+  "command": [
+    "python3",
+    "/workspace/a-android-native-lock-20261204/inspect_apk.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T18:38:55.655882+00:00",
+  "finished_at": "2026-12-04T18:38:56.318147+00:00",
+  "duration_seconds": 0.662,
+  "exit_code": 0,
+  "log": "/workspace/a-android-native-lock-20261204/logs/apk-inspection.log"
+}

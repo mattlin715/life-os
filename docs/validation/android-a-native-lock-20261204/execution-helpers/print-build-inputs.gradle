@@ -1,0 +1,6 @@
+gradle.projectsEvaluated {
+  gradle.rootProject.allprojects { p ->
+    def a = p.extensions.findByName("android")
+    if (a != null) println("A_BUILD_INPUT project=${p.path} compileSdk=${a.compileSdkVersion} buildTools=${a.buildToolsVersion} ndk=${a.ndkVersion}")
+  }
+}
