@@ -1,0 +1,27 @@
+{
+  "at_utc": "2026-12-04T17:37:55.103609+00:00",
+  "status": "passed",
+  "official_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "official_phase": "implementation",
+  "sequence": 23,
+  "official_files_exact": 1185,
+  "official_index_and_git_status_exact": true,
+  "candidate_baseline_control_files_exact": true,
+  "all_four_prior_APKs_preserved": true,
+  "original_host_fixture_binary_exact": true,
+  "compiled_source_inputs_exact": true,
+  "renderer_assets_exact_to_version3": true,
+  "JNI_export_names_unchanged": 24,
+  "Drive_size_parent_SHA256_MD5_exact_restricted_owner_only": true,
+  "reference_manifest_commit": "19b1c5cec0a9ad9ef1585ef774e312bec6ff7280",
+  "reference_manifest_sha256": "01fca6b9858ac1e28c56722574d1ff2bb96ad1561dd3b40d1da21bb5ea2f3d9c",
+  "download_back_sha256": "not_run; APK exceeds 32 MiB workspace downloader cap; provider checksum only",
+  "device_observed_failure": "a_root_path_preserved:b1_symlink",
+  "device_actual_link_target_and_metadata": "not directly collected; new candidate checks them or refuses before storage",
+  "device_P0": "not passed; updated device observation pending",
+  "not_run": [
+    "version5 Android startup / P0 / journey / lifecycle",
+    "Windows canonical",
+    "legacy unknown-journal recovery"
+  ]
+}

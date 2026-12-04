@@ -37,6 +37,13 @@ explicitly closed. Unknown/pending work is not acknowledged as terminal.
 `a_f1_host.rs` accepts a private capability created from the native Tauri AppHandle.
 It checks both the configured identity and the OS data-directory package name,
 then uses its fixed private `v15-a` child. The renderer cannot provide a path.
+The native constructor may spell the OS's fixed `/data/user/0` alias as
+`/data/data` only after checking protected root/system-owned namespace metadata,
+the exact link target, and identical app-directory UID/device/inode/mode twice.
+It is the same OS-assigned directory, not an alternate root or migration.
+The physical spelling must pass the original strict ancestor checks; private
+child links and every other alias remain rejected. No generic canonicalization,
+receipt-based authority, extra filesystem permission or trust marker is added.
 An empty controlled root may initialize; existing content must pass bounded receipt,
 header, file/identity, sidecar and lock checks before SQLite opens. Restart reconstructs
 per-process identities under the existing controlled-root/cooperative-writer trust
@@ -66,7 +73,7 @@ compile-time assertion rejects Tauri's mobile dev-server proxy. A debug APK can
 still serve embedded offline assets; Cargo's debug profile does not imply that
 the Tauri `dev` configuration is appropriate for this candidate. Do not work
 around a page-load failure by enabling network access or a development server.
-The A config sets versionCode 4 / versionName 0.3.3 for an in-place update using
+The A config sets versionCode 5 / versionName 0.3.4 for an in-place update using
 the same application ID and signer. VersionCode 2 repaired offline asset loading;
 its first device run then exposed an unclassified storage-startup failure.
 VersionCode 3 displays only a bounded native error code and disables navigation
@@ -79,8 +86,10 @@ ancestor hop (0 is the checked path), followed by `symlink`, `not_dir`, `denied`
 `missing`, `io` or `relative`. For example, a synthetic `b2_denied` means metadata
 at the second ancestor was denied, not that a specific phone has that condition.
 No actual path, OS error message, canonicalization, permission relaxation or
-automatic repair is introduced. Android root admission remains unresolved until
-the device supplies its exact branch. The complete v15 interface remains outside
+automatic repair is introduced. The device then reported `b1_symlink`; version 5
+implements only the verified same-directory OS alias handling described above.
+Actual Android admission and the user journey remain pending device observation;
+source or Linux-test success is not device acceptance. The complete v15 interface remains outside
 this minimal Android A synthetic journey.
 
 Use Rust/Cargo 1.96.1 with `aarch64-linux-android`, Node 24.18.0, pnpm 11.10.0,

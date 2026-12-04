@@ -1,0 +1,14 @@
+{
+  "label": "alias-green-policy-regressions",
+  "command": [
+    "/workspace/a-android-system-alias-20261204/alias-tests-green",
+    "android_alias::tests",
+    "--nocapture"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T17:18:22.376068+00:00",
+  "finished_at": "2026-12-04T17:18:22.393779+00:00",
+  "duration_seconds": 0.018,
+  "exit_code": 0,
+  "log": "/workspace/a-android-system-alias-20261204/logs/alias-green-policy-regressions.log"
+}

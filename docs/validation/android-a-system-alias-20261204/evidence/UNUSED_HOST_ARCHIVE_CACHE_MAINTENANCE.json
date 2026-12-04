@@ -1,0 +1,14 @@
+[
+  {
+    "path": "/workspace/a-f1-native-baseline-20261129/cargo-target/debug/deps/liblife_os_lib.a",
+    "bytes": 875830452,
+    "sha256": "adbcc9e7f4f615f42bfd8706c8354d65046cc3587912516058e5282439da910e",
+    "reason": "unused own-project build archives; no test executable, native .so, APK, installed dependency, source or raw evidence removed"
+  },
+  {
+    "path": "/workspace/a-f1-native-baseline-20261129/cargo-target/debug/deps/liblife_os_lib.rlib",
+    "bytes": 308376098,
+    "sha256": "6fc9b8fc0f127917edf824fd0204a26298075a2521c485f19894d93bac9784e1",
+    "reason": "unused own-project build archives; no test executable, native .so, APK, installed dependency, source or raw evidence removed"
+  }
+]

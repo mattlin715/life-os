@@ -1,0 +1,82 @@
+[
+  "python3",
+  "/workspace/a-f1-native-baseline-20261129/docker.py",
+  "exec",
+  "--env",
+  "CARGO_INCREMENTAL=0",
+  "--env",
+  "CARGO_NET_OFFLINE=true",
+  "--env",
+  "AF1_EVIDENCE_DIR=/evidence/system-alias-20261204/results/fixtures",
+  "--workdir",
+  "/evidence/system-alias-20261204/source",
+  "--user",
+  "1000:1000",
+  "a-android-stage-20261202",
+  "bash",
+  "-c",
+  "set -eu\ncargo --version\ncargo test --config 'profile.test.package.life-os.debug=0' --config 'profile.test.package.life-os.strip=\"debuginfo\"' --locked --jobs 2 --manifest-path src-tauri/Cargo.toml --lib --no-run --message-format=json > /evidence/system-alias-20261204/results/build.jsonl\npython3 - <<'INNER'\nimport json,subprocess,pathlib,sys\nrows=[json.loads(x) for x in pathlib.Path('/evidence/system-alias-20261204/results/build.jsonl').read_text().splitlines() if x.startswith('{')]\nbins=[x['executable'] for x in rows if x.get('reason')=='compiler-artifact' and x.get('executable') and x['target']['name']=='life_os_lib']\nassert len(bins)==1,bins\nprofiles=[x['profile'] for x in rows if x.get('executable') in bins]\nassert all(x['debug_assertions'] and str(x['opt_level'])=='0' for x in profiles), profiles\nfilters=['schema_v5_migration::a_f1_host::android_alias::tests', 'schema_v5_migration::a_f1_host::tests::p0_android_os_alias_never_authorizes_private_profile_symlink', 'schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim', 'schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability', 'schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write', 'schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite']\nresults=[]\nfor i,f in enumerate(filters):\n argv=[bins[0],f,'--nocapture','--test-threads=1']\n if i:argv.append('--exact')\n r=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);p=pathlib.Path('/evidence/system-alias-20261204/results')/('case-'+str(i)+'.log');p.write_bytes(r.stdout);print(r.stdout.decode(errors='replace'),flush=True)\n expected=9 if i==0 else 1\n assert r.returncode==0 and ('test result: ok. '+str(expected)+' passed;') in r.stdout.decode(),(f,r.returncode)\n results.append({'filter':f,'argv':argv,'exit':r.returncode,'actual_passed':expected,'raw_log':p.name})\npathlib.Path('/evidence/system-alias-20261204/results/RESULTS.json').write_text(json.dumps(results,indent=2))\nINNER\n"
+]
+cargo 1.96.1 (356927216 2026-06-26)
+   Compiling life-os v0.3.0 (/evidence/system-alias-20261204/source/src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.85s
+
+running 9 tests
+test schema_v5_migration::a_f1_host::android_alias::tests::arbitrary_private_alias_and_private_child_link_stay_rejected ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::directory_identity_change_between_proofs_is_preserved ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::mismatched_inode_device_uid_or_app_symlink_refuse ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::namespace_change_between_checks_is_preserved ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::normal_strict_path_needs_no_alias_reads ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::qualified_os_alias_keeps_exact_same_directory_identity ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::unknown_namespace_and_non_parent_rejection_never_normalize ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::unreadable_metadata_or_target_path_rejection_remain_fail_closed ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::wrong_link_target_owner_or_system_permissions_refuse ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 316 filtered out; finished in 0.00s
+
+
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_android_os_alias_never_authorizes_private_profile_symlink ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 324 filtered out; finished in 0.07s
+
+
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 324 filtered out; finished in 0.00s
+
+
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability ... P0-clean: {"body":"本人自寫的合成理解","business":"dd37627b2eb153649bc03154949468ff149d4d35a925b09a45a8834e2d737fb8","ready":true,"refs":[{"ordinal":1,"revision":"v5sr_db73095d208da2967c2f6d082f9887ce144b942da4f3b71b41f394e58d344cbd","role":"start","source":"a-moment-fc48cf4bd260516fce3e0d4b8c4d34af","state":"bound"}],"revision":"ur_1ec3be2a9d857ec561d7fbc44f0b4999"}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 324 filtered out; finished in 0.30s
+
+
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write ... P0-unknown: {"code":"blocked_publication_or_sidecar_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 324 filtered out; finished in 0.08s
+
+
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite ... P0-refuse-receipt_app: {"code":"a_external_contract_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-receipt_format: {"code":"a_external_contract_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-receipt_profile: {"code":"a_external_contract_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-receipt_oversize: {"code":"a_receipt_size","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-missing_lock: {"code":"blocked_publication_or_sidecar_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-mixed: {"code":"blocked_publication_or_sidecar_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-unknown_journal: {"code":"a_unknown_journal_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-busy: {"code":"storage_busy_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 324 filtered out; finished in 0.73s
+
+

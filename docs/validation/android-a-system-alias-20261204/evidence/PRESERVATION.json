@@ -1,0 +1,40 @@
+{
+  "at_utc": "2026-12-04T17:37:55.103609+00:00",
+  "status": "passed",
+  "official_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "official_phase": "implementation",
+  "sequence": 23,
+  "official_files_exact": 1185,
+  "official_index_and_git_status_exact": true,
+  "candidate_baseline_control_files_exact": true,
+  "all_four_prior_APKs_preserved": true,
+  "original_host_fixture_binary_exact": true,
+  "protected_paths_exact_to_3e48f45": {
+    "src-tauri/Cargo.toml": "bf1b68332a0ae9cb93c63245c2ac6b1914b8ef764e50c06cea7cba00aa532ff9",
+    "src-tauri/Cargo.lock": "a066c36a51c863c437a9a627990434729cc69182e77a6ac307a4c6200bb68600",
+    "pnpm-lock.yaml": "e7da853a62112834bf0ab44d39f0ea305b8e19aadea613180009178edf639b1f",
+    "src-tauri/schema/schema_a_f1.sql": "053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58",
+    "src-tauri/src/a_f1_root_path.rs": "eb10f363851fde7fc34b2f734746431b76bdeaa86f3a6e74501badca46314a51",
+    "src-tauri/src/a_f1_api.rs": "29d91c827e6484345478a0352d09cdcd171b2891f754d997dcc3bbd2f95b333a",
+    "src-tauri/src/a_f1_transactions.rs": "0f535ab7274f9ee393dea64be8c09d46a9aa3b41b1c1309fc6568884ca7d2534",
+    "src-tauri/src/android_v15_a.rs": "18e600f80c5e4eb5d66b9bbfd1ca44cebe8fc0bc2bf78c00732d85093ac66238",
+    "src-tauri/capabilities/v15-understanding-a.json": "98aae78d6981d72b2bf830f696a3e86291d97a9f86a0bc29442c26079415518f",
+    "src/android-v15-a/AndroidAApp.tsx": "fedc90dc88f9676d3525dd53a4d27a762de08bc1ce55008fa1e6d4f78a31d064",
+    "src/android-v15-a/view.ts": "f783f10630ca39ddeb91bdd151a854b0957d36735175f7841171599db5c87fac"
+  },
+  "compiled_source_inputs_exact": true,
+  "renderer_assets_exact_to_version3": true,
+  "JNI_export_names_unchanged": 24,
+  "Drive_size_parent_SHA256_MD5_exact_restricted_owner_only": true,
+  "reference_manifest_commit": "19b1c5cec0a9ad9ef1585ef774e312bec6ff7280",
+  "reference_manifest_sha256": "01fca6b9858ac1e28c56722574d1ff2bb96ad1561dd3b40d1da21bb5ea2f3d9c",
+  "download_back_sha256": "not_run; APK exceeds 32 MiB workspace downloader cap; provider checksum only",
+  "device_observed_failure": "a_root_path_preserved:b1_symlink",
+  "device_actual_link_target_and_metadata": "not directly collected; new candidate checks them or refuses before storage",
+  "device_P0": "not passed; updated device observation pending",
+  "not_run": [
+    "version5 Android startup / P0 / journey / lifecycle",
+    "Windows canonical",
+    "legacy unknown-journal recovery"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "label": "alias-red-qualified-native-boundary",
+  "command": [
+    "/workspace/a-android-system-alias-20261204/alias-tests",
+    "android_alias::tests",
+    "--nocapture"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T17:15:30.668279+00:00",
+  "finished_at": "2026-12-04T17:15:30.680103+00:00",
+  "duration_seconds": 0.012,
+  "exit_code": 101,
+  "log": "/workspace/a-android-system-alias-20261204/logs/alias-red-qualified-native-boundary.log"
+}

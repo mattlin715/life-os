@@ -1,0 +1,13 @@
+{
+  "label": "android-native-system-alias",
+  "command": [
+    "python3",
+    "/workspace/a-android-system-alias-20261204/build_arm64.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T17:21:43.064093+00:00",
+  "finished_at": "2026-12-04T17:22:02.543674+00:00",
+  "duration_seconds": 19.48,
+  "exit_code": 0,
+  "log": "/workspace/a-android-system-alias-20261204/logs/android-native-system-alias.log"
+}

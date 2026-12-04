@@ -1,0 +1,13 @@
+{
+  "label": "system-alias-assets-binding",
+  "command": [
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-android-system-alias-20261204/verify_embedded_assets.mjs"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-04T17:25:26.006817+00:00",
+  "finished_at": "2026-12-04T17:25:26.219165+00:00",
+  "duration_seconds": 0.212,
+  "exit_code": 0,
+  "log": "/workspace/a-android-system-alias-20261204/logs/system-alias-assets-binding.log"
+}

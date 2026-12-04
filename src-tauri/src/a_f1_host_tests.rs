@@ -30,6 +30,23 @@ fn p0_native_package_binding_uses_os_data_dir_not_receipt_claim() {
     assert!(!native_identity_matches("com.lifeos.review.m2c", Path::new("/data/user/0/com.lifeos.review.v15.a")));
 }
 
+#[tokio::test]
+async fn p0_android_os_alias_never_authorizes_private_profile_symlink() {
+    use std::os::unix::fs::symlink;
+    let (_temp, profile, owner) = fixture().await;
+    drop(owner);
+    let before = snapshot(&profile, "os-alias-private-link-before");
+    let private = tempfile::tempdir().unwrap();
+    let link = private.path().join("v15-a");
+    symlink(&profile.root, &link).unwrap();
+    let failure = p0_restart_entry(&link).await.err().expect("private profile link must refuse");
+    assert_eq!(failure.code, "a_root_path_preserved:r0_symlink");
+    assert_eq!(failure.sqlite_opens, 0);
+    assert!(!failure.recovery_attempted);
+    assert_eq!(before, snapshot(&profile, "os-alias-private-link-after"));
+    trace_admission("os-alias-private-link", &failure);
+}
+
 #[test]
 #[ignore = "P0 separate-process helper, not a standalone acceptance case"]
 fn p0_restart_child() {

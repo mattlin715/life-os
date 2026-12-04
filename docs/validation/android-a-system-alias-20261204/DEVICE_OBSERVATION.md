@@ -1,0 +1,2 @@
+Founder screenshot displays: a_root_path_preserved:b1_symlink.
+This is the native base directory parent symlink branch, before v15-a creation or SQLite bootstrap in the correlated source. Screenshot image bytes/logcat/phone-side APK digest and actual link target/ownership are not locally captured. Do not assume the actual symlink equals the AOSP alias; the candidate must verify all facts at runtime or preserve/refuse. Original screenshot remains in this conversation.

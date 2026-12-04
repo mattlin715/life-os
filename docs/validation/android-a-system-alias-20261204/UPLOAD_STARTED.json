@@ -1,0 +1,14 @@
+{
+  "at_utc": "2026-12-04T17:31:05.979840+00:00",
+  "plan": {
+    "name": "LifeOS-Android-A-0.3.4-vc5-arm64-088cd9547bae.apk",
+    "path": "/workspace/a-android-system-alias-20261204/LifeOS-Android-A-0.3.4-vc5-arm64-088cd9547bae.apk",
+    "bytes": 34115666,
+    "sha256": "088cd9547bae712fb55fd7ab0c46767b08c212d75da963e34bb41cb2d3ce1c4d",
+    "md5": "89bbe2eb78b14884392f420a501eab35",
+    "checksum_path": "/workspace/a-android-system-alias-20261204/LifeOS-Android-A-0.3.4-vc5-arm64-088cd9547bae.apk.sha256",
+    "folder_id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5",
+    "purpose": "same-directory verified native Android OS alias fix; device acceptance pending"
+  },
+  "one_attempt": true
+}

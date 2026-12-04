@@ -1,0 +1,7 @@
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability ... P0-clean: {"body":"本人自寫的合成理解","business":"dd37627b2eb153649bc03154949468ff149d4d35a925b09a45a8834e2d737fb8","ready":true,"refs":[{"ordinal":1,"revision":"v5sr_db73095d208da2967c2f6d082f9887ce144b942da4f3b71b41f394e58d344cbd","role":"start","source":"a-moment-fc48cf4bd260516fce3e0d4b8c4d34af","state":"bound"}],"revision":"ur_1ec3be2a9d857ec561d7fbc44f0b4999"}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 324 filtered out; finished in 0.30s
+

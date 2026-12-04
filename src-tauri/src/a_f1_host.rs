@@ -37,6 +37,9 @@ const RECEIPT: &str = "v15-a-fresh.receipt.json";
 const LOCK: &str = ".v15-a.lock";
 #[path = "a_f1_root_path.rs"]
 mod root_path;
+#[cfg(all(unix, any(test, all(target_os = "android", feature = "android-v15-understanding-a"))))]
+#[path = "a_f1_android_alias.rs"]
+mod android_alias;
 
 const A_TABLES: [&str; 6] = [
     "a_understanding_heads",
@@ -161,9 +164,9 @@ impl ControlledSyntheticRoot {
         if !native_identity_matches(&app.config().identifier, &base) {
             return Err(fail("a_application_identity_preserved"));
         }
-        // Do not canonicalize away symlinks or silently change the storage root.
-        // Actual device path/UID/SELinux/VFS behavior remains a device gate.
-        root_path::check(&base, root_path::Stage::Base).map_err(|code| fail(&code))?;
+        // One OS-owned user-0 alias may name the exact same native directory.
+        // Prove identity/namespace twice; never canonicalize arbitrary links.
+        let base = android_alias::native_base(&base).map_err(|code| fail(&code))?;
         let root = base.join("v15-a");
         match fs::symlink_metadata(&root) {
             Ok(_) => {},

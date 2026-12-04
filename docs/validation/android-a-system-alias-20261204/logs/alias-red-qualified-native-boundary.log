@@ -1,0 +1,21 @@
+
+running 7 tests
+test android_alias::tests::namespace_change_between_checks_is_preserved ... ok
+test android_alias::tests::mismatched_inode_device_uid_or_app_symlink_refuse ... ok
+test android_alias::tests::normal_strict_path_needs_no_alias_reads ... ok
+
+thread 'android_alias::tests::qualified_os_alias_keeps_exact_same_directory_identity' (14277) panicked at /workspace/a-android-publish-20261202/src-tauri/src/a_f1_android_alias.rs:58:48:
+called `Result::unwrap()` on an `Err` value: "a_root_path_preserved:b1_symlink"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test android_alias::tests::unknown_namespace_and_non_parent_rejection_never_normalize ... ok
+test android_alias::tests::unreadable_metadata_or_target_path_rejection_remain_fail_closed ... ok
+test android_alias::tests::qualified_os_alias_keeps_exact_same_directory_identity ... FAILED
+test android_alias::tests::wrong_link_target_owner_or_system_permissions_refuse ... ok
+
+failures:
+
+failures:
+    android_alias::tests::qualified_os_alias_keeps_exact_same_directory_identity
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+

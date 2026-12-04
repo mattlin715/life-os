@@ -1,0 +1,236 @@
+{
+  "base": "3e48f45f17986e7461624e38418777b5c9e70e79",
+  "status": "identity-preserving native OS alias fix candidate; device observation pending",
+  "red": {
+    "cases": 7,
+    "passed": 6,
+    "failed": 1,
+    "exit": 101,
+    "original_failure": "a_root_path_preserved:b1_symlink"
+  },
+  "green_standalone": {
+    "cases": 9,
+    "passed": 9,
+    "exit": 0
+  },
+  "integrated_alias": {
+    "cases": 9,
+    "passed": 9,
+    "exit": 0,
+    "same_9_as_standalone": true
+  },
+  "P0_callers": {
+    "exact_cases": 5,
+    "passed": 5,
+    "exit_each": 0,
+    "new_private_symlink_case": 1
+  },
+  "unique_green_cases": 14,
+  "green_executions": 23,
+  "host_cases": [
+    {
+      "filter": "schema_v5_migration::a_f1_host::android_alias::tests",
+      "argv": [
+        "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+        "schema_v5_migration::a_f1_host::android_alias::tests",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "actual_passed": 9,
+      "raw_log": "case-0.log"
+    },
+    {
+      "filter": "schema_v5_migration::a_f1_host::tests::p0_android_os_alias_never_authorizes_private_profile_symlink",
+      "argv": [
+        "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+        "schema_v5_migration::a_f1_host::tests::p0_android_os_alias_never_authorizes_private_profile_symlink",
+        "--nocapture",
+        "--test-threads=1",
+        "--exact"
+      ],
+      "exit": 0,
+      "actual_passed": 1,
+      "raw_log": "case-1.log"
+    },
+    {
+      "filter": "schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim",
+      "argv": [
+        "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+        "schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim",
+        "--nocapture",
+        "--test-threads=1",
+        "--exact"
+      ],
+      "exit": 0,
+      "actual_passed": 1,
+      "raw_log": "case-2.log"
+    },
+    {
+      "filter": "schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability",
+      "argv": [
+        "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+        "schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability",
+        "--nocapture",
+        "--test-threads=1",
+        "--exact"
+      ],
+      "exit": 0,
+      "actual_passed": 1,
+      "raw_log": "case-3.log"
+    },
+    {
+      "filter": "schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write",
+      "argv": [
+        "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+        "schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write",
+        "--nocapture",
+        "--test-threads=1",
+        "--exact"
+      ],
+      "exit": 0,
+      "actual_passed": 1,
+      "raw_log": "case-4.log"
+    },
+    {
+      "filter": "schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite",
+      "argv": [
+        "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+        "schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite",
+        "--nocapture",
+        "--test-threads=1",
+        "--exact"
+      ],
+      "exit": 0,
+      "actual_passed": 1,
+      "raw_log": "case-5.log"
+    }
+  ],
+  "commands": [
+    {
+      "label": "alias-red-compile",
+      "argv": [
+        "/workspace/a-android-stage-20261202/tools/rust-1.96.1/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "/workspace/a-android-system-alias-20261204/alias_harness.rs",
+        "-o",
+        "/workspace/a-android-system-alias-20261204/alias-tests"
+      ],
+      "exit": 0,
+      "raw_log": "logs/alias-red-compile.log"
+    },
+    {
+      "label": "alias-red-qualified-native-boundary",
+      "argv": [
+        "/workspace/a-android-system-alias-20261204/alias-tests",
+        "android_alias::tests",
+        "--nocapture"
+      ],
+      "exit": 101,
+      "raw_log": "logs/alias-red-qualified-native-boundary.log"
+    },
+    {
+      "label": "alias-green-compile",
+      "argv": [
+        "/workspace/a-android-stage-20261202/tools/rust-1.96.1/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "/workspace/a-android-system-alias-20261204/alias_harness.rs",
+        "-o",
+        "/workspace/a-android-system-alias-20261204/alias-tests-green"
+      ],
+      "exit": 0,
+      "raw_log": "logs/alias-green-compile.log"
+    },
+    {
+      "label": "alias-green-policy-regressions",
+      "argv": [
+        "/workspace/a-android-system-alias-20261204/alias-tests-green",
+        "android_alias::tests",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "raw_log": "logs/alias-green-policy-regressions.log"
+    },
+    {
+      "label": "native-alias-policy-and-p0-callers",
+      "argv": [
+        "python3",
+        "/workspace/a-android-system-alias-20261204/run_host.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/native-alias-policy-and-p0-callers.log"
+    },
+    {
+      "label": "android-native-system-alias",
+      "argv": [
+        "python3",
+        "/workspace/a-android-system-alias-20261204/build_arm64.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/android-native-system-alias.log"
+    },
+    {
+      "label": "system-alias-native-staging",
+      "argv": [
+        "python3",
+        "/workspace/a-android-system-alias-20261204/stage_native.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/system-alias-native-staging.log"
+    },
+    {
+      "label": "system-alias-assets-binding",
+      "argv": [
+        "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+        "/workspace/a-android-system-alias-20261204/verify_embedded_assets.mjs"
+      ],
+      "exit": 0,
+      "raw_log": "logs/system-alias-assets-binding.log"
+    },
+    {
+      "label": "system-alias-JNI-exports",
+      "argv": [
+        "python3",
+        "/workspace/a-android-system-alias-20261204/check_jni.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/system-alias-JNI-exports.log"
+    },
+    {
+      "label": "system-alias-apk-assembly",
+      "argv": [
+        "python3",
+        "/workspace/a-android-system-alias-20261204/assemble_apk.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/system-alias-apk-assembly.log"
+    },
+    {
+      "label": "system-alias-apk-inspection",
+      "argv": [
+        "python3",
+        "/workspace/a-android-system-alias-20261204/inspect_apk.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/system-alias-apk-inspection.log"
+    },
+    {
+      "label": "system-alias-preservation-and-delivery",
+      "argv": [
+        "python3",
+        "/workspace/a-android-system-alias-20261204/verify_preservation.py"
+      ],
+      "exit": 0,
+      "raw_log": "logs/system-alias-preservation-and-delivery.log"
+    }
+  ],
+  "device_last_observed": "a_root_path_preserved:b1_symlink; version5 startup not yet observed",
+  "workflow": "implementation/23 unchanged",
+  "not_run": [
+    "version5 Android startup / cold reopen / P0 / minimum journey / device lifecycle",
+    "Windows canonical",
+    "legacy unknown-journal recovery"
+  ]
+}
