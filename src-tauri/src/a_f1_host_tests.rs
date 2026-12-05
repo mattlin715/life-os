@@ -8,6 +8,8 @@ use tempfile::TempDir;
 mod application;
 #[path = "a_f1_initialization_repair_tests.rs"]
 mod initialization_repair;
+#[path = "a_f1_io_probe_tests.rs"]
+mod io_probe;
 
 const AT: &str = "2026-11-30T00:00:00.000Z";
 const LATER: &str = "2026-11-30T00:00:01.000Z";

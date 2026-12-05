@@ -2,6 +2,26 @@
 
 Status: engineering candidate; Android device acceptance pending.
 
+Current APK 0.3.7 / vc8 is a **temporary read-only diagnostic candidate** after
+the device reported `a_io_preserved` on vc7. Storage stays paused intentionally,
+including for apparently complete files. Its native entry only binds the fixed
+OS root without creating it and reads a bounded snapshot. No SQLite connection,
+initialization, completion retry, sync, publication or mutation is performed.
+Only a temporary advisory lock on the existing read-only lock descriptor is used
+to exclude cooperative writers; its bytes and every attempt record are unchanged.
+
+The screen's `a_diag_preserved` code contains `f` known-file flags and `z` zero-byte
+flags: lock=1, live DB=2, live receipt=4, pending DB=8, pending receipt=16,
+rollback journal=32. `e` is only the observed prior record shape/stage. `h`/`p`
+indicate a live/pending 100-byte SQLite header with version15001; `c`/`q` indicate
+a live/pending bounded receipt with matching A identity/version fields. These
+observations are not full S3, integrity, durability, provenance or readiness proof.
+Unknown entries/shapes, races or read/lock errors stop with bounded identifiers.
+Numeric errno belongs only to the current read-only probe, never an invented
+historical errno. The original generic failure discarded its operation and errno;
+no new output is represented as its original trace. The device snapshot is needed
+before deciding any further state-changing remedy.
+
 This independent, offline application uses `com.lifeos.review.v15.a`, feature
 `android-v15-understanding-a`, capability `v15-understanding-a`, schema 15001.
 It is for fictional content only. It supplies no provider, credentials, import,
@@ -101,7 +121,7 @@ compile-time assertion rejects Tauri's mobile dev-server proxy. A debug APK can
 still serve embedded offline assets; Cargo's debug profile does not imply that
 the Tauri `dev` configuration is appropriate for this candidate. Do not work
 around a page-load failure by enabling network access or a development server.
-The A config sets versionCode 7 / versionName 0.3.6 for an in-place update using
+The A config sets versionCode 8 / versionName 0.3.7 for an in-place update using
 the same application ID and signer. VersionCode 2 repaired offline asset loading;
 its first device run then exposed an unclassified storage-startup failure.
 VersionCode 3 displays only a bounded native error code and disables navigation
@@ -122,6 +142,8 @@ lock-only initialization preservation. Existing incomplete files remain preserve
 The next device observation was `a_initialization_lock_only_preserved`. VersionCode
 7 adds only the separately authorized completion above; unknown or partial business
 data remain preserved and blocked. Device startup/P0 still requires observation.
+The vc7 device then reported `a_io_preserved`; vc8 only diagnoses existing state
+as described at the top and does not retry that failed completion.
 Actual Android admission and the user journey remain pending device observation;
 source or Linux-test success is not device acceptance. The complete v15 interface remains outside
 this minimal Android A synthetic journey.

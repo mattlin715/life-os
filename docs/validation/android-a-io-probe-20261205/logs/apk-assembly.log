@@ -1,0 +1,139 @@
+{
+  "argv": [
+    "/workspace/a-android-io-probe-20261205/apk-source/src-tauri/gen/android/gradlew",
+    ":app:assembleDebug",
+    "--no-daemon",
+    "--max-workers=2",
+    "--offline",
+    "--init-script",
+    "/workspace/a-android-io-probe-20261205/print-build-inputs.gradle"
+  ],
+  "cwd": "/workspace/a-android-io-probe-20261205/apk-source/src-tauri/gen/android",
+  "JAVA_HOME": "/workspace/a-android-stage-20261202/tools/jdk-21.0.13.1/usr/lib/jvm/java-21-openjdk-amd64",
+  "ANDROID_HOME": "/workspace/a-android-stage-20261202/tools/android-sdk",
+  "ANDROID_USER_HOME": "/workspace/a-android-stage-20261202/android-user-home",
+  "GRADLE_USER_HOME": "/workspace/a-android-stage-20261202/gradle-user-home"
+}
+Picked up JAVA_TOOL_OPTIONS: -Djava.util.prefs.userRoot=/workspace/a-android-io-probe-20261205/java-prefs
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+A_BUILD_INPUT project=:app compileSdk=android-36 buildTools=36.0.0 ndk=30.0.16248370
+A_BUILD_INPUT project=:tauri-android compileSdk=android-36 buildTools=36.0.0 ndk=27.0.12077973
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:generateDebugBuildConfig
+> Task :tauri-android:preBuild UP-TO-DATE
+> Task :tauri-android:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResValues
+> Task :tauri-android:writeDebugAarMetadata
+> Task :tauri-android:generateDebugResValues
+> Task :tauri-android:generateDebugResources
+> Task :app:checkDebugAarMetadata
+> Task :tauri-android:packageDebugResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :tauri-android:extractDeepLinksDebug
+> Task :tauri-android:processDebugManifest
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :tauri-android:parseDebugLocalResources
+> Task :app:mergeDebugResources
+> Task :tauri-android:generateDebugRFile
+> Task :app:packageDebugResources
+> Task :tauri-android:compileDebugLibraryResources
+> Task :tauri-android:checkKotlinGradlePluginConfigurationErrors
+> Task :tauri-android:generateDebugBuildConfig
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugResources
+> Task :tauri-android:javaPreCompileDebug
+> Task :app:javaPreCompileDebug
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :tauri-android:mergeDebugShaders
+> Task :tauri-android:compileDebugShaders NO-SOURCE
+> Task :tauri-android:generateDebugAssets UP-TO-DATE
+> Task :tauri-android:mergeDebugAssets
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeExtDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :tauri-android:mergeDebugJniLibFolders
+> Task :tauri-android:mergeDebugNativeLibs NO-SOURCE
+> Task :tauri-android:copyDebugJniLibsProjectOnly
+> Task :app:mergeDebugNativeLibs
+> Task :app:stripDebugDebugSymbols
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :tauri-android:compileDebugKotlin
+w: file:///workspace/a-f1-native-baseline-20261129/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.11.5/mobile/android/src/main/java/app/tauri/AppPlugin.kt:35:37 'onBackPressed(): Unit' is deprecated. Deprecated in Java
+w: file:///workspace/a-f1-native-baseline-20261129/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.11.5/mobile/android/src/main/java/app/tauri/plugin/Plugin.kt:107:5 'onDestroy(): Unit' is deprecated. use onDestroy(activity: AppCompatActivity) instead
+w: file:///workspace/a-f1-native-baseline-20261129/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.11.5/mobile/android/src/main/java/app/tauri/plugin/Plugin.kt:112:5 'onRestart(): Unit' is deprecated. use onRestart(activity: AppCompatActivity) instead
+w: file:///workspace/a-f1-native-baseline-20261129/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.11.5/mobile/android/src/main/java/app/tauri/plugin/PluginMethodData.kt:11:23 Parameter 'methodDecorator' is never used
+
+> Task :tauri-android:compileDebugJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :tauri-android:processDebugJavaRes
+> Task :tauri-android:bundleLibCompileToJarDebug
+> Task :tauri-android:bundleLibRuntimeToDirDebug
+> Task :app:mergeLibDexDebug
+
+> Task :app:compileDebugKotlin
+w: file:///workspace/a-android-io-probe-20261205/apk-source/src-tauri/gen/android/app/src/main/java/com/lifeos/review/v15/a/RustWebView.kt:26:18 'setter for databaseEnabled: Boolean' is deprecated. Deprecated in Java
+w: file:///workspace/a-android-io-probe-20261205/apk-source/src-tauri/gen/android/app/src/main/java/com/lifeos/review/v15/a/WryActivity.kt:69:46 'onBackPressed(): Unit' is deprecated. This method has been deprecated in favor of using the
+      {@link OnBackPressedDispatcher} via {@link #getOnBackPressedDispatcher()}.
+      The OnBackPressedDispatcher controls how back button events are dispatched
+      to one or more {@link OnBackPressedCallback} objects.
+
+> Task :app:compileDebugJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+
+> Task :app:processDebugJavaRes
+> Task :app:mergeDebugJavaResource
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+
+[Incubating] Problems report is available at: file:///workspace/a-android-io-probe-20261205/apk-source/src-tauri/gen/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 42s
+58 actionable tasks: 58 executed

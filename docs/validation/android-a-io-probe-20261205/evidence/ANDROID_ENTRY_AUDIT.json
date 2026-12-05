@@ -1,0 +1,7 @@
+{
+  "entry_source": "async fn android_owner(app: &tauri::AppHandle) -> Result<Owner, AdmissionFailure> {\n    // vc8 is a read-only diagnostic candidate: no initialization/admission/R1,\n    // including when a prior attempt record is missing or already complete.\n    let root=ControlledSyntheticRoot::from_app_read_only(app)\n        .map_err(|e|AdmissionFailure {code:e.code,sqlite_opens:0,recovery_attempted:false})?;\n    Err(AdmissionFailure {code:io_probe::code(&root),sqlite_opens:0,recovery_attempted:false})\n}\n",
+  "result": "read-only fixed-root probe; always returns paused AdmissionFailure",
+  "no_bootstrap_admit_initialization_or_sqlite_calls": true,
+  "frontend_unchanged": true,
+  "limit": "source/cross-compile audit, not device runtime"
+}

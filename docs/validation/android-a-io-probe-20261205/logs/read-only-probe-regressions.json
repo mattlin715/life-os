@@ -1,0 +1,13 @@
+{
+  "label": "read-only-probe-regressions",
+  "command": [
+    "python3",
+    "/workspace/a-android-io-probe-20261205/run_host.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-05T09:58:25.386829+00:00",
+  "finished_at": "2026-12-05T09:58:25.467247+00:00",
+  "duration_seconds": 0.08,
+  "exit_code": 1,
+  "log": "/workspace/a-android-io-probe-20261205/logs/read-only-probe-regressions.log"
+}

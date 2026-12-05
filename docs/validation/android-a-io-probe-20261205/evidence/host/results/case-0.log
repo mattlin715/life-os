@@ -1,0 +1,26 @@
+
+running 6 tests
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_all_record_stages_and_pending_files_are_observation_only ... empty: a_diag_preserved:f25:z1:e_empty:h0:c0
+invalid: a_diag_preserved:f25:z1:e_invalid:h0:c0
+unknown: a_diag_preserved:f25:z1:e_unknown:h0:c0
+intent: a_diag_preserved:f25:z1:e_intent:h0:c0
+stopped_io: a_diag_preserved:f25:z1:e_stopped_io:h0:c0
+stopped: a_diag_preserved:f25:z1:e_stopped:h0:c0
+published: a_diag_preserved:f25:z1:e_published:h0:c0
+ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_busy_owner_does_not_write_or_bypass_lock ... ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_complete_profile_remains_blocked_and_unknown_journal_is_not_recovered ... ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_lock_only_does_not_start_or_retry_initialization ... a_diag_preserved:f1:z1:e_absent:h0:c0
+a_diag_preserved:f1:z1:e_absent:h0:c0
+ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_original_error_loses_operation_and_errno ... original errno13 and errno2 both become a_io_preserved; historic errno cannot be inferred
+ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_unknown_entries_links_and_oversize_evidence_preserved ... unknown: a_diag_preserved:unknown_entry
+record_link: a_diag_preserved:record_read:shape
+record_large: a_diag_preserved:record_read:shape
+lock_link: a_diag_preserved:file_shape
+root_missing: a_root_path_preserved:p0_missing
+ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 341 filtered out; finished in 0.09s
+

@@ -1,0 +1,21 @@
+{
+  "purpose": "limited disk space; remove only duplicate own-crate Android build-cache cdylib, not original symbols, APKs, source, dependencies, test executables or logs",
+  "preserved_symbols": "/workspace/a-android-init-repair-20261205/native-symbols/liblife_os_lib.so",
+  "sha256": "3ddef1b6d2c13390905b5019c0702a375c9d24379c5a7ed01146fe80f92792af",
+  "removed_cache_names": [
+    {
+      "path": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/liblife_os_lib.so",
+      "bytes": 139010296,
+      "sha256": "3ddef1b6d2c13390905b5019c0702a375c9d24379c5a7ed01146fe80f92792af",
+      "device": 27,
+      "inode": 1512229
+    },
+    {
+      "path": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/deps/liblife_os_lib.so",
+      "bytes": 139010296,
+      "sha256": "3ddef1b6d2c13390905b5019c0702a375c9d24379c5a7ed01146fe80f92792af",
+      "device": 27,
+      "inode": 1512229
+    }
+  ]
+}

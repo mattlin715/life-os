@@ -1,0 +1,13 @@
+{
+  "label": "android-read-only-probe",
+  "command": [
+    "python3",
+    "/workspace/a-android-io-probe-20261205/build_arm64.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-05T10:01:52.665122+00:00",
+  "finished_at": "2026-12-05T10:02:12.781919+00:00",
+  "duration_seconds": 20.117,
+  "exit_code": 0,
+  "log": "/workspace/a-android-io-probe-20261205/logs/android-read-only-probe.log"
+}

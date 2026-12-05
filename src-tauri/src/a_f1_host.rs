@@ -41,6 +41,8 @@ mod root_path;
 mod file_lock;
 #[path = "a_f1_initialization_repair.rs"]
 mod init_repair;
+#[path = "a_f1_io_probe.rs"]
+mod io_probe;
 #[cfg(all(unix, any(test, all(target_os = "android", feature = "android-v15-understanding-a"))))]
 #[path = "a_f1_android_alias.rs"]
 mod android_alias;
@@ -159,8 +161,21 @@ impl ControlledSyntheticRoot {
 
     #[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
     fn from_app(app: &tauri::AppHandle) -> Result<Self, MigrationError> {
-        use tauri::Manager;
         use std::os::unix::fs::DirBuilderExt;
+        let controlled = Self::from_app_read_only(app)?;
+        match fs::symlink_metadata(&controlled.root) {
+            Ok(_) => {},
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                fs::DirBuilder::new().mode(0o700).create(&controlled.root).map_err(io_fail)?;
+            }
+            Err(e) => return Err(io_fail(e)),
+        }
+        Ok(controlled)
+    }
+
+    #[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
+    fn from_app_read_only(app: &tauri::AppHandle) -> Result<Self, MigrationError> {
+        use tauri::Manager;
         if app.config().identifier != APP {
             return Err(fail("a_application_identity_preserved"));
         }
@@ -172,24 +187,17 @@ impl ControlledSyntheticRoot {
         // Prove identity/namespace twice; never canonicalize arbitrary links.
         let base = android_alias::native_base(&base).map_err(|code| fail(&code))?;
         let root = base.join("v15-a");
-        match fs::symlink_metadata(&root) {
-            Ok(_) => {},
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-                fs::DirBuilder::new().mode(0o700).create(&root).map_err(io_fail)?;
-            }
-            Err(e) => return Err(io_fail(e)),
-        }
         Ok(Self { root })
     }
 }
 
 #[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
 async fn android_owner(app: &tauri::AppHandle) -> Result<Owner, AdmissionFailure> {
-    let bootstrap = async {
-        let root = ControlledSyntheticRoot::from_app(app)?;
-        bootstrap_controlled(&root, &api::clock()?).await
-    }.await.map_err(|e| AdmissionFailure { code: e.code, sqlite_opens: 0, recovery_attempted: false })?;
-    admit(&bootstrap, Recovery::TrustedR1).await
+    // vc8 is a read-only diagnostic candidate: no initialization/admission/R1,
+    // including when a prior attempt record is missing or already complete.
+    let root=ControlledSyntheticRoot::from_app_read_only(app)
+        .map_err(|e|AdmissionFailure {code:e.code,sqlite_opens:0,recovery_attempted:false})?;
+    Err(AdmissionFailure {code:io_probe::code(&root),sqlite_opens:0,recovery_attempted:false})
 }
 
 async fn bootstrap_controlled(root: &ControlledSyntheticRoot, at: &str) -> Result<SyntheticProfile, MigrationError> {

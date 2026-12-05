@@ -1,0 +1,17 @@
+{
+  "preserved_symbols": "/workspace/a-android-io-probe-20261205/native-symbols/liblife_os_lib.so",
+  "sha256": "9214320c56749ad22aee923343258e888ebbcc363e87047c839405f7fedf3059",
+  "removed_duplicate_own_cdylib_cache_names": [
+    {
+      "path": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/liblife_os_lib.so",
+      "bytes": 138383704,
+      "sha256": "9214320c56749ad22aee923343258e888ebbcc363e87047c839405f7fedf3059"
+    },
+    {
+      "path": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/deps/liblife_os_lib.so",
+      "bytes": 138383704,
+      "sha256": "9214320c56749ad22aee923343258e888ebbcc363e87047c839405f7fedf3059"
+    }
+  ],
+  "reason": "preserve unique unstripped bytes, make room for direct stripped staging; no source/APK/test/dependency/log removed"
+}

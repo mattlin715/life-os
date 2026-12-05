@@ -1,0 +1,10 @@
+{
+  "name": "LifeOS-Android-A-READONLY-DIAG-0.3.7-vc8-arm64-4bdbfc328dd1.apk",
+  "path": "/workspace/a-android-io-probe-20261205/LifeOS-Android-A-READONLY-DIAG-0.3.7-vc8-arm64-4bdbfc328dd1.apk",
+  "bytes": 34094714,
+  "sha256": "4bdbfc328dd15215ae68bbcd89677848ea2ba7e050d1ff68418073c53bbe78b3",
+  "md5": "c72d46fc46befda3092277262da13563",
+  "checksum_path": "/workspace/a-android-io-probe-20261205/LifeOS-Android-A-READONLY-DIAG-0.3.7-vc8-arm64-4bdbfc328dd1.apk.sha256",
+  "folder_id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5",
+  "purpose": "READ-ONLY paused native diagnosis; no SQLite connection, initialization, completion retry or business mutation; device snapshot pending"
+}

@@ -1,0 +1,13 @@
+{
+  "label": "native-staging",
+  "command": [
+    "python3",
+    "/workspace/a-android-io-probe-20261205/stage_native.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-05T10:03:14.256730+00:00",
+  "finished_at": "2026-12-05T10:03:15.305946+00:00",
+  "duration_seconds": 1.049,
+  "exit_code": 0,
+  "log": "/workspace/a-android-io-probe-20261205/logs/native-staging.log"
+}

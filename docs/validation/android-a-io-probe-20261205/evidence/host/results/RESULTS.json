@@ -1,0 +1,38 @@
+[
+  {
+    "filter": "schema_v5_migration::a_f1_host::tests::io_probe::",
+    "argv": [
+      "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+      "schema_v5_migration::a_f1_host::tests::io_probe::",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "actual_passed": 6,
+    "raw_log": "case-0.log"
+  },
+  {
+    "filter": "schema_v5_migration::a_f1_host::io_probe::tests::",
+    "argv": [
+      "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+      "schema_v5_migration::a_f1_host::io_probe::tests::",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "actual_passed": 1,
+    "raw_log": "case-1.log"
+  },
+  {
+    "filter": "schema_v5_migration::a_f1_host::file_lock::tests::",
+    "argv": [
+      "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+      "schema_v5_migration::a_f1_host::file_lock::tests::",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "actual_passed": 5,
+    "raw_log": "case-2.log"
+  }
+]

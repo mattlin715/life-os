@@ -1,0 +1,15 @@
+{
+  "label": "restore-existing-build-container",
+  "command": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "start",
+    "a-android-stage-20261202"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-05T09:58:42.116478+00:00",
+  "finished_at": "2026-12-05T09:58:42.346975+00:00",
+  "duration_seconds": 0.231,
+  "exit_code": 0,
+  "log": "/workspace/a-android-io-probe-20261205/logs/restore-existing-build-container.log"
+}

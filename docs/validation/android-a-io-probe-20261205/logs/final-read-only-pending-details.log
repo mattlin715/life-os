@@ -1,0 +1,58 @@
+[
+  "python3",
+  "/workspace/a-f1-native-baseline-20261129/docker.py",
+  "exec",
+  "--env",
+  "CARGO_INCREMENTAL=0",
+  "--env",
+  "CARGO_NET_OFFLINE=true",
+  "--env",
+  "AF1_EVIDENCE_DIR=/evidence/io-probe-20261205/pending-details/fixtures",
+  "--workdir",
+  "/evidence/io-probe-20261205/source",
+  "--user",
+  "1000:1000",
+  "a-android-stage-20261202",
+  "bash",
+  "-c",
+  "set -eu\ncargo --version\ncargo test --config 'profile.test.package.life-os.debug=0' --config 'profile.test.package.life-os.strip=\"debuginfo\"' --locked --jobs 2 --manifest-path src-tauri/Cargo.toml --lib --no-run --message-format=json > /evidence/io-probe-20261205/pending-details/build.jsonl\npython3 - <<'INNER'\nimport json,subprocess,pathlib,sys\nrows=[json.loads(x) for x in pathlib.Path('/evidence/io-probe-20261205/pending-details/build.jsonl').read_text().splitlines() if x.startswith('{')]\nbins=[x['executable'] for x in rows if x.get('reason')=='compiler-artifact' and x.get('executable') and x['target']['name']=='life_os_lib']\nassert len(bins)==1,bins\nprofiles=[x['profile'] for x in rows if x.get('executable') in bins]\nassert all(x['debug_assertions'] and str(x['opt_level'])=='0' for x in profiles), profiles\nfilters=['schema_v5_migration::a_f1_host::tests::io_probe::','schema_v5_migration::a_f1_host::io_probe::tests::']\nresults=[]\nfor i,f in enumerate(filters):\n argv=[bins[0],f,'--nocapture','--test-threads=1']\n if i>=3:argv.append('--exact')\n r=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);p=pathlib.Path('/evidence/io-probe-20261205/pending-details')/('case-'+str(i)+'.log');p.write_bytes(r.stdout);print(r.stdout.decode(errors='replace'),flush=True)\n expected=[7,1][i]\n assert r.returncode==0 and ('test result: ok. '+str(expected)+' passed;') in r.stdout.decode(),(f,r.returncode)\n results.append({'filter':f,'argv':argv,'exit':r.returncode,'actual_passed':expected,'raw_log':p.name})\npathlib.Path('/evidence/io-probe-20261205/pending-details/RESULTS.json').write_text(json.dumps(results,indent=2))\nINNER\n"
+]
+cargo 1.96.1 (356927216 2026-06-26)
+   Compiling life-os v0.3.0 (/evidence/io-probe-20261205/source/src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.52s
+
+running 7 tests
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_all_record_stages_and_pending_files_are_observation_only ... empty: a_diag_preserved:f25:z1:e_empty:h0:p0:c0:q0
+invalid: a_diag_preserved:f25:z1:e_invalid:h0:p0:c0:q0
+unknown: a_diag_preserved:f25:z1:e_unknown:h0:p0:c0:q0
+intent: a_diag_preserved:f25:z1:e_intent:h0:p0:c0:q0
+stopped_io: a_diag_preserved:f25:z1:e_stopped_io:h0:p0:c0:q0
+stopped: a_diag_preserved:f25:z1:e_stopped:h0:p0:c0:q0
+published: a_diag_preserved:f25:z1:e_published:h0:p0:c0:q0
+ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_busy_owner_does_not_write_or_bypass_lock ... ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_complete_profile_remains_blocked_and_unknown_journal_is_not_recovered ... ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_lock_only_does_not_start_or_retry_initialization ... a_diag_preserved:f1:z1:e_absent:h0:p0:c0:q0
+a_diag_preserved:f1:z1:e_absent:h0:p0:c0:q0
+ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_original_error_loses_operation_and_errno ... original errno13 and errno2 both become a_io_preserved; historic errno cannot be inferred
+ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_real_prepared_files_and_stopped_io_are_not_finished_or_replayed ... controlled synthetic fault, not a phone result: a_diag_preserved:f25:z1:e_stopped_io:h0:p1:c0:q1
+ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_unknown_entries_links_and_oversize_evidence_preserved ... unknown: a_diag_preserved:unknown_entry
+record_link: a_diag_preserved:record_read:shape
+record_large: a_diag_preserved:record_read:shape
+lock_link: a_diag_preserved:file_shape
+root_missing: a_root_path_preserved:p0_missing
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 341 filtered out; finished in 0.16s
+
+
+
+running 1 test
+test schema_v5_migration::a_f1_host::io_probe::tests::probe_codes_never_include_path_or_arbitrary_os_message ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.00s
+
+

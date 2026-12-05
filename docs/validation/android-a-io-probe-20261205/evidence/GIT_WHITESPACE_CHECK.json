@@ -1,0 +1,31 @@
+[
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit": 2,
+    "stdout": "docs/validation/android-a-io-probe-20261205/TRACKED_SOURCE_DIFF.patch:6: trailing whitespace.\n+ \ndocs/validation/android-a-io-probe-20261205/TRACKED_SOURCE_DIFF.patch:8: trailing whitespace.\n+ \ndocs/validation/android-a-io-probe-20261205/TRACKED_SOURCE_DIFF.patch:64: trailing whitespace.\n+ \ndocs/validation/android-a-io-probe-20261205/TRACKED_SOURCE_DIFF.patch:100: trailing whitespace.\n+ \ndocs/validation/android-a-io-probe-20261205/TRACKED_SOURCE_DIFF.patch:114: trailing whitespace.\n+ \ndocs/validation/android-a-io-probe-20261205/TRACKED_SOURCE_DIFF.patch:126: trailing whitespace.\n+ \ndocs/validation/android-a-io-probe-20261205/evidence/host/pending-details/case-0.log:28: new blank line at EOF.\ndocs/validation/android-a-io-probe-20261205/evidence/host/pending-details/case-1.log:6: new blank line at EOF.\ndocs/validation/android-a-io-probe-20261205/evidence/host/results/case-0.log:26: new blank line at EOF.\ndocs/validation/android-a-io-probe-20261205/evidence/host/results/case-1.log:6: new blank line at EOF.\ndocs/validation/android-a-io-probe-20261205/evidence/host/results/case-2.log:10: new blank line at EOF.\ndocs/validation/android-a-io-probe-20261205/logs/apk-assembly.log:19: trailing whitespace.\n+Daemon will be stopped at the end of the build \ndocs/validation/android-a-io-probe-20261205/logs/final-read-only-pending-details.log:57: new blank line at EOF.\ndocs/validation/android-a-io-probe-20261205/logs/read-only-probe-after-container-start.log:66: new blank line at EOF.\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      "src-tauri/src/a_f1_io_probe.rs",
+      "src-tauri/src/a_f1_io_probe_tests.rs",
+      "src-tauri/src/a_f1_host.rs",
+      "src-tauri/src/a_f1_host_tests.rs",
+      "src-tauri/tauri.android-a.conf.json",
+      "docs/dev/30_Android_A_Synthetic_Candidate.md"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

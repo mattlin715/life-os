@@ -1,0 +1,13 @@
+{
+  "label": "final-read-only-pending-details",
+  "command": [
+    "python3",
+    "/workspace/a-android-io-probe-20261205/run_pending.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-05T10:01:03.644760+00:00",
+  "finished_at": "2026-12-05T10:01:26.685523+00:00",
+  "duration_seconds": 23.041,
+  "exit_code": 0,
+  "log": "/workspace/a-android-io-probe-20261205/logs/final-read-only-pending-details.log"
+}

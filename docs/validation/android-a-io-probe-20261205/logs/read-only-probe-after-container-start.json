@@ -1,0 +1,13 @@
+{
+  "label": "read-only-probe-after-container-start",
+  "command": [
+    "python3",
+    "/workspace/a-android-io-probe-20261205/run_host.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-05T09:58:42.386020+00:00",
+  "finished_at": "2026-12-05T09:59:03.685493+00:00",
+  "duration_seconds": 21.299,
+  "exit_code": 0,
+  "log": "/workspace/a-android-io-probe-20261205/logs/read-only-probe-after-container-start.log"
+}
