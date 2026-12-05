@@ -1,0 +1,24 @@
+{
+  "reason": "space for signed APK packaging; only duplicate old owned Gradle native intermediates",
+  "removed_duplicate_cache_names": [
+    {
+      "cache_path": "/workspace/a-android-io-probe-20261205/apk-source/src-tauri/gen/android/app/build/intermediates/merged_native_libs/debug/mergeDebugNativeLibs/out/lib/arm64-v8a/liblife_os_lib.so",
+      "bytes": 26929152,
+      "sha256": "08301d68044707709cc54386693834cee3cd6271b77484483011f5b1a893c527",
+      "preserved_identical_path": "/workspace/a-android-io-probe-20261205/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so"
+    },
+    {
+      "cache_path": "/workspace/a-android-io-probe-20261205/apk-source/src-tauri/gen/android/app/build/intermediates/merged_jni_libs/debug/mergeDebugJniLibFolders/out/arm64-v8a/liblife_os_lib.so",
+      "bytes": 26929152,
+      "sha256": "08301d68044707709cc54386693834cee3cd6271b77484483011f5b1a893c527",
+      "preserved_identical_path": "/workspace/a-android-io-probe-20261205/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so"
+    },
+    {
+      "cache_path": "/workspace/a-android-io-probe-20261205/apk-source/src-tauri/gen/android/app/build/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/arm64-v8a/liblife_os_lib.so",
+      "bytes": 26929152,
+      "sha256": "08301d68044707709cc54386693834cee3cd6271b77484483011f5b1a893c527",
+      "preserved_identical_path": "/workspace/a-android-io-probe-20261205/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so"
+    }
+  ],
+  "all_APKs_unique_symbols_JNI_sources_logs_unchanged": true
+}

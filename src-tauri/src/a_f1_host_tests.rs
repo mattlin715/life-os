@@ -10,6 +10,8 @@ mod application;
 mod initialization_repair;
 #[path = "a_f1_io_probe_tests.rs"]
 mod io_probe;
+#[path = "a_f1_pending_finish_tests.rs"]
+mod pending_finish;
 
 const AT: &str = "2026-11-30T00:00:00.000Z";
 const LATER: &str = "2026-11-30T00:00:01.000Z";
@@ -1029,6 +1031,10 @@ fn subprocess_fixture() {
         .build()
         .unwrap();
     runtime.block_on(async {
+        if let Some(stage)=mode.strip_prefix("finish_") {
+            let control=ControlledSyntheticRoot::fixture_native_context(&p.root);
+            super::pending_finish::complete_with_hook(&control,NEXT,|point|{if point==stage{std::process::abort()}Ok(())}).await.unwrap();return
+        }
         if let Some(stage)=mode.strip_prefix("repair_") {
             let control=ControlledSyntheticRoot::fixture_native_context(&p.root);
             init_repair::complete_with_hook(&control,AT,|point|{if point==stage{std::process::abort()}Ok(())}).await.unwrap();return

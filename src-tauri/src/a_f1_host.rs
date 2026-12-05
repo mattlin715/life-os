@@ -43,6 +43,10 @@ mod file_lock;
 mod init_repair;
 #[path = "a_f1_io_probe.rs"]
 mod io_probe;
+#[path = "a_f1_android_publish.rs"]
+mod android_publish;
+#[path = "a_f1_pending_finish.rs"]
+mod pending_finish;
 #[cfg(all(unix, any(test, all(target_os = "android", feature = "android-v15-understanding-a"))))]
 #[path = "a_f1_android_alias.rs"]
 mod android_alias;
@@ -192,12 +196,13 @@ impl ControlledSyntheticRoot {
 }
 
 #[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
-async fn android_owner(app: &tauri::AppHandle) -> Result<Owner, AdmissionFailure> {
-    // vc8 is a read-only diagnostic candidate: no initialization/admission/R1,
-    // including when a prior attempt record is missing or already complete.
-    let root=ControlledSyntheticRoot::from_app_read_only(app)
-        .map_err(|e|AdmissionFailure {code:e.code,sqlite_opens:0,recovery_attempted:false})?;
-    Err(AdmissionFailure {code:io_probe::code(&root),sqlite_opens:0,recovery_attempted:false})
+async fn android_owner(app: &tauri::AppHandle) -> Result<Owner, MigrationError> {
+    // vc9 only completes the separately authorized existing pending pair.
+    // Missing/empty/lock-only roots never trigger another initialization.
+    // Bootstrap errors are code-only, not fabricated SQLite-open counters.
+    let root=ControlledSyntheticRoot::from_app_read_only(app)?;
+    let profile=pending_finish::entry(&root,&api::clock()?).await?;
+    admit(&profile,Recovery::TrustedR1).await.map_err(|e|fail(&e.code))
 }
 
 async fn bootstrap_controlled(root: &ControlledSyntheticRoot, at: &str) -> Result<SyntheticProfile, MigrationError> {
@@ -298,6 +303,23 @@ fn publish_new(
     hook: &mut impl FnMut(&str) -> Result<(), MigrationError>,
     point: &str,
 ) -> Result<(), MigrationError> {
+    #[cfg(target_os = "android")]
+    {
+        if pending.parent()!=live.parent(){return Err(fail("a_publish_preserved:directory_mismatch"));}
+        let publisher=android_publish::Publisher::system()?;
+        let original=file_identity(pending)?;
+        let dir=File::open(pending.parent().unwrap()).map_err(|e|android_publish::io("directory_open",e))?;
+        let from=pending.file_name().and_then(|s|s.to_str()).ok_or_else(||fail("a_publish_preserved:name"))?;
+        let to=live.file_name().and_then(|s|s.to_str()).ok_or_else(||fail("a_publish_preserved:name"))?;
+        publisher.move_name(&dir,from,to).map_err(|e|android_publish::io("fresh_move",e))?;
+        dir.sync_all().map_err(|e|android_publish::io("fresh_directory_sync",e))?;
+        hook(point)?;
+        if file_identity(live)?!=original{return Err(fail("a_publication_conflict_preserved"));}
+        match fs::symlink_metadata(pending){Err(e)if e.kind()==std::io::ErrorKind::NotFound=>{},Err(e)=>return Err(android_publish::io("fresh_source_check",e)),Ok(_)=>return Err(fail("a_publication_conflict_preserved"))}
+        return Ok(());
+    }
+    #[cfg(not(target_os = "android"))]
+    {
     // Same-filesystem link publication is no-replace. A conflict never overwrites
     // an unknown target. Interruption before retiring our pending name is mixed.
     fs::hard_link(pending, live).map_err(io_fail)?;
@@ -319,6 +341,7 @@ fn publish_new(
     }
     fs::remove_file(pending).map_err(io_fail)?;
     Ok(())
+    }
 }
 // The SQLx worker is asynchronous. On an early error, close and join before
 // releasing the owner/OS lock; a bare connection Drop is not that proof.

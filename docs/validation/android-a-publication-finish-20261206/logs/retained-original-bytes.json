@@ -1,0 +1,13 @@
+{
+  "label": "retained-original-bytes",
+  "command": [
+    "python3",
+    "/workspace/a-android-publish-finish-20261206/run_originals.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-05T22:36:38.516688+00:00",
+  "finished_at": "2026-12-05T22:37:02.913288+00:00",
+  "duration_seconds": 24.397,
+  "exit_code": 0,
+  "log": "/workspace/a-android-publish-finish-20261206/logs/retained-original-bytes.log"
+}

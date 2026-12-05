@@ -1,0 +1,10 @@
+
+running 5 tests
+test schema_v5_migration::a_f1_host::file_lock::tests::contention_remains_busy ... ok
+test schema_v5_migration::a_f1_host::file_lock::tests::io_failure_is_not_contention ... ok
+test schema_v5_migration::a_f1_host::file_lock::tests::native_and_std_locks_interoperate_both_directions ... ok
+test schema_v5_migration::a_f1_host::file_lock::tests::separate_open_blocks_until_last_owner_clone_closes ... ok
+test schema_v5_migration::a_f1_host::file_lock::tests::unsupported_is_not_contention ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 353 filtered out; finished in 0.00s
+

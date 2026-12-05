@@ -1,0 +1,13 @@
+{
+  "label": "final-native-source-and-counts",
+  "command": [
+    "python3",
+    "/workspace/a-android-publish-finish-20261206/run_final_counts.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-05T22:33:32.248789+00:00",
+  "finished_at": "2026-12-05T22:34:06.557878+00:00",
+  "duration_seconds": 34.309,
+  "exit_code": 0,
+  "log": "/workspace/a-android-publish-finish-20261206/logs/final-native-source-and-counts.log"
+}

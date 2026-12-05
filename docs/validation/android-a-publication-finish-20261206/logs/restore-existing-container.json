@@ -1,0 +1,15 @@
+{
+  "label": "restore-existing-container",
+  "command": [
+    "python3",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "start",
+    "a-android-stage-20261202"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-05T22:18:41.814306+00:00",
+  "finished_at": "2026-12-05T22:18:42.023077+00:00",
+  "duration_seconds": 0.209,
+  "exit_code": 0,
+  "log": "/workspace/a-android-publish-finish-20261206/logs/restore-existing-container.log"
+}

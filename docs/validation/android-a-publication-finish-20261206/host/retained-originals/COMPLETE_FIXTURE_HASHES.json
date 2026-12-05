@@ -1,0 +1,33 @@
+{
+  "all_files": {
+    "case-0.log": {
+      "bytes": 255,
+      "sha256": "c5385e9c9efd5bca96cb2c5c5b1ab581896d3e0714f14d032b626ee133f8a449"
+    },
+    "build.jsonl": {
+      "bytes": 373020,
+      "sha256": "0f937e2315e39a9549cbe07b69fd126214ed5c2b5c0bfbd21b3c5d123e8b301a"
+    },
+    "RESULTS.json": {
+      "bytes": 509,
+      "sha256": "0fec832929b77c8d41bc55c64d63084d7b2e6c90e3b913e25b14d2fb30d4d6f4"
+    },
+    "fixtures/FINISH-SUCCESS-originals/operation.jsonl": {
+      "bytes": 3117,
+      "sha256": "19ee09e6001ad43fd6b5cf1db5e172c830604d67c7ebdd639754a55eab3a8206"
+    },
+    "fixtures/FINISH-SUCCESS-originals/original-db.bytes": {
+      "bytes": 430080,
+      "sha256": "76499fe8ea8e1f865d4d521ab1251d4f6d8dd2649299618dfe5a04e7390091ea"
+    },
+    "fixtures/FINISH-SUCCESS-originals/original-attempt.bytes": {
+      "bytes": 1055,
+      "sha256": "2f686b448fc58889354783a52439825793296621bc63813aa5fc63e41b67156e"
+    },
+    "fixtures/FINISH-SUCCESS-originals/original-receipt.bytes": {
+      "bytes": 522,
+      "sha256": "81f3e4eec25b5770d62caaf4ddabf99c6fd16596436a8c974e819bc6cd9b3146"
+    }
+  },
+  "excluded_bytes_note": "Only nonrepresentative DB/preimage bytes are hash-indexed instead of copied; all textual originals and representative retained-originals preimages copied byte-exact."
+}

@@ -1,0 +1,17 @@
+{
+  "all_files": {
+    "case-0.log": {
+      "bytes": 848,
+      "sha256": "1efdf27571b2b289018f6d79927fbf9026b7d007db4c397d727f50213c0c8b99"
+    },
+    "build.jsonl": {
+      "bytes": 373021,
+      "sha256": "4d67d98d821f86d684599d025e14c6b831e304bf9e91673d4fec8f34a992ae7c"
+    },
+    "RESULTS.json": {
+      "bytes": 511,
+      "sha256": "e9d7f95b5ef3aa39d53ffae1ae562ed89052bab6e632246b097c640f94ba5388"
+    }
+  },
+  "excluded_bytes_note": "Only nonrepresentative DB/preimage bytes are hash-indexed instead of copied; all textual originals and representative retained-originals preimages copied byte-exact."
+}

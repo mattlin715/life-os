@@ -2,7 +2,31 @@
 
 Status: engineering candidate; Android device acceptance pending.
 
-Current APK 0.3.7 / vc8 is a **temporary read-only diagnostic candidate** after
+Current APK **0.3.8 / vc9** completes only the separately authorized existing
+stopped pending publication. It does not initialize a new profile or replay any
+mutation. It first binds the native fixed root, checks the exact original record
+and file identities, holds the original nonblocking exclusive lock, and preserves
+the pending DB, receipt and original attempt bytes. A same-filesystem native
+`renameat2(RENAME_NOREPLACE)` collision/move probe must pass before those pending
+materials are opened for full S3 verification and per-business-table zero counts.
+After frozen-byte rechecks and explicit file sync, DB and receipt are moved once,
+without overwriting any destination. Android's app policy forbids the former
+hard-link publication technique. The public libc symbol is resolved dynamically
+(introduced API30), keeping minSDK24 loadable; absent support refuses admission.
+No copy/overwrite fallback or security-setting change is provided.
+
+The bounded sibling `v15-a-publish-finish-20261206` contains private preimage copies,
+probe evidence and a new synced `operation.jsonl`; the original
+`v15-a-init-repair-20261205.jsonl` is never changed. Unknown content, failed checks,
+conflicts and incomplete operation evidence stop and preserve material, without
+automatic retry. Only a fully consistent completed record allows ordinary reopen;
+the current business DB may subsequently change through normal authorized work.
+These records are operation evidence, not authenticated provenance or general
+backup/recovery. Current native entry accepts this exact pending case or an
+already complete profile; fresh/sole-lock initialization is intentionally paused.
+Actual Android publication, P0 and the user journey remain pending observation.
+
+Historical APK 0.3.7 / vc8 was a **temporary read-only diagnostic candidate** after
 the device reported `a_io_preserved` on vc7. Storage stays paused intentionally,
 including for apparently complete files. Its native entry only binds the fixed
 OS root without creating it and reads a bounded snapshot. No SQLite connection,
@@ -64,7 +88,8 @@ It is the same OS-assigned directory, not an alternate root or migration.
 The physical spelling must pass the original strict ancestor checks; private
 child links and every other alias remain rejected. No generic canonicalization,
 receipt-based authority, extra filesystem permission or trust marker is added.
-An empty controlled root may initialize; existing content must pass bounded receipt,
+The original host initializer supports an empty controlled root; the current
+Android native entry does not invoke it. Existing content must pass bounded receipt,
 header, file/identity, sidecar and lock checks before SQLite opens. Restart reconstructs
 per-process identities under the existing controlled-root/cooperative-writer trust
 model; a copyable receipt is not authenticated provenance. No new marker/second DB
@@ -121,7 +146,7 @@ compile-time assertion rejects Tauri's mobile dev-server proxy. A debug APK can
 still serve embedded offline assets; Cargo's debug profile does not imply that
 the Tauri `dev` configuration is appropriate for this candidate. Do not work
 around a page-load failure by enabling network access or a development server.
-The A config sets versionCode 8 / versionName 0.3.7 for an in-place update using
+The A config sets versionCode 9 / versionName 0.3.8 for an in-place update using
 the same application ID and signer. VersionCode 2 repaired offline asset loading;
 its first device run then exposed an unclassified storage-startup failure.
 VersionCode 3 displays only a bounded native error code and disables navigation
@@ -142,8 +167,13 @@ lock-only initialization preservation. Existing incomplete files remain preserve
 The next device observation was `a_initialization_lock_only_preserved`. VersionCode
 7 adds only the separately authorized completion above; unknown or partial business
 data remain preserved and blocked. Device startup/P0 still requires observation.
-The vc7 device then reported `a_io_preserved`; vc8 only diagnoses existing state
-as described at the top and does not retry that failed completion.
+The vc7 device then reported `a_io_preserved`; vc8 only diagnosed existing state
+and did not retry that failed completion. Its observed
+`a_diag_preserved:f25:z1:e_stopped_io:h0:p1:c0:q1` identified pending files and
+the stopped record, without proving full S3 or emptiness. VersionCode 9 implements
+the separately authorized bounded publication described above. The old generic
+error lost its operation/errno; the hard-link policy conflict is confirmed in
+source, not claimed as a recovered original device trace.
 Actual Android admission and the user journey remain pending device observation;
 source or Linux-test success is not device acceptance. The complete v15 interface remains outside
 this minimal Android A synthetic journey.

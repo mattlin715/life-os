@@ -1,0 +1,69 @@
+{
+  "reason": "61MiB free; preserve all external APK paths and original bytes while deduplicating exact duplicate copies only",
+  "operations": [
+    {
+      "duplicate": "/workspace/a-android-offline-20261204/apk-source/src-tauri/gen/android/app/build/outputs/apk/debug/app-debug.apk",
+      "keeper": "/workspace/a-android-offline-20261204/LifeOS-Android-A-0.3.1-vc2-arm64-4f012690f84a.apk",
+      "sha256": "4f012690f84a705a1223ef30246aa47baf03bb1693300c39de4bcc0381d5c406",
+      "bytes": 61228348,
+      "old_inode": 1374766,
+      "keeper_inode": 1374824,
+      "same_inode_after": true
+    },
+    {
+      "duplicate": "/workspace/a-android-startup-diagnostic-20261204/apk-source/src-tauri/gen/android/app/build/outputs/apk/debug/app-debug.apk",
+      "keeper": "/workspace/a-android-startup-diagnostic-20261204/LifeOS-Android-A-0.3.2-vc3-diagnostic-c0703d2a438e.apk",
+      "sha256": "c0703d2a438e54e5dd1bcf88dfb22bfe1f266d9df36e2385fe2da9e7888ecd16",
+      "bytes": 34191654,
+      "old_inode": 1376277,
+      "keeper_inode": 1376294,
+      "same_inode_after": true
+    },
+    {
+      "duplicate": "/workspace/a-android-root-diagnostic-20261204/apk-source/src-tauri/gen/android/app/build/outputs/apk/debug/app-debug.apk",
+      "keeper": "/workspace/a-android-root-diagnostic-20261204/LifeOS-Android-A-0.3.3-vc4-rootdiag-2a48eaed3ba9.apk",
+      "sha256": "2a48eaed3ba9aaa9f1c9258406abc30c0fadccbc431fe0f90fa2b429757cd963",
+      "bytes": 34083306,
+      "old_inode": 1378022,
+      "keeper_inode": 1376710,
+      "same_inode_after": true
+    },
+    {
+      "duplicate": "/workspace/a-android-system-alias-20261204/apk-source/src-tauri/gen/android/app/build/outputs/apk/debug/app-debug.apk",
+      "keeper": "/workspace/a-android-system-alias-20261204/LifeOS-Android-A-0.3.4-vc5-arm64-088cd9547bae.apk",
+      "sha256": "088cd9547bae712fb55fd7ab0c46767b08c212d75da963e34bb41cb2d3ce1c4d",
+      "bytes": 34115666,
+      "old_inode": 1379600,
+      "keeper_inode": 1379179,
+      "same_inode_after": true
+    },
+    {
+      "duplicate": "/workspace/a-android-native-lock-20261204/apk-source/src-tauri/gen/android/app/build/outputs/apk/debug/app-debug.apk",
+      "keeper": "/workspace/a-android-native-lock-20261204/LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk",
+      "sha256": "5fe80bd1e351f5d82d507b42044cf76d7353733b6f6b591a00e9b6b335e964b7",
+      "bytes": 34124594,
+      "old_inode": 2167347,
+      "keeper_inode": 1381069,
+      "same_inode_after": true
+    },
+    {
+      "duplicate": "/workspace/a-android-init-repair-20261205/apk-source/src-tauri/gen/android/app/build/outputs/apk/debug/app-debug.apk",
+      "keeper": "/workspace/a-android-init-repair-20261205/LifeOS-Android-A-0.3.6-vc7-arm64-10e3660dc202.apk",
+      "sha256": "10e3660dc20281d00d176c03e5968fed8b5426e0ab6abf4c0551d6883d134dfc",
+      "bytes": 34249942,
+      "old_inode": 2953619,
+      "keeper_inode": 1643233,
+      "same_inode_after": true
+    },
+    {
+      "duplicate": "/workspace/a-android-io-probe-20261205/apk-source/src-tauri/gen/android/app/build/outputs/apk/debug/app-debug.apk",
+      "keeper": "/workspace/a-android-io-probe-20261205/LifeOS-Android-A-READONLY-DIAG-0.3.7-vc8-arm64-4bdbfc328dd1.apk",
+      "sha256": "4bdbfc328dd15215ae68bbcd89677848ea2ba7e050d1ff68418073c53bbe78b3",
+      "bytes": 34094714,
+      "old_inode": 3084662,
+      "keeper_inode": 1381114,
+      "same_inode_after": true
+    }
+  ],
+  "unique_APKs_symbols_sources_logs_control_files_removed": false
+}

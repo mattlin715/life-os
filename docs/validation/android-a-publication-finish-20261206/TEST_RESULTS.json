@@ -1,0 +1,140 @@
+{
+  "groups": {
+    "red": [
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::pending_finish::finish_existing_pending_pair_keeps_bytes_old_record_and_lock_then_reopens",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::pending_finish::finish_existing_pending_pair_keeps_bytes_old_record_and_lock_then_reopens",
+          "--nocapture",
+          "--test-threads=1",
+          "--exact"
+        ],
+        "exit": 101,
+        "actual_passed": 0,
+        "raw_log": "case-0.log"
+      }
+    ],
+    "green": [
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::pending_finish::",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::pending_finish::",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 0,
+        "actual_passed": 10,
+        "raw_log": "case-0.log"
+      },
+      {
+        "filter": "schema_v5_migration::a_f1_host::file_lock::tests::",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::file_lock::tests::",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 0,
+        "actual_passed": 5,
+        "raw_log": "case-1.log"
+      },
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::initialization_each_process_interruption_preserves_mixed_or_published_bytes_without_reinitialization",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::initialization_each_process_interruption_preserves_mixed_or_published_bytes_without_reinitialization",
+          "--nocapture",
+          "--test-threads=1",
+          "--exact"
+        ],
+        "exit": 0,
+        "actual_passed": 1,
+        "raw_log": "case-2.log"
+      },
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::application::p2_fixed_api_journey_exact_sources_revisions_and_followup",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::application::p2_fixed_api_journey_exact_sources_revisions_and_followup",
+          "--nocapture",
+          "--test-threads=1",
+          "--exact"
+        ],
+        "exit": 0,
+        "actual_passed": 1,
+        "raw_log": "case-3.log"
+      },
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability",
+          "--nocapture",
+          "--test-threads=1",
+          "--exact"
+        ],
+        "exit": 0,
+        "actual_passed": 1,
+        "raw_log": "case-4.log"
+      }
+    ],
+    "final-guard": [
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::pending_finish::",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::pending_finish::",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 0,
+        "actual_passed": 11,
+        "raw_log": "case-0.log"
+      }
+    ],
+    "final-counts": [
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::pending_finish::",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::pending_finish::",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 0,
+        "actual_passed": 11,
+        "raw_log": "case-0.log"
+      }
+    ],
+    "retained-originals": [
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::pending_finish::finish_existing_pending_pair_keeps_bytes_old_record_and_lock_then_reopens",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::pending_finish::finish_existing_pending_pair_keeps_bytes_old_record_and_lock_then_reopens",
+          "--nocapture",
+          "--test-threads=1",
+          "--exact"
+        ],
+        "exit": 0,
+        "actual_passed": 1,
+        "raw_log": "case-0.log"
+      }
+    ]
+  },
+  "unique_green_top_level_cases": 19,
+  "green_test_executions_including_repeats": 41,
+  "new_cases": 11,
+  "existing_lock_and_callers": 8,
+  "actual_SIGABRT_points_per_new_crash_test": 13,
+  "old_initializer_SIGABRT_points": 10,
+  "red_test_exit": 101,
+  "red_wrapper_exit": 0,
+  "initial_stopped_container_wrapper_exit": 1,
+  "device_publication_P0_and_journey": "not_run",
+  "Windows_canonical": "not_run",
+  "old_unknown_journal_recovery": "not_run preserved",
+  "frontend_v5_governance_full_baselines": "not_run unchanged sources; unnecessary for this scoped fix"
+}

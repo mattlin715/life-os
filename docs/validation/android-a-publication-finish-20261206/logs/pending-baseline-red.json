@@ -1,0 +1,13 @@
+{
+  "label": "pending-baseline-red",
+  "command": [
+    "python3",
+    "/workspace/a-android-publish-finish-20261206/run_red.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-05T22:18:35.216219+00:00",
+  "finished_at": "2026-12-05T22:18:35.298578+00:00",
+  "duration_seconds": 0.082,
+  "exit_code": 1,
+  "log": "/workspace/a-android-publish-finish-20261206/logs/pending-baseline-red.log"
+}

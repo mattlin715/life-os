@@ -1,0 +1,98 @@
+{
+  "checked_at_utc": "2026-12-05T22:49:01.101959+00:00",
+  "checks": {
+    "official_inventory_equal": true,
+    "official_1185_bytes_equal": true,
+    "official_head_equal": true,
+    "official_status_equal": true,
+    "official_index_equal": true,
+    "candidate_baseline_controls_equal": true,
+    "candidate_head_parent_equal": true,
+    "all_eight_prior_APKs_bytes_equal": true,
+    "original_host_fixture_equal": true,
+    "all_apk_compiled_inputs_equal": true,
+    "original_initializer_body_byte_equal": true,
+    "protected_source_bytes_equal": true
+  },
+  "official_state": {
+    "status": "implementation",
+    "sequence": 23
+  },
+  "official_index_sha256": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "official_file_count": 1185,
+  "prior_APKs": [
+    {
+      "path": "/workspace/a-android-f1-20261203/apk-source/src-tauri/gen/android/app/build/outputs/apk/debug/app-debug.apk",
+      "expected": "db305d768b6500047cdc805406e8eaeac1f7b5d3a7152a2e8aba500e1c6817d6",
+      "actual": "db305d768b6500047cdc805406e8eaeac1f7b5d3a7152a2e8aba500e1c6817d6"
+    },
+    {
+      "path": "/workspace/a-android-offline-20261204/LifeOS-Android-A-0.3.1-vc2-arm64-4f012690f84a.apk",
+      "expected": "4f012690f84a705a1223ef30246aa47baf03bb1693300c39de4bcc0381d5c406",
+      "actual": "4f012690f84a705a1223ef30246aa47baf03bb1693300c39de4bcc0381d5c406"
+    },
+    {
+      "path": "/workspace/a-android-startup-diagnostic-20261204/LifeOS-Android-A-0.3.2-vc3-diagnostic-c0703d2a438e.apk",
+      "expected": "c0703d2a438e54e5dd1bcf88dfb22bfe1f266d9df36e2385fe2da9e7888ecd16",
+      "actual": "c0703d2a438e54e5dd1bcf88dfb22bfe1f266d9df36e2385fe2da9e7888ecd16"
+    },
+    {
+      "path": "/workspace/a-android-root-diagnostic-20261204/LifeOS-Android-A-0.3.3-vc4-rootdiag-2a48eaed3ba9.apk",
+      "expected": "2a48eaed3ba9aaa9f1c9258406abc30c0fadccbc431fe0f90fa2b429757cd963",
+      "actual": "2a48eaed3ba9aaa9f1c9258406abc30c0fadccbc431fe0f90fa2b429757cd963"
+    },
+    {
+      "path": "/workspace/a-android-system-alias-20261204/LifeOS-Android-A-0.3.4-vc5-arm64-088cd9547bae.apk",
+      "expected": "088cd9547bae712fb55fd7ab0c46767b08c212d75da963e34bb41cb2d3ce1c4d",
+      "actual": "088cd9547bae712fb55fd7ab0c46767b08c212d75da963e34bb41cb2d3ce1c4d"
+    },
+    {
+      "path": "/workspace/a-android-native-lock-20261204/LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk",
+      "expected": "5fe80bd1e351f5d82d507b42044cf76d7353733b6f6b591a00e9b6b335e964b7",
+      "actual": "5fe80bd1e351f5d82d507b42044cf76d7353733b6f6b591a00e9b6b335e964b7"
+    },
+    {
+      "path": "/workspace/a-android-init-repair-20261205/LifeOS-Android-A-0.3.6-vc7-arm64-10e3660dc202.apk",
+      "expected": "10e3660dc20281d00d176c03e5968fed8b5426e0ab6abf4c0551d6883d134dfc",
+      "actual": "10e3660dc20281d00d176c03e5968fed8b5426e0ab6abf4c0551d6883d134dfc"
+    },
+    {
+      "path": "/workspace/a-android-io-probe-20261205/LifeOS-Android-A-READONLY-DIAG-0.3.7-vc8-arm64-4bdbfc328dd1.apk",
+      "expected": "4bdbfc328dd15215ae68bbcd89677848ea2ba7e050d1ff68418073c53bbe78b3",
+      "actual": "4bdbfc328dd15215ae68bbcd89677848ea2ba7e050d1ff68418073c53bbe78b3"
+    }
+  ],
+  "protected_files": {
+    "src-tauri/Cargo.toml": true,
+    "src-tauri/Cargo.lock": true,
+    "pnpm-lock.yaml": true,
+    "src-tauri/src/a_f1_root_path.rs": true,
+    "src-tauri/src/a_f1_file_lock.rs": true,
+    "src-tauri/src/a_f1_initialization_repair.rs": true,
+    "src-tauri/src/a_f1_initialization_repair_tests.rs": true,
+    "src-tauri/src/a_f1_io_probe.rs": true,
+    "src-tauri/src/a_f1_io_probe_tests.rs": true,
+    "src-tauri/src/a_f1_api.rs": true,
+    "src-tauri/src/a_f1_transactions.rs": true,
+    "src-tauri/src/android_v15_a.rs": true,
+    ".github/workflows/check.yml": true,
+    "scripts/verify.ps1": true,
+    "src-tauri/capabilities/android-m0.json": true,
+    "src-tauri/capabilities/android-m1.json": true,
+    "src-tauri/capabilities/android-m2a.json": true,
+    "src-tauri/capabilities/android-m2b.json": true,
+    "src-tauri/capabilities/android-m2c.json": true,
+    "src-tauri/capabilities/default.json": true,
+    "src-tauri/capabilities/v15-understanding-a.json": true,
+    "src/android-v15-a/AndroidAApp.tsx": true,
+    "src/android-v15-a/android-a.css": true,
+    "src/android-v15-a/client.ts": true,
+    "src/android-v15-a/draft.test.ts": true,
+    "src/android-v15-a/draft.ts": true,
+    "src/android-v15-a/flow.test.ts": true,
+    "src/android-v15-a/flow.ts": true,
+    "src/android-v15-a/view.test.ts": true,
+    "src/android-v15-a/view.ts": true
+  },
+  "note": "No workflow command, phone access, source sync into formal checkout, or control-plane write. Candidate .ai is historical baseline, not active status."
+}

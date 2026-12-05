@@ -1,0 +1,10 @@
+{
+  "name": "LifeOS-Android-A-0.3.8-vc9-arm64-ef1af4cb8f4c.apk",
+  "path": "/workspace/a-android-publish-finish-20261206/LifeOS-Android-A-0.3.8-vc9-arm64-ef1af4cb8f4c.apk",
+  "bytes": 34628482,
+  "sha256": "ef1af4cb8f4c62c2e76538944ebac494fdcd3ea3a4032d52d4f117dfc3ef27c2",
+  "md5": "a5e90788974d30862d24a2d70dee7745",
+  "checksum_path": "/workspace/a-android-publish-finish-20261206/LifeOS-Android-A-0.3.8-vc9-arm64-ef1af4cb8f4c.apk.sha256",
+  "folder_id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5",
+  "purpose": "authorized atomic no-replace publication of the existing pending pair once, after native platform/S3/empty graph/frozen-byte checks; no initialization or replay; device result pending"
+}

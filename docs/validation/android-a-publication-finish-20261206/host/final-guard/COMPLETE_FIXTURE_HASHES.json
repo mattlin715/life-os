@@ -1,0 +1,709 @@
+{
+  "all_files": {
+    "case-0.log": {
+      "bytes": 2804,
+      "sha256": "40e06ee43d5c341389d2d930937cfabfca8d6db1bb53774006c665dc4f2009be"
+    },
+    "build.jsonl": {
+      "bytes": 373020,
+      "sha256": "7ccd35e52aac73b8f1fa136c7b3306d1700bb5e88609dc659c8b00f01e34bef5"
+    },
+    "RESULTS.json": {
+      "bytes": 347,
+      "sha256": "2f270ec2074fd7f7b854121512e1a7ac59f9d2fbc1daf03216dd3046b1bfca3d"
+    },
+    "fixtures/finish-race-after_preimages-extra-after.json": {
+      "bytes": 490,
+      "sha256": "7e2025a9719d2e101e3568e3397848d328aae485487842bb8654685d83289209"
+    },
+    "fixtures/FINISH-CRASH-after_receipt_move-before-entry.json": {
+      "bytes": 1532,
+      "sha256": "221d3ae5306602132741d3fbded83c74d3e9242639ece6c5261162fd7167340b"
+    },
+    "fixtures/FINISH-CRASH-after_receipt_move.operation.jsonl": {
+      "bytes": 1923,
+      "sha256": "6ce7ce5cdade296af2991dd72161e25d954b329e489c3d40a65cbe1c701da326"
+    },
+    "fixtures/FINISH-CRASH-after_receipt_move.exit.json": {
+      "bytes": 96,
+      "sha256": "816387b6b1730b280e6d01c911c45595e5de462d0d0bfaa7fd12e652968c562b"
+    },
+    "fixtures/finish-completed-earlier_hash-before.json": {
+      "bytes": 1532,
+      "sha256": "8117ac5f179813c9c52619333b80fcba73dd975d752b87d459acf766640065ee"
+    },
+    "fixtures/finish-race-after_preimages-inode-changed.json": {
+      "bytes": 376,
+      "sha256": "a05c347c950e4b6923808d39c19f0b00ed67f34e35cb55492f23ee94e3b18b19"
+    },
+    "fixtures/finish-completed-s3_flag-after.json": {
+      "bytes": 1532,
+      "sha256": "f2cf45a40e6424f3c6d063985e800f6112b9b4ba4830da95e70c0ac1e18451b8"
+    },
+    "fixtures/finish-race-before_db_move-content-changed.json": {
+      "bytes": 376,
+      "sha256": "77f7b6e014df29c8a1dc05ff3ebf09537bee448e97a4c280dfdccfdcc1996365"
+    },
+    "fixtures/finish-race-after_preimages-root-changed.json": {
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "fixtures/finish-business-root-after.json": {
+      "bytes": 376,
+      "sha256": "bc01fd072cd489f809a16563e588f75eee37beb7d67c2e295393032bba2033a9"
+    },
+    "fixtures/finish-reject-journal-after.json": {
+      "bytes": 715,
+      "sha256": "23efbe5c7814fa911f1587f8ef99b858771bad710cf6369c411c84fdc1c655ab"
+    },
+    "fixtures/FINISH-CRASH-after_receipt_sync.operation.jsonl": {
+      "bytes": 2029,
+      "sha256": "e0f45c30e6f75e6fff23d01f4fdf75c7a589a5a536db57974c9e5799f7c06a74"
+    },
+    "fixtures/finish-s3-after-reentry.json": {
+      "bytes": 1544,
+      "sha256": "58f5e498a7b46fe5d86cc1c5120065ef4f9460621a2cec3f481e3cd999386725"
+    },
+    "fixtures/finish-reject-extra-before.json": {
+      "bytes": 692,
+      "sha256": "0cf9546e223fcce9f6396dd29d17f3d4b69328dace24a5add94db7632f66d654"
+    },
+    "fixtures/finish-failure-before_receipt_move-before-reentry.json": {
+      "bytes": 1540,
+      "sha256": "186cff49ecdf25f5dbb6475373fdeca9c303de1b6779fbecd8600e69baba4fc2"
+    },
+    "fixtures/FINISH-CRASH-before_platform_probe-before-entry.json": {
+      "bytes": 795,
+      "sha256": "b37f9114a7fdc39939c467d0f2df2fba6b34b867bd5f5f3f9fe7ef27b5477e18"
+    },
+    "fixtures/finish-old-attempt-empty-after.json": {
+      "bytes": 647,
+      "sha256": "e122f64ae24e17b0cc28e698a0e125c5ca49cb6b4d4238804db037204808ac2e"
+    },
+    "fixtures/finish-completed-unknown_entry-before.json": {
+      "bytes": 1672,
+      "sha256": "2c1d9e073b6374ddb77f172b63634ddfd50eae893b7cf32ef42b6de51d5694d4"
+    },
+    "fixtures/finish-reject-journal-before.json": {
+      "bytes": 715,
+      "sha256": "23efbe5c7814fa911f1587f8ef99b858771bad710cf6369c411c84fdc1c655ab"
+    },
+    "fixtures/finish-failure-before_db_move-after-reentry.json": {
+      "bytes": 1544,
+      "sha256": "4dfcf85fa53fa33d2c4c63a77e01d5bba46fb1a31b716284aa7791eacda77014"
+    },
+    "fixtures/FINISH-CRASH-after_receipt_sync.command.txt": {
+      "bytes": 943,
+      "sha256": "40f0563e8b5ee0eb343d2898b7a7fe4b15dcd44f538ee1d7fdf2260172ea3d82"
+    },
+    "fixtures/finish-race-before_db_move-root-after.json": {
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "fixtures/FINISH-CRASH-before_db_move.operation.jsonl": {
+      "bytes": 1822,
+      "sha256": "19b6cdfe907d828e946a880692076526d5d6d050125cec18b3a533dd4b273f9b"
+    },
+    "fixtures/FINISH-CRASH-before_receipt_move-before-entry.json": {
+      "bytes": 1540,
+      "sha256": "7e3138778e241d676cf2178786dc5a84957c84ee607b7319a864895e8dcf8829"
+    },
+    "fixtures/finish-old-attempt-unknown-after.json": {
+      "bytes": 787,
+      "sha256": "05770a52d804d51e0207fe72d54c33145ab7c9792153a98ceac29cefd77b7066"
+    },
+    "fixtures/FINISH-CRASH-after_receipt_sync.exit.json": {
+      "bytes": 96,
+      "sha256": "b77d0c894f1553661851e0ab479b1a4759fcffdfdfc0151a5b05dbcb9db1ee3a"
+    },
+    "fixtures/FINISH-CRASH-before_receipt_move.exit.json": {
+      "bytes": 97,
+      "sha256": "60c62756b18939b1046ed8f24f3a7c41d96930b02cd054f86985a0884a1c46fc"
+    },
+    "fixtures/FINISH-CRASH-after_db_move.operation.jsonl": {
+      "bytes": 1822,
+      "sha256": "7c4f47c9dbdfc5b2e1873e95ba79ec20edf2e179fabe743f5fd04be8988ea5c8"
+    },
+    "fixtures/FINISH-CRASH-before_s3.exit.json": {
+      "bytes": 87,
+      "sha256": "46b0b76ddf835d023716f535142e71fe1fff887da58b9cb4ee678dc447932b36"
+    },
+    "fixtures/finish-race-after_s3-extra-after.json": {
+      "bytes": 490,
+      "sha256": "c47b7c7abf157b09c07cf66e728a4006912899a004c9b635d63dd18a37e89e28"
+    },
+    "fixtures/FINISH-CRASH-before_completed.operation.jsonl": {
+      "bytes": 2029,
+      "sha256": "e0dc20f74bb0c0dc2943c5cd83b59d8ede2aac188dc16728e1e858be949daf34"
+    },
+    "fixtures/FINISH-CRASH-after_s3.command.txt": {
+      "bytes": 933,
+      "sha256": "27213c08523c071cb07915343af859b3fed57a6b4409e0b96245379590065662"
+    },
+    "fixtures/FINISH-CRASH-after_db_move.exit.json": {
+      "bytes": 91,
+      "sha256": "6c45c7bebb5a54185cb66d9b990b99333009154af2b3174659903795909a208f"
+    },
+    "fixtures/FINISH-CRASH-after_completed.operation.jsonl": {
+      "bytes": 2349,
+      "sha256": "7fa310567efc90711a653c81dd44aa07de13a454ee4cb8885e4b7bc81830ea4d"
+    },
+    "fixtures/FINISH-CRASH-before_s3.command.txt": {
+      "bytes": 934,
+      "sha256": "695f53b933524c05c3972e70255924ba2f33f81ddcb3ac89fed42156911c4c96"
+    },
+    "fixtures/finish-reject-receipt_time-after.json": {
+      "bytes": 576,
+      "sha256": "19444f719f061062aaa159f6557cd98b796665ac7f92083e2c9fcc0072ce2242"
+    },
+    "fixtures/finish-old-attempt-empty-before.json": {
+      "bytes": 647,
+      "sha256": "e122f64ae24e17b0cc28e698a0e125c5ca49cb6b4d4238804db037204808ac2e"
+    },
+    "fixtures/FINISH-CRASH-before_platform_probe-after-entry.json": {
+      "bytes": 795,
+      "sha256": "b37f9114a7fdc39939c467d0f2df2fba6b34b867bd5f5f3f9fe7ef27b5477e18"
+    },
+    "fixtures/FINISH-CRASH-after_platform_probe.exit.json": {
+      "bytes": 98,
+      "sha256": "76b31728ee42201897adbcf006258a9ca9393014d1bc91000df80519e6a26e95"
+    },
+    "fixtures/finish-s3-before-reentry.json": {
+      "bytes": 1544,
+      "sha256": "58f5e498a7b46fe5d86cc1c5120065ef4f9460621a2cec3f481e3cd999386725"
+    },
+    "fixtures/FINISH-CRASH-after_db_move-after-entry.json": {
+      "bytes": 1540,
+      "sha256": "97c0cca40d024cbcb561b1fc71a58d82511ed0d2a8bfbf7991fc9b542a459448"
+    },
+    "fixtures/FINISH-CRASH-before_platform_probe.child.log": {
+      "bytes": 16,
+      "sha256": "daf071121a9ffe32bbce44190e37a068c96d08bff63fd7b660dd95b77d786dca"
+    },
+    "fixtures/finish-reject-root_mode-after.json": {
+      "bytes": 576,
+      "sha256": "891165e66cc69154d727bdc14b56c6bd51c768306a104e63fdd29c8f3df2fe15"
+    },
+    "fixtures/FINISH-CRASH-after_completed.command.txt": {
+      "bytes": 940,
+      "sha256": "d865eb6f79c3d0fc6bce8af3b114050df3b63ff8bb665e4353acfb31104f1c41"
+    },
+    "fixtures/FINISH-CRASH-after_s3.child.log": {
+      "bytes": 16,
+      "sha256": "daf071121a9ffe32bbce44190e37a068c96d08bff63fd7b660dd95b77d786dca"
+    },
+    "fixtures/FINISH-CRASH-after_db_sync-before-entry.json": {
+      "bytes": 1540,
+      "sha256": "e869d1ebefad0eb8716bb455271f3c1ce018307f467a72da1ccdf5c1d0bb6f51"
+    },
+    "fixtures/FINISH-CRASH-after_receipt_move.child.log": {
+      "bytes": 16,
+      "sha256": "daf071121a9ffe32bbce44190e37a068c96d08bff63fd7b660dd95b77d786dca"
+    },
+    "fixtures/FINISH-CRASH-before_db_move.command.txt": {
+      "bytes": 939,
+      "sha256": "42597f48ff2b48e44f8e35052d656102ffef385d1d24551c947a717bab27d168"
+    },
+    "fixtures/finish-reject-lock_link-before.json": {
+      "bytes": 686,
+      "sha256": "3f8746195839dd0d42232c26f26d84e4a74caf9e2bf7b5d82b8e1b881b7db5d1"
+    },
+    "fixtures/finish-business-after-reentry.json": {
+      "bytes": 1544,
+      "sha256": "f63c3c9ede58642754655c49e93999f7f2cf217404096129f85ccf8a373ff36a"
+    },
+    "fixtures/finish-race-after_preimages-root-after.json": {
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "fixtures/FINISH-CRASH-after_db_sync.operation.jsonl": {
+      "bytes": 1923,
+      "sha256": "b09d918727506776b4f461f30f83f38a2d3a3c809b0d5186a7bae048fce6abe6"
+    },
+    "fixtures/finish-business-before-reentry.json": {
+      "bytes": 1544,
+      "sha256": "f63c3c9ede58642754655c49e93999f7f2cf217404096129f85ccf8a373ff36a"
+    },
+    "fixtures/finish-failure-before_s3-before-reentry.json": {
+      "bytes": 1544,
+      "sha256": "daf7cb6259ce92dbad6bd54485dc9e9df09e3080c58a77ee237fad4c97650138"
+    },
+    "fixtures/FINISH-CRASH-after_db_sync.child.log": {
+      "bytes": 16,
+      "sha256": "daf071121a9ffe32bbce44190e37a068c96d08bff63fd7b660dd95b77d786dca"
+    },
+    "fixtures/FINISH-CRASH-after_db_sync.exit.json": {
+      "bytes": 91,
+      "sha256": "0ebfa5f3fd3f47b443720a77c71b846af39d631c1aa7feceaee2abba3355539a"
+    },
+    "fixtures/finish-race-before_db_move-root-changed.json": {
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "fixtures/finish-race-after_s3-extra-changed.json": {
+      "bytes": 490,
+      "sha256": "c47b7c7abf157b09c07cf66e728a4006912899a004c9b635d63dd18a37e89e28"
+    },
+    "fixtures/finish-race-after_preimages-inode-after.json": {
+      "bytes": 376,
+      "sha256": "a05c347c950e4b6923808d39c19f0b00ed67f34e35cb55492f23ee94e3b18b19"
+    },
+    "fixtures/finish-race-before_db_move-content-after.json": {
+      "bytes": 376,
+      "sha256": "77f7b6e014df29c8a1dc05ff3ebf09537bee448e97a4c280dfdccfdcc1996365"
+    },
+    "fixtures/finish-reject-root_mode-before.json": {
+      "bytes": 576,
+      "sha256": "891165e66cc69154d727bdc14b56c6bd51c768306a104e63fdd29c8f3df2fe15"
+    },
+    "fixtures/FINISH-CRASH-after_receipt_sync-after-entry.json": {
+      "bytes": 1532,
+      "sha256": "737b016768f34f323b44d0a2bc7d63f04903205d595f342d513f3df87b43ed2c"
+    },
+    "fixtures/finish-reject-extra-after.json": {
+      "bytes": 692,
+      "sha256": "0cf9546e223fcce9f6396dd29d17f3d4b69328dace24a5add94db7632f66d654"
+    },
+    "fixtures/FINISH-CRASH-after_receipt_move.command.txt": {
+      "bytes": 943,
+      "sha256": "e55852b45bbe93840b7db23f32b378e1582c019f98e9c066e4fb9dc06d2a42c7"
+    },
+    "fixtures/finish-failure-before_completed-after-reentry.json": {
+      "bytes": 1532,
+      "sha256": "bb69b0a876ddc3105b751e1c6b1da54dbeb98b058a85242b0f9e2fe239cbb5d9"
+    },
+    "fixtures/finish-old-attempt-link-before.json": {
+      "bytes": 676,
+      "sha256": "c172fb35eca735a1340a10394ce855e11e0ed5e5e5614f7bb18e2ba9224f4ada"
+    },
+    "fixtures/FINISH-CRASH-before_s3-before-entry.json": {
+      "bytes": 1544,
+      "sha256": "fe96c127213f6962e0f966f4388abc2935a88620d39b10df6f68090f3a3a21f4"
+    },
+    "fixtures/finish-reject-record_unknown-after.json": {
+      "bytes": 576,
+      "sha256": "2733585bcdc3915faab66005747a35aaddb8ca9eb078a99aa33c5c87df93501c"
+    },
+    "fixtures/FINISH-CRASH-before_completed-after-entry.json": {
+      "bytes": 1532,
+      "sha256": "8ac270e2893e525d79d1b4ebfc10d2ac48afe3694ad2c6f30fb02f1b7ffc92fc"
+    },
+    "fixtures/FINISH-CRASH-after_completed.child.log": {
+      "bytes": 16,
+      "sha256": "daf071121a9ffe32bbce44190e37a068c96d08bff63fd7b660dd95b77d786dca"
+    },
+    "fixtures/FINISH-CRASH-before_receipt_move.child.log": {
+      "bytes": 16,
+      "sha256": "daf071121a9ffe32bbce44190e37a068c96d08bff63fd7b660dd95b77d786dca"
+    },
+    "fixtures/finish-completed-preimage-after.json": {
+      "bytes": 1532,
+      "sha256": "ff2e078dc1fe0a2d8b6fdb3c84f9bbd8dff3e0f013b4dc0e6249fb81807151da"
+    },
+    "fixtures/finish-completed-s3_flag-before.json": {
+      "bytes": 1532,
+      "sha256": "f2cf45a40e6424f3c6d063985e800f6112b9b4ba4830da95e70c0ac1e18451b8"
+    },
+    "fixtures/finish-failure-before_db_move-before-reentry.json": {
+      "bytes": 1544,
+      "sha256": "4dfcf85fa53fa33d2c4c63a77e01d5bba46fb1a31b716284aa7791eacda77014"
+    },
+    "fixtures/finish-failure-after_db_move-before-reentry.json": {
+      "bytes": 1540,
+      "sha256": "fb82656c4a04aa785654f234cf61b79153a057fed3f28af922f2f09f291fc180"
+    },
+    "fixtures/finish-race-before_db_move-inode-after.json": {
+      "bytes": 376,
+      "sha256": "90b6d9694b639bd6724e02fde677e6cc1251974e3db75f7e6e004b2df829380f"
+    },
+    "fixtures/finish-reject-live_db-before.json": {
+      "bytes": 703,
+      "sha256": "40fe486eb129a8a7ccf2c585f4e5b98e62a38023b2a9a80cec4a739485fe9cc4"
+    },
+    "fixtures/FINISH-CRASH-after_platform_probe.child.log": {
+      "bytes": 16,
+      "sha256": "daf071121a9ffe32bbce44190e37a068c96d08bff63fd7b660dd95b77d786dca"
+    },
+    "fixtures/FINISH-CRASH-after_receipt_move-after-entry.json": {
+      "bytes": 1532,
+      "sha256": "221d3ae5306602132741d3fbded83c74d3e9242639ece6c5261162fd7167340b"
+    },
+    "fixtures/finish-race-after_s3-content-after.json": {
+      "bytes": 376,
+      "sha256": "8a8b6bb54e52600cc6b604837ddbceb21284f81d4a2d51e4fdc517951f25432e"
+    },
+    "fixtures/finish-reject-lock_link-after.json": {
+      "bytes": 686,
+      "sha256": "3f8746195839dd0d42232c26f26d84e4a74caf9e2bf7b5d82b8e1b881b7db5d1"
+    },
+    "fixtures/finish-race-before_db_move-extra-changed.json": {
+      "bytes": 490,
+      "sha256": "c013ac86fc0946a0e70cdb9d626a34a4bf6abc3f13152e1ed98ea7050ca13769"
+    },
+    "fixtures/FINISH-CRASH-after_preimages-after-entry.json": {
+      "bytes": 1544,
+      "sha256": "864a12eb9715508a116e293e517f19f4bd8e5e516e2006a80e7b67f37c43bc61"
+    },
+    "fixtures/FINISH-CRASH-after_db_move.child.log": {
+      "bytes": 16,
+      "sha256": "daf071121a9ffe32bbce44190e37a068c96d08bff63fd7b660dd95b77d786dca"
+    },
+    "fixtures/finish-reject-record_time-before.json": {
+      "bytes": 576,
+      "sha256": "fe17497ba0abc6d212160c6b9de1ea82749bf3de04419ec00a15b8072e937fc6"
+    },
+    "fixtures/FINISH-CRASH-after_platform_probe.operation.jsonl": {
+      "bytes": 1366,
+      "sha256": "1ea25d91f8ebd3f806cc1659f285ecab00095ec072ba12e227e7e20729003069"
+    },
+    "fixtures/FINISH-CRASH-after_s3-after-entry.json": {
+      "bytes": 1544,
+      "sha256": "097dcc212a28f4ce914e21a2707722acf46b45d4b2d4499d9dc9b024705d8a52"
+    },
+    "fixtures/FINISH-CRASH-after_s3.exit.json": {
+      "bytes": 86,
+      "sha256": "cefa023768dcebc869f7517468d7c9aceb8e8ef744c9c52713ff7e914c82dc36"
+    },
+    "fixtures/finish-failure-before_receipt_move-after-reentry.json": {
+      "bytes": 1540,
+      "sha256": "186cff49ecdf25f5dbb6475373fdeca9c303de1b6779fbecd8600e69baba4fc2"
+    },
+    "fixtures/finish-reject-receipt_time-before.json": {
+      "bytes": 576,
+      "sha256": "19444f719f061062aaa159f6557cd98b796665ac7f92083e2c9fcc0072ce2242"
+    },
+    "fixtures/FINISH-CRASH-before_completed.exit.json": {
+      "bytes": 94,
+      "sha256": "75dfc55777196b222305e77aea8d30c03f5df78c1ed483f46ceb82e1199fe747"
+    },
+    "fixtures/FINISH-CRASH-after_preimages.command.txt": {
+      "bytes": 940,
+      "sha256": "5e5ebc91211101d82a38e6f7f11e46988eb85ffcbc958e6ff44c91679c62e82b"
+    },
+    "fixtures/finish-race-after_s3-content-changed.json": {
+      "bytes": 376,
+      "sha256": "8a8b6bb54e52600cc6b604837ddbceb21284f81d4a2d51e4fdc517951f25432e"
+    },
+    "fixtures/FINISH-CRASH-before_completed.command.txt": {
+      "bytes": 941,
+      "sha256": "58710ea5cc06e2440838be893ffc2793d7336bb9e38740357b88b9477f736175"
+    },
+    "fixtures/finish-completed-old_record-after.json": {
+      "bytes": 1532,
+      "sha256": "f1c7ef0c97822f5860820b662b5cd138d1a7c62feddb5d71d3afeb241c7456be"
+    },
+    "fixtures/FINISH-CRASH-after_db_sync.command.txt": {
+      "bytes": 938,
+      "sha256": "78f4a20682fa3887349520144bb92edf537987611e4526d42fbec53d1fcba6c7"
+    },
+    "fixtures/finish-race-before_db_move-extra-after.json": {
+      "bytes": 490,
+      "sha256": "c013ac86fc0946a0e70cdb9d626a34a4bf6abc3f13152e1ed98ea7050ca13769"
+    },
+    "fixtures/FINISH-CRASH-after_platform_probe.command.txt": {
+      "bytes": 945,
+      "sha256": "6f720c047ce637a4d8a7193fc136a15974e9335b2041136b3f5b550b31adff47"
+    },
+    "fixtures/FINISH-CRASH-after_completed-after-entry.json": {
+      "bytes": 1532,
+      "sha256": "70f65ad80b0a344fa7eb9964c6f54a241f1e47d85ac6d631f18f836fc580b186"
+    },
+    "fixtures/finish-failure-before_platform_probe-after-reentry.json": {
+      "bytes": 795,
+      "sha256": "1f7b0f773b54a225c427e42d6542e94373935fb3b3ebd856030e697b2cd051ee"
+    },
+    "fixtures/finish-failure-before_platform_probe-before-reentry.json": {
+      "bytes": 795,
+      "sha256": "1f7b0f773b54a225c427e42d6542e94373935fb3b3ebd856030e697b2cd051ee"
+    },
+    "fixtures/FINISH-CRASH-after_preimages-before-entry.json": {
+      "bytes": 1544,
+      "sha256": "864a12eb9715508a116e293e517f19f4bd8e5e516e2006a80e7b67f37c43bc61"
+    },
+    "fixtures/FINISH-CRASH-before_receipt_move.operation.jsonl": {
+      "bytes": 1923,
+      "sha256": "e6529bc2085cff77f819596f8621820d49076b3d53fa4d29af19a6dfa4a56673"
+    },
+    "fixtures/finish-busy-after.json": {
+      "bytes": 576,
+      "sha256": "a0da1a2713c3593c86018ad62b2445deb629b38487a35368d367bb38c19320b6"
+    },
+    "fixtures/finish-old-attempt-unknown-before.json": {
+      "bytes": 787,
+      "sha256": "05770a52d804d51e0207fe72d54c33145ab7c9792153a98ceac29cefd77b7066"
+    },
+    "fixtures/finish-failure-after_receipt_move-after-reentry.json": {
+      "bytes": 1532,
+      "sha256": "7c214768e95d3f776fbc039b9d6d00f53c8dd52ac41efc9ac9ba2f6fefcdd484"
+    },
+    "fixtures/FINISH-CRASH-before_s3.child.log": {
+      "bytes": 16,
+      "sha256": "daf071121a9ffe32bbce44190e37a068c96d08bff63fd7b660dd95b77d786dca"
+    },
+    "fixtures/FINISH-CRASH-before_receipt_move.command.txt": {
+      "bytes": 944,
+      "sha256": "5598ab22087aa1bd89df9c69ecdb5c8c5874328a385db0457d0eca01f9e09fe0"
+    },
+    "fixtures/finish-failure-after_platform_probe-after-reentry.json": {
+      "bytes": 1084,
+      "sha256": "c27c9161844fb7f29fb6321ab61a74db6aec16808f6cef5d226dc81d4e4a43f0"
+    },
+    "fixtures/FINISH-CRASH-before_completed-before-entry.json": {
+      "bytes": 1532,
+      "sha256": "8ac270e2893e525d79d1b4ebfc10d2ac48afe3694ad2c6f30fb02f1b7ffc92fc"
+    },
+    "fixtures/finish-failure-before_completed-before-reentry.json": {
+      "bytes": 1532,
+      "sha256": "bb69b0a876ddc3105b751e1c6b1da54dbeb98b058a85242b0f9e2fe239cbb5d9"
+    },
+    "fixtures/FINISH-CRASH-after_completed-before-entry.json": {
+      "bytes": 1532,
+      "sha256": "70f65ad80b0a344fa7eb9964c6f54a241f1e47d85ac6d631f18f836fc580b186"
+    },
+    "fixtures/finish-race-after_preimages-content-changed.json": {
+      "bytes": 376,
+      "sha256": "9d0b005baefbf46ba46d2d5c2e130f9ad2420c036c342cb05b1d4ff4663376d0"
+    },
+    "fixtures/FINISH-CRASH-before_db_move.exit.json": {
+      "bytes": 92,
+      "sha256": "39e2b92e89e2214c5613782c043c375309053079cfe8ee9d5bfb6778c422eb1c"
+    },
+    "fixtures/finish-race-after_s3-root-after.json": {
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "fixtures/FINISH-CRASH-before_platform_probe.operation.jsonl": {
+      "bytes": 1312,
+      "sha256": "144beeaed3a830f37f31f6d36c1d9de9d4551dc893445a34ed56d5f5e76e4080"
+    },
+    "fixtures/FINISH-CRASH-after_preimages.child.log": {
+      "bytes": 16,
+      "sha256": "daf071121a9ffe32bbce44190e37a068c96d08bff63fd7b660dd95b77d786dca"
+    },
+    "fixtures/FINISH-CRASH-after_s3.operation.jsonl": {
+      "bytes": 1822,
+      "sha256": "156e0b63d6078b2f49f949a944d284f6dca43d3d2a5cfad66efadf39ed6bbd8e"
+    },
+    "fixtures/FINISH-CRASH-before_platform_probe.command.txt": {
+      "bytes": 946,
+      "sha256": "5f0572c29e9e1f96a38eedbce12129aa3e36582e703a59453d0284e5208378bc"
+    },
+    "fixtures/finish-failure-before_s3-after-reentry.json": {
+      "bytes": 1544,
+      "sha256": "daf7cb6259ce92dbad6bd54485dc9e9df09e3080c58a77ee237fad4c97650138"
+    },
+    "fixtures/finish-failure-after_db_sync-before-reentry.json": {
+      "bytes": 1540,
+      "sha256": "3ef948026415dd5960ec5f44eb071a538bd56388e9b1ac94aae02aa11ad95ef5"
+    },
+    "fixtures/FINISH-CRASH-before_db_move-before-entry.json": {
+      "bytes": 1544,
+      "sha256": "1fb5efadff87d09de813e4e804b4dd7aa5982113a9bd55b95ecd6f888bf12aed"
+    },
+    "fixtures/finish-completed-old_record-before.json": {
+      "bytes": 1532,
+      "sha256": "f1c7ef0c97822f5860820b662b5cd138d1a7c62feddb5d71d3afeb241c7456be"
+    },
+    "fixtures/finish-unsupported-after.json": {
+      "bytes": 576,
+      "sha256": "a0da1a2713c3593c86018ad62b2445deb629b38487a35368d367bb38c19320b6"
+    },
+    "fixtures/FINISH-CRASH-before_db_move.child.log": {
+      "bytes": 16,
+      "sha256": "daf071121a9ffe32bbce44190e37a068c96d08bff63fd7b660dd95b77d786dca"
+    },
+    "fixtures/FINISH-CRASH-after_receipt_sync-before-entry.json": {
+      "bytes": 1532,
+      "sha256": "737b016768f34f323b44d0a2bc7d63f04903205d595f342d513f3df87b43ed2c"
+    },
+    "fixtures/finish-failure-after_db_sync-after-reentry.json": {
+      "bytes": 1540,
+      "sha256": "3ef948026415dd5960ec5f44eb071a538bd56388e9b1ac94aae02aa11ad95ef5"
+    },
+    "fixtures/finish-completed-unknown_entry-after.json": {
+      "bytes": 1672,
+      "sha256": "2c1d9e073b6374ddb77f172b63634ddfd50eae893b7cf32ef42b6de51d5694d4"
+    },
+    "fixtures/finish-failure-after_s3-after-reentry.json": {
+      "bytes": 1544,
+      "sha256": "f6f4451036c0a3bae72b2074e0fda758958b680e04692ef2eab351f267a5b8f7"
+    },
+    "fixtures/finish-reject-record_unknown-before.json": {
+      "bytes": 576,
+      "sha256": "2733585bcdc3915faab66005747a35aaddb8ca9eb078a99aa33c5c87df93501c"
+    },
+    "fixtures/FINISH-CRASH-before_s3.operation.jsonl": {
+      "bytes": 1648,
+      "sha256": "21787b25bb7b3cb373044690645cb65774caeedad0416bf5673e28c6c24c7797"
+    },
+    "fixtures/finish-race-after_preimages-extra-changed.json": {
+      "bytes": 490,
+      "sha256": "7e2025a9719d2e101e3568e3397848d328aae485487842bb8654685d83289209"
+    },
+    "fixtures/FINISH-CRASH-after_preimages.operation.jsonl": {
+      "bytes": 1648,
+      "sha256": "e8b4ffe782ca54396459aae65b8a2998ea16d4147bfbec3d78644a48401f1c9d"
+    },
+    "fixtures/FINISH-CRASH-after_db_move.command.txt": {
+      "bytes": 938,
+      "sha256": "6f18de581d650b35fec48ffacd7aaadba9c76b46e34717bd1e2ccc8ce5df2577"
+    },
+    "fixtures/finish-reject-db_header-after.json": {
+      "bytes": 576,
+      "sha256": "3897e96307b2f6f4d8c32bd5edf7a9ea9d4d3f3b89f7dd8d0463415590e0a321"
+    },
+    "fixtures/finish-failure-after_s3-before-reentry.json": {
+      "bytes": 1544,
+      "sha256": "f6f4451036c0a3bae72b2074e0fda758958b680e04692ef2eab351f267a5b8f7"
+    },
+    "fixtures/finish-reject-lock_content-before.json": {
+      "bytes": 576,
+      "sha256": "22da43a874499c26fbcc0b2b308eac17fcd9a6b66b7d19aa1112bdd83727b45b"
+    },
+    "fixtures/finish-old-attempt-link-after.json": {
+      "bytes": 676,
+      "sha256": "c172fb35eca735a1340a10394ce855e11e0ed5e5e5614f7bb18e2ba9224f4ada"
+    },
+    "fixtures/FINISH-CRASH-after_preimages.exit.json": {
+      "bytes": 93,
+      "sha256": "57186c3b81baf16c23f5ca9e5a109c1be550f873f46c6460dfead7e842f5f81e"
+    },
+    "fixtures/finish-failure-after_receipt_move-before-reentry.json": {
+      "bytes": 1532,
+      "sha256": "7c214768e95d3f776fbc039b9d6d00f53c8dd52ac41efc9ac9ba2f6fefcdd484"
+    },
+    "fixtures/finish-race-after_preimages-content-after.json": {
+      "bytes": 376,
+      "sha256": "9d0b005baefbf46ba46d2d5c2e130f9ad2420c036c342cb05b1d4ff4663376d0"
+    },
+    "fixtures/finish-reject-lock_content-after.json": {
+      "bytes": 576,
+      "sha256": "22da43a874499c26fbcc0b2b308eac17fcd9a6b66b7d19aa1112bdd83727b45b"
+    },
+    "fixtures/finish-business-root-before.json": {
+      "bytes": 376,
+      "sha256": "bc01fd072cd489f809a16563e588f75eee37beb7d67c2e295393032bba2033a9"
+    },
+    "fixtures/finish-reject-db_header-before.json": {
+      "bytes": 576,
+      "sha256": "3897e96307b2f6f4d8c32bd5edf7a9ea9d4d3f3b89f7dd8d0463415590e0a321"
+    },
+    "fixtures/FINISH-CRASH-before_receipt_move-after-entry.json": {
+      "bytes": 1540,
+      "sha256": "7e3138778e241d676cf2178786dc5a84957c84ee607b7319a864895e8dcf8829"
+    },
+    "fixtures/finish-race-before_db_move-inode-changed.json": {
+      "bytes": 376,
+      "sha256": "90b6d9694b639bd6724e02fde677e6cc1251974e3db75f7e6e004b2df829380f"
+    },
+    "fixtures/FINISH-CRASH-before_db_move-after-entry.json": {
+      "bytes": 1544,
+      "sha256": "1fb5efadff87d09de813e4e804b4dd7aa5982113a9bd55b95ecd6f888bf12aed"
+    },
+    "fixtures/FINISH-CRASH-before_platform_probe.exit.json": {
+      "bytes": 99,
+      "sha256": "8098b527e7a7b5aadc454da515c0a4b0193111448facb6a4154c39e396c190a4"
+    },
+    "fixtures/finish-failure-after_preimages-before-reentry.json": {
+      "bytes": 1544,
+      "sha256": "437991698c7cd2f3fd93c784bd587768c2d55390941c421e3012eef67e977160"
+    },
+    "fixtures/finish-reject-live_db-after.json": {
+      "bytes": 703,
+      "sha256": "40fe486eb129a8a7ccf2c585f4e5b98e62a38023b2a9a80cec4a739485fe9cc4"
+    },
+    "fixtures/finish-reject-record_time-after.json": {
+      "bytes": 576,
+      "sha256": "fe17497ba0abc6d212160c6b9de1ea82749bf3de04419ec00a15b8072e937fc6"
+    },
+    "fixtures/finish-completed-preimage-before.json": {
+      "bytes": 1532,
+      "sha256": "ff2e078dc1fe0a2d8b6fdb3c84f9bbd8dff3e0f013b4dc0e6249fb81807151da"
+    },
+    "fixtures/FINISH-CRASH-after_platform_probe-after-entry.json": {
+      "bytes": 1084,
+      "sha256": "577e88c49b1764f7f345c969d634d4e0512b9ebf1249e378b2974e20d951adea"
+    },
+    "fixtures/finish-failure-after_db_move-after-reentry.json": {
+      "bytes": 1540,
+      "sha256": "fb82656c4a04aa785654f234cf61b79153a057fed3f28af922f2f09f291fc180"
+    },
+    "fixtures/finish-completed-earlier_hash-after.json": {
+      "bytes": 1532,
+      "sha256": "8117ac5f179813c9c52619333b80fcba73dd975d752b87d459acf766640065ee"
+    },
+    "fixtures/FINISH-CRASH-after_db_move-before-entry.json": {
+      "bytes": 1540,
+      "sha256": "97c0cca40d024cbcb561b1fc71a58d82511ed0d2a8bfbf7991fc9b542a459448"
+    },
+    "fixtures/FINISH-CRASH-after_receipt_sync.child.log": {
+      "bytes": 16,
+      "sha256": "daf071121a9ffe32bbce44190e37a068c96d08bff63fd7b660dd95b77d786dca"
+    },
+    "fixtures/FINISH-CRASH-after_s3-before-entry.json": {
+      "bytes": 1544,
+      "sha256": "097dcc212a28f4ce914e21a2707722acf46b45d4b2d4499d9dc9b024705d8a52"
+    },
+    "fixtures/FINISH-CRASH-before_completed.child.log": {
+      "bytes": 16,
+      "sha256": "daf071121a9ffe32bbce44190e37a068c96d08bff63fd7b660dd95b77d786dca"
+    },
+    "fixtures/FINISH-CRASH-after_platform_probe-before-entry.json": {
+      "bytes": 1084,
+      "sha256": "577e88c49b1764f7f345c969d634d4e0512b9ebf1249e378b2974e20d951adea"
+    },
+    "fixtures/FINISH-CRASH-after_completed.exit.json": {
+      "bytes": 93,
+      "sha256": "afcea8a45beff671fe7255a030bb5decd9e59f6af37d25dde8558e6e01342383"
+    },
+    "fixtures/finish-s3-root-before.json": {
+      "bytes": 376,
+      "sha256": "40744363dc05a0e462c22329f6d333c987c4fde95f3fe47f69412938d9ed6563"
+    },
+    "fixtures/FINISH-CRASH-after_db_sync-after-entry.json": {
+      "bytes": 1540,
+      "sha256": "e869d1ebefad0eb8716bb455271f3c1ce018307f467a72da1ccdf5c1d0bb6f51"
+    },
+    "fixtures/finish-failure-after_preimages-after-reentry.json": {
+      "bytes": 1544,
+      "sha256": "437991698c7cd2f3fd93c784bd587768c2d55390941c421e3012eef67e977160"
+    },
+    "fixtures/finish-failure-after_receipt_sync-after-reentry.json": {
+      "bytes": 1532,
+      "sha256": "e0bc5f7414a2534d7ba30d445322dce8500c7b07707e81dc857809e934734206"
+    },
+    "fixtures/FINISH-CRASH-before_s3-after-entry.json": {
+      "bytes": 1544,
+      "sha256": "fe96c127213f6962e0f966f4388abc2935a88620d39b10df6f68090f3a3a21f4"
+    },
+    "fixtures/finish-failure-after_receipt_sync-before-reentry.json": {
+      "bytes": 1532,
+      "sha256": "e0bc5f7414a2534d7ba30d445322dce8500c7b07707e81dc857809e934734206"
+    },
+    "fixtures/finish-s3-root-after.json": {
+      "bytes": 376,
+      "sha256": "40744363dc05a0e462c22329f6d333c987c4fde95f3fe47f69412938d9ed6563"
+    },
+    "fixtures/finish-unsupported-before.json": {
+      "bytes": 576,
+      "sha256": "a0da1a2713c3593c86018ad62b2445deb629b38487a35368d367bb38c19320b6"
+    },
+    "fixtures/finish-race-after_s3-root-changed.json": {
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "fixtures/finish-failure-after_platform_probe-before-reentry.json": {
+      "bytes": 1084,
+      "sha256": "c27c9161844fb7f29fb6321ab61a74db6aec16808f6cef5d226dc81d4e4a43f0"
+    },
+    "fixtures/finish-race-after_s3-inode-after.json": {
+      "bytes": 376,
+      "sha256": "41231201a1436c4e5615b13784fae406b54a2b86aac7835d5f88a538f59dad8d"
+    },
+    "fixtures/finish-race-after_s3-inode-changed.json": {
+      "bytes": 376,
+      "sha256": "41231201a1436c4e5615b13784fae406b54a2b86aac7835d5f88a538f59dad8d"
+    }
+  },
+  "excluded_bytes_note": "Only nonrepresentative DB/preimage bytes are hash-indexed instead of copied; all textual originals and representative retained-originals preimages copied byte-exact."
+}
