@@ -1,0 +1,73 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/workspace/a-android-stage-20261202/tools/rust-1.96.1/bin/rustc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "rustc 1.96.1 (31fca3adb 2026-06-26)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/a-android-stage-20261202/tools/rust-1.96.1/bin/cargo",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "cargo 1.96.1 (356927216 2026-06-26)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "v24.18.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/a-android-stage-20261202/tools/jdk-21.0.13.1/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-version"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)\n"
+    },
+    {
+      "argv": [
+        "uname",
+        "-a"
+      ],
+      "exit": 0,
+      "stdout": "Linux 7efee38428a8 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/workspace/a-f1-native-baseline-20261129/docker.py",
+        "exec",
+        "--user",
+        "1000:1000",
+        "a-android-stage-20261202",
+        "bash",
+        "-c",
+        "cat /etc/os-release; pkg-config --modversion glib-2.0 gtk+-3.0 webkit2gtk-4.1 libsoup-3.0"
+      ],
+      "exit": 0,
+      "stdout": "PRETTY_NAME=\"Debian GNU/Linux 12 (bookworm)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"12\"\nVERSION=\"12 (bookworm)\"\nVERSION_CODENAME=bookworm\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n2.74.6\n3.24.38\n2.50.6\n3.2.3\n",
+      "stderr": ""
+    }
+  ],
+  "properties": {
+    "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/source.properties": "Pkg.UserSrc=false\nPkg.Revision=36.0.0\n#Pkg.Revision=36.0.0 rc5",
+    "/workspace/a-android-stage-20261202/tools/android-ndk-r30/source.properties": "Pkg.Desc = Android NDK\nPkg.Revision = 30.0.16248370\nPkg.BaseRevision = 30.0.16248370\nPkg.ReleaseName = r30\n",
+    "/workspace/a-android-fresh-init-20261207/apk-source/src-tauri/gen/android/gradle/wrapper/gradle-wrapper.properties": "#Tue May 10 19:22:52 CST 2022\ndistributionBase=GRADLE_USER_HOME\ndistributionUrl=https\\://services.gradle.org/distributions/gradle-8.14.3-bin.zip\ndistributionPath=wrapper/dists\nzipStorePath=wrapper/dists\nzipStoreBase=GRADLE_USER_HOME\n"
+  },
+  "pnpm": "11.10.0 retained environment; not invoked this round because frontend unchanged/frozen assets byte-bound",
+  "network": "Host native tests use existing container network none/offline; cargo and Gradle locked/offline; no package or tool installation",
+  "limits": "Linux host/native cross compilation only; no Windows canonical or Android fresh device run"
+}

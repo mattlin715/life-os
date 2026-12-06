@@ -1,0 +1,5 @@
+{
+  "original_sha256": "587d5ea6b1aa7707ec99645e0afb86113142c008349af5531095b2cf263ae29f",
+  "public_file": "DRIVE_RECEIPTS.redacted.json",
+  "redaction": "only private temporary transfer download URLs and internal file-service handles removed; raw connector response retained outside public Git. Provider metadata/upload IDs/checksums remain unchanged."
+}

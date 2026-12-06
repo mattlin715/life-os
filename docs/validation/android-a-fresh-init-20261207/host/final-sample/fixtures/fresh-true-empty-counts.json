@@ -1,0 +1,33 @@
+{
+  "business_row_counts": {
+    "a_operation_receipts": 0,
+    "a_understanding_followup_links": 0,
+    "a_understanding_heads": 0,
+    "a_understanding_revision_content": 0,
+    "a_understanding_revision_sources": 0,
+    "a_understanding_revisions": 0,
+    "artifact_dependencies": 0,
+    "artifact_heads": 0,
+    "artifact_lifecycle_events": 0,
+    "artifact_review_events": 0,
+    "artifact_revision_content": 0,
+    "artifact_revision_provenance": 0,
+    "artifact_revisions": 0,
+    "content_tombstones": 0,
+    "experience_entries": 0,
+    "historical_artifact_dependencies": 0,
+    "historical_consent_events": 0,
+    "historical_question_artifacts": 0,
+    "historical_question_lifecycle_links": 0,
+    "historical_transmission_events": 0,
+    "persisted_artifacts": 0,
+    "provenance_records": 0,
+    "source_heads": 0,
+    "source_revision_content": 0,
+    "source_revision_provenance": 0,
+    "source_revisions": 0
+  },
+  "fresh_entry_succeeded": true,
+  "full_admit_s3_succeeded": true,
+  "profile_id": "6de0db95ac83b3b4e8f88d8809e9ee37"
+}

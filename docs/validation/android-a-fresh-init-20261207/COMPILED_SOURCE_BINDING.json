@@ -1,0 +1,20 @@
+{
+  "parent_commit": "0803066c6395c971d8199f707e24b7c0529d2744",
+  "branch": "codex/a-android-synthetic-candidate",
+  "all_recorded_native_build_inputs_equal_final_candidate_or_frozen_dist": true,
+  "production_Rust_bytes_equal_between_green_callers_and_native_build": true,
+  "test_only_change_after_first_green": "positive-case output records actual26-table zero counts; that one case recompiled/rerun in final-sample",
+  "metadata_change_after_first_green": "A config0.3.8/vc9→0.3.9/vc10; final sample and actual native/APK use final metadata",
+  "APK": {
+    "name": "LifeOS-Android-A-0.3.9-vc10-arm64-14fb9fbe8c81.apk",
+    "path": "/workspace/a-android-fresh-init-20261207/LifeOS-Android-A-0.3.9-vc10-arm64-14fb9fbe8c81.apk",
+    "bytes": 34728154,
+    "sha256": "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+    "md5": "801d3e6a1c99bdc975553f5de0ab685e",
+    "checksum_path": "/workspace/a-android-fresh-init-20261207/LifeOS-Android-A-0.3.9-vc10-arm64-14fb9fbe8c81.apk.sha256",
+    "folder_id": "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5",
+    "purpose": "Fresh native-root candidate, only a future specifically authorized disposable ARM64 device; no current Zenfone10 install/restart request"
+  },
+  "device_fresh": "not_run; current Zenfone10 untouched",
+  "no_apk_or_private_symbols_in_Git": true
+}

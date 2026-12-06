@@ -1,0 +1,17 @@
+{
+  "all_original_files": {
+    "case-0.log": {
+      "bytes": 843,
+      "sha256": "ff75555bf6b425160430c0ca2ad300543f3cdd1cd32e6029e72b867eed148c45"
+    },
+    "build.jsonl": {
+      "bytes": 372957,
+      "sha256": "d4c8aa1cd43f9a9de9a11d35153d49a3b2c27e62e7aa3a1e9b51ff4b60b8f6ee"
+    },
+    "RESULTS.json": {
+      "bytes": 525,
+      "sha256": "112958c5490eb348b54d18e6f653f12cda902c144350b4d42fc030fa4ef7c98e"
+    }
+  },
+  "policy": "All textual raw outputs copied byte-exact; duplicate DB snapshot bytes remain in external original fixtures. One final synthetic after-save snapshot is included separately."
+}

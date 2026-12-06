@@ -1,0 +1,7 @@
+{
+  "source": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/liblife_os_lib.d",
+  "retained": "/workspace/a-android-fresh-init-20261207/evidence/compiled-context/liblife_os_lib.d",
+  "sha256": "669bcb76b391832c306088011e979df0a502d7f258c7e17eb89feac9310204c7",
+  "source_mirror_reference_present": true,
+  "note": "Captured actual current compiler dep-info after native build. First assets check failed because this evidence copy had not yet been made; no product or asset modification."
+}

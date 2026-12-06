@@ -1,0 +1,6 @@
+{
+  "original_commit": "0803066c6395c971d8199f707e24b7c0529d2744",
+  "method": "exact source bytes from profile_id allocation through DDL/contract/empty counts/COMMIT/connection close/pending receipt writes and prepublication guard; only publication dispatch follows",
+  "equal": true,
+  "sha256": "09bce6546f1e98a78f1b9453978f1c3a4720a4f5499f0bb4b03097796d58afdc"
+}

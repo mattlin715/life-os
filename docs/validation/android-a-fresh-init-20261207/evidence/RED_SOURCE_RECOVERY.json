@@ -1,0 +1,7 @@
+{
+  "method": "Recovered initial test source from this session original applied patch; SHA256 matches recorded pre/post successful red execution manifest, not a regenerated execution output",
+  "test_source_sha256": "655a0c92117629464f2211a43a35cfbb9ab56a4327db48a426991277d16b940b",
+  "expected_from": "logs/fresh-baseline-red-complete-mirror.source-before.json",
+  "baseline_delegation_sha256": "7cc264ae48a6bd51d3a09a9afbfaa3fde67c30563224f0217b89e2751bc55706",
+  "red_runtime_baseline": "0803066c6395c971d8199f707e24b7c0529d2744 plus two module registrations and delegating seam; actual Android owner branch unchanged at red stage"
+}

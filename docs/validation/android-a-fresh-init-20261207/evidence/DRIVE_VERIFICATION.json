@@ -1,0 +1,76 @@
+{
+  "metadata_checks": "both files: exact authorized folder/account, owner-only/sharedfalse, size/SHA256/MD5 match local bytes",
+  "APK": {
+    "id": "1-a6HaDkUZgOcPBxhgGjpBwPxUK5qOWLi",
+    "title": "LifeOS-Android-A-0.3.9-vc10-arm64-14fb9fbe8c81.apk",
+    "mime_type": "application/vnd.android.package-archive",
+    "size": "34728154",
+    "url": "https://drive.google.com/file/d/1-a6HaDkUZgOcPBxhgGjpBwPxUK5qOWLi/view?usp=drivesdk",
+    "display_url": "https://drive.google.com/file/d/1-a6HaDkUZgOcPBxhgGjpBwPxUK5qOWLi/view?usp=drivesdk",
+    "file_or_folder": "file",
+    "created_time": null,
+    "modified_time": null,
+    "parent_ids": [
+      "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+    ],
+    "drive_id": null,
+    "current_user_can_share": null,
+    "has_augmented_permissions": null,
+    "shared": false,
+    "permissions": [
+      {
+        "type": "user",
+        "role": "owner",
+        "emailAddress": "a7152001@gmail.com",
+        "domain": null,
+        "displayName": "Matt Lin",
+        "allowFileDiscovery": null
+      }
+    ],
+    "source_visibility_status": "permission_metadata_available",
+    "md5_checksum": "801d3e6a1c99bdc975553f5de0ab685e",
+    "sha256_checksum": "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca"
+  },
+  "checksum_file": {
+    "id": "1l-vNac4r0CpgkW4bR9icI9dSGyYFc4-I",
+    "title": "LifeOS-Android-A-0.3.9-vc10-arm64-14fb9fbe8c81.apk.sha256",
+    "mime_type": "text/plain",
+    "size": "117",
+    "url": "https://drive.google.com/file/d/1l-vNac4r0CpgkW4bR9icI9dSGyYFc4-I/view?usp=drivesdk",
+    "display_url": "https://drive.google.com/file/d/1l-vNac4r0CpgkW4bR9icI9dSGyYFc4-I/view?usp=drivesdk",
+    "file_or_folder": "file",
+    "created_time": null,
+    "modified_time": null,
+    "parent_ids": [
+      "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+    ],
+    "drive_id": null,
+    "current_user_can_share": null,
+    "has_augmented_permissions": null,
+    "shared": false,
+    "permissions": [
+      {
+        "type": "user",
+        "role": "owner",
+        "emailAddress": "a7152001@gmail.com",
+        "domain": null,
+        "displayName": "Matt Lin",
+        "allowFileDiscovery": null
+      }
+    ],
+    "source_visibility_status": "permission_metadata_available",
+    "md5_checksum": "6bf134a987c2cf2aef6b93d45066e486",
+    "sha256_checksum": "7c207c707876deb31589ea7669eaed031ba1fb06c9367e5807bcc4a0d8676a0f"
+  },
+  "download_back": {
+    "method": "official Drive fetch raw-file transfer reference; private URL not printed/published; unchanged restricted Drive destination",
+    "expected_size": 34728154,
+    "expected_sha256": "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+    "status": "blocked_or_failed",
+    "exception_type": "URLError",
+    "HTTP_error_code": null,
+    "partial_file_bytes": null,
+    "note": "No retry, proxy/security/policy changes or alternative delivery. Private transfer URL excluded from error output."
+  },
+  "independent_download_rehash": "not completed; provider checksum validation is not relabelled as successful independent downloaded bytes"
+}

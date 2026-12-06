@@ -1,0 +1,19 @@
+{
+  "full_original_evidence_check": {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit": 2,
+    "stdout": "docs/validation/android-a-fresh-init-20261207/TRACKED_SOURCE_DIFF.patch:6: trailing whitespace.\n+ \ndocs/validation/android-a-fresh-init-20261207/TRACKED_SOURCE_DIFF.patch:8: trailing whitespace.\n+ \ndocs/validation/android-a-fresh-init-20261207/TRACKED_SOURCE_DIFF.patch:77: trailing whitespace.\n+ \ndocs/validation/android-a-fresh-init-20261207/TRACKED_SOURCE_DIFF.patch:104: trailing whitespace.\n+ \ndocs/validation/android-a-fresh-init-20261207/TRACKED_SOURCE_DIFF.patch:115: trailing whitespace.\n+ \ndocs/validation/android-a-fresh-init-20261207/TRACKED_SOURCE_DIFF.patch:200: trailing whitespace.\n+ \ndocs/validation/android-a-fresh-init-20261207/TRACKED_SOURCE_DIFF.patch:242: trailing whitespace.\n+ \ndocs/validation/android-a-fresh-init-20261207/evidence/red/case-0.log:3: trailing whitespace.\n+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_native_root_initializes_then_preserves_saved_reopen ... \ndocs/validation/android-a-fresh-init-20261207/evidence/red/case-0.log:15: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/host/callers/case-0.log:42: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/host/callers/case-1.log:10: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/host/callers/case-2.log:18: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/host/callers/case-3.log:6: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/host/callers/case-4.log:7: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/host/callers/case-5.log:6: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/host/callers/case-6.log:6: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/host/callers/fixtures/P0-clean.child.stdout.log:7: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/host/final-sample/case-0.log:6: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/host/green/case-0.log:16: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/host/green/fixtures/FRESH-read.stdout.log:6: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/host/green/fixtures/FRESH-seed.stdout.log:6: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/host/red/case-0.log:3: trailing whitespace.\n+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_native_root_initializes_then_preserves_saved_reopen ... \ndocs/validation/android-a-fresh-init-20261207/host/red/case-0.log:15: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/logs/affected-existing-callers.log:122: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/logs/apk-assembly.log:19: trailing whitespace.\n+Daemon will be stopped at the end of the build \ndocs/validation/android-a-fresh-init-20261207/logs/fresh-baseline-red-complete-mirror.log:25: trailing whitespace.\n+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_native_root_initializes_then_preserves_saved_reopen ... \ndocs/validation/android-a-fresh-init-20261207/logs/fresh-baseline-red-complete-mirror.log:37: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/logs/fresh-entry-first-green.log:38: new blank line at EOF.\ndocs/validation/android-a-fresh-init-20261207/logs/fresh-final-source-counts.log:28: new blank line at EOF.\n",
+    "stderr": ""
+  },
+  "six_source_and_dev_paths_check": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "policy": "Original raw log/patch formatting retained; no Git config/attributes/verifier changes. Any full check whitespace warnings are evidence-only."
+}

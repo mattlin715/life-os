@@ -47,6 +47,8 @@ mod io_probe;
 mod android_publish;
 #[path = "a_f1_pending_finish.rs"]
 mod pending_finish;
+#[path = "a_f1_fresh_entry.rs"]
+mod fresh_entry;
 #[cfg(all(unix, any(test, all(target_os = "android", feature = "android-v15-understanding-a"))))]
 #[path = "a_f1_android_alias.rs"]
 mod android_alias;
@@ -197,11 +199,8 @@ impl ControlledSyntheticRoot {
 
 #[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
 async fn android_owner(app: &tauri::AppHandle) -> Result<Owner, MigrationError> {
-    // vc9 only completes the separately authorized existing pending pair.
-    // Missing/empty/lock-only roots never trigger another initialization.
-    // Bootstrap errors are code-only, not fabricated SQLite-open counters.
     let root=ControlledSyntheticRoot::from_app_read_only(app)?;
-    let profile=pending_finish::entry(&root,&api::clock()?).await?;
+    let profile=fresh_entry::entry_with_hook(&root,&api::clock()?,|_|Ok(())).await?;
     admit(&profile,Recovery::TrustedR1).await.map_err(|e|fail(&e.code))
 }
 
@@ -305,18 +304,7 @@ fn publish_new(
 ) -> Result<(), MigrationError> {
     #[cfg(target_os = "android")]
     {
-        if pending.parent()!=live.parent(){return Err(fail("a_publish_preserved:directory_mismatch"));}
-        let publisher=android_publish::Publisher::system()?;
-        let original=file_identity(pending)?;
-        let dir=File::open(pending.parent().unwrap()).map_err(|e|android_publish::io("directory_open",e))?;
-        let from=pending.file_name().and_then(|s|s.to_str()).ok_or_else(||fail("a_publish_preserved:name"))?;
-        let to=live.file_name().and_then(|s|s.to_str()).ok_or_else(||fail("a_publish_preserved:name"))?;
-        publisher.move_name(&dir,from,to).map_err(|e|android_publish::io("fresh_move",e))?;
-        dir.sync_all().map_err(|e|android_publish::io("fresh_directory_sync",e))?;
-        hook(point)?;
-        if file_identity(live)?!=original{return Err(fail("a_publication_conflict_preserved"));}
-        match fs::symlink_metadata(pending){Err(e)if e.kind()==std::io::ErrorKind::NotFound=>{},Err(e)=>return Err(android_publish::io("fresh_source_check",e)),Ok(_)=>return Err(fail("a_publication_conflict_preserved"))}
-        return Ok(());
+        publish_native_new(pending,live,hook,point,android_publish::Publisher::system()?)
     }
     #[cfg(not(target_os = "android"))]
     {
@@ -341,6 +329,41 @@ fn publish_new(
     }
     fs::remove_file(pending).map_err(io_fail)?;
     Ok(())
+    }
+}
+
+// The production Android primitive is also called directly by fresh-entry host
+// regressions. Existing Linux initializer/repair callers retain their helper.
+fn publish_native_new(
+    pending: &Path,
+    live: &Path,
+    hook: &mut impl FnMut(&str) -> Result<(), MigrationError>,
+    point: &str,
+    publisher: android_publish::Publisher,
+) -> Result<(), MigrationError> {
+    if pending.parent()!=live.parent(){return Err(fail("a_publish_preserved:directory_mismatch"));}
+    let original=file_identity(pending)?;
+    let dir=File::open(pending.parent().unwrap()).map_err(|e|android_publish::io("directory_open",e))?;
+    let from=pending.file_name().and_then(|s|s.to_str()).ok_or_else(||fail("a_publish_preserved:name"))?;
+    let to=live.file_name().and_then(|s|s.to_str()).ok_or_else(||fail("a_publish_preserved:name"))?;
+    publisher.move_name(&dir,from,to).map_err(|e|android_publish::io("fresh_move",e))?;
+    dir.sync_all().map_err(|e|android_publish::io("fresh_directory_sync",e))?;
+    hook(point)?;
+    if file_identity(live)?!=original{return Err(fail("a_publication_conflict_preserved"));}
+    match fs::symlink_metadata(pending){Err(e)if e.kind()==std::io::ErrorKind::NotFound=>Ok(()),Err(e)=>Err(android_publish::io("fresh_source_check",e)),Ok(_)=>Err(fail("a_publication_conflict_preserved"))}
+}
+
+#[derive(Clone, Copy)]
+enum InitialPublication {
+    ExistingHost,
+    Native(android_publish::Publisher),
+}
+impl InitialPublication {
+    fn publish(self,pending:&Path,live:&Path,hook:&mut impl FnMut(&str)->Result<(),MigrationError>,point:&str)->Result<(),MigrationError>{
+        match self {
+            Self::ExistingHost=>publish_new(pending,live,hook,point),
+            Self::Native(p)=>publish_native_new(pending,live,hook,point,p),
+        }
     }
 }
 // The SQLx worker is asynchronous. On an early error, close and join before
@@ -432,6 +455,14 @@ async fn initialize_with_hook(
     at: &str,
     hook: impl FnMut(&str) -> Result<(), MigrationError>,
 ) -> Result<SyntheticProfile, MigrationError> {
+    initialize_using(root,at,hook,InitialPublication::ExistingHost).await
+}
+async fn initialize_using(
+    root: &Path,
+    at: &str,
+    hook: impl FnMut(&str) -> Result<(), MigrationError>,
+    publication: InitialPublication,
+) -> Result<SyntheticProfile, MigrationError> {
     if !time_ok(at) || sha256_hex(DDL.as_bytes()) != DDL_HASH {
         return Err(fail("a_initialization_input"));
     }
@@ -447,7 +478,7 @@ async fn initialize_with_hook(
     let lock = Arc::new(fresh_file(&root.join(LOCK))?);
     file_lock::try_lock(&lock)
         .map_err(|e| fail(file_lock::code(e)))?;
-    initialize_held(root, at, lock, hook).await
+    initialize_held_using(root, at, lock, hook, publication).await
 }
 
 // Both callers already own this exact OS lock. The publication/DDL/verification
@@ -456,7 +487,16 @@ async fn initialize_held(
     root: &Path,
     at: &str,
     lock: Arc<File>,
+    hook: impl FnMut(&str) -> Result<(), MigrationError>,
+) -> Result<SyntheticProfile, MigrationError> {
+    initialize_held_using(root,at,lock,hook,InitialPublication::ExistingHost).await
+}
+async fn initialize_held_using(
+    root: &Path,
+    at: &str,
+    lock: Arc<File>,
     mut hook: impl FnMut(&str) -> Result<(), MigrationError>,
+    publication: InitialPublication,
 ) -> Result<SyntheticProfile, MigrationError> {
     hook("after_lock")?;
     let entries = fs::read_dir(root)
@@ -529,9 +569,9 @@ async fn initialize_held(
     if root.join(DB).exists() || root.join(RECEIPT).exists() {
         return Err(fail("blocked_publication_preserved"));
     }
-    publish_new(&pending, &root.join(DB), &mut hook, "after_live_link")?;
+    publication.publish(&pending, &root.join(DB), &mut hook, "after_live_link")?;
     hook("after_live_publish")?;
-    publish_new(
+    publication.publish(
         &root.join(".v15-a-init.pending.receipt.json"),
         &root.join(RECEIPT),
         &mut hook,

@@ -1,0 +1,68 @@
+{
+  "Id": "2ab3ad27010a7b71a34977a4b92db1b37921524a6c5ed5ac3547939e18575331",
+  "Image": "sha256:16ee4c465976df4b8bbd941595f9938d110b58d36f97f0c149bbeb219acb3d65",
+  "Name": "/a-android-stage-20261202",
+  "State": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 255,
+    "Error": "",
+    "StartedAt": "2026-12-05T22:18:41.859649992Z",
+    "FinishedAt": "2026-12-06T10:42:56.589288064Z"
+  },
+  "Mounts": [
+    {
+      "Type": "bind",
+      "Source": "/workspace/a-android-stage-20261202/evidence",
+      "Destination": "/evidence",
+      "Mode": "",
+      "RW": true,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/workspace/r3-governance-source",
+      "Destination": "/source",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/workspace/a-f1-native-baseline-20261129/cargo-home",
+      "Destination": "/cache/cargo-home",
+      "Mode": "",
+      "RW": true,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/workspace/a-f1-native-baseline-20261129/cargo-target",
+      "Destination": "/cache/target",
+      "Mode": "",
+      "RW": true,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/workspace/a-f1-native-baseline-20261129/tools",
+      "Destination": "/opt/a-f1-tools",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/workspace/a-android-stage-20261202/generated-schemas",
+      "Destination": "/source/src-tauri/gen/schemas",
+      "Mode": "",
+      "RW": true,
+      "Propagation": "rprivate"
+    }
+  ]
+}

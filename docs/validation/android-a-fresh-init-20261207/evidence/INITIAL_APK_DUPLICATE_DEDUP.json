@@ -1,0 +1,12 @@
+{
+  "exact_duplicates": [
+    {
+      "retained": "/workspace/a-android-stage-20261202/local-apks/app-debug-initial-agp-tools35.apk",
+      "duplicate_path_preserved": "/workspace/a-android-stage-20261202/apk-source/src-tauri/gen/android/app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 175767862,
+      "sha256": "caa69fa3b1a7029e2da0392ff9a68b4805c277fbde4f432a34c7cd5be43fc440"
+    }
+  ],
+  "all_original_paths_and_bytes_preserved": true,
+  "free_now": 712511488
+}

@@ -1,0 +1,62 @@
+{
+  "time_utc": "2026-12-06T17:55:01.653755+00:00",
+  "checks": {
+    "HEAD0803066": true,
+    "candidate_clean": true,
+    "official1185_bytes": true,
+    "official_index": true,
+    "official_status": true,
+    "official_HEAD": true
+  },
+  "official_reference": "/workspace/a-android-publish-finish-20261206/PRESERVED_OFFICIAL_REFERENCE.json",
+  "official_reference_sha256": "01fca6b9858ac1e28c56722574d1ff2bb96ad1561dd3b40d1da21bb5ea2f3d9c",
+  "prior9_APKs": [
+    {
+      "path": "/workspace/a-android-f1-20261203/apk-source/src-tauri/gen/android/app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 175767854,
+      "sha256": "db305d768b6500047cdc805406e8eaeac1f7b5d3a7152a2e8aba500e1c6817d6",
+      "retained": true
+    },
+    {
+      "path": "/workspace/a-android-offline-20261204/LifeOS-Android-A-0.3.1-vc2-arm64-4f012690f84a.apk",
+      "sha256": "4f012690f84a705a1223ef30246aa47baf03bb1693300c39de4bcc0381d5c406",
+      "bytes": 61228348
+    },
+    {
+      "path": "/workspace/a-android-startup-diagnostic-20261204/LifeOS-Android-A-0.3.2-vc3-diagnostic-c0703d2a438e.apk",
+      "sha256": "c0703d2a438e54e5dd1bcf88dfb22bfe1f266d9df36e2385fe2da9e7888ecd16",
+      "bytes": 34191654
+    },
+    {
+      "path": "/workspace/a-android-root-diagnostic-20261204/LifeOS-Android-A-0.3.3-vc4-rootdiag-2a48eaed3ba9.apk",
+      "sha256": "2a48eaed3ba9aaa9f1c9258406abc30c0fadccbc431fe0f90fa2b429757cd963",
+      "bytes": 34083306
+    },
+    {
+      "path": "/workspace/a-android-system-alias-20261204/LifeOS-Android-A-0.3.4-vc5-arm64-088cd9547bae.apk",
+      "sha256": "088cd9547bae712fb55fd7ab0c46767b08c212d75da963e34bb41cb2d3ce1c4d",
+      "bytes": 34115666
+    },
+    {
+      "path": "/workspace/a-android-native-lock-20261204/LifeOS-Android-A-0.3.5-vc6-arm64-5fe80bd1e351.apk",
+      "sha256": "5fe80bd1e351f5d82d507b42044cf76d7353733b6f6b591a00e9b6b335e964b7",
+      "bytes": 34124594
+    },
+    {
+      "path": "/workspace/a-android-init-repair-20261205/LifeOS-Android-A-0.3.6-vc7-arm64-10e3660dc202.apk",
+      "sha256": "10e3660dc20281d00d176c03e5968fed8b5426e0ab6abf4c0551d6883d134dfc",
+      "bytes": 34249942
+    },
+    {
+      "path": "/workspace/a-android-io-probe-20261205/LifeOS-Android-A-READONLY-DIAG-0.3.7-vc8-arm64-4bdbfc328dd1.apk",
+      "sha256": "4bdbfc328dd15215ae68bbcd89677848ea2ba7e050d1ff68418073c53bbe78b3",
+      "bytes": 34094714
+    },
+    {
+      "path": "/workspace/a-android-publish-finish-20261206/LifeOS-Android-A-0.3.8-vc9-arm64-ef1af4cb8f4c.apk",
+      "sha256": "ef1af4cb8f4c62c2e76538944ebac494fdcd3ea3a4032d52d4f117dfc3ef27c2",
+      "bytes": 34628482
+    }
+  ],
+  "original_host_fixture_sha256": "d843d879d56f8dd003ec01fe780e7487c3e87bd701a4e6710b5af808b9ad089f"
+}

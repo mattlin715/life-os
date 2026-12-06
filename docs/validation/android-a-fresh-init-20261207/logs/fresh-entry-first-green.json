@@ -1,0 +1,13 @@
+{
+  "label": "fresh-entry-first-green",
+  "command": [
+    "python3",
+    "/workspace/a-android-fresh-init-20261207/run_green.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-06T18:03:02.452474+00:00",
+  "finished_at": "2026-12-06T18:03:29.353057+00:00",
+  "duration_seconds": 26.901,
+  "exit_code": 0,
+  "log": "/workspace/a-android-fresh-init-20261207/logs/fresh-entry-first-green.log"
+}

@@ -1,0 +1,178 @@
+{
+  "before_free": 44523520,
+  "after_free": 557916160,
+  "deduplicated": [
+    {
+      "cache_path": "/workspace/a-android-offline-20261204/apk-source/src-tauri/gen/android/app/build/intermediates/merged_native_libs/debug/mergeDebugNativeLibs/out/lib/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-offline-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 27025920,
+      "sha256": "f0754866d8d315a7b2e0cfa974d3fc68e7ea70554296b40f7aec0ee0109a1ebe",
+      "former_inode": 1374395,
+      "shared_inode": 1374797,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-offline-20261204/apk-source/src-tauri/gen/android/app/build/intermediates/merged_jni_libs/debug/mergeDebugJniLibFolders/out/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-offline-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 27025920,
+      "sha256": "f0754866d8d315a7b2e0cfa974d3fc68e7ea70554296b40f7aec0ee0109a1ebe",
+      "former_inode": 1374382,
+      "shared_inode": 1374797,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-offline-20261204/apk-source/src-tauri/gen/android/app/build/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-offline-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 27025920,
+      "sha256": "f0754866d8d315a7b2e0cfa974d3fc68e7ea70554296b40f7aec0ee0109a1ebe",
+      "former_inode": 1374402,
+      "shared_inode": 1374797,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-startup-diagnostic-20261204/apk-source/src-tauri/gen/android/app/build/intermediates/merged_native_libs/debug/mergeDebugNativeLibs/out/lib/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-startup-diagnostic-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 27026096,
+      "sha256": "44ec8ea13ee5dd846b8f50381ee6f667490e47b99a01d290984dfe7c5d0dae8f",
+      "former_inode": 1375517,
+      "shared_inode": 1375170,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-startup-diagnostic-20261204/apk-source/src-tauri/gen/android/app/build/intermediates/merged_jni_libs/debug/mergeDebugJniLibFolders/out/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-startup-diagnostic-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 27026096,
+      "sha256": "44ec8ea13ee5dd846b8f50381ee6f667490e47b99a01d290984dfe7c5d0dae8f",
+      "former_inode": 1375531,
+      "shared_inode": 1375170,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-startup-diagnostic-20261204/apk-source/src-tauri/gen/android/app/build/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-startup-diagnostic-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 27026096,
+      "sha256": "44ec8ea13ee5dd846b8f50381ee6f667490e47b99a01d290984dfe7c5d0dae8f",
+      "former_inode": 1375510,
+      "shared_inode": 1375170,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-root-diagnostic-20261204/apk-source/src-tauri/gen/android/app/build/intermediates/merged_native_libs/debug/mergeDebugNativeLibs/out/lib/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-root-diagnostic-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 26917744,
+      "sha256": "ee15148fa40105d855d6aaac5cfc549bda603fbdaceec095669b4d62fbf8ab78",
+      "former_inode": 1377647,
+      "shared_inode": 1376901,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-root-diagnostic-20261204/apk-source/src-tauri/gen/android/app/build/intermediates/merged_jni_libs/debug/mergeDebugJniLibFolders/out/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-root-diagnostic-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 26917744,
+      "sha256": "ee15148fa40105d855d6aaac5cfc549bda603fbdaceec095669b4d62fbf8ab78",
+      "former_inode": 1377634,
+      "shared_inode": 1376901,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-root-diagnostic-20261204/apk-source/src-tauri/gen/android/app/build/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-root-diagnostic-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 26917744,
+      "sha256": "ee15148fa40105d855d6aaac5cfc549bda603fbdaceec095669b4d62fbf8ab78",
+      "former_inode": 1377654,
+      "shared_inode": 1376901,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-system-alias-20261204/apk-source/src-tauri/gen/android/app/build/intermediates/merged_native_libs/debug/mergeDebugNativeLibs/out/lib/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-system-alias-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 26950104,
+      "sha256": "f6901c9df28acd7511b94e18a2aa5c7ced4671deca55ca2e683ca0f14af784f1",
+      "former_inode": 1379226,
+      "shared_inode": 1378099,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-system-alias-20261204/apk-source/src-tauri/gen/android/app/build/intermediates/merged_jni_libs/debug/mergeDebugJniLibFolders/out/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-system-alias-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 26950104,
+      "sha256": "f6901c9df28acd7511b94e18a2aa5c7ced4671deca55ca2e683ca0f14af784f1",
+      "former_inode": 1379213,
+      "shared_inode": 1378099,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-system-alias-20261204/apk-source/src-tauri/gen/android/app/build/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-system-alias-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 26950104,
+      "sha256": "f6901c9df28acd7511b94e18a2aa5c7ced4671deca55ca2e683ca0f14af784f1",
+      "former_inode": 1379233,
+      "shared_inode": 1378099,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-native-lock-20261204/apk-source/src-tauri/gen/android/app/build/intermediates/merged_native_libs/debug/mergeDebugNativeLibs/out/lib/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-native-lock-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 26959032,
+      "sha256": "b8ecb5e864e12e0ba2b30636ce326cfcd9ac2f5dc541da34430fb7801599c642",
+      "former_inode": 1380987,
+      "shared_inode": 1380241,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-native-lock-20261204/apk-source/src-tauri/gen/android/app/build/intermediates/merged_jni_libs/debug/mergeDebugJniLibFolders/out/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-native-lock-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 26959032,
+      "sha256": "b8ecb5e864e12e0ba2b30636ce326cfcd9ac2f5dc541da34430fb7801599c642",
+      "former_inode": 1380971,
+      "shared_inode": 1380241,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-native-lock-20261204/apk-source/src-tauri/gen/android/app/build/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-native-lock-20261204/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 26959032,
+      "sha256": "b8ecb5e864e12e0ba2b30636ce326cfcd9ac2f5dc541da34430fb7801599c642",
+      "former_inode": 1380991,
+      "shared_inode": 1380241,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-init-repair-20261205/apk-source/src-tauri/gen/android/app/build/intermediates/merged_native_libs/debug/mergeDebugNativeLibs/out/lib/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-init-repair-20261205/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 27084384,
+      "sha256": "3b375d487008d62d280fa96a6352ed13d3867907ead55c2872452e726bd1d629",
+      "former_inode": 2953194,
+      "shared_inode": 2560695,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-init-repair-20261205/apk-source/src-tauri/gen/android/app/build/intermediates/merged_jni_libs/debug/mergeDebugJniLibFolders/out/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-init-repair-20261205/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 27084384,
+      "sha256": "3b375d487008d62d280fa96a6352ed13d3867907ead55c2872452e726bd1d629",
+      "former_inode": 2953181,
+      "shared_inode": 2560695,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-init-repair-20261205/apk-source/src-tauri/gen/android/app/build/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-init-repair-20261205/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 27084384,
+      "sha256": "3b375d487008d62d280fa96a6352ed13d3867907ead55c2872452e726bd1d629",
+      "former_inode": 2953201,
+      "shared_inode": 2560695,
+      "all_paths_and_bytes_retained": true
+    },
+    {
+      "cache_path": "/workspace/a-android-publish-finish-20261206/apk-source/src-tauri/gen/android/app/build/intermediates/merged_jni_libs/debug/mergeDebugJniLibFolders/out/arm64-v8a/liblife_os_lib.so",
+      "retained_JNI": "/workspace/a-android-publish-finish-20261206/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+      "bytes": 27462920,
+      "sha256": "05f6809b606d48874e3ca9cba30657b1aeea491d8998f2022d71bf8199e99f36",
+      "former_inode": 3346280,
+      "shared_inode": 3213734,
+      "all_paths_and_bytes_retained": true
+    }
+  ],
+  "scope": "Only known external Gradle native intermediates with identical SHA/mode/uid/gid to retained old JNI; all paths and every APK/log/symbol byte retained. No product/profile/control changes."
+}

@@ -1,0 +1,13 @@
+{
+  "label": "fresh-final-source-counts",
+  "command": [
+    "python3",
+    "/workspace/a-android-fresh-init-20261207/run_final_sample.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-06T18:08:16.205776+00:00",
+  "finished_at": "2026-12-06T18:08:43.818195+00:00",
+  "duration_seconds": 27.612,
+  "exit_code": 0,
+  "log": "/workspace/a-android-fresh-init-20261207/logs/fresh-final-source-counts.log"
+}

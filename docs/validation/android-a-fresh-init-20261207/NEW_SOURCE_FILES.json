@@ -1,0 +1,10 @@
+{
+  "src-tauri/src/a_f1_fresh_entry.rs": {
+    "bytes": 4952,
+    "sha256": "193cf9827c7fccfafaf77dc4084e98914aa21702ba2eed603ee5b3b1ea53e004"
+  },
+  "src-tauri/src/a_f1_fresh_entry_tests.rs": {
+    "bytes": 19567,
+    "sha256": "72c6dcd40a316b193917a588f565d229b0ad5f1e75b7c3dd24aaa925158514e0"
+  }
+}

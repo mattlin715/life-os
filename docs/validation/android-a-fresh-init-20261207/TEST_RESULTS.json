@@ -1,0 +1,157 @@
+{
+  "groups": {
+    "red": [
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_native_root_initializes_then_preserves_saved_reopen",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_native_root_initializes_then_preserves_saved_reopen",
+          "--nocapture",
+          "--test-threads=1",
+          "--exact"
+        ],
+        "exit": 101,
+        "actual_passed": 0,
+        "raw_log": "case-0.log"
+      }
+    ],
+    "green": [
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::fresh_initialization::",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::fresh_initialization::",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 0,
+        "actual_passed": 10,
+        "raw_log": "case-0.log"
+      }
+    ],
+    "callers": [
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::pending_finish::",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::pending_finish::",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 0,
+        "actual_passed": 11,
+        "raw_log": "case-0.log"
+      },
+      {
+        "filter": "schema_v5_migration::a_f1_host::file_lock::tests::",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::file_lock::tests::",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 0,
+        "actual_passed": 5,
+        "raw_log": "case-1.log"
+      },
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::initialization_repair::",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::initialization_repair::",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 0,
+        "actual_passed": 8,
+        "raw_log": "case-2.log"
+      },
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::initialization_each_process_interruption_preserves_mixed_or_published_bytes_without_reinitialization",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::initialization_each_process_interruption_preserves_mixed_or_published_bytes_without_reinitialization",
+          "--nocapture",
+          "--test-threads=1",
+          "--exact"
+        ],
+        "exit": 0,
+        "actual_passed": 1,
+        "raw_log": "case-3.log"
+      },
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability",
+          "--nocapture",
+          "--test-threads=1",
+          "--exact"
+        ],
+        "exit": 0,
+        "actual_passed": 1,
+        "raw_log": "case-4.log"
+      },
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::application::p2_fixed_api_journey_exact_sources_revisions_and_followup",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::application::p2_fixed_api_journey_exact_sources_revisions_and_followup",
+          "--nocapture",
+          "--test-threads=1",
+          "--exact"
+        ],
+        "exit": 0,
+        "actual_passed": 1,
+        "raw_log": "case-5.log"
+      },
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim",
+          "--nocapture",
+          "--test-threads=1",
+          "--exact"
+        ],
+        "exit": 0,
+        "actual_passed": 1,
+        "raw_log": "case-6.log"
+      }
+    ],
+    "final-sample": [
+      {
+        "filter": "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_native_root_initializes_then_preserves_saved_reopen",
+        "argv": [
+          "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+          "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_native_root_initializes_then_preserves_saved_reopen",
+          "--nocapture",
+          "--test-threads=1",
+          "--exact"
+        ],
+        "exit": 0,
+        "actual_passed": 1,
+        "raw_log": "case-0.log"
+      }
+    ]
+  },
+  "unique_green_top_level_cases": 38,
+  "green_executions_including_one_repeated_output_case": 39,
+  "new_fresh_cases": 10,
+  "existing_affected_caller_cases": 28,
+  "new_actual_SIGABRT_points": 13,
+  "new_subprocess_seed_read": 2,
+  "ignored_helper_not_independent": 1,
+  "red_actual_test_exit": 101,
+  "red_actual_hits": 1,
+  "red_actual_passes": 0,
+  "red_wrapper_exit": 0,
+  "container_initial_attempt_exit": 1,
+  "missing_mirror_build_support_attempt_exit": 101,
+  "missing_mirror_build_support_tests": 0,
+  "full_Windows_canonical": "not_run",
+  "Android_disposable_fresh_device": "not_run; target not yet specifically authorized/available",
+  "current_Zenfone10_operations_this_round": 0,
+  "old_unknown_journal_recovery": "not_run preserved",
+  "closed_full_v5_governance_manual_journey_baselines": "not rerun"
+}

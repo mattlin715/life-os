@@ -1,0 +1,13 @@
+{
+  "label": "android-fresh-native-candidate",
+  "command": [
+    "python3",
+    "/workspace/a-android-fresh-init-20261207/build_arm64.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-06T18:10:33.530871+00:00",
+  "finished_at": "2026-12-06T18:10:53.723098+00:00",
+  "duration_seconds": 20.192,
+  "exit_code": 0,
+  "log": "/workspace/a-android-fresh-init-20261207/logs/android-fresh-native-candidate.log"
+}

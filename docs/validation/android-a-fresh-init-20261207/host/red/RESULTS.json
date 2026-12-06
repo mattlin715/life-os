@@ -1,0 +1,15 @@
+[
+  {
+    "filter": "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_native_root_initializes_then_preserves_saved_reopen",
+    "argv": [
+      "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+      "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_native_root_initializes_then_preserves_saved_reopen",
+      "--nocapture",
+      "--test-threads=1",
+      "--exact"
+    ],
+    "exit": 101,
+    "actual_passed": 0,
+    "raw_log": "case-0.log"
+  }
+]

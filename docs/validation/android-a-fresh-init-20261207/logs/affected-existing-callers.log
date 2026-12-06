@@ -1,0 +1,123 @@
+[
+  "python3",
+  "/workspace/a-f1-native-baseline-20261129/docker.py",
+  "exec",
+  "--env",
+  "CARGO_INCREMENTAL=0",
+  "--env",
+  "CARGO_NET_OFFLINE=true",
+  "--env",
+  "AF1_EVIDENCE_DIR=/evidence/fresh-init-20261207/callers/fixtures",
+  "--workdir",
+  "/evidence/fresh-init-20261207/source",
+  "--user",
+  "1000:1000",
+  "a-android-stage-20261202",
+  "bash",
+  "-c",
+  "set -eu\ncargo --version\ncargo test --config 'profile.test.package.life-os.debug=0' --config 'profile.test.package.life-os.strip=\"debuginfo\"' --locked --jobs 2 --manifest-path src-tauri/Cargo.toml --lib --no-run --message-format=json > /evidence/fresh-init-20261207/callers/build.jsonl\npython3 - <<'INNER'\nimport json,subprocess,pathlib,sys\nrows=[json.loads(x) for x in pathlib.Path('/evidence/fresh-init-20261207/callers/build.jsonl').read_text().splitlines() if x.startswith('{')]\nbins=[x['executable'] for x in rows if x.get('reason')=='compiler-artifact' and x.get('executable') and x['target']['name']=='life_os_lib']\nassert len(bins)==1,bins\nprofiles=[x['profile'] for x in rows if x.get('executable') in bins]\nassert all(x['debug_assertions'] and str(x['opt_level'])=='0' for x in profiles), profiles\nfilters=['schema_v5_migration::a_f1_host::tests::pending_finish::', 'schema_v5_migration::a_f1_host::file_lock::tests::', 'schema_v5_migration::a_f1_host::tests::initialization_repair::', 'schema_v5_migration::a_f1_host::tests::initialization_each_process_interruption_preserves_mixed_or_published_bytes_without_reinitialization', 'schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability', 'schema_v5_migration::a_f1_host::tests::application::p2_fixed_api_journey_exact_sources_revisions_and_followup', 'schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim']\nresults=[]\nfor i,f in enumerate(filters):\n argv=[bins[0],f,'--nocapture','--test-threads=1']\n if i>=3:argv.append('--exact')\n r=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);p=pathlib.Path('/evidence/fresh-init-20261207/callers')/('case-'+str(i)+'.log');p.write_bytes(r.stdout);print(r.stdout.decode(errors='replace'),flush=True)\n import re\n match=re.search(r'test result: ok. (\\d+) passed;',r.stdout.decode())\n assert r.returncode==0 and match and int(match[1])>0,(f,r.returncode)\n expected=int(match[1])\n results.append({'filter':f,'argv':argv,'exit':r.returncode,'actual_passed':expected,'raw_log':p.name})\npathlib.Path('/evidence/fresh-init-20261207/callers/RESULTS.json').write_text(json.dumps(results,indent=2))\nINNER\n"
+]
+cargo 1.96.1 (356927216 2026-06-26)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.52s
+
+running 11 tests
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_callback_failures_keep_lock_bytes_preimages_and_stop_reentry ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_completed_evidence_contradictions_and_preimage_tampering_block_entry ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_existing_pending_pair_keeps_bytes_old_record_and_lock_then_reopens ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_full_s3_and_empty_graph_failures_preserve_all_originals ... s3: a_exact_contract
+business: a_publish_preserved:business_not_empty
+ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_pending_identity_or_unknown_file_races_do_not_publish ... after_preimages/inode: a_publish_preserved:identity_changed
+after_preimages/content: a_publish_preserved:identity_changed
+after_preimages/extra: a_publish_preserved:contents
+after_preimages/root: a_publish_preserved:contents
+after_s3/inode: a_publish_preserved:identity_changed
+after_s3/content: a_publish_preserved:identity_changed
+after_s3/extra: a_publish_preserved:contents
+after_s3/root: a_publish_preserved:identity_changed
+before_db_move/inode: a_publish_preserved:identity_changed
+before_db_move/content: a_publish_preserved:identity_changed
+before_db_move/extra: a_publish_preserved:contents
+before_db_move/root: a_publish_preserved:contents
+ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_real_process_termination_never_retries_mixed_or_unfinished_publication ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_target_conflict_is_never_overwritten ... v15-a-synthetic.db: a_publish_preserved:contents
+v15-a-fresh.receipt.json: a_publish_preserved:contents
+ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_unknown_attempt_folder_is_preserved_and_never_reentered ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_unknown_material_record_or_identity_rejected_before_s3 ... extra: a_publish_preserved:contents
+live_db: a_publish_preserved:contents
+journal: a_publish_preserved:contents
+record_unknown: a_publish_preserved:old_record
+record_time: a_publish_preserved:receipt
+receipt_time: a_publish_preserved:receipt
+db_header: a_publish_preserved:header
+lock_content: a_publish_preserved:file_shape
+lock_link: a_publish_preserved:file_shape
+root_mode: a_publish_preserved:root_identity
+ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_unsupported_and_busy_do_not_touch_material ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::native_atomic_platform_probe_rejects_collision_and_preserves_source_inode ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 359 filtered out; finished in 9.99s
+
+
+
+running 5 tests
+test schema_v5_migration::a_f1_host::file_lock::tests::contention_remains_busy ... ok
+test schema_v5_migration::a_f1_host::file_lock::tests::io_failure_is_not_contention ... ok
+test schema_v5_migration::a_f1_host::file_lock::tests::native_and_std_locks_interoperate_both_directions ... ok
+test schema_v5_migration::a_f1_host::file_lock::tests::separate_open_blocks_until_last_owner_clone_closes ... ok
+test schema_v5_migration::a_f1_host::file_lock::tests::unsupported_is_not_contention ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 365 filtered out; finished in 0.00s
+
+
+
+running 8 tests
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_busy_and_existing_evidence_preserved ... ok
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_evidence_publication_conflict_never_overwrites_or_opens_database ... create_new evidence conflict preserves unknown record and zero DB writes
+ok
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_failure_is_not_retried_and_original_lock_stays_owned ... 12 failure points retain evidence and exact lock; no automatic completion retry
+ok
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_identity_and_inventory_races_stop_before_database ... 12 controlled races refused without database or receipt creation
+ok
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_real_process_interruption_blocks_retry_or_reopens_complete_profile ... 12 actual SIGABRT points; mixed states preserved, fully published state reopens without repeating initialization
+ok
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_root_replacement_never_redirects_initialization ... ok
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_unknown_contents_and_bad_shapes_zero_database_writes ... 6 unexpected-content + 6 shape cases: no DB writes, all bytes/identities preserved
+ok
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_valid_lock_only_reuses_inode_and_reopens ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 362 filtered out; finished in 1.17s
+
+
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::initialization_each_process_interruption_preserves_mixed_or_published_bytes_without_reinitialization ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 369 filtered out; finished in 0.52s
+
+
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability ... P0-clean: {"body":"本人自寫的合成理解","business":"7f1b3e32969f57f6e77fae2eb212c5aa725bde09647d84d483bb4f4589a51848","ready":true,"refs":[{"ordinal":1,"revision":"v5sr_8e414aa8c519944da4a7ceb702f4252969796df6c58bb2ca9f310bc434db5633","role":"start","source":"a-moment-6594e9ebc172467bbf548a2c37ecf48e","state":"bound"}],"revision":"ur_31da783ab2b9c14d286978b96625482e"}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 369 filtered out; finished in 0.32s
+
+
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::application::p2_fixed_api_journey_exact_sources_revisions_and_followup ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 369 filtered out; finished in 0.43s
+
+
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 369 filtered out; finished in 0.00s
+
+

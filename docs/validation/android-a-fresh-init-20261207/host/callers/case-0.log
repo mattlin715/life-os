@@ -1,0 +1,42 @@
+
+running 11 tests
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_callback_failures_keep_lock_bytes_preimages_and_stop_reentry ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_completed_evidence_contradictions_and_preimage_tampering_block_entry ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_existing_pending_pair_keeps_bytes_old_record_and_lock_then_reopens ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_full_s3_and_empty_graph_failures_preserve_all_originals ... s3: a_exact_contract
+business: a_publish_preserved:business_not_empty
+ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_pending_identity_or_unknown_file_races_do_not_publish ... after_preimages/inode: a_publish_preserved:identity_changed
+after_preimages/content: a_publish_preserved:identity_changed
+after_preimages/extra: a_publish_preserved:contents
+after_preimages/root: a_publish_preserved:contents
+after_s3/inode: a_publish_preserved:identity_changed
+after_s3/content: a_publish_preserved:identity_changed
+after_s3/extra: a_publish_preserved:contents
+after_s3/root: a_publish_preserved:identity_changed
+before_db_move/inode: a_publish_preserved:identity_changed
+before_db_move/content: a_publish_preserved:identity_changed
+before_db_move/extra: a_publish_preserved:contents
+before_db_move/root: a_publish_preserved:contents
+ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_real_process_termination_never_retries_mixed_or_unfinished_publication ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_target_conflict_is_never_overwritten ... v15-a-synthetic.db: a_publish_preserved:contents
+v15-a-fresh.receipt.json: a_publish_preserved:contents
+ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_unknown_attempt_folder_is_preserved_and_never_reentered ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_unknown_material_record_or_identity_rejected_before_s3 ... extra: a_publish_preserved:contents
+live_db: a_publish_preserved:contents
+journal: a_publish_preserved:contents
+record_unknown: a_publish_preserved:old_record
+record_time: a_publish_preserved:receipt
+receipt_time: a_publish_preserved:receipt
+db_header: a_publish_preserved:header
+lock_content: a_publish_preserved:file_shape
+lock_link: a_publish_preserved:file_shape
+root_mode: a_publish_preserved:root_identity
+ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_unsupported_and_busy_do_not_touch_material ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::native_atomic_platform_probe_rejects_collision_and_preserves_source_inode ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 359 filtered out; finished in 9.99s
+

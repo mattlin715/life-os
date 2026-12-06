@@ -1,0 +1,13 @@
+{
+  "label": "apk-inspection",
+  "command": [
+    "python3",
+    "/workspace/a-android-fresh-init-20261207/inspect_apk.py"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "started_at": "2026-12-06T18:14:35.114315+00:00",
+  "finished_at": "2026-12-06T18:14:36.113781+00:00",
+  "duration_seconds": 0.999,
+  "exit_code": 0,
+  "log": "/workspace/a-android-fresh-init-20261207/logs/apk-inspection.log"
+}

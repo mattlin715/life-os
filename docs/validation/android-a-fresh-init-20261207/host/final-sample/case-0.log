@@ -1,0 +1,6 @@
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_native_root_initializes_then_preserves_saved_reopen ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 369 filtered out; finished in 0.38s
+

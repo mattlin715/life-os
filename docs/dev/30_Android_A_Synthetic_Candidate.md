@@ -2,7 +2,39 @@
 
 Status: engineering candidate; Android device acceptance pending.
 
-Current APK **0.3.8 / vc9** completes only the separately authorized existing
+Current APK **0.3.9 / vc10** reconnects the original fresh initializer only for a
+genuinely blank fixed native `v15-a` root. The native AppHandle/package/OS alias
+binding is unchanged. An absent root is created once with mode0700; a present
+root must actually be empty and private, with owner/group/device bound to its
+native base. Either old repair evidence or pending-completion evidence blocks
+the fresh branch even if its root is missing/empty. Base/root identities are
+rechecked around creation and initializer hooks. There is no renderer path,
+new provenance marker, dependency, permission or general recovery API.
+
+The existing initializer retains its DDL, receipt, transaction and full S3/empty
+business checks. A private publication selector lets fresh host regressions use
+the exact Android `renameat2(RENAME_NOREPLACE)` helper, while existing Linux
+initializer/repair callers retain their original helper. The public libc symbol
+must resolve before any fresh root/lock/DB creation (API30 introduction; APK
+minSDK24 stays loadable). Filesystem/move/sync failure remains fail-closed and
+preserves partial bytes, without overwrite/copy fallback or automatic repair.
+
+Nonempty roots use the unchanged bounded vc9 entry: complete profiles reopen;
+unknown/partial/sole-lock states refuse; only the already authorized exact old
+pending case may complete through its old evidence-bound operation. Fresh entry
+never invokes the older sole-lock completion helper. Interrupted states that
+remain genuinely blank may start fresh on a later process; once a lock/pending
+effect exists, incomplete states refuse. Fully published files can reopen through
+the normal full verifier. Admission errors remain latched within each process.
+
+Linux regressions cover the native publication primitive, 13 real process-abort
+points and separate-process reopen without inherited receipt/identity capability.
+Actual Android **fresh-install** admission remains not_run until a separately
+specified disposable ARM64 environment is available. The accepted existing-data
+Zenfone10 journey and cold-start evidence are retained, not rerun. The user's
+current installation must not be uninstalled or cleared to test this candidate.
+
+Historical APK **0.3.8 / vc9** completes only the separately authorized existing
 stopped pending publication. It does not initialize a new profile or replay any
 mutation. It first binds the native fixed root, checks the exact original record
 and file identities, holds the original nonblocking exclusive lock, and preserves
@@ -88,8 +120,9 @@ It is the same OS-assigned directory, not an alternate root or migration.
 The physical spelling must pass the original strict ancestor checks; private
 child links and every other alias remain rejected. No generic canonicalization,
 receipt-based authority, extra filesystem permission or trust marker is added.
-The original host initializer supports an empty controlled root; the current
-Android native entry does not invoke it. Existing content must pass bounded receipt,
+The original host initializer supports an empty controlled root; versionCode10
+reconnects it only through the blank native-root checks above. Existing content
+must pass bounded receipt,
 header, file/identity, sidecar and lock checks before SQLite opens. Restart reconstructs
 per-process identities under the existing controlled-root/cooperative-writer trust
 model; a copyable receipt is not authenticated provenance. No new marker/second DB
@@ -146,7 +179,7 @@ compile-time assertion rejects Tauri's mobile dev-server proxy. A debug APK can
 still serve embedded offline assets; Cargo's debug profile does not imply that
 the Tauri `dev` configuration is appropriate for this candidate. Do not work
 around a page-load failure by enabling network access or a development server.
-The A config sets versionCode 9 / versionName 0.3.8 for an in-place update using
+The A config sets versionCode 10 / versionName 0.3.9 using
 the same application ID and signer. VersionCode 2 repaired offline asset loading;
 its first device run then exposed an unclassified storage-startup failure.
 VersionCode 3 displays only a bounded native error code and disables navigation
@@ -174,9 +207,19 @@ the stopped record, without proving full S3 or emptiness. VersionCode 9 implemen
 the separately authorized bounded publication described above. The old generic
 error lost its operation/errno; the hard-link policy conflict is confirmed in
 source, not claimed as a recovered original device trace.
-Actual Android admission and the user journey remain pending device observation;
-source or Linux-test success is not device acceptance. The complete v15 interface remains outside
+At those historical startup attempts, actual Android admission and the user
+journey were pending device observation; source or Linux-test success alone is
+not device acceptance. The complete v15 interface remains outside
 this minimal Android A synthetic journey.
+
+The historical startup failures above are retained verbatim as history. The
+subsequent vc9 Zenfone10 manual journey and native cold-start evidence are in
+`docs/validation/android-a-zenfone10-manual-20261206/` and
+`docs/validation/android-a-native-restart-20261207/`. They cover existing data;
+vc10 fresh installation is a distinct, still unobserved device path. A new APK
+is bound to vc10 native code and unchanged offline assets, with the same signer
+and package. Its publication does not request another update/restart test on the
+current Zenfone10 or establish full P0/R1/platform acceptance.
 
 Use Rust/Cargo 1.96.1 with `aarch64-linux-android`, Node 24.18.0, pnpm 11.10.0,
 full JDK 21, SDK 36, build-tools 36.0.0, NDK 30.0.16248370, Gradle 8.14.3,

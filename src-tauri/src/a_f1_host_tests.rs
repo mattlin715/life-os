@@ -12,6 +12,8 @@ mod initialization_repair;
 mod io_probe;
 #[path = "a_f1_pending_finish_tests.rs"]
 mod pending_finish;
+#[path = "a_f1_fresh_entry_tests.rs"]
+mod fresh_initialization;
 
 const AT: &str = "2026-11-30T00:00:00.000Z";
 const LATER: &str = "2026-11-30T00:00:01.000Z";

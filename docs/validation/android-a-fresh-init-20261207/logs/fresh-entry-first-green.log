@@ -1,0 +1,39 @@
+[
+  "python3",
+  "/workspace/a-f1-native-baseline-20261129/docker.py",
+  "exec",
+  "--env",
+  "CARGO_INCREMENTAL=0",
+  "--env",
+  "CARGO_NET_OFFLINE=true",
+  "--env",
+  "AF1_EVIDENCE_DIR=/evidence/fresh-init-20261207/green/fixtures",
+  "--workdir",
+  "/evidence/fresh-init-20261207/source",
+  "--user",
+  "1000:1000",
+  "a-android-stage-20261202",
+  "bash",
+  "-c",
+  "set -eu\ncargo --version\ncargo test --config 'profile.test.package.life-os.debug=0' --config 'profile.test.package.life-os.strip=\"debuginfo\"' --locked --jobs 2 --manifest-path src-tauri/Cargo.toml --lib --no-run --message-format=json > /evidence/fresh-init-20261207/green/build.jsonl\npython3 - <<'INNER'\nimport json,subprocess,pathlib,sys\nrows=[json.loads(x) for x in pathlib.Path('/evidence/fresh-init-20261207/green/build.jsonl').read_text().splitlines() if x.startswith('{')]\nbins=[x['executable'] for x in rows if x.get('reason')=='compiler-artifact' and x.get('executable') and x['target']['name']=='life_os_lib']\nassert len(bins)==1,bins\nprofiles=[x['profile'] for x in rows if x.get('executable') in bins]\nassert all(x['debug_assertions'] and str(x['opt_level'])=='0' for x in profiles), profiles\nfilters=['schema_v5_migration::a_f1_host::tests::fresh_initialization::']\nresults=[]\nfor i,f in enumerate(filters):\n argv=[bins[0],f,'--nocapture','--test-threads=1']\n r=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);p=pathlib.Path('/evidence/fresh-init-20261207/green')/('case-'+str(i)+'.log');p.write_bytes(r.stdout);print(r.stdout.decode(errors='replace'),flush=True)\n expected=10\n assert r.returncode==0 and ('test result: ok. '+str(expected)+' passed;') in r.stdout.decode(),(f,r.returncode)\n results.append({'filter':f,'argv':argv,'exit':r.returncode,'actual_passed':expected,'raw_log':p.name})\npathlib.Path('/evidence/fresh-init-20261207/green/RESULTS.json').write_text(json.dumps(results,indent=2))\nINNER\n"
+]
+cargo 1.96.1 (356927216 2026-06-26)
+   Compiling life-os v0.3.0 (/evidence/fresh-init-20261207/source/src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 25.09s
+
+running 11 tests
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_directory_replacement_and_new_history_races_preserve_material ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_native_root_initializes_then_preserves_saved_reopen ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_root_with_previous_operation_history_is_not_new ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_no_replace_publication_preserves_target_conflicts ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_private_root_base_permissions_and_symlinks_refuse ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_process_fixture ... ignored, fresh native-context subprocess; not an independent acceptance case
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_real_process_interruptions_preserve_partial_and_reopen_only_complete_or_blank ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_router_preserves_the_previously_authorized_pending_completion_only ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_separate_process_seed_then_native_reopen_has_no_inherited_profile_capability ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_unavailable_platform_and_bad_clock_have_zero_filesystem_effects ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_unknown_partial_and_sole_lock_preserved_without_initialization ... ok
+
+test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 359 filtered out; finished in 1.50s
+
+

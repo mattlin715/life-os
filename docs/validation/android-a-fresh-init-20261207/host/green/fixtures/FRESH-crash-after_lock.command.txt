@@ -1,0 +1,1 @@
+env -u AF1_CHILD_IDENTITIES -u AF1_CHILD_RECEIPT AF1_FRESH_MODE="abort:after_lock" AF1_FRESH_ROOT="/tmp/.tmpvY6cAm/v15-a" "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a" "--exact" "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_process_fixture" "--ignored" "--nocapture"

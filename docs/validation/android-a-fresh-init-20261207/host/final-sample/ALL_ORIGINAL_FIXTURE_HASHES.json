@@ -1,0 +1,105 @@
+{
+  "all_original_files": {
+    "case-0.log": {
+      "bytes": 262,
+      "sha256": "fdc388c439d5f9288f6bfcaf35113e7af561d4d35ed72d0a28b7fae286074aa9"
+    },
+    "build.jsonl": {
+      "bytes": 372956,
+      "sha256": "a851759fcd52619e3591b0509278f4c022c8d1780bf2d71bfdf5e1d33c8507ec"
+    },
+    "RESULTS.json": {
+      "bytes": 523,
+      "sha256": "01a566ff7ef586107f564b7b011c7ddaed6dca0e86fdaa0c6b0e16a8dd0543f9"
+    },
+    "fixtures/fresh-false-empty-counts.json": {
+      "bytes": 1053,
+      "sha256": "9b800e2d9ffe6a330d5ec23eed1f73da74f6d908b1ba61663b6224a4d2ea715c"
+    },
+    "fixtures/fresh-true-empty-counts.json": {
+      "bytes": 1053,
+      "sha256": "e1b9aa022e95736e4ebee86f03fb5d02136731f2d205a8cfd0013bae08a31dce"
+    },
+    "fixtures/fresh-empty-before-reopen/v15-a-fresh.receipt.json": {
+      "bytes": 522,
+      "sha256": "bd9278db4a7f128dfabfcf3c1b393e46ea9545ffb6689b1e22b1e3b07af3119d"
+    },
+    "fixtures/fresh-empty-before-reopen/METADATA.json": {
+      "bytes": 590,
+      "sha256": "e901161df8820a4f2a87f323afd035c48883bbed36bd37d15e361cd4546c6f8f"
+    },
+    "fixtures/fresh-empty-before-reopen/.v15-a.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fixtures/fresh-empty-before-reopen/HASHES.json": {
+      "bytes": 277,
+      "sha256": "1e1cb95308cc5476c08b6740c5c39d82c4cee910b12e75cc5ba096ed535d07ff"
+    },
+    "fixtures/fresh-empty-before-reopen/v15-a-synthetic.db": {
+      "bytes": 430080,
+      "sha256": "7207a9d7a72c4d5944b3a8657031c9102b87963b55c124489c786d35cdfb1c0b"
+    },
+    "fixtures/fresh-missing-before-reopen/v15-a-fresh.receipt.json": {
+      "bytes": 522,
+      "sha256": "af42dee755f94f6517160562ea1f0d2e756e5fe7eaeb6d88b8ac588bdda84858"
+    },
+    "fixtures/fresh-missing-before-reopen/METADATA.json": {
+      "bytes": 590,
+      "sha256": "44e84eab2c5bb158a2131c518a91b07d57a8779aaf96af51eaff24703eb6607b"
+    },
+    "fixtures/fresh-missing-before-reopen/.v15-a.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fixtures/fresh-missing-before-reopen/HASHES.json": {
+      "bytes": 277,
+      "sha256": "3826a772952efa2a48ea6bf83415d6383af182431ee1dacb2ec26ef39be8fbc0"
+    },
+    "fixtures/fresh-missing-before-reopen/v15-a-synthetic.db": {
+      "bytes": 430080,
+      "sha256": "d52d5153b1b0cec2261dc1158f3c1bc4227b3077d4b8f2c4167043aaf351fa51"
+    },
+    "fixtures/fresh-empty-before-reopen-after/v15-a-fresh.receipt.json": {
+      "bytes": 522,
+      "sha256": "bd9278db4a7f128dfabfcf3c1b393e46ea9545ffb6689b1e22b1e3b07af3119d"
+    },
+    "fixtures/fresh-empty-before-reopen-after/METADATA.json": {
+      "bytes": 590,
+      "sha256": "e901161df8820a4f2a87f323afd035c48883bbed36bd37d15e361cd4546c6f8f"
+    },
+    "fixtures/fresh-empty-before-reopen-after/.v15-a.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fixtures/fresh-empty-before-reopen-after/HASHES.json": {
+      "bytes": 277,
+      "sha256": "1e1cb95308cc5476c08b6740c5c39d82c4cee910b12e75cc5ba096ed535d07ff"
+    },
+    "fixtures/fresh-empty-before-reopen-after/v15-a-synthetic.db": {
+      "bytes": 430080,
+      "sha256": "7207a9d7a72c4d5944b3a8657031c9102b87963b55c124489c786d35cdfb1c0b"
+    },
+    "fixtures/fresh-missing-before-reopen-after/v15-a-fresh.receipt.json": {
+      "bytes": 522,
+      "sha256": "af42dee755f94f6517160562ea1f0d2e756e5fe7eaeb6d88b8ac588bdda84858"
+    },
+    "fixtures/fresh-missing-before-reopen-after/METADATA.json": {
+      "bytes": 590,
+      "sha256": "44e84eab2c5bb158a2131c518a91b07d57a8779aaf96af51eaff24703eb6607b"
+    },
+    "fixtures/fresh-missing-before-reopen-after/.v15-a.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fixtures/fresh-missing-before-reopen-after/HASHES.json": {
+      "bytes": 277,
+      "sha256": "3826a772952efa2a48ea6bf83415d6383af182431ee1dacb2ec26ef39be8fbc0"
+    },
+    "fixtures/fresh-missing-before-reopen-after/v15-a-synthetic.db": {
+      "bytes": 430080,
+      "sha256": "d52d5153b1b0cec2261dc1158f3c1bc4227b3077d4b8f2c4167043aaf351fa51"
+    }
+  },
+  "policy": "All textual raw outputs copied byte-exact; duplicate DB snapshot bytes remain in external original fixtures. One final synthetic after-save snapshot is included separately."
+}
