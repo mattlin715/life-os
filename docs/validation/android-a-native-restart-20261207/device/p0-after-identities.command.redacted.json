@@ -1,0 +1,26 @@
+{
+  "time": "2026-12-07T01:19:08.7923395+08:00",
+  "command": [
+    "<WINDOWS_ADB_EXE>",
+    "-s",
+    "<ZENFONE10_SERIAL>",
+    "shell",
+    "run-as",
+    "com.lifeos.review.v15.a",
+    "stat",
+    "-c",
+    "%d,%i,%u,%g,%a,%h,%s,%F,%n",
+    ".",
+    "v15-a",
+    "v15-a-publish-finish-20261206",
+    "v15-a/.v15-a.lock",
+    "v15-a/v15-a-synthetic.db",
+    "v15-a/v15-a-fresh.receipt.json",
+    "v15-a-init-repair-20261205.jsonl",
+    "v15-a-publish-finish-20261206/operation.jsonl",
+    "v15-a-publish-finish-20261206/original-db.bytes",
+    "v15-a-publish-finish-20261206/original-receipt.bytes",
+    "v15-a-publish-finish-20261206/original-attempt.bytes"
+  ],
+  "exit": 0
+}

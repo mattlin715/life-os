@@ -1,0 +1,66 @@
+{
+  "src-tauri/src/android_v15_a.rs": {
+    "sha256": "18e600f80c5e4eb5d66b9bbfd1ca44cebe8fc0bc2bf78c00732d85093ac66238",
+    "matching_lines": [
+      {
+        "line": 16,
+        "text": "async fn host(app: &tauri::AppHandle, state: &AndroidState) -> Result<Arc<Api>, String> {"
+      }
+    ]
+  },
+  "src-tauri/src/a_f1_host.rs": {
+    "sha256": "d4a446fb6614cea2cb0b7d91628d05caa1cb639b55a9e57472fee181d34ea959",
+    "matching_lines": [
+      {
+        "line": 199,
+        "text": "async fn android_owner(app: &tauri::AppHandle) -> Result<Owner, MigrationError> {"
+      },
+      {
+        "line": 222,
+        "text": "fn reopen_controlled_profile("
+      },
+      {
+        "line": 505,
+        "text": "    verify_all(&mut c, &receipt).await?;"
+      },
+      {
+        "line": 669,
+        "text": "async fn admit(profile: &SyntheticProfile, policy: Recovery) -> Result<Owner, AdmissionFailure> {"
+      },
+      {
+        "line": 712,
+        "text": "        verify_all(&mut c, &profile.receipt).await?;"
+      },
+      {
+        "line": 717,
+        "text": "        Ok(Owner {"
+      }
+    ]
+  },
+  "src-tauri/src/a_f1_pending_finish.rs": {
+    "sha256": "fe23f389375476aebf1ed68f33829644f67b71990f8c638c04ad141e4f8ffc54",
+    "matching_lines": [
+      {
+        "line": 346,
+        "text": "fn finished(control: &ControlledSyntheticRoot) -> Result<bool, MigrationError> {"
+      },
+      {
+        "line": 482,
+        "text": "pub(super) async fn entry("
+      },
+      {
+        "line": 555,
+        "text": "        verify_all(&mut c,&receipt).await?;"
+      }
+    ]
+  },
+  "src-tauri/src/a_f1_api.rs": {
+    "sha256": "29d91c827e6484345478a0352d09cdcd171b2891f754d997dcc3bbd2f95b333a",
+    "matching_lines": [
+      {
+        "line": 66,
+        "text": "    pub(super) async fn ready(&self) -> Result<Value, MigrationError> {"
+      }
+    ]
+  }
+}

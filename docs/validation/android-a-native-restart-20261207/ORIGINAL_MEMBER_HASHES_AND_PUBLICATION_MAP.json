@@ -1,0 +1,681 @@
+{
+  "abi.command.json": {
+    "original_bytes": 356,
+    "original_sha256": "98d9e907f46c0798ea45afb4068a03b3d1f0be9fef01cf7c8a2c05adc93b2174",
+    "published_path": "device/abi.command.redacted.json",
+    "published_sha256": "925e36d374452e3e0f7bc4a61299ac47fb110a225a317b2e5e09dc96f3604bfe",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "abi.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/abi.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "abi.stdout.txt": {
+    "original_bytes": 31,
+    "original_sha256": "cdd88508602b58eab46d0bb2fccbb3df401788d20b81c650391a9dbd3c8c1e10",
+    "published_path": "device/abi.stdout.txt",
+    "published_sha256": "cdd88508602b58eab46d0bb2fccbb3df401788d20b81c650391a9dbd3c8c1e10",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "android-api.command.json": {
+    "original_bytes": 354,
+    "original_sha256": "5fae76c46da9cf91d216e9b6ae6ca99e9713ba320faaf666bbfe2e448d17ce47",
+    "published_path": "device/android-api.command.redacted.json",
+    "published_sha256": "3489453a1df9743a52599ecd48c5c611f00ee96dbbbec9a3b2fefeef8a9d9062",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "android-api.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/android-api.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "android-api.stdout.txt": {
+    "original_bytes": 4,
+    "original_sha256": "f82cf59144a96566304c85bba4a1109856f78313add828a8e8629714ea2653ea",
+    "published_path": "device/android-api.stdout.txt",
+    "published_sha256": "f82cf59144a96566304c85bba4a1109856f78313add828a8e8629714ea2653ea",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "apk-path.command.json": {
+    "original_bytes": 444,
+    "original_sha256": "e4e6b61e3a73526cc5d75d0e3d20f3d813e8aeaa4133b3a3e778fd7679e0616c",
+    "published_path": "device/apk-path.command.redacted.json",
+    "published_sha256": "1be662ed8ac66060fc7511db696653830750eb2edd3e8dc69a60c08ac5df0eeb",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "apk-path.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/apk-path.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "apk-path.stdout.txt": {
+    "original_bytes": 104,
+    "original_sha256": "ecbc0dc047ebe952ca04590eea84d7ac81e9f87ad83109d40675aad5f3330a88",
+    "published_path": "device/apk-path.stdout.txt",
+    "published_sha256": "ecbc0dc047ebe952ca04590eea84d7ac81e9f87ad83109d40675aad5f3330a88",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "current-user.command.json": {
+    "original_bytes": 345,
+    "original_sha256": "84a9f6bb2e9ccbed0eb7bff7b185956ed3c56057e0c9481623d647967da32274",
+    "published_path": "device/current-user.command.redacted.json",
+    "published_sha256": "9e3fe12819cf498f57051be03b13e8d94287f4c2a82618fc5600a406da81583e",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "current-user.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/current-user.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "current-user.stdout.txt": {
+    "original_bytes": 3,
+    "original_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "published_path": "device/current-user.stdout.txt",
+    "published_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "installed-apk-sha256.command.json": {
+    "original_bytes": 430,
+    "original_sha256": "433f5227ec85b65aa6b941771735cb537ef3ac199685581571d19923d5c689bd",
+    "published_path": "device/installed-apk-sha256.command.redacted.json",
+    "published_sha256": "68a11e019f054425b02f69678dc14278f54c3266f0825bd1936ea1ac0e1d8221",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "installed-apk-sha256.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/installed-apk-sha256.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "installed-apk-sha256.stdout.txt": {
+    "original_bytes": 162,
+    "original_sha256": "0bde7f36b6c782fe99da822b9c94226fed682a59bb5cb98b8f06f544b0e3ee61",
+    "published_path": "device/installed-apk-sha256.stdout.txt",
+    "published_sha256": "0bde7f36b6c782fe99da822b9c94226fed682a59bb5cb98b8f06f544b0e3ee61",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "launcher.command.json": {
+    "original_bytes": 710,
+    "original_sha256": "1263ab8f9184ade6d794cd527cf742ad62d1640b19e509244ec8706b1d27abfc",
+    "published_path": "device/launcher.command.redacted.json",
+    "published_sha256": "3482142c698ea9f55048526ad613263053e98a3760d4772971b6dc998bcacc9a",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "launcher.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/launcher.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "launcher.stdout.txt": {
+    "original_bytes": 116,
+    "original_sha256": "353bb8a3d679f431695f36b35b6563786f72f753712275621a029fee3c83720a",
+    "published_path": "device/launcher.stdout.txt",
+    "published_sha256": "353bb8a3d679f431695f36b35b6563786f72f753712275621a029fee3c83720a",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "native-access.command.json": {
+    "original_bytes": 383,
+    "original_sha256": "7447f25f7590ee089f2da4fc11d507faf80733ec22d8767363ce8ac565667697",
+    "published_path": "device/native-access.command.redacted.json",
+    "published_sha256": "02aa4c2428a149928dc92c2ef6b99cb737b79edc452dace61c275dec0a4ac278",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "native-access.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/native-access.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "native-access.stdout.txt": {
+    "original_bytes": 326,
+    "original_sha256": "b267ef7c035c1c916940c745759348162193e541e54151897978a2a2c172be44",
+    "published_path": "device/native-access.stdout.txt",
+    "published_sha256": "b267ef7c035c1c916940c745759348162193e541e54151897978a2a2c172be44",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-after-hashes.command.json": {
+    "original_bytes": 889,
+    "original_sha256": "0142b15c922acc16846f949a90bd13ddb99beb82b998a93474ab8789a69ed7f3",
+    "published_path": "device/p0-after-hashes.command.redacted.json",
+    "published_sha256": "3fed2ce9bb11071ab175e6aa8567d77acc69b93a54c6b0febe48f9972a0af857",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-after-hashes.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-after-hashes.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-after-hashes.stdout.txt": {
+    "original_bytes": 843,
+    "original_sha256": "916d89f621184beb1b86924d474ec437c4a09ecfa226a1e490e0794b7729ad51",
+    "published_path": "device/p0-after-hashes.stdout.txt",
+    "published_sha256": "916d89f621184beb1b86924d474ec437c4a09ecfa226a1e490e0794b7729ad51",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-after-identities.command.json": {
+    "original_bytes": 1072,
+    "original_sha256": "61c3224500963810b412a59d85e9613b768f152fbbbffe3bbe7db33bea5c4893",
+    "published_path": "device/p0-after-identities.command.redacted.json",
+    "published_sha256": "66d4f98cfd8853b0c2d90b193b0014a9ff38c49437663ea8a35ca3dd94d921b4",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-after-identities.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-after-identities.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-after-identities.stdout.txt": {
+    "original_bytes": 892,
+    "original_sha256": "9d32457ed201f5b8ea4c8bc574cfaa2f260291d58046107168fea4a7cc25b2ba",
+    "published_path": "device/p0-after-identities.stdout.txt",
+    "published_sha256": "9d32457ed201f5b8ea4c8bc574cfaa2f260291d58046107168fea4a7cc25b2ba",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-after-inventory.command.json": {
+    "original_bytes": 496,
+    "original_sha256": "bd83da7168d5a091cf24f570f46cac4c1c5e1e7e8efdfffc0f40ecd80299878a",
+    "published_path": "device/p0-after-inventory.command.redacted.json",
+    "published_sha256": "dd3ff720ef811c131869168854c30854391257e2a8123dab7634c81adc261572",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-after-inventory.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-after-inventory.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-after-inventory.stdout.txt": {
+    "original_bytes": 898,
+    "original_sha256": "bcc6b77eea558f113ec91eabcb902c99cc456c0650349327ee6f675c88e47700",
+    "published_path": "device/p0-after-inventory.stdout.txt",
+    "published_sha256": "bcc6b77eea558f113ec91eabcb902c99cc456c0650349327ee6f675c88e47700",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-app-logcat.command.json": {
+    "original_bytes": 515,
+    "original_sha256": "46f19cf26fc5a418e14c4415493aaf5ada192d4ed7aef9024932d1fd223e59b0",
+    "published_path": "device/p0-app-logcat.command.redacted.json",
+    "published_sha256": "c5e56af9e7747e85658f0383ea16fff63390201979885342ff0f47bf3db20ee1",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-app-logcat.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-app-logcat.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-app-logcat.stdout.txt": {
+    "original_bytes": 19710,
+    "original_sha256": "54214f6bc0ab39eb1cec08fcb58002a13942fd81f3bacfc2cd1665ba2f3d7109",
+    "published_path": "device/p0-app-logcat.stdout.txt",
+    "published_sha256": "54214f6bc0ab39eb1cec08fcb58002a13942fd81f3bacfc2cd1665ba2f3d7109",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-before-hashes.command.json": {
+    "original_bytes": 889,
+    "original_sha256": "b65eee9bdd22be2752ba7df7f3d025280e62faa56a54aed696679783454290fc",
+    "published_path": "device/p0-before-hashes.command.redacted.json",
+    "published_sha256": "602a72a3d1dca28fe03b3229b484aa6eac9fa3987b2c76062275e1e7642b63ee",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-before-hashes.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-before-hashes.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-before-hashes.stdout.txt": {
+    "original_bytes": 843,
+    "original_sha256": "916d89f621184beb1b86924d474ec437c4a09ecfa226a1e490e0794b7729ad51",
+    "published_path": "device/p0-before-hashes.stdout.txt",
+    "published_sha256": "916d89f621184beb1b86924d474ec437c4a09ecfa226a1e490e0794b7729ad51",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-before-identities.command.json": {
+    "original_bytes": 1072,
+    "original_sha256": "96852b8d0a76467816cafad4cffdeafa7059774a969dfa2ece20a34feed85685",
+    "published_path": "device/p0-before-identities.command.redacted.json",
+    "published_sha256": "1757e6c525718538c685f9ac1dde2131560a2e71d026a6751bc6bd66a0ad368d",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-before-identities.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-before-identities.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-before-identities.stdout.txt": {
+    "original_bytes": 892,
+    "original_sha256": "9d32457ed201f5b8ea4c8bc574cfaa2f260291d58046107168fea4a7cc25b2ba",
+    "published_path": "device/p0-before-identities.stdout.txt",
+    "published_sha256": "9d32457ed201f5b8ea4c8bc574cfaa2f260291d58046107168fea4a7cc25b2ba",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-before-inventory.command.json": {
+    "original_bytes": 496,
+    "original_sha256": "43feaeb758bbc64b65064cae134d91ba44fd83a5b3f8e6696b194edf01f1d927",
+    "published_path": "device/p0-before-inventory.command.redacted.json",
+    "published_sha256": "f54836d63f039f3108422adedf1f5c834abfe1e011db22d9bfaab35749b846f0",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-before-inventory.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-before-inventory.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-before-inventory.stdout.txt": {
+    "original_bytes": 898,
+    "original_sha256": "bcc6b77eea558f113ec91eabcb902c99cc456c0650349327ee6f675c88e47700",
+    "published_path": "device/p0-before-inventory.stdout.txt",
+    "published_sha256": "bcc6b77eea558f113ec91eabcb902c99cc456c0650349327ee6f675c88e47700",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-before-root.command.json": {
+    "original_bytes": 384,
+    "original_sha256": "e27ce41513cdbd5350dbeffa8667c433ac8d87fef0f45c8cc4ea3f86434bc8a7",
+    "published_path": "device/p0-before-root.command.redacted.json",
+    "published_sha256": "ead4ae42373618e7eca08462b607eaa7876e1109349a4ed7cf7849ed0d5e37b1",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-before-root.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-before-root.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-before-root.stdout.txt": {
+    "original_bytes": 38,
+    "original_sha256": "a929f7a9a5822dd412b708bb47d64c2ea1d9201ec13f2d267a45f7d48c58cd4f",
+    "published_path": "device/p0-before-root.stdout.txt",
+    "published_sha256": "a929f7a9a5822dd412b708bb47d64c2ea1d9201ec13f2d267a45f7d48c58cd4f",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-force-stop.command.json": {
+    "original_bytes": 444,
+    "original_sha256": "2c2cb0cf77070efb5b82b89497dcd96d073197681aa77b08abbbd620ae2b82e6",
+    "published_path": "device/p0-force-stop.command.redacted.json",
+    "published_sha256": "007518e709aed5cd9273a38bc64bcd8438bdd064fecc447d1a14a27d56acc069",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-force-stop.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-force-stop.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-force-stop.stdout.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-force-stop.stdout.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-frozen-apk-hash.command.json": {
+    "original_bytes": 430,
+    "original_sha256": "b9b9298ce0d9e399d8b409d917c2f63bccde8d2cbc011ff4c0d3235bddbc1a60",
+    "published_path": "device/p0-frozen-apk-hash.command.redacted.json",
+    "published_sha256": "94286b4b31fc31b733e1bc8c667431814fc3da37d366fc0229150fdba05390fe",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-frozen-apk-hash.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-frozen-apk-hash.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-frozen-apk-hash.stdout.txt": {
+    "original_bytes": 162,
+    "original_sha256": "0bde7f36b6c782fe99da822b9c94226fed682a59bb5cb98b8f06f544b0e3ee61",
+    "published_path": "device/p0-frozen-apk-hash.stdout.txt",
+    "published_sha256": "0bde7f36b6c782fe99da822b9c94226fed682a59bb5cb98b8f06f544b0e3ee61",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-frozen-apk-path.command.json": {
+    "original_bytes": 438,
+    "original_sha256": "a46dff152708e06bb91f025f5850e00fd72929048ddd4a8e736c6285d10db874",
+    "published_path": "device/p0-frozen-apk-path.command.redacted.json",
+    "published_sha256": "570a6ed092b43c034a8b4b68c32204fc4fef7c4a7fab138c6efbdf9f67908f48",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-frozen-apk-path.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-frozen-apk-path.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-frozen-apk-path.stdout.txt": {
+    "original_bytes": 104,
+    "original_sha256": "ecbc0dc047ebe952ca04590eea84d7ac81e9f87ad83109d40675aad5f3330a88",
+    "published_path": "device/p0-frozen-apk-path.stdout.txt",
+    "published_sha256": "ecbc0dc047ebe952ca04590eea84d7ac81e9f87ad83109d40675aad5f3330a88",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-frozen-hashes.command.json": {
+    "original_bytes": 889,
+    "original_sha256": "c0cd91c3047af818993bffca4ac7987c8251f786cd3aa1c5044a6150d39e1915",
+    "published_path": "device/p0-frozen-hashes.command.redacted.json",
+    "published_sha256": "f8adfdc00aa38b24acf53c0c7da5d5816f1a9ac561d7a580cf300cc36302fc66",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-frozen-hashes.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-frozen-hashes.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-frozen-hashes.stdout.txt": {
+    "original_bytes": 843,
+    "original_sha256": "916d89f621184beb1b86924d474ec437c4a09ecfa226a1e490e0794b7729ad51",
+    "published_path": "device/p0-frozen-hashes.stdout.txt",
+    "published_sha256": "916d89f621184beb1b86924d474ec437c4a09ecfa226a1e490e0794b7729ad51",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-frozen-inventory.command.json": {
+    "original_bytes": 496,
+    "original_sha256": "a9ca5e9c0883348ba8d7f56c56910c88387ff0e1139b19aa07116ecf3f7e91fa",
+    "published_path": "device/p0-frozen-inventory.command.redacted.json",
+    "published_sha256": "0c990dee8f3a7f76231dfc61a39a4fd2a9ab3f5b236540ced881a8d402776289",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-frozen-inventory.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-frozen-inventory.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-frozen-inventory.stdout.txt": {
+    "original_bytes": 898,
+    "original_sha256": "bcc6b77eea558f113ec91eabcb902c99cc456c0650349327ee6f675c88e47700",
+    "published_path": "device/p0-frozen-inventory.stdout.txt",
+    "published_sha256": "bcc6b77eea558f113ec91eabcb902c99cc456c0650349327ee6f675c88e47700",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-launch.command.json": {
+    "original_bytes": 507,
+    "original_sha256": "a89469caf044d21a416ec2fb712321cc16182833fc96bd9e86a3d23b5cebcdab",
+    "published_path": "device/p0-launch.command.redacted.json",
+    "published_sha256": "b2afd9caa3df8d74facf9eae6aea6605bb28470a87cdd06c5782ef905462f3b3",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-launch.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-launch.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-launch.stdout.txt": {
+    "original_bytes": 185,
+    "original_sha256": "7c70a59a03e293bd544c352402b7c0a4ea08a12c5025cbb70fae0971fbbc4aa3",
+    "published_path": "device/p0-launch.stdout.txt",
+    "published_sha256": "7c70a59a03e293bd544c352402b7c0a4ea08a12c5025cbb70fae0971fbbc4aa3",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-lock-fdinfo.command.json": {
+    "original_bytes": 430,
+    "original_sha256": "40f68e161a6605cb824597c0a0780b554b7abf673ad5f27640ce7e74d327df2a",
+    "published_path": "device/p0-lock-fdinfo.command.redacted.json",
+    "published_sha256": "fb245191b2a1bd236576d0ac49b872969de145fe9a8d75c8227bb6da3b77c686",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-lock-fdinfo.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-lock-fdinfo.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-lock-fdinfo.stdout.txt": {
+    "original_bytes": 109,
+    "original_sha256": "457a642389ee691966aea5e34d6b42b2ead6360b139de82a5f9b1aec30739ee4",
+    "published_path": "device/p0-lock-fdinfo.stdout.txt",
+    "published_sha256": "457a642389ee691966aea5e34d6b42b2ead6360b139de82a5f9b1aec30739ee4",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-lock-process-stat.command.json": {
+    "original_bytes": 424,
+    "original_sha256": "a2649d345498d4d4d8aae53ecf93644705e45338341adc1e59816e06c54ecdeb",
+    "published_path": "device/p0-lock-process-stat.command.redacted.json",
+    "published_sha256": "e41379797ed31658681d483b5759185dfcf7780bc71bb3ff945a440b4ae0c810",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-lock-process-stat.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-lock-process-stat.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-lock-process-stat.stdout.txt": {
+    "original_bytes": 316,
+    "original_sha256": "25360893585f012e718254e5bf991fdeb81ed30458bb2970d95eb2d6adabf65a",
+    "published_path": "device/p0-lock-process-stat.stdout.txt",
+    "published_sha256": "25360893585f012e718254e5bf991fdeb81ed30458bb2970d95eb2d6adabf65a",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-native-file-descriptors.command.json": {
+    "original_bytes": 448,
+    "original_sha256": "f7f8d31ba3ff29cbce54828c7a687da9ea6cd62025e2f216fc3b8b053bd1bf01",
+    "published_path": "device/p0-native-file-descriptors.command.redacted.json",
+    "published_sha256": "1d597e97d414e788d1c57e3355693082a407b79fd3a983a2ceed12b316da9e4c",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-native-file-descriptors.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-native-file-descriptors.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-native-file-descriptors.stdout.txt": {
+    "original_bytes": 26677,
+    "original_sha256": "891f4d2c2b79db4fd4ae74f3daa98c655d927c0f74502321d80919645d2f2796",
+    "published_path": "device/p0-native-file-descriptors.stdout.txt",
+    "published_sha256": "891f4d2c2b79db4fd4ae74f3daa98c655d927c0f74502321d80919645d2f2796",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-native-process-stat.command.json": {
+    "original_bytes": 424,
+    "original_sha256": "c012a21fface1f138b479fdfe891e72c7179398704033caf1acb1c6d2c6c99fc",
+    "published_path": "device/p0-native-process-stat.command.redacted.json",
+    "published_sha256": "6ff510f8a58922662ddd6faea75f7acdc4cc834a1e305d94c89a64461081377d",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-native-process-stat.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-native-process-stat.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-native-process-stat.stdout.txt": {
+    "original_bytes": 316,
+    "original_sha256": "4f08a90b94cb43ae2b88200f628cae2e3ec2867afd343740fe5615cf60858c12",
+    "published_path": "device/p0-native-process-stat.stdout.txt",
+    "published_sha256": "4f08a90b94cb43ae2b88200f628cae2e3ec2867afd343740fe5615cf60858c12",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-original-repair-record.command.json": {
+    "original_bytes": 499,
+    "original_sha256": "2fad285b35b4e877a32f669c613cda98c0179541617adebcb0ec8b30825960b1",
+    "published_path": "device/p0-original-repair-record.command.redacted.json",
+    "published_sha256": "673144d76bb283e2292b41e0d036c6aa49e525f0bcc40f475675e959b7dc69c5",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-original-repair-record.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-original-repair-record.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-original-repair-record.stdout.txt": {
+    "original_bytes": 1074,
+    "original_sha256": "7b34990e00186aaf0e16ebdbc9bc31b1e980011d99dcf89f12e69f9f5dcb785d",
+    "published_path": "device/p0-original-repair-record.stdout.txt",
+    "published_sha256": "7b34990e00186aaf0e16ebdbc9bc31b1e980011d99dcf89f12e69f9f5dcb785d",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-pid-after-launch.command.json": {
+    "original_bytes": 355,
+    "original_sha256": "ed53df71c6a36a67a7aeea66020a39bdda4e0667b1f92806a7a46c2af78055c3",
+    "published_path": "device/p0-pid-after-launch.command.redacted.json",
+    "published_sha256": "04109973f7f351a9a9ca75a11e2ac199b5167bd69600c8923493018499c3fdae",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-pid-after-launch.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-pid-after-launch.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-pid-after-launch.stdout.txt": {
+    "original_bytes": 6,
+    "original_sha256": "4a6d5387a45976d1c11d714387ac980132753010a15e3051a8032a89aa069d94",
+    "published_path": "device/p0-pid-after-launch.stdout.txt",
+    "published_sha256": "4a6d5387a45976d1c11d714387ac980132753010a15e3051a8032a89aa069d94",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-pid-after-stop.command.json": {
+    "original_bytes": 355,
+    "original_sha256": "9d64f432f412084306d5713a01bf7961110e8ceeaad5d47c99f41c149e7c6846",
+    "published_path": "device/p0-pid-after-stop.command.redacted.json",
+    "published_sha256": "27a1e80f0f2542c2d814e3785db9fde31aea1832793c89988a02c3161ce80e26",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-pid-after-stop.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-pid-after-stop.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-pid-after-stop.stdout.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-pid-after-stop.stdout.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-pid-just-before-stop.command.json": {
+    "original_bytes": 355,
+    "original_sha256": "b6fed35ff681a5d082fa42d6b41e5723396d4aa6ccba4e4272fdc49603057b15",
+    "published_path": "device/p0-pid-just-before-stop.command.redacted.json",
+    "published_sha256": "e5f4c009d5d2b6e459008a450ac1b847bf322c130f9d8db85940e265e7c694b8",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-pid-just-before-stop.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-pid-just-before-stop.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-pid-just-before-stop.stdout.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-pid-just-before-stop.stdout.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-publication-record.command.json": {
+    "original_bytes": 512,
+    "original_sha256": "40de85cbf1d8d0d2de52e994e5a3f1fecb39e08ede36c87f04f8c94d8785b4ff",
+    "published_path": "device/p0-publication-record.command.redacted.json",
+    "published_sha256": "eeeb9df1aafa85e80d34a4c7fd08191407c48f16a2a45229647dfeeaa874197b",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "p0-publication-record.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-publication-record.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-publication-record.stdout.txt": {
+    "original_bytes": 3144,
+    "original_sha256": "fb7c38911bed509241a0975f4c3b61875f13ad4aa9ba270b17ce3065ba44ef68",
+    "published_path": "device/p0-publication-record.stdout.txt",
+    "published_sha256": "fb7c38911bed509241a0975f4c3b61875f13ad4aa9ba270b17ce3065ba44ef68",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "p0-stop-start.once": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/p0-stop-start.once",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "package.command.json": {
+    "original_bytes": 389,
+    "original_sha256": "b0b453a563a4d8efa33b9127aea88fd34677070024c2bfa541ac5cc5bfa85b90",
+    "published_path": "device/package.command.redacted.json",
+    "published_sha256": "4892b6cc2d401bbff6bd535cbe32f68495998ef327a3387177854a057480c059",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "package.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/package.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "package.stdout.txt": {
+    "original_bytes": 13647,
+    "original_sha256": "5f0a89fca64f2532361d2d9c2683783e0400039baa518a9f9491728fa912a3b0",
+    "published_path": "device/package.summary.derived.txt",
+    "published_sha256": "658855e02b8a9a9fc9e61fa18cfb5e8b896de8130e2d6a65b88dbf9b57b8fc27",
+    "kind": "derived: bounded own-package metadata selection; original full file remains private"
+  },
+  "pid-before.command.json": {
+    "original_bytes": 355,
+    "original_sha256": "33e961c735b1c89a921d84bec106176b3f82c061485191485be3fd1786078ae0",
+    "published_path": "device/pid-before.command.redacted.json",
+    "published_sha256": "eb2c7c1b3a667e477574d153edf6404e45b8ea5a9ac2ac081799c09cce4b40fa",
+    "kind": "derived: parsed JSON, only executable path and serial replaced; flags/argv order/time/exit unchanged"
+  },
+  "pid-before.stderr.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/pid-before.stderr.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  },
+  "pid-before.stdout.txt": {
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_path": "device/pid-before.stdout.txt",
+    "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kind": "original ZIP member bytes unchanged"
+  }
+}

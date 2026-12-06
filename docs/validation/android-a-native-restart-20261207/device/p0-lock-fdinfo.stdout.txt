@@ -1,0 +1,5 @@
+pos:	0
+flags:	02400002
+mnt_id:	3711
+ino:	476910
+lock:	1: FLOCK  ADVISORY  WRITE 7334 fe:3a:476910 0 EOF

@@ -1,0 +1,169 @@
+--------- beginning of main
+12-07 01:19:11.031  7334  7334 I os.review.v15.a: Late-enabling -Xcheck:jni
+12-07 01:19:11.068  7334  7334 I os.review.v15.a: Using generational CollectorTypeCMC GC.
+12-07 01:19:11.082  7334  7334 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-07 01:19:11.230  7334  7334 D nativeloader: Configuring clns-7 for other apk /data/app/~~yAu0sYVCSmuAWwwxzwNV3A==/com.lifeos.review.v15.a-6KPvyHBe7dlaW8Dxsvj0jg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~yAu0sYVCSmuAWwwxzwNV3A==/com.lifeos.review.v15.a-6KPvyHBe7dlaW8Dxsvj0jg==/lib/arm64:/data/app/~~yAu0sYVCSmuAWwwxzwNV3A==/com.lifeos.review.v15.a-6KPvyHBe7dlaW8Dxsvj0jg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.lifeos.review.v15.a
+12-07 01:19:11.235  7334  7334 I Perf    : Connecting to perf service.
+12-07 01:19:11.241  7334  7334 V GraphicsEnvironment: Currently set values for:
+12-07 01:19:11.241  7334  7334 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-07 01:19:11.241  7334  7334 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-07 01:19:11.241  7334  7334 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-07 01:19:11.241  7334  7334 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-07 01:19:11.256  7334  7334 V Monotype: SetAppTypeFace- try to flip, app = com.lifeos.review.v15.a
+12-07 01:19:11.258  7334  7334 V Monotype:     Typeface getFontPathFlipFont - systemFont = default#default
+12-07 01:19:11.258  7334  7334 I SystemFonts: Loading font config from /system/etc/font_fallback_ff.xml
+12-07 01:19:11.379  7334  7356 D vulkan  : searching for layers in '/data/app/~~yAu0sYVCSmuAWwwxzwNV3A==/com.lifeos.review.v15.a-6KPvyHBe7dlaW8Dxsvj0jg==/lib/arm64'
+12-07 01:19:11.379  7334  7356 D vulkan  : searching for layers in '/data/app/~~yAu0sYVCSmuAWwwxzwNV3A==/com.lifeos.review.v15.a-6KPvyHBe7dlaW8Dxsvj0jg==/base.apk!/lib/arm64-v8a'
+12-07 01:19:11.395  7334  7334 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-07 01:19:11.434  7334  7356 I AdrenoVK-0: ===== BEGIN DUMP OF OVERRIDDEN SETTINGS =====
+12-07 01:19:11.434  7334  7356 I AdrenoVK-0: ===== END DUMP OF OVERRIDDEN SETTINGS =====
+12-07 01:19:11.437  7334  7334 V Monotype: SetAppTypeFace- try to flip, app = com.lifeos.review.v15.a
+12-07 01:19:11.437  7334  7334 V Monotype:     Typeface getFontPathFlipFont - systemFont = default#default
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: QUALCOMM build          : 58810a5932, I41ab8621fc
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: Build Date              : 08/16/24
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: Shader Compiler Version : E031.41.03.56
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: Local Branch            : 
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: Remote Branch           : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.13.2.0.11.00.00.855.856
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: Remote Branch           : NONE
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: Reconstruct Branch      : NOTHING
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: Build Config            : S P 14.1.4 AArch64
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: Driver Path             : /vendor/lib64/hw/vulkan.adreno.so
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: Driver Version          : 0676.63
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: PFP                     : 0x01740168
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: ME                      : 0x00000000
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: Application Name    : android framework
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: Application Version : 0x00000000
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: Engine Name         : android framework
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: Engine Version      : 0x00000000
+12-07 01:19:11.441  7334  7356 I AdrenoVK-0: Api Version         : 0x00401000
+12-07 01:19:11.442  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.442  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.442  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.442  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.442  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.442  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.442  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.442  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.443  7334  7356 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:11.505  7334  7334 D nativeloader: Load /data/app/~~yAu0sYVCSmuAWwwxzwNV3A==/com.lifeos.review.v15.a-6KPvyHBe7dlaW8Dxsvj0jg==/base.apk!/lib/arm64-v8a/liblife_os_lib.so using class loader ns clns-7 (caller=/data/app/~~yAu0sYVCSmuAWwwxzwNV3A==/com.lifeos.review.v15.a-6KPvyHBe7dlaW8Dxsvj0jg==/base.apk!5): ok
+12-07 01:19:11.551  7334  7334 I os.review.v15.a: hiddenapi: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-07 01:19:11.603  7334  7334 W libc    : Access denied finding property "vendor.gpp.create_frc_extension"
+12-07 01:19:11.622  7334  7356 I AdrenoUtils: <ReadGpuID:407>: Reading chip ID through GSL
+12-07 01:19:11.623  7334  7356 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+12-07 01:19:11.642  7334  7334 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-07 01:19:11.642  7334  7334 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-07 01:19:11.672  7334  7334 I WebViewFactory: Loading com.google.android.webview version 158.0.8127.92 (code 812709203)
+12-07 01:19:11.682  7334  7334 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-07 01:19:11.682  7334  7334 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-07 01:19:11.688  7334  7334 W os.review.v15.a: Loading /data/app/~~lkIToN11bgZ0elkqOEL-GA==/com.google.android.webview-x-so9Z9_3ZxbhRFb-BvH3Q==/oat/arm64/base.odex non-executable as it requires an image which we failed to load
+12-07 01:19:11.692  7334  7334 D nativeloader: Configuring clns-8 for other apk /data/app/~~lkIToN11bgZ0elkqOEL-GA==/com.google.android.webview-x-so9Z9_3ZxbhRFb-BvH3Q==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~lkIToN11bgZ0elkqOEL-GA==/com.google.android.webview-x-so9Z9_3ZxbhRFb-BvH3Q==/lib/arm64:/data/app/~~lkIToN11bgZ0elkqOEL-GA==/com.google.android.webview-x-so9Z9_3ZxbhRFb-BvH3Q==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-07 01:19:11.717  7334  7340 I os.review.v15.a: Compiler allocated 5671KB to compile void android.view.ViewRootImpl.performTraversals()
+12-07 01:19:11.753  7334  7334 I cr_WVCFactoryProvider: version=158.0.8127.92 (812709203) minSdkVersion=29 multiprocess=true packageId=2 splits=<none>
+12-07 01:19:11.784  7334  7334 D nativeloader: Load /data/app/~~lkIToN11bgZ0elkqOEL-GA==/com.google.android.webview-x-so9Z9_3ZxbhRFb-BvH3Q==/base.apk!/lib/arm64-v8a/libwebviewchromium.so using class loader ns clns-8 (caller=/data/app/~~lkIToN11bgZ0elkqOEL-GA==/com.google.android.webview-x-so9Z9_3ZxbhRFb-BvH3Q==/base.apk): ok
+12-07 01:19:11.798  7334  7334 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-8 (caller=/data/app/~~lkIToN11bgZ0elkqOEL-GA==/com.google.android.webview-x-so9Z9_3ZxbhRFb-BvH3Q==/base.apk): ok
+12-07 01:19:11.810  7334  7400 I chromium: [1207/011911.807126:INFO:android_webview/browser/variations/variations_seed_loader.cc:63] Failed to open file for reading.: No such file or directory (2)
+12-07 01:19:11.810  7334  7373 I RustStdoutStderr: [1207/011911.807126:INFO:android_webview/browser/variations/variations_seed_loader.cc:63] Failed to open file for reading.: No such file or directory (2)
+12-07 01:19:11.876  7334  7334 I cr_LibraryLoader: Successfully loaded native library
+12-07 01:19:11.880  7334  7334 I cr_CachingUmaRecorder: Flushed 47 samples from 22 histograms, 0 samples were dropped.
+12-07 01:19:11.883  7334  7334 I cr_ChildProcLH: ScopedServiceBindingBatch.tryActivate: false
+12-07 01:19:11.887  7334  7334 I cr_CombinedPProvider: #registerProvider() provider:WV.kj@2567d isPolicyCacheEnabled:false policyProvidersSize:0
+12-07 01:19:11.890  7334  7334 I cr_PolicyProvider: #setManagerAndSource() 0
+12-07 01:19:11.892  7334  7401 I cr_policy: registerReceiver succeeded after 4ms
+12-07 01:19:11.894  7334  7334 I cr_DisplayManager: Is Display Topology available: false
+12-07 01:19:11.952  7334  7334 I cr_CombinedPProvider: #linkNativeInternal() 1
+12-07 01:19:11.953  7334  7334 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+12-07 01:19:11.954  7334  7334 I cr_PolicyProvider: #notifySettingsAvailable() 0
+12-07 01:19:11.954  7334  7334 I cr_CombinedPProvider: #onSettingsAvailable() 0
+12-07 01:19:11.954  7334  7334 I cr_CombinedPProvider: #flushPolicies()
+12-07 01:19:12.092  7334  7490 W chromium: [WARNING:net/dns/dns_config_service_android.cc:69] Failed to read DnsConfig.
+12-07 01:19:12.092  7334  7373 I RustStdoutStderr: [WARNING:net/dns/dns_config_service_android.cc:69] Failed to read DnsConfig.
+12-07 01:19:12.374  7334  7334 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+12-07 01:19:12.374  7334  7334 I cr_PolicyProvider: #notifySettingsAvailable() 0
+12-07 01:19:12.374  7334  7334 I cr_CombinedPProvider: #onSettingsAvailable() 0
+12-07 01:19:12.374  7334  7334 I cr_CombinedPProvider: #flushPolicies()
+12-07 01:19:12.379  7334  7334 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+12-07 01:19:12.419  7334  7621 I CameraManagerGlobal: Connecting to camera service
+12-07 01:19:12.477  7334  7621 W CameraManagerGlobal: [soar.cts] ignore the status update of camera: 3
+12-07 01:19:12.480  7334  7498 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-07 01:19:12.485  7334  7498 W cr_media: getBluetoothAdapter() requires BLUETOOTH permission
+12-07 01:19:12.485  7334  7498 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-07 01:19:12.487  7334  7349 W CameraManagerGlobal: [soar.cts] ignore the torch status update of camera: 3
+12-07 01:19:12.831  7334  7637 I AdrenoGLES-0: QUALCOMM build                   : 58810a5932, I41ab8621fc
+12-07 01:19:12.831  7334  7637 I AdrenoGLES-0: Build Date                       : 08/16/24
+12-07 01:19:12.831  7334  7637 I AdrenoGLES-0: OpenGL ES Shader Compiler Version: E031.41.03.56
+12-07 01:19:12.831  7334  7637 I AdrenoGLES-0: Local Branch                     : 
+12-07 01:19:12.831  7334  7637 I AdrenoGLES-0: Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.13.2.0.11.00.00.855.856
+12-07 01:19:12.831  7334  7637 I AdrenoGLES-0: Remote Branch                    : NONE
+12-07 01:19:12.831  7334  7637 I AdrenoGLES-0: Reconstruct Branch               : NOTHING
+12-07 01:19:12.831  7334  7637 I AdrenoGLES-0: Build Config                     : S P 14.1.4 AArch64
+12-07 01:19:12.831  7334  7637 I AdrenoGLES-0: Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+12-07 01:19:12.831  7334  7637 I AdrenoGLES-0: Driver Version                   : 0676.63
+12-07 01:19:12.873  7334  7637 I AdrenoGLES-0: PFP: 0x01740168, ME: 0x00000000
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: QUALCOMM build          : 58810a5932, I41ab8621fc
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Build Date              : 08/16/24
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Shader Compiler Version : E031.41.03.56
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Local Branch            : 
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Remote Branch           : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.13.2.0.11.00.00.855.856
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Remote Branch           : NONE
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Reconstruct Branch      : NOTHING
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Build Config            : S P 14.1.4 AArch64
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Driver Path             : /vendor/lib64/hw/vulkan.adreno.so
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Driver Version          : 0676.63
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: PFP                     : 0x01740168
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: ME                      : 0x00000000
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Application Name    : Chromium
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Application Version : 0x00000000
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Engine Name         : (null)
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Engine Version      : 0x00000000
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Api Version         : 0x00401000
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.118  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.119  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.119  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.119  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.119  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.119  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.121  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.121  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.121  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.121  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.121  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.121  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.121  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.121  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.193  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.193  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.193  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.193  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.193  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.193  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.193  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3b9ff250 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.193  7334  7637 I AdrenoVK-0: Unknown struct with type 0x3ba17508 provided to vkGetPhysicalDeviceFeatures2
+12-07 01:19:13.269  7334  7528 W AudioCapabilities: Unsupported mime audio/alac
+12-07 01:19:13.276  7334  7528 W AudioCapabilities: Unsupported mime audio/x-ape
+12-07 01:19:13.277  7334  7528 W AudioCapabilities: Unsupported mime audio/dsd
+12-07 01:19:13.277  7334  7528 W AudioCapabilities: Unsupported mime audio/amr-wb-plus
+12-07 01:19:13.278  7334  7528 W AudioCapabilities: Unsupported mime audio/amr-wb+
+12-07 01:19:13.279  7334  7528 W AudioCapabilities: Unsupported mime audio/x-ms-wma
+12-07 01:19:13.279  7334  7528 W AudioCapabilities: Unsupported mime audio/alac
+12-07 01:19:13.280  7334  7528 W AudioCapabilities: Unsupported mime audio/x-ape
+12-07 01:19:13.438  7334  7528 W VideoCapabilities: Unsupported mime image/vnd.android.heic
+12-07 01:19:13.440  7334  7528 W VideoCapabilities: Unsupported mime image/vnd.android.heic
+12-07 01:19:13.570  7334  7334 V Tauri/Plugin: Tauri plugin: pluginId: path, command: getDataDir
+12-07 01:19:17.305  7334  9187 D ProfileInstaller: Installing profile for com.lifeos.review.v15.a

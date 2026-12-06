@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-07T00:36:57.2909153+08:00",
+  "command": [
+    "<WINDOWS_ADB_EXE>",
+    "-s",
+    "<ZENFONE10_SERIAL>",
+    "shell",
+    "run-as",
+    "com.lifeos.review.v15.a",
+    "id"
+  ],
+  "exit": 0
+}

@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.lifeos.review.v15.a/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.lifeos.review.v15.a/.MainActivity
+TotalTime: 704
+WaitTime: 706
+Complete

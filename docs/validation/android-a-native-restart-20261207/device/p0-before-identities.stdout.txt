@@ -1,0 +1,11 @@
+65082,767033,10246,10246,700,11,3452,directory,.
+65082,524646,10246,10246,700,2,3452,directory,v15-a
+65082,802467,10246,10246,700,2,3452,directory,v15-a-publish-finish-20261206
+65082,476910,10246,10246,600,1,0,regular empty file,v15-a/.v15-a.lock
+65082,878309,10246,10246,600,1,430080,regular file,v15-a/v15-a-synthetic.db
+65082,864381,10246,10246,600,1,522,regular file,v15-a/v15-a-fresh.receipt.json
+65082,879306,10246,10246,600,1,1072,regular file,v15-a-init-repair-20261205.jsonl
+65082,780250,10246,10246,600,1,3137,regular file,v15-a-publish-finish-20261206/operation.jsonl
+65082,648894,10246,10246,600,1,430080,regular file,v15-a-publish-finish-20261206/original-db.bytes
+65082,870503,10246,10246,600,1,522,regular file,v15-a-publish-finish-20261206/original-receipt.bytes
+65082,816462,10246,10246,600,1,1072,regular file,v15-a-publish-finish-20261206/original-attempt.bytes

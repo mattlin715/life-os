@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-07T01:18:56.2950212+08:00",
+  "command": [
+    "<WINDOWS_ADB_EXE>",
+    "-s",
+    "<ZENFONE10_SERIAL>",
+    "shell",
+    "sha256sum",
+    "/data/app/~~yAu0sYVCSmuAWwwxzwNV3A==/com.lifeos.review.v15.a-6KPvyHBe7dlaW8Dxsvj0jg==/base.apk"
+  ],
+  "exit": 0
+}

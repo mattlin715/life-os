@@ -1,0 +1,509 @@
+{
+  "commands": {
+    "abi": {
+      "time": "2026-12-07T00:36:51.0191219+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abilist"
+      ],
+      "exit": 0
+    },
+    "android-api": {
+      "time": "2026-12-07T00:36:49.9348928+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "exit": 0
+    },
+    "apk-path": {
+      "time": "2026-12-07T00:36:54.1707159+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "pm",
+        "path",
+        "--user",
+        "current",
+        "com.lifeos.review.v15.a"
+      ],
+      "exit": 0
+    },
+    "current-user": {
+      "time": "2026-12-07T00:36:52.0602781+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "am",
+        "get-current-user"
+      ],
+      "exit": 0
+    },
+    "installed-apk-sha256": {
+      "time": "2026-12-07T00:36:58.3412859+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "sha256sum",
+        "/data/app/~~yAu0sYVCSmuAWwwxzwNV3A==/com.lifeos.review.v15.a-6KPvyHBe7dlaW8Dxsvj0jg==/base.apk"
+      ],
+      "exit": 0
+    },
+    "launcher": {
+      "time": "2026-12-07T00:36:55.2103088+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "cmd",
+        "package",
+        "resolve-activity",
+        "--brief",
+        "--user",
+        "current",
+        "-a",
+        "android.intent.action.MAIN",
+        "-c",
+        "android.intent.category.LAUNCHER",
+        "-p",
+        "com.lifeos.review.v15.a"
+      ],
+      "exit": 0
+    },
+    "native-access": {
+      "time": "2026-12-07T00:36:57.2909153+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "id"
+      ],
+      "exit": 0
+    },
+    "p0-after-hashes": {
+      "time": "2026-12-07T01:19:07.7407976+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "sha256sum",
+        "v15-a/.v15-a.lock",
+        "v15-a/v15-a-synthetic.db",
+        "v15-a/v15-a-fresh.receipt.json",
+        "v15-a-init-repair-20261205.jsonl",
+        "v15-a-publish-finish-20261206/operation.jsonl",
+        "v15-a-publish-finish-20261206/original-db.bytes",
+        "v15-a-publish-finish-20261206/original-receipt.bytes",
+        "v15-a-publish-finish-20261206/original-attempt.bytes"
+      ],
+      "exit": 0
+    },
+    "p0-after-identities": {
+      "time": "2026-12-07T01:19:08.7923395+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "stat",
+        "-c",
+        "%d,%i,%u,%g,%a,%h,%s,%F,%n",
+        ".",
+        "v15-a",
+        "v15-a-publish-finish-20261206",
+        "v15-a/.v15-a.lock",
+        "v15-a/v15-a-synthetic.db",
+        "v15-a/v15-a-fresh.receipt.json",
+        "v15-a-init-repair-20261205.jsonl",
+        "v15-a-publish-finish-20261206/operation.jsonl",
+        "v15-a-publish-finish-20261206/original-db.bytes",
+        "v15-a-publish-finish-20261206/original-receipt.bytes",
+        "v15-a-publish-finish-20261206/original-attempt.bytes"
+      ],
+      "exit": 0
+    },
+    "p0-after-inventory": {
+      "time": "2026-12-07T01:19:09.8411840+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "ls",
+        "-lan",
+        "v15-a",
+        "v15-a-publish-finish-20261206"
+      ],
+      "exit": 0
+    },
+    "p0-app-logcat": {
+      "time": "2026-12-07T01:19:11.9343718+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "logcat",
+        "-d",
+        "-b",
+        "main",
+        "-b",
+        "crash",
+        "--pid=7334",
+        "-v",
+        "threadtime"
+      ],
+      "exit": 0
+    },
+    "p0-before-hashes": {
+      "time": "2026-12-07T00:41:37.3068188+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "sha256sum",
+        "v15-a/.v15-a.lock",
+        "v15-a/v15-a-synthetic.db",
+        "v15-a/v15-a-fresh.receipt.json",
+        "v15-a-init-repair-20261205.jsonl",
+        "v15-a-publish-finish-20261206/operation.jsonl",
+        "v15-a-publish-finish-20261206/original-db.bytes",
+        "v15-a-publish-finish-20261206/original-receipt.bytes",
+        "v15-a-publish-finish-20261206/original-attempt.bytes"
+      ],
+      "exit": 0
+    },
+    "p0-before-identities": {
+      "time": "2026-12-07T00:41:36.2443916+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "stat",
+        "-c",
+        "%d,%i,%u,%g,%a,%h,%s,%F,%n",
+        ".",
+        "v15-a",
+        "v15-a-publish-finish-20261206",
+        "v15-a/.v15-a.lock",
+        "v15-a/v15-a-synthetic.db",
+        "v15-a/v15-a-fresh.receipt.json",
+        "v15-a-init-repair-20261205.jsonl",
+        "v15-a-publish-finish-20261206/operation.jsonl",
+        "v15-a-publish-finish-20261206/original-db.bytes",
+        "v15-a-publish-finish-20261206/original-receipt.bytes",
+        "v15-a-publish-finish-20261206/original-attempt.bytes"
+      ],
+      "exit": 0
+    },
+    "p0-before-inventory": {
+      "time": "2026-12-07T00:41:35.1850419+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "ls",
+        "-lan",
+        "v15-a",
+        "v15-a-publish-finish-20261206"
+      ],
+      "exit": 0
+    },
+    "p0-before-root": {
+      "time": "2026-12-07T00:41:34.0855897+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "pwd"
+      ],
+      "exit": 0
+    },
+    "p0-force-stop": {
+      "time": "2026-12-07T01:19:00.4798042+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "am",
+        "force-stop",
+        "--user",
+        "0",
+        "com.lifeos.review.v15.a"
+      ],
+      "exit": 0
+    },
+    "p0-frozen-apk-hash": {
+      "time": "2026-12-07T01:18:56.2950212+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "sha256sum",
+        "/data/app/~~yAu0sYVCSmuAWwwxzwNV3A==/com.lifeos.review.v15.a-6KPvyHBe7dlaW8Dxsvj0jg==/base.apk"
+      ],
+      "exit": 0
+    },
+    "p0-frozen-apk-path": {
+      "time": "2026-12-07T01:18:55.2361817+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "pm",
+        "path",
+        "--user",
+        "0",
+        "com.lifeos.review.v15.a"
+      ],
+      "exit": 0
+    },
+    "p0-frozen-hashes": {
+      "time": "2026-12-07T01:18:58.3721433+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "sha256sum",
+        "v15-a/.v15-a.lock",
+        "v15-a/v15-a-synthetic.db",
+        "v15-a/v15-a-fresh.receipt.json",
+        "v15-a-init-repair-20261205.jsonl",
+        "v15-a-publish-finish-20261206/operation.jsonl",
+        "v15-a-publish-finish-20261206/original-db.bytes",
+        "v15-a-publish-finish-20261206/original-receipt.bytes",
+        "v15-a-publish-finish-20261206/original-attempt.bytes"
+      ],
+      "exit": 0
+    },
+    "p0-frozen-inventory": {
+      "time": "2026-12-07T01:18:57.3288641+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "ls",
+        "-lan",
+        "v15-a",
+        "v15-a-publish-finish-20261206"
+      ],
+      "exit": 0
+    },
+    "p0-launch": {
+      "time": "2026-12-07T01:19:02.6011992+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "--user",
+        "0",
+        "-n",
+        "com.lifeos.review.v15.a/.MainActivity"
+      ],
+      "exit": 0
+    },
+    "p0-lock-fdinfo": {
+      "time": "2026-12-07T01:24:48.6000259+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "cat",
+        "/proc/7334/fdinfo/253"
+      ],
+      "exit": 0
+    },
+    "p0-lock-process-stat": {
+      "time": "2026-12-07T01:24:47.5384373+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "cat",
+        "/proc/7334/stat"
+      ],
+      "exit": 0
+    },
+    "p0-native-file-descriptors": {
+      "time": "2026-12-07T01:19:12.9806794+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "ls",
+        "-l",
+        "/proc/7334/fd"
+      ],
+      "exit": 0
+    },
+    "p0-native-process-stat": {
+      "time": "2026-12-07T01:19:10.8710685+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "cat",
+        "/proc/7334/stat"
+      ],
+      "exit": 0
+    },
+    "p0-original-repair-record": {
+      "time": "2026-12-07T00:41:38.3719558+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "head",
+        "-c",
+        "16385",
+        "v15-a-init-repair-20261205.jsonl"
+      ],
+      "exit": 0
+    },
+    "p0-pid-after-launch": {
+      "time": "2026-12-07T01:19:06.6904556+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "pidof",
+        "com.lifeos.review.v15.a"
+      ],
+      "exit": 0
+    },
+    "p0-pid-after-stop": {
+      "time": "2026-12-07T01:19:01.5399037+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "pidof",
+        "com.lifeos.review.v15.a"
+      ],
+      "exit": 1
+    },
+    "p0-pid-just-before-stop": {
+      "time": "2026-12-07T01:18:59.4045953+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "pidof",
+        "com.lifeos.review.v15.a"
+      ],
+      "exit": 1
+    },
+    "p0-publication-record": {
+      "time": "2026-12-07T00:41:39.4349940+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "head",
+        "-c",
+        "65537",
+        "v15-a-publish-finish-20261206/operation.jsonl"
+      ],
+      "exit": 0
+    },
+    "package": {
+      "time": "2026-12-07T00:36:53.0971218+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "dumpsys",
+        "package",
+        "com.lifeos.review.v15.a"
+      ],
+      "exit": 0
+    },
+    "pid-before": {
+      "time": "2026-12-07T00:36:56.2506677+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "pidof",
+        "com.lifeos.review.v15.a"
+      ],
+      "exit": 1
+    }
+  },
+  "count": 32,
+  "exit0_count": 29,
+  "exit1_expected_absent_process_count": 3,
+  "command_JSON_notice": "These are explicitly redacted derivatives; original hashes and byte lengths are in mapping. stdout/stderr originals are byte-preserved except full package.stdout.txt, replaced by a labelled summary."
+}

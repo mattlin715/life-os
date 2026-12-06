@@ -1,0 +1,131 @@
+{
+  "checks": {
+    "archive97_original_files": true,
+    "commands32": true,
+    "expected_exits29_zero3_expected_absence": true,
+    "every_stderr_empty": true,
+    "device_API35": true,
+    "device_ARM64": true,
+    "user0": true,
+    "package_vc9_version038": true,
+    "installed_and_frozen_APK_hash_exact": true,
+    "runas_UID10246": true,
+    "original_profile_root": true,
+    "eight_before_frozen_after_hashes_equal": true,
+    "before_after_metadata_bytes_equal": true,
+    "all_inventory_bytes_equal": true,
+    "new_process_same_across_samples": true,
+    "launch_COLD_status_ok": true,
+    "original_lock_inode476910": true,
+    "exclusive_flock_for_same_pid_device_inode": true,
+    "old_record_still_original_stop": true,
+    "publication_all_seven_stages": true,
+    "earlier_publication26_zero_rows_S3": true
+  },
+  "command_count": 32,
+  "exits": {
+    "p0-launch": 0,
+    "p0-pid-just-before-stop": 1,
+    "native-access": 0,
+    "installed-apk-sha256": 0,
+    "p0-force-stop": 0,
+    "package": 0,
+    "current-user": 0,
+    "p0-frozen-hashes": 0,
+    "p0-native-file-descriptors": 0,
+    "p0-before-hashes": 0,
+    "abi": 0,
+    "p0-after-inventory": 0,
+    "android-api": 0,
+    "p0-lock-process-stat": 0,
+    "p0-frozen-inventory": 0,
+    "p0-before-root": 0,
+    "p0-before-identities": 0,
+    "p0-pid-after-stop": 1,
+    "p0-frozen-apk-hash": 0,
+    "p0-after-identities": 0,
+    "p0-frozen-apk-path": 0,
+    "p0-app-logcat": 0,
+    "p0-original-repair-record": 0,
+    "p0-before-inventory": 0,
+    "p0-lock-fdinfo": 0,
+    "p0-pid-after-launch": 0,
+    "apk-path": 0,
+    "p0-publication-record": 0,
+    "p0-after-hashes": 0,
+    "pid-before": 1,
+    "p0-native-process-stat": 0,
+    "launcher": 0
+  },
+  "device_operations": [
+    {
+      "label": "p0-launch",
+      "time": "2026-12-07T01:19:02.6011992+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "--user",
+        "0",
+        "-n",
+        "com.lifeos.review.v15.a/.MainActivity"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "p0-force-stop",
+      "time": "2026-12-07T01:19:00.4798042+08:00",
+      "command": [
+        "<WINDOWS_ADB_EXE>",
+        "-s",
+        "<ZENFONE10_SERIAL>",
+        "shell",
+        "am",
+        "force-stop",
+        "--user",
+        "0",
+        "com.lifeos.review.v15.a"
+      ],
+      "exit": 0
+    }
+  ],
+  "process": {
+    "pid": 7334,
+    "starttime_ticks": 88303251
+  },
+  "lock": {
+    "fd": 253,
+    "inode": 476910,
+    "pid": 7334,
+    "device": "fe:3a",
+    "type": "FLOCK ADVISORY WRITE",
+    "scope": "cooperative OS exclusive flock, not mandatory access control"
+  },
+  "material_hashes": {
+    "v15-a/.v15-a.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "v15-a/v15-a-synthetic.db": "e8f82ab7c038581d49a55ec76dcab3e17e87e5bf79b4a0476ea8e0352f6e88ee",
+    "v15-a/v15-a-fresh.receipt.json": "e067231f282188c966f8c3bd7eb5cec506de52a1e4c7c4666b421d7076ad211d",
+    "v15-a-init-repair-20261205.jsonl": "7ec98486ff78f9214cd4fd47ce15650d38fc73dc4561c3e31a2c338785221d77",
+    "v15-a-publish-finish-20261206/operation.jsonl": "5eb5f76a57990aa72961a3cc8df231643fcd3f2aab3a12d955ddc35a796ab301",
+    "v15-a-publish-finish-20261206/original-db.bytes": "39d31aa85bb1b7308fa47e68028216b13c78df1f2334adbdd7b3619ea90c1549",
+    "v15-a-publish-finish-20261206/original-receipt.bytes": "e067231f282188c966f8c3bd7eb5cec506de52a1e4c7c4666b421d7076ad211d",
+    "v15-a-publish-finish-20261206/original-attempt.bytes": "7ec98486ff78f9214cd4fd47ce15650d38fc73dc4561c3e31a2c338785221d77"
+  },
+  "archive": {
+    "bytes": 40915,
+    "sha256": "51aae863958de216696fa114a9b567e0ce77074e43daf627a52249d3c7e664a3",
+    "entries": 97,
+    "uncompressed_bytes": 89826
+  },
+  "important_limits": [
+    "No live old process existed at pre-stop sample; do not claim a live-PID kill or old-to-new PID change.",
+    "Fresh-restart S3 success has no separate0.3.8 event; verified code path plus admitted owner/lock and user confirmed readback are supporting evidence, not a separately rerun SQL verifier.",
+    "Earlier publication empty-graph/S3 record is distinct from restart; present DB legitimately includes later saved content.",
+    "Windows stdout uses CRLF; original device JSONL1072/3137 bytes appear as stdout1074/3144; do not label captured stdout as native-file byte copies.",
+    "Clean-install initialization, device negative/R1/power-loss cases remain not_run."
+  ]
+}

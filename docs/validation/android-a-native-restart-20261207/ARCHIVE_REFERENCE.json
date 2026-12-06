@@ -1,0 +1,15 @@
+{
+  "name": "life-os-p0-20261207-003648-evidence.zip",
+  "bytes": 40915,
+  "sha256": "51aae863958de216696fa114a9b567e0ce77074e43daf627a52249d3c7e664a3",
+  "entries": 97,
+  "uncompressed_bytes": 89826,
+  "CRC": "all passed",
+  "custody": "Unmodified upload and every original member retained in this engineering Cloud external evidence directory and user Windows directory. Not placed into public Git because it includes full device serial/local user path and unrelated package-query metadata. No replacement ZIP fabricated.",
+  "public_derivatives": {
+    "original_byte_files": 64,
+    "redacted_command_JSON": 32,
+    "own_package_summary": 1
+  },
+  "raw_newline_note": "Windows capture preserves its own original bytes: native two-line record1072 appears in stdout1074; native seven-line record3137 appears in stdout3144 due LF→CRLF. The stdout files are not falsely labelled direct native-file copies."
+}
