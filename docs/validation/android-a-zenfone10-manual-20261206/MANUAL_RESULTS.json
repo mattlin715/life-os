@@ -1,0 +1,71 @@
+{
+  "date_context": "2026-12-06 Asia/Taipei; not an independently checked device clock",
+  "device_model": "Zenfone 10 (user supplied)",
+  "operator": "Founder, manual phone operation",
+  "access": "Screenshots and user replies only; no ADB/native/filesystem access",
+  "case_results": [
+    {
+      "id": "M01",
+      "case": "Storage UI became available after fixed APK was offered",
+      "result": "user_reported_success_and_screenshot_observed",
+      "user_reference": "U01",
+      "observed": "Today view and saved moment card visible; no storage-paused error in submitted screenshot",
+      "not_proved": "Exact native pending operation record, S3/zero-count map, inode/lock/hash checks on phone not exported"
+    },
+    {
+      "id": "M02",
+      "case": "Save moment and close/reopen readback",
+      "result": "user_reported_success_and_screenshot_observed",
+      "user_reference": "U02",
+      "observed": "Saved moment card remains visible after instruction to close/reopen",
+      "not_proved": "Actual OS process termination/force-stop/cold-process identity not measured"
+    },
+    {
+      "id": "M03",
+      "case": "Create and save understanding",
+      "result": "user_reported_success_and_screenshot_observed",
+      "user_reference": "U03",
+      "observed": "Understanding detail shows version1, user-written label, revision/later-moment/delete/source/receipt controls",
+      "not_proved": "Native transaction/receipt bytes and exact source revision not independently exported"
+    },
+    {
+      "id": "M04",
+      "case": "Revise understanding, add later moment, close/reopen and read both",
+      "result": "user_reported_success_with_partial_screenshot_support",
+      "user_reference": "U04",
+      "observed": "Later-moment detail and linked understanding card visible; return-to-understanding-version control visible",
+      "not_proved": "Version2 detail, tapped historical-version destination and independent before/after restart traces not shown"
+    },
+    {
+      "id": "M05",
+      "case": "Receipt result query and explicit terminal closure, saved content retained",
+      "result": "user_reported_success_with_partial_screenshot_support",
+      "user_reference": "U05",
+      "observed": "Receipt page has read-back results, view-saved-content and explicit finish-confirmation controls",
+      "not_proved": "No post-closure screenshot, not_found query trace, lost ACK or unknown-result injection; do not claim those independently observed"
+    },
+    {
+      "id": "M06",
+      "case": "Deletion preview/confirm and preservation of other content",
+      "result": "user_reported_success_with_partial_screenshot_support",
+      "user_reference": "U05",
+      "observed": "Completed-deletion UI message and remaining moment cards visible",
+      "not_proved": "Preview dialog and exact deleted-record identity not captured; no independently hashed business graph"
+    }
+  ],
+  "not_run_or_unverified": [
+    "Device serial/API/ABI/user-profile and installed package/signature/hash independently measured",
+    "Phone native publication/S3/empty-graph/preimage/operation-record export",
+    "Strict native fresh-process P0 and full lifecycle/background/process-death matrix",
+    "Receipt lost ACK/unknown-result/terminal not_found device traces",
+    "Capacity64 receipt and1–32 source boundary device tests",
+    "Full v15 layout/features, AI and A-specific question adapter",
+    "Windows canonical and cross-platform power-loss durability",
+    "Old unknown-journal recovery (original not_run retained)"
+  ],
+  "new_test_executions": 0,
+  "new_APK_builds": 0,
+  "new_workflow_operations": 0,
+  "new_device_commands": 0,
+  "conclusion": "A user-operated minimal Android A journey succeeded as reported, with selected screenshot support. Not complete device acceptance, formal P0 PASS, Founder milestone acceptance, reviewer approval or sprint completion."
+}

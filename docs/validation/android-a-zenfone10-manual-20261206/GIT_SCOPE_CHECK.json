@@ -1,0 +1,12 @@
+{
+  "whitespace_argv": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "",
+  "authorized_prefix": "docs/validation/android-a-zenfone10-manual-20261206/"
+}

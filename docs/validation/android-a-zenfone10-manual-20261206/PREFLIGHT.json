@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "official_all1185_file_bytes_equal": true,
+    "official_inventory_equal": true,
+    "official_index_equal": true,
+    "official_status_equal": true,
+    "official_head_equal": true,
+    "official_status_implementation": true,
+    "official_event_sequence23": true,
+    "candidate_head_correct": true,
+    "candidate_clean": true,
+    "source_hashes_equal": true,
+    "APK_hash_equal": true
+  },
+  "official_status": "implementation",
+  "last_event_sequence": 23,
+  "reference_path": "/workspace/a-android-publish-finish-20261206/PRESERVED_OFFICIAL_REFERENCE.json",
+  "reference_sha256": "01fca6b9858ac1e28c56722574d1ff2bb96ad1561dd3b40d1da21bb5ea2f3d9c",
+  "policy": "Only documentation/evidence will be added in candidate checkout. No tests/builds/workflow/device commands."
+}

@@ -1,0 +1,25 @@
+{
+  "product_source_commit": "c0695307370533ad3fc38f0be78b2422bf363652",
+  "candidate_branch": "codex/a-android-synthetic-candidate",
+  "intended_APK": {
+    "version_name": "0.3.8",
+    "version_code": 9,
+    "package": "com.lifeos.review.v15.a",
+    "bytes": 34628482,
+    "sha256": "ef1af4cb8f4c62c2e76538944ebac494fdcd3ea3a4032d52d4f117dfc3ef27c2",
+    "certificate_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+    "restricted_drive_id": "1du5m8NoGqtnHz5nOZbCDzkK_gZi_5xdZ",
+    "link": "https://drive.google.com/file/d/1du5m8NoGqtnHz5nOZbCDzkK_gZi_5xdZ/view"
+  },
+  "prior_evidence": "https://github.com/mattlin715/life-os/blob/c0695307370533ad3fc38f0be78b2422bf363652/docs/validation/android-a-publication-finish-20261206/README.md",
+  "source_hashes": {
+    "src-tauri/src/a_f1_host.rs": "d4a446fb6614cea2cb0b7d91628d05caa1cb639b55a9e57472fee181d34ea959",
+    "src-tauri/src/a_f1_host_tests.rs": "adfc0cf2e509457b8e0662c14719041536c44e4e51f29c77ae156d77ce6da6f1",
+    "src-tauri/src/a_f1_android_publish.rs": "78e3e2e7a23d61d403f9a06b7fe7498759c057ff349160a2cf163e9c019d0a10",
+    "src-tauri/src/a_f1_pending_finish.rs": "fe23f389375476aebf1ed68f33829644f67b71990f8c638c04ad141e4f8ffc54",
+    "src-tauri/src/a_f1_pending_finish_tests.rs": "72b30f96f506e92377efaf95e83e3cb50811f33b0717d7b4a1979b8c0c7de1a5",
+    "src-tauri/tauri.android-a.conf.json": "e8786194afd17dd853c52f0ed33fbe66458f4dc17e39dd015033c1ef6a4eb205",
+    "docs/dev/30_Android_A_Synthetic_Candidate.md": "04bf5edb66e163e828d4a1a32b0d9a7a6bd554ef1909174aeb741405cb82d2a9"
+  },
+  "binding_limit": "This is the delivered/intended build binding. Device-side package/version/signer/installed APK digest was not measured. No new APK, upload, signer or permissions change."
+}
