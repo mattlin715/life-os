@@ -1,0 +1,15 @@
+{
+  "evidence_audit_exit": 0,
+  "audit_raw_stdout": "logs/publication-evidence-audit.stdout",
+  "audit_raw_stderr": "logs/publication-evidence-audit.stderr",
+  "original_device_exits_preserved": {
+    "0": 116,
+    "1": 3
+  },
+  "candidate_source_manifest_files_unchanged": 236,
+  "preserved_original_generated_assets_unchanged": 5,
+  "public_privacy_checks": "Physical serial, Windows personal/project paths and Android display name removed; literal username substring inside an unchanged historical SHA256 hash is not a personal identifier and was not altered.",
+  "all_published_json_parse": true,
+  "no_test_or_device_rerun": true,
+  "Git_blob_checks": "Performed after staging, reported in final delivery; not fabricated before stage/commit."
+}

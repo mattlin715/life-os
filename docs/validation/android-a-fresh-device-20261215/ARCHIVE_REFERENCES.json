@@ -1,0 +1,35 @@
+[
+  {
+    "label": "first-init",
+    "original_filename": "life-os-fresh-20261215-015206-232-through-first-init-readonly-evidence.zip",
+    "bytes": 174119,
+    "sha256": "e67f9090948e32e091bf1198a91e020aa83831da0db2e51fa73dab0642d32ee6",
+    "crc": "pass",
+    "file_members": 348,
+    "raw_zip_publication": "not published: contains physical serial, personal paths/user name and full package query metadata; preserved byte-exact privately",
+    "public_member_root": "device/first-init",
+    "zip_paths": "Windows backslashes normalized to directory separators for path names only; original entry names retained in publication map"
+  },
+  {
+    "label": "phase04",
+    "original_filename": "life-os-fresh-20261215-015206-232-save-cold-reopen-evidence.zip",
+    "bytes": 11971,
+    "sha256": "d451ea2f91a589f14bf390e3c745cd9be5af540aaab6bc25184e4d65205ea155",
+    "crc": "pass",
+    "file_members": 39,
+    "raw_zip_publication": "not published: contains physical serial, personal paths/user name and full package query metadata; preserved byte-exact privately",
+    "public_member_root": "device/phase04",
+    "zip_paths": "Windows backslashes normalized to directory separators for path names only; original entry names retained in publication map"
+  },
+  {
+    "label": "phase05",
+    "original_filename": "life-os-fresh-20261215-015206-232-readonly-after-process-change-evidence.zip",
+    "bytes": 73364,
+    "sha256": "009b0544341f318518b82f7bd6eef8f70bd945bacddcd16196fcc53ef65cf04c",
+    "crc": "pass",
+    "file_members": 106,
+    "raw_zip_publication": "not published: contains physical serial, personal paths/user name and full package query metadata; preserved byte-exact privately",
+    "public_member_root": "device/phase05",
+    "zip_paths": "Windows backslashes normalized to directory separators for path names only; original entry names retained in publication map"
+  }
+]

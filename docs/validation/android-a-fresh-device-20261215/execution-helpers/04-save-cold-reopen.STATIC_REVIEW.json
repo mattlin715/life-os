@@ -1,0 +1,11 @@
+{
+  "kind": "static review only; no Windows parser/runtime execution available in Cloud",
+  "helper_reused_byte_identically": true,
+  "force_stop_command_sites": 1,
+  "explicit_start_command_sites": 1,
+  "no_Read_Host": true,
+  "no_clear_install_uninstall": true,
+  "sha256": "de5f51bcf15986ad6186d833bce487222618b9f14fa52e8ea7342272ad380677",
+  "bytes": 20548,
+  "post_reopen_ui_and_offline_DB_content": "pending actual execution and evidence"
+}

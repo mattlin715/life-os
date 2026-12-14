@@ -1,0 +1,14 @@
+{
+    "executable":  "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "<DEVICE_SERIAL>",
+                 "install",
+                 "-r",
+                 "--user",
+                 "0",
+                 "--no-streaming",
+                 "<WINDOWS_PROJECT>\\LifeOS-Android-A-0.3.9-vc10-arm64-14fb9fbe8c81.apk"
+             ],
+    "requested_utc":  "2026-12-14T17:00:44.9575593+00:00"
+}

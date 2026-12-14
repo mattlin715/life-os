@@ -1,0 +1,1245 @@
+[
+  {
+    "record": "life-os-fresh-20261215-014404-149/device-state.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "get-state"
+    ],
+    "exit": 1,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-014841-402/device-state.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "get-state"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/installed-apk-path.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "pm",
+      "path",
+      "--user",
+      "0",
+      "com.lifeos.review.v15.a"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/installed-apk-sha256.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "sha256sum",
+      "/data/app/~~yAu0sYVCSmuAWwwxzwNV3A==/com.lifeos.review.v15.a-6KPvyHBe7dlaW8Dxsvj0jg==/base.apk"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/package-details.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "dumpsys",
+      "package",
+      "com.lifeos.review.v15.a"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/current-user.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "am",
+      "get-current-user"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/device-state.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "get-state"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/abi.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "getprop",
+      "ro.product.cpu.abi"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/model.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "getprop",
+      "ro.product.model"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/app-directory-inventory.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-lan",
+      "."
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/api.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "getprop",
+      "ro.build.version.sdk"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/app-native-directory.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "pwd"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/kernel-architecture.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "uname",
+      "-m"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/updated-apk-hash.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "sha256sum",
+      "/data/app/~~Y5seLzI9I0NJ89sVvLrnfg==/com.lifeos.review.v15.a-D-9BuklSEINXJYOONKQEHA==/base.apk"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/users.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "pm",
+      "list",
+      "users"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/process-after-clear.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "pidof",
+      "com.lifeos.review.v15.a"
+    ],
+    "exit": 1,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/native-base-after-clear.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "pwd"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/after-clear-apk-hash.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "sha256sum",
+      "/data/app/~~Y5seLzI9I0NJ89sVvLrnfg==/com.lifeos.review.v15.a-D-9BuklSEINXJYOONKQEHA==/base.apk"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/clear-app-user0-once.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "pm",
+      "clear",
+      "--user",
+      "0",
+      "com.lifeos.review.v15.a"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/before-apk-path.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "pm",
+      "path",
+      "--user",
+      "0",
+      "com.lifeos.review.v15.a"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/updated-apk-path.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "pm",
+      "path",
+      "--user",
+      "0",
+      "com.lifeos.review.v15.a"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/current-user.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "am",
+      "get-current-user"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/after-clear-apk-path.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "pm",
+      "path",
+      "--user",
+      "0",
+      "com.lifeos.review.v15.a"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/install-fixed-apk.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "install",
+      "-r",
+      "--user",
+      "0",
+      "--no-streaming",
+      "<WINDOWS_PROJECT>\\LifeOS-Android-A-0.3.9-vc10-arm64-14fb9fbe8c81.apk"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/device-state.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "get-state"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/names-after-clear.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-A",
+      "."
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/abi.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "getprop",
+      "ro.product.cpu.abi"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/model.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "getprop",
+      "ro.product.model"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/inventory-after-clear.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-lan",
+      "."
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/after-clear-package-details.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "dumpsys",
+      "package",
+      "com.lifeos.review.v15.a"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/uid-before.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "id",
+      "-u"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/inventory-before.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-lan",
+      "."
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/uid-after-update.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "id",
+      "-u"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/before-apk-hash.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "sha256sum",
+      "/data/app/~~yAu0sYVCSmuAWwwxzwNV3A==/com.lifeos.review.v15.a-6KPvyHBe7dlaW8Dxsvj0jg==/base.apk"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/native-base-before.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "pwd"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/updated-package-details.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "dumpsys",
+      "package",
+      "com.lifeos.review.v15.a"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/identity-before.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "stat",
+      "-c",
+      "%d,%i,%u,%g,%a,%h,%s,%F,%n",
+      "."
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/api.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "getprop",
+      "ro.build.version.sdk"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/uid-after-clear.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "id",
+      "-u"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/02-update-clear/identity-after-clear.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "stat",
+      "-c",
+      "%d,%i,%u,%g,%a,%h,%s,%F,%n",
+      "."
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/uid-before-launch.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "id",
+      "-u"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/native-base-names.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-A",
+      "."
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/current-user.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "am",
+      "get-current-user"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/first-screen.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/inventory-before-launch.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-lan",
+      "."
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/names-before-launch.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-A",
+      "."
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/device-state.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "get-state"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/process-before-launch.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "pidof",
+      "com.lifeos.review.v15.a"
+    ],
+    "exit": 1,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/first-process.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "pidof",
+      "com.lifeos.review.v15.a"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/first-app-pid-logcat.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "logcat",
+      "-d",
+      "--pid=21463",
+      "-t",
+      "400",
+      "-v",
+      "threadtime"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/first-process-stat-before.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "/proc/21463/stat"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/before-launch-apk-path.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "pm",
+      "path",
+      "--user",
+      "0",
+      "com.lifeos.review.v15.a"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/device-time-before-launch.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "date",
+      "-u",
+      "+%Y-%m-%dT%H:%M:%SZ"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/first-launch-once.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "am",
+      "start",
+      "-W",
+      "--user",
+      "0",
+      "-n",
+      "com.lifeos.review.v15.a/com.lifeos.review.v15.a.MainActivity"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/native-base-before-launch.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "pwd"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/before-launch-apk-hash.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "sha256sum",
+      "/data/app/~~Y5seLzI9I0NJ89sVvLrnfg==/com.lifeos.review.v15.a-D-9BuklSEINXJYOONKQEHA==/base.apk"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03-first-initialization/native-base-inventory.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-lan",
+      "."
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/first-process-after-export.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "pidof",
+      "com.lifeos.review.v15.a"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/fresh-receipt.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "exec-out",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "v15-a/v15-a-fresh.receipt.json"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/continued-app-pid-logcat.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "logcat",
+      "-d",
+      "--pid=21463",
+      "-t",
+      "400",
+      "-v",
+      "threadtime"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/first-process-fds.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-lan",
+      "/proc/21463/fd"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/uid-before-capture.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "id",
+      "-u"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/hashes-after-export.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "sha256sum",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-synthetic.db",
+      "v15-a/v15-a-fresh.receipt.json"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/native-base-names.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-A",
+      "."
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/lock-fdinfo-217.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "/proc/21463/fdinfo/217"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/continued-screen.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/current-user.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "am",
+      "get-current-user"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/device-time-capture.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "date",
+      "-u",
+      "+%Y-%m-%dT%H:%M:%SZ"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/identities-after-export.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "stat",
+      "-c",
+      "%d,%i,%u,%g,%a,%h,%s,%F,%n",
+      ".",
+      "v15-a",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-synthetic.db",
+      "v15-a/v15-a-fresh.receipt.json"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/hashes-before-export.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "sha256sum",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-synthetic.db",
+      "v15-a/v15-a-fresh.receipt.json"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/profile-names-after-export.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-A",
+      "v15-a"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/profile-names-before-export.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-A",
+      "v15-a"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/same-first-process-stat-before.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "/proc/21463/stat"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/device-state.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "get-state"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/before-capture-apk-path.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "pm",
+      "path",
+      "--user",
+      "0",
+      "com.lifeos.review.v15.a"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/before-capture-apk-hash.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "sha256sum",
+      "/data/app/~~Y5seLzI9I0NJ89sVvLrnfg==/com.lifeos.review.v15.a-D-9BuklSEINXJYOONKQEHA==/base.apk"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/first-process-stat-after.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "/proc/21463/stat"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/fresh-lock.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "exec-out",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "v15-a/.v15-a.lock"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/device-time-after-initialization.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "date",
+      "-u",
+      "+%Y-%m-%dT%H:%M:%SZ"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/same-first-process.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "pidof",
+      "com.lifeos.review.v15.a"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/fresh-db.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "exec-out",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/native-base-before-capture.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "pwd"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/lock-identity.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "stat",
+      "-c",
+      "%d,%i,%u,%g,%a,%h,%s,%F",
+      "v15-a/.v15-a.lock"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/identities-before-export.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "stat",
+      "-c",
+      "%d,%i,%u,%g,%a,%h,%s,%F,%n",
+      ".",
+      "v15-a",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-synthetic.db",
+      "v15-a/v15-a-fresh.receipt.json"
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  },
+  {
+    "record": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/native-base-inventory.command.json",
+    "args": [
+      "-s",
+      "<DEVICE_SERIAL>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-lan",
+      "."
+    ],
+    "exit": 0,
+    "timed_out": false,
+    "wrapper_error": null
+  }
+]

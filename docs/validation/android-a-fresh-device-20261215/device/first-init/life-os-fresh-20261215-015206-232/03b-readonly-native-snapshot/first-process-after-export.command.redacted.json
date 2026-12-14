@@ -1,0 +1,11 @@
+{
+    "executable":  "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "<DEVICE_SERIAL>",
+                 "shell",
+                 "pidof",
+                 "com.lifeos.review.v15.a"
+             ],
+    "requested_utc":  "2026-12-14T17:20:20.5675019+00:00"
+}

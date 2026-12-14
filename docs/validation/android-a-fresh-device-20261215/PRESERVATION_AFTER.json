@@ -1,0 +1,17 @@
+{
+  "official_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "official_status": "implementation",
+  "official_event_sequence": 23,
+  "official_last_event_hash_unchanged": true,
+  "all_1185_files_hashes_and_inventory_unchanged": true,
+  "index_sha256": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "status_bytes_unchanged": true,
+  "R3_archive_files_unchanged": 14,
+  "R3_governance_receipts_unchanged": 2,
+  "workflow_mutations": 0,
+  "device_operations": 0,
+  "APK_builds": 0,
+  "native_host_frontend_tests_rerun": 0,
+  "no_candidate_to_formal_copy": true,
+  "candidate_scope": "Only new docs/validation/android-a-fresh-device-20261215/; no existing tracked files modified."
+}

@@ -1,0 +1,11 @@
+{
+    "executable":  "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "<DEVICE_SERIAL>",
+                 "get-state"
+             ],
+    "started_utc":  "2026-12-14T16:46:33.7976066+00:00",
+    "exit":  1,
+    "timed_out":  false
+}

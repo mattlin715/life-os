@@ -1,0 +1,16 @@
+{
+    "executable":  "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "<DEVICE_SERIAL>",
+                 "shell",
+                 "logcat",
+                 "-d",
+                 "--pid=21463",
+                 "-t",
+                 "400",
+                 "-v",
+                 "threadtime"
+             ],
+    "requested_utc":  "2026-12-14T17:20:18.1482828+00:00"
+}

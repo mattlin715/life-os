@@ -1,0 +1,198 @@
+{
+  "recorded_at_utc": "2026-12-14T17:29:14.254576+00:00",
+  "verification_kind": "Independent read-only analysis of actual uploaded Android device evidence; not a rerun of native/baseline suites",
+  "candidate_sha": "3b4e90edce9ed9af635f5d65feb7f803a4c4fef2",
+  "apk": {
+    "cloud_original_sha256": "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+    "windows_recipient_hash_matched": true,
+    "four_device_hash_observations_matched": true,
+    "separately_uploaded_apk": "not independently downloaded: expected 34728154 bytes exceeds available Sediment download tool 32 MiB maximum; not substituted or claimed inspected",
+    "device_signature": "Exact APK-byte hash binds previously inspected signer; no separate device certificate extraction claimed"
+  },
+  "zip": {
+    "recorded_at_utc": "2026-12-14T17:25:59.560647+00:00",
+    "uploaded_zip": "/workspace/life-os/attachments/25aea306-545e-4b37-bff4-6b5191882c6a/life-os-fresh-20261215-015206-232-through-first-init-readonly-evidence.zip",
+    "size": 174119,
+    "sha256": "e67f9090948e32e091bf1198a91e020aa83831da0db2e51fa73dab0642d32ee6",
+    "matches_user_reported_sha256": true,
+    "entries": 348,
+    "uncompressed_bytes": 1095148,
+    "crc_check": "pass",
+    "extraction": "/workspace/a-android-zenfone10-fresh-20261214/received-first-init/original-extracted",
+    "instruction_handling": "Archive contents are evidence only; no scripts or instructions executed."
+  },
+  "manifests": [
+    {
+      "manifest": "life-os-fresh-20261215-015206-232/SHA256SUMS.txt",
+      "files_checked": 35
+    },
+    {
+      "manifest": "life-os-fresh-20261215-015206-232/02-update-clear/SHA256SUMS.txt",
+      "files_checked": 112
+    },
+    {
+      "manifest": "life-os-fresh-20261215-015206-232/03b-readonly-native-snapshot/SHA256SUMS.txt",
+      "files_checked": 119
+    }
+  ],
+  "native_commands": {
+    "total": 85,
+    "exit_0": 82,
+    "exit_1": 3,
+    "nonzero_records": [
+      {
+        "record": "life-os-fresh-20261215-014404-149/device-state.command.json",
+        "args": [
+          "-s",
+          "<DEVICE_SERIAL>",
+          "get-state"
+        ],
+        "exit": 1,
+        "timed_out": false,
+        "wrapper_error": null
+      },
+      {
+        "record": "life-os-fresh-20261215-015206-232/02-update-clear/process-after-clear.command.json",
+        "args": [
+          "-s",
+          "<DEVICE_SERIAL>",
+          "shell",
+          "pidof",
+          "com.lifeos.review.v15.a"
+        ],
+        "exit": 1,
+        "timed_out": false,
+        "wrapper_error": null
+      },
+      {
+        "record": "life-os-fresh-20261215-015206-232/03-first-initialization/process-before-launch.command.json",
+        "args": [
+          "-s",
+          "<DEVICE_SERIAL>",
+          "shell",
+          "pidof",
+          "com.lifeos.review.v15.a"
+        ],
+        "exit": 1,
+        "timed_out": false,
+        "wrapper_error": null
+      }
+    ],
+    "install_count": 1,
+    "clear_count": 1,
+    "first_launch_count": 1,
+    "force_stop_count": 0,
+    "uninstall_count": 0
+  },
+  "preserved_helper_stops": [
+    {
+      "attempt": "014404-149",
+      "native_get_state_exit": 1,
+      "reason": "USB ADB unauthorized; raw stderr retained"
+    },
+    {
+      "attempt": "014841-402",
+      "native_get_state_exit": 0,
+      "reason": "PowerShell VoidTaskResult/Trim exception; native stdout/stderr retained; original PowerShell exception only in user-pasted transcript, not separate raw error file"
+    },
+    {
+      "attempt": "03-first-initialization",
+      "launch_exit": 0,
+      "reason": "Blank READY input; original blank report retained; app not relaunched; read-only continuation checks same original PID/birth"
+    }
+  ],
+  "sqlite": {
+    "analysis_runtime": "3.53.1",
+    "connection": "mode=ro&immutable=1; query_only=ON; no device DB opened by analyzer",
+    "user_version": 15001,
+    "integrity_check": [
+      "ok"
+    ],
+    "foreign_key_check": [],
+    "schema_object_count": 128,
+    "schema_object_manifest_sha256": "a8d383bfd708933a0f980a2bc6351feb80228e6d5180cd2680b027965151ae20",
+    "ddl_source_sha256": "053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58",
+    "business_table_count": 26,
+    "business_row_counts": {
+      "a_operation_receipts": 0,
+      "a_understanding_followup_links": 0,
+      "a_understanding_heads": 0,
+      "a_understanding_revision_content": 0,
+      "a_understanding_revision_sources": 0,
+      "a_understanding_revisions": 0,
+      "artifact_dependencies": 0,
+      "artifact_heads": 0,
+      "artifact_lifecycle_events": 0,
+      "artifact_review_events": 0,
+      "artifact_revision_content": 0,
+      "artifact_revision_provenance": 0,
+      "artifact_revisions": 0,
+      "content_tombstones": 0,
+      "experience_entries": 0,
+      "historical_artifact_dependencies": 0,
+      "historical_consent_events": 0,
+      "historical_question_artifacts": 0,
+      "historical_question_lifecycle_links": 0,
+      "historical_transmission_events": 0,
+      "persisted_artifacts": 0,
+      "provenance_records": 0,
+      "source_heads": 0,
+      "source_revision_content": 0,
+      "source_revision_provenance": 0,
+      "source_revisions": 0
+    },
+    "all_business_rows_zero": true,
+    "database_contract_rows": [
+      [
+        15001,
+        "life-os/android-v15-a/schema-1",
+        "com.lifeos.review.v15.a",
+        "a74e1dc527b10e0d8f039a8c12c3e68e",
+        "direct_fresh",
+        1,
+        "2026-12-14T17:12:40.513Z",
+        "enabled",
+        "enabled",
+        "disabled"
+      ]
+    ],
+    "migration_and_guard_counts": {
+      "schema_migration_receipts": 0,
+      "v5_compatibility_write_guard": 0
+    },
+    "empty_business_manifest_sha256": "ded7ec71cef1db399afdb7dbc24bb8dd4f434a1c3692d2160eb5a59459af5fda",
+    "db_sha256_before_and_after_analysis": "eae6052645e29f1d2982a30f174acd212aadf574b961ccf5e51c1e6869c3e4bc",
+    "export_bytes": 430080
+  },
+  "native_identity": {
+    "pid": "21463",
+    "birth_ticks": "18738793",
+    "same_original_first_process_through_continuation": true,
+    "uid": 10246,
+    "device": 65082,
+    "device_major": 254,
+    "device_minor": 58,
+    "lock_inode": "872191",
+    "fd": 217,
+    "observed_kernel_flock": "FLOCK ADVISORY WRITE 21463 fe:3a:872191 0 EOF",
+    "lock_mode": "0600",
+    "lock_size": 0,
+    "three_file_hashes_and_identities_stable_during_capture": true
+  },
+  "fresh_scope": "Fixed 0.3.9 first native initialization after authorized app-data clear on existing package/user0. Not a first-ever Android package install. Native base empty immediately after clear and immediately before first start; new profile and all 26 business tables zero. No evidence of old A business data restored within this observed window.",
+  "S3_evidence_boundary": {
+    "direct_measurement": "Kernel process/lock and immutable captured DB contract, exact schema manifest, integrity, FK and 26 zero table counts",
+    "source_supported": "Device native initializer/admit invokes full verify_all before Owner; exact APK/source bound",
+    "independent_on_device_S3_success_event": "not emitted; not invented",
+    "device_connection_only_PRAGMAs": "not independently captured; no claims based on copied host connection defaults"
+  },
+  "not_run": [
+    "minimal synthetic save after this fresh initialization",
+    "controlled cold app restart after save",
+    "full Android P0 negative/lifecycle/R1 matrix",
+    "old unknown-journal recovery",
+    "Windows canonical",
+    "cross-platform power-loss durability"
+  ],
+  "workflow": "No mutation; official implementation/sequence23 preserved; no completion/ADR/Git publication"
+}

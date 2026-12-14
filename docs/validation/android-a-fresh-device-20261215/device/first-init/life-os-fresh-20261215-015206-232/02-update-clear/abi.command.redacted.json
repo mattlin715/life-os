@@ -1,0 +1,11 @@
+{
+    "executable":  "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "<DEVICE_SERIAL>",
+                 "shell",
+                 "getprop",
+                 "ro.product.cpu.abi"
+             ],
+    "requested_utc":  "2026-12-14T17:00:43.4643129+00:00"
+}

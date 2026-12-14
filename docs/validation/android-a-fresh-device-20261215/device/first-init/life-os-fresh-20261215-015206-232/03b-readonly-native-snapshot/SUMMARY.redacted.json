@@ -1,0 +1,74 @@
+{
+    "phase":  "readonly_continuation_of_first_initialization_before_user_save",
+    "serial":  "<DEVICE_SERIAL>",
+    "package":  "com.lifeos.review.v15.a",
+    "user":  0,
+    "installed_apk_sha256":  "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+    "launch_exit":  0,
+    "ui_status":  "READY",
+    "pid":  "21463",
+    "process_birth_ticks":  "18738793",
+    "uid":  "10246",
+    "native_base":  "/data/user/0/com.lifeos.review.v15.a",
+    "native_base_entries":  [
+                                "app_textures",
+                                "app_webview",
+                                "cache",
+                                "files",
+                                "no_backup",
+                                "shared_prefs",
+                                "v15-a"
+                            ],
+    "profile_files":  [
+                          ".v15-a.lock",
+                          "v15-a-fresh.receipt.json",
+                          "v15-a-synthetic.db"
+                      ],
+    "native_device_id":  "65082",
+    "native_lock_inode":  "872191",
+    "os_lock_proofs":  [
+                           {
+                               "fd":  "217",
+                               "pid":  "21463",
+                               "inode":  "872191",
+                               "observed_os_flock_write":  true
+                           }
+                       ],
+    "exported_files":  [
+                           {
+                               "remote":  "v15-a/v15-a-synthetic.db",
+                               "local":  "fresh-before-save.db",
+                               "bytes":  430080,
+                               "sha256":  "eae6052645e29f1d2982a30f174acd212aadf574b961ccf5e51c1e6869c3e4bc"
+                           },
+                           {
+                               "remote":  "v15-a/v15-a-fresh.receipt.json",
+                               "local":  "fresh-before-save.receipt.json",
+                               "bytes":  522,
+                               "sha256":  "1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1"
+                           },
+                           {
+                               "remote":  "v15-a/.v15-a.lock",
+                               "local":  "fresh-before-save.lock",
+                               "bytes":  0,
+                               "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                           }
+                       ],
+    "profile_id":  "a74e1dc527b10e0d8f039a8c12c3e68e",
+    "initialized_at":  "2026-12-14T17:12:40.513Z",
+    "receipt_contract_fields_match":  true,
+    "capture_hashes_and_identities_unchanged":  true,
+    "process_identity_unchanged_during_capture":  true,
+    "saved_user_content":  false,
+    "no_save_source":  "User explicitly reported no save in chat; DB contents pending independent check",
+    "cold_restart_performed":  false,
+    "original_first_launch_directory":  "<WINDOWS_PROJECT>\\life-os-fresh-20261215-015206-232\\03-first-initialization",
+    "original_first_launch_pid":  "21463",
+    "original_first_launch_birth_ticks":  "18738793",
+    "same_process_as_original_launch":  true,
+    "ui_observation_source":  "User confirmed normal Today screen and tapped new moment then returned without saving; unsaved draft is RAM state",
+    "app_launch_command_in_this_script":  false,
+    "independent_business_zero_check":  "pending read-only analysis of exported device DB",
+    "independent_on_device_S3_event":  "not emitted; native admit source path and independent DB checks must be reported separately",
+    "evidence_directory":  "<WINDOWS_PROJECT>\\life-os-fresh-20261215-015206-232\\03b-readonly-native-snapshot"
+}

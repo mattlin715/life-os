@@ -1,0 +1,20 @@
+{
+  "product_source_commit": "3b4e90edce9ed9af635f5d65feb7f803a4c4fef2",
+  "branch": "codex/a-android-synthetic-candidate",
+  "this_commit_kind": "Evidence only; product/native/UI bytes remain those of product_source_commit. Do not treat this containing evidence commit as a rebuilt APK source.",
+  "existing_build_source_manifest": "../android-a-fresh-init-20261207/APK_BUILD_SOURCE_HASHES.json",
+  "existing_build_source_files_rechecked": 241,
+  "all_source_hashes_unchanged": true,
+  "candidate_manifest_files_checked": 236,
+  "preserved_generated_assets_checked": 5,
+  "apk_version": "0.3.9",
+  "version_code": 10,
+  "application_id": "com.lifeos.review.v15.a",
+  "abi": "arm64-v8a",
+  "bytes": 34728154,
+  "sha256": "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+  "signer_cert_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+  "apk_this_round": "Existing original bytes hash checked only; no rebuild, signing, installation, upload or download-back performed. APK binary not committed.",
+  "installed_device_APK": "Raw installed APK hash observations match fixed SHA. No fresh device certificate extraction claimed.",
+  "separately_uploaded_APK": "Not downloaded due to tool 32 MiB size cap. Not substituted. Binding comes from original Cloud APK and actual Windows/device hash observations."
+}

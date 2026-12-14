@@ -1,0 +1,39 @@
+{
+  "zip_sha256": "d451ea2f91a589f14bf390e3c745cd9be5af540aaab6bc25184e4d65205ea155",
+  "zip_bytes": 11971,
+  "sha256_sidecar_and_prior_console_match": true,
+  "zip_crc": "pass",
+  "entries": 39,
+  "manifest_checks": 38,
+  "manifest_mismatches": 0,
+  "native_command_count": 9,
+  "native_exit0": 9,
+  "old_process": {
+    "pid": "21463",
+    "birth_ticks": "18738793"
+  },
+  "observed_process": {
+    "pid": "32337",
+    "birth_ticks": "18917112"
+  },
+  "both_pid_and_birth_changed": true,
+  "apk_sha256_matches": true,
+  "stopped_before_force_stop": true,
+  "stopped_before_cold_start": true,
+  "stopped_before_db_export": true,
+  "stop_record": {
+    "status": "stopped_not_passed",
+    "error": "Process identity changed unexpectedly.",
+    "force_stop_attempted": false,
+    "cold_start_attempted": false,
+    "instruction": "Preserve current state. Do not rerun, relaunch, clear, reinstall or save more content.",
+    "recorded_utc": "2026-12-14T17:44:16.9815305+00:00"
+  },
+  "limits": [
+    "No raw before-stop saved DB, receipt or current lock proof acquired in phase04",
+    "Process birth changed, but cause and exact stop/reopen method are not established by these records",
+    "Synthetic save contents and current readability remain pending independent snapshot and user readback confirmation",
+    "No extra restart authorized/inferred solely from this failure"
+  ],
+  "analysis_note": "First analysis command exited1 after successful ZIP integrity check/extraction because Windows ZIP entry backslashes are literal filenames on Linux. Follow-up read directly from archive and created separately named normalized-entry copies; original ZIP and bytes untouched. Not a device failure."
+}

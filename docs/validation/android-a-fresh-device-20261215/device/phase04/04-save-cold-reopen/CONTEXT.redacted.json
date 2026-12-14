@@ -1,0 +1,15 @@
+{
+    "candidate_sha":  "3b4e90edce9ed9af635f5d65feb7f803a4c4fef2",
+    "apk_sha256":  "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+    "package":  "com.lifeos.review.v15.a",
+    "serial":  "<DEVICE_SERIAL>",
+    "user":  0,
+    "prior_zip_sha256":  "e67f9090948e32e091bf1198a91e020aa83831da0db2e51fa73dab0642d32ee6",
+    "prior_summary_sha256":  "3e51cac299b6f2e493a9d4a6ac3d350b2de262fd4f09a28c33ba10d4ef980a2e",
+    "user_confirmation":  "User confirmed both requested synthetic saves succeeded in chat. No business operation is replayed by this script.",
+    "scope":  "Read-only captures, one package-only force-stop and one explicit activity start. No clear/install/uninstall/recovery or mutation replay.",
+    "ui_limit":  "Previous ADB screenshots were all black. UI readback must be separately confirmed by the user; no UI PASS recorded here.",
+    "original_pid":  "21463",
+    "original_birth_ticks":  "18738793",
+    "original_lock_inode":  "872191"
+}

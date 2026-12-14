@@ -1,0 +1,13 @@
+{
+    "serial":  "<DEVICE_SERIAL>",
+    "package":  "com.lifeos.review.v15.a",
+    "user":  0,
+    "old_apk_sha256":  "ef1af4cb8f4c62c2e76538944ebac494fdcd3ea3a4032d52d4f117dfc3ef27c2",
+    "target_apk_sha256":  "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+    "target_version":  "0.3.9",
+    "target_version_code":  10,
+    "preflight_file_sha256":  "83c63fbdfc02ebf2c9125f66552c66c5bc0a3ad2d6e134233823808a5ec1f940",
+    "scope":  "Same-signer update followed by one pm clear for this package/user only; stop before first launch. No uninstall or fallback.",
+    "founder_authorization_summary":  "捨棄 Zenfone 10 上 Life OS 全部本機資料；先核對 package 與固定 APK，再清除該 App 資料。不得影響其他 App 或恢復原廠設定。",
+    "recorded_utc":  "2026-12-14T17:00:44.9535626+00:00"
+}

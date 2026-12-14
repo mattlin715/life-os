@@ -1,0 +1,13 @@
+{
+    "executable":  "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "<DEVICE_SERIAL>",
+                 "shell",
+                 "getprop",
+                 "ro.product.model"
+             ],
+    "started_utc":  "2026-12-14T16:52:15.6293784+00:00",
+    "exit":  0,
+    "timed_out":  false
+}

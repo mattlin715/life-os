@@ -1,0 +1,51 @@
+{
+  "kind": "Console-only triage, pending original phase-04 ZIP; no device operation from Cloud",
+  "source_sha256": "c57f8b08f0b76da118b14ece1fe6ec54cc1963f10cd1c85dbbb57420fa791167",
+  "actual_command_outputs": [
+    {
+      "name": "before-device",
+      "exit": 0
+    },
+    {
+      "name": "before-user",
+      "exit": 0
+    },
+    {
+      "name": "before-uid",
+      "exit": 0
+    },
+    {
+      "name": "before-root",
+      "exit": 0
+    },
+    {
+      "name": "before-apk-path",
+      "exit": 0
+    },
+    {
+      "name": "before-apk-hash",
+      "exit": 0
+    },
+    {
+      "name": "before-base-names",
+      "exit": 0
+    },
+    {
+      "name": "before-owner-pid",
+      "exit": 0
+    },
+    {
+      "name": "before-owner-stat",
+      "exit": 0
+    }
+  ],
+  "stop_reason": "Process identity changed unexpectedly.",
+  "meaning": "At least PID or birth ticks differs from expected original first process (21463 / 18738793); actual observed identity requires raw ZIP. Not proof of a storage or app defect.",
+  "force_stop_reached": false,
+  "cold_start_reached": false,
+  "db_export_reached": false,
+  "raw_zip_received": false,
+  "reported_zip_sha256": "d451ea2f91a589f14bf390e3c745cd9be5af540aaab6bc25184e4d65205ea155",
+  "reported_zip_path": "<WINDOWS_PROJECT>\\life-os-fresh-20261215-015206-232-save-cold-reopen-evidence.zip",
+  "next": "Preserve original attempt, request existing ZIP and user cold-reopen/readback details. Do not rerun phase04 or infer native cold-restart success from earlier user statement."
+}

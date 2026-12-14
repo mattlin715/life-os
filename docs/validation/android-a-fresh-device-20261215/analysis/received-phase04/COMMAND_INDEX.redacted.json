@@ -1,0 +1,200 @@
+[
+  {
+    "name": "04-save-cold-reopen/before-apk-hash.command.json",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "sha256sum",
+        "/data/app/~~Y5seLzI9I0NJ89sVvLrnfg==/com.lifeos.review.v15.a-D-9BuklSEINXJYOONKQEHA==/base.apk"
+      ],
+      "requested_utc": "2026-12-14T17:44:16.4703690+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:44:16.6427218+00:00"
+    }
+  },
+  {
+    "name": "04-save-cold-reopen/before-apk-path.command.json",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "pm",
+        "path",
+        "--user",
+        "0",
+        "com.lifeos.review.v15.a"
+      ],
+      "requested_utc": "2026-12-14T17:44:16.3705069+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:44:16.4563852+00:00"
+    }
+  },
+  {
+    "name": "04-save-cold-reopen/before-base-names.command.json",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "ls",
+        "-A",
+        "."
+      ],
+      "requested_utc": "2026-12-14T17:44:16.6571432+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:44:16.7457606+00:00"
+    }
+  },
+  {
+    "name": "04-save-cold-reopen/before-device.command.json",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "get-state"
+      ],
+      "requested_utc": "2026-12-14T17:44:15.9635825+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:44:16.0175825+00:00"
+    }
+  },
+  {
+    "name": "04-save-cold-reopen/before-owner-pid.command.json",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "pidof",
+        "com.lifeos.review.v15.a"
+      ],
+      "requested_utc": "2026-12-14T17:44:16.7617676+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:44:16.8598971+00:00"
+    }
+  },
+  {
+    "name": "04-save-cold-reopen/before-owner-stat.command.json",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "cat",
+        "/proc/32337/stat"
+      ],
+      "requested_utc": "2026-12-14T17:44:16.8687979+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:44:16.9666368+00:00"
+    }
+  },
+  {
+    "name": "04-save-cold-reopen/before-root.command.json",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "pwd"
+      ],
+      "requested_utc": "2026-12-14T17:44:16.2617351+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:44:16.3495058+00:00"
+    }
+  },
+  {
+    "name": "04-save-cold-reopen/before-uid.command.json",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "id",
+        "-u"
+      ],
+      "requested_utc": "2026-12-14T17:44:16.1461399+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:44:16.2507344+00:00"
+    }
+  },
+  {
+    "name": "04-save-cold-reopen/before-user.command.json",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "am",
+        "get-current-user"
+      ],
+      "requested_utc": "2026-12-14T17:44:16.0356078+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:44:16.1364279+00:00"
+    }
+  }
+]

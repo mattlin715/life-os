@@ -1,0 +1,52 @@
+{
+    "phase":  "readonly_saved_data_after_observed_process_change",
+    "candidate_sha":  "3b4e90edce9ed9af635f5d65feb7f803a4c4fef2",
+    "apk_sha256":  "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+    "package":  "com.lifeos.review.v15.a",
+    "user":  0,
+    "uid":  "10246",
+    "profile_id":  "a74e1dc527b10e0d8f039a8c12c3e68e",
+    "current_owner":  {
+                          "pid":  "32337",
+                          "birth_ticks":  "18917112",
+                          "lock_fds":  [
+                                           "261"
+                                       ],
+                          "lock_inode":  "872191",
+                          "lock_device":  "65082"
+                      },
+    "same_process_as_phase04":  true,
+    "original_lock_inode_and_file_identities_match":  true,
+    "capture_hashes_and_identities_stable":  true,
+    "db_differs_from_pre_save_empty_db":  true,
+    "fresh_receipt_unchanged":  true,
+    "exports":  [
+                    {
+                        "remote":  "v15-a/.v15-a.lock",
+                        "local":  "current-saved.lock",
+                        "bytes":  0,
+                        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                    },
+                    {
+                        "remote":  "v15-a/v15-a-synthetic.db",
+                        "local":  "current-saved.db",
+                        "bytes":  430080,
+                        "sha256":  "c89f88a5cb5be2564ca86f7a847961fd90340da2d9d942967353da5de8d42f3f"
+                    },
+                    {
+                        "remote":  "v15-a/v15-a-fresh.receipt.json",
+                        "local":  "current-saved.receipt.json",
+                        "bytes":  522,
+                        "sha256":  "1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1"
+                    }
+                ],
+    "business_contents":  "Pending independent read-only DB analysis; changed hash alone is not proof of expected save contents.",
+    "prior_manual_restart_method":  "Pending user account; cannot infer cause from PID change.",
+    "post_reopen_ui_readback":  "Pending user confirmation.",
+    "paired_pre_stop_saved_snapshot":  "not acquired; not recreated",
+    "force_stop_commands":  0,
+    "start_commands":  0,
+    "clear_install_uninstall_replay":  false,
+    "platform_limit":  "Not complete P0 negative matrix, Windows canonical, or power-loss durability.",
+    "evidence_directory":  "<WINDOWS_PROJECT>\\life-os-fresh-20261215-015206-232\\05-readonly-after-process-change"
+}

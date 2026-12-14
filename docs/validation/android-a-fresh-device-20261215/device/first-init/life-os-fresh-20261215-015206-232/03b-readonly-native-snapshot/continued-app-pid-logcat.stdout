@@ -1,0 +1,5 @@
+--------- beginning of system
+12-15 02:12:38.431 21463 21463 V ResourcesManager: The following library key has been added: ResourcesKey{ mHash=4b09969d mResDir=null mSplitDirs=[] mOverlayDirs=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk,/data/resource-cache/com.android.systemui-neutral-pdzh.frro,/data/resource-cache/com.android.systemui-accent-Y2iu.frro,/data/resource-cache/com.android.systemui-dynamic-EtyJ.frro] mLibDirs=[/data/app/~~lkIToN11bgZ0elkqOEL-GA==/com.google.android.webview-x-so9Z9_3ZxbhRFb-BvH3Q==/base.apk,/system/framework/android.test.base.jar,/system_ext/framework/androidx.window.extensions.jar] mDisplayId=0 mOverrideConfig=v35 mCompatInfo={440dpi always-compat} mLoaders=[]}
+12-15 02:12:38.518 21463 21463 D ADPFLog : getCurrentThermalStatus(), caller:10246,[com.lifeos.review.v15.a]
+12-15 02:12:38.522 21463 21549 D ADPFLog : addThermalStatusListener(listener), caller:10246,[com.lifeos.review.v15.a]
+12-15 02:12:38.522 21463 21549 D ADPFLog : addThermalStatusListener(executor, listener), caller:10246,[com.lifeos.review.v15.a]

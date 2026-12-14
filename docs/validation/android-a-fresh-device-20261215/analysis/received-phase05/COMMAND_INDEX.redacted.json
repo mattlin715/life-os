@@ -1,0 +1,589 @@
+[
+  {
+    "name": "current-apk-hash",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "sha256sum",
+        "/data/app/~~Y5seLzI9I0NJ89sVvLrnfg==/com.lifeos.review.v15.a-D-9BuklSEINXJYOONKQEHA==/base.apk"
+      ],
+      "requested_utc": "2026-12-14T17:53:20.2967792+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:20.4402229+00:00"
+    }
+  },
+  {
+    "name": "current-apk-path",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "pm",
+        "path",
+        "--user",
+        "0",
+        "com.lifeos.review.v15.a"
+      ],
+      "requested_utc": "2026-12-14T17:53:20.2104806+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:20.2877356+00:00"
+    }
+  },
+  {
+    "name": "current-app-logcat",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "logcat",
+        "-d",
+        "--pid=32337",
+        "-t",
+        "400",
+        "-v",
+        "threadtime"
+      ],
+      "requested_utc": "2026-12-14T17:53:22.0957662+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:22.2435670+00:00"
+    }
+  },
+  {
+    "name": "current-base-names",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "ls",
+        "-A",
+        "."
+      ],
+      "requested_utc": "2026-12-14T17:53:20.4489131+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:20.5279803+00:00"
+    }
+  },
+  {
+    "name": "current-device",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "get-state"
+      ],
+      "requested_utc": "2026-12-14T17:53:19.8916023+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:19.9322394+00:00"
+    }
+  },
+  {
+    "name": "current-owner-confirm-fdinfo-261",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "cat",
+        "/proc/32337/fdinfo/261"
+      ],
+      "requested_utc": "2026-12-14T17:53:22.0051825+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:22.0822969+00:00"
+    }
+  },
+  {
+    "name": "current-owner-confirm-fds",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "ls",
+        "-lan",
+        "/proc/32337/fd"
+      ],
+      "requested_utc": "2026-12-14T17:53:21.9130067+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:21.9951580+00:00"
+    }
+  },
+  {
+    "name": "current-owner-confirm-pid",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "pidof",
+        "com.lifeos.review.v15.a"
+      ],
+      "requested_utc": "2026-12-14T17:53:21.7349208+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:21.8161867+00:00"
+    }
+  },
+  {
+    "name": "current-owner-confirm-stat",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "cat",
+        "/proc/32337/stat"
+      ],
+      "requested_utc": "2026-12-14T17:53:21.8261225+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:21.9052158+00:00"
+    }
+  },
+  {
+    "name": "current-owner-fdinfo-261",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "cat",
+        "/proc/32337/fdinfo/261"
+      ],
+      "requested_utc": "2026-12-14T17:53:20.8175937+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:20.9001613+00:00"
+    }
+  },
+  {
+    "name": "current-owner-fds",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "ls",
+        "-lan",
+        "/proc/32337/fd"
+      ],
+      "requested_utc": "2026-12-14T17:53:20.7128390+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:20.8079597+00:00"
+    }
+  },
+  {
+    "name": "current-owner-pid",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "pidof",
+        "com.lifeos.review.v15.a"
+      ],
+      "requested_utc": "2026-12-14T17:53:20.5367369+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:20.6207382+00:00"
+    }
+  },
+  {
+    "name": "current-owner-stat",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "cat",
+        "/proc/32337/stat"
+      ],
+      "requested_utc": "2026-12-14T17:53:20.6295311+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:20.7042962+00:00"
+    }
+  },
+  {
+    "name": "current-root",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "pwd"
+      ],
+      "requested_utc": "2026-12-14T17:53:20.1216376+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:20.1930209+00:00"
+    }
+  },
+  {
+    "name": "current-saved-export-db",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "exec-out",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "cat",
+        "v15-a/v15-a-synthetic.db"
+      ],
+      "requested_utc": "2026-12-14T17:53:21.2570966+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:21.3472369+00:00"
+    }
+  },
+  {
+    "name": "current-saved-export-lock",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "exec-out",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "cat",
+        "v15-a/.v15-a.lock"
+      ],
+      "requested_utc": "2026-12-14T17:53:21.1723929+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:21.2480321+00:00"
+    }
+  },
+  {
+    "name": "current-saved-export-receipt-json",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "exec-out",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "cat",
+        "v15-a/v15-a-fresh.receipt.json"
+      ],
+      "requested_utc": "2026-12-14T17:53:21.3592930+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:21.4298774+00:00"
+    }
+  },
+  {
+    "name": "current-saved-hashes-after",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "sha256sum",
+        "v15-a/.v15-a.lock",
+        "v15-a/v15-a-synthetic.db",
+        "v15-a/v15-a-fresh.receipt.json"
+      ],
+      "requested_utc": "2026-12-14T17:53:21.4400615+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:21.5299228+00:00"
+    }
+  },
+  {
+    "name": "current-saved-hashes-before",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "sha256sum",
+        "v15-a/.v15-a.lock",
+        "v15-a/v15-a-synthetic.db",
+        "v15-a/v15-a-fresh.receipt.json"
+      ],
+      "requested_utc": "2026-12-14T17:53:21.0828904+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:21.1607268+00:00"
+    }
+  },
+  {
+    "name": "current-saved-identities-after",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "stat",
+        "-c",
+        "%d,%i,%u,%g,%a,%h,%s,%F,%n",
+        ".",
+        "v15-a",
+        "v15-a/.v15-a.lock",
+        "v15-a/v15-a-synthetic.db",
+        "v15-a/v15-a-fresh.receipt.json"
+      ],
+      "requested_utc": "2026-12-14T17:53:21.5444126+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:21.6345123+00:00"
+    }
+  },
+  {
+    "name": "current-saved-identities-before",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "stat",
+        "-c",
+        "%d,%i,%u,%g,%a,%h,%s,%F,%n",
+        ".",
+        "v15-a",
+        "v15-a/.v15-a.lock",
+        "v15-a/v15-a-synthetic.db",
+        "v15-a/v15-a-fresh.receipt.json"
+      ],
+      "requested_utc": "2026-12-14T17:53:20.9996802+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:21.0735923+00:00"
+    }
+  },
+  {
+    "name": "current-saved-names-after",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "ls",
+        "-A",
+        "v15-a"
+      ],
+      "requested_utc": "2026-12-14T17:53:21.6430412+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:21.7267121+00:00"
+    }
+  },
+  {
+    "name": "current-saved-names-before",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "ls",
+        "-A",
+        "v15-a"
+      ],
+      "requested_utc": "2026-12-14T17:53:20.9147900+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:20.9886398+00:00"
+    }
+  },
+  {
+    "name": "current-uid",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "run-as",
+        "com.lifeos.review.v15.a",
+        "id",
+        "-u"
+      ],
+      "requested_utc": "2026-12-14T17:53:20.0323732+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:20.1127469+00:00"
+    }
+  },
+  {
+    "name": "current-user",
+    "command": {
+      "executable": "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+      "args": [
+        "-s",
+        "<DEVICE_SERIAL>",
+        "shell",
+        "am",
+        "get-current-user"
+      ],
+      "requested_utc": "2026-12-14T17:53:19.9454677+00:00"
+    },
+    "result": {
+      "started": true,
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-14T17:53:20.0233278+00:00"
+    }
+  }
+]

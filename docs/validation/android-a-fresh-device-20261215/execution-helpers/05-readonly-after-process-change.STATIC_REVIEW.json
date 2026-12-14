@@ -1,0 +1,8 @@
+{
+  "sha256": "dde3dce4f6df43001af7561a5cd974eaf9223bf985a3d42fbc914ce3697519b8",
+  "bytes": 17653,
+  "kind": "static review; not a Windows parser/runtime validation",
+  "no_device_mutation_command_sites": true,
+  "helpers": "reused phase04 read-only functions; removed unused absence/compare functions",
+  "historical_pre_stop_evidence": "missing; explicitly not recreated"
+}

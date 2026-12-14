@@ -1,0 +1,12 @@
+{
+    "executable":  "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "<DEVICE_SERIAL>",
+                 "shell",
+                 "date",
+                 "-u",
+                 "+%Y-%m-%dT%H:%M:%SZ"
+             ],
+    "requested_utc":  "2026-12-14T17:12:45.5884178+00:00"
+}

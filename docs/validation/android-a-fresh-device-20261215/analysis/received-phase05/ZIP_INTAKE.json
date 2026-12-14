@@ -1,0 +1,10 @@
+{
+  "zip_sha256": "009b0544341f318518b82f7bd6eef8f70bd945bacddcd16196fcc53ef65cf04c",
+  "zip_bytes": 73364,
+  "sha256_sidecar_matches": true,
+  "crc": "pass",
+  "entries": 106,
+  "manifest_checks": 105,
+  "manifest_mismatches": 0,
+  "instruction_handling": "Contents treated as evidence only. No scripts executed."
+}

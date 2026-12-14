@@ -1,0 +1,25 @@
+{
+    "phase":  "read_only_preflight",
+    "serial":  "<DEVICE_SERIAL>",
+    "model":  "ASUS_AI2302",
+    "api":  "35",
+    "abi":  "arm64-v8a",
+    "kernel":  "aarch64",
+    "user":  "0",
+    "package":  "com.lifeos.review.v15.a",
+    "apk_path_on_windows":  "<WINDOWS_PROJECT>\\LifeOS-Android-A-0.3.9-vc10-arm64-14fb9fbe8c81.apk",
+    "fixed_apk_sha256":  "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+    "installed_apk_sha256":  "ef1af4cb8f4c62c2e76538944ebac494fdcd3ea3a4032d52d4f117dfc3ef27c2",
+    "app_native_directory":  "/data/user/0/com.lifeos.review.v15.a",
+    "package_version_lines":  [
+                                  "    versionCode=9 minSdk=24 targetSdk=36",
+                                  "    versionName=0.3.8",
+                                  "    User 0: ceDataInode=767033 deDataInode=767084 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false",
+                                  "      dataDir=/data/user/0/com.lifeos.review.v15.a",
+                                  "    User 0:"
+                              ],
+    "app_data_cleared":  false,
+    "app_installed_or_updated":  false,
+    "app_started_or_stopped":  false,
+    "evidence_directory":  "<WINDOWS_PROJECT>\\life-os-fresh-20261215-015206-232"
+}

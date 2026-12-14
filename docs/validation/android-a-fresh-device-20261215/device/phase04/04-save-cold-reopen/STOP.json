@@ -1,0 +1,8 @@
+{
+    "status":  "stopped_not_passed",
+    "error":  "Process identity changed unexpectedly.",
+    "force_stop_attempted":  false,
+    "cold_start_attempted":  false,
+    "instruction":  "Preserve current state. Do not rerun, relaunch, clear, reinstall or save more content.",
+    "recorded_utc":  "2026-12-14T17:44:16.9815305+00:00"
+}

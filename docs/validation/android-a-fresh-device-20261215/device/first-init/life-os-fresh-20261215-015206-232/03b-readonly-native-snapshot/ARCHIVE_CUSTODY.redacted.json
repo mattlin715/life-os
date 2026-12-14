@@ -1,0 +1,10 @@
+{
+    "included_directories":  [
+                                 "<WINDOWS_PROJECT>\\life-os-fresh-20261215-015206-232",
+                                 "<WINDOWS_PROJECT>\\life-os-fresh-20261215-014404-149",
+                                 "<WINDOWS_PROJECT>\\life-os-fresh-20261215-014841-402"
+                             ],
+    "missing_prior_attempt_directories":  [
+
+                                          ]
+}

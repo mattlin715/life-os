@@ -1,0 +1,8 @@
+{
+  "first_assembly_exit": 1,
+  "reason": "First source-binding pass assumed all APK manifest entries existed in the publication checkout. Five generated dist assets are absent there; no product-source mismatch occurred.",
+  "correction": "Checked 236 present manifest files in candidate checkout, then all 5 exact generated dist assets in the preserved original apk-source build directory. All 241 digests match. No copy-back, regeneration or rebuild performed.",
+  "prior_partial_publication_files": "Retained unchanged; assembly resumed after failed binding step.",
+  "separate_local_lookup_exit": 1,
+  "lookup_note": "A cat command used an incorrect evidence/ subpath for existing COMPILED_ASSET_BYTE_BINDING.json. The actual published file is in the prior evidence directory root; no missing original build evidence inferred."
+}

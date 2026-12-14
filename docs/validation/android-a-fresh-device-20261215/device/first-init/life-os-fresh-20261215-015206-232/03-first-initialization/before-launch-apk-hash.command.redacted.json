@@ -1,0 +1,11 @@
+{
+    "executable":  "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "<DEVICE_SERIAL>",
+                 "shell",
+                 "sha256sum",
+                 "/data/app/~~Y5seLzI9I0NJ89sVvLrnfg==/com.lifeos.review.v15.a-D-9BuklSEINXJYOONKQEHA==/base.apk"
+             ],
+    "requested_utc":  "2026-12-14T17:12:44.8237679+00:00"
+}

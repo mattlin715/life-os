@@ -1,0 +1,19 @@
+{
+  "kind": "Later chat clarification, transcribed from user message; not an uploaded original-byte file or ADB raw output",
+  "user_reported_method": [
+    "Long press Life OS icon, open App info",
+    "Tap Force stop and confirm",
+    "Return to home and launch Life OS icon"
+  ],
+  "user_reported_current_readback": "Both saved moment and understanding remain present, open normally and have correct contents.",
+  "attached_screenshot_observation": "Today page visibly lists 合成測試片刻：fresh-20261215 with timestamp 2026/12/15 02:34:21 and 確認保存結果（2）; no visible storage error. Does not itself show understanding detail or force-stop action.",
+  "screenshot_custody": "Image is in the user chat; original image file bytes were not separately obtained or hashed in this supplement.",
+  "updates": "Resolves previously pending manual stop/reopen method and user UI readback confirmation. Earlier raw and analysis records remain unchanged as chronology.",
+  "still_missing": [
+    "Paired saved DB snapshot from before the manual force-stop",
+    "ADB command evidence directly witnessing that force-stop and launch",
+    "Full on-device P0 negative/lifecycle matrix and independent S3-success event"
+  ],
+  "no_new_device_operations": true,
+  "workflow": "No workflow mutation; implementation/sequence23 remains the required stopping state, not independently re-read in this supplement."
+}

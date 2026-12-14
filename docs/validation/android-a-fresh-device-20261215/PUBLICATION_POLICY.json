@@ -1,0 +1,13 @@
+{
+  "repository_visibility": "PUBLIC",
+  "originals": "Original ZIPs, all original entries, local analyses and console uploads retained outside repository unchanged. Public copies are explicitly byte-exact or derived in mapping.",
+  "mapping_entries": 525,
+  "byte_exact": 373,
+  "derived": 152,
+  "original_manifest_scope": "Original Windows manifests are byte-exact historical member manifests. For redacted public files use published SHA256SUMS plus mapping; do not expect original member hashes to match derived files.",
+  "screenshots": "Two original ADB PNGs are black and published unchanged. Latest chat photo has no separately obtainable file ID/bytes in this session; described and not fabricated or hashed.",
+  "sidecars": "Two uploaded SHA sidecars are byte-exact. First-init ZIP hash is bound by the actual archive and original uploaded console; no absent uploaded sidecar invented.",
+  "scripts": "Archive copies only. Redacted helpers have placeholders and are not offered for new execution; 05 helper static review is not a Windows parser/runtime PASS.",
+  "public_independent_scope": "Public byte-exact DBs/stdout/result JSON can be independently checked. Redacted command/summary JSON and package summaries do not permit independent comparison of omitted private fields. Founder can separately provide original ZIPs through a restricted channel.",
+  "no_unredacted_archives_or_APK": true
+}

@@ -1,0 +1,34 @@
+{
+    "phase":  "updated_cleared_before_first_launch",
+    "serial":  "<DEVICE_SERIAL>",
+    "package":  "com.lifeos.review.v15.a",
+    "user":  0,
+    "installed_apk_sha256":  "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+    "version":  "0.3.9",
+    "version_code":  10,
+    "uid":  "10246",
+    "uid_preserved":  true,
+    "install_exit":  0,
+    "clear_exit":  0,
+    "clear_result":  "Success",
+    "app_process_absent":  true,
+    "native_base":  "/data/user/0/com.lifeos.review.v15.a",
+    "native_base_entries":  [
+
+                            ],
+    "old_A_root_or_operation_material_present":  false,
+    "prelaunch_unknown_entries":  [
+
+                                  ],
+    "first_launch_performed":  false,
+    "uninstall_performed":  false,
+    "force_stop_command_performed":  false,
+    "package_state_lines":  [
+                                "    versionCode=10 minSdk=24 targetSdk=36",
+                                "    versionName=0.3.9",
+                                "    User 0: ceDataInode=767033 deDataInode=767084 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false",
+                                "    User 0:"
+                            ],
+    "limit":  "Only prelaunch absence of old A material observed; actual fresh initialization and business-table emptiness still pending.",
+    "evidence_directory":  "<WINDOWS_PROJECT>\\life-os-fresh-20261215-015206-232\\02-update-clear"
+}

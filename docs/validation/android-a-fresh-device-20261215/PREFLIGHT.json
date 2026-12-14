@@ -1,0 +1,14 @@
+{
+  "candidate_head": "3b4e90edce9ed9af635f5d65feb7f803a4c4fef2",
+  "candidate_branch": "codex/a-android-synthetic-candidate",
+  "candidate_status_before": "clean",
+  "remote_branch_before": "3b4e90edce9ed9af635f5d65feb7f803a4c4fef2",
+  "official_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "official_status": "implementation",
+  "official_event_sequence": 23,
+  "official_files_count": 1185,
+  "official_all_files_match_preserved_reference": true,
+  "official_index_sha256": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "original_formal_changes_preserved": true,
+  "candidate_control_plane": "Historical R3 baseline (sequence56), not the official active implementation/sequence23. No .ai path is staged or synchronized."
+}

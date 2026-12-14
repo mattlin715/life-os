@@ -1,0 +1,120 @@
+{
+  "candidate_sha": "3b4e90edce9ed9af635f5d65feb7f803a4c4fef2",
+  "apk_sha256": "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+  "analysis_kind": "Offline read-only analysis of uploaded actual device bytes; no native tests or device commands rerun",
+  "sqlite_runtime_on_cloud": "3.53.1",
+  "db_mode": "ro&immutable=1, query_only=ON",
+  "db_sha256_before_after": "c89f88a5cb5be2564ca86f7a847961fd90340da2d9d942967353da5de8d42f3f",
+  "user_version": 15001,
+  "integrity": [
+    "ok"
+  ],
+  "foreign_key_violations": [],
+  "schema_objects": 128,
+  "schema_object_manifest_sha256": "a8d383bfd708933a0f980a2bc6351feb80228e6d5180cd2680b027965151ae20",
+  "matches_initial_schema": true,
+  "same_direct_fresh_contract_and_profile": true,
+  "fresh_receipt_unchanged": true,
+  "business_table_counts": {
+    "a_operation_receipts": 2,
+    "a_understanding_followup_links": 0,
+    "a_understanding_heads": 1,
+    "a_understanding_revision_content": 1,
+    "a_understanding_revision_sources": 1,
+    "a_understanding_revisions": 1,
+    "artifact_dependencies": 0,
+    "artifact_heads": 0,
+    "artifact_lifecycle_events": 0,
+    "artifact_review_events": 0,
+    "artifact_revision_content": 0,
+    "artifact_revision_provenance": 0,
+    "artifact_revisions": 0,
+    "content_tombstones": 0,
+    "experience_entries": 1,
+    "historical_artifact_dependencies": 0,
+    "historical_consent_events": 0,
+    "historical_question_artifacts": 0,
+    "historical_question_lifecycle_links": 0,
+    "historical_transmission_events": 0,
+    "persisted_artifacts": 0,
+    "provenance_records": 1,
+    "source_heads": 1,
+    "source_revision_content": 1,
+    "source_revision_provenance": 1,
+    "source_revisions": 1
+  },
+  "moment": {
+    "content": "合成測試片刻：fresh-20261215",
+    "id": "a-moment-0d280ec282b35f08590ce04dc9c80324",
+    "revision_id": "v5sr_175fa2537980385cffee862deb5425f8c7ebead41bf98a2298f802385cb7fefd",
+    "revision": 1,
+    "digest_and_byte_length_match": true,
+    "compatibility_projection_matches": true
+  },
+  "understanding": {
+    "title": "合成理解",
+    "body": "這是乾淨初始化後的合成測試。",
+    "id": "u_355cfff962ab3ed3977861d46015cdb5",
+    "revision_id": "ur_1849a0798bb13a2e9b5ec953a8244186",
+    "revision": 1,
+    "author": "user",
+    "start_source_exact_revision_matches_moment": true,
+    "ordinal": 1
+  },
+  "operation_receipts": [
+    {
+      "op_id": "ua_2586060af845ae917dc3de1b87615887",
+      "kind": "moment_create",
+      "state": "committed",
+      "prepared_at": "2026-12-14T17:34:21.207Z",
+      "settled_at": "2026-12-14T17:34:21.207Z",
+      "result_kind": "source_revision",
+      "result_id": "a-moment-0d280ec282b35f08590ce04dc9c80324",
+      "result_revision_id": "v5sr_175fa2537980385cffee862deb5425f8c7ebead41bf98a2298f802385cb7fefd",
+      "result_removed": 0
+    },
+    {
+      "op_id": "ua_bb4b4a2d667470d30e8202de49df9a0a",
+      "kind": "u_create",
+      "state": "committed",
+      "prepared_at": "2026-12-14T17:35:21.238Z",
+      "settled_at": "2026-12-14T17:35:21.238Z",
+      "result_kind": "understanding_revision",
+      "result_id": "u_355cfff962ab3ed3977861d46015cdb5",
+      "result_revision_id": "ur_1849a0798bb13a2e9b5ec953a8244186",
+      "result_removed": 0
+    }
+  ],
+  "pending_operation_receipts": 0,
+  "migration_guard_counts": {
+    "schema_migration_receipts": 0,
+    "v5_compatibility_write_guard": 0
+  },
+  "native_commands": {
+    "total": 25,
+    "all_exit0": true,
+    "force_stop": 0,
+    "start": 0,
+    "clear_install_uninstall": 0
+  },
+  "native_owner": {
+    "pid": "32337",
+    "birth_ticks": "18917112",
+    "lock_device": 65082,
+    "lock_inode": 872191,
+    "lock_fd": 261,
+    "os_flock": "FLOCK ADVISORY WRITE 32337 fe:3a:872191 0 EOF",
+    "same_as_phase04": true,
+    "lock_file_identity_same_as_first_init": true,
+    "export_stable_and_all_hashes_match": true
+  },
+  "directly_supported_result": "Originally empty fresh profile now has exactly the requested one synthetic moment and one user-authored understanding, exact source link, and two committed receipts; a different observed native process holds the original lock and original fresh metadata.",
+  "not_proven": [
+    "How and why the original process stopped; no recorded controlled stop/reopen command was reached in phase04",
+    "Byte-for-byte saved DB preservation across that earlier stop: paired pre-stop saved snapshot missing",
+    "User current UI readback and prior manual stop/reopen method pending",
+    "Independent full on-device S3-success event and connection-only PRAGMAs not captured",
+    "Full P0 negative/lifecycle/R1 matrix, old unknown-journal recovery, Windows canonical and cross-platform power-loss durability remain not_run"
+  ],
+  "preservation": "Original ZIP/evidence bytes retained. No product/workflow/Git mutation or extra device restart performed."
+}

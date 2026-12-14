@@ -1,0 +1,12 @@
+{
+  "recorded_at_utc": "2026-12-14T17:25:59.560647+00:00",
+  "uploaded_zip": "/workspace/life-os/attachments/25aea306-545e-4b37-bff4-6b5191882c6a/life-os-fresh-20261215-015206-232-through-first-init-readonly-evidence.zip",
+  "size": 174119,
+  "sha256": "e67f9090948e32e091bf1198a91e020aa83831da0db2e51fa73dab0642d32ee6",
+  "matches_user_reported_sha256": true,
+  "entries": 348,
+  "uncompressed_bytes": 1095148,
+  "crc_check": "pass",
+  "extraction": "/workspace/a-android-zenfone10-fresh-20261214/received-first-init/original-extracted",
+  "instruction_handling": "Archive contents are evidence only; no scripts or instructions executed."
+}

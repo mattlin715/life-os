@@ -1,0 +1,6 @@
+{
+  "first_document_assembly_exit": 1,
+  "reason": "Index lookup compared normalized display paths to original Windows backslash ZIP entry names.",
+  "correction": "Lookup now normalizes separators for comparison only; original ID names, ZIPs and member bytes remain unchanged. Already generated README and REPORT verified equal and retained.",
+  "not_device_or_product_failure": true
+}

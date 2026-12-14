@@ -1,0 +1,8 @@
+{
+    "serial":  "<DEVICE_SERIAL>",
+    "package":  "com.lifeos.review.v15.a",
+    "user":  0,
+    "verified_apk_sha256":  "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+    "requested_utc":  "2026-12-14T17:00:49.5158476+00:00",
+    "authorized_scope":  "Only this app user 0 data; once; no global reset"
+}

@@ -1,0 +1,12 @@
+{
+    "candidate_sha":  "3b4e90edce9ed9af635f5d65feb7f803a4c4fef2",
+    "apk_sha256":  "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+    "phase04_zip_sha256":  "d451ea2f91a589f14bf390e3c745cd9be5af540aaab6bc25184e4d65205ea155",
+    "phase04_stop_sha256":  "a519ade80869c88dc56c266d2428c44360332f3aad3c1418d2c557709db5831e",
+    "phase04_observed_pid":  "32337",
+    "phase04_observed_birth_ticks":  "18917112",
+    "scope":  "Read only: no force-stop, start, install, clear, uninstall, recovery, business replay or UI automation.",
+    "process_rule":  "Observe current process within fixed package/UID/APK; require same PID and birth throughout capture. A later process is recorded, not claimed to be the first process.",
+    "ui_readback":  "Pending user confirmation; no screenshot/UI success inferred.",
+    "evidence_limit":  "Missing paired pre-stop saved DB cannot be recreated. This is a current read-only observation, not a replacement for missing historical raw evidence."
+}

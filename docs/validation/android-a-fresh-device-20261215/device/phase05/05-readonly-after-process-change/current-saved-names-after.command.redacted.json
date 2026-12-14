@@ -1,0 +1,14 @@
+{
+    "executable":  "<WINDOWS_PROJECT>\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "<DEVICE_SERIAL>",
+                 "shell",
+                 "run-as",
+                 "com.lifeos.review.v15.a",
+                 "ls",
+                 "-A",
+                 "v15-a"
+             ],
+    "requested_utc":  "2026-12-14T17:53:21.6430412+00:00"
+}

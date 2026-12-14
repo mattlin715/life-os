@@ -1,0 +1,9 @@
+{
+    "serial":  "<DEVICE_SERIAL>",
+    "package":  "com.lifeos.review.v15.a",
+    "user":  0,
+    "verified_apk_sha256":  "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+    "component":  "com.lifeos.review.v15.a/com.lifeos.review.v15.a.MainActivity",
+    "scope":  "One first native launch after verified app-data clear. No input, save, force-stop, re-launch, clear or recovery in this script.",
+    "recorded_utc":  "2026-12-14T17:12:45.7338702+00:00"
+}
