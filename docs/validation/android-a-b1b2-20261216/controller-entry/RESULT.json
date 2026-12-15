@@ -1,0 +1,14 @@
+{
+  "scope": "Linux isolated PowerShell inert executable only; hash-checked ScriptBlock launch matches existing Windows operator method; no ExecutionPolicy setting changed",
+  "argv": [
+    "/workspace/a-android-b1b2-20261216/tools/powershell-7.4.13/pwsh",
+    "-NoProfile",
+    "-NonInteractive",
+    "-Command",
+    "& { $ErrorActionPreference='Stop'; $p='/workspace/a-android-publish-20261202/tests/android-a-platform/windows/Run-B1B2.ps1'; $h=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant(); if($h -ne 'a47c5dfa641abe405e588ec7d686ae7417ac23463ab66af08afae448f3dcaa59'){throw 'hash mismatch'}; & ([scriptblock]::Create([IO.File]::ReadAllText($p,[Text.Encoding]::UTF8))) -AdbPath '/workspace/a-android-b1b2-20261216/controller-1797352951981796771/inert-adb' -ApkDirectory '/workspace/a-android-b1b2-20261216/delivery' -EvidenceParent '/workspace/a-android-b1b2-20261216/dynamic-scriptblock-check' -NoUnfinishedDraft }"
+  ],
+  "actual_exit": 1,
+  "expected_stop": "Test package already exists",
+  "actual_device_commands": 0,
+  "result": "PASS"
+}

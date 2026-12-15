@@ -24,3 +24,5 @@
 控制器 SHA-256：`a47c5dfa641abe405e588ec7d686ae7417ac23463ab66af08afae448f3dcaa59`。從本固定 commit 下載原始 `.ps1` 後實算，不手動貼整支腳本，不繞過 hash。兩 APK 保留上表的可追溯原檔名。控制器會另產生私人**證據ZIP**，請回傳；這與禁止將 APK 包成 ZIP 不同。
 
 同一 commit 中的 `FILE_HASHES.json` 覆蓋本目錄所有其他檔案；`SOURCE_HASHES.json` 覆蓋產品／新增測試輸入。完整 GitHub commit供固定原件回溯，沒有另外複製大型 source包。裝置原件尚未取得；不補造 raw輸出、畫面、命中或通過判定。
+
+控制器另以既有「實算 hash 後用 ScriptBlock 載入」方式驗證作用域，沒有變更 ExecutionPolicy；[原始命令與結果](controller-entry/RESULT.json)、[stdout](controller-entry/stdout)、[stderr](controller-entry/stderr)。此項仍為 Linux inert-ADB 測試，預期衝突拒絕 exit1，不抵算 Windows／Android PASS。

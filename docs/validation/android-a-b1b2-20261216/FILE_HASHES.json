@@ -40,8 +40,8 @@
     "sha256": "164415405e18e47af69cd9116aeb780be44f2af3346e50ab7b7cded287950ef7"
   },
   "INDEX.md": {
-    "bytes": 3151,
-    "sha256": "63e65e1fe88d71a823b1a065b7809128220a19af69e5c322e8fce10ffd396395"
+    "bytes": 3500,
+    "sha256": "ba1fc4fae508e7dc2d3e080ac1fd26eca90eb9de5c9b82283053a68906969ddc"
   },
   "ORIGINAL_APK_PRESERVED.json": {
     "bytes": 267,
@@ -130,6 +130,18 @@
   "cache-custody/apk-build-1797351912291181089-GENERATED_INTERMEDIATES.json": {
     "bytes": 4201,
     "sha256": "6b4eb519126df2895d1ec2ecfebd64b57e20663979aafd00c213b18dd9603f45"
+  },
+  "controller-entry/RESULT.json": {
+    "bytes": 1074,
+    "sha256": "34f04cfe9c0f0f47940bc2f6348e7e5bf558dea57aa7dea2d5fa7a2f3b476de3"
+  },
+  "controller-entry/stderr": {
+    "bytes": 260,
+    "sha256": "d6136ea9ffc2b6afe73c41c0768f957f34ee20bdc1a282f92fa03fec8d57f598"
+  },
+  "controller-entry/stdout": {
+    "bytes": 992,
+    "sha256": "ca39cf5f37170d01e4299a2ec773cc0733f9715ccf8ba0a6113b55ca9ae22bf8"
   },
   "controller-results/controller-1797351558510642128/RESULTS.json": {
     "bytes": 1982,

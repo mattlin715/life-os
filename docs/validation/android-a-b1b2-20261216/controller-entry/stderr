@@ -1,0 +1,5 @@
+Exception: 
+Line |
+ 208 |  … f($failed) {throw "B1+B2 stopped; return STOP.json and the evidence Z …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | B1+B2 stopped; return STOP.json and the evidence ZIP. Do not rerun.
