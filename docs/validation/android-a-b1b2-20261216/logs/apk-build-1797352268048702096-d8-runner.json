@@ -1,0 +1,17 @@
+{
+  "label": "d8-runner",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/d8",
+    "--lib",
+    "/workspace/a-android-stage-20261202/tools/android-sdk/platforms/android-36/android.jar",
+    "--min-api",
+    "24",
+    "--output",
+    "/workspace/a-android-b1b2-20261216/apk-build-1797352268048702096/runner-dex",
+    "/workspace/a-android-b1b2-20261216/apk-build-1797352268048702096/runner.jar"
+  ],
+  "cwd": "/workspace/a-android-b1b2-20261216/apk-build-1797352268048702096",
+  "started": 1797352274.374934,
+  "exit": 0,
+  "finished": 1797352278.6745548
+}

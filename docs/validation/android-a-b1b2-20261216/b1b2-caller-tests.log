@@ -1,0 +1,11 @@
+
+running 6 tests
+test schema_v5_migration::a_f1_host::tests::application::p2_delete_preview_uses_bound_snapshot_and_removed_sources_do_not_leak ... ok
+test schema_v5_migration::a_f1_host::tests::application::p2_fixed_api_journey_exact_sources_revisions_and_followup ... ok
+test schema_v5_migration::a_f1_host::tests::application::p2_input_rejects_paths_sql_faults_op_id_and_unknown_fields ... ok
+test schema_v5_migration::a_f1_host::tests::application::p2_terminal_closure_lost_response_does_not_replay_or_forbid_new_handle ... ok
+test schema_v5_migration::a_f1_host::tests::application::p4_owned_worker_keeps_owner_after_ipc_waiter_abort_until_job_finishes ... ok
+test schema_v5_migration::a_f1_host::tests::application::p4_terminal_receipt_delete_not_committed_on_sqlite_busy_preserves_business ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 364 filtered out; finished in 4.12s
+

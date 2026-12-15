@@ -1,0 +1,77 @@
+{
+  "scope": "inert Linux PowerShell controller negatives only, no device or Windows verification",
+  "cases": [
+    {
+      "case": "no_draft_confirmation",
+      "actual_exit": 1,
+      "expected_refusal": "NoUnfinishedDraft",
+      "observed": true,
+      "mock_adb_commands": 0,
+      "device_commands": 0,
+      "mutation_commands": []
+    },
+    {
+      "case": "wrong_serial",
+      "actual_exit": 0,
+      "expected_refusal": "Not the previously authorized",
+      "observed": true,
+      "mock_adb_commands": 1,
+      "device_commands": 0,
+      "mutation_commands": []
+    },
+    {
+      "case": "unauthorized",
+      "actual_exit": 0,
+      "expected_refusal": "exactly one authorized",
+      "observed": true,
+      "mock_adb_commands": 1,
+      "device_commands": 0,
+      "mutation_commands": []
+    },
+    {
+      "case": "apk_drift",
+      "actual_exit": 0,
+      "expected_refusal": "Main APK differs",
+      "observed": true,
+      "mock_adb_commands": 8,
+      "device_commands": 0,
+      "mutation_commands": []
+    },
+    {
+      "case": "uid_drift",
+      "actual_exit": 0,
+      "expected_refusal": "Main UID differs",
+      "observed": true,
+      "mock_adb_commands": 10,
+      "device_commands": 0,
+      "mutation_commands": []
+    },
+    {
+      "case": "db_drift",
+      "actual_exit": 0,
+      "expected_refusal": "Existing accepted data drifted",
+      "observed": true,
+      "mock_adb_commands": 15,
+      "device_commands": 0,
+      "mutation_commands": []
+    },
+    {
+      "case": "unknown_sidecar",
+      "actual_exit": 0,
+      "expected_refusal": "Unexpected A sidecar",
+      "observed": true,
+      "mock_adb_commands": 13,
+      "device_commands": 0,
+      "mutation_commands": []
+    },
+    {
+      "case": "test_package_conflict",
+      "actual_exit": 0,
+      "expected_refusal": "Test package already exists",
+      "observed": true,
+      "mock_adb_commands": 23,
+      "device_commands": 0,
+      "mutation_commands": []
+    }
+  ]
+}

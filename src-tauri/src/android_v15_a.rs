@@ -25,6 +25,7 @@ enum Call {
     Begin(Input), Abandon(String), Submit(String,Input),
     Status(String), Operations, Resolve(String), Acknowledge(String,bool),
 }
+pub(super) use super::owned_job;
 async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -> Result<Value,String> {
     if window.label() != "main" || window.app_handle().config().identifier != APP {
         return Err("a_application_identity_preserved".into());
@@ -33,7 +34,7 @@ async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -
     // SQLx's existing generic verification futures do not promise Send. Running
     // them locally on this owned worker preserves all verifiers/connections;
     // no unsafe Send, new executor, UI-thread block_on or mutex-only lock.
-    tauri::async_runtime::spawn_blocking(move || tauri::async_runtime::block_on(async move {
+    owned_job(move || tauri::async_runtime::block_on(async move {
         let api=host(&app,&state).await?;
         let result=match call {
             Call::Storage=>api.ready().await,
@@ -51,7 +52,7 @@ async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -
             Call::Acknowledge(op,confirmed)=>api.acknowledge(&op,confirmed).await,
         };
         result.map_err(public_error)
-    })).await.map_err(|_|"a_native_dispatch_unknown".to_string())?
+    })).await?
 }
 #[tauri::command]
 pub(crate) async fn v15_a_storage_status(window: WebviewWindow, state: State<'_,Arc<AndroidState>>) -> Result<Value,String> {

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python",
+    "tests/android-a-platform/test_controller.py",
+    "/workspace/a-android-b1b2-20261216/tools/powershell-7.4.13/pwsh",
+    "/workspace/a-android-b1b2-20261216/artifacts",
+    "/workspace/a-android-b1b2-20261216/controller-1797351558510642128"
+  ],
+  "exit": 0,
+  "device_commands": 0
+}

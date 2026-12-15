@@ -1,0 +1,16 @@
+{
+  "label": "align-proof",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/zipalign",
+    "-P",
+    "16",
+    "-f",
+    "4",
+    "/workspace/a-android-b1b2-20261216/apk-build-1797351912291181089/proof-unsigned.apk",
+    "/workspace/a-android-b1b2-20261216/apk-build-1797351912291181089/proof-aligned.apk"
+  ],
+  "cwd": "/workspace/a-android-b1b2-20261216/apk-build-1797351912291181089",
+  "started": 1797351929.0925179,
+  "exit": 0,
+  "finished": 1797351929.1908696
+}

@@ -1,0 +1,36 @@
+{
+  "status": "prepared_device_not_run",
+  "affected_host_callers": {
+    "actual_passed": 6,
+    "actual_failed": 0,
+    "exit": 0
+  },
+  "initial_host_launch": {
+    "exit": 127,
+    "test_hits": 0,
+    "failure_retained": true
+  },
+  "controller_final": {
+    "id": "controller-1797352951981796771",
+    "mock_cases_passed": 8,
+    "suite_exit": 0,
+    "tested_powershell_refusal_exits": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "actual_device_commands": 0
+  },
+  "android_case_results": "not_run",
+  "android_actual_hits": 0,
+  "windows_canonical": "not_run",
+  "pixel7": "not_run",
+  "old_unknown_journal_recovery": "unchanged not_run",
+  "controller_sha256": "a47c5dfa641abe405e588ec7d686ae7417ac23463ab66af08afae448f3dcaa59",
+  "formal_workflow": "implementation/23, unchanged"
+}

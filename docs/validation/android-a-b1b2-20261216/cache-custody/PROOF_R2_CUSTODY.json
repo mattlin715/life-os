@@ -1,0 +1,8 @@
+{
+  "original_path": "/workspace/a-android-b1b2-20261216/artifacts/liblife_os_proof.native-1797350702781280947.unstripped.so",
+  "original_sha256": "d6810e72c76235bc01223620b4d3d168ee3b40859c2f1b59a5db490c55bf7574",
+  "original_bytes": 116973560,
+  "compressed_path": "/workspace/a-android-b1b2-20261216/cache-custody/proof-r2-unstripped.so.gz",
+  "compressed_sha256": "b6ea9dd1e84eb3d4ec2dd815203c54b3f38e867e3f945c94c02b80d19be80c2a",
+  "stream_roundtrip_sha256": "d6810e72c76235bc01223620b4d3d168ee3b40859c2f1b59a5db490c55bf7574"
+}

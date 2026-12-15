@@ -1,0 +1,44 @@
+{
+  "source_sha256": "85164577f82a8188b562338c4627ce656bee71dbc18dfbf7f46324e54a15a6a8",
+  "transformation": "account email/display name redacted; original connector response preserved outside repository",
+  "metadata": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "id": "1WebMxyMTzQWVkLdCjTy7jwBk_ySgtnZG",
+      "title": "LifeOS-A-B1B2-Instrumentation-r5-008ff560b7d4.apk",
+      "mime_type": "application/vnd.android.package-archive",
+      "size": "24979",
+      "url": "https://drive.google.com/file/d/1WebMxyMTzQWVkLdCjTy7jwBk_ySgtnZG/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1WebMxyMTzQWVkLdCjTy7jwBk_ySgtnZG/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": [
+        {
+          "type": "user",
+          "role": "owner",
+          "emailAddress": "[previously verified account]",
+          "domain": null,
+          "displayName": "[redacted display name]",
+          "allowFileDiscovery": null
+        }
+      ],
+      "source_visibility_status": "permission_metadata_available",
+      "md5_checksum": "b0226cdb34d80391ee3a749c0be37834",
+      "sha256_checksum": "008ff560b7d4f48531eefb39eaeff2c88d4462df3c427439e1806a1ee72ddef2"
+    },
+    "isError": false
+  }
+}

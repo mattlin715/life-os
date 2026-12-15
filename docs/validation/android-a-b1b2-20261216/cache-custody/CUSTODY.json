@@ -1,0 +1,15 @@
+{
+  "kind": "Reversible compaction of an inactive generated host build-cache cdylib only; not an evidence APK/library/fixture/log",
+  "original_path": "/workspace/a-f1-native-baseline-20261129/cargo-target/debug/deps/liblife_os_lib.so",
+  "original_bytes": 249995600,
+  "original_sha256": "6bb1fbadffe1d976bf9a778d8e4b331d16a8ab6298630e3fc4e34f077623d6d5",
+  "mode": 33279,
+  "uid": 1000,
+  "gid": 1000,
+  "compressed_path": "/workspace/a-android-b1b2-20261216/cache-custody/inactive-host-build-cache-liblife_os_lib.so.gz",
+  "compressed_bytes": 71549193,
+  "compressed_sha256": "65a74e8bc21ef3dfb69688d739019129b9abe1ee519d34a7b6630c7346954b55",
+  "round_trip_sha256_verified": true,
+  "restore": "gzip-decompress into a CREATE_NEW original path, verify SHA and restore recorded mode/uid/gid; never overwrite a newly built cache file",
+  "unique_evidence_removed": false
+}

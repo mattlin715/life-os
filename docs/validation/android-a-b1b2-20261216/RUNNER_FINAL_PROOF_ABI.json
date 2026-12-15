@@ -1,0 +1,10 @@
+{
+  "original_runner_build": "/workspace/a-android-b1b2-20261216/apk-build-1797351680322004122/runner-classes",
+  "recompile_against_final_proof_classes": "/workspace/a-android-b1b2-20261216/apk-build-1797351912291181089/runner-classes",
+  "runner_class_hashes": {
+    "com/lifeos/review/v15/a/b1b2/runner/ProductionProbe$1.class": "8c1083bcfaf1e8bd2b37e41286f13a415f6754fa2c5e45b3c5f8e210c01acafe",
+    "com/lifeos/review/v15/a/b1b2/runner/ProductionProbe.class": "a239644410890d96ef89c52bd3bf9bf4b250790152fa0f9ce10a0540d0be66c1",
+    "com/lifeos/review/v15/a/b1b2/runner/PlatformProbe.class": "dba189bb282bab49f978655a682f89f172115f47001283bdc56a39dc46c1e808"
+  },
+  "equal": true
+}

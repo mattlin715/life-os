@@ -1,0 +1,44 @@
+{
+  "source_sha256": "1a5424c904547cb2da88288503f0bf46819a1d820376d11f95f3c14e540f15b6",
+  "transformation": "account email/display name redacted; raw response preserved outside repository",
+  "metadata": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "id": "1s0UyGaXj7T8bigCjr3F6FbjYkUCyW_4H",
+      "title": "LifeOS-A-PlatformProof-r5-arm64-0202482b0207.apk",
+      "mime_type": "application/vnd.android.package-archive",
+      "size": "28123691",
+      "url": "https://drive.google.com/file/d/1s0UyGaXj7T8bigCjr3F6FbjYkUCyW_4H/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1s0UyGaXj7T8bigCjr3F6FbjYkUCyW_4H/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": [
+        {
+          "type": "user",
+          "role": "owner",
+          "emailAddress": "[previously verified account]",
+          "domain": null,
+          "displayName": "[redacted display name]",
+          "allowFileDiscovery": null
+        }
+      ],
+      "source_visibility_status": "permission_metadata_available",
+      "md5_checksum": "b590b1009a16c1356a4c2a365a1af66d",
+      "sha256_checksum": "0202482b020745aa045e872fa0647bf2ce48ed11d45f2cc74876fc06aea50875"
+    },
+    "isError": false
+  }
+}

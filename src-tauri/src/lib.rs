@@ -27,6 +27,9 @@ mod schema_v5_founder_activation;
 mod schema_v5_fresh_base;
 #[allow(dead_code)]
 mod schema_v5_migration;
+
+#[cfg(all(feature = "android-a-platform-proof", not(all(target_os = "android", feature = "android-v15-understanding-a"))))]
+compile_error!("The platform-proof facade requires the isolated Android A target.");
 #[cfg(all(test, not(target_os = "android"), feature = "founder-schema-v5"))]
 #[path = "../tests/diagnostics/reflection_generation_capture.rs"]
 mod reflection_generation_capture;

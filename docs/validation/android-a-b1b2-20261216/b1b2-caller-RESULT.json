@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+    "schema_v5_migration::a_f1_host::tests::application::",
+    "--nocapture",
+    "--test-threads=1",
+    "--skip",
+    "p3_browser_native_fixture"
+  ],
+  "exit": 0,
+  "scope": "affected six application API/receipt/owned-worker callers only; not a full v5/host/governance baseline",
+  "expected_hits": 6,
+  "actual_hit_check": true
+}

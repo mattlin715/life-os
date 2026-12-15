@@ -1,0 +1,13 @@
+{
+  "label": "badging-proof",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/aapt2",
+    "dump",
+    "badging",
+    "/workspace/a-android-b1b2-20261216/artifacts/LifeOS-A-PlatformProof-r5-arm64.apk"
+  ],
+  "cwd": "/workspace/a-android-b1b2-20261216/apk-build-1797352902156930315",
+  "started": 1797352916.0989041,
+  "exit": 0,
+  "finished": 1797352916.106174
+}

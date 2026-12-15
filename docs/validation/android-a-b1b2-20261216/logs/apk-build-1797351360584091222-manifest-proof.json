@@ -1,0 +1,22 @@
+{
+  "label": "manifest-proof",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/aapt2",
+    "link",
+    "-o",
+    "/workspace/a-android-b1b2-20261216/apk-build-1797351360584091222/proof-unsigned.apk",
+    "-I",
+    "/workspace/a-android-stage-20261202/tools/android-sdk/platforms/android-36/android.jar",
+    "--manifest",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/proof-manifest.xml",
+    "--version-code",
+    "3",
+    "--version-name",
+    "r3",
+    "--debug-mode"
+  ],
+  "cwd": "/workspace/a-android-b1b2-20261216/apk-build-1797351360584091222",
+  "started": 1797351372.17472,
+  "exit": 0,
+  "finished": 1797351372.9139898
+}

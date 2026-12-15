@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "python",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "--env",
+    "CARGO_INCREMENTAL=0",
+    "--env",
+    "CARGO_NET_OFFLINE=true",
+    "--workdir",
+    "/evidence/b1b2-caller-source",
+    "--user",
+    "1000:1000",
+    "a-android-stage-20261202",
+    "bash",
+    "-c",
+    "set -eu\ncargo --version\ncargo test --config 'profile.test.package.life-os.debug=0' --config 'profile.test.package.life-os.strip=\"debuginfo\"' --locked --jobs 2 --manifest-path src-tauri/Cargo.toml --lib --no-run --message-format=json > /evidence/b1b2-caller-build.jsonl\npython3 - <<'INNER'\nimport json,pathlib,subprocess,sys\np=pathlib.Path('/evidence/b1b2-caller-build.jsonl');rows=[json.loads(x) for x in p.read_text().splitlines() if x.startswith('{')]\nbins=[x['executable'] for x in rows if x.get('reason')=='compiler-artifact' and x.get('executable') and x['target']['name']=='life_os_lib'];assert len(bins)==1,bins\nargs=[bins[0],'schema_v5_migration::a_f1_host::tests::application::','--nocapture','--test-threads=1','--skip','p3_browser_native_fixture']\nr=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);pathlib.Path('/evidence/b1b2-caller-tests.log').write_bytes(r.stdout);text=r.stdout.decode(errors='replace');print(text,flush=True)\nresult={'argv':args,'exit':r.returncode,'scope':'affected six application API/receipt/owned-worker callers only; not a full v5/host/governance baseline','expected_hits':6,'actual_hit_check':('test result: ok. 6 passed;' in text)};pathlib.Path('/evidence/b1b2-caller-RESULT.json').write_text(json.dumps(result,indent=2));assert result['actual_hit_check'] and r.returncode==0,result\nINNER\n"
+  ],
+  "started": 1797351283.4579136,
+  "exit": 0,
+  "finished": 1797351354.0262003
+}

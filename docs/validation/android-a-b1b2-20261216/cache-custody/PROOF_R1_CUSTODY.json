@@ -1,0 +1,10 @@
+{
+  "original_path": "/workspace/a-android-b1b2-20261216/artifacts/liblife_os_proof.unstripped.so",
+  "original_sha256": "528adad80adc4c2f709952c36b3ee4e3e5bb685c60c37dfd88200ddf12e9597f",
+  "original_bytes": 116961080,
+  "purpose": "Reversible compaction of this run initial superseded unstripped library; r1 APK preserved",
+  "compressed_path": "/workspace/a-android-b1b2-20261216/cache-custody/proof-r1-unstripped.so.gz",
+  "compressed_sha256": "e624f9b25c0c32a2251dc496688e4817b9246e6d3c0b2707bc5e9643505d2b0d",
+  "compressed_bytes": 30607477,
+  "stream_roundtrip_sha256": "528adad80adc4c2f709952c36b3ee4e3e5bb685c60c37dfd88200ddf12e9597f"
+}

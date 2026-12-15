@@ -1,0 +1,70 @@
+{
+  "directory": "/workspace/a-android-b1b2-20261216/apk-build-1797351360584091222",
+  "files": {
+    "runner-unsigned.apk": {
+      "bytes": 17279,
+      "sha256": "c5115441068e0bf96bbc757be40f3361392ecc66618047bc6490a1c6ddc902ee"
+    },
+    "proof-aligned.apk": {
+      "bytes": 28116836,
+      "sha256": "1747b72b339d00422e50ea6ae232099be78464b320f41561cd888ce120427225"
+    },
+    "runner-aligned.apk": {
+      "bytes": 17279,
+      "sha256": "c5115441068e0bf96bbc757be40f3361392ecc66618047bc6490a1c6ddc902ee"
+    },
+    "runner.jar": {
+      "bytes": 18852,
+      "sha256": "88685f3e8cc89496310031039ae801c7edf7315109bb7c8a35cc4315a3cbea66"
+    },
+    "proof-unsigned.apk": {
+      "bytes": 28095926,
+      "sha256": "d5ca8e8dd00012e503e7e0d099de0926e8207d2525420c17135e757ec80bc94a"
+    },
+    "proof.jar": {
+      "bytes": 5282,
+      "sha256": "9a95ae16666369349c2279a74056096c47b46755a132e74238318b092ddabb8e"
+    },
+    "runner-dex/classes.dex": {
+      "bytes": 34468,
+      "sha256": "7fb667c5dc408db752ef06a7c9a75cfd7079f009584b26818f4f001dec768f54"
+    },
+    "native/libproof_jni.so": {
+      "bytes": 7400,
+      "sha256": "08c79c40822d82650284c4922c7daa9094b9b8c5e6a0fa07ee020b516648524c"
+    },
+    "native/liblife_os_lib.so": {
+      "bytes": 28083712,
+      "sha256": "160751db91c94ad749c11092f018c75b657f3365f6b99662ec554e05d2f92f46"
+    },
+    "proof-dex/classes.dex": {
+      "bytes": 6228,
+      "sha256": "e302cbcbd83e71e5f844d6d6072d823ca48905bcb7f86da6797e790da881cda3"
+    },
+    "runner-classes/com/lifeos/review/v15/a/b1b2/runner/ProductionProbe$1.class": {
+      "bytes": 1770,
+      "sha256": "80b407dbf48db976656e18e35137f4c85f673f32ff1f5888b25e7957178efbdb"
+    },
+    "runner-classes/com/lifeos/review/v15/a/b1b2/runner/ProductionProbe.class": {
+      "bytes": 30494,
+      "sha256": "3bdf47eedbab78406fbbe6a7ed67cd084676420405fbb9c97ef6258a2331ba8a"
+    },
+    "runner-classes/com/lifeos/review/v15/a/b1b2/runner/PlatformProbe.class": {
+      "bytes": 4923,
+      "sha256": "dba189bb282bab49f978655a682f89f172115f47001283bdc56a39dc46c1e808"
+    },
+    "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService.class": {
+      "bytes": 2514,
+      "sha256": "5a1709a41dbcdc7200e7a137f6b2dc1e9a4fe684c67a51a5c7d8b448e5c99abe"
+    },
+    "proof-classes/com/lifeos/review/v15/a/b1b2/NativeBridge.class": {
+      "bytes": 3318,
+      "sha256": "44db53e989fbae39e67eb13aa25da66085e287931d9ceda337db793cf24da54d"
+    },
+    "proof-classes/com/lifeos/review/v15/a/b1b2/ProofActivity.class": {
+      "bytes": 957,
+      "sha256": "781f7c87921584b02148cb39f936d0bf3b271a5985691b663ac36c9fdff43385"
+    }
+  },
+  "reason": "Regenerable successful task-created staging only; signed prototypes and raw logs preserved"
+}

@@ -1,0 +1,19 @@
+{
+  "base": "2e9a9768a6a650b6e718c1df5102a52fed454cea",
+  "host_without_proof_events_or_pure_primitive_identical_modulo_whitespace": true,
+  "transactions_without_proof_events_identical_modulo_whitespace": true,
+  "android_dispatch_inlined_identical_modulo_whitespace": true,
+  "byte_unchanged": {
+    "src-tauri/src/a_f1_api.rs": true,
+    "src-tauri/Cargo.lock": true,
+    "pnpm-lock.yaml": true,
+    "src-tauri/src/a_f1_root_path.rs": true,
+    "src-tauri/src/a_f1_android_alias.rs": true
+  },
+  "frontend_schema_ci_verifier_workflow_diff_empty": true,
+  "new_proof_and_instrumentation_not_original_apk": true,
+  "existing_fixture_helpers_exact": {
+    "corrupt_semantics": true,
+    "product_digest": true
+  }
+}

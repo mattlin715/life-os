@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202",
+  "exit": 0
+}

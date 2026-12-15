@@ -1,0 +1,8 @@
+{
+  "tool": "PowerShell",
+  "version": "7.4.13",
+  "platform": "linux-x64, isolated controller parser/mock preflight only; NOT Windows canonical",
+  "release": "https://github.com/PowerShell/PowerShell/releases/tag/v7.4.13",
+  "archive_sha256": "59e5df675dacbfe45374c32c1bf2480168a33243423c9b19252d0476fd1b748c",
+  "official_hash_file_sha256": "3c95db98e3a2acf08ba794749c9b5fdf0032612804f3ba21436ce6a582026abf"
+}

@@ -1,0 +1,12 @@
+{
+  "label": "strip-proof",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip",
+    "--strip-debug",
+    "/workspace/a-android-b1b2-20261216/apk-build-1797350357035357913/native/liblife_os_lib.so"
+  ],
+  "cwd": "/workspace/a-android-b1b2-20261216/apk-build-1797350357035357913",
+  "started": 1797350364.1324642,
+  "exit": 0,
+  "finished": 1797350364.415712
+}

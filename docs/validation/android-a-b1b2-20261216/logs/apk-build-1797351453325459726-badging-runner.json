@@ -1,0 +1,13 @@
+{
+  "label": "badging-runner",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/aapt2",
+    "dump",
+    "badging",
+    "/workspace/a-android-b1b2-20261216/artifacts/LifeOS-A-B1B2-Instrumentation-r4.apk"
+  ],
+  "cwd": "/workspace/a-android-b1b2-20261216/apk-build-1797351453325459726",
+  "started": 1797351466.236164,
+  "exit": 0,
+  "finished": 1797351466.2747762
+}

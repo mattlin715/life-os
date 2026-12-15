@@ -1,0 +1,19 @@
+{
+  "label": "javac-proof",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/jdk-21.0.13.1/usr/lib/jvm/java-21-openjdk-amd64/bin/javac",
+    "--release",
+    "8",
+    "-classpath",
+    "/workspace/a-android-stage-20261202/tools/android-sdk/platforms/android-36/android.jar",
+    "-d",
+    "/workspace/a-android-b1b2-20261216/apk-build-1797351453325459726/proof-classes",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/ProofActivity.java",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService.java",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/NativeBridge.java"
+  ],
+  "cwd": "/workspace/a-android-b1b2-20261216/apk-build-1797351453325459726",
+  "started": 1797351453.326306,
+  "exit": 0,
+  "finished": 1797351455.3356805
+}

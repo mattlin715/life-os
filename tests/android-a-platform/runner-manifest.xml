@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.lifeos.review.v15.a.b1b2.runner">
+  <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36" />
+  <application android:label="Life OS B1 B2 Instrumentation" android:debuggable="true" android:testOnly="true" android:allowBackup="false" android:usesCleartextTraffic="false" />
+  <instrumentation android:name="com.lifeos.review.v15.a.b1b2.runner.PlatformProbe" android:targetPackage="com.lifeos.review.v15.a.b1b2" android:functionalTest="true" />
+  <instrumentation android:name="com.lifeos.review.v15.a.b1b2.runner.ProductionProbe" android:targetPackage="com.lifeos.review.v15.a" android:functionalTest="true" />
+</manifest>

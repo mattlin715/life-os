@@ -1,0 +1,26 @@
+N: android=http://schemas.android.com/apk/res/android (line=1)
+  E: manifest (line=1)
+    A: http://schemas.android.com/apk/res/android:versionCode(0x0101021b)=4
+    A: http://schemas.android.com/apk/res/android:versionName(0x0101021c)="r4" (Raw: "r4")
+    A: http://schemas.android.com/apk/res/android:compileSdkVersion(0x01010572)=36
+    A: http://schemas.android.com/apk/res/android:compileSdkVersionCodename(0x01010573)="16" (Raw: "16")
+    A: package="com.lifeos.review.v15.a.b1b2.runner" (Raw: "com.lifeos.review.v15.a.b1b2.runner")
+    A: platformBuildVersionCode=36
+    A: platformBuildVersionName=16
+      E: uses-sdk (line=2)
+        A: http://schemas.android.com/apk/res/android:minSdkVersion(0x0101020c)=24
+        A: http://schemas.android.com/apk/res/android:targetSdkVersion(0x01010270)=36
+      E: application (line=3)
+        A: http://schemas.android.com/apk/res/android:label(0x01010001)="Life OS B1 B2 Instrumentation" (Raw: "Life OS B1 B2 Instrumentation")
+        A: http://schemas.android.com/apk/res/android:debuggable(0x0101000f)=true
+        A: http://schemas.android.com/apk/res/android:testOnly(0x01010272)=true
+        A: http://schemas.android.com/apk/res/android:allowBackup(0x01010280)=false
+        A: http://schemas.android.com/apk/res/android:usesCleartextTraffic(0x010104ec)=false
+      E: instrumentation (line=4)
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.lifeos.review.v15.a.b1b2.runner.PlatformProbe" (Raw: "com.lifeos.review.v15.a.b1b2.runner.PlatformProbe")
+        A: http://schemas.android.com/apk/res/android:targetPackage(0x01010021)="com.lifeos.review.v15.a.b1b2" (Raw: "com.lifeos.review.v15.a.b1b2")
+        A: http://schemas.android.com/apk/res/android:functionalTest(0x01010023)=true
+      E: instrumentation (line=5)
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.lifeos.review.v15.a.b1b2.runner.ProductionProbe" (Raw: "com.lifeos.review.v15.a.b1b2.runner.ProductionProbe")
+        A: http://schemas.android.com/apk/res/android:targetPackage(0x01010021)="com.lifeos.review.v15.a" (Raw: "com.lifeos.review.v15.a")
+        A: http://schemas.android.com/apk/res/android:functionalTest(0x01010023)=true

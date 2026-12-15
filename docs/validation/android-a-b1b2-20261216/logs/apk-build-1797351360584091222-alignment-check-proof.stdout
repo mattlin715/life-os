@@ -1,0 +1,10 @@
+Verifying alignment of /workspace/a-android-b1b2-20261216/artifacts/LifeOS-A-PlatformProof-r3-arm64.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     876 resources.arsc (OK)
+     957 classes.dex (OK - compressed)
+   16384 lib/arm64-v8a/libproof_jni.so (OK)
+   32768 lib/arm64-v8a/liblife_os_lib.so (OK)
+28116530 META-INF/ANDROIDD.SF (OK - compressed)
+28116989 META-INF/ANDROIDD.RSA (OK - compressed)
+28118055 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful

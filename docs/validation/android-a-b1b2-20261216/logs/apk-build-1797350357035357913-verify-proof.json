@@ -1,0 +1,14 @@
+{
+  "label": "verify-proof",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/apksigner",
+    "verify",
+    "--verbose",
+    "--print-certs",
+    "/workspace/a-android-b1b2-20261216/artifacts/LifeOS-A-PlatformProof-r1-arm64.apk"
+  ],
+  "cwd": "/workspace/a-android-b1b2-20261216/apk-build-1797350357035357913",
+  "started": 1797350372.2273211,
+  "exit": 0,
+  "finished": 1797350372.9099174
+}

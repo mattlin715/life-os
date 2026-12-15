@@ -1,0 +1,31 @@
+{
+  "base": "2e9a9768a6a650b6e718c1df5102a52fed454cea",
+  "main_apk_sha256": "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+  "source_hash_manifest_sha256": "9cf6b897ba0eba63a5ed655d25fb36c0256715f19d8f82ab51deb04411bfbbac",
+  "native_unstripped_sha256": "bdeb79c5537e54d30f4610ad3438366d42b6357224f299718e83f77a475663d0",
+  "native_build": "native-1797352786698429186",
+  "native_input_source_matches_current": true,
+  "packages": [
+    {
+      "name": "LifeOS-A-PlatformProof-r5-arm64-0202482b0207.apk",
+      "bytes": 28123691,
+      "sha256": "0202482b020745aa045e872fa0647bf2ce48ed11d45f2cc74876fc06aea50875",
+      "md5": "b590b1009a16c1356a4c2a365a1af66d",
+      "signer_cert_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+      "device_status": "not_run",
+      "main_app_update": false
+    },
+    {
+      "name": "LifeOS-A-B1B2-Instrumentation-r7-3f09cf0ca447.apk",
+      "bytes": 24979,
+      "sha256": "3f09cf0ca447c9f36beaa06d20238f5c73a29f1e7756ea9e18e7cb2a6a790e9a",
+      "md5": "36c9f84ad68dcfaee4b5dc4e912b8b48",
+      "signer_cert_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+      "device_status": "not_run",
+      "main_app_update": false
+    }
+  ],
+  "final_runner_recompile_against_final_proof": "RUNNER_R7_PROOF_R5_ABI.json",
+  "native_scope": "test-owned fixture capability; original AppHandle provenance tested separately in original APK instrumentation",
+  "ui_scope": "original 0.3.9 WebView and native IPC; explicitly injected delivery faults only"
+}

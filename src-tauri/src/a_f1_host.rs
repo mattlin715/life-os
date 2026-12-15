@@ -22,6 +22,15 @@ mod tests;
 mod transactions;
 #[path = "a_f1_api.rs"]
 mod api;
+// The same owned blocking-job boundary used by Android dispatch and its caller regression.
+pub(super) async fn owned_job<F, T>(job: F) -> Result<T, String>
+where F: FnOnce() -> T + Send + 'static, T: Send + 'static {
+    tauri::async_runtime::spawn_blocking(job).await
+        .map_err(|_| "a_native_dispatch_unknown".to_string())
+}
+#[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
+#[path = "a_f1_android_proof.rs"]
+mod platform_proof;
 #[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
 #[path = "android_v15_a.rs"]
 pub(crate) mod android;
@@ -405,7 +414,11 @@ impl<'a> HostConnection<'a> {
         }
     }
     async fn close(mut self) -> Result<(), sqlx::Error> {
+        #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
+        platform_proof::close_event("explicit-close-start");
         let result = self.inner.take().unwrap().close().await;
+        #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
+        platform_proof::close_event(if result.is_ok() { "explicit-close-joined" } else { "explicit-close-error" });
         if result.is_err() {
             self.preserve_on_close_failure()
         }
@@ -415,6 +428,8 @@ impl<'a> HostConnection<'a> {
 impl Drop for HostConnection<'_> {
     fn drop(&mut self) {
         if let Some(connection) = self.inner.take() {
+            #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
+            platform_proof::close_event("drop-close-start");
             let closed = std::thread::spawn(move || {
                 let runtime = tokio::runtime::Builder::new_current_thread()
                     .enable_all()
@@ -423,6 +438,8 @@ impl Drop for HostConnection<'_> {
                 runtime.block_on(connection.close()).map_err(|_| ())
             })
             .join();
+            #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
+            platform_proof::close_event(if matches!(closed, Ok(Ok(()))) { "drop-close-joined" } else { "drop-close-error" });
             if !matches!(closed, Ok(Ok(()))) {
                 self.preserve_on_close_failure()
             }

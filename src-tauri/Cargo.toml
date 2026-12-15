@@ -16,6 +16,8 @@ founder-schema-v5 = []
 android-pilot = []
 android-pilot-online = ["android-pilot", "dep:reqwest"]
 android-v15-understanding-a = ["tauri/custom-protocol"]
+# Isolated platform-proof library only; never enabled for an A candidate APK.
+android-a-platform-proof = []
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

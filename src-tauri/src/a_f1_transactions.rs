@@ -400,6 +400,8 @@ impl Owner {
             .await
             .map_err(|_| fail("a_prepare_unknown"))?;
         if fault == Fault::CrashAfterP {
+            #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
+            super::platform_proof::crash_checkpoint("Tx P committed, before controlled SIGABRT");
             std::process::abort()
         }
         if fault == Fault::AfterP {
@@ -437,7 +439,11 @@ impl Owner {
             if updated.rows_affected()!=1{return Err(fail("a_receipt_cas"))}
             verify_all(&mut c,&self.profile.receipt).await?;
             if fault==Fault::BeforeCommit{return Err(fail("a_injected_before_commit"))}
-            if fault==Fault::CrashBeforeCommit {std::process::abort()}
+            if fault==Fault::CrashBeforeCommit {
+                #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
+                super::platform_proof::crash_checkpoint("Tx E verified, before COMMIT and controlled SIGABRT");
+                std::process::abort()
+            }
             effect_manifest(&mut c).await
         }.await;
         let expected = match effect {
@@ -472,6 +478,8 @@ impl Owner {
             };
         }
         if fault == Fault::CrashAfterCommit {
+            #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
+            super::platform_proof::crash_checkpoint("Tx E committed and connection closed, before ACK and controlled SIGABRT");
             std::process::abort()
         }
         if fault == Fault::AfterCommitAck {

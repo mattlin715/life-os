@@ -1,0 +1,74 @@
+[
+  {
+    "name": "LifeOS-A-B1B2-Instrumentation-r1.apk",
+    "bytes": 24979,
+    "sha256": "99dc09fbed7075821db54a58988043b8204735a6ea25707409af727232fb42ea",
+    "device_execution": "not performed"
+  },
+  {
+    "name": "LifeOS-A-B1B2-Instrumentation-r2.apk",
+    "bytes": 24979,
+    "sha256": "73e73c45f7866b69806f654c97d7a56f9f0c7e7e314c90096a37766a5e80bb40",
+    "device_execution": "not performed"
+  },
+  {
+    "name": "LifeOS-A-B1B2-Instrumentation-r3.apk",
+    "bytes": 24979,
+    "sha256": "e7d70ee59558330062a8c621711867d4ba2f54438a6316eaeb558b8d215c0e95",
+    "device_execution": "not performed"
+  },
+  {
+    "name": "LifeOS-A-B1B2-Instrumentation-r4.apk",
+    "bytes": 24979,
+    "sha256": "650d40efa0fb72a62f0f05551c100dfa4e43e1154e5dc84974a229c59c41a1fa",
+    "device_execution": "not performed"
+  },
+  {
+    "name": "LifeOS-A-B1B2-Instrumentation-r5.apk",
+    "bytes": 24979,
+    "sha256": "008ff560b7d4f48531eefb39eaeff2c88d4462df3c427439e1806a1ee72ddef2",
+    "device_execution": "not performed"
+  },
+  {
+    "name": "LifeOS-A-B1B2-Instrumentation-r6.apk",
+    "bytes": 24979,
+    "sha256": "f7f1da84124b9c720be20d4b716d7e0bb8337727eeb78282ce7d447a69b8ffe4",
+    "device_execution": "not performed"
+  },
+  {
+    "name": "LifeOS-A-B1B2-Instrumentation-r7.apk",
+    "bytes": 24979,
+    "sha256": "3f09cf0ca447c9f36beaa06d20238f5c73a29f1e7756ea9e18e7cb2a6a790e9a",
+    "device_execution": "not performed"
+  },
+  {
+    "name": "LifeOS-A-PlatformProof-r1-arm64.apk",
+    "bytes": 28095019,
+    "sha256": "6463c847b8584cd36c5ced6ba0d6280320704b60775bed1039478fbd11f442d9",
+    "device_execution": "not performed"
+  },
+  {
+    "name": "LifeOS-A-PlatformProof-r2-arm64.apk",
+    "bytes": 28103211,
+    "sha256": "93aa84c56a78054d1619bdf265b11965632c961516135c731b3d9eb3457ebcf2",
+    "device_execution": "not performed"
+  },
+  {
+    "name": "LifeOS-A-PlatformProof-r3-arm64.apk",
+    "bytes": 28123691,
+    "sha256": "3bddb40df16efe6df0e9c0ab67dd4c04128b8e2f68655d2bcdfab145cba8dcc0",
+    "device_execution": "not performed"
+  },
+  {
+    "name": "LifeOS-A-PlatformProof-r4-arm64.apk",
+    "bytes": 28123691,
+    "sha256": "96361ae563808b8194cf8a85b85495e20511746e433884b250c68ae887e0c684",
+    "device_execution": "not performed"
+  },
+  {
+    "name": "LifeOS-A-PlatformProof-r5-arm64.apk",
+    "bytes": 28123691,
+    "sha256": "0202482b020745aa045e872fa0647bf2ce48ed11d45f2cc74876fc06aea50875",
+    "device_execution": "not performed"
+  }
+]

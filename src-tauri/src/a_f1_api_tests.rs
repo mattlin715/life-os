@@ -162,7 +162,8 @@ async fn p4_owned_worker_keeps_owner_after_ipc_waiter_abort_until_job_finishes()
     let (ready_tx,ready_rx)=tokio::sync::oneshot::channel();
     let (release_tx,release_rx)=std::sync::mpsc::channel();
     let (done_tx,done_rx)=tokio::sync::oneshot::channel();
-    let task=tauri::async_runtime::spawn_blocking(move || {
+    let task=tauri::async_runtime::spawn(async move {
+      owned_job(move || {
         let saved=tauri::async_runtime::block_on(async move {
             let saved=save(&api,json!({"kind":"moment_create","content":"one effect after lost IPC waiter"})).await;
             ready_tx.send(saved.clone()).unwrap();
@@ -171,6 +172,7 @@ async fn p4_owned_worker_keeps_owner_after_ipc_waiter_abort_until_job_finishes()
             saved
         });
         done_tx.send(saved).unwrap();
+      }).await.unwrap();
     });
     let saved=tokio::time::timeout(std::time::Duration::from_secs(10),ready_rx).await.unwrap().unwrap();
     task.abort(); drop(task); // abort/drop this test's waiter, not another process

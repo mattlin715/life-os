@@ -1,0 +1,17 @@
+{
+  "label": "d8-proof",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/d8",
+    "--lib",
+    "/workspace/a-android-stage-20261202/tools/android-sdk/platforms/android-36/android.jar",
+    "--min-api",
+    "24",
+    "--output",
+    "/workspace/a-android-b1b2-20261216/apk-build-1797351360584091222/proof-dex",
+    "/workspace/a-android-b1b2-20261216/apk-build-1797351360584091222/proof.jar"
+  ],
+  "cwd": "/workspace/a-android-b1b2-20261216/apk-build-1797351360584091222",
+  "started": 1797351368.7153897,
+  "exit": 0,
+  "finished": 1797351372.1700547
+}

@@ -1,0 +1,164 @@
+diff --git a/src-tauri/Cargo.toml b/src-tauri/Cargo.toml
+index fba20e3..f410cd6 100644
+--- a/src-tauri/Cargo.toml
++++ b/src-tauri/Cargo.toml
+@@ -16,6 +16,8 @@ founder-schema-v5 = []
+ android-pilot = []
+ android-pilot-online = ["android-pilot", "dep:reqwest"]
+ android-v15-understanding-a = ["tauri/custom-protocol"]
++# Isolated platform-proof library only; never enabled for an A candidate APK.
++android-a-platform-proof = []
+ 
+ [build-dependencies]
+ tauri-build = { version = "2", features = [] }
+diff --git a/src-tauri/src/a_f1_api_tests.rs b/src-tauri/src/a_f1_api_tests.rs
+index 58f08c5..ba49b8a 100644
+--- a/src-tauri/src/a_f1_api_tests.rs
++++ b/src-tauri/src/a_f1_api_tests.rs
+@@ -162,7 +162,8 @@ async fn p4_owned_worker_keeps_owner_after_ipc_waiter_abort_until_job_finishes()
+     let (ready_tx,ready_rx)=tokio::sync::oneshot::channel();
+     let (release_tx,release_rx)=std::sync::mpsc::channel();
+     let (done_tx,done_rx)=tokio::sync::oneshot::channel();
+-    let task=tauri::async_runtime::spawn_blocking(move || {
++    let task=tauri::async_runtime::spawn(async move {
++      owned_job(move || {
+         let saved=tauri::async_runtime::block_on(async move {
+             let saved=save(&api,json!({"kind":"moment_create","content":"one effect after lost IPC waiter"})).await;
+             ready_tx.send(saved.clone()).unwrap();
+@@ -171,6 +172,7 @@ async fn p4_owned_worker_keeps_owner_after_ipc_waiter_abort_until_job_finishes()
+             saved
+         });
+         done_tx.send(saved).unwrap();
++      }).await.unwrap();
+     });
+     let saved=tokio::time::timeout(std::time::Duration::from_secs(10),ready_rx).await.unwrap().unwrap();
+     task.abort(); drop(task); // abort/drop this test's waiter, not another process
+diff --git a/src-tauri/src/a_f1_host.rs b/src-tauri/src/a_f1_host.rs
+index b324f5c..b6d299a 100644
+--- a/src-tauri/src/a_f1_host.rs
++++ b/src-tauri/src/a_f1_host.rs
+@@ -22,6 +22,15 @@ mod tests;
+ mod transactions;
+ #[path = "a_f1_api.rs"]
+ mod api;
++// The same owned blocking-job boundary used by Android dispatch and its caller regression.
++pub(super) async fn owned_job<F, T>(job: F) -> Result<T, String>
++where F: FnOnce() -> T + Send + 'static, T: Send + 'static {
++    tauri::async_runtime::spawn_blocking(job).await
++        .map_err(|_| "a_native_dispatch_unknown".to_string())
++}
++#[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
++#[path = "a_f1_android_proof.rs"]
++mod platform_proof;
+ #[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
+ #[path = "android_v15_a.rs"]
+ pub(crate) mod android;
+@@ -405,7 +414,11 @@ impl<'a> HostConnection<'a> {
+         }
+     }
+     async fn close(mut self) -> Result<(), sqlx::Error> {
++        #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
++        platform_proof::close_event("explicit-close-start");
+         let result = self.inner.take().unwrap().close().await;
++        #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
++        platform_proof::close_event(if result.is_ok() { "explicit-close-joined" } else { "explicit-close-error" });
+         if result.is_err() {
+             self.preserve_on_close_failure()
+         }
+@@ -415,6 +428,8 @@ impl<'a> HostConnection<'a> {
+ impl Drop for HostConnection<'_> {
+     fn drop(&mut self) {
+         if let Some(connection) = self.inner.take() {
++            #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
++            platform_proof::close_event("drop-close-start");
+             let closed = std::thread::spawn(move || {
+                 let runtime = tokio::runtime::Builder::new_current_thread()
+                     .enable_all()
+@@ -423,6 +438,8 @@ impl Drop for HostConnection<'_> {
+                 runtime.block_on(connection.close()).map_err(|_| ())
+             })
+             .join();
++            #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
++            platform_proof::close_event(if matches!(closed, Ok(Ok(()))) { "drop-close-joined" } else { "drop-close-error" });
+             if !matches!(closed, Ok(Ok(()))) {
+                 self.preserve_on_close_failure()
+             }
+diff --git a/src-tauri/src/a_f1_transactions.rs b/src-tauri/src/a_f1_transactions.rs
+index dbdc725..a049745 100644
+--- a/src-tauri/src/a_f1_transactions.rs
++++ b/src-tauri/src/a_f1_transactions.rs
+@@ -400,6 +400,8 @@ impl Owner {
+             .await
+             .map_err(|_| fail("a_prepare_unknown"))?;
+         if fault == Fault::CrashAfterP {
++            #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
++            super::platform_proof::crash_checkpoint("Tx P committed, before controlled SIGABRT");
+             std::process::abort()
+         }
+         if fault == Fault::AfterP {
+@@ -437,7 +439,11 @@ impl Owner {
+             if updated.rows_affected()!=1{return Err(fail("a_receipt_cas"))}
+             verify_all(&mut c,&self.profile.receipt).await?;
+             if fault==Fault::BeforeCommit{return Err(fail("a_injected_before_commit"))}
+-            if fault==Fault::CrashBeforeCommit {std::process::abort()}
++            if fault==Fault::CrashBeforeCommit {
++                #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
++                super::platform_proof::crash_checkpoint("Tx E verified, before COMMIT and controlled SIGABRT");
++                std::process::abort()
++            }
+             effect_manifest(&mut c).await
+         }.await;
+         let expected = match effect {
+@@ -472,6 +478,8 @@ impl Owner {
+             };
+         }
+         if fault == Fault::CrashAfterCommit {
++            #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
++            super::platform_proof::crash_checkpoint("Tx E committed and connection closed, before ACK and controlled SIGABRT");
+             std::process::abort()
+         }
+         if fault == Fault::AfterCommitAck {
+diff --git a/src-tauri/src/android_v15_a.rs b/src-tauri/src/android_v15_a.rs
+index 98efa07..05f0a30 100644
+--- a/src-tauri/src/android_v15_a.rs
++++ b/src-tauri/src/android_v15_a.rs
+@@ -25,6 +25,7 @@ enum Call {
+     Begin(Input), Abandon(String), Submit(String,Input),
+     Status(String), Operations, Resolve(String), Acknowledge(String,bool),
+ }
++pub(super) use super::owned_job;
+ async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -> Result<Value,String> {
+     if window.label() != "main" || window.app_handle().config().identifier != APP {
+         return Err("a_application_identity_preserved".into());
+@@ -33,7 +34,7 @@ async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -
+     // SQLx's existing generic verification futures do not promise Send. Running
+     // them locally on this owned worker preserves all verifiers/connections;
+     // no unsafe Send, new executor, UI-thread block_on or mutex-only lock.
+-    tauri::async_runtime::spawn_blocking(move || tauri::async_runtime::block_on(async move {
++    owned_job(move || tauri::async_runtime::block_on(async move {
+         let api=host(&app,&state).await?;
+         let result=match call {
+             Call::Storage=>api.ready().await,
+@@ -51,7 +52,7 @@ async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -
+             Call::Acknowledge(op,confirmed)=>api.acknowledge(&op,confirmed).await,
+         };
+         result.map_err(public_error)
+-    })).await.map_err(|_|"a_native_dispatch_unknown".to_string())?
++    })).await?
+ }
+ #[tauri::command]
+ pub(crate) async fn v15_a_storage_status(window: WebviewWindow, state: State<'_,Arc<AndroidState>>) -> Result<Value,String> {
+diff --git a/src-tauri/src/lib.rs b/src-tauri/src/lib.rs
+index 11c5236..2c58493 100644
+--- a/src-tauri/src/lib.rs
++++ b/src-tauri/src/lib.rs
+@@ -27,6 +27,9 @@ mod schema_v5_founder_activation;
+ mod schema_v5_fresh_base;
+ #[allow(dead_code)]
+ mod schema_v5_migration;
++
++#[cfg(all(feature = "android-a-platform-proof", not(all(target_os = "android", feature = "android-v15-understanding-a"))))]
++compile_error!("The platform-proof facade requires the isolated Android A target.");
+ #[cfg(all(test, not(target_os = "android"), feature = "founder-schema-v5"))]
+ #[path = "../tests/diagnostics/reflection_generation_capture.rs"]
+ mod reflection_generation_capture;

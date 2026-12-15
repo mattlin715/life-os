@@ -1,0 +1,16 @@
+{
+  "label": "alignment-check-runner",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/zipalign",
+    "-c",
+    "-P",
+    "16",
+    "-v",
+    "4",
+    "/workspace/a-android-b1b2-20261216/artifacts/LifeOS-A-B1B2-Instrumentation-r2.apk"
+  ],
+  "cwd": "/workspace/a-android-b1b2-20261216/apk-build-1797350758259141608",
+  "started": 1797350777.7631624,
+  "exit": 0,
+  "finished": 1797350777.7677662
+}
