@@ -1,0 +1,18 @@
+{
+  "label": "javac-runner",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/jdk-21.0.13.1/usr/lib/jvm/java-21-openjdk-amd64/bin/javac",
+    "--release",
+    "8",
+    "-classpath",
+    "/workspace/a-android-stage-20261202/tools/android-sdk/platforms/android-36/android.jar:/workspace/a-android-b1b2-postmortem-20261216/proof-package/apk-build-1797438638230976248/proof-classes",
+    "-d",
+    "/workspace/a-android-b1b2-postmortem-20261216/proof-package/apk-build-1797438638230976248/runner-classes",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/runner/PlatformProbe.java",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/runner/ProductionProbe.java"
+  ],
+  "cwd": "/workspace/a-android-b1b2-postmortem-20261216/proof-package/apk-build-1797438638230976248",
+  "started": 1797438640.2298253,
+  "exit": 0,
+  "finished": 1797438641.867513
+}

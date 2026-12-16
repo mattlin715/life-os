@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+    "schema_v5_migration::a_f1_host::tests::platform_remaining_selection_preserves_exact_unfinished_cases",
+    "--nocapture",
+    "--test-threads=1",
+    "--exact"
+  ],
+  "exit": 0,
+  "scope": "one fixed-selection regression; not a full baseline",
+  "expected_hits": 1,
+  "actual_hit_check": true
+}

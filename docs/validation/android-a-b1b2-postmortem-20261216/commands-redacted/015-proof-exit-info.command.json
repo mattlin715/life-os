@@ -1,0 +1,13 @@
+{
+    "executable":  "D:\\Lin\\Project\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "ZENFONE10_REDACTED",
+                 "shell",
+                 "dumpsys",
+                 "activity",
+                 "exit-info",
+                 "com.lifeos.review.v15.a.b1b2"
+             ],
+    "requested_utc":  "2026-12-16T16:05:02.9989552+00:00"
+}

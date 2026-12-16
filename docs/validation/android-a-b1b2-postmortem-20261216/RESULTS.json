@@ -1,0 +1,63 @@
+{
+  "postmortem_zip_sha256": "d6c649fe8926f0166243c27b657d457e1e8a65a442263e060cbe3a89a5c8666b",
+  "manifest_hits": 90,
+  "original_device_native": {
+    "pass_or_refusal": 11,
+    "fail": 1,
+    "not_run": 3
+  },
+  "original_ui": "process crashed; no complete ledger/final snapshot; not replaced",
+  "new_packaging_regression": {
+    "hits": 3,
+    "green_exit": 0,
+    "red_02_exit": 1,
+    "red_02_failure": "A history-aware Activity was not copied"
+  },
+  "new_remaining_selector_host": {
+    "hits": 1,
+    "exit": 0
+  },
+  "native_normal_cargo": {
+    "exit_inferred_from_success_branch": 0,
+    "driver_exit": 1,
+    "driver_failure": "Missing evidence directory after successful Cargo output preservation"
+  },
+  "normal_gradle": {
+    "first_exit": 1,
+    "reason": "Missing copied init script in new external work location",
+    "corrected_exit": 0
+  },
+  "normal_apk_inspection": {
+    "commands": 4,
+    "exits": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "proof_native": {
+    "original_exit": 101,
+    "error": "linker Bus error; low disk observed, exact cause not proven",
+    "bounded_retry_exit": 0,
+    "change": "Only retire verified successful packaging intermediates; same source/features/lockfile"
+  },
+  "proof_apk_packaging_exit": 0,
+  "controller_mock": {
+    "cases": 13,
+    "passed": 13,
+    "exit": 0,
+    "actual_adb_calls": 0,
+    "early_failures_retained": [
+      "resume-tests",
+      "resume-tests-02",
+      "resume-tests-03"
+    ]
+  },
+  "new_apks_device_execution": "not_run",
+  "windows_canonical": "not_run",
+  "pixel7": "not_run",
+  "old_unknown_journal_recovery": "unchanged not_run",
+  "missing_historical_pre_stop_snapshot": "unchanged missing",
+  "workflow_mutations": 0
+}

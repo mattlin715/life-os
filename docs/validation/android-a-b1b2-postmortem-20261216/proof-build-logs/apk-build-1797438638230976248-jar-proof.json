@@ -1,0 +1,15 @@
+{
+  "label": "jar-proof",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/jdk-21.0.13.1/usr/lib/jvm/java-21-openjdk-amd64/bin/jar",
+    "cf",
+    "/workspace/a-android-b1b2-postmortem-20261216/proof-package/apk-build-1797438638230976248/proof.jar",
+    "-C",
+    "/workspace/a-android-b1b2-postmortem-20261216/proof-package/apk-build-1797438638230976248/proof-classes",
+    "."
+  ],
+  "cwd": "/workspace/a-android-b1b2-postmortem-20261216/proof-package/apk-build-1797438638230976248",
+  "started": 1797438643.120405,
+  "exit": 0,
+  "finished": 1797438643.258035
+}

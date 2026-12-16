@@ -1,0 +1,15 @@
+{
+  "src-tauri/android-a/MainActivity.kt": "5180b114dcf0963a33a5770f47153f8057d4a9440a686cd2afc7f0e1478d20fc",
+  "scripts/prepare-android-a-gradle.py": "2f9f902ef9afe7b1d79ee7655fe968a0cf12fbba90743527cb9f7d3cbd698005",
+  "src-tauri/tauri.android-a.conf.json": "4d5120a00e301c3b4079b2a11b79fcadaf7aca433379bf65963673071e25f4bb",
+  "src-tauri/src/a_f1_android_fixture_worker.rs": "5e5811b7d4792b2a604618069efed845d30cf458b6882b4ff2fe627e5cd20823",
+  "src-tauri/src/a_f1_android_proof.rs": "fcc5ecae317386fb97f90cef6fb3842de0b318c0b0907ba2fe769f4b42dd769b",
+  "src-tauri/src/a_f1_host_tests.rs": "61207b06138d4078ee5ebcf3326017831560f99c9ecc547b5d7ab9497255c07c",
+  "tests/android-a/test_packaging.py": "573a1ef44e46d14179bdafad914477f48b38055614ffc96425fdcbd281102f33",
+  "tests/android-a-platform/build_native.py": "2c804d239b3ba3999d127f25ab7a1a2f10a7a6d50bd5218e70cfb41831716a88",
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/runner/ProductionProbe.java": "9e5b4e6caf136a2c4d17fd29d13e553c2c06c6d2ff04c1f20b9711fcefb0cb60",
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/runner/PlatformProbe.java": "87318bfa55daf7d1006d35db11a09c292e17bb116146eba9e309b3a98c85f7c2",
+  "tests/android-a-platform/windows/Resume-B1B2.ps1": "e31b14b24be2ea6097467bdebed4deea451a1fe5d6a34beb2c8a6f323aa8ce92",
+  "tests/android-a-platform/test_resume.py": "c8ab00a0800b0847e50126e8a69f878ca70106b0852c6bcbc4cdcd1755226a1b",
+  "tests/android-a-platform/README.md": "3d1dd011e3fee75ddd119e664302d6b6a7981f08fd9513b82c61a053ccea5307"
+}

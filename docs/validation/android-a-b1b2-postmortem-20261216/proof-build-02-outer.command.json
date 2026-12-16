@@ -1,0 +1,7 @@
+{
+  "argv": [
+    "python3",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/build_native.py"
+  ],
+  "reason": "bounded retry after preserving linker signal failure and releasing only verified successful Gradle packaging intermediates; no source/features/lockfile change"
+}

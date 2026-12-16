@@ -1,0 +1,5 @@
+[devices] exit=0
+Wrong authorized serial
+Evidence ZIP: /workspace/a-android-b1b2-postmortem-20261216/resume-tests-03/wrong_serial/life-os-b1b2-tail-20261216T163915-d680c2da.zip
+SHA-256: 7d7d0228b52c9482534494927d0363c2b294751c29c616c70cce7b9c2f3f1138
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

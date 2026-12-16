@@ -256,7 +256,9 @@ fn run(base:&Path,request:&Value)->Value {
     if request["role"]=="worker" {return runtime.block_on(worker(request))}
     assert_eq!(request["role"],"suite");
     let mut results=Vec::new();
-    for name in ["R01","R02","R03","R04","R05_OS","R05_SQLITE","R06_FK","R06_PROJECTION","R06_RECEIPT","R06_GRAPH","R07_MIXED","R07_RACE","B1_OWNER","B1_RECEIPT","B1_PENDING"] {
+    let scope=request["scope"].as_str().unwrap_or("all");
+    let names=platform_fixture_worker::case_names(scope).expect("unknown fixed proof selection");
+    for &name in names {
         let result=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||runtime.block_on(case(name))));
         let value=match result {Ok(v)=>v,Err(e)=>json!({"status":"FAIL","panic":e.downcast_ref::<String>().cloned().or_else(||e.downcast_ref::<&str>().map(|s|s.to_string())).unwrap_or_else(||"native assertion".into())})};
         exclusive_json(&base.join(format!("{name}.result.json")),&value);results.push(json!({"case":name,"result":value}));

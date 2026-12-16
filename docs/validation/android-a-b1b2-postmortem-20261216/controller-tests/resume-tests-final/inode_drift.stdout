@@ -1,0 +1,23 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[before-com.lifeos.review.v15.a-path] exit=0
+[before-com.lifeos.review.v15.a-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-hash] exit=0
+[main-uid] exit=0
+[proof-uid] exit=0
+[main-root] exit=0
+[main-base-names] exit=0
+[pre-stop-observation-names] exit=0
+[pre-stop-observation-hashes-before] exit=0
+[pre-stop-observation-identities-before] exit=0
+Protected native identity changed
+Evidence ZIP: /workspace/a-android-b1b2-postmortem-20261216/resume-tests-final/inode_drift/life-os-b1b2-tail-20261216T164027-9af849ea.zip
+SHA-256: afd1f1b2c31bbfde31bd7b419e627b0360ceb5f778dc5541cf0aa424e9f986af
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

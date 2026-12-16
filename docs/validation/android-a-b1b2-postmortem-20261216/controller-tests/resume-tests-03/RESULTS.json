@@ -1,0 +1,135 @@
+{
+  "scope": "Linux pinned PowerShell inert controller paths; not Windows canonical/Android PASS",
+  "cases": [
+    {
+      "case": "quiescent",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 1,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Unapproved local APK path.",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "live",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 1,
+      "mock_package_stops": 1,
+      "mock_instrumentations": 0,
+      "error": "Unapproved local APK path.",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "no_draft",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "unauthorized",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Need exactly one authorized device; no adb server reset",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "wrong_serial",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Wrong authorized serial",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "source_drift",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Installed source differs; no update/re-entry",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "sidecar",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Unexpected A sidecar or missing material. Preserve and stop.",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "db_drift",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Existing accepted data drifted. No instrumentation or data modification authorized against unknown contents.",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "inode_drift",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Protected native identity changed",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "birth_drift",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Main process changed; no stop",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "install_failure",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 1,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "update-com.lifeos.review.v15.a failed/unknown. Preserve evidence; do not rerun instrumentation.",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "zero_hit",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 1,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Unapproved local APK path.",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "ui_failure",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 1,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Unapproved local APK path.",
+      "actual_device_commands": 0
+    }
+  ]
+}

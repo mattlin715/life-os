@@ -1,0 +1,6 @@
+{
+  "actual_javap_exit": 0,
+  "constructor_sets_handleBackNavigation_true": true,
+  "getter_reads_same_boolean_field": true,
+  "initial_analysis_correction": "Initial expectation of constant in getter was wrong for Kotlin backed val; disassembly shows constructor true and getter field read. No recompilation or bytecode modification."
+}

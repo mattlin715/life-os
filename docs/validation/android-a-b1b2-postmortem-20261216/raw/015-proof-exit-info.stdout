@@ -1,0 +1,52 @@
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-12-17 00:57:24.321
+  package: com.lifeos.review.v15.a.b1b2
+    Historical Process Exit for uid=10332
+        ApplicationExitInfo #0:
+          timestamp=2026-12-17 00:29:34.019 pid=30814 realUid=10332 packageUid=10332 definingUid=10332 user=0
+          process=com.lifeos.review.v15.a.b1b2:worker11 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=0.00 rss=0.00 description=stop com.lifeos.review.v15.a.b1b2 due to finished inst state=empty trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-12-17 00:29:34.012 pid=29815 realUid=10332 packageUid=10332 definingUid=10332 user=0
+          process=com.lifeos.review.v15.a.b1b2 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.lifeos.review.v15.a.b1b2 due to finished inst state=empty trace=null
+        ApplicationExitInfo #2:
+          timestamp=2026-12-17 00:29:02.003 pid=30778 realUid=10332 packageUid=10332 definingUid=10332 user=0
+          process=com.lifeos.review.v15.a.b1b2:worker10 reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
+          importance=300 pss=0.00 rss=0.00 description=crash state=empty trace=null
+        ApplicationExitInfo #3:
+          timestamp=2026-12-17 00:29:00.927 pid=30727 realUid=10332 packageUid=10332 definingUid=10332 user=0
+          process=com.lifeos.review.v15.a.b1b2:worker9 reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
+          importance=300 pss=0.00 rss=0.00 description=crash state=empty trace=null
+        ApplicationExitInfo #4:
+          timestamp=2026-12-17 00:29:00.137 pid=30669 realUid=10332 packageUid=10332 definingUid=10332 user=0
+          process=com.lifeos.review.v15.a.b1b2:worker8 reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
+          importance=300 pss=0.00 rss=0.00 description=crash state=empty trace=null
+        ApplicationExitInfo #5:
+          timestamp=2026-12-17 00:28:59.221 pid=30628 realUid=10332 packageUid=10332 definingUid=10332 user=0
+          process=com.lifeos.review.v15.a.b1b2:worker7 reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
+          importance=300 pss=0.00 rss=0.00 description=crash state=empty trace=null
+        ApplicationExitInfo #6:
+          timestamp=2026-12-17 00:28:58.680 pid=30600 realUid=10332 packageUid=10332 definingUid=10332 user=0
+          process=com.lifeos.review.v15.a.b1b2:worker6 reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=300 pss=0.00 rss=0.00 description=null state=empty trace=null
+        ApplicationExitInfo #7:
+          timestamp=2026-12-17 00:28:58.242 pid=30579 realUid=10332 packageUid=10332 definingUid=10332 user=0
+          process=com.lifeos.review.v15.a.b1b2:worker5 reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=300 pss=0.00 rss=0.00 description=null state=empty trace=null
+        ApplicationExitInfo #8:
+          timestamp=2026-12-17 00:28:56.405 pid=30524 realUid=10332 packageUid=10332 definingUid=10332 user=0
+          process=com.lifeos.review.v15.a.b1b2:worker4 reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
+          importance=300 pss=0.00 rss=0.00 description=crash state=empty trace=null
+        ApplicationExitInfo #9:
+          timestamp=2026-12-17 00:28:55.615 pid=30477 realUid=10332 packageUid=10332 definingUid=10332 user=0
+          process=com.lifeos.review.v15.a.b1b2:worker3 reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
+          importance=300 pss=0.00 rss=0.00 description=crash state=empty trace=null
+        ApplicationExitInfo #10:
+          timestamp=2026-12-17 00:28:55.058 pid=30366 realUid=10332 packageUid=10332 definingUid=10332 user=0
+          process=com.lifeos.review.v15.a.b1b2:worker2 reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
+          importance=300 pss=0.00 rss=0.00 description=crash state=empty trace=null
+        ApplicationExitInfo #11:
+          timestamp=2026-12-17 00:28:53.958 pid=30123 realUid=10332 packageUid=10332 definingUid=10332 user=0
+          process=com.lifeos.review.v15.a.b1b2:worker1 reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
+          importance=300 pss=0.00 rss=0.00 description=crash state=empty trace=null

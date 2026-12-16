@@ -1,10 +1,36 @@
 # Android A B1+B2 isolated platform proof
 
-This is an authorized test harness. Device execution is pending. It does not register workflow artifacts or replace the product verifier/writer.
+This is an authorized test harness. Initial device results and failures are preserved separately; remaining cases and the updated candidate are pending device execution. It does not register workflow artifacts or replace the product verifier/writer.
+
+## Bounded continuation after the first device batch
+
+`windows/Resume-B1B2.ps1` is a separate, hash-pinned continuation. It requires
+the exact installed original 0.3.9 / Proof r5 / runner r7, their known UIDs,
+the accepted baseline bytes and native identities, and explicit confirmation
+that no unfinished RAM draft needs protection. Drift or unknown material stops
+before updates. It may stop only the rechecked main package, then captures a
+quiescent baseline and installs same-signer higher-version 0.3.10 / r8 / r8
+updates with `-r`, never clear/uninstall/downgrade. The accepted original 0.3.9
+APK stays preserved; the new candidate is not claimed to be that old APK.
+
+The A-only generated Activity now enables Wry's existing history-aware Back
+callback, connecting Android Back to the UI's existing pushState/popstate.
+At history root the existing Wry/Android fallback remains. Original short
+FORTIFY output is preserved; the complete mutex failure stack was not acquired,
+so this source correction alone is not a proven diagnosis of that entire crash.
+Instrumentation now fsyncs lifecycle/action checkpoints incrementally.
+
+Only `R07_RACE`, `B1_OWNER`, `B1_RECEIPT`, `B1_PENDING` run in new native fixtures.
+The prior 11 cases are not rerun or counted again. Both Java and Rust enforce
+the fixed selection; missing/zero or reordered cases cannot yield native PASS.
+The new candidate's original-handler UI journey runs separately only if the
+protected baseline still matches and no test worker is left running. A failed
+or partial UI run is never replayed. Return the evidence ZIP even on STOP.
+Collection exit0 and instrumentation adb exit0 are not Android acceptance.
 
 ## Boundaries
 
-- Original `com.lifeos.review.v15.a` **0.3.9 vc10** stays byte-identical. The controller never installs, clears, or uninstalls it.
+- The initial `Run-B1B2.ps1` keeps original `com.lifeos.review.v15.a` **0.3.9 vc10** byte-identical and never installs, clears, or uninstalls it. Only the separately authorized continuation above updates the main App.
 - `com.lifeos.review.v15.a.b1b2`: testOnly ARM64 fixture app, no permissions/network/backup/shared UID. Non-exported Activity and 12 fixed non-exported service processes. Distinct process slots prevent repeated deliberate native crashes from sharing a single Android process crash history. No arbitrary worker name or external receiver.
 - `com.lifeos.review.v15.a.b1b2.runner`: testOnly platform instrumentation; signed with the existing review signer. Targets either the proof app or original app explicitly. No AndroidX dependency.
 - Native fixture capability uses test-owned roots under the proof app. The test-only Java bridge verifies the exact OS-owned `/data/user/0 -> /data/data` spelling and equal app directory identity when present, then uses the same physical directory; private-subtree symlinks remain rejected. It never generic-canonicalizes paths or modifies the original product alias resolver. It is **not evidence that the original AppHandle provenance was exercised**. The separate original-APK WebView run exercises the real fixed commands and native application admission.

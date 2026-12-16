@@ -1,0 +1,13 @@
+quiescent False 1
+live False 1
+no_draft True 1
+unauthorized True 1
+wrong_serial False 1
+source_drift False 1
+sidecar False 1
+db_drift False 1
+inode_drift False 1
+birth_drift False 1
+install_failure False 1
+zero_hit False 1
+ui_failure False 1

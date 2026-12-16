@@ -1,0 +1,25 @@
+{
+  "path": "tests/android-a-platform/windows/Resume-B1B2.ps1",
+  "sha256": "e31b14b24be2ea6097467bdebed4deea451a1fe5d6a34beb2c8a6f323aa8ce92",
+  "device_execution": "not_run",
+  "old_installed_required": [
+    "main 0.3.9 vc10",
+    "proof r5",
+    "runner r7"
+  ],
+  "new_installed_expected": [
+    "main 0.3.10 vc11",
+    "proof r8",
+    "runner r8"
+  ],
+  "new_fixture_native_cases": [
+    "R07_RACE",
+    "B1_OWNER",
+    "B1_RECEIPT",
+    "B1_PENDING"
+  ],
+  "rerun_completed_11": false,
+  "requires_no_unfinished_ram_draft": true,
+  "main_clear_uninstall": false,
+  "main_update_preserves_data": true
+}

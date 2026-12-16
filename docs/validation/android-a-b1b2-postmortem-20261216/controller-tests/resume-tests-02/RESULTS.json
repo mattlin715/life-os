@@ -1,0 +1,135 @@
+{
+  "scope": "Linux pinned PowerShell inert controller paths; not Windows canonical/Android PASS",
+  "cases": [
+    {
+      "case": "quiescent",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Need exactly one authorized device; no adb server reset",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "live",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Need exactly one authorized device; no adb server reset",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "no_draft",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "unauthorized",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Need exactly one authorized device; no adb server reset",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "wrong_serial",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Need exactly one authorized device; no adb server reset",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "source_drift",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Need exactly one authorized device; no adb server reset",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "sidecar",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Need exactly one authorized device; no adb server reset",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "db_drift",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Need exactly one authorized device; no adb server reset",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "inode_drift",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Need exactly one authorized device; no adb server reset",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "birth_drift",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Need exactly one authorized device; no adb server reset",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "install_failure",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Need exactly one authorized device; no adb server reset",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "zero_hit",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Need exactly one authorized device; no adb server reset",
+      "actual_device_commands": 0
+    },
+    {
+      "case": "ui_failure",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Need exactly one authorized device; no adb server reset",
+      "actual_device_commands": 0
+    }
+  ]
+}

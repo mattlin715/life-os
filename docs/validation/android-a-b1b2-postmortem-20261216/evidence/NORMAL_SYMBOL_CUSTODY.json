@@ -1,0 +1,8 @@
+{
+  "original_unstripped": "/workspace/a-android-b1b2-postmortem-20261216/native-symbols/liblife_os_lib.so",
+  "bytes": 140271208,
+  "sha256": "8cae525ada3030cc5a50f6e05e8d9219ded086fbba4a728f9b440790844248b4",
+  "preserved_gzip": "/workspace/a-android-b1b2-postmortem-20261216/native-symbols/liblife_os_lib.so.gz",
+  "gzip_sha256": "1d847144b1eab9cc680cd35ee6fb8e958500411910290ff5f18590eba2ef9656",
+  "roundtrip_sha256_verified": true
+}

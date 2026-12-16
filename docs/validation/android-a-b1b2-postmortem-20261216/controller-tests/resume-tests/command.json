@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/test_resume.py",
+    "/workspace/a-android-b1b2-20261216/tools/powershell-7.4.13/pwsh",
+    "/workspace/a-android-b1b2-postmortem-20261216/artifacts",
+    "/workspace/a-android-b1b2-postmortem-20261216/resume-tests"
+  ],
+  "scope": "inert mocks only"
+}

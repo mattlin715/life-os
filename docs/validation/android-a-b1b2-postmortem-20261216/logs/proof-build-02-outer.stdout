@@ -1,0 +1,221 @@
+LOG /workspace/a-android-b1b2-postmortem-20261216/proof-package/logs/native-1797438571916995377.stdout
+EXIT 0
+oid_m2b.rs:23:19
+   |
+23 | pub(crate) struct MutationAcknowledgement {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `identifier` is never used
+  --> src/android_m2b.rs:29:4
+   |
+29 | fn identifier(value: &str) -> Result<(), String> {
+   |    ^^^^^^^^^^
+
+warning: function `body` is never used
+  --> src/android_m2b.rs:37:4
+   |
+37 | fn body(value: &str) -> Result<(), String> {
+   |    ^^^^
+
+warning: function `request_identity` is never used
+  --> src/android_m2b.rs:44:4
+   |
+44 | fn request_identity(request: &LifecycleRequest) -> Result<String, String> {
+   |    ^^^^^^^^^^^^^^^^
+
+warning: function `validate` is never used
+  --> src/android_m2b.rs:54:4
+   |
+54 | fn validate(request: &LifecycleRequest) -> Result<(), String> {
+   |    ^^^^^^^^
+
+warning: function `sanitized_failure` is never used
+  --> src/android_m2b.rs:72:4
+   |
+72 | fn sanitized_failure(code: &str) -> String {
+   |    ^^^^^^^^^^^^^^^^^
+
+warning: function `hold` is never used
+  --> src/android_m2b.rs:83:4
+   |
+83 | fn hold(path: &Path, phase: Option<&str>, target: &str) -> Result<(), String> {
+   |    ^^^^
+
+warning: function `mutate_at` is never used
+  --> src/android_m2b.rs:92:4
+   |
+92 | fn mutate_at(path: &Path, request: &LifecycleRequest, debug_phase: Option<&str>)
+   |    ^^^^^^^^^
+
+warning: function `m2b_storage_status` is never used
+   --> src/android_m2b.rs:139:15
+    |
+139 | pub(crate) fn m2b_storage_status(app: AppHandle) -> Result<serde_json::Value, String> {
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `m2b_create_experience` is never used
+   --> src/android_m2b.rs:151:15
+    |
+151 | pub(crate) fn m2b_create_experience(app: AppHandle, id: String, text: String) -> Result<(), String> {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2b_list_experiences` is never used
+   --> src/android_m2b.rs:170:15
+    |
+170 | pub(crate) fn m2b_list_experiences(app: AppHandle) -> Result<Vec<runtime::ExperienceRow>, String> {
+    |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2b_get_experience` is never used
+   --> src/android_m2b.rs:176:15
+    |
+176 | pub(crate) fn m2b_get_experience(app: AppHandle, id: String) -> Result<Option<runtime::DirectSourceSnapshot>, String> {
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `m2b_mutate_experience` is never used
+   --> src/android_m2b.rs:183:15
+    |
+183 | pub(crate) fn m2b_mutate_experience(app: AppHandle, request: LifecycleRequest, debug_phase: Option<String>)
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2b_get_locale_preference` is never used
+   --> src/android_m2b.rs:189:15
+    |
+189 | pub(crate) fn m2b_get_locale_preference(app: AppHandle) -> Result<Option<String>, String> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2b_set_locale_preference` is never used
+   --> src/android_m2b.rs:200:15
+    |
+200 | pub(crate) fn m2b_set_locale_preference(app: AppHandle, locale: String) -> Result<(), String> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `LifecycleRequest` is never constructed
+  --> src/android_m2c.rs:12:19
+   |
+12 | pub(crate) struct LifecycleRequest {
+   |                   ^^^^^^^^^^^^^^^^
+
+warning: struct `MutationAcknowledgement` is never constructed
+  --> src/android_m2c.rs:23:19
+   |
+23 | pub(crate) struct MutationAcknowledgement {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `identifier` is never used
+  --> src/android_m2c.rs:29:4
+   |
+29 | fn identifier(value: &str) -> Result<(), String> {
+   |    ^^^^^^^^^^
+
+warning: function `body` is never used
+  --> src/android_m2c.rs:40:4
+   |
+40 | fn body(value: &str) -> Result<(), String> {
+   |    ^^^^
+
+warning: function `request_identity` is never used
+  --> src/android_m2c.rs:47:4
+   |
+47 | fn request_identity(request: &LifecycleRequest) -> Result<String, String> {
+   |    ^^^^^^^^^^^^^^^^
+
+warning: function `validate` is never used
+  --> src/android_m2c.rs:65:4
+   |
+65 | fn validate(request: &LifecycleRequest) -> Result<(), String> {
+   |    ^^^^^^^^
+
+warning: function `sanitized_failure` is never used
+  --> src/android_m2c.rs:83:4
+   |
+83 | fn sanitized_failure(code: &str) -> String {
+   |    ^^^^^^^^^^^^^^^^^
+
+warning: function `hold` is never used
+  --> src/android_m2c.rs:97:4
+   |
+97 | fn hold(path: &Path, phase: Option<&str>, target: &str) -> Result<(), String> {
+   |    ^^^^
+
+warning: function `mutate_at` is never used
+   --> src/android_m2c.rs:110:4
+    |
+110 | fn mutate_at(
+    |    ^^^^^^^^^
+
+warning: function `m2c_storage_status` is never used
+   --> src/android_m2c.rs:203:15
+    |
+203 | pub(crate) fn m2c_storage_status(app: AppHandle) -> Result<serde_json::Value, String> {
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_create_experience` is never used
+   --> src/android_m2c.rs:217:15
+    |
+217 | pub(crate) fn m2c_create_experience(
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_list_experiences` is never used
+   --> src/android_m2c.rs:258:15
+    |
+258 | pub(crate) fn m2c_list_experiences(app: AppHandle) -> Result<Vec<runtime::ExperienceRow>, String> {
+    |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_get_experience` is never used
+   --> src/android_m2c.rs:266:15
+    |
+266 | pub(crate) fn m2c_get_experience(
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_mutate_experience` is never used
+   --> src/android_m2c.rs:278:15
+    |
+278 | pub(crate) fn m2c_mutate_experience(
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_get_locale_preference` is never used
+   --> src/android_m2c.rs:289:15
+    |
+289 | pub(crate) fn m2c_get_locale_preference(app: AppHandle) -> Result<Option<String>, String> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_set_locale_preference` is never used
+   --> src/android_m2c.rs:304:15
+    |
+304 | pub(crate) fn m2c_set_locale_preference(app: AppHandle, locale: String) -> Result<(), String> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_artifact_snapshot` is never used
+   --> src/android_m2c.rs:321:15
+    |
+321 | pub(crate) fn m2c_artifact_snapshot(
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_mutate_artifact` is never used
+   --> src/android_m2c.rs:335:15
+    |
+335 | pub(crate) fn m2c_mutate_artifact(
+    |               ^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_generate_questions` is never used
+   --> src/android_m2c.rs:352:15
+    |
+352 | pub(crate) fn m2c_generate_questions(
+    |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `with_artifact_mutation` is never used
+   --> src/android_m2c.rs:366:4
+    |
+366 | fn with_artifact_mutation(
+    |    ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `EMPTY_V4_BASE_SCHEMA` is never used
+ --> src/schema_v5_fresh_base.rs:3:18
+  |
+3 | pub(crate) const EMPTY_V4_BASE_SCHEMA: &str = r#"
+  |                  ^^^^^^^^^^^^^^^^^^^^
+
+warning: `life-os` (lib) generated 122 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 17.67s
+
+PRESERVED /workspace/a-android-b1b2-postmortem-20261216/proof-package/artifacts/liblife_os_proof.native-1797438571916995377.unstripped.so 116995040 3bfad36c2d5786539dbff0a6f46b99186c6c3370ca58f4083ca30865f4a05294

@@ -1,0 +1,33 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[before-com.lifeos.review.v15.a-path] exit=0
+[before-com.lifeos.review.v15.a-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-hash] exit=0
+[main-uid] exit=0
+[proof-uid] exit=0
+[main-root] exit=0
+[main-base-names] exit=0
+[pre-stop-observation-names] exit=0
+[pre-stop-observation-hashes-before] exit=0
+[pre-stop-observation-identities-before] exit=0
+[pre-stop-observation-export-.v15-a.lock] exit=0
+[pre-stop-observation-export-v15-a-fresh.receipt.json] exit=0
+[pre-stop-observation-export-v15-a-synthetic.db] exit=0
+[pre-stop-observation-hashes-after] exit=0
+[pre-stop-observation-identities-after] exit=0
+[tar-capability] exit=0
+[pre-stop-main-pid] exit=0
+[pre-stop-main-stat] exit=0
+[pre-stop-main-status] exit=0
+[pre-stop-main-confirm-stat] exit=0
+Main process changed; no stop
+Evidence ZIP: /workspace/a-android-b1b2-postmortem-20261216/resume-tests-final/birth_drift/life-os-b1b2-tail-20261216T164029-ade45e11.zip
+SHA-256: 860e672e7cc1116d734eef0bfc6002a2bb4f56312dae31808784e2d44a71f411
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

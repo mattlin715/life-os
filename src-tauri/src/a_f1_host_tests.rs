@@ -2066,3 +2066,15 @@ async fn platform_r07_producer_reaches_pager_while_reader_holds_cooperative_lock
     assert_eq!(failure.sqlite_opens,1);assert!(!failure.recovery_attempted);
     assert_eq!(after_racer.into_inner().unwrap(),snapshot(&p,"PLATFORM-R07-refused-preserved"));
 }
+
+#[test]
+fn platform_remaining_selection_preserves_exact_unfinished_cases() {
+    let names = platform_fixture_worker::case_names("remaining").unwrap();
+    assert_eq!(names, &["R07_RACE", "B1_OWNER", "B1_RECEIPT", "B1_PENDING"]);
+    let all = platform_fixture_worker::case_names("all").unwrap();
+    assert_eq!(all.len(), 15);
+    assert_eq!(&all[11..], names);
+    for unknown in ["", "R01", "all-but-race", "remaining,all"] {
+        assert!(platform_fixture_worker::case_names(unknown).is_none());
+    }
+}

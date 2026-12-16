@@ -1,0 +1,21 @@
+{
+  "purpose": "Free only two verified build-cache aliases of the separately preserved exact native library; original libraries/APKs/logs remain",
+  "preserved": "/workspace/a-android-b1b2-device-20261216/artifacts/liblife_os_proof.native-1797436165762674112.unstripped.so",
+  "sha256": "f143d981e7b963d2a755c71075457e330f98df8fb80a4a89324a6010ff8b682c",
+  "cache_aliases": [
+    {
+      "path": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/liblife_os_lib.so",
+      "bytes": 116993256,
+      "sha256": "f143d981e7b963d2a755c71075457e330f98df8fb80a4a89324a6010ff8b682c",
+      "inode": 1493124,
+      "links": 2
+    },
+    {
+      "path": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/deps/liblife_os_lib.so",
+      "bytes": 116993256,
+      "sha256": "f143d981e7b963d2a755c71075457e330f98df8fb80a4a89324a6010ff8b682c",
+      "inode": 1493124,
+      "links": 2
+    }
+  ]
+}

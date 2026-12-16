@@ -28,7 +28,13 @@ public final class ProductionProbe extends Instrumentation {
         try(FileOutputStream f=new FileOutputStream(path)){f.write(text.getBytes(StandardCharsets.UTF_8));f.getFD().sync();}
     }
     private static String sha(byte[] b)throws Exception{byte[] h=MessageDigest.getInstance("SHA-256").digest(b);StringBuilder s=new StringBuilder();for(byte v:h)s.append(String.format("%02x",v));return s.toString();}
-    private void event(String tag,Object value){synchronized(events){try{events.put(new JSONObject().put("tag",tag).put("uptime_ms",SystemClock.elapsedRealtime()).put("value",value));}catch(Exception e){throw new RuntimeException(e);}}}
+    private void event(String tag,Object value){synchronized(events){try{
+        JSONObject row=new JSONObject().put("tag",tag).put("uptime_ms",SystemClock.elapsedRealtime()).put("pid",android.os.Process.myPid()).put("value",value);
+        events.put(row);
+        // Survive loss of this instrumentation process; never recreate a missing
+        // tail from the final in-memory LIFECYCLE summary.
+        if(base!=null){File trace=new File(base,"CHECKPOINTS.jsonl");try(FileOutputStream f=new FileOutputStream(trace,true)){Os.chmod(trace.getPath(),0600);f.write((row.toString()+"\n").getBytes(StandardCharsets.UTF_8));f.getFD().sync();}}
+    }catch(Exception e){throw new RuntimeException(e);}}}
     private WebView find(View v){if(v instanceof WebView)return (WebView)v;if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++){WebView w=find(g.getChildAt(i));if(w!=null)return w;}}return null;}
     private Object eval(String expression)throws Exception{
         final CountDownLatch done=new CountDownLatch(1);final String[] result={null};final Throwable[] error={null};
@@ -38,6 +44,7 @@ public final class ProductionProbe extends Instrumentation {
     }
     private void until(String expression,String why)throws Exception{for(int i=0;i<200;i++){try{if(Boolean.TRUE.equals(eval(expression)))return;}catch(Exception ignored){}Thread.sleep(50);}throw new AssertionError(why);}
     private void click(String label)throws Exception{
+        event("ui_click_intent",label);
         until("[...document.querySelectorAll('button')].some(e=>e.textContent.trim()==="+JSONObject.quote(label)+"&&!e.matches(':disabled'))","Control unavailable: "+label);
         Object value=eval("(()=>{const e=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==="+JSONObject.quote(label)+");if(!e||e.matches(':disabled'))return false;e.click();return true})()");require(Boolean.TRUE.equals(value),"Missing/disabled control: "+label);Thread.sleep(90);
     }
@@ -93,12 +100,18 @@ public final class ProductionProbe extends Instrumentation {
     private void nativeValueArrayOps()throws Exception{rpc("v15_a_operation_list",new JSONObject());}
     private void backgroundReturn(Context c,Intent intent)throws Exception{
         int beforeStop=stopped,beforeResume=resumed;
+        event("before_background_home",beforeStop);
         require(getUiAutomation().performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_HOME),"HOME action refused");
         for(int i=0;i<100&&stopped==beforeStop;i++)Thread.sleep(50);
         require(stopped>beforeStop,"Actual onStop background checkpoint NOT_HIT");
-        c.startActivity(intent);
+        event("before_background_return",beforeResume);c.startActivity(intent);
         for(int i=0;i<100&&resumed==beforeResume;i++)Thread.sleep(50);
         require(resumed>beforeResume,"Actual onResume return checkpoint NOT_HIT");
+    }
+    private void androidBack()throws Exception{
+        event("before_android_back",new JSONObject().put("activity",String.valueOf(current)).put("finishing",current.isFinishing()));
+        sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);
+        event("after_android_back",new JSONObject().put("activity",String.valueOf(current)).put("finishing",current.isFinishing()));
     }
     private void recreate()throws Exception{
         final Activity previous=current;final int oldCreated=created,oldDestroyed=destroyed;
@@ -120,7 +133,7 @@ public final class ProductionProbe extends Instrumentation {
                 public void onActivityResumed(Activity a){current=a;resumed++;event("onResume",a.toString());}
                 public void onActivityPaused(Activity a){paused++;event("onPause",a.toString());}
                 public void onActivityStopped(Activity a){stopped++;event("onStop",a.toString());}
-                public void onActivityDestroyed(Activity a){destroyed++;event("onDestroy",a.toString());}
+                public void onActivityDestroyed(Activity a){destroyed++;event("onDestroy",a+" changingConfigurations="+a.isChangingConfigurations()+" finishing="+a.isFinishing());}
                 public void onActivityStarted(Activity a){} public void onActivitySaveInstanceState(Activity a,Bundle b){event("onSaveInstanceState",a.toString());}
             };application.registerActivityLifecycleCallbacks(lifecycle);
             Intent intent=new Intent();intent.setClassName(c.getPackageName(),c.getPackageName()+".MainActivity");intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);current=startActivitySync(intent);waitForIdleSync();
@@ -130,7 +143,7 @@ public final class ProductionProbe extends Instrumentation {
             // B1-01: actual Home/Back and same-live-view draft, without submitting.
             click("記下片刻");fill("#a-body",mark+"unsaved");
             backgroundReturn(c,intent);require(String.valueOf(eval("document.querySelector('#a-body')&&document.querySelector('#a-body').value")).equals(mark+"unsaved"),"Live view draft did not remain");
-            sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);Thread.sleep(300);click("繼續未保存的草稿");require(String.valueOf(eval("document.querySelector('#a-body').value")).equals(mark+"unsaved"),"Back lost live draft");click("放下這份草稿");heading("今天，想記下什麼？");passed("B1-01","Home/Back/live draft/explicit abandon, no business submit");
+            androidBack();Thread.sleep(300);click("繼續未保存的草稿");require(String.valueOf(eval("document.querySelector('#a-body').value")).equals(mark+"unsaved"),"Back lost live draft");click("放下這份草稿");heading("今天，想記下什麼？");passed("B1-01","Home/Back/live draft/explicit abandon, no business submit");
             // A-E1: genuine page input/save, nullable title, exact native revisions.
             String mBody=mark+"source",uBody=mark+"understanding";
             click("記下片刻");fill("#a-body",mBody);saveUi();JSONObject m=lastEffect();String mid=m.getString("result_id"),mr=m.getString("revision");
@@ -150,7 +163,7 @@ public final class ProductionProbe extends Instrumentation {
             saveUi();JSONObject u3=lastEffect();require(nativeValue("v15_a_understanding_get",new JSONObject().put("id",uid)).getJSONArray("refs").length()==2,"Explicit revision missing later source");snapshot("after-AE2");passed("A-E2","Return intent, standalone without link, linked exact version, explicit revision adds source");
             // B1 delivery fault: actual commit is held before application consumer receives it.
             click("Life OS");click("記下片刻");fill("#a-body",mark+"lost-save-reply");gate("v15_a_submit","holdAfter");click("保存");until("!!window.__b1.gateResult","Native COMMIT reply checkpoint NOT_HIT");sync();
-            require(Boolean.TRUE.equals(eval("document.querySelector('#a-body').matches(':disabled')")),"In-flight editor not locked");backgroundReturn(c,intent);sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);Thread.sleep(200);capture("02-save-waiter-left");
+            require(Boolean.TRUE.equals(eval("document.querySelector('#a-body').matches(':disabled')")),"In-flight editor not locked");backgroundReturn(c,intent);androidBack();Thread.sleep(200);capture("02-save-waiter-left");
             eval("(()=>{window.__b1.release();return true})()");Thread.sleep(500);sync();
             require(Boolean.TRUE.equals(eval("window.__b1.effects.filter(e=>e.request.content==="+JSONObject.quote(mark+"lost-save-reply")+").length===1")),"Held native save duplicated");passed("B1-03-05","One actual native committed effect; Back during held reply; no second submit");
             // Actual Activity recreation destroys the held renderer waiter after COMMIT.

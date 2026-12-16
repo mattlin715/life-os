@@ -1,0 +1,5 @@
+[devices] exit=0
+Need exactly one authorized device; no adb server reset
+Evidence ZIP: /workspace/a-android-b1b2-postmortem-20261216/resume-tests-02/install_failure/life-os-b1b2-tail-20261216T163604-69a85af1.zip
+SHA-256: aac7434b4d8979fc1413030cba69cf6f36a207df78fe47a72ebe013127277dea
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

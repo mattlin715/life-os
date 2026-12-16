@@ -1,0 +1,15 @@
+{
+  "label": "manifest-tree-proof",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/aapt2",
+    "dump",
+    "xmltree",
+    "/workspace/a-android-b1b2-postmortem-20261216/proof-package/artifacts/LifeOS-A-PlatformProof-r8-arm64.apk",
+    "--file",
+    "AndroidManifest.xml"
+  ],
+  "cwd": "/workspace/a-android-b1b2-postmortem-20261216/proof-package/apk-build-1797438638230976248",
+  "started": 1797438646.626418,
+  "exit": 0,
+  "finished": 1797438646.6291828
+}

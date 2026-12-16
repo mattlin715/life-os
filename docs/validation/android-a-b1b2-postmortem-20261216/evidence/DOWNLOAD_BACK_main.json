@@ -1,0 +1,11 @@
+{
+  "method": "authenticated official Drive raw-file fetch; no sharing change",
+  "role": "main",
+  "expected_bytes": 34732558,
+  "expected_sha256": "5918e1a4489c619bb78e93813e7662d94cde49d5a5d843e367dcc31225f5e57c",
+  "passed": false,
+  "status": "download_not_verified",
+  "exception_type": "URLError",
+  "http_error": null,
+  "limitation": "No retry or alternate service; Google-reported SHA256 remains separately verified. Private download URL omitted."
+}

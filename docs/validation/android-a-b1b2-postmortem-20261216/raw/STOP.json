@@ -1,0 +1,5 @@
+{
+    "instruction":  "Preserve captured evidence and device state. No replay/start/stop/clear/install.",
+    "error":  "Main process already running; logs retained, no quiescent DB export or process stop.",
+    "device_mutations":  0
+}

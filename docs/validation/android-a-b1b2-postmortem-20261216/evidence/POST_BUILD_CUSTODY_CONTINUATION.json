@@ -1,0 +1,11 @@
+{
+  "native_build_finished": true,
+  "original_driver_exit": 1,
+  "driver_failure": "Missing evidence directory after successful Cargo build and completed native custody move; original stdout/stderr retained",
+  "native_library": "/workspace/a-android-b1b2-postmortem-20261216/native-symbols/liblife_os_lib.so",
+  "bytes": 140271208,
+  "sha256": "8cae525ada3030cc5a50f6e05e8d9219ded086fbba4a728f9b440790844248b4",
+  "sole_link": 1,
+  "repeat_cargo": false,
+  "continuation": "Create evidence output directory; validate preserved ELF and continue packaging. No regenerated compile output."
+}

@@ -31,5 +31,16 @@ print('EXIT',r.returncode,flush=True);print(out.with_suffix('.stderr').read_text
 if r.returncode==0:
  src=old/'android-target/aarch64-linux-android/debug/liblife_os_lib.so';dest=b/'artifacts'/('liblife_os_proof.'+label+'.unstripped.so')
  if dest.exists():dest=b/'artifacts'/('liblife_os_proof.'+label+'.unstripped.so')
- shutil.copyfile(src,dest);(b/(label+'-LIBRARY.txt')).write_text(str(dest)+'\n');print('PRESERVED',dest,dest.stat().st_size,hashlib.sha256(dest.read_bytes()).hexdigest())
+ # Preserve a sole immutable artifact inode without an extra full-size copy.
+ # Only retire known Cargo cache aliases after hashing/linking the result.
+ digest=hashlib.file_digest(src.open('rb'),'sha256').hexdigest()
+ aliases=[p for p in [src,src.parent/'deps/liblife_os_lib.so'] if p.exists()]
+ st=src.stat();assert st.st_nlink==len(aliases)
+ assert all((p.stat().st_dev,p.stat().st_ino)==(st.st_dev,st.st_ino) for p in aliases)
+ os.link(src,dest);assert hashlib.file_digest(dest.open('rb'),'sha256').hexdigest()==digest
+ custody={'preserved':str(dest),'bytes':st.st_size,'sha256':digest,'retired_verified_cargo_cache_aliases':[str(p) for p in aliases],'unique_artifact_deleted':False}
+ for p in aliases:p.unlink()
+ assert dest.stat().st_nlink==1
+ (b/(label+'-CUSTODY.json')).write_text(json.dumps(custody,indent=2)+'\n')
+ (b/(label+'-LIBRARY.txt')).write_text(str(dest)+'\n');print('PRESERVED',dest,dest.stat().st_size,digest)
 raise SystemExit(r.returncode)

@@ -1,0 +1,10 @@
+{
+  "preserved": "/workspace/a-android-b1b2-postmortem-20261216/proof-package/artifacts/liblife_os_proof.native-1797438571916995377.unstripped.so",
+  "bytes": 116995040,
+  "sha256": "3bfad36c2d5786539dbff0a6f46b99186c6c3370ca58f4083ca30865f4a05294",
+  "retired_verified_cargo_cache_aliases": [
+    "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/liblife_os_lib.so",
+    "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/deps/liblife_os_lib.so"
+  ],
+  "unique_artifact_deleted": false
+}

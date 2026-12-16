@@ -1,0 +1,3377 @@
+{
+  "preserved_apk": "/workspace/a-android-b1b2-postmortem-20261216/artifacts/LifeOS-Android-A-0.3.10-vc11-arm64-5918e1a4489c.apk",
+  "sha256": "5918e1a4489c619bb78e93813e7662d94cde49d5a5d843e367dcc31225f5e57c",
+  "all_inspection_passed": true,
+  "deleted_only_reproducible_packaging_intermediates": [
+    {
+      "path": "outputs/logs/manifest-merger-debug-report.txt",
+      "bytes": 56087,
+      "sha256": "ccaaacf210a65f8b6e59afa4f6fefbeb48f9ed28f19dacd80251c8710e89bd8d"
+    },
+    {
+      "path": "outputs/apk/debug/output-metadata.json",
+      "bytes": 409,
+      "sha256": "c587ed1d2a99302ee50ef6e56d7b861e7bec6ec141201af800579621d73d4996"
+    },
+    {
+      "path": "outputs/apk/debug/app-debug.apk",
+      "bytes": 34732558,
+      "sha256": "5918e1a4489c619bb78e93813e7662d94cde49d5a5d843e367dcc31225f5e57c"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin",
+      "bytes": 62564,
+      "sha256": "2c1e969884aa2a7fe9de663a30d63592c5130aa3c65a707af18884c67c4a1070"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/last-build.bin",
+      "bytes": 18,
+      "sha256": "981967354a446175840352e0dff16f48bb0b24a4b75bb2b5621690344bf45eef"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/local-state/build-history.bin",
+      "bytes": 31,
+      "sha256": "488fd8f00ad6794afb54bdf31e9f4d25615a10e2d5c9919dbd1069742134b799"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at",
+      "bytes": 15075,
+      "sha256": "899bfe8414e7331f935d57c8f2f8d60ebfe3dc016dc0900d57684eb4004c4b60"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i.len",
+      "bytes": 8,
+      "sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream.len",
+      "bytes": 8,
+      "sha256": "744863bfd22774ee90dd73d97bcd4bff8e3ac25c3cd686fc2cfd509dc55acd6b"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream",
+      "bytes": 102400,
+      "sha256": "7e5c200f7137106c0c9c1e73869caaa5698f337a57eb41b1d206b15680eb3fb0"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.len",
+      "bytes": 8,
+      "sha256": "cd14a7164201af802528b0545dc6553b2f2bcd46044ddb5b5eefb1c754be1fe7"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i.len",
+      "bytes": 8,
+      "sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i.len",
+      "bytes": 8,
+      "sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i",
+      "bytes": 32768,
+      "sha256": "6ddf80b66a935b9050ab01b96834eca85ac21e1c3c9293c1de9351582a310a82"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream.len",
+      "bytes": 8,
+      "sha256": "8d85f8467240628a94819b26bee26e3a9b2804334c63482deacec8d64ab4e1e7"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/counters.tab",
+      "bytes": 4,
+      "sha256": "554a94fec8535160514cd463c0f894dee91570e88d4bad3523058787d1974397"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.len",
+      "bytes": 8,
+      "sha256": "cd14a7164201af802528b0545dc6553b2f2bcd46044ddb5b5eefb1c754be1fe7"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.len",
+      "bytes": 8,
+      "sha256": "fa54a0b617a08e17ad317be84ce4c57e5bdf3f4622a91f5b93a6211f70bd8df2"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream",
+      "bytes": 4096,
+      "sha256": "84aa6dde20073a2bb4a4ca3af9b26b785786bd29ea6f2ab218d24f6551c69d26"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab",
+      "bytes": 4096,
+      "sha256": "98997a730aa5bc1deaae621feeb40cdcd2094ff22f3f9bf13c16fe478d2a851f"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.values.at",
+      "bytes": 109,
+      "sha256": "012941a393b2d119d4d21773d9a2cc37c89f033eb5c766a9ead1b85c76ca23b5"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.values.at",
+      "bytes": 641,
+      "sha256": "efd332cdce231e89669d202c483acdb095b066124d352295ca4a336fc9ddc807"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream.len",
+      "bytes": 8,
+      "sha256": "4432e82a12a987dbd9f828d36c2d525974b6b0a5c6016928f6cfe6f82843bf2c"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab",
+      "bytes": 28672,
+      "sha256": "fd8780322e01c5d25a43c2833397bf55e4f7986d8f201ca3cc60e224293df0c7"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream",
+      "bytes": 4096,
+      "sha256": "61f9b45ddccb509cca1baf6d2264701a0a8fc745d223258ef3b50d6c0ed21697"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab",
+      "bytes": 4096,
+      "sha256": "2a5b0ddc95a9df8127f89da357a1e708ea7967416e2c02022981c0767be35fdc"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i",
+      "bytes": 32768,
+      "sha256": "4687f4b7fa09d42cb896b9419d90bad8faee49266b290a5c57facdabf6c55053"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i",
+      "bytes": 32768,
+      "sha256": "c8c3cc1ddbcf23c701b8cacbc8afb071e3c595eae2ba9c431b70ff9ba904c7c2"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream",
+      "bytes": 4096,
+      "sha256": "24da6035d263b34238e38ea83411d3d182e23dc37e4d1a7b144d708f8cf8619d"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream.len",
+      "bytes": 8,
+      "sha256": "744863bfd22774ee90dd73d97bcd4bff8e3ac25c3cd686fc2cfd509dc55acd6b"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.len",
+      "bytes": 8,
+      "sha256": "cd14a7164201af802528b0545dc6553b2f2bcd46044ddb5b5eefb1c754be1fe7"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.at",
+      "bytes": 2497,
+      "sha256": "8fe2e7cd38646ec7b1be2c430d78cef49cd8bedf7796858d9b923f6ed518ad91"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i.len",
+      "bytes": 8,
+      "sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i",
+      "bytes": 32768,
+      "sha256": "e360a09e9d0e1562db19b6e8e4f835eff1ed9729d17a5405224a869eb2093207"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab",
+      "bytes": 4096,
+      "sha256": "5a3b96dd0e25ead974ee27e19961b14998936e5613777888f7ddb8944646e29b"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at",
+      "bytes": 10704,
+      "sha256": "3d9fc72238657906f970183b51b38cbff9fa9917d6073b6abe8fc948dbbe09e1"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.keystream",
+      "bytes": 4096,
+      "sha256": "78403233bd6f9edbdb28ac82372fa32aa75631ddee2db14b974ff6a127949382"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab",
+      "bytes": 4096,
+      "sha256": "2af47636bbf01c5a3bd373288e9dceeb2b982f6eab9f4cb82222bcafc72b6d1c"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.len",
+      "bytes": 8,
+      "sha256": "89e0c32363a8888175ce9f2e88e7d410b693b21a18a98c755d671dae7ac2a502"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream",
+      "bytes": 4096,
+      "sha256": "fbd1bc1a11d1090adf8a55b3316fa761499b9de47ff046960836574d260bf43f"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab",
+      "bytes": 4096,
+      "sha256": "b61bccd126b1bc230920265e8bba72a58b3de51c6483159a978a4112c6dfe1b9"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab",
+      "bytes": 4096,
+      "sha256": "891179dfdcec01bd13e71ca33614638805d4f5898c8e619fc0db017955b06b33"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i",
+      "bytes": 32768,
+      "sha256": "7a7be700d72d9385f46a4c2a4c8b18c9442213942028f8d6274b00564ec4b9f5"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.len",
+      "bytes": 8,
+      "sha256": "39e4600bf5fae091e08d3cabdd62783557300336e43aedea12d93cbc4d956143"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab_i",
+      "bytes": 32768,
+      "sha256": "d3755382dea8da14514d909a1374551f99d396b0ddc94f04589e8d00d32e3de5"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab",
+      "bytes": 4096,
+      "sha256": "62155d016b218f36d54341ca2dc772d54e32a2047c1e2f2a78d11471dbdec5cf"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab",
+      "bytes": 4096,
+      "sha256": "0fb42e67abb1e60a4a230905cd5c0ca130b14ed3f274204d3d52e06f6f3dc6b8"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.len",
+      "bytes": 8,
+      "sha256": "30e06038fb18a7cfda688d7bfe8de1ca8fee6002c5b4a498e6993a3592e88893"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.len",
+      "bytes": 8,
+      "sha256": "c54625ea8523962dcde5621628be056b7425f89d758360e22727154d578b8be2"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.keystream.len",
+      "bytes": 8,
+      "sha256": "27b4f7085cb275ea12c092813e8f07f8bd358dc071df929690bd8594f206e3a7"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.keystream",
+      "bytes": 4096,
+      "sha256": "2d20b799d4f29f2fb3695d6001747038d53c829441693bfebc2455959ca542fa"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/java-sources-proto-map.tab_i",
+      "bytes": 32768,
+      "sha256": "f538a527e3f44affe76beac78cf764411139ac16033332aacb6d8d53a6b5d51f"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab_i.len",
+      "bytes": 8,
+      "sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i",
+      "bytes": 32768,
+      "sha256": "94249a81f35c454dc324ac9b6a24daf4f1de1b2a6acd7b48526dbbff1815e7ac"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.keystream",
+      "bytes": 4096,
+      "sha256": "96b04778ac41524f75401be96f79981f34c3e8e99dacff1eec03312dc7ccd114"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream",
+      "bytes": 4096,
+      "sha256": "0884a01a363e95491e70f978696732acda2c96872628cc82e0faedacee51abf1"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i",
+      "bytes": 32768,
+      "sha256": "a1f5b0af82a248242d4537f3b225ee0685a748c867f0e9d6bc729e2a920f873f"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream",
+      "bytes": 4096,
+      "sha256": "c5317d0ab308b5e5f2d02aec85db46473137ccd81b0dbb7a866fb4427ec51f36"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab",
+      "bytes": 4096,
+      "sha256": "5b01009cc241cbf1bd6a8593bd05150c655b166f26f4a05042c681a5f7827f38"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream",
+      "bytes": 4096,
+      "sha256": "0884a01a363e95491e70f978696732acda2c96872628cc82e0faedacee51abf1"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/java-sources-proto-map.tab.keystream",
+      "bytes": 4096,
+      "sha256": "02deed4e5ad55508adf642fd0daaa2eba0d541a35a9335795969f8f0f3f4193e"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.values.at",
+      "bytes": 351,
+      "sha256": "ba53e1549fc69908b223ae21d3a8418f2d1cbbf9ddd64f9cf870d578660f8004"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.values.at",
+      "bytes": 388,
+      "sha256": "df8b2fdca39588dfe2967fc88e76b7f558cd9a57504f13cc39945baa9e21c73a"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream.len",
+      "bytes": 8,
+      "sha256": "4cd5f0c74ec2520ee7b32a86ad43e1ccdbd202c8416de28ae6072657e6f5c6ad"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i.len",
+      "bytes": 8,
+      "sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream.len",
+      "bytes": 8,
+      "sha256": "c3f4dd43b0d7d1a04a878504315650915100ad158fded76e7f1c17c5119b3ede"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i.len",
+      "bytes": 8,
+      "sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream.len",
+      "bytes": 8,
+      "sha256": "333c4197e0da81dde82e60989ff74c4f24200305459624b2cd8336722c7e4603"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab",
+      "bytes": 4096,
+      "sha256": "9b25ed31aeb11c72ac1a1d37b9488481d2edb94f6ee1d92eddd17dddea038bcb"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.keystream.len",
+      "bytes": 8,
+      "sha256": "e9a5f5201eb3c3c856e0a224527af5ac7eb1767fb1aff9bd53ba41a60cde9785"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.values.at",
+      "bytes": 97,
+      "sha256": "aba0ca5db0d5df6bacb8304b04e4ea5adbe1715dfd2b055b2ab02684805c5d31"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.at",
+      "bytes": 1390,
+      "sha256": "fa520e6707bdf57d168a366e9c72f5827e222021721c212c2370d5afcf14bf1a"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i",
+      "bytes": 32768,
+      "sha256": "a1f5b0af82a248242d4537f3b225ee0685a748c867f0e9d6bc729e2a920f873f"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.len",
+      "bytes": 8,
+      "sha256": "e25d2084cf6f361fdd6e9d1d8c170efa78f59e25780d0b7c56aee28bc1c6fed7"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab_i",
+      "bytes": 32768,
+      "sha256": "920e41fffcda0fdb97cd00180f8c4dd442802ed8d6905389f4e3fa1f4cdd7f24"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i.len",
+      "bytes": 8,
+      "sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab_i.len",
+      "bytes": 8,
+      "sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i.len",
+      "bytes": 8,
+      "sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.keystream.len",
+      "bytes": 8,
+      "sha256": "97747b9455c35da8631ca5dfeae1027713eda4fc7574fa0d7ff9033880c48dc7"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream.len",
+      "bytes": 8,
+      "sha256": "13e68ad817827de883e8e8459693e68a60afcec2c72b2bfed38540c5bfcb7fb5"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/java-sources-proto-map.tab.keystream.len",
+      "bytes": 8,
+      "sha256": "aa2c9c9d7bebc4b1665647aaaf6b028742ba8fabfcd5636643ec69849dac3054"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i.len",
+      "bytes": 8,
+      "sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab_i",
+      "bytes": 32768,
+      "sha256": "a4a3e1135f31090e0acd724bbb30298cdb62f889edd6b3c96a5eb6957779997a"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/java-sources-proto-map.tab",
+      "bytes": 4096,
+      "sha256": "b61bccd126b1bc230920265e8bba72a58b3de51c6483159a978a4112c6dfe1b9"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream.len",
+      "bytes": 8,
+      "sha256": "c3f4dd43b0d7d1a04a878504315650915100ad158fded76e7f1c17c5119b3ede"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.len",
+      "bytes": 8,
+      "sha256": "30e06038fb18a7cfda688d7bfe8de1ca8fee6002c5b4a498e6993a3592e88893"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.at",
+      "bytes": 1469,
+      "sha256": "5ef6c568975cbbb767392fe53c8355c772f212272b69b663aa3d4a6bfd8f237a"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.values.at",
+      "bytes": 1037,
+      "sha256": "c1bcdd79c6fe0ab6b69951fcd9d699e5e5188c223e22dad2320b137c9b4cb468"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/java-sources-proto-map.tab_i.len",
+      "bytes": 8,
+      "sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i",
+      "bytes": 32768,
+      "sha256": "6d8d9244d461b4cb908e74e1c3e59930a6ec44283240f908e98fec5ddbb7bce7"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab",
+      "bytes": 4096,
+      "sha256": "6f4b2c2d8be76f8125cfd798b381fa783d31ec6cc131af8ece60092a7dd8493b"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.values.at",
+      "bytes": 52,
+      "sha256": "3953fc4b204e92e765e96c87daf9e1bd96bada1103388e4d70305b0ef74ba47e"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab_i.len",
+      "bytes": 8,
+      "sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream",
+      "bytes": 4096,
+      "sha256": "ccb64070f85d85eb74542f10c2e03171b390f24de68b475ca07c6f617e17b8a1"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.len",
+      "bytes": 8,
+      "sha256": "9f4c25edfcb4cd60f0047c447682a679f5651545e3fa238047dd7df4d67070ab"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/java-sources-proto-map.tab.len",
+      "bytes": 8,
+      "sha256": "89e0c32363a8888175ce9f2e88e7d410b693b21a18a98c755d671dae7ac2a502"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.len",
+      "bytes": 8,
+      "sha256": "033ef80b5db8248206180e5d74b2f19bb7512e520423324b27d978e9c24eb786"
+    },
+    {
+      "path": "kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/java-sources-proto-map.tab.values.at",
+      "bytes": 422,
+      "sha256": "43450d1936802ec5ee5142ea0f2b8e69caddacd678c5b0eed49116eaae964b48"
+    },
+    {
+      "path": "tmp/compileDebugJavaWithJavac/previous-compilation-data.bin",
+      "bytes": 22369,
+      "sha256": "6d5d8e9d67f5fecae9db01e586b457e6e762e0098008cdeafbaa7352f9930961"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/META-INF/app_debug.kotlin_module",
+      "bytes": 66,
+      "sha256": "ded618c2f4e87106bf041f27a2de2dbe40030a93408f1bfc6e65966ed52d8e5e"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/RustWebViewClient.class",
+      "bytes": 7734,
+      "sha256": "e6b9e89606a011fc619494b6e6ceefb8b267368011b11ac698a8d39322488f99"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/Logger$Companion.class",
+      "bytes": 4056,
+      "sha256": "bc125481b2a093f8066295f6b9b034e6838db7bc0728e5a09ab82d7b48afa060"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/RustWebChromeClient.class",
+      "bytes": 25985,
+      "sha256": "213f8ad23e35345a272970b6697faa20c9e12e2fdb179c030df189dfb5192ea6"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/RustWebChromeClient$showImageCapturePicker$1.class",
+      "bytes": 1953,
+      "sha256": "4a74c1019febf950367038f43c24815bb5e85df735335c6a0ce60a4618a016c1"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/WryActivity.class",
+      "bytes": 8283,
+      "sha256": "3e5f0f984ae8f8692554a8a7083716515821e17ef66a33a840f4f5f36463ed1f"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/Ipc.class",
+      "bytes": 2105,
+      "sha256": "1855bc22578759e9cb93d0bfd8c34859bd31dfdfeabbe23c4a104617badcc9cd"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/Logger.class",
+      "bytes": 937,
+      "sha256": "a9401d37fef24f860eb57d18081a8d86c355a8387ee3255b79a6315e3916c94f"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/Rust.class",
+      "bytes": 3365,
+      "sha256": "1a195ac0d97d22befc59ef6187b17fb879aef664cf27f2e32f1e0c7361675d47"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/RustWebChromeClient$onShowFileChooser$1.class",
+      "bytes": 2860,
+      "sha256": "83406779dc2ec5407300abaeef1aa70d8ec2d0e3325dcd0fe6119b5633c1f08f"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/RustWebView.class",
+      "bytes": 7514,
+      "sha256": "3b0e7bd0bcccdcf04b44618148d98428542ba8274b9fc60ca23bb63d73453809"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/RustWebChromeClient$onPermissionRequest$1.class",
+      "bytes": 1673,
+      "sha256": "5c1cbe39d57742a3511a1b52c8762b8b0e45a18973f8b5438133ceb4f0ad2d8c"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/WryActivity$setWebView$callback$1.class",
+      "bytes": 1531,
+      "sha256": "9d39a19dc0bdc2ffab77e03f367763ef9d16474f8ca994a9e65fd6f5d7c69886"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/PermissionHelper.class",
+      "bytes": 4788,
+      "sha256": "4948cfc29aed971bca4b39b1da31c85bf909d96789a55266628905093e1011e0"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/RustWebChromeClient$showFilePicker$1.class",
+      "bytes": 2745,
+      "sha256": "319f67f86f5d3fc0a1943c1df79e8e90eb2c8fb10fadbbffa3bba1818beb8b37"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/RustWebChromeClient$onGeolocationPermissionsShowPrompt$1.class",
+      "bytes": 2713,
+      "sha256": "037c35e1bfd9e1cf2698854cd99ce87cce0373f6d719726ea268d93f3592716e"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/RustWebChromeClient$showVideoCapturePicker$1.class",
+      "bytes": 2027,
+      "sha256": "871c28ec0d16f668f8ff2d51894e6252ae65181afc4d37722b719c2ed7114802"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/MainActivity.class",
+      "bytes": 1320,
+      "sha256": "0e83794bbc06aa9afa90df492cc530553e312678d3f37f6379c5fda51ea0060c"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/RustWebChromeClient$PermissionListener.class",
+      "bytes": 737,
+      "sha256": "37538fc2e5feb99b761fa8f41c134fbe9ed7d283745c11c1bcfb1be179786801"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/TauriActivity.class",
+      "bytes": 2382,
+      "sha256": "63b083095ef1c7b079afb2a578d6c5b58be39d33e08c57ea2d0f80509afce5ae"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/WryActivityKt.class",
+      "bytes": 676,
+      "sha256": "8a7af62e659faae1f363cf6920e489d15dc6feb7be379695e3319b1709e9e5f0"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/WryLifecycleObserver.class",
+      "bytes": 1929,
+      "sha256": "36d0b2ab048daafce30f188906e1843d306d26797b833ca3c63636f6634d40f6"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/TauriLifecycleObserver.class",
+      "bytes": 1614,
+      "sha256": "b8fcc894ef870c92e51d290258b91ac14fa7866fd8e761849453edcb4f5ea1f0"
+    },
+    {
+      "path": "tmp/kotlin-classes/debug/com/lifeos/review/v15/a/RustWebChromeClient$ActivityResultListener.class",
+      "bytes": 800,
+      "sha256": "56bb4ede9ebd51e0b69458d136dde3c982c2e36185b01a9ccb3c3b1d4e0edec8"
+    },
+    {
+      "path": "intermediates/runtime_symbol_list/debug/processDebugResources/R.txt",
+      "bytes": 366136,
+      "sha256": "ba33639f2672eb96455c867e41ee227e37ca2a2c55df9f2d039d9e60c9b5f6e8"
+    },
+    {
+      "path": "intermediates/merged_native_libs/debug/mergeDebugNativeLibs/out/lib/arm64-v8a/liblife_os_lib.so",
+      "bytes": 27566992,
+      "sha256": "77354e63881c5e3bad7c97ef4ebed776e05fd44568d0e048c04b364646007fbf"
+    },
+    {
+      "path": "intermediates/dex_number_of_buckets_file/debug/dexBuilderDebug/out",
+      "bytes": 1,
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "path": "intermediates/symbol_list_with_package_name/debug/processDebugResources/package-aware-r.txt",
+      "bytes": 218858,
+      "sha256": "27dc70a21feccd0b07d3ad369e711d351481130672def79d93ac1ba0ea243330"
+    },
+    {
+      "path": "intermediates/merged_manifests/debug/processDebugManifest/output-metadata.json",
+      "bytes": 396,
+      "sha256": "85347331d575518663d18d5f62d3f9fba8e2907eada755a48ddc67cbdf05ee58"
+    },
+    {
+      "path": "intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml",
+      "bytes": 3277,
+      "sha256": "d91ce1f66999700284be8562611ab2b82a3cce40ea5075d9fa61d61a77ea74ed"
+    },
+    {
+      "path": "intermediates/app_metadata/debug/writeDebugAppMetadata/app-metadata.properties",
+      "bytes": 57,
+      "sha256": "5d0bec607c73c93023f83bc5751a6dd19212f28acec199db40b3d1515f55cc64"
+    },
+    {
+      "path": "intermediates/packaged_manifests/debug/processDebugManifestForPackage/output-metadata.json",
+      "bytes": 398,
+      "sha256": "d28890250409242bce9e6b377d57007921e9690300b99cf23b3be7c0c3fc24bd"
+    },
+    {
+      "path": "intermediates/packaged_manifests/debug/processDebugManifestForPackage/AndroidManifest.xml",
+      "bytes": 3277,
+      "sha256": "d91ce1f66999700284be8562611ab2b82a3cce40ea5075d9fa61d61a77ea74ed"
+    },
+    {
+      "path": "intermediates/local_only_symbol_list/debug/parseDebugLocalResources/R-def.txt",
+      "bytes": 440,
+      "sha256": "06afaf66749d88aaa1766dbc39912f4c6a244bbbec0a3ca556498a76c846500c"
+    },
+    {
+      "path": "intermediates/merged_jni_libs/debug/mergeDebugJniLibFolders/out/arm64-v8a/liblife_os_lib.so",
+      "bytes": 27566992,
+      "sha256": "77354e63881c5e3bad7c97ef4ebed776e05fd44568d0e048c04b364646007fbf"
+    },
+    {
+      "path": "intermediates/source_set_path_map/debug/mapDebugSourceSetPaths/file-map.txt",
+      "bytes": 7751,
+      "sha256": "a7ef887537a8b5d1e2ea680d9d40e117539fce910c818dc445f464db0fe17664"
+    },
+    {
+      "path": "intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/arm64-v8a/liblife_os_lib.so",
+      "bytes": 27566992,
+      "sha256": "77354e63881c5e3bad7c97ef4ebed776e05fd44568d0e048c04b364646007fbf"
+    },
+    {
+      "path": "intermediates/signing_config_versions/debug/writeDebugSigningConfigVersions/signing-config-versions.json",
+      "bytes": 96,
+      "sha256": "d31e2c0c006d0991d24ed5c92b3c0bf3a8d1c06869f419f2676c81b0b38f2ffa"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/c1302c3eeac4a8babe723a54503f8c0d5cb11e6710782d998f8dbf09ce1f0dc2_0.jar",
+      "bytes": 110697,
+      "sha256": "9fa344480251def2d5085f2cfe91ce5bb41c0a09d84ebaef0d79e57cbe1ccd57"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/Logger.dex",
+      "bytes": 1332,
+      "sha256": "94d003831dc8c113c9cd4c61158af105d54d104d088011471b71d8fbd8235ec6"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/TauriActivity.dex",
+      "bytes": 2520,
+      "sha256": "10dd2f3a85188c84c14337862c3190c62577213780a08fff49ebcbd385be11c0"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/PermissionHelper.dex",
+      "bytes": 4244,
+      "sha256": "057cf0d3a9af3585f0e4f59b3290a77fefbe50be01e09528802dbeec3158d251"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/WryLifecycleObserver.dex",
+      "bytes": 2092,
+      "sha256": "e2b55245b8c27ef3ba3e3b13ba2f97d860a28efe4adb1e8f0b95067e971ba1e7"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/RustWebChromeClient$onGeolocationPermissionsShowPrompt$1.dex",
+      "bytes": 2720,
+      "sha256": "ef4b6719d8fbde8e383929a319f26a96e7781fd0b644fcad6027ae81f7b3a04f"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/WryActivity.dex",
+      "bytes": 7196,
+      "sha256": "29399e0cc3377c84a49233231394fb721b374b1ac1d793eaa8808f02154d5e89"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/RustWebViewClient.dex",
+      "bytes": 7068,
+      "sha256": "51369068cf8b2d4a972af93aec1960b5e118d4c9d203b05cbf8bac9c94502c21"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/RustWebChromeClient$PermissionListener.dex",
+      "bytes": 1320,
+      "sha256": "acd2f189c9a8aa05735c7c3a135dde4a969255ec2c61d78b2a6d3b0edd2c878c"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/Rust.dex",
+      "bytes": 3576,
+      "sha256": "638a10af74d3dd95059ebb39ebdabab41460d4ecd9aac847d8b18e9fe3e5e9d8"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/RustWebChromeClient$showVideoCapturePicker$1.dex",
+      "bytes": 2328,
+      "sha256": "0fa7f11ab0b76617cbacddd8f94e15523f1093c93af5be546a27bbf6b2ea0956"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/RustWebChromeClient$showFilePicker$1.dex",
+      "bytes": 2780,
+      "sha256": "78c19701aa43efa7d342c092ba94d5753155cb58936e7d05e03384b914f68a36"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/Ipc.dex",
+      "bytes": 2264,
+      "sha256": "8eb99059188bb428f1fbdf01a1e3f4787f2870a38bc5e496803a76f3520440df"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/Logger$Companion.dex",
+      "bytes": 3800,
+      "sha256": "3012442ac522cef2cd102c67f3655b5c3de85eda1a51a9ac4cc356a0cf9ea8a2"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/MainActivity.dex",
+      "bytes": 1628,
+      "sha256": "a00d1b8f021a6201e3091acba36bb8d14f266ff3e06a4edac95cca359aead541"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/WryActivityKt.dex",
+      "bytes": 1108,
+      "sha256": "6f901adc60600aedc5ff228737378b9ddcd857f0544e65c6d2bca2a8d38e628b"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/RustWebChromeClient$onShowFileChooser$1.dex",
+      "bytes": 2848,
+      "sha256": "c9fe204894e73e0f5a9d5ca51b06d73bd45aee859de63b4e0aba10409c3bfd33"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/RustWebChromeClient$ActivityResultListener.dex",
+      "bytes": 1312,
+      "sha256": "9e4bf66d0f7dd6b028a911bc00eccad97e2e533cf882a5ff419a3fa70eefb859"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/RustWebChromeClient.dex",
+      "bytes": 23772,
+      "sha256": "d896e3d48646fb98e2f07ef7f7c7175998bfe7dc2e47753bd3f4659cdff78327"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/RustWebChromeClient$onPermissionRequest$1.dex",
+      "bytes": 2060,
+      "sha256": "8de8c59b67eb0d3d4fc60a40be5db6d097ebee182ad35cc43f6851f80c0a38e3"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/WryActivity$setWebView$callback$1.dex",
+      "bytes": 1928,
+      "sha256": "4d1f3442f1c11299d66a3bc29b45d2e64218fb58c6c378d7a24d2f00b580e2f8"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/BuildConfig.dex",
+      "bytes": 1076,
+      "sha256": "24cd36adab293da350bfca2aafc655225cef14a1ebe4623581885448bb38d706"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/RustWebChromeClient$showImageCapturePicker$1.dex",
+      "bytes": 2204,
+      "sha256": "87ec6243a3f4bc82f47ff65e598962650b1d3a019c7a3dd9b5cc0fc4f2067601"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/RustWebView.dex",
+      "bytes": 8488,
+      "sha256": "f76867043770c961cf0dd94e14503804afc4c6dcbe5215a7591217d173ff8c29"
+    },
+    {
+      "path": "intermediates/project_dex_archive/debug/dexBuilderDebug/out/com/lifeos/review/v15/a/TauriLifecycleObserver.dex",
+      "bytes": 1800,
+      "sha256": "2c1d70748605af3ba563cab488b5a1886c387080540170a47da6f2b1568f0146"
+    },
+    {
+      "path": "intermediates/manifest_merge_blame_file/debug/processDebugMainManifest/manifest-merger-blame-debug-report.txt",
+      "bytes": 14086,
+      "sha256": "1fcd6b9790ec200a99b578a5a62c6b1b1ae02533dc7c4baf7de89920888cccfb"
+    },
+    {
+      "path": "intermediates/stable_resource_ids_file/debug/processDebugResources/stableIds.txt",
+      "bytes": 412952,
+      "sha256": "ac62492b6f478fde4a2791fd3f900be3dfc910739fc3a06c3c1373e81f49ccd0"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/mipmap-xhdpi-v4/ic_launcher_foreground.png",
+      "bytes": 18900,
+      "sha256": "b1d19b8b78d0ed6903dd35b7640afba29b4cf02f3780e0d1cd46d9ebcbc93695"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/mipmap-xhdpi-v4/ic_launcher.png",
+      "bytes": 7971,
+      "sha256": "44e5c3dc1dfb392f65e3dbcc9b986d30f10dd95b57e306657e56281b572fa684"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/mipmap-xhdpi-v4/ic_launcher_round.png",
+      "bytes": 7971,
+      "sha256": "44e5c3dc1dfb392f65e3dbcc9b986d30f10dd95b57e306657e56281b572fa684"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/mipmap-mdpi-v4/ic_launcher_foreground.png",
+      "bytes": 9081,
+      "sha256": "2425d59d27578f75ca97d31d9ae8385898badce3d6a1774bfc2f0fd191dc12c7"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/mipmap-mdpi-v4/ic_launcher.png",
+      "bytes": 3377,
+      "sha256": "75322a261ba38a23a25647af0d1298f204f3b3fafd317b8122a1b9a1f38284ff"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/mipmap-mdpi-v4/ic_launcher_round.png",
+      "bytes": 3377,
+      "sha256": "75322a261ba38a23a25647af0d1298f204f3b3fafd317b8122a1b9a1f38284ff"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/mipmap-xxhdpi-v4/ic_launcher_foreground.png",
+      "bytes": 29506,
+      "sha256": "ab9397c9827aef4b3a1f1f917fc722d54abcf26488880c8bf9c724d1e59ab905"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/mipmap-xxhdpi-v4/ic_launcher.png",
+      "bytes": 12392,
+      "sha256": "0b250fc4451dfd1e5a41128234d93225726a2984448b0b966af25677b167d8de"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/mipmap-xxhdpi-v4/ic_launcher_round.png",
+      "bytes": 12392,
+      "sha256": "0b250fc4451dfd1e5a41128234d93225726a2984448b0b966af25677b167d8de"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/mipmap-hdpi-v4/ic_launcher_foreground.png",
+      "bytes": 14102,
+      "sha256": "7a9ae0632bfe5b28a1e6e9a7b38982fef62be07c95de46c26bd4f901ac6b9753"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/mipmap-hdpi-v4/ic_launcher.png",
+      "bytes": 3524,
+      "sha256": "320e552422179b81dae014ee6cc00561bd6e7455767b28f5518b8862a8c7987c"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/mipmap-hdpi-v4/ic_launcher_round.png",
+      "bytes": 3524,
+      "sha256": "320e552422179b81dae014ee6cc00561bd6e7455767b28f5518b8862a8c7987c"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/values/values.xml",
+      "bytes": 647,
+      "sha256": "cdb0d72889e4b993d930109712e31ca6fa64f78fdeea6e5dae4e073edaf0cee2"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/mipmap-xxxhdpi-v4/ic_launcher_foreground.png",
+      "bytes": 40510,
+      "sha256": "27cf0cdbc78bec8b9a14eaedb084c541a3c191fe5db89766e831fbfd21ce955d"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/mipmap-xxxhdpi-v4/ic_launcher.png",
+      "bytes": 16751,
+      "sha256": "dae1ff05b101efea50e4b622fe6a3af8ba8f761162fa7c4fd864adc7cb39eeac"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/mipmap-xxxhdpi-v4/ic_launcher_round.png",
+      "bytes": 16751,
+      "sha256": "dae1ff05b101efea50e4b622fe6a3af8ba8f761162fa7c4fd864adc7cb39eeac"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/values-night-v8/values-night-v8.xml",
+      "bytes": 173,
+      "sha256": "42a0d892b03e9ff8f268e3f96ec58d54445f8863406ada0d6e1e44f6abb82751"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/drawable-v24/ic_launcher_foreground.xml",
+      "bytes": 1702,
+      "sha256": "01d1a6a6c1234eb7fe270d097eb283d72b9c95ae5118886f1b6573aad280f1f7"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/layout/activity_main.xml",
+      "bytes": 780,
+      "sha256": "68466a0a3006f183eb3af4e978d52f50a68087a1aac0880bd16eef3760153bcb"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/xml/file_paths.xml",
+      "bytes": 210,
+      "sha256": "cdb4effab9f579e06f0f49d5fde4b3909fc5f03e978c9ba9ce34cf5b9f4b6902"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/xml/backup_rules.xml",
+      "bytes": 487,
+      "sha256": "865cae97840e81b9950d70457a05c5c1125a68364b0a83f44cd3daa030bc7e96"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/xml/data_extraction_rules.xml",
+      "bytes": 1050,
+      "sha256": "cb029b35db0e976c087100424e16e14a6256b46962398887520e51508c3b5842"
+    },
+    {
+      "path": "intermediates/packaged_res/debug/packageDebugResources/drawable/ic_launcher_background.xml",
+      "bytes": 5606,
+      "sha256": "ed423c73a6f40a4d2909f0901e60527b3a807cd59e1b5593bcaae1808b1c6321"
+    },
+    {
+      "path": "intermediates/compile_and_runtime_not_namespaced_r_class_jar/debug/processDebugResources/R.jar",
+      "bytes": 801931,
+      "sha256": "c1302c3eeac4a8babe723a54503f8c0d5cb11e6710782d998f8dbf09ce1f0dc2"
+    },
+    {
+      "path": "intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/lifeos/review/v15/a/BuildConfig.class",
+      "bytes": 698,
+      "sha256": "5d30157e8198ceea2b5d91e2d4d87374d656f5eef0181288ff1698a98776da42"
+    },
+    {
+      "path": "intermediates/merged_java_res/debug/mergeDebugJavaResource/base.jar",
+      "bytes": 36030,
+      "sha256": "f4d36ab73a77dca801c95517e411988c7dacb466dd988f096301795ebf9dff49"
+    },
+    {
+      "path": "intermediates/java_res/debug/processDebugJavaRes/out/META-INF/app_debug.kotlin_module",
+      "bytes": 66,
+      "sha256": "ded618c2f4e87106bf041f27a2de2dbe40030a93408f1bfc6e65966ed52d8e5e"
+    },
+    {
+      "path": "intermediates/linked_resources_binary_format/debug/processDebugResources/output-metadata.json",
+      "bytes": 431,
+      "sha256": "a47cb9f6f1ac25d8fde169a6b58cbd665e9f215a62fd1c7258b1a98892a2a559"
+    },
+    {
+      "path": "intermediates/linked_resources_binary_format/debug/processDebugResources/linked-resources-binary-format-debug.ap_",
+      "bytes": 1684987,
+      "sha256": "e6aa4bf82bc9735851d2224c9e385a63ef7eeda6fd40705fb930f5f24f6e205c"
+    },
+    {
+      "path": "intermediates/apk_ide_redirect_file/debug/createDebugApkListingFileRedirect/redirect.txt",
+      "bytes": 81,
+      "sha256": "1ce7186a0b585a9675e7b49d52b77e87320649e278bb3762a09efaf08950df92"
+    },
+    {
+      "path": "intermediates/nested_resources_validation_report/debug/generateDebugResources/nestedResourcesValidationReport.txt",
+      "bytes": 15,
+      "sha256": "9c480558a2abf161482051a883120398c77c97be0a2c7a60df38dff324aade96"
+    },
+    {
+      "path": "intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml",
+      "bytes": 3277,
+      "sha256": "d91ce1f66999700284be8562611ab2b82a3cce40ea5075d9fa61d61a77ea74ed"
+    },
+    {
+      "path": "intermediates/desugar_graph/debug/dexBuilderDebug/out/currentProject/jar_187aab4ca454b6ffa9783197cc4ee4d236ee1ea3981001da37d1668dd1bfc26c_bucket_0/graph.bin",
+      "bytes": 235,
+      "sha256": "9d6815f59043e093fe4bd49fd1691a2697e4fe2411ce85c9585a8482044abeab"
+    },
+    {
+      "path": "intermediates/desugar_graph/debug/dexBuilderDebug/out/currentProject/dirs_bucket_0/graph.bin",
+      "bytes": 235,
+      "sha256": "9d6815f59043e093fe4bd49fd1691a2697e4fe2411ce85c9585a8482044abeab"
+    },
+    {
+      "path": "intermediates/dex/debug/mergeExtDexDebug/classes.dex",
+      "bytes": 9913064,
+      "sha256": "4c6a0829cb9104b56228f84e2a7b2118a2f5f14f0fa659be5612366064f4eabc"
+    },
+    {
+      "path": "intermediates/dex/debug/mergeExtDexDebug/classes2.dex",
+      "bytes": 2695972,
+      "sha256": "617d4d0f758d7a2b87f529f7687a4dccf86fcd5fa78d98e4839c414f3e2ece00"
+    },
+    {
+      "path": "intermediates/dex/debug/mergeLibDexDebug/1/classes.dex",
+      "bytes": 3064,
+      "sha256": "28d136c107ea3ab871e122b29c3cdb7c252809a884a97d509b20a4d1336c4481"
+    },
+    {
+      "path": "intermediates/dex/debug/mergeLibDexDebug/3/classes.dex",
+      "bytes": 55176,
+      "sha256": "56a613399c0523cdc13013c0e636f5ccd735b7fc37bd3add67c71fa147b469d7"
+    },
+    {
+      "path": "intermediates/dex/debug/mergeLibDexDebug/10/classes.dex",
+      "bytes": 27036,
+      "sha256": "5d274ef6e867868c7ddb8eb059e04e65abf9e82300e2f4e17790276efb75243b"
+    },
+    {
+      "path": "intermediates/dex/debug/mergeProjectDexDebug/13/classes.dex",
+      "bytes": 56140,
+      "sha256": "87e6a0bb85be1b7d144dcfc6c117e28161f323875012b9d0c7c1c1d49cb38dbe"
+    },
+    {
+      "path": "intermediates/dex/debug/mergeProjectDexDebug/0/classes.dex",
+      "bytes": 488604,
+      "sha256": "460454f55de21a5aa5b4c2a5f8d0e92a9ee35762aaab6b72e616288331bc3029"
+    },
+    {
+      "path": "intermediates/compatible_screen_manifest/debug/createDebugCompatibleScreenManifests/output-metadata.json",
+      "bytes": 199,
+      "sha256": "e85270788c5099ba577176a305cdbf2eb3aebf69026bdcd6ba2d76e8059d9e76"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/single/mergeDebugResources.json",
+      "bytes": 4162,
+      "sha256": "1bd20b68430377103a0e581c40f53e64eaee97aeea219af487ef20ced1feef75"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-mk.json",
+      "bytes": 7000,
+      "sha256": "869902b8e569621193eba68dbad9b0f06e383417e21d0032f94d3f8bd6ce12d8"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-tl.json",
+      "bytes": 7010,
+      "sha256": "4d01ef508cc44348a5b4c97a55312f1d01dfd325b3bfd202d4d88d0f69bc55b8"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-lo.json",
+      "bytes": 6983,
+      "sha256": "98858ef4bc58e4d299ee7ebd4d428a7bf7f9e93c34053a2235307c48c0329e24"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-th.json",
+      "bytes": 6979,
+      "sha256": "5c6114e392f19eabb19146f7c4b6842cba6f19bb5a97e0e6df351ef0d9693966"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-sl.json",
+      "bytes": 7016,
+      "sha256": "76904a534a2a1bc88ae68b273e0d1c5e5011a05aa60e24cd8484b02bb586abc1"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-watch-v20.json",
+      "bytes": 796,
+      "sha256": "f83ac011e53e04cb7c505719a0fa6964b515936a531c405285b51a27959a0947"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-fi.json",
+      "bytes": 6985,
+      "sha256": "e973f2ca8bfcb513477cbb253225a34cfec4af87f5f40a0b9bb02efbfef4c192"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-ne.json",
+      "bytes": 7005,
+      "sha256": "1597bd1b19ebd5d00ff80434358c48202f33d9e95ecaedbfdc3fbcfcfbb0d61b"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-kk.json",
+      "bytes": 6991,
+      "sha256": "6642b2a27468bfaf7bb44e3af0c6c38442927e0567ff6b3672ba167d9662956a"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-fr-rCA.json",
+      "bytes": 7043,
+      "sha256": "02510c742e8c7c745c3bb495ef95fc317a0516d43a667af86eca3032bdf012a0"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-is.json",
+      "bytes": 6989,
+      "sha256": "b7b48f128e0e42bd2884c021c60726b13fa0e0c2fbe1ae4b3baad9ab5626042b"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-bn.json",
+      "bytes": 7004,
+      "sha256": "09ab3275bf1dd41328e292606a7f9e5b0aac8510fb056d2309d4c261d77b7a60"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-zu.json",
+      "bytes": 7001,
+      "sha256": "f3da8ae6220d51e8e524ae57507c67b775b9ba0ef4b9685471fa75a0a5b26d60"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-w400dp-port-v13.json",
+      "bytes": 849,
+      "sha256": "5241901f6ef5f99306a33a08a2fbc557e75db0307f887f084748ea9d9f817215"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-v24.json",
+      "bytes": 1842,
+      "sha256": "ed262aa8d37cb73c716ebd96502c851fa46cdbda00ea0474d0a5ba284916b244"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-gu.json",
+      "bytes": 6992,
+      "sha256": "73c19859bb62cf297f5c58435665e287412ce051b560e0f958f2b98aee664b27"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-ml.json",
+      "bytes": 7022,
+      "sha256": "71795665a3c15594487cb5edbaa457f2f8a12b1bf54e56af15bcf4de73d31831"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-nl.json",
+      "bytes": 7000,
+      "sha256": "48ca1b4d1f5c96f8311815a177296d0d728305e0f0636dd3d000874e3f8b2688"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-ky.json",
+      "bytes": 7006,
+      "sha256": "1480cf20824d12df6f7abbbf696fd921f0df8c19befc16e921f39424b4785393"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-h550dp-port-v13.json",
+      "bytes": 744,
+      "sha256": "2a96b85dec97966e15f0d833def466b7cd76d6c01d69921ddba165eaf205d563"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-ta.json",
+      "bytes": 7014,
+      "sha256": "8638214c12ad0241e2c116dc5b1bdc166a64c8cd5a848a9fec6f2af8b95a81a3"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values.json",
+      "bytes": 206093,
+      "sha256": "75bf05053d4f043706717056859863ea259c9077d9ea4cc194163220817dba8f"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-si.json",
+      "bytes": 6997,
+      "sha256": "0e7005bda97454b5bea0739501fe731524cae5f0922e1eec560f0221a84e17cb"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-or.json",
+      "bytes": 6997,
+      "sha256": "695dba0e9b9627e762600fda9d5d89135f561b00a47f733cd76fa86c779d9994"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-v26.json",
+      "bytes": 827,
+      "sha256": "d59d4d3d756ae70e815bd7fe8c163065db8bf808dfab4d791ec73dfc2fe0f50e"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-pt-rBR.json",
+      "bytes": 7032,
+      "sha256": "8ac8fd7a7edbb108ba83fac26ae84a776e21af5741e98a5ca2aa104c154b08a1"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-be.json",
+      "bytes": 7019,
+      "sha256": "700b9d6a4492e3f021749414be1102e4334769f6d60bba080f4ce17a7ef0e687"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-ka.json",
+      "bytes": 6990,
+      "sha256": "698d98fbf6065872487157401dbeb25ed8d80b5615cbef490b8f284897a9218e"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-fa.json",
+      "bytes": 6991,
+      "sha256": "96c44a1c808393eceb5fd6a738adf55d0e275d7c573e3619e3f4fa0791196b8c"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-w320dp-land-v13.json",
+      "bytes": 759,
+      "sha256": "3e853a43b73957d1de80767268b78376442977926344f592e08a77c922e56a4a"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-ar.json",
+      "bytes": 7020,
+      "sha256": "4c55ed0a275441348e1ba900fb66c94de5138378ca1e0d7599c0829dacc57ecd"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-hdpi-v4.json",
+      "bytes": 753,
+      "sha256": "0f60c3ccf2119454b2c2963858ee256a7000f086f9b8a5dd397e928cefc1742a"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-v25.json",
+      "bytes": 788,
+      "sha256": "8c19ef16db8e7c19d238b104469e1cedbd347e0d3b75975fcfb1d345e05cf3db"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-ko.json",
+      "bytes": 6949,
+      "sha256": "acfab41eca4ecfb57850bccf3dabb64fe00fd67de65da1b8109983aabaf9b59e"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-v16.json",
+      "bytes": 737,
+      "sha256": "d159809b4074a3460e0d7721be59b37dcc168f264e6a460b755957f685ce0f95"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-da.json",
+      "bytes": 6987,
+      "sha256": "ed9487ff392bc79dee0f522ac7e86bf1465872982f68dd0d11fb151475f7cc47"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-cs.json",
+      "bytes": 7012,
+      "sha256": "81f34ad4d50b9659df6f51099995b262d6e4c9b289dba46926e580cc0889ebe3"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-h480dp-land-v13.json",
+      "bytes": 865,
+      "sha256": "4c32ccedc7b86df04819f9ee69cd4e3540c1d31ae0d614d3691c0f3d2a365edc"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-nb.json",
+      "bytes": 6975,
+      "sha256": "4d611e350e6ae9eb797f6b0c04d14abc17e3c1431cfa09d813fc4b06a9002679"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-large-v4.json",
+      "bytes": 1741,
+      "sha256": "0cc5761a86b5a98f7f64cf036c89195c9b44b6cf6f50989b6b6d80226d67fbd7"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-bg.json",
+      "bytes": 7009,
+      "sha256": "c14c6700ae463b73a1006782988de93408029ec395773c020fd9a8c5da72eb7e"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-en-rXC.json",
+      "bytes": 3029,
+      "sha256": "677c1e897b80cbbbc0e1d6167343d163cef38caaaaf07600bf3505f8bc7b3f7a"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-ja.json",
+      "bytes": 6955,
+      "sha256": "06a90676fd35ad8fc5c0fbfa300a7369fb6385e675ae8dc6a6577c520c317f37"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-hr.json",
+      "bytes": 7002,
+      "sha256": "f9aea4063ed9643c2a6c10186e45982def41d99ffd1c65212a7404718a9c4c01"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-h720dp-v13.json",
+      "bytes": 724,
+      "sha256": "28968c8025a0c70a8581425e6235630af8d3111403aa9969415ec985db0b9d99"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-en-rGB.json",
+      "bytes": 7013,
+      "sha256": "c3f6382d2bb600cc6fdaad44702e70ebaf7a2de8d045c31e0a94a29ee701a8a7"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-de.json",
+      "bytes": 7004,
+      "sha256": "197bd6407b3f02887e0eb52e683a005bac1bb2611b9627e0713b54bd2152ec20"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-hu.json",
+      "bytes": 6996,
+      "sha256": "9888709d033bfb73c405d35f4420540d87b37b3effdd42486b3b6b9a1fca8d68"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-xlarge-v4.json",
+      "bytes": 795,
+      "sha256": "c080ef71d770e3058db06b5ee4c48524770bd52014a5b9059555698c2dfd5a5d"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-tr.json",
+      "bytes": 6987,
+      "sha256": "d40230c8d1b297e190c60f2571919744c881a9d5d6aacb243874d00adb41c9a9"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-pl.json",
+      "bytes": 7014,
+      "sha256": "be7bd36a2ade0642397523ad4dda009f90dee64bf1bdd11e12265bf45da510cf"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-w360dp-port-v13.json",
+      "bytes": 849,
+      "sha256": "ea6d0e66e8be8d88b6f07289d8209391071867c891f89622246c95a297cfd4a5"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-v23.json",
+      "bytes": 3114,
+      "sha256": "d01019a6e5ade8831ed61b038e365c2d1c43950881d9f93dc924b18283d82749"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-ms.json",
+      "bytes": 6999,
+      "sha256": "a4541554e9c820e37f89f629dec0115dd675d12ad7dc82d00d8cd05a0bf5359d"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-sq.json",
+      "bytes": 7000,
+      "sha256": "a97c11e35e8e83818e9f702dd6e58d5c2e931f4b1f884ff840ae77ca27100424"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-v18.json",
+      "bytes": 695,
+      "sha256": "be79d4da4bcdf04a391ca03f58070136de3010e551e7c6e7450ed8dd65c845e4"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-as.json",
+      "bytes": 6993,
+      "sha256": "7907d9025e36cdab468bd982304a0b0c051b42c6f9edbb2efbee1545abac652c"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-mn.json",
+      "bytes": 6991,
+      "sha256": "85f5027971e59104a1751e856735c0b10e74d53d7bee49ee23b62efa01580c56"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/mergeDebugResources.json",
+      "bytes": 834486,
+      "sha256": "0027064eb8f1eef65d1beacc4bdb594ec2b05c33e843f914cae39443a70007ad"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-bs.json",
+      "bytes": 7010,
+      "sha256": "66a547e4e44a035ca66cb73618a0350abdfd08024c516b6e38d252f8187c7c3a"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-en-rAU.json",
+      "bytes": 2958,
+      "sha256": "067e1db6dc3b9834bedefdb89dc8f5b0d3e316c7a1cf872fd79d3b4b8969805c"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-mr.json",
+      "bytes": 6997,
+      "sha256": "7884c6cb1bf9679918e31f4b9cbec5a95a8aa2b65d26e41bbb807bfd6bb7a70e"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-sw600dp-v13.json",
+      "bytes": 2138,
+      "sha256": "90185457dafc0966080f6f5c4014b54ba282044626e8bfb98519d45c18f50876"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-w600dp-land-v13.json",
+      "bytes": 744,
+      "sha256": "6d140113ed362a03eecc89c98ff6b8b78b2d029768e1c8b724a8ed4096106487"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-et.json",
+      "bytes": 6997,
+      "sha256": "7c171598f78a5716c5c566d82ce9470da81e67e07899c50aa8e60d7dcd424451"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-gl.json",
+      "bytes": 7008,
+      "sha256": "2294972d2549d7bb9f9045bb06de602c98118da59573df9f073af5dd0e3a7889"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-vi.json",
+      "bytes": 6991,
+      "sha256": "7b426362a1ebac7ce951c244250bed3830b8dc2490f9904c2372b5ec460ccf16"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-h360dp-land-v13.json",
+      "bytes": 865,
+      "sha256": "0ddea0e43d10076999f90997bb7bfe483c5b51b71a33dcb200942d0600a97872"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-lt.json",
+      "bytes": 7026,
+      "sha256": "237da09437eec59a9756ea35a192c191437a53599f93a5157e4d68d8e610d18b"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-small-v4.json",
+      "bytes": 761,
+      "sha256": "5124eb6c5326736472fd25f0485463a022762eb7f722314da7c1ac108e3ae013"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-sv.json",
+      "bytes": 6991,
+      "sha256": "e8468c06af7812b0013c44e11ac7a4af7d09cc1b3153be12b70846d3fdec2ce9"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-b+es+419.json",
+      "bytes": 2324,
+      "sha256": "fcc1953ff284b114c2f72f13f98f6802352cff9a87dc7bf629bb3439ff5b222c"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-fr.json",
+      "bytes": 7005,
+      "sha256": "b96c39c8b94121bd641ee3c8a0b72b52362b1b28cc5a32eb246cfee298c677b0"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-in.json",
+      "bytes": 6993,
+      "sha256": "7fbecf9324e2b3e45ba14a76d739adbf977cd6707c945254f22f374d2e571550"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-ldltr-v21.json",
+      "bytes": 721,
+      "sha256": "970e783e11f62c4c192602199b38d39de2b713f6de16abdf3558c975f3524010"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-ru.json",
+      "bytes": 7010,
+      "sha256": "47e0375d3302aac024de91d9d59895c73e0752aec8994e91a3c3c35e62046d6e"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-it.json",
+      "bytes": 7002,
+      "sha256": "5df04b0433f43b290ede7c056fa7df6098ed4f0dc49cd21ee78900619c3fd857"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-zh-rTW.json",
+      "bytes": 6977,
+      "sha256": "68a75e2003e9465e9f1ba5736e33a8be77840fa23944ffdc475224397c63ea87"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-v21.json",
+      "bytes": 10694,
+      "sha256": "3ad12ea99f65ebc44e36cae6278d14d086e8ffcb182bd984184677075d914764"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-pt.json",
+      "bytes": 2942,
+      "sha256": "3a2ba0fa9e0d1ccfd315a608d8b844b575dabec614d7cd9b71f1256c4232fd64"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-ca.json",
+      "bytes": 7010,
+      "sha256": "39b7e57372622911c9ec73d6ba9bdccf3d6807414ebe68db55a8a81798013c22"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-es.json",
+      "bytes": 7003,
+      "sha256": "be8b398be4944ff6074803ec7172367fc065f59e1f0dc43b663d9f947e9fa892"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-v34.json",
+      "bytes": 2310,
+      "sha256": "4a17bedee8fb2f26c1a9678ffd05d8776535169be778ab25ed906b3cce9bd656"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-sr.json",
+      "bytes": 7009,
+      "sha256": "1fb0363334ca1495e5f934aee7893b530fb9e2fbb09c643971ebb58feb04273c"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-v31.json",
+      "bytes": 5741,
+      "sha256": "25fe4cbd6de8fcf45910a5aea20552a0cd0d22d062e033a2ac5ba7ba02d0b73a"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-land.json",
+      "bytes": 2501,
+      "sha256": "2e3665bb0bd2a4f69df8d8fe9e2ff0b90c4fa7304f39267496ce9ea87a910086"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-ro.json",
+      "bytes": 7013,
+      "sha256": "7d6042c926a30ee1cb3f956c99169406c7b4c2bfa94614390f316c9d23c60d21"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-pa.json",
+      "bytes": 6987,
+      "sha256": "edff9deece45618698b762276fa25339b31d6f34b27e978454756cb9aa43d8ac"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-zh-rCN.json",
+      "bytes": 6979,
+      "sha256": "db5e9c1d27644ce0564eacd11dbdbf05b10943082b097d1c1e0852ef93c71598"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-v22.json",
+      "bytes": 789,
+      "sha256": "9503f7e13ed8528b1ff1bf2e8c825a774a26170a06827ae67f3ff9f50ef5c674"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-es-rUS.json",
+      "bytes": 7037,
+      "sha256": "e6b81aabe7697521677fce919eaed0ca9e08f5ce5e9d2178dad296bacbc079fe"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-az.json",
+      "bytes": 6997,
+      "sha256": "25d6345534fee5621e51f9695f7b598279a21590c8a959b0a306a895bece17d2"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-sk.json",
+      "bytes": 7009,
+      "sha256": "de23569ccc3d81efc6acd2864fd75445f04a11325f3278f16794caf419cebfd1"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-af.json",
+      "bytes": 6987,
+      "sha256": "917da107e783b1ffdb12ee4fe4515e04c86b60f2148a4663967bf5e96daf78e3"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-v28.json",
+      "bytes": 2477,
+      "sha256": "1fac95679b6e2ef18d2e631e1ac26e9bc840fd32cac4ca5485f55aaef858030d"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-my.json",
+      "bytes": 7012,
+      "sha256": "5036fe1ad0092d7d40c063827970777f98fdf1bb46f3471556a8c4078ac36062"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-km.json",
+      "bytes": 6985,
+      "sha256": "9aa663aa191893778ff05efebae5eb9976dd01efb9de26b7bb2ad366e3d70378"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-uz.json",
+      "bytes": 6995,
+      "sha256": "86c69b56c5fe03fd14051433a026331ec30e243eef24d6c2f45f1c6053336433"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-sw.json",
+      "bytes": 6996,
+      "sha256": "d91dd08f5bddc8e9adbe422f75bea01b2b479fc2399c36a3d7396395f37947fc"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-hi.json",
+      "bytes": 7006,
+      "sha256": "0a061c76ae7bc10059c37fb01cba930f908de51febb2ff56206466f0cb3d0c53"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-pt-rPT.json",
+      "bytes": 7034,
+      "sha256": "106029782b87edefec19a2b8458430f9ad9e6b03a13c60edb9481348a1477fa8"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-kn.json",
+      "bytes": 7008,
+      "sha256": "973df07bcc79b5f638bdf2cffc43b25e5491ca628b7594dbd4799c2d19358040"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-watch-v21.json",
+      "bytes": 797,
+      "sha256": "42f0edc49f7d71219c7406301e9aa5ba84e3462129f4deae8b93af23bf6595a0"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-v17.json",
+      "bytes": 1061,
+      "sha256": "a61d92a8dfe091eb1deda36f8ac38991137debb0b6b150c355e40a3d2e415b8c"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-h320dp-port-v13.json",
+      "bytes": 744,
+      "sha256": "ddccfc705ee59dfa382cdba941ceb58e5f603a65a016a87348c875f19e3b5698"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-port.json",
+      "bytes": 700,
+      "sha256": "75c5594d7727882686ff60b87ebfca2d98186cb79970716db79d3d8971ff60c9"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-en-rIN.json",
+      "bytes": 2958,
+      "sha256": "cb9f04e61ff64e571c8e29e2f0085438b341a891ae1fb084b5ae7cf3b491327c"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-lv.json",
+      "bytes": 7039,
+      "sha256": "adc5d961d2451ed563300ce616b737b9536c082a4e02c818c756fdee3ba1586a"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-uk.json",
+      "bytes": 7016,
+      "sha256": "cbcd2d51b72d77ccd14f8f5336ac476943c9f331720db2653b90c816a14ffdb3"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-te.json",
+      "bytes": 7010,
+      "sha256": "129fe1ae015cb960cfb23cc97563cfefd2a30e5ca6dee90209eb3271f3a68a4a"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-eu.json",
+      "bytes": 7002,
+      "sha256": "1bac1ecff31667fa7c64f4591f890714fd36f3a5709214918c93731f2861011b"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-en-rCA.json",
+      "bytes": 2958,
+      "sha256": "fa8735605b10554ee79fa122ea12377af381c6498d8f03e77cbfc98f5f9e41b7"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-b+sr+Latn.json",
+      "bytes": 7066,
+      "sha256": "18195e6a80d3eb11cc39c8097a5a7926801e3b014deec2989b204fe69a22b695"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-ur.json",
+      "bytes": 6995,
+      "sha256": "595656131337e4f8527e0f1afc3c918936d7150b2a502c292346b38c120e0bb0"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-iw.json",
+      "bytes": 6988,
+      "sha256": "e6ddfdb796ed53c02a581daf73648ad66e46a738526761e4e7c8c3640729e16e"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-zh-rHK.json",
+      "bytes": 6977,
+      "sha256": "2596ad2a63255b14e35f02e9faf6067407af47aa2ac8a2241e1ce09270714e01"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-el.json",
+      "bytes": 7010,
+      "sha256": "29390a78ca5571e156712fb56a6b99741a7e6caaabd32888389722b222c8dccd"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-ldrtl-v17.json",
+      "bytes": 737,
+      "sha256": "a61117e1fcc0110e4ee882e380a431b9b4004971f9c5d61dced09bb37ae41897"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-am.json",
+      "bytes": 6959,
+      "sha256": "3d694bd3f38d4d888aee1d6338d88250e81f5f01f0544f745207c7a1adef6991"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-hy.json",
+      "bytes": 6989,
+      "sha256": "cbe6c07dace0954ec806f44e7eb9ec0881e0ea91422c10d22e6270d6c085984b"
+    },
+    {
+      "path": "intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values-night-v8.json",
+      "bytes": 4047,
+      "sha256": "e76f76a0e3f616ab555479d79af285f77904197296c93ca78de54831e7a43e64"
+    },
+    {
+      "path": "intermediates/dex_archive_input_jar_hashes/debug/dexBuilderDebug/out",
+      "bytes": 450,
+      "sha256": "fce00f224fd9e1a4a1dc4c85bd57788d9b27c7f7fbabc7c13fe9122eb5a7ee75"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-sl_values-sl.arsc.flat",
+      "bytes": 8788,
+      "sha256": "6ff040a431e8df5fe6b421e4fc44212826f9c30453115e68657ea225f9e74a36"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-is_values-is.arsc.flat",
+      "bytes": 8564,
+      "sha256": "20f5a5b22beb68a56afdd19c15809ea95eeb926c15959fba699ab36090a242be"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-ta_values-ta.arsc.flat",
+      "bytes": 12296,
+      "sha256": "074d39c9db3617958a12a55b2e2348e119932564db1802691aaaf303ad0650bc"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-v22_values-v22.arsc.flat",
+      "bytes": 932,
+      "sha256": "ab99df902f45a86d3701c51be80f56aa280181198357cea6d8c4773b450beaab"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-my_values-my.arsc.flat",
+      "bytes": 11952,
+      "sha256": "0967a98e43c95aa1c8ec9b14b15792f535a6bf4a597335ae24368856dcd5732a"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-am_values-am.arsc.flat",
+      "bytes": 9612,
+      "sha256": "04d8e2455eb95b8e407c698481019be64a1c78a16442601183a884aa7147457f"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-large-v4_values-large-v4.arsc.flat",
+      "bytes": 1424,
+      "sha256": "1765482716e24e5cc11c374c911b49a1efca49cb381b26d31ad357d0fea73dcf"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-sv_values-sv.arsc.flat",
+      "bytes": 8552,
+      "sha256": "866ccf2c772e4b620b95444bca9b8680e31785fcb5b3e012e856b5e9c10d6aef"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/layout_activity_main.xml.flat",
+      "bytes": 1192,
+      "sha256": "8c33357aa277e73395697cfc485f582325f409a12e2e3e3c4706f2c28823210c"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-fr-rCA_values-fr-rCA.arsc.flat",
+      "bytes": 9296,
+      "sha256": "2c62c0f48b33157f12ed910135c7183bdf137e3b1ccd18f8ab105908cd54587f"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values_values.arsc.flat",
+      "bytes": 877324,
+      "sha256": "d4645b9c84bc2c66f188f67e787811db76a07da467206c6ec4f4d5f9b6b72f1f"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-en-rCA_values-en-rCA.arsc.flat",
+      "bytes": 2696,
+      "sha256": "21cdb67b81443ac5b54742cef4565a99f061cc76c3019e1690f001176ba5e8ff"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-zh-rCN_values-zh-rCN.arsc.flat",
+      "bytes": 8828,
+      "sha256": "30167f786aedbfcb97902f2fe4f10af5e40b0d8d682251014a103e5e69dfa9bd"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-fr_values-fr.arsc.flat",
+      "bytes": 8892,
+      "sha256": "48e35c4908bb1f8f4550815873bc325a13f6e7bac9289a31770463dc6bd14d80"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-w400dp-port-v13_values-w400dp-port-v13.arsc.flat",
+      "bytes": 728,
+      "sha256": "57677d853f14bb268a3190501ff52f990e2b4303161449ab9cb90c2a6ad7f486"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-as_values-as.arsc.flat",
+      "bytes": 9432,
+      "sha256": "a9a3c017b0436f3939ac91de7e0506163e15dd7d32fdbd9dce08de1925516651"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-ja_values-ja.arsc.flat",
+      "bytes": 8880,
+      "sha256": "ba0076f645700a423ba30cfa24433d73d12e38b60ca492263ad179c76cc971e2"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-da_values-da.arsc.flat",
+      "bytes": 8500,
+      "sha256": "93aeb374786e0b9ff72e94f860959b01754247cec598435df47d950d6ca15674"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-pl_values-pl.arsc.flat",
+      "bytes": 8856,
+      "sha256": "cded8c2020cec7d5cb1aa3c793912705bc4582f867629e8f5d9cbcf8d3ee51e2"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/mipmap-mdpi_ic_launcher.png.flat",
+      "bytes": 3512,
+      "sha256": "0abbf515a11745c079ac8f5edf55c6a6239c96ddc5a714df18161106c481b2eb"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-km_values-km.arsc.flat",
+      "bytes": 11496,
+      "sha256": "fb403ac7d803b89070c7cd1379ed3b9ee82b6deb818a4838a0830669899033be"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-v34_values-v34.arsc.flat",
+      "bytes": 10096,
+      "sha256": "eb87ccbaa782d188d1aae42d3eb8b2aa12b99457d5d80225be7f60bc14d53249"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/mipmap-hdpi_ic_launcher_round.png.flat",
+      "bytes": 3668,
+      "sha256": "de7370a6d85c027e8a9dd50e6fbba68085a09a3a46225438231aa1f6ca9e1b57"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/mipmap-mdpi_ic_launcher_round.png.flat",
+      "bytes": 3524,
+      "sha256": "d05d2857afec94ffb6b6d7ec7d18b65429cebe0309ed6ed256ab2ced829d796c"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-es_values-es.arsc.flat",
+      "bytes": 8860,
+      "sha256": "625b99643c19f970650085529a5a0c02686d464d127a1e7c16feb877077705fc"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-si_values-si.arsc.flat",
+      "bytes": 11036,
+      "sha256": "c2838d17e91c2f0e981905df25989fe20636b808f49802434592de0a34e9eb8a"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/mipmap-xhdpi_ic_launcher.png.flat",
+      "bytes": 8104,
+      "sha256": "dd5d7294b772479052a884b21283ac1ead76897c991472036bbc1cf7c5f67ef0"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-de_values-de.arsc.flat",
+      "bytes": 8780,
+      "sha256": "252a42baee7c5d9ce4be5b8f08ed983618376acb5da958bff945302bc1d6ff8e"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-en-rXC_values-en-rXC.arsc.flat",
+      "bytes": 13956,
+      "sha256": "5ed05fa4d270d479a1963f7537c083eb51afe0acf52aa344b0f24205ef998173"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-ur_values-ur.arsc.flat",
+      "bytes": 9800,
+      "sha256": "d80af7e925d77c1f80a556cdfb6d513b615b2204ce65fa98a0788c7d1902ba6f"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
+      "bytes": 40668,
+      "sha256": "cbf7f450e2db360dc39b92c99c26a3c734a257480f62265984ee52247c0afb1b"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-b+sr+Latn_values-b+sr+Latn.arsc.flat",
+      "bytes": 9344,
+      "sha256": "f070ca947aba43cba2034d1c733d244fbea7e03f2b459fe3b386dd4b8d9303cd"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-land_values-land.arsc.flat",
+      "bytes": 3132,
+      "sha256": "3e0d913f060d4190a6e2a7d07f21f97ea87c23d8e6942d399733f8f0e14b245d"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-uk_values-uk.arsc.flat",
+      "bytes": 10140,
+      "sha256": "7b280be72bfecd190416a3bc0bae8f2562684ef38548acc590c64c0af135d26d"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-hi_values-hi.arsc.flat",
+      "bytes": 11280,
+      "sha256": "8c17762751e842aec7f75033cac7eab92ba17911a1ecf85a219969d1a1fa5e90"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-ldltr-v21_values-ldltr-v21.arsc.flat",
+      "bytes": 340,
+      "sha256": "1aef1b716a858c9f743adea6e551be9f6feadca189213a4c70850533a1cabbb1"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-nb_values-nb.arsc.flat",
+      "bytes": 8376,
+      "sha256": "5d75d054ce3b2cd4d554f7b23a039c3fa238e74807736b3c901e4655d136abbf"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-sk_values-sk.arsc.flat",
+      "bytes": 8844,
+      "sha256": "321379763371d2316fe864caf45cc2a8d3bb653499515be5ae8127ebf33ef0e3"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-en-rAU_values-en-rAU.arsc.flat",
+      "bytes": 2700,
+      "sha256": "773f9446597247ce03e9cdd0083caea6e89fef24fcbb02dfc503b3d8808e06b3"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-v31_values-v31.arsc.flat",
+      "bytes": 46000,
+      "sha256": "6cd2bf0ebba3ba1690ed5ca045865adadba8f5841d2fae05d7ce87c646cce49f"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-watch-v20_values-watch-v20.arsc.flat",
+      "bytes": 720,
+      "sha256": "3f2b01dec8e8f940ed8c491307a704237ac93edb6268e3f9513347c8e94805b7"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-ar_values-ar.arsc.flat",
+      "bytes": 9924,
+      "sha256": "21952502a3d8cf5f9879d11d4bbfaf741e06ff184e7611a85fbe8cdea151bd04"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-w320dp-land-v13_values-w320dp-land-v13.arsc.flat",
+      "bytes": 344,
+      "sha256": "c190598e0294208139c3205ba2e33aebb35bd68b238fe30408bc6bb1c5f44941"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-v16_values-v16.arsc.flat",
+      "bytes": 408,
+      "sha256": "b9cee664ed3ae0689b4d6fad01f2bd5953d7ae4754c421a99e2199e0162a3149"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-w360dp-port-v13_values-w360dp-port-v13.arsc.flat",
+      "bytes": 732,
+      "sha256": "e859605ab92787b41bdbdeaeb66e0524d72668916228f4872e8dde6a72c02805"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-lt_values-lt.arsc.flat",
+      "bytes": 9072,
+      "sha256": "3b6883662edc0e79fcbc9aea9045267a1edacfa9349b28c814cc396303d0fd10"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-h360dp-land-v13_values-h360dp-land-v13.arsc.flat",
+      "bytes": 800,
+      "sha256": "ee8e07643ec06ece46017948916172fd69b7b509a14005a13fb196ba2b0a41a3"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/mipmap-mdpi_ic_launcher_foreground.png.flat",
+      "bytes": 9236,
+      "sha256": "03db19a341f2dd66c0d37057266525b275add13b8c49905b6a7f6c498a27bb76"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-bs_values-bs.arsc.flat",
+      "bytes": 8792,
+      "sha256": "a7b01351846c9195597ddf1895ed1bd777359cfd38b652fe74d90f30ca3c80e7"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-es-rUS_values-es-rUS.arsc.flat",
+      "bytes": 9176,
+      "sha256": "ce01adf95ce3964eb15f1aa610ca631e05d439e2cdfebfffc3f5d8f81400a241"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-ca_values-ca.arsc.flat",
+      "bytes": 8888,
+      "sha256": "cb78cd88130bf7bd06dac1ed2c66b58e6dc6af208485b227c925bc86c1d771fe"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-v21_values-v21.arsc.flat",
+      "bytes": 40660,
+      "sha256": "bde28c992496802007ab25c0040cbb2cd0b3fa43a61e078801c39016911411f8"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-h480dp-land-v13_values-h480dp-land-v13.arsc.flat",
+      "bytes": 800,
+      "sha256": "70ef1fb2e18418765680a1c31bde5a0067c1894117868930c9fc281872d5ad90"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-hy_values-hy.arsc.flat",
+      "bytes": 10020,
+      "sha256": "5e9e39a6efe942f1205ce58b63bb108e444797c05c648a16bb8a9ef23c62c69c"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-or_values-or.arsc.flat",
+      "bytes": 9484,
+      "sha256": "52fe79f6f3e589aaf56ae29d15b6034e671e6352659ef1c0b14cef4d488d920d"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-h720dp-v13_values-h720dp-v13.arsc.flat",
+      "bytes": 284,
+      "sha256": "fd353c1a4a18d3541742ed9cfc489d869f9c195ed09221e6dde2e465ba6bdb08"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-ne_values-ne.arsc.flat",
+      "bytes": 11608,
+      "sha256": "b99bd321972f16f76442e71fa886b7d9fefa0112d55e57b7bc0b36365808ecf8"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-vi_values-vi.arsc.flat",
+      "bytes": 9008,
+      "sha256": "1c15378dce2b8e20084048ec4196321a0bedc06065364eb417c7e5c3ee24d626"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-uz_values-uz.arsc.flat",
+      "bytes": 8684,
+      "sha256": "aea6b9b5c955665b9beaecb68f1c74f4c45be417f97c90aed9875529a123ad0b"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-th_values-th.arsc.flat",
+      "bytes": 10820,
+      "sha256": "0c31b5df1758072d233245fef35dff1b9bbb41ab5282c12954093a7be117d54e"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/xml_backup_rules.xml.flat",
+      "bytes": 720,
+      "sha256": "e5aeb4558a2e4e6cebe35a8b22db5876afbc761c68ed632dd5927b261fe91c71"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-ka_values-ka.arsc.flat",
+      "bytes": 11460,
+      "sha256": "4db299509c0da2f0cc28a378194d4a20901d46786ca9c4a134c22fe655b30102"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+      "bytes": 16900,
+      "sha256": "0f9e686d5fcd763170c47eeb8d3fdd9ae0b940804b1657488763a94a7cd6b7ad"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-in_values-in.arsc.flat",
+      "bytes": 8564,
+      "sha256": "fa3afbe97a13529a1e42611e3eddd3aae0f1e339cfa4d5de7acc0f3c95654716"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-it_values-it.arsc.flat",
+      "bytes": 8760,
+      "sha256": "abee86444534c08bd777c9153d7d2d1ee3fa73c2c2b14cbb26a65ba9a1df253a"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-pa_values-pa.arsc.flat",
+      "bytes": 10672,
+      "sha256": "364f1f75bbfb11a4cac625a43f9f7975e5afcf7e1d69e3b65c8580d47d339873"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-v26_values-v26.arsc.flat",
+      "bytes": 1052,
+      "sha256": "cb9e7dada399629acb33e3fac8d12f69621b65c78f7930c423e10df508529c09"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-lv_values-lv.arsc.flat",
+      "bytes": 9136,
+      "sha256": "b1800169b7c526a3213f9dcebe8491ab0598068947a2fd0653c295c6eeb2238b"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-bg_values-bg.arsc.flat",
+      "bytes": 10340,
+      "sha256": "2f8e56d9e20d1c8f34786be3ae1c1c30c3d3447f8eeb7bb4921db82d9ff8a7d1"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-h550dp-port-v13_values-h550dp-port-v13.arsc.flat",
+      "bytes": 292,
+      "sha256": "4fd8ed60b6a4e682ade32a41855a3e0adae81cd91bcbf0c20ddd591ce2c46f6e"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-night-v8_values-night-v8.arsc.flat",
+      "bytes": 5488,
+      "sha256": "2548c2fb2985e5747f2b82d109553341634117de6aeda9e388b50edbaa31c938"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-iw_values-iw.arsc.flat",
+      "bytes": 9328,
+      "sha256": "01a2901f6307cad95983995ac1d2ed76d3ac08a5a8051767dbaeda37a012983a"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/mipmap-xhdpi_ic_launcher_round.png.flat",
+      "bytes": 8116,
+      "sha256": "6324dcdb75d7578b273c3a8066dd32c1aa3c1834888fe312c72c5deaf82924b1"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/mipmap-xxhdpi_ic_launcher.png.flat",
+      "bytes": 12524,
+      "sha256": "545dce487fe91814324620ccc72b96e54a502dbe06fc74e9833f589c8ef2dee3"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-fa_values-fa.arsc.flat",
+      "bytes": 9628,
+      "sha256": "ec390a46bb11c6f784c2ad21094369cc6e192c814caa61dfe45670b1ecbdc77d"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-ldrtl-v17_values-ldrtl-v17.arsc.flat",
+      "bytes": 480,
+      "sha256": "f0a0e84fd3b15ba9a9d4b2dc518b9b399957757d302c59c2724bd7642ff9411a"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-ms_values-ms.arsc.flat",
+      "bytes": 8588,
+      "sha256": "1c77d65063501e31a57f70ab2ea82e60e43e8f3f75a8189adb30b882db14657c"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/mipmap-hdpi_ic_launcher.png.flat",
+      "bytes": 3656,
+      "sha256": "4dc1b36efacdc3c4dec21c91f8add0bdd876c624648b2363797ec2f2cd44b6aa"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-v23_values-v23.arsc.flat",
+      "bytes": 5736,
+      "sha256": "fcc152f46eae142411fe5e06e7a0132fe6df392190367c54b1be47cfbab1df50"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-ky_values-ky.arsc.flat",
+      "bytes": 10160,
+      "sha256": "db394dca794e85a9d84b7d986b941a6b0d2f6f039b3f0d4924029d80785e8a09"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-kk_values-kk.arsc.flat",
+      "bytes": 9848,
+      "sha256": "6975b812a9f26961c494042f906f3b21c12931e06e854f8a3ce6eca9b0a8edf6"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-port_values-port.arsc.flat",
+      "bytes": 252,
+      "sha256": "6580a0018f17948cbca6f2b8474e12c93476e30d5a52f0b1c6788b33f861490e"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-hu_values-hu.arsc.flat",
+      "bytes": 8908,
+      "sha256": "9bfee8838b38a31d25ccaac4d0bb92586f7e5f127143462da406945753662f6d"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-ro_values-ro.arsc.flat",
+      "bytes": 8872,
+      "sha256": "ff901b465c5f30b0d16a83bb0f5763ba69ec93f474429632f56e3fb386e758de"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-mr_values-mr.arsc.flat",
+      "bytes": 11052,
+      "sha256": "fdae7120b351a4fa4dd90994fda541ade236ea1f050cb67f6adba0a29cd1ff6d"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-en-rIN_values-en-rIN.arsc.flat",
+      "bytes": 2700,
+      "sha256": "e88845ffb8739c592b328ce31880bb62502273c4eed3d47c95adc10f13c03cc8"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-mn_values-mn.arsc.flat",
+      "bytes": 9956,
+      "sha256": "12a9415b91f6873b449089cdbc73c281772f22ad33b846eeb70ff8e235413946"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-pt-rPT_values-pt-rPT.arsc.flat",
+      "bytes": 9176,
+      "sha256": "a17a5bfb74772246254a5bc659b07dbdce9c85b19de806c794fa1d0e7f6353fb"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/mipmap-xhdpi_ic_launcher_foreground.png.flat",
+      "bytes": 19056,
+      "sha256": "68b14cc80eb495cb105ceb1347f30560d4ea6efb34263eecc741549fea6a675a"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-sq_values-sq.arsc.flat",
+      "bytes": 8772,
+      "sha256": "4c749e63067f615e58112d3886911cf28854129814e5061af91794d2aa2ce10d"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-nl_values-nl.arsc.flat",
+      "bytes": 8672,
+      "sha256": "c573a59599cfbe96f7799f1b585cf432874cf558f384c3f8789b88478a61e1c3"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-v25_values-v25.arsc.flat",
+      "bytes": 580,
+      "sha256": "55a00dca7aabceac2bb8a47920f9f3cf181d1558b928133f5243cd54d791e266"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-bn_values-bn.arsc.flat",
+      "bytes": 11316,
+      "sha256": "ec1e2a5c544195592932386f7cdbe2cf66e179a256bd2c8ac39f494f3ed41aae"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-w600dp-land-v13_values-w600dp-land-v13.arsc.flat",
+      "bytes": 284,
+      "sha256": "aef4a98c576319c3d732cf64a646ca272a1b6bcc01d68b0b7712c67efd0ca8d0"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-small-v4_values-small-v4.arsc.flat",
+      "bytes": 492,
+      "sha256": "9a2a26cc54c01b1bf64f7532766acee107582de2ed651890493a89e10ae95e3c"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-v18_values-v18.arsc.flat",
+      "bytes": 244,
+      "sha256": "6089d60e438c7000fb2e2bdc49fd8b237e3727f0a2d9b7f8e9859a243bcdc825"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-hr_values-hr.arsc.flat",
+      "bytes": 8800,
+      "sha256": "2bdb76da57bdfaaa7259a7fe40bac4576671a6d55090192f63e0303e61dee857"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-sr_values-sr.arsc.flat",
+      "bytes": 10052,
+      "sha256": "4d3416505821a5940955e3124ca108bb5807dd72c01ec60a8cb5748ad8dce8b1"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-tr_values-tr.arsc.flat",
+      "bytes": 8640,
+      "sha256": "84b94658281aa4c8ead35587810e12644362f24ee8624f71acb9baf05f9112e8"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-ko_values-ko.arsc.flat",
+      "bytes": 8664,
+      "sha256": "61d57d16365df6ee32d67357919155a8dc6d56c8b402553603dd1214f63e021a"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-sw600dp-v13_values-sw600dp-v13.arsc.flat",
+      "bytes": 1712,
+      "sha256": "eee45d0fc3e4457e595523a878c0a4749c4331dcb799f363fe0e3cbad6e7f262"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/mipmap-xxhdpi_ic_launcher_foreground.png.flat",
+      "bytes": 29664,
+      "sha256": "27c3a74a92c4a829a9722a94a11ea1378b78d7e42d0852dc895cfb6b3d28ac35"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-pt_values-pt.arsc.flat",
+      "bytes": 2692,
+      "sha256": "de34e06438760d61e95ad26287bd1180128e3ede3c8b29e8cd93d2f0aab4cc19"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-h320dp-port-v13_values-h320dp-port-v13.arsc.flat",
+      "bytes": 292,
+      "sha256": "496257ecb2b80ea16fe4b29fd44ca6fe3faf69396b5ee6736082e9d62ffbcdf2"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/mipmap-xxxhdpi_ic_launcher.png.flat",
+      "bytes": 16888,
+      "sha256": "584936cbf05360737f01deb0d52d72966d966b351feec88fa9556cfd9f572335"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-et_values-et.arsc.flat",
+      "bytes": 8660,
+      "sha256": "034c76865a1fb651db4bd0a8a48bc8bb01dad1fea422cb49d725e6dfabfd1dcf"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-mk_values-mk.arsc.flat",
+      "bytes": 10116,
+      "sha256": "b5aa414762a3a6e4b4984135ba3cb2e88a35640370707d471002697aabfba31a"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-az_values-az.arsc.flat",
+      "bytes": 8768,
+      "sha256": "d3d081f2b71a05adcc59b1d25f4d93fd8ada3376dde8f79bbedc5133447f2aa1"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/drawable_ic_launcher_background.xml.flat",
+      "bytes": 10768,
+      "sha256": "fe7ef14e400225cff0b52aae9445f8929c78107502936d616997ceb73a1e3d68"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-ml_values-ml.arsc.flat",
+      "bytes": 12316,
+      "sha256": "585373438816c48f4e4aec81f91edfdd273797f90f214fb8c6559afc8065d80f"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-zu_values-zu.arsc.flat",
+      "bytes": 8756,
+      "sha256": "6a4ec0ebc55137fe5f57d1cd35c00db7dc5aad83237f5803f61d6340b7e71624"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-ru_values-ru.arsc.flat",
+      "bytes": 10248,
+      "sha256": "9e3b5e2dc89180cced4d8bff4b4b7bf0d701bff6122486ac14d98a32055898ca"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-zh-rHK_values-zh-rHK.arsc.flat",
+      "bytes": 8832,
+      "sha256": "dd712371c522a7d8d28b8654998fd6925e1cbacf630f92054a98e55ad94c6e1d"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-v17_values-v17.arsc.flat",
+      "bytes": 3692,
+      "sha256": "834e7a12e330351ea079b9d7f4ff9d6bfbf6371c6b1c513775c0669af4625ea5"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-gl_values-gl.arsc.flat",
+      "bytes": 8932,
+      "sha256": "6632e4afdd50684a499f80d1f1443c8bddf459a6355ed7aaa9cd1d1adfd7f478"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-en-rGB_values-en-rGB.arsc.flat",
+      "bytes": 8728,
+      "sha256": "03a53916fb99e14568192ed0c965c1a6f7273e00f379013fc5c4e121cf18bdd3"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/mipmap-xxhdpi_ic_launcher_round.png.flat",
+      "bytes": 12536,
+      "sha256": "fc344556c8a84679229bbded3562fe849d4ab0a339f2abb28a8e7d03e55a8cbb"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-pt-rBR_values-pt-rBR.arsc.flat",
+      "bytes": 9136,
+      "sha256": "dc06d0f051342f1e44878ffd88ba1b3efd231d42b474af58e717c6b47b079157"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-fi_values-fi.arsc.flat",
+      "bytes": 8604,
+      "sha256": "2429d0399bef9efbd86cae353facd1c02f660a69914739c866317eb78ec6c9ce"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-lo_values-lo.arsc.flat",
+      "bytes": 11004,
+      "sha256": "71a0f4311ca53489814b1933718a7cfbbe67315d9f4cd1009a0a65349675a178"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-b+es+419_values-b+es+419.arsc.flat",
+      "bytes": 6688,
+      "sha256": "1ffcfcd81976267cff5f1539c3b04845bec080a5d65a478ba8987d43823dbd9b"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-af_values-af.arsc.flat",
+      "bytes": 8460,
+      "sha256": "3b44d63d3b92d6d381504734518261c1f1f03c86d997699e7e66e762a2e181fc"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-cs_values-cs.arsc.flat",
+      "bytes": 8836,
+      "sha256": "210a60331f2b353e4d5c15cc7991c4edea9ef6151287f8028f5e47936e0ebcc1"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-v28_values-v28.arsc.flat",
+      "bytes": 1808,
+      "sha256": "5e65489feb942291de5f483a3c4376513848e17b643269c6af1cdc31b262529c"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-xlarge-v4_values-xlarge-v4.arsc.flat",
+      "bytes": 576,
+      "sha256": "e3680aa855be4d27539a7f8c0da8017ac4400fa9eea2376b6065f20cd5616faa"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-v24_values-v24.arsc.flat",
+      "bytes": 1792,
+      "sha256": "bdbd4cf486e61790bf6b30fa8c858ac3799a30fa43483138fc7116d4c150c335"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/mipmap-hdpi_ic_launcher_foreground.png.flat",
+      "bytes": 14256,
+      "sha256": "eb6c6b1dff2a434b27d9d58d382bb6310d640bcbaeb9dd7318c75e2cb9b2a112"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/xml_data_extraction_rules.xml.flat",
+      "bytes": 1372,
+      "sha256": "76e1df4b471743adaf85a0e0176f4c35afed18cb0383225c36ec59210e99a022"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-eu_values-eu.arsc.flat",
+      "bytes": 8748,
+      "sha256": "cd15144b0a9c3037765aea33d3d00e713cc45695ebfe52f63706a4f7d7eafa44"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-hdpi-v4_values-hdpi-v4.arsc.flat",
+      "bytes": 484,
+      "sha256": "9ca3736c517e8a4ccabb37f1ae7cc739b5feaa580dd062d0f6ddd57180b2c15b"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/drawable-v24_ic_launcher_foreground.xml.flat",
+      "bytes": 2728,
+      "sha256": "11aff63216ea2b09f44eebe52d0d9df12b42ebbd33351d99b98b7868b714e9a2"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-el_values-el.arsc.flat",
+      "bytes": 10508,
+      "sha256": "82f66667d7138eb750175efc012ba5121c9a318615d51c12dd038acf6e934867"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-kn_values-kn.arsc.flat",
+      "bytes": 11848,
+      "sha256": "fa52be554b05d16f4fc887a24f3ca92432d404a517b041ac1810726fc8b9d01d"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-be_values-be.arsc.flat",
+      "bytes": 10360,
+      "sha256": "ddfc6df6410dde24d4966ca0d6e85b4398d8a08406ef58ffb8378ab113fec55d"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-tl_values-tl.arsc.flat",
+      "bytes": 8876,
+      "sha256": "da6aa6e36e4c8bd1a14549f74ee50c886d2aa10ec8b4bd45dc6d02a52d209e2d"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-zh-rTW_values-zh-rTW.arsc.flat",
+      "bytes": 8836,
+      "sha256": "f8e2d98cc3b74449da1fb9756360ae31a1d2aa49d28acd329bb36817a099c48a"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-te_values-te.arsc.flat",
+      "bytes": 11924,
+      "sha256": "b42d92df7fcac38dd3e931d7ce5a822e8eac31c074bb92e02deb9049b7f6ff9d"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/xml_file_paths.xml.flat",
+      "bytes": 328,
+      "sha256": "207f697141c06707ab7f4eca6a54c2d96044b780508739e85ea455d1d05fed0f"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-sw_values-sw.arsc.flat",
+      "bytes": 8704,
+      "sha256": "dbea6596d67391d4fb2035239c62c0abcf62b35abd555bec19fc2b379d93efe2"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-gu_values-gu.arsc.flat",
+      "bytes": 10988,
+      "sha256": "1cda47bfc886c7fdb17463b28ccf9a85d83149f7789d9cca5de6425f500cb8c6"
+    },
+    {
+      "path": "intermediates/merged_res/debug/mergeDebugResources/values-watch-v21_values-watch-v21.arsc.flat",
+      "bytes": 900,
+      "sha256": "027fba0711373f18f631d2c6dc762f33789ab78fa77fda763bae424d14dfcd10"
+    },
+    {
+      "path": "intermediates/navigation_json/debug/extractDeepLinksDebug/navigation.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "intermediates/annotation_processor_list/debug/javaPreCompileDebug/annotationProcessors.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "path": "intermediates/incremental/mergeDebugJniLibFolders/merger.xml",
+      "bytes": 739,
+      "sha256": "605299db113f098ac0869ff35d1b1b61ba86fcbc5e237dcaf60ac1d1defe272f"
+    },
+    {
+      "path": "intermediates/incremental/mergeDebugAssets/merger.xml",
+      "bytes": 1174,
+      "sha256": "9b33463dfb6dfd8ea2b91e6b418c924d3c2ae1f1798da31b8d3b74ee1fc89746"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/merge-state",
+      "bytes": 11213,
+      "sha256": "b206dd2a7322516b7963ecd6097e5086052037b2a6467dbe83d191f77d4e373e"
+    },
+    {
+      "path": "intermediates/incremental/mergeDebugShaders/merger.xml",
+      "bytes": 554,
+      "sha256": "464c359433891cf0cd60d7d12892eec326bce4a7b57b043f4a00880fc3b051ed"
+    },
+    {
+      "path": "intermediates/incremental/packageDebug/tmp/debug/dex-renamer-state.txt",
+      "bytes": 1400,
+      "sha256": "46127749a26f107291098d00f33eaa3d7ff50e88997d307d2d143c7a13cb04e0"
+    },
+    {
+      "path": "intermediates/incremental/packageDebug/tmp/debug/zip-cache/javaResources0",
+      "bytes": 6358,
+      "sha256": "555025642e47342d85ff37168a699754c4332b65652355f2c9075f269da04c0d"
+    },
+    {
+      "path": "intermediates/incremental/packageDebug/tmp/debug/zip-cache/androidResources",
+      "bytes": 79923,
+      "sha256": "5f9bb450c98102b8d73ab3e96a2c222f6613519b472240b2f0474c4f73136eac"
+    },
+    {
+      "path": "intermediates/incremental/debug/packageDebugResources/merger.xml",
+      "bytes": 7577,
+      "sha256": "5ac7045e04f87a6e85ecc80709729f5f4dade80eca26422dd449f48b88d4231a"
+    },
+    {
+      "path": "intermediates/incremental/debug/packageDebugResources/compile-file-map.properties",
+      "bytes": 5264,
+      "sha256": "c692293f63ef396b547dadff9db3357b6b145584809b21badebaec9e131ebe8f"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merger.xml",
+      "bytes": 1955758,
+      "sha256": "1801ff91e5e3fd30f13a816ef306e05ef933f313153b44c3a42c78a891466b9f"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/compile-file-map.properties",
+      "bytes": 5240,
+      "sha256": "aeb006381cf855c65e31bb6b0700af84129fa4d0e80cceb76ccc8f2a8a847e53"
+    },
+    {
+      "path": "intermediates/incremental/debug/packageDebugResources/merged.dir/values/values.xml",
+      "bytes": 647,
+      "sha256": "cdb0d72889e4b993d930109712e31ca6fa64f78fdeea6e5dae4e073edaf0cee2"
+    },
+    {
+      "path": "intermediates/incremental/debug/packageDebugResources/merged.dir/values-night-v8/values-night-v8.xml",
+      "bytes": 173,
+      "sha256": "42a0d892b03e9ff8f268e3f96ec58d54445f8863406ada0d6e1e44f6abb82751"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ar/values-ar.xml",
+      "bytes": 11376,
+      "sha256": "ca9ca2caf3c69c52fd21107de6233e7791703d7a6ee13173e7097eb1942dc3c0"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sv/values-sv.xml",
+      "bytes": 9914,
+      "sha256": "9e32a93f18016e6337b423ffaf6c460731b885f28486e759238c0aff6e3ba6ee"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-el/values-el.xml",
+      "bytes": 11852,
+      "sha256": "468bee9de513860ff73d42d30f354a9eb2c0c81477b490e487eb08ea587f2888"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-es-rUS/values-es-rUS.xml",
+      "bytes": 10192,
+      "sha256": "5dcc9208ceb20758c18b334dbe5f1b761283dbcbd02f666930ca00b48128bbad"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hy/values-hy.xml",
+      "bytes": 11372,
+      "sha256": "0d185bd11d6610bf92f97977781ebb1d18706d0a33608d8969069b85b2c8ce22"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-uz/values-uz.xml",
+      "bytes": 10046,
+      "sha256": "9b2cd6ab4f2660e684f3616e25dfe327755ddbd8dba0b8f197b7f3695f6f7dae"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v24/values-v24.xml",
+      "bytes": 1555,
+      "sha256": "efdd439557c73e9944e0e81dd6d5ab04fbee4e8747d3f447c8049be41928d130"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-cs/values-cs.xml",
+      "bytes": 10241,
+      "sha256": "9d718da4b4f4afd80422d8f7922fed8e336af76802c6791af27be57baf20747e"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-b+sr+Latn/values-b+sr+Latn.xml",
+      "bytes": 10155,
+      "sha256": "a2e6dcada2da395f6e4f7acb5ccb5bcd326eeaa52ba734531633645ef2871fe7"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sk/values-sk.xml",
+      "bytes": 10248,
+      "sha256": "03fba20e923435cde839e42e2b9c5a76232fd151b376d606eaa8eb8891d10892"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-or/values-or.xml",
+      "bytes": 10841,
+      "sha256": "fd50fbc360ce4b22d54087bce7fde4e44ca96ddeacada622402a7531bc6e40cb"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-mr/values-mr.xml",
+      "bytes": 12384,
+      "sha256": "4df26a2091f7cd5549f01bfa5857018b83bbd306eee2cda04af7e21de21a213a"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hdpi-v4/values-hdpi-v4.xml",
+      "bytes": 340,
+      "sha256": "aeb3e3cc14cfe8aab64b2c16c7752c5eb5cdcca6f7ccbbeb58239e79d9ce3278"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pt-rPT/values-pt-rPT.xml",
+      "bytes": 10192,
+      "sha256": "bf482062b417b0d3f71c669051af8bbac091544742590654e8011647f2b36679"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-gl/values-gl.xml",
+      "bytes": 10290,
+      "sha256": "1dced9501d77402ddc7fbf34c28d19f169a98367e26e67ac495a50e807d74dcd"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-kk/values-kk.xml",
+      "bytes": 11205,
+      "sha256": "0117f35e649c7f6e56175cd159d825d1cffacfbed86796272d0c68362df2588a"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v25/values-v25.xml",
+      "bytes": 427,
+      "sha256": "c916b7f852bd7ff7ede47eb2ce3ffa2d2337ce42fb343cf05f0f547f5c7c324c"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-w360dp-port-v13/values-w360dp-port-v13.xml",
+      "bytes": 555,
+      "sha256": "145b693e4fe2499f665da1bc1aa4c34f396461f007c18e87a34f06c40b88da4e"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h720dp-v13/values-h720dp-v13.xml",
+      "bytes": 130,
+      "sha256": "2098413653006b4122994b881b7f230feaab06ee5b423551c8fa075f7ed7a262"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v23/values-v23.xml",
+      "bytes": 5476,
+      "sha256": "92ee48e60075fbc2cca0be39f4c991c23c86f0d116a5a3ddad2c8db8c3f61b36"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-xlarge-v4/values-xlarge-v4.xml",
+      "bytes": 481,
+      "sha256": "2a6e6021e3d12bc2b4454138a1c840c17031422e809a99e24e30613cc3d019c6"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-es/values-es.xml",
+      "bytes": 10222,
+      "sha256": "64a122efc75944214e1cbc92b0c560827319d8baae830c1cfd5bd44b43af763e"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h550dp-port-v13/values-h550dp-port-v13.xml",
+      "bytes": 128,
+      "sha256": "f7d357c9f691f14e6008af020ed3bf781a6e7f5551db57bd6079199f4cb57ba9"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pa/values-pa.xml",
+      "bytes": 12026,
+      "sha256": "33fd9145e405801ca4409d27a458cc7a5dde0f04c7759c8cdaa85a316889ed88"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-uk/values-uk.xml",
+      "bytes": 11536,
+      "sha256": "80b124a673dc7fb78ea811cdf4f6053c24db0a42d1c638000037286354cf2fb1"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zh-rTW/values-zh-rTW.xml",
+      "bytes": 9856,
+      "sha256": "f9f430cdf0eefc750e4f48e969873e7fff252c20ff48290ce448b7f97d975b1e"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rXC/values-en-rXC.xml",
+      "bytes": 14717,
+      "sha256": "814016998050a805e29bd5d3a4d47843aff4dd65de59d965b74468c3c0e49be8"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h480dp-land-v13/values-h480dp-land-v13.xml",
+      "bytes": 624,
+      "sha256": "3290474c39713a954df2170183b7d61c11aa9e9d5f600c305b237409db566e65"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-lv/values-lv.xml",
+      "bytes": 10521,
+      "sha256": "dbc157d7f8d0c50af3d843fbf5dc3d2212be1c89c5fa2f850348cc5dc407aabf"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-w400dp-port-v13/values-w400dp-port-v13.xml",
+      "bytes": 555,
+      "sha256": "0b27b88e402c8709c0dcfba7fd028d01225d8c431b8f158db7726958637e4ea1"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-lo/values-lo.xml",
+      "bytes": 12341,
+      "sha256": "34b0b5794bb2e117bce28cfeefb58536538be00798328076fdc6eb94dd95c21d"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-tr/values-tr.xml",
+      "bytes": 10004,
+      "sha256": "471801a970492396f8ff97267aa842fab2227c437a74f3eb2bfae081f3d34a2c"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-km/values-km.xml",
+      "bytes": 12820,
+      "sha256": "36739046f74af4f8e236552d2f4c243634f5b67caea3491e8492bd9d5bb31deb"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zh-rCN/values-zh-rCN.xml",
+      "bytes": 9844,
+      "sha256": "fb359eaa99fb2cdd5cb5611d3410f41bc68b58b5a54fb4d9fe940a864272372a"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-watch-v21/values-watch-v21.xml",
+      "bytes": 737,
+      "sha256": "e64deafab9fde5b450c9e169865c5469f312596e4f293f84698935f2b99ad826"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-iw/values-iw.xml",
+      "bytes": 10708,
+      "sha256": "9b8cc52c8a282843b46c569d92d57233f7c885b7a54c82ab1b5c34a61e544f41"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v21/values-v21.xml",
+      "bytes": 38894,
+      "sha256": "e37e688928a7e6f8ab1eb42fb4a112a161839a874a10a0e0ab729980844a0bd1"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ru/values-ru.xml",
+      "bytes": 11648,
+      "sha256": "f456fb279412eaedcb539353e930ccf5870d2143d57e2975ca25e50268612f0e"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hi/values-hi.xml",
+      "bytes": 12609,
+      "sha256": "0a09d1b43f70ec83e2751659b6d308ec80dcd5002109025e4dd0a1ee0ebe80eb"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hr/values-hr.xml",
+      "bytes": 10182,
+      "sha256": "afb56e06295f15c49d7e93be723ae6c13a9ff23abcd8ebb95caf4d22db0f25b0"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rAU/values-en-rAU.xml",
+      "bytes": 3675,
+      "sha256": "e84473ef89e5f8d6cb55a6ee15b5983964f5fb638292bbe5133b9edbf47ad778"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-w320dp-land-v13/values-w320dp-land-v13.xml",
+      "bytes": 180,
+      "sha256": "38cb9c46e8387e7592c10be9236a91916a705bba22e3d89f7f83667c0513b643"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ldrtl-v17/values-ldrtl-v17.xml",
+      "bytes": 340,
+      "sha256": "916b9333613b41c3c78803643adce5e7acf19298e84b5f232af6aafd23796a75"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-kn/values-kn.xml",
+      "bytes": 13169,
+      "sha256": "c357becf947f68ab748eb02a2334f8f8d22fc890143abba0a1ebc0e73f5e24d3"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-b+es+419/values-b+es+419.xml",
+      "bytes": 6501,
+      "sha256": "7d11e9a47bcc865f58e75e090268d5d431c33846b59230412412aab6707c3928"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sw/values-sw.xml",
+      "bytes": 10064,
+      "sha256": "34f0cc8b6a43fd45c0877f04ced296f3653b49cc21b9eefa85bc861eca3c4155"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rGB/values-en-rGB.xml",
+      "bytes": 9746,
+      "sha256": "b439cf01964c29149e3c1f5ba4c2fbf6c9b50cdba3b7149cfdeff57f5053d1ce"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v22/values-v22.xml",
+      "bytes": 777,
+      "sha256": "762c8de596a9f70939a3b381c6391c65b58dca95e225e40bef43f2ee518c2aec"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-nb/values-nb.xml",
+      "bytes": 9741,
+      "sha256": "077a049434da7844104f2786d5bf76669631d0aade479fbf1e70519842451631"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ml/values-ml.xml",
+      "bytes": 13624,
+      "sha256": "17c3809538083bad966db007d76eb6fd6ec5785ec63cbd8a241cc5aefa510527"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v26/values-v26.xml",
+      "bytes": 897,
+      "sha256": "2426553c6ef0acf78efcc94591ed878b82529c819f358bdebf099fc171159a2c"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fa/values-fa.xml",
+      "bytes": 10987,
+      "sha256": "b0362acce0634014da7f725e291464ff82833a58f41ca838159296da436144a4"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hu/values-hu.xml",
+      "bytes": 10269,
+      "sha256": "0d0285c2cc6af7b03b9d2e0c13468f3e85587a5a42645d0b43519480e4a13bf6"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-th/values-th.xml",
+      "bytes": 12159,
+      "sha256": "d7f249aedeb8db7e32c64b2c3d41d6ac9888d345cdbad3ed7de8409114b6c58d"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-small-v4/values-small-v4.xml",
+      "bytes": 348,
+      "sha256": "5d43d6131584551ff0b13c5dc4b48c7561c5291569cb6c17aff6ecd165a5a349"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-in/values-in.xml",
+      "bytes": 9925,
+      "sha256": "4fc67958e4c451edd4247ca6abd6ae22ee93da4ec0063035aaf58e0d47523704"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values/values.xml",
+      "bytes": 818322,
+      "sha256": "039935359d063e499e217363bed031a552d88cdbfd15708fea4130d68e639441"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-te/values-te.xml",
+      "bytes": 13242,
+      "sha256": "130f51793a41abdcbf5a4fbb18ef96947b68d47f635dc412126ae37cd63cb511"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-w600dp-land-v13/values-w600dp-land-v13.xml",
+      "bytes": 118,
+      "sha256": "e1c79bcda60f952b8190f2b484134a2fd91678373fd86b4940ab1727d658c358"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v31/values-v31.xml",
+      "bytes": 44215,
+      "sha256": "9d1b4d8e1e2816747461dc2b74b46e247629d7b02cd164f16cb5faa67452dcd7"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fr/values-fr.xml",
+      "bytes": 10263,
+      "sha256": "878ab0ec9fa0824f0a3bf1cbd21ac2b732acdddb32c9095d24ffb466ccc38971"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ro/values-ro.xml",
+      "bytes": 10256,
+      "sha256": "f5fdc8689b8e385c6dbdf6e5b06aab9ecdc31162a1ce7b012f267be37d869d6c"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ca/values-ca.xml",
+      "bytes": 10268,
+      "sha256": "9b919658a381932404d58199a9c7c2b6f3fa0af6ef49c69992a0ec0ff769931a"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-large-v4/values-large-v4.xml",
+      "bytes": 1246,
+      "sha256": "a15c4e23631e613ebef42aeff6667a0d0c04d2e86ebf88031a652720e3e2b79f"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-it/values-it.xml",
+      "bytes": 10129,
+      "sha256": "3c1b30c828790b97759c1d7cb6b4ee0131cc0d00a3e03e0e1f21890a208857a3"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-nl/values-nl.xml",
+      "bytes": 10036,
+      "sha256": "72a8eb866e857eb575707f04eb287f382f25427b980be0d82f1f6cf36da40e29"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v34/values-v34.xml",
+      "bytes": 9779,
+      "sha256": "8d041a82fd5d08d18d2d34a0cd5202e768aa028c4c81030bf9f9ff469222586c"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-bn/values-bn.xml",
+      "bytes": 12652,
+      "sha256": "f50f10887065fc1f5e0a1d87293c45f47119e6db04a6141fe213b6ef11c38b70"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-port/values-port.xml",
+      "bytes": 119,
+      "sha256": "363da4851cb03c92728e0c29fd5dc417af0ad79d573353173be7999f4fd8c8d6"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ur/values-ur.xml",
+      "bytes": 11156,
+      "sha256": "11fab6b66a22eee455aa96771bcbafd654bfad19d3a4bd8a841569d29101d5b2"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-am/values-am.xml",
+      "bytes": 10968,
+      "sha256": "aa73c6f78995b00935565b91ceb13354d9af55761e3b42ea42a83e10e2a923dd"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-as/values-as.xml",
+      "bytes": 10791,
+      "sha256": "bf1510db9179a88e0b18680b8e86e57d6b9a114fd599a9657960b9ae6e6f2acf"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-mn/values-mn.xml",
+      "bytes": 11312,
+      "sha256": "eb51865a9847a298e650135c6df10a7d114719fccaa8c4dc10bb686213bde13c"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-is/values-is.xml",
+      "bytes": 9928,
+      "sha256": "869e8df9eeaa4ef230ec86d524dcbc1aa9d8572920be7184a0b803185a1bd74e"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-gu/values-gu.xml",
+      "bytes": 12318,
+      "sha256": "e3bdc566fb0b2aea51f9e0d6170d2dd2437a25c74e24c095e171de75b5733809"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-af/values-af.xml",
+      "bytes": 9824,
+      "sha256": "fac8157902aee29275cc7b6fb0c4d3ae552fb98897fb1668e2812a10cd6712e1"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-land/values-land.xml",
+      "bytes": 2949,
+      "sha256": "4a079a16c92debb7d27e9b9f78ea4c18914f723190d4d2ab7c0ac599d5c36900"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-bg/values-bg.xml",
+      "bytes": 11688,
+      "sha256": "14390ccee5fb87e4faa8fcf2b07ebe9c45f8688bb7bb86895c4a9aa2f9638ecd"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sw600dp-v13/values-sw600dp-v13.xml",
+      "bytes": 1531,
+      "sha256": "31585ea4780a3885ae9ebb79076b34a8fc3f7ea4924a8a0b8e4a88600ca3d62c"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-lt/values-lt.xml",
+      "bytes": 10475,
+      "sha256": "5e0c7ddcde821c2ac8241829c11733db0e466cea39ad6c08d09da23ceb498958"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sr/values-sr.xml",
+      "bytes": 11426,
+      "sha256": "8fe1c2695726613980d90862c8bd97c34db837efecabc361019754dba85263d2"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ky/values-ky.xml",
+      "bytes": 11511,
+      "sha256": "487a1e51a4e683612892b1cfcb296f6192c5302fa30f257f884bbc2337eb67e0"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-tl/values-tl.xml",
+      "bytes": 10237,
+      "sha256": "1c87bdaac4cd09326d2a6ec81ddfbb0e2f808c2389c8ff32e84a2ef1fac59400"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-mk/values-mk.xml",
+      "bytes": 11466,
+      "sha256": "a8cfcec2af67730acad6da46d38194f8e08c57233f317ea093c1a22781e3444a"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-bs/values-bs.xml",
+      "bytes": 10176,
+      "sha256": "1e334c06f00fa3e0c556d17b862a3cdb0b748d80ddb32f38c7fdb701fb440502"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-az/values-az.xml",
+      "bytes": 10130,
+      "sha256": "acf937c56d1a7898e4f4e8bac2d4ff2cf2bf79fb1d93322b42199185c3019809"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zu/values-zu.xml",
+      "bytes": 10117,
+      "sha256": "4a1839bd4737c9806414853fd7a8025ad07223dadf451dac52ac04c6a1d7b312"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pt/values-pt.xml",
+      "bytes": 3783,
+      "sha256": "54adab95e4d6a1818a75f7f7cdf6506b2bdf8c48110660f4d4227d6e0639c434"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-night-v8/values-night-v8.xml",
+      "bytes": 4783,
+      "sha256": "4361ff12a5002a01914cb3461f2231bc7899459b8528ec17e8d0fa142fc684b3"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ne/values-ne.xml",
+      "bytes": 12938,
+      "sha256": "02a38e474640f19e36bf84298af53d1063d2312d2b4c14fc1e728445840fb497"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-de/values-de.xml",
+      "bytes": 10142,
+      "sha256": "6ea04160de3eddc75a2812c49ac34f59f3d32a9f25d1741af2ca847d3b90894f"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zh-rHK/values-zh-rHK.xml",
+      "bytes": 9848,
+      "sha256": "5cbacc0adb48543f6ea5ca860a3960864ee829c2a28ed9e3367578fd8209cd30"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-da/values-da.xml",
+      "bytes": 9861,
+      "sha256": "ebe8cc498ef85fc9888346943457b8dd31fe6d734ecc609848d443641644bba9"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rIN/values-en-rIN.xml",
+      "bytes": 3675,
+      "sha256": "e84473ef89e5f8d6cb55a6ee15b5983964f5fb638292bbe5133b9edbf47ad778"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v16/values-v16.xml",
+      "bytes": 236,
+      "sha256": "037f04b118e652961e8fd9d02ae2b0fd99fc288d3480158e560e2a629d98835a"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-vi/values-vi.xml",
+      "bytes": 10367,
+      "sha256": "25c83d42c708d4967e4dbd054fbab7826e3114ff18138ffda2e4f88b7da96625"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pl/values-pl.xml",
+      "bytes": 10257,
+      "sha256": "34479ffa7ef2ad257d0668a98e8016f0e56a7a51238727914d0dfb1616d039bb"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v28/values-v28.xml",
+      "bytes": 1970,
+      "sha256": "721d6bf1fbf35946da9d65546b72fbad65a4f6f0fc4ea1d3784b7f6002121117"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fi/values-fi.xml",
+      "bytes": 9967,
+      "sha256": "b6a07ff7e43e8f5e04e6a3c2ac67070d4b7a5e03a1ab951d8212b26687973cb7"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-si/values-si.xml",
+      "bytes": 12375,
+      "sha256": "5b89b6474a267c10eeec9716523d4983d1d177ac3e15cf99451c6fb5634200db"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ja/values-ja.xml",
+      "bytes": 10240,
+      "sha256": "3264574ab89e9a311807a7cf4a7a3a114567f2e7058689198b3f2e1065220882"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-et/values-et.xml",
+      "bytes": 10022,
+      "sha256": "b300bfda8d14187f3965a54f87def39df97dda4b0a88a5672c74578acbebeab4"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ko/values-ko.xml",
+      "bytes": 10026,
+      "sha256": "eb29d0dd08e48a9561d26ab6d5aab0f7318ad593b315509b6330821a792ac15f"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pt-rBR/values-pt-rBR.xml",
+      "bytes": 10155,
+      "sha256": "c116fef46223395c87fc80c5049746367fbd4e4fb1161c6d01866def64057fea"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-eu/values-eu.xml",
+      "bytes": 10112,
+      "sha256": "9abcc781066a544cf8e7f6275508ba906008ef61ef12d288afd75ccc355771d7"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ms/values-ms.xml",
+      "bytes": 9950,
+      "sha256": "ef401c2a8c54c7653f82e656fa2df0d42413b68b4e6e0e6828a6d34863505914"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-be/values-be.xml",
+      "bytes": 11760,
+      "sha256": "552beb5ec57c72819c98e91725c35b0197b5a12a104b642dc9e4a8157878aa60"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sl/values-sl.xml",
+      "bytes": 10194,
+      "sha256": "6e0de66ad1d328f179fdb3e15eabcdc131927bbcf76814429a6afcd35ceed13c"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fr-rCA/values-fr-rCA.xml",
+      "bytes": 10324,
+      "sha256": "c8885aee568811190c7ce55f5cdffe714d51d0b048cca22b55cd734327c35544"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v17/values-v17.xml",
+      "bytes": 3553,
+      "sha256": "cb64d32badb9ca8e75516890df3f4c551b4fe8e8c95eda029a11985ed9d306f8"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h360dp-land-v13/values-h360dp-land-v13.xml",
+      "bytes": 624,
+      "sha256": "704978576d149d2536dee7adb1d5ec265397f793173d62c51abbce39c698a749"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v18/values-v18.xml",
+      "bytes": 112,
+      "sha256": "14211cb9c56f886ea3425aaacdcae8da116bc30c3004ca97e4b55e872c19ccfd"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ta/values-ta.xml",
+      "bytes": 13608,
+      "sha256": "2a146b4d9d454843db4e60cb28496dd621c1c165df7fc76ec9f1a93dcb1a79e2"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rCA/values-en-rCA.xml",
+      "bytes": 3674,
+      "sha256": "128bbe1c010429c2235a0eba07f7b260a2f1c19e5173569e94792fe2368f8e3a"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-watch-v20/values-watch-v20.xml",
+      "bytes": 566,
+      "sha256": "9ead46493c852e3e2d73f9223c9f9138df75053524ba3f34f4313b7cd22101dd"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ka/values-ka.xml",
+      "bytes": 12787,
+      "sha256": "8f6197a6bf17c6a58c54da7a546c93f264c2a53b8cf231df5450b44487b3a40e"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-my/values-my.xml",
+      "bytes": 13253,
+      "sha256": "6292fac90be39c131c4f249343d13db3ebe4616ad730f5151713022a607705fa"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ldltr-v21/values-ldltr-v21.xml",
+      "bytes": 176,
+      "sha256": "fc3931b74bba07b71cf99cf47e26ba59656a9d0ba1ec1d7188e47f16d6a13415"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sq/values-sq.xml",
+      "bytes": 10141,
+      "sha256": "ed78544b64b867c5c5bc99dbc201002a8896a1f0539d8d868743e2dc69c5c7b6"
+    },
+    {
+      "path": "intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h320dp-port-v13/values-h320dp-port-v13.xml",
+      "bytes": 127,
+      "sha256": "47537e73ed10dfa37dd0b3eca4f21709e0584da455ce190e5dc9e87c5ee05c8b"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/usr1sfWFSSBcA1ZJiPycCh7Zarw=",
+      "bytes": 3696,
+      "sha256": "f14fa7864f1a61bb9a6e2fe9ffaf1f911f03a44ff5d06172b1ef84b3ec30a2d9"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/PxGoO4NBeGvzVnmEAhNg+MIdqTA=",
+      "bytes": 87206,
+      "sha256": "9c65ecf1d475b296297be8d8d10a36cfe8f454ab04c71796893e28167874b2c9"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/oMIaSrEnBtYWL3Hwl6_5yZns6Z0=",
+      "bytes": 60791,
+      "sha256": "15943082d87bcd78830398fa377f2c8b12643de290d0906ed8e49a2d335ddb54"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/KA_6U8hneuiLSuaRqM9lEwLCIDs=",
+      "bytes": 25987,
+      "sha256": "0ce067c514a0d1049d1bebdf709e344ed3266fe9744275682937cdcb13334e9e"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/IpdP76A+lBirc_jGslYB_UwIXjA=",
+      "bytes": 223,
+      "sha256": "e5ec0e428993b81d86236221196d23637681fcbbdd5d5a2c7ef5f89eca78edb8"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/NCvp73rFRmnkrbkxoTGHRDZfCP8=",
+      "bytes": 1747660,
+      "sha256": "f31cc53f105a7e48c093683bbd5437561d1233920513774b470805641bedbc09"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/EAUchBOnrk3rHuAb30fX6KwSQfM=",
+      "bytes": 31906,
+      "sha256": "4733ce6afbb1c7941989ae581ca7bfc28925c0afc8f91c3e5f5f0500da6c9f83"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/ati5gpZwJqVqCTIOT4zUdk9va0k=",
+      "bytes": 11657,
+      "sha256": "65308a06b1c00ee186cb9e19321383f043b993813f1522c47f4a3e3303bdba41"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/5wdCTDM7tC5PjTNRFUx8zo6qH6o=",
+      "bytes": 231,
+      "sha256": "e2c8bbcf1f1034d3fc860dacb53defbd27f0512c6baa14edf03d8f389d6e1001"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/c7FxfRj1KKEMbUaN88XRbBsWxls=",
+      "bytes": 7661,
+      "sha256": "041d65e8566445b97a2ae741227ce05ab6783c783a83e6fb173d8abc9eabd55b"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/tymq1tmEia74XMFVy390P7fHgcE=",
+      "bytes": 11504,
+      "sha256": "f99bc7e162bffaa6273973606e4cb89fd21c7cd95fb4f5a33c72ee8939bd7d31"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/rWHURgkQzMW9XMpUALiRneJaUUw=",
+      "bytes": 29371,
+      "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/xijr7_YoDROjkz7am248C9HxqW8=",
+      "bytes": 1261352,
+      "sha256": "f03039a7d2ef503c930af60136635a5aa5a9986b40f53b207186194495be76cb"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/zhef+y4GsQh4jc9tWMhrKvSglWw=",
+      "bytes": 2042,
+      "sha256": "f9cef016ce1819cf2646d022d67bdc7211c6e60d5fc8f399db944b026916542e"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/22riZZDcVpb6l0eB7BFtlJE8kqU=",
+      "bytes": 42953,
+      "sha256": "632a0e5407461de774409352940e292a291037724207a787820c77daf7d33b72"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/_6+kEa+K9gWuwFGl1kbMsQ9Y8bk=",
+      "bytes": 1872366,
+      "sha256": "d049251816b3f6d6b045f79ba6b2802d992a08ec414d2e70c3e62ef3f9b3dd13"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/7ff3V3aJ6j1EQWX0FNDwf3AmRAc=",
+      "bytes": 68235,
+      "sha256": "de10d78b35a33c1ade2607b63c29b3b70a856cad821b5bc711a9018eed9a43ab"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/wpTD32sG9wchFravIv27zST2kgI=",
+      "bytes": 15476,
+      "sha256": "5bfd0937dfca3e7ba522a996d37d0e3ec514ac829a1131de5e8d4aa2594361f9"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/qhVgIYbWbghpdx3qxc3fdMAke3g=",
+      "bytes": 64553,
+      "sha256": "713e8a94392a3f589ea8ba0510d63e03868397e24756a3f681284d827f5dce3d"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/i8RCMauL9StoWwjhdxmpJZQ6voE=",
+      "bytes": 19247,
+      "sha256": "bd783acd2f9738845d58380f46f45b5cde95d0cb03027d56725338b26bfc4d72"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/l+urWcXm6ck5tIKC1mmONkw5lCw=",
+      "bytes": 12204,
+      "sha256": "ea8c05ab1d133b3a4abe9c8122dcde6119f387634974d2642d93f9406253b48e"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/BQ8UxdylwzNlQqlckF_3P6VP7dI=",
+      "bytes": 3149,
+      "sha256": "e4ad7607e5c0477c6f890ef26a49cb8d1bb4dffb650bab4502afee64644e3069"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/JycMGW0ktodNbfHOfXZrnbPwQqY=",
+      "bytes": 247908,
+      "sha256": "7ab072324a84b56a23fdbf31040adb6d0f97c64fb5ad0965ff7834849ffea5ce"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/3OLF6PxPKPE1V8mOBSfnl_YJQko=",
+      "bytes": 193874,
+      "sha256": "f7db732c7a7ef11aade02dd69a93c20a26c43b87a57e0c42c486cf7464167f77"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/+kx8eaHkniV8sBhdb+PSCQKSPrg=",
+      "bytes": 199,
+      "sha256": "5bb62aa8a7a408f176f465719da940e9884dc0906b8cedb657ab222281a02424"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/vp_sXaBpR3L9Bdxvy1cg1ChVRjQ=",
+      "bytes": 6875,
+      "sha256": "0ef151b4191734878dec89f7c2a088f9e0b0022cb2a92acc3331539e77eb1ff3"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/5WjNKcdpXcs71SGMuteDfTqZcoI=",
+      "bytes": 67902,
+      "sha256": "37c197b5d5c97a909f470009ed0f6efa0ab8f6fe344778021d1b6750ebff2f48"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/eKyQr13Nj9Kh7iMBwBVdiicuF4I=",
+      "bytes": 34311,
+      "sha256": "314f13628fe01ba4b0d4f43959f78ac4fb153859325cc5ad5dcca5ed9bf7d6bb"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/EC2SHklphjQw6lRomm2Y+s44ZTo=",
+      "bytes": 50064,
+      "sha256": "4f5b02cc0ad1d10380a7764bdecb7d881e1202007c5633fd6618bb7ce6d32eb4"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/JLUrlc9g+O6bZE3o1WXReN+EvPM=",
+      "bytes": 1620120,
+      "sha256": "c3c53333a2172a80678bda1803e39cff45bec6ae3e9c7d4f44a81ec4e2ab18dc"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/V2jophrYzDwoQk8jSyE8P7K_VxI=",
+      "bytes": 64641,
+      "sha256": "00d20868d48eda5be85a3f88ae5ad911b64d5746660b7190fa5316b8c807e356"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/_EBSn9_IR3BMSFKTaO3f+6JVNwA=",
+      "bytes": 227501,
+      "sha256": "d19ee4f4c616611d74d4908531caa6f81bd97cb0a2d8a96fc08cfad3b1f50076"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/zOJN6ZMAABictOJV+hs5+64rsNI=",
+      "bytes": 206,
+      "sha256": "2c3fb2fb23e3f9d300881e1e1d61789d923797f3f5a8b43a86ab3adad8c59dcb"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/BnvSZUEoT23fDIknGZmDh8l+UWU=",
+      "bytes": 6304,
+      "sha256": "f97daae3e5fa12312593041412661117b7d82fa70ff2a1db45bb7092f1ce19ee"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/v962pFTEHt_H61T_9Os1IxNdxtg=",
+      "bytes": 55298,
+      "sha256": "14f7429cff9f2f50421a36b237a1de35d8a2c8deffcbe1e0163c6e51a2defe56"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/KSLNAtm9nNJTLWeDty3RmtHMM7o=",
+      "bytes": 32498,
+      "sha256": "5e55d4349aac06f0dc7a1d94bc2e4c1f2ca38b64f81448f2c1bdb4626ac23cff"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/+YhkY4JT6NQByD8yBpAF9Sn1aCM=",
+      "bytes": 188652,
+      "sha256": "831cb9a10747b1d8351b2e06c27effd9d431b01f034ee59684b31881ef764d8b"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/3znCWyFPXmMkEsfeT+43dpI9vPw=",
+      "bytes": 60577,
+      "sha256": "1e343917ebf27ba96fe4dc52b1cad7fd32b738fbc6355bb6cd5b3b305d7212d0"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/Q91P25G2_MFEW45XCY+B3O2G80o=",
+      "bytes": 141483,
+      "sha256": "70e718fd5b47a440622e4ee587a137c865faeff3acb175a6a3db4aa58a90011f"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/73xhcbqKO+gtMN59L5w3Pgz6I88=",
+      "bytes": 35177,
+      "sha256": "1f75b3cb79621362c3b9adba7d3f98eb81ccec3c9e0927bedbb97575c5537751"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/25xCjjNaIIsv9ZV9SS04qCOk0Lo=",
+      "bytes": 287265,
+      "sha256": "f6e11937ae3bf23ccfccdb31500c7707551a3c5772ceafef4b06e75b052d48bb"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/wJunkCVbA92TqNxZbNzZee5sa6A=",
+      "bytes": 1894,
+      "sha256": "0979a3d91da3a70dc42b5660d1d382424d2482b947a87f7a88ae1989622cdfd0"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/YMidEjwE9JGt65YWlQxg3ZndAtA=",
+      "bytes": 41837,
+      "sha256": "fd9b2223b5472f2acd9ed17eb4a8998edf8717966147a381a61cb8cb19791333"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/DmI0lkpO4Q7Jksf4Cx_CSP__L2k=",
+      "bytes": 50743,
+      "sha256": "78bbca42d83262eef1fbb3062cc2422b5e01fc1417f4242d0200d6b532576966"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/iV0mArNTBDjZxHerS1oUyybP_eo=",
+      "bytes": 219,
+      "sha256": "428e6953adc645011962394427abf09d0e15904b7f189f9469f876ae238f0a05"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/2KNeMG36zHWZf1KIhV15mhSvldc=",
+      "bytes": 16023,
+      "sha256": "067047714349e7789a5bdbfad9d1c0af9f3a1eb28c55a0ee3f68e682f905c4eb"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/jyfBeSx++iA0UqHABkKXn91Togc=",
+      "bytes": 202632,
+      "sha256": "b23732edbb3511d937fea1ffef047b0e6c001b50c1921f0d959fc384d706ec6a"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/tcTtea3CTp5FY5TC6kz+KIAxSsQ=",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/noXAEjxhFvb6gtwCYMdTQktJb04=",
+      "bytes": 3819,
+      "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/EhkVVhQfUIeGHkgxLbIv1OvU4Ow=",
+      "bytes": 390987,
+      "sha256": "f0adde45864144475385cf4aa7e0b7feb27f61fcf9472665ed98cc971b06b1eb"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/Q9ZEa6PFXESZIPXvlKGlNkotrQ4=",
+      "bytes": 33345,
+      "sha256": "ace47ddd689b619ee251cf040451b7e4eb9004a5f4a269a5279eca9304e0d5b7"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/NudM2TFuh82DdBjqxlG3p5oMnPg=",
+      "bytes": 23113,
+      "sha256": "3f43af016983f0924a62bd41c855f308f6245fc6f5784a12a78ea5a3d2d7cc3e"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/EtAykyp8MNQpigDSwObZGnEEpZU=",
+      "bytes": 376794,
+      "sha256": "a711e4848ed45f252e1b5acce0d97b3650ac2ff8c20ec7a1e19e97b2754e589d"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/PoZJDl3YUU2c6gIEX5CRIdGH3eo=",
+      "bytes": 11278,
+      "sha256": "976c8663263f4fadf584a7d39a5504d9bcc60e855733f25fd4ecb079d78de206"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/uVY4g5zBxtiHAMPnozVZRBW3gYc=",
+      "bytes": 33350,
+      "sha256": "01b9d1631e33a24cb5b0530cfe56370d331c1eaf118f0d3a7807277f99a63d17"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/Snp1MGwEb_m0kPijWgZ_yVfC7Gs=",
+      "bytes": 6788,
+      "sha256": "7f90b874051d50d5e662a432b94c2bf6bb8461faf8b388e117b860022dafa844"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/89XXzPySH5Q_bGQgPOqzDGehOlY=",
+      "bytes": 2336,
+      "sha256": "8cff870ec6fb31db48a52f4a792335b4bf8de07e03bd37823181526433ccd5cb"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/NbqSWN4+w1qWEvlh8bpiMI9z2kY=",
+      "bytes": 6270,
+      "sha256": "c57bea6797743219c1cacafcee2c835f79390996bca44f090f21f9a32810a549"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/MV2dxmHUPrVkMnLzM2yNYRYuyAo=",
+      "bytes": 55055,
+      "sha256": "26c47dc21d76709e1cd8b2996ec5fe01e6b35ce6573936c959f76bc3e340de8e"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/ns+YNFi5y6sGLcejDOARESqH6ag=",
+      "bytes": 549233,
+      "sha256": "51fab7aad51ed588482edc507fd542747936c5094d1ab76ed21ddb63b96b610d"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/5zrxjWY_ftEPtc3GQyouCeadt5Q=",
+      "bytes": 38168,
+      "sha256": "7ebe731639d6a84c35e9b093d732088fc20a5b2d7cadb721831247e91159df28"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/tvFFdTPlu45Dpki4VFtWCd+LwV4=",
+      "bytes": 1463587,
+      "sha256": "ad89c2892235e670f222d819cb3d81188143cb19a05b59df9889ae4269f5c70a"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/pqFcLJWHBzSp2kkDZhUAerdMJyc=",
+      "bytes": 383329,
+      "sha256": "75e1c812efa010ea73da314874ee354571f397658ff88f23f3a3ca4061135a22"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/l_vtRbG38MudHoLg0rauXbDLwfc=",
+      "bytes": 75565,
+      "sha256": "aae865c3d88256d61b11523cb1e88bd48d5b9ad5855fa1fc859504fd2204708a"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/QAINncq75DA5pNx+6rNeJz+WTdU=",
+      "bytes": 791562,
+      "sha256": "db91fd8da93c0681613374e7ac0b657aaf0148e26d080f30c521098a182017b1"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/eo_Nm+gby4zSSljfF+MRBXMqAg8=",
+      "bytes": 52756,
+      "sha256": "18812c33acbd779a01b538ada1c738266298d477c5df4b028634f8cab03d6742"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/LzrjyRIF_BOHOiayK7HdYYliizY=",
+      "bytes": 14863,
+      "sha256": "491d87b762e32e6fb36735f26723dd6af8959fb1b060a10daa726b1b9086f241"
+    },
+    {
+      "path": "intermediates/incremental/debug-mergeJavaRes/zip-cache/Mz7+ZI3i62UVUX0lZR3t39ETllY=",
+      "bytes": 21655,
+      "sha256": "fef1d927f66709190194be794021238af265dc41bc1721cd04d85f2556e5a89c"
+    },
+    {
+      "path": "generated/source/buildConfig/debug/com/lifeos/review/v15/a/BuildConfig.java",
+      "bytes": 415,
+      "sha256": "260404c764ee11de3f2debe74985690c2ebf1a8c1d0ea39507a8edb0ec554d2f"
+    }
+  ]
+}

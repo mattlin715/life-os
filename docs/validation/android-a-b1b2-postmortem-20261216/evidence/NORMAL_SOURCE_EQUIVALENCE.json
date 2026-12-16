@@ -1,0 +1,13 @@
+{
+  "normal_apk_source_manifest": "../APK_BUILD_SOURCE_HASHES.json",
+  "current_candidate_difference_from_normal_build_only": [
+    "src-tauri/src/a_f1_android_proof.rs",
+    "src-tauri/src/a_f1_host_tests.rs",
+    "src-tauri/src/a_f1_android_fixture_worker.rs"
+  ],
+  "reason": "These files compile only under cfg(test) or android-a-platform-proof, absent in normal APK features. Fixed-tail selection and host test were added after normal source snapshot. Product source/schema/locks/assets/Activity/config identical.",
+  "normal_features": [
+    "android-v15-understanding-a"
+  ],
+  "proof_hooks_in_normal_handler": false
+}

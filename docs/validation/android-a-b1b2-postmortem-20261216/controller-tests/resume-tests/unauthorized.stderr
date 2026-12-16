@@ -1,0 +1,5 @@
+Exception: /workspace/a-android-publish-20261202/tests/android-a-platform/windows/Resume-B1B2.ps1:244
+Line |
+ 244 |  if($failed){throw 'B1+B2 continuation stopped; return evidence. Do no …
+     |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | B1+B2 continuation stopped; return evidence. Do not rerun.

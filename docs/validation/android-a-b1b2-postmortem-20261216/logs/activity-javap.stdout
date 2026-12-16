@@ -1,0 +1,31 @@
+Compiled from "MainActivity.kt"
+public final class com.lifeos.review.v15.a.MainActivity extends com.lifeos.review.v15.a.TauriActivity {
+  public com.lifeos.review.v15.a.MainActivity();
+    Code:
+       0: aload_0
+       1: invokespecial #8                  // Method com/lifeos/review/v15/a/TauriActivity."<init>":()V
+       4: aload_0
+       5: iconst_1
+       6: putfield      #12                 // Field handleBackNavigation:Z
+       9: return
+
+  public boolean getHandleBackNavigation();
+    Code:
+       0: aload_0
+       1: getfield      #12                 // Field handleBackNavigation:Z
+       4: ireturn
+
+  protected void onCreate(android.os.Bundle);
+    Code:
+       0: aload_0
+       1: checkcast     #21                 // class androidx/activity/ComponentActivity
+       4: aconst_null
+       5: aconst_null
+       6: iconst_3
+       7: aconst_null
+       8: invokestatic  #27                 // Method androidx/activity/EdgeToEdge.enable$default:(Landroidx/activity/ComponentActivity;Landroidx/activity/SystemBarStyle;Landroidx/activity/SystemBarStyle;ILjava/lang/Object;)V
+      11: aload_0
+      12: aload_1
+      13: invokespecial #29                 // Method com/lifeos/review/v15/a/TauriActivity.onCreate:(Landroid/os/Bundle;)V
+      16: return
+}

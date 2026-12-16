@@ -1,0 +1,14 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.util.prefs.userRoot=/workspace/a-android-b1b2-postmortem-20261216/java-prefs
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+The specified initialization script '/workspace/a-android-b1b2-postmortem-20261216/print-build-inputs.gradle' does not exist.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 3s

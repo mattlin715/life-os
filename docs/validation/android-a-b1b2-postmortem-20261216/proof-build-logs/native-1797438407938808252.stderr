@@ -1,0 +1,753 @@
+   Compiling wry v0.55.1
+   Compiling life-os v0.3.0 (/workspace/a-android-b1b2-postmortem-20261216/proof-package/proof-source/src-tauri)
+   Compiling tauri-runtime-wry v2.11.4
+   Compiling tauri v2.11.5
+warning: constant `APPLICATION_ID` is never used
+  --> src/android_m1.rs:21:7
+   |
+21 | const APPLICATION_ID: &str = "com.lifeos.review.m1";
+   |       ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `DATABASE_FILENAME` is never used
+  --> src/android_m1.rs:22:7
+   |
+22 | const DATABASE_FILENAME: &str = "android-m1-disposable-v5.db";
+   |       ^^^^^^^^^^^^^^^^^
+
+warning: constant `PENDING_FILENAME` is never used
+  --> src/android_m1.rs:23:7
+   |
+23 | const PENDING_FILENAME: &str = ".android-m1-fresh-v5.pending.db";
+   |       ^^^^^^^^^^^^^^^^
+
+warning: constant `LOCALE_PREFERENCE_FILENAME` is never used
+  --> src/android_m1.rs:24:7
+   |
+24 | const LOCALE_PREFERENCE_FILENAME: &str = "android-m1-locale.pref";
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_BODY_BYTES` is never used
+  --> src/android_m1.rs:25:7
+   |
+25 | const MAX_BODY_BYTES: usize = 64 * 1024;
+   |       ^^^^^^^^^^^^^^
+
+warning: constant `MAX_DEBUG_HOLD_MS` is never used
+  --> src/android_m1.rs:26:7
+   |
+26 | const MAX_DEBUG_HOLD_MS: u64 = 30_000;
+   |       ^^^^^^^^^^^^^^^^^
+
+warning: static `OPERATION_LOCK` is never used
+  --> src/android_m1.rs:27:8
+   |
+27 | static OPERATION_LOCK: Mutex<()> = Mutex::new(());
+   |        ^^^^^^^^^^^^^^
+
+warning: static `LOCALE_PREFERENCE_LOCK` is never used
+  --> src/android_m1.rs:28:8
+   |
+28 | static LOCALE_PREFERENCE_LOCK: Mutex<()> = Mutex::new(());
+   |        ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `M1StorageStatus` is never constructed
+  --> src/android_m1.rs:32:19
+   |
+32 | pub(crate) struct M1StorageStatus {
+   |                   ^^^^^^^^^^^^^^^
+
+warning: associated function `ready` is never used
+  --> src/android_m1.rs:44:8
+   |
+43 | impl M1StorageStatus {
+   | -------------------- associated function in this implementation
+44 |     fn ready() -> Self {
+   |        ^^^^^
+
+warning: struct `M1SaveReceipt` is never constructed
+  --> src/android_m1.rs:68:19
+   |
+68 | pub(crate) struct M1SaveReceipt {
+   |                   ^^^^^^^^^^^^^
+
+warning: function `canonical_now` is never used
+  --> src/android_m1.rs:73:4
+   |
+73 | fn canonical_now() -> Result<String, String> {
+   |    ^^^^^^^^^^^^^
+
+warning: function `validate_request_id` is never used
+  --> src/android_m1.rs:81:4
+   |
+81 | fn validate_request_id(value: &str) -> Result<(), String> {
+   |    ^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_body` is never used
+  --> src/android_m1.rs:92:4
+   |
+92 | fn validate_body(value: &str) -> Result<(), String> {
+   |    ^^^^^^^^^^^^^
+
+warning: function `require_identity` is never used
+   --> src/android_m1.rs:102:4
+    |
+102 | fn require_identity(app: &AppHandle) -> Result<(), String> {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `storage_paths` is never used
+   --> src/android_m1.rs:110:4
+    |
+110 | fn storage_paths(app: &AppHandle) -> Result<(PathBuf, PathBuf, PathBuf), String> {
+    |    ^^^^^^^^^^^^^
+
+warning: function `read_locale_preference_at` is never used
+   --> src/android_m1.rs:123:4
+    |
+123 | fn read_locale_preference_at(path: &Path) -> Result<Option<String>, String> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `write_locale_preference_at` is never used
+   --> src/android_m1.rs:135:4
+    |
+135 | fn write_locale_preference_at(path: &Path, locale: &str) -> Result<(), String> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m1_get_locale_preference` is never used
+   --> src/android_m1.rs:147:15
+    |
+147 | pub(crate) fn m1_get_locale_preference(app: AppHandle) -> Result<Option<String>, String> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m1_set_locale_preference` is never used
+   --> src/android_m1.rs:156:15
+    |
+156 | pub(crate) fn m1_set_locale_preference(app: AppHandle, locale: String) -> Result<(), String> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `create_fresh_exact_v5` is never used
+   --> src/android_m1.rs:164:10
+    |
+164 | async fn create_fresh_exact_v5(root: &Path, live: &Path, pending: &Path) -> Result<(), String> {
+    |          ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `ensure_ready_at` is never used
+   --> src/android_m1.rs:224:10
+    |
+224 | async fn ensure_ready_at(root: &Path, live: &Path, pending: &Path) -> Result<(), String> {
+    |          ^^^^^^^^^^^^^^^
+
+warning: function `with_storage` is never used
+   --> src/android_m1.rs:240:4
+    |
+240 | fn with_storage<T>(
+    |    ^^^^^^^^^^^^
+
+warning: function `m1_storage_status` is never used
+   --> src/android_m1.rs:253:15
+    |
+253 | pub(crate) fn m1_storage_status(app: AppHandle) -> Result<M1StorageStatus, String> {
+    |               ^^^^^^^^^^^^^^^^^
+
+warning: function `debug_hold` is never used
+   --> src/android_m1.rs:257:4
+    |
+257 | fn debug_hold(
+    |    ^^^^^^^^^^
+
+warning: function `save_at` is never used
+   --> src/android_m1.rs:279:4
+    |
+279 | fn save_at(
+    |    ^^^^^^^
+
+warning: function `m1_create_experience` is never used
+   --> src/android_m1.rs:348:15
+    |
+348 | pub(crate) fn m1_create_experience(
+    |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m1_list_experiences` is never used
+   --> src/android_m1.rs:367:15
+    |
+367 | pub(crate) fn m1_list_experiences(
+    |               ^^^^^^^^^^^^^^^^^^^
+
+warning: function `m1_get_experience` is never used
+   --> src/android_m1.rs:379:15
+    |
+379 | pub(crate) fn m1_get_experience(
+    |               ^^^^^^^^^^^^^^^^^
+
+warning: constant `APPLICATION_ID` is never used
+  --> src/android_m2a.rs:21:7
+   |
+21 | const APPLICATION_ID: &str = "com.lifeos.review.m2a";
+   |       ^^^^^^^^^^^^^^
+
+warning: constant `DATABASE_FILENAME` is never used
+  --> src/android_m2a.rs:22:7
+   |
+22 | const DATABASE_FILENAME: &str = "android-m2a-disposable-v5.db";
+   |       ^^^^^^^^^^^^^^^^^
+
+warning: constant `PENDING_FILENAME` is never used
+  --> src/android_m2a.rs:23:7
+   |
+23 | const PENDING_FILENAME: &str = ".android-m2a-fresh-v5.pending.db";
+   |       ^^^^^^^^^^^^^^^^
+
+warning: constant `RECEIPT_FILENAME` is never used
+  --> src/android_m2a.rs:24:7
+   |
+24 | const RECEIPT_FILENAME: &str = "android-m2a-direct-fresh-v5.receipt.json";
+   |       ^^^^^^^^^^^^^^^^
+
+warning: constant `PENDING_RECEIPT_FILENAME` is never used
+  --> src/android_m2a.rs:25:7
+   |
+25 | const PENDING_RECEIPT_FILENAME: &str = ".android-m2a-direct-fresh-v5.pending.receipt.json";
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `LOCALE_PREFERENCE_FILENAME` is never used
+  --> src/android_m2a.rs:26:7
+   |
+26 | const LOCALE_PREFERENCE_FILENAME: &str = "android-m2a-locale.pref";
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_BODY_BYTES` is never used
+  --> src/android_m2a.rs:27:7
+   |
+27 | const MAX_BODY_BYTES: usize = 64 * 1024;
+   |       ^^^^^^^^^^^^^^
+
+warning: constant `MAX_DEBUG_HOLD_MS` is never used
+  --> src/android_m2a.rs:28:7
+   |
+28 | const MAX_DEBUG_HOLD_MS: u64 = 30_000;
+   |       ^^^^^^^^^^^^^^^^^
+
+warning: static `OPERATION_LOCK` is never used
+  --> src/android_m2a.rs:29:8
+   |
+29 | static OPERATION_LOCK: Mutex<()> = Mutex::new(());
+   |        ^^^^^^^^^^^^^^
+
+warning: static `LOCALE_PREFERENCE_LOCK` is never used
+  --> src/android_m2a.rs:30:8
+   |
+30 | static LOCALE_PREFERENCE_LOCK: Mutex<()> = Mutex::new(());
+   |        ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: static `RETIREMENT_DURABILITY_UNCERTAIN` is never used
+  --> src/android_m2a.rs:31:8
+   |
+31 | static RETIREMENT_DURABILITY_UNCERTAIN: Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `M2AStorageStatus` is never constructed
+  --> src/android_m2a.rs:35:19
+   |
+35 | pub(crate) struct M2AStorageStatus {
+   |                   ^^^^^^^^^^^^^^^^
+
+warning: associated function `ready` is never used
+  --> src/android_m2a.rs:49:8
+   |
+48 | impl M2AStorageStatus {
+   | --------------------- associated function in this implementation
+49 |     fn ready() -> Self {
+   |        ^^^^^
+
+warning: struct `M2ASaveReceipt` is never constructed
+  --> src/android_m2a.rs:75:19
+   |
+75 | pub(crate) struct M2ASaveReceipt {
+   |                   ^^^^^^^^^^^^^^
+
+warning: function `canonical_now` is never used
+  --> src/android_m2a.rs:80:4
+   |
+80 | fn canonical_now() -> Result<String, String> {
+   |    ^^^^^^^^^^^^^
+
+warning: function `validate_request_id` is never used
+  --> src/android_m2a.rs:88:4
+   |
+88 | fn validate_request_id(value: &str) -> Result<(), String> {
+   |    ^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_body` is never used
+  --> src/android_m2a.rs:99:4
+   |
+99 | fn validate_body(value: &str) -> Result<(), String> {
+   |    ^^^^^^^^^^^^^
+
+warning: function `require_identity` is never used
+   --> src/android_m2a.rs:109:4
+    |
+109 | fn require_identity(app: &AppHandle) -> Result<(), String> {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: struct `StoragePaths` is never constructed
+   --> src/android_m2a.rs:118:8
+    |
+118 | struct StoragePaths {
+    |        ^^^^^^^^^^^^
+
+warning: function `paths_at` is never used
+   --> src/android_m2a.rs:127:4
+    |
+127 | fn paths_at(root: PathBuf) -> StoragePaths {
+    |    ^^^^^^^^
+
+warning: function `storage_paths` is never used
+   --> src/android_m2a.rs:138:4
+    |
+138 | fn storage_paths(app: &AppHandle) -> Result<StoragePaths, String> {
+    |    ^^^^^^^^^^^^^
+
+warning: function `read_locale_preference_at` is never used
+   --> src/android_m2a.rs:147:4
+    |
+147 | fn read_locale_preference_at(path: &Path) -> Result<Option<String>, String> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `write_locale_preference_at` is never used
+   --> src/android_m2a.rs:159:4
+    |
+159 | fn write_locale_preference_at(path: &Path, locale: &str) -> Result<(), String> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2a_get_locale_preference` is never used
+   --> src/android_m2a.rs:171:15
+    |
+171 | pub(crate) fn m2a_get_locale_preference(app: AppHandle) -> Result<Option<String>, String> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2a_set_locale_preference` is never used
+   --> src/android_m2a.rs:180:15
+    |
+180 | pub(crate) fn m2a_set_locale_preference(app: AppHandle, locale: String) -> Result<(), String> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: enum `PublicationFailurePoint` is never used
+   --> src/android_m2a.rs:189:6
+    |
+189 | enum PublicationFailurePoint {
+    |      ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `sqlite_sidecars` is never used
+   --> src/android_m2a.rs:196:4
+    |
+196 | fn sqlite_sidecars(path: &Path) -> [PathBuf; 3] {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `refuse_sidecars` is never used
+   --> src/android_m2a.rs:204:4
+    |
+204 | fn refuse_sidecars(paths: &StoragePaths) -> Result<(), String> {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `read_receipt` is never used
+   --> src/android_m2a.rs:213:4
+    |
+213 | fn read_receipt(path: &Path) -> Result<DirectFreshV5Receipt, String> {
+    |    ^^^^^^^^^^^^
+
+warning: function `write_pending_receipt` is never used
+   --> src/android_m2a.rs:221:4
+    |
+221 | fn write_pending_receipt(path: &Path, receipt: &DirectFreshV5Receipt) -> Result<(), String> {
+    |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `publish_no_replace` is never used
+   --> src/android_m2a.rs:236:4
+    |
+236 | fn publish_no_replace(source: &Path, destination: &Path, code: &str) -> Result<(), String> {
+    |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `sync_directory` is never used
+   --> src/android_m2a.rs:252:4
+    |
+252 | fn sync_directory(path: &Path, code: &str) -> Result<(), String> {
+    |    ^^^^^^^^^^^^^^
+
+warning: function `retirement_durability_unknown` is never used
+   --> src/android_m2a.rs:260:4
+    |
+260 | fn retirement_durability_unknown(root: &Path) -> Result<bool, String> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `mark_retirement_durability_unknown` is never used
+   --> src/android_m2a.rs:267:4
+    |
+267 | fn mark_retirement_durability_unknown(root: &Path) -> Result<(), String> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `clear_retirement_durability_unknown` is never used
+   --> src/android_m2a.rs:277:4
+    |
+277 | fn clear_retirement_durability_unknown(root: &Path) -> Result<(), String> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `publication_injected` is never used
+   --> src/android_m2a.rs:297:4
+    |
+297 | fn publication_injected(
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `verify_ready` is never used
+   --> src/android_m2a.rs:308:10
+    |
+308 | async fn verify_ready(paths: &StoragePaths) -> Result<(), String> {
+    |          ^^^^^^^^^^^^
+
+warning: function `create_fresh_exact_v5` is never used
+   --> src/android_m2a.rs:330:10
+    |
+330 | async fn create_fresh_exact_v5(
+    |          ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `ensure_ready_at` is never used
+   --> src/android_m2a.rs:411:10
+    |
+411 | async fn ensure_ready_at(paths: &StoragePaths) -> Result<(), String> {
+    |          ^^^^^^^^^^^^^^^
+
+warning: function `with_storage` is never used
+   --> src/android_m2a.rs:428:4
+    |
+428 | fn with_storage<T>(
+    |    ^^^^^^^^^^^^
+
+warning: function `m2a_storage_status` is never used
+   --> src/android_m2a.rs:441:15
+    |
+441 | pub(crate) fn m2a_storage_status(app: AppHandle) -> Result<M2AStorageStatus, String> {
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `m2b_paths_at` is never used
+   --> src/android_m2a.rs:447:4
+    |
+447 | fn m2b_paths_at(root: PathBuf) -> StoragePaths {
+    |    ^^^^^^^^^^^^
+
+warning: function `with_m2b_storage` is never used
+   --> src/android_m2a.rs:458:15
+    |
+458 | pub(crate) fn with_m2b_storage<T>(
+    |               ^^^^^^^^^^^^^^^^
+
+warning: constant `M2C_APPLICATION_ID` is never used
+   --> src/android_m2a.rs:483:18
+    |
+483 | pub(crate) const M2C_APPLICATION_ID: &str = if cfg!(feature = "android-pilot-online") {
+    |                  ^^^^^^^^^^^^^^^^^^
+
+warning: constant `M2C_DB` is never used
+   --> src/android_m2a.rs:490:18
+    |
+490 | pub(crate) const M2C_DB: &str = if cfg!(feature = "android-pilot-online") {
+    |                  ^^^^^^
+
+warning: constant `M2C_PENDING_DB` is never used
+   --> src/android_m2a.rs:497:18
+    |
+497 | pub(crate) const M2C_PENDING_DB: &str = if cfg!(feature = "android-pilot-online") {
+    |                  ^^^^^^^^^^^^^^
+
+warning: constant `M2C_RECEIPT` is never used
+   --> src/android_m2a.rs:504:18
+    |
+504 | pub(crate) const M2C_RECEIPT: &str = if cfg!(feature = "android-pilot-online") {
+    |                  ^^^^^^^^^^^
+
+warning: constant `M2C_PENDING_RECEIPT` is never used
+   --> src/android_m2a.rs:511:18
+    |
+511 | pub(crate) const M2C_PENDING_RECEIPT: &str = if cfg!(feature = "android-pilot-online") {
+    |                  ^^^^^^^^^^^^^^^^^^^
+
+warning: constant `M2C_LOCALE_PREF` is never used
+   --> src/android_m2a.rs:518:18
+    |
+518 | pub(crate) const M2C_LOCALE_PREF: &str = if cfg!(feature = "android-pilot-online") {
+    |                  ^^^^^^^^^^^^^^^
+
+warning: function `m2c_paths_at` is never used
+   --> src/android_m2a.rs:526:4
+    |
+526 | fn m2c_paths_at(root: PathBuf) -> StoragePaths {
+    |    ^^^^^^^^^^^^
+
+warning: function `with_m2c_storage` is never used
+   --> src/android_m2a.rs:537:15
+    |
+537 | pub(crate) fn with_m2c_storage<T>(app: &AppHandle, operation: impl FnOnce(&Path) -> Result<T,String>) -> Result<T,String> {
+    |               ^^^^^^^^^^^^^^^^
+
+warning: function `debug_hold` is never used
+   --> src/android_m2a.rs:562:4
+    |
+562 | fn debug_hold(
+    |    ^^^^^^^^^^
+
+warning: function `save_at` is never used
+   --> src/android_m2a.rs:584:4
+    |
+584 | fn save_at(
+    |    ^^^^^^^
+
+warning: function `m2a_create_experience` is never used
+   --> src/android_m2a.rs:652:15
+    |
+652 | pub(crate) fn m2a_create_experience(
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2a_list_experiences` is never used
+   --> src/android_m2a.rs:671:15
+    |
+671 | pub(crate) fn m2a_list_experiences(
+    |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2a_get_experience` is never used
+   --> src/android_m2a.rs:683:15
+    |
+683 | pub(crate) fn m2a_get_experience(
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: struct `LifecycleRequest` is never constructed
+  --> src/android_m2b.rs:12:19
+   |
+12 | pub(crate) struct LifecycleRequest {
+   |                   ^^^^^^^^^^^^^^^^
+
+warning: struct `MutationAcknowledgement` is never constructed
+  --> src/android_m2b.rs:23:19
+   |
+23 | pub(crate) struct MutationAcknowledgement {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `identifier` is never used
+  --> src/android_m2b.rs:29:4
+   |
+29 | fn identifier(value: &str) -> Result<(), String> {
+   |    ^^^^^^^^^^
+
+warning: function `body` is never used
+  --> src/android_m2b.rs:37:4
+   |
+37 | fn body(value: &str) -> Result<(), String> {
+   |    ^^^^
+
+warning: function `request_identity` is never used
+  --> src/android_m2b.rs:44:4
+   |
+44 | fn request_identity(request: &LifecycleRequest) -> Result<String, String> {
+   |    ^^^^^^^^^^^^^^^^
+
+warning: function `validate` is never used
+  --> src/android_m2b.rs:54:4
+   |
+54 | fn validate(request: &LifecycleRequest) -> Result<(), String> {
+   |    ^^^^^^^^
+
+warning: function `sanitized_failure` is never used
+  --> src/android_m2b.rs:72:4
+   |
+72 | fn sanitized_failure(code: &str) -> String {
+   |    ^^^^^^^^^^^^^^^^^
+
+warning: function `hold` is never used
+  --> src/android_m2b.rs:83:4
+   |
+83 | fn hold(path: &Path, phase: Option<&str>, target: &str) -> Result<(), String> {
+   |    ^^^^
+
+warning: function `mutate_at` is never used
+  --> src/android_m2b.rs:92:4
+   |
+92 | fn mutate_at(path: &Path, request: &LifecycleRequest, debug_phase: Option<&str>)
+   |    ^^^^^^^^^
+
+warning: function `m2b_storage_status` is never used
+   --> src/android_m2b.rs:139:15
+    |
+139 | pub(crate) fn m2b_storage_status(app: AppHandle) -> Result<serde_json::Value, String> {
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `m2b_create_experience` is never used
+   --> src/android_m2b.rs:151:15
+    |
+151 | pub(crate) fn m2b_create_experience(app: AppHandle, id: String, text: String) -> Result<(), String> {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2b_list_experiences` is never used
+   --> src/android_m2b.rs:170:15
+    |
+170 | pub(crate) fn m2b_list_experiences(app: AppHandle) -> Result<Vec<runtime::ExperienceRow>, String> {
+    |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2b_get_experience` is never used
+   --> src/android_m2b.rs:176:15
+    |
+176 | pub(crate) fn m2b_get_experience(app: AppHandle, id: String) -> Result<Option<runtime::DirectSourceSnapshot>, String> {
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `m2b_mutate_experience` is never used
+   --> src/android_m2b.rs:183:15
+    |
+183 | pub(crate) fn m2b_mutate_experience(app: AppHandle, request: LifecycleRequest, debug_phase: Option<String>)
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2b_get_locale_preference` is never used
+   --> src/android_m2b.rs:189:15
+    |
+189 | pub(crate) fn m2b_get_locale_preference(app: AppHandle) -> Result<Option<String>, String> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2b_set_locale_preference` is never used
+   --> src/android_m2b.rs:200:15
+    |
+200 | pub(crate) fn m2b_set_locale_preference(app: AppHandle, locale: String) -> Result<(), String> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `LifecycleRequest` is never constructed
+  --> src/android_m2c.rs:12:19
+   |
+12 | pub(crate) struct LifecycleRequest {
+   |                   ^^^^^^^^^^^^^^^^
+
+warning: struct `MutationAcknowledgement` is never constructed
+  --> src/android_m2c.rs:23:19
+   |
+23 | pub(crate) struct MutationAcknowledgement {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `identifier` is never used
+  --> src/android_m2c.rs:29:4
+   |
+29 | fn identifier(value: &str) -> Result<(), String> {
+   |    ^^^^^^^^^^
+
+warning: function `body` is never used
+  --> src/android_m2c.rs:40:4
+   |
+40 | fn body(value: &str) -> Result<(), String> {
+   |    ^^^^
+
+warning: function `request_identity` is never used
+  --> src/android_m2c.rs:47:4
+   |
+47 | fn request_identity(request: &LifecycleRequest) -> Result<String, String> {
+   |    ^^^^^^^^^^^^^^^^
+
+warning: function `validate` is never used
+  --> src/android_m2c.rs:65:4
+   |
+65 | fn validate(request: &LifecycleRequest) -> Result<(), String> {
+   |    ^^^^^^^^
+
+warning: function `sanitized_failure` is never used
+  --> src/android_m2c.rs:83:4
+   |
+83 | fn sanitized_failure(code: &str) -> String {
+   |    ^^^^^^^^^^^^^^^^^
+
+warning: function `hold` is never used
+  --> src/android_m2c.rs:97:4
+   |
+97 | fn hold(path: &Path, phase: Option<&str>, target: &str) -> Result<(), String> {
+   |    ^^^^
+
+warning: function `mutate_at` is never used
+   --> src/android_m2c.rs:110:4
+    |
+110 | fn mutate_at(
+    |    ^^^^^^^^^
+
+warning: function `m2c_storage_status` is never used
+   --> src/android_m2c.rs:203:15
+    |
+203 | pub(crate) fn m2c_storage_status(app: AppHandle) -> Result<serde_json::Value, String> {
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_create_experience` is never used
+   --> src/android_m2c.rs:217:15
+    |
+217 | pub(crate) fn m2c_create_experience(
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_list_experiences` is never used
+   --> src/android_m2c.rs:258:15
+    |
+258 | pub(crate) fn m2c_list_experiences(app: AppHandle) -> Result<Vec<runtime::ExperienceRow>, String> {
+    |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_get_experience` is never used
+   --> src/android_m2c.rs:266:15
+    |
+266 | pub(crate) fn m2c_get_experience(
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_mutate_experience` is never used
+   --> src/android_m2c.rs:278:15
+    |
+278 | pub(crate) fn m2c_mutate_experience(
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_get_locale_preference` is never used
+   --> src/android_m2c.rs:289:15
+    |
+289 | pub(crate) fn m2c_get_locale_preference(app: AppHandle) -> Result<Option<String>, String> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_set_locale_preference` is never used
+   --> src/android_m2c.rs:304:15
+    |
+304 | pub(crate) fn m2c_set_locale_preference(app: AppHandle, locale: String) -> Result<(), String> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_artifact_snapshot` is never used
+   --> src/android_m2c.rs:321:15
+    |
+321 | pub(crate) fn m2c_artifact_snapshot(
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_mutate_artifact` is never used
+   --> src/android_m2c.rs:335:15
+    |
+335 | pub(crate) fn m2c_mutate_artifact(
+    |               ^^^^^^^^^^^^^^^^^^^
+
+warning: function `m2c_generate_questions` is never used
+   --> src/android_m2c.rs:352:15
+    |
+352 | pub(crate) fn m2c_generate_questions(
+    |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `with_artifact_mutation` is never used
+   --> src/android_m2c.rs:366:4
+    |
+366 | fn with_artifact_mutation(
+    |    ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `EMPTY_V4_BASE_SCHEMA` is never used
+ --> src/schema_v5_fresh_base.rs:3:18
+  |
+3 | pub(crate) const EMPTY_V4_BASE_SCHEMA: &str = r#"
+  |                  ^^^^^^^^^^^^^^^^^^^^
+
+error: linking with `/workspace/a-android-stage-20261202/tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang` failed: exit status: 1
+  |
+  = note:  "/workspace/a-android-stage-20261202/tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang" "-Wl,--version-script=/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/deps/rustcCRtC9m/list" "-Wl,--no-undefined-version" "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/deps/rustcCRtC9m/symbols.o" "<17 object files omitted>" "-Wl,--as-needed" "-Wl,-Bdynamic" "-ldl" "-Wl,-Bstatic" "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/deps/{libtauri-d854c5e29b42e864,libheck-2feb1dfdad155a70,libdirs-597165dd9572dfc0,libdirs_sys-7389f48f491612ba,liboption_ext-4018daef0e7dd325,libmime-5dcc948be74ad4f4,libgetrandom-7ac2a341814b9530,libtauri_runtime_wry-139fdb21f8d93a8d,libwry-d6d2156fb4b0d19e,libdom_query-9fde44e84e92bb00,libselectors-b1476a5ed54434ea,librustc_hash-cd327b7004498fd6,libservo_arc-d66d52bfec7ec3d6,libderive_more-e13372a0ee873eb9,libbit_set-0db826e658e1b47f,libbit_vec-f1e278fe3245ee9f,libfoldhash-ae59f7d2bf0228a0,libhtml5ever-e3712e792f8a2f67,libmarkup5ever-88cc17e5c0788d17,libtendril-ba1ef5cb55c9e43b,libweb_atoms-a7ba4407fe02ac64,libstring_cache-6abdfd9a56a7111f,libprecomputed_hash-2007cb08f853f41f,libdebug_unreachable-e5f682af337be447,libcssparser-c68906dcdd01e8a4,libdtoa_short-fcfe6bc8c5905025,libdtoa-7fd7cc4f2a10e2b4,libtao-5682fdeb4c30d19a,libndk-8bdb909ef580475b,libndk_sys-81ad727683f942d6,libnum_enum-4a95fe8e8b7c9032,libcrossbeam_channel-447bb3606ff39c7d,libbitflags-bd38be3d59d8c833,libtauri_runtime-6fada2d1004cf92e,libjni-b3e50d1cd7baa1da,libcesu8-3dd2a94f72412291,libcombine-32048debf7f89332,libjni_sys-147f32585d2b9666,libjni_sys-4fb238543ba52822,libcookie-2f37305c966544fd,libdpi-d8ba296e1138692a,libserialize_to_javascript-7640815c74211eb1,libraw_window_handle-33f168fa66c83429,libtauri_utils-25ef7b5279c33016,libdunce-b068b1ead6be3978,libinfer-dfaaca69cde7b0cc,libcfb-245f8f1c98f99b75,libfnv-134af65c1954d0eb,libbyteorder-b9581da7e128f7da,libuuid-32576cd830733978,libbrotli-deea499afbbfc3a2,libbrotli_decompressor-8988f395a2d69e5d,liballoc_stdlib-b538edd96dfe03b2,liballoc_no_stdlib-bfb6912c45eaeadb,liburlpattern-1f01a2cb8ed07549,libunic_ucd_ident-0256842fd351393b,libunic_ucd_version-b0214f3210a2a5b2,libunic_common-c196cb8fcc459422,libunic_char_property-13a9267b4934e2e5,libunic_char_range-ed4a91454833da6a,libregex-0c9dfebe5a9c2f5e,libregex_automata-366d9842b6cb3eef,libaho_corasick-dca0a53ee9b0f6f5,libregex_syntax-f20f1633a406dc99,libglob-b103d14c37c54333,libwalkdir-e747d18984ad423c,libsame_file-d652b7be396423f3,libctor-39aa928af748a273,libplist-61fa0df89c7c23d4,libtime-ff1560311a5ed79f,libpowerfmt-f665f837137093f0,libnum_conv-1192ce3345806d3f,libderanged-f20b6f4a51630a74,libtime_core-5f1131821d540135,libquick_xml-0326c199131b5ffd,libjson_patch-cd55bcc1606211b1,libthiserror-fef69f087cdd1a76,libjsonptr-c098fe614f992472,libserde_with-33763b666a7be1be,libhttp-89acdb8308312480,libphf-269d69cb7ed2a3a9,libphf_shared-5f64c4c3a10eea1e,libsiphasher-34fbe23f275f6547,libtoml-c78677df5a423c34,libtoml_writer-39db18160d02a071,libtoml_parser-dc41064e99512dea,libwinnow-b05251a410e5786b,libserde_spanned-faa3c54e4701fecf,libtoml_datetime-07b466a687cc5033,libserde_untagged-1609d5f4e27a1f5b,liberased_serde-ad3ae2e155d3a2e3,libtypeid-2da65e3e490bf1c1,libanyhow-7a4eb0435d4764d4,libsemver-e9565b2f3ea19086,libsqlx-148ca68ff3cf1a1b,libsqlx_sqlite-5423325c3bcdb1c4,libfutures_executor-7d446e4d57008ac6,libflume-bf3db60364517d38,libspin-6ec4c27c680c823b,libserde_urlencoded-e19c5f02ef0c9e86,libryu-7b04dff6e4783802,libfutures_channel-15e0eab437c4fd35,libfutures_intrusive-905a167c28885330,libparking_lot-f74cd0df673a3b6b,libparking_lot_core-b235e469ed23da44,liblock_api-31214ce045563f3a,libscopeguard-09052f7880aba8de,liblibsqlite3_sys-8fa2dc30150a1c03,libatoi-2af1abf342164343,libnum_traits-b9a12e475005d5ac,libsqlx_core-55202e42c8e429bd,libthiserror-e0dc9934a76df792,libindexmap-5ed8cc7f362df364,libhashbrown-232045ab3e1a930c,libbase64-3f855c8e27c4fdaa,libtokio-6256a9c0716f3aa3,libsocket2-5dbe1324e9e3a8f0,libmio-b29d319ea850551e,liblibc-3dcc9308a551afb3,libbytes-5ebeac55011b3051,libhashlink-8a800a59b88922ce,libhashbrown-004f670e3113b0a8,libfoldhash-fffdf82cd4a042bc,libequivalent-f21a791940e9fa23,liballocator_api2-0c3976016bb71bc1,libserde_json-762cf9dad0e5d7e3,libitoa-dd492874c62e44d5,libzmij-76c3c4a6b6998e69,liburl-7a5486071e8f398e,libidna-1c62b3a92cff509e,libidna_adapter-ab708527b9f86614,libicu_properties-faba1192fe9f3b9f,libicu_properties_data-5c80b28256ce1a6b,libicu_normalizer-e113688a49aea547,libsmallvec-b447315b57e3929e,libicu_normalizer_data-95cc584653a6afb8,libicu_collections-c2aa71360e0dc827,libutf8_iter-589115720d261feb,libpotential_utf-88305c91222c7907,libicu_provider-4969310ec071466b,libicu_locale_core-98ae0d78b29ef7bd,libtinystr-1d481645f8b21edf,liblitemap-f91c7f2fe7ae1386,libwriteable-d8a959eb7f530054,libzerovec-83e01c96fbd8292f,libzerotrie-01d3ef6b39c1e8f3,libyoke-e456746ba5ee2493,libstable_deref_trait-f6ae11d3c087db51,libzerofrom-44d617298b75710f,libform_urlencoded-bf9cb4f8d7165b47,libpercent_encoding-928dee725d91633c,libtracing-6593cc7b9134c9a7,liblog-a6baf2b9a8136350,libtracing_core-ef47cd4eb6f171de,libonce_cell-91f9f6a40618ad93,libcrossbeam_queue-2a31a4cc5fc827d2,libcrossbeam_utils-c8ea63d3b3d77441,libeither-a699139d5479f7a0,libevent_listener-43372d91dca2e35e,libparking-8972e711f91ff9f4,libfutures_util-337c3103e75c4064,libmemchr-2315c04b1abe607c,libfutures_io-0116bb948d67ec09,libslab-ec59b426a62bdbd9,libpin_project_lite-9d4933dc0d71d299,libfutures_sink-8dbdee339958e2b4,libfutures_task-50f08ad28db442b7,libfutures_core-75b74fce0e09488e,libsha2-611654bb4c1852c2,libcfg_if-e4dd2880aac8b724,libdigest-9036bb0cf5f0be35,libblock_buffer-82824281715a757c,libcrypto_common-a236ea9ff6671e60,libgeneric_array-58e8cadffbbc26f5,libtypenum-2ff9fa3bc75308b6,libserde-1be5aa9127dc5821,libserde_core-d99dfd16297cc96d}.rlib" "<sysroot>/lib/rustlib/aarch64-linux-android/lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-landroid" "-ldl" "-llog" "-lunwind" "-ldl" "-lm" "-lc" "-L" "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/deps/rustcCRtC9m/raw-dylibs" "-Wl,--eh-frame-hdr" "-Wl,-z,noexecstack" "-L" "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/libsqlite3-sys-f57773b17f45570c/out" "-o" "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/deps/liblife_os_lib.so" "-Wl,--gc-sections" "-shared" "-Wl,-z,relro,-z,now" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: PLEASE submit a bug report to https://github.com/android-ndk/ndk/issues and include the crash backtrace.
+          clang: error: unable to execute command: Bus error
+          clang: error: linker command failed due to signal (use -v to see invocation)
+          
+
+warning: `life-os` (lib) generated 122 warnings
+error: could not compile `life-os` (lib) due to 1 previous error; 122 warnings emitted

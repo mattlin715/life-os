@@ -45,6 +45,23 @@ class AndroidAPackaging(unittest.TestCase):
             self.assertIn('android:usesCleartextTraffic="false"', manifest)
             self.assertIn('android:allowBackup="false"', manifest)
 
+    def test_a_activity_routes_android_back_to_existing_web_history(self):
+        with tempfile.TemporaryDirectory(prefix="android-a-back-") as directory:
+            project, original, _ = self.fixture(directory)
+            activity = project / "app/src/main/java/com/lifeos/review/v15/a/MainActivity.kt"
+            activity.parent.mkdir(parents=True)
+            before = b"package com.lifeos.review.v15.a\nclass MainActivity : TauriActivity() {}\n"
+            activity.write_bytes(before)
+            result = self.prepare(project, original)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual((original / activity.relative_to(project)).read_bytes(), before)
+            self.assertIn(b"override val handleBackNavigation: Boolean = true", activity.read_bytes())
+            expected = (ROOT / "src-tauri/android-a/MainActivity.kt").read_bytes()
+            self.assertEqual(activity.read_bytes(), expected)
+            self.assertIn(b"override val handleBackNavigation: Boolean = true", expected)
+            self.assertNotIn(b"evaluateJavascript", expected)
+            self.assertNotIn(b"addJavascriptInterface", expected)
+
     def test_reentry_refuses_to_replace_preserved_scaffold(self):
         with tempfile.TemporaryDirectory(prefix="android-a-packaging-") as directory:
             project, original, before = self.fixture(directory)

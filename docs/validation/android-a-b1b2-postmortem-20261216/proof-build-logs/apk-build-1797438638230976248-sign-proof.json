@@ -1,0 +1,22 @@
+{
+  "label": "sign-proof",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/apksigner",
+    "sign",
+    "--ks",
+    "/workspace/a-android-stage-20261202/android-user-home/debug.keystore",
+    "--ks-key-alias",
+    "AndroidDebugKey",
+    "--ks-pass",
+    "env:LIFEOS_REVIEW_KS_PASS",
+    "--key-pass",
+    "env:LIFEOS_REVIEW_KS_PASS",
+    "--out",
+    "/workspace/a-android-b1b2-postmortem-20261216/proof-package/artifacts/LifeOS-A-PlatformProof-r8-arm64.apk",
+    "/workspace/a-android-b1b2-postmortem-20261216/proof-package/apk-build-1797438638230976248/proof-aligned.apk"
+  ],
+  "cwd": "/workspace/a-android-b1b2-postmortem-20261216/proof-package/apk-build-1797438638230976248",
+  "started": 1797438645.1318192,
+  "exit": 0,
+  "finished": 1797438646.165008
+}

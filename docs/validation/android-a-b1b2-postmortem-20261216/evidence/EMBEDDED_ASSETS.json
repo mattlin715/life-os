@@ -1,0 +1,30 @@
+{
+  "method": "exact compressed bytes from previous verified frozen asset map found in newly built ELF; APK library hash verified separately",
+  "matches": [
+    {
+      "asset": "assets/AndroidAApp-BH7zpi0v.css",
+      "original_decoded_sha256": "e9562caa9b16a447d4f509202b7ddc5b8c4bcfa2609c9334c481b12a4c91abf0",
+      "native_elf_offset": 1805363,
+      "compiled_bytes_sha256": "e76a3aa78bcba55c4f803c28adf702214a975d2d13d4d0a2cc3bf8f4d4cad265"
+    },
+    {
+      "asset": "assets/index-DT8JQoRk.js",
+      "original_decoded_sha256": "12924531967017f389fb025bcbac944cfbf7b749b471532938aaafc66090ad1e",
+      "native_elf_offset": 1756836,
+      "compiled_bytes_sha256": "b9cb41bd6dca6ccffbf73bdd4a4940de040ae03928ac8d722f1c797abce980ad"
+    },
+    {
+      "asset": "assets/index-OGaSFFbq.css",
+      "original_decoded_sha256": "541c263308b4ea2eb377ce16e99900623fc54a618c7d0981a1439e0342a22fee",
+      "native_elf_offset": 1751029,
+      "compiled_bytes_sha256": "9aeee43b01fa1f22c78effd2c57040720491d9f789fe940b5036ceef0ace66e0"
+    },
+    {
+      "asset": "assets/AndroidAApp-CMXEVafl.js",
+      "original_decoded_sha256": "9341a345f68228ae0ce8986d46854c75257124c1866b2421ecfc12f00c233220",
+      "native_elf_offset": 1742901,
+      "compiled_bytes_sha256": "e0c9eaa9889f8f8c9d6b633973c05a9eef643264c6a0939d713fa30ab5780d0c"
+    }
+  ],
+  "all_four_assets_preserved": true
+}

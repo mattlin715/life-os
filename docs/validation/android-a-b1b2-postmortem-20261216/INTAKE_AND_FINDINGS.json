@@ -1,0 +1,15 @@
+{
+  "zip_bytes": 37206,
+  "zip_sha256": "d6c649fe8926f0166243c27b657d457e1e8a65a442263e060cbe3a89a5c8666b",
+  "manifest_files_verified": 90,
+  "main_crash_log": "FORTIFY: pthread_mutex_lock called on a destroyed mutex",
+  "exit_info_main_pid31329": "EXIT_SELF/status0; not sufficient to classify exact C++ crash stack",
+  "current_main_pid": 32090,
+  "current_db_hash_matches_protected_baseline": true,
+  "current_fresh_receipt_matches_protected_baseline": true,
+  "original_lock_db_receipt_inodes_unchanged": true,
+  "stable_db_snapshot_acquired": false,
+  "business_or_mutation_replay_inferred": false,
+  "device_mutations_this_capture": 0,
+  "scope": "Read-only postmortem; retained log buffer, not guaranteed complete stack"
+}

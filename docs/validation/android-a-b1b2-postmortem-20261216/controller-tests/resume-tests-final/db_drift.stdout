@@ -1,0 +1,23 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[before-com.lifeos.review.v15.a-path] exit=0
+[before-com.lifeos.review.v15.a-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-hash] exit=0
+[main-uid] exit=0
+[proof-uid] exit=0
+[main-root] exit=0
+[main-base-names] exit=0
+[pre-stop-observation-names] exit=0
+[pre-stop-observation-hashes-before] exit=0
+[pre-stop-observation-identities-before] exit=0
+Existing accepted data drifted. No instrumentation or data modification authorized against unknown contents.
+Evidence ZIP: /workspace/a-android-b1b2-postmortem-20261216/resume-tests-final/db_drift/life-os-b1b2-tail-20261216T164025-cc460891.zip
+SHA-256: 17bc76ddbece343a799673b4473d657b5836ac52b0b269b7daaf9acb29ba3a3f
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

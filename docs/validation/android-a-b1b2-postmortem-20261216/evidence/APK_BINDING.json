@@ -1,0 +1,77 @@
+[
+  {
+    "role": "main",
+    "package": "com.lifeos.review.v15.a",
+    "version": "0.3.10",
+    "version_code": 11,
+    "path": "LifeOS-Android-A-0.3.10-vc11-arm64-5918e1a4489c.apk",
+    "bytes": 34732558,
+    "sha256": "5918e1a4489c619bb78e93813e7662d94cde49d5a5d843e367dcc31225f5e57c",
+    "signer_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+    "device_validation": "not_run",
+    "drive_id": "1S_j3pQ8I2-fqOfehg22BbEuNmxR4n3w8",
+    "drive_url": "https://drive.google.com/file/d/1S_j3pQ8I2-fqOfehg22BbEuNmxR4n3w8/view?usp=drivesdk",
+    "drive_reported_sha256_matches": true,
+    "drive_parent": [
+      "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+    ],
+    "checksum_file": {
+      "id": "1qBtM2V-l2aJkXUKNnrrdGZRZvVOtZyJ0",
+      "url": "https://drive.google.com/file/d/1qBtM2V-l2aJkXUKNnrrdGZRZvVOtZyJ0/view?usp=drivesdk",
+      "bytes": 118,
+      "sha256_of_checksum_text": "2a11e51146b96ed2e99c0e42258b4405c8f13f7a3fb7593c7e3d3e814a69ad1d"
+    },
+    "sharing": "Only individual owner permission observed; no share API calls; account details retained privately"
+  },
+  {
+    "role": "proof",
+    "package": "com.lifeos.review.v15.a.b1b2",
+    "version_code": 8,
+    "path": "LifeOS-A-PlatformProof-r8-arm64-19b9e93f9be2.apk",
+    "bytes": 28127787,
+    "sha256": "19b9e93f9be29a68c25c396d6beddc4b0a6143f31ad0e9a4932b5ecca25434de",
+    "library_entries": {
+      "lib/arm64-v8a/libproof_jni.so": "08c79c40822d82650284c4922c7daa9094b9b8c5e6a0fa07ee020b516648524c",
+      "lib/arm64-v8a/liblife_os_lib.so": "1b66ba2a2c1030bf045706da7ee3ea59bf09bd0970331ed9254041b789de7418"
+    },
+    "signer_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+    "device_validation": "not_run",
+    "drive_id": "1XUVRgOZXnhcOTGssVq7kdic5nPYi3XGz",
+    "drive_url": "https://drive.google.com/file/d/1XUVRgOZXnhcOTGssVq7kdic5nPYi3XGz/view?usp=drivesdk",
+    "drive_reported_sha256_matches": true,
+    "drive_parent": [
+      "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+    ],
+    "checksum_file": {
+      "id": "1lMGIF3st-EWTzTce8AsLO3LApE_ANmbs",
+      "url": "https://drive.google.com/file/d/1lMGIF3st-EWTzTce8AsLO3LApE_ANmbs/view?usp=drivesdk",
+      "bytes": 115,
+      "sha256_of_checksum_text": "b3bf2a6140894c01d10963dfda20591058548134f57d6c352180813de3699791"
+    },
+    "sharing": "Only individual owner permission observed; no share API calls; account details retained privately"
+  },
+  {
+    "role": "runner",
+    "package": "com.lifeos.review.v15.a.b1b2.runner",
+    "version_code": 8,
+    "path": "LifeOS-A-B1B2-Instrumentation-r8-9ce37cb647b5.apk",
+    "bytes": 29075,
+    "sha256": "9ce37cb647b5cd1b7bd4b97748876cf572be519aebd6f98edfc36cfe24c4db36",
+    "library_entries": {},
+    "signer_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+    "device_validation": "not_run",
+    "drive_id": "1iZdKEnTR_QSQHPJJviuIls6kPm7xJ1Na",
+    "drive_url": "https://drive.google.com/file/d/1iZdKEnTR_QSQHPJJviuIls6kPm7xJ1Na/view?usp=drivesdk",
+    "drive_reported_sha256_matches": true,
+    "drive_parent": [
+      "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+    ],
+    "checksum_file": {
+      "id": "1InYvEwrl4ILO-7bPezktmUEtfZ6kJPkU",
+      "url": "https://drive.google.com/file/d/1InYvEwrl4ILO-7bPezktmUEtfZ6kJPkU/view?usp=drivesdk",
+      "bytes": 116,
+      "sha256_of_checksum_text": "dafd18d1c3c375990d106e3cd4dbfa38c741aa99647726b9eb53c11ad6dbdacb"
+    },
+    "sharing": "Only individual owner permission observed; no share API calls; account details retained privately"
+  }
+]

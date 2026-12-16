@@ -1,0 +1,11 @@
+{
+  "purpose": "space for authorized new packages; reversible preservation of unused Dec04 build-script cache",
+  "paths": [
+    "/workspace/a-android-stage-20261202/android-target/debug/build/life-os-e29719b5028cab00/build-script-build",
+    "/workspace/a-android-stage-20261202/android-target/debug/build/life-os-e29719b5028cab00/build_script_build-e29719b5028cab00"
+  ],
+  "bytes": 93858216,
+  "sha256": "c80f80fe58dac1d30de24239de84b8e19bdfac415c665ca3f97b92da285a2336",
+  "preserved_gzip": "/workspace/a-android-b1b2-postmortem-20261216/old-build-script-cache.gz",
+  "roundtrip_verified": true
+}

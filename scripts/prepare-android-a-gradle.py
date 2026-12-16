@@ -25,6 +25,12 @@ text = build.read_text()
 if f'namespace = "{APP}"' not in text or 'ndkVersion' in text:
     raise SystemExit('Expected fresh, unmodified A namespace scaffold')
 shutil.copytree(project, backup)
+# The A UI uses history.pushState/popstate. TauriActivity disables Wry's
+# history-aware Back callback by default, which would finish the Activity.
+# Bind only this isolated A scaffold; other Android entry points stay intact.
+activity = project / 'app/src/main/java/com/lifeos/review/v15/a/MainActivity.kt'
+activity.parent.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(ROOT / 'src-tauri/android-a/MainActivity.kt', activity)
 # Keep the repository foundation; no dependency/lockfile upgrades.
 base = ROOT / 'src-tauri/gen/android'
 for name in ['build.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties',

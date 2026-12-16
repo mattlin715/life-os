@@ -1,0 +1,24 @@
+javac-proof exit 0
+javac-runner exit 0
+strip-proof exit 0
+jni-link exit 0
+jar-proof exit 0
+d8-proof exit 0
+manifest-proof exit 0
+align-proof exit 0
+sign-proof exit 0
+verify-proof exit 0
+badging-proof exit 0
+manifest-tree-proof exit 0
+alignment-check-proof exit 0
+APK 28127787 19b9e93f9be29a68c25c396d6beddc4b0a6143f31ad0e9a4932b5ecca25434de LifeOS-A-PlatformProof-r8-arm64.apk
+jar-runner exit 0
+d8-runner exit 0
+manifest-runner exit 0
+align-runner exit 0
+sign-runner exit 0
+verify-runner exit 0
+badging-runner exit 0
+manifest-tree-runner exit 0
+alignment-check-runner exit 0
+APK 29075 9ce37cb647b5cd1b7bd4b97748876cf572be519aebd6f98edfc36cfe24c4db36 LifeOS-A-B1B2-Instrumentation-r8.apk
