@@ -23,7 +23,10 @@ elif a[:3]==['shell','pm','path']:print('package:/data/app/mock/base.apk')
 elif a[:2]==['shell','sha256sum']:print(('0'*64 if case=='apk_drift' else '14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca')+'  '+a[2])
 elif a[:3]==['shell','dumpsys','package']:print('versionName=0.3.9 versionCode=10')
 elif a[:2]==['shell','pidof']:sys.exit(1)
-elif a[:4]==['shell','pm','list','packages']:print('package:com.lifeos.review.v15.a.b1b2')
+elif a[:4]==['shell','pm','list','packages']:
+ print('' if case=='test_install_failure' else 'package:com.lifeos.review.v15.a.b1b2')
+elif a[:1]==['install']:
+ print('inert install failure, no device contacted',file=sys.stderr);sys.exit(23)
 elif a[:3]==['shell','run-as','com.lifeos.review.v15.a']:
  cmd=a[3:]
  if cmd==['id','-u']:print('999' if case=='uid_drift' else '10246')
@@ -45,7 +48,7 @@ elif a[:4]==['exec-out','run-as','com.lifeos.review.v15.a','cat']:
 else:print('unexpected mock command',a,file=sys.stderr);sys.exit(97)
 ''');mock.chmod(0o700)
 results=[]
-for case,expected in [('no_draft_confirmation','NoUnfinishedDraft'),('wrong_serial','Not the previously authorized'),('unauthorized','exactly one authorized'),('apk_drift','Main APK differs'),('uid_drift','Main UID differs'),('db_drift','Existing accepted data drifted'),('unknown_sidecar','Unexpected A sidecar'),('test_package_conflict','Test package already exists')]:
+for case,expected in [('no_draft_confirmation','NoUnfinishedDraft'),('wrong_serial','Not the previously authorized'),('unauthorized','exactly one authorized'),('apk_drift','Main APK differs'),('uid_drift','Main UID differs'),('db_drift','Existing accepted data drifted'),('unknown_sidecar','Unexpected A sidecar'),('test_package_conflict','Test package already exists'),('test_install_failure','failed/unknown')]:
  d=out/case;d.mkdir();commands=d/'mock.commands.jsonl'
  env={**os.environ,'B1B2_MOCK_COMMANDS':str(commands),'B1B2_MOCK_CASE':case}
  args=[str(pwsh),'-NoProfile','-NonInteractive','-File',str(root/'windows/Run-B1B2.ps1'),'-AdbPath',str(mock),'-ApkDirectory',str(apks),'-EvidenceParent',str(d)]
@@ -56,8 +59,11 @@ for case,expected in [('no_draft_confirmation','NoUnfinishedDraft'),('wrong_seri
  stops=list(d.glob('life-os-*/STOP.json'));text=r.stderr.decode(errors='replace')+'\n'+r.stdout.decode(errors='replace')+''.join(p.read_text() for p in stops)
  calls=[json.loads(x) for x in commands.read_text().splitlines()] if commands.exists() else []
  mutation=[a for a in calls if 'install' in a or 'instrument' in a or 'force-stop' in a or 'start' in a or 'clear' in a or 'uninstall' in a]
- ok=expected in text and not mutation and not list(d.glob('life-os-*/SUMMARY.json'))
- results.append({'case':case,'actual_exit':r.returncode,'expected_refusal':expected,'observed':ok,'mock_adb_commands':len(calls),'device_commands':0,'mutation_commands':mutation})
+ expected_installs=1 if case=='test_install_failure' else 0
+ installs=[a for a in mutation if 'install' in a]
+ forbidden=[a for a in mutation if 'install' not in a]
+ ok=expected in text and len(installs)==expected_installs and not forbidden and not list(d.glob('life-os-*/SUMMARY.json'))
+ results.append({'case':case,'actual_exit':r.returncode,'expected_refusal':expected,'observed':ok,'mock_adb_commands':len(calls),'device_commands':0,'mock_mutation_commands':mutation,'expected_mock_install_commands':expected_installs})
  print(case,ok,'exit',r.returncode)
 (out/'RESULTS.json').write_text(json.dumps({'scope':'inert Linux PowerShell controller negatives only, no device or Windows verification','cases':results},indent=2)+'\n')
 raise SystemExit(0 if all(r['observed'] for r in results) else 1)

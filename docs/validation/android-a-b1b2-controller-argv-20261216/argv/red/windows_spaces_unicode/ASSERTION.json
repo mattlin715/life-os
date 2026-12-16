@@ -1,0 +1,10 @@
+{
+  "case": "windows_spaces_unicode",
+  "expected_allowed": true,
+  "outcome": "rejected",
+  "actual_exit": null,
+  "argv_exact": false,
+  "error": "Unsupported argv shape: windows_spaces_unicode",
+  "passed": false,
+  "actual_device_commands": 0
+}

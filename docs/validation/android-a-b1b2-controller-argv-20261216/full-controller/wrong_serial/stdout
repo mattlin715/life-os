@@ -1,0 +1,5 @@
+[devices] exit=0
+Not the previously authorized Zenfone 10 serial.
+Evidence ZIP: /workspace/a-android-b1b2-argv-20261216/full-controller/wrong_serial/life-os-b1b2-20261216T152224-c8f7d46a.zip
+SHA-256: 2e4eb2ab5c8bb8723e6d21ad3007fc7997179dbcf9bcc9f8fec00370a33e1d1a
+Stop here. Do not rerun. Return ZIP and SUMMARY/STOP.

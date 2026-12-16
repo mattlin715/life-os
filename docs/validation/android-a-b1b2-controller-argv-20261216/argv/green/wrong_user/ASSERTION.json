@@ -1,0 +1,10 @@
+{
+  "case": "wrong_user",
+  "expected_allowed": false,
+  "outcome": "rejected",
+  "actual_exit": null,
+  "argv_exact": false,
+  "error": "Unsupported install command shape.",
+  "passed": true,
+  "actual_device_commands": 0
+}

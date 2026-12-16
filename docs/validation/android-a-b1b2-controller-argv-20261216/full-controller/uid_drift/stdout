@@ -1,0 +1,14 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[main-before-path] exit=0
+[main-before-hash] exit=0
+[main-package-details] exit=0
+[main-uid] exit=0
+Main UID differs
+Evidence ZIP: /workspace/a-android-b1b2-argv-20261216/full-controller/uid_drift/life-os-b1b2-20261216T152228-1b99a6f3.zip
+SHA-256: 8edf924bf0b81fd7fb83084aea0d8bf1e53748c66390866746733b96318a0f94
+Stop here. Do not rerun. Return ZIP and SUMMARY/STOP.

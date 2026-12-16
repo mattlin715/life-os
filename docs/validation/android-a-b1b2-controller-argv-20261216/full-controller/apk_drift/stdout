@@ -1,0 +1,12 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[main-before-path] exit=0
+[main-before-hash] exit=0
+Main APK differs; no update/clear/uninstall allowed
+Evidence ZIP: /workspace/a-android-b1b2-argv-20261216/full-controller/apk_drift/life-os-b1b2-20261216T152227-dc2411c1.zip
+SHA-256: 3aec862533619d75d8d49664a0bb7ccfab204862643e9e2540dde18acb6feef4
+Stop here. Do not rerun. Return ZIP and SUMMARY/STOP.

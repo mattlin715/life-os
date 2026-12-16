@@ -1,0 +1,105 @@
+{
+  "scope": "inert Linux PowerShell controller negatives only, no device or Windows verification",
+  "cases": [
+    {
+      "case": "no_draft_confirmation",
+      "actual_exit": 1,
+      "expected_refusal": "NoUnfinishedDraft",
+      "observed": true,
+      "mock_adb_commands": 0,
+      "device_commands": 0,
+      "mock_mutation_commands": [],
+      "expected_mock_install_commands": 0
+    },
+    {
+      "case": "wrong_serial",
+      "actual_exit": 1,
+      "expected_refusal": "Not the previously authorized",
+      "observed": true,
+      "mock_adb_commands": 1,
+      "device_commands": 0,
+      "mock_mutation_commands": [],
+      "expected_mock_install_commands": 0
+    },
+    {
+      "case": "unauthorized",
+      "actual_exit": 1,
+      "expected_refusal": "exactly one authorized",
+      "observed": true,
+      "mock_adb_commands": 1,
+      "device_commands": 0,
+      "mock_mutation_commands": [],
+      "expected_mock_install_commands": 0
+    },
+    {
+      "case": "apk_drift",
+      "actual_exit": 1,
+      "expected_refusal": "Main APK differs",
+      "observed": true,
+      "mock_adb_commands": 8,
+      "device_commands": 0,
+      "mock_mutation_commands": [],
+      "expected_mock_install_commands": 0
+    },
+    {
+      "case": "uid_drift",
+      "actual_exit": 1,
+      "expected_refusal": "Main UID differs",
+      "observed": true,
+      "mock_adb_commands": 10,
+      "device_commands": 0,
+      "mock_mutation_commands": [],
+      "expected_mock_install_commands": 0
+    },
+    {
+      "case": "db_drift",
+      "actual_exit": 1,
+      "expected_refusal": "Existing accepted data drifted",
+      "observed": true,
+      "mock_adb_commands": 15,
+      "device_commands": 0,
+      "mock_mutation_commands": [],
+      "expected_mock_install_commands": 0
+    },
+    {
+      "case": "unknown_sidecar",
+      "actual_exit": 1,
+      "expected_refusal": "Unexpected A sidecar",
+      "observed": true,
+      "mock_adb_commands": 13,
+      "device_commands": 0,
+      "mock_mutation_commands": [],
+      "expected_mock_install_commands": 0
+    },
+    {
+      "case": "test_package_conflict",
+      "actual_exit": 1,
+      "expected_refusal": "Test package already exists",
+      "observed": true,
+      "mock_adb_commands": 23,
+      "device_commands": 0,
+      "mock_mutation_commands": [],
+      "expected_mock_install_commands": 0
+    },
+    {
+      "case": "test_install_failure",
+      "actual_exit": 1,
+      "expected_refusal": "failed/unknown",
+      "observed": true,
+      "mock_adb_commands": 25,
+      "device_commands": 0,
+      "mock_mutation_commands": [
+        [
+          "-s",
+          "RAAIB700A829LSD",
+          "install",
+          "-t",
+          "--user",
+          "0",
+          "/workspace/a-android-b1b2-20261216/delivery/LifeOS-A-PlatformProof-r5-arm64-0202482b0207.apk"
+        ]
+      ],
+      "expected_mock_install_commands": 1
+    }
+  ]
+}

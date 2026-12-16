@@ -1,0 +1,13 @@
+windows_absolute passed=False outcome=rejected
+windows_spaces_unicode passed=False outcome=rejected
+[unix_spaces] exit=0
+unix_spaces passed=True outcome=dispatched_to_inert_echo
+unapproved_windows passed=True outcome=rejected
+remote_backslash passed=True outcome=rejected
+wrong_install_flags passed=True outcome=rejected
+wrong_user passed=True outcome=rejected
+remote_metacharacter passed=True outcome=rejected
+[normal_remote] exit=0
+normal_remote passed=True outcome=dispatched_to_inert_echo
+local_quote passed=True outcome=rejected
+local_newline passed=True outcome=rejected

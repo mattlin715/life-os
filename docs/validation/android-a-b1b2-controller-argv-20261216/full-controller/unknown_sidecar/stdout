@@ -1,0 +1,17 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[main-before-path] exit=0
+[main-before-hash] exit=0
+[main-package-details] exit=0
+[main-uid] exit=0
+[main-root] exit=0
+[main-native-base-names] exit=0
+[preflight-names] exit=0
+Unexpected A sidecar or missing material. Preserve and stop.
+Evidence ZIP: /workspace/a-android-b1b2-argv-20261216/full-controller/unknown_sidecar/life-os-b1b2-20261216T152231-39705e9b.zip
+SHA-256: aec0d17f9ab6a47edd69354398eb0608a2738fdf9dbb74e3b2ec9032d65a29b8
+Stop here. Do not rerun. Return ZIP and SUMMARY/STOP.

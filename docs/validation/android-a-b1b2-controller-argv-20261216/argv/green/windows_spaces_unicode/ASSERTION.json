@@ -1,0 +1,10 @@
+{
+  "case": "windows_spaces_unicode",
+  "expected_allowed": true,
+  "outcome": "dispatched_to_inert_echo",
+  "actual_exit": 0,
+  "argv_exact": true,
+  "error": null,
+  "passed": true,
+  "actual_device_commands": 0
+}

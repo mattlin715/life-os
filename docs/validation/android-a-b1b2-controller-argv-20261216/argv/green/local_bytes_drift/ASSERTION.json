@@ -1,0 +1,7 @@
+{
+  "case": "local_bytes_drift",
+  "expected_allowed": false,
+  "passed": true,
+  "error": "Local APK bytes changed; preserve and stop.",
+  "actual_device_commands": 0
+}

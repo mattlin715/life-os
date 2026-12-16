@@ -1,0 +1,5 @@
+[devices] exit=0
+Need exactly one authorized device; do not kill adb server or change device settings.
+Evidence ZIP: /workspace/a-android-b1b2-argv-20261216/full-controller/unauthorized/life-os-b1b2-20261216T152225-c6eb79e8.zip
+SHA-256: 7a9ad4f03715e8de82e037be4aecc23b6b2f0050bc1481f11a630dd9227b7ffd
+Stop here. Do not rerun. Return ZIP and SUMMARY/STOP.

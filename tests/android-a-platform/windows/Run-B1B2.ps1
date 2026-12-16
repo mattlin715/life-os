@@ -22,10 +22,12 @@ $artifacts = @{
     'LifeOS-A-PlatformProof-r5-arm64-0202482b0207.apk' = '0202482b020745aa045e872fa0647bf2ce48ed11d45f2cc74876fc06aea50875'
     'LifeOS-A-B1B2-Instrumentation-r7-3f09cf0ca447.apk' = '3f09cf0ca447c9f36beaa06d20238f5c73a29f1e7756ea9e18e7cb2a6a790e9a'
 }
+$approvedInstallPaths = @{}
 foreach ($name in $artifacts.Keys) {
     $path = Join-Path $ApkDirectory $name
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing APK: $path. No device command was run." }
     if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $artifacts[$name]) { throw "APK hash mismatch: $name. No device command was run." }
+    $approvedInstallPaths[(Resolve-Path -LiteralPath $path).Path] = $artifacts[$name]
 }
 $run = 'b1b2-' + [DateTimeOffset]::UtcNow.ToString('yyyyMMddTHHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0,8)
 $dir = Join-Path $EvidenceParent ('life-os-' + $run)
@@ -43,18 +45,50 @@ function Save-Json([string]$Name, $Value) {
     $s = [IO.File]::Open((Join-Path $dir $Name), [IO.FileMode]::CreateNew)
     try { $s.Write($bytes,0,$bytes.Length); $s.Flush($true) } finally { $s.Dispose() }
 }
+function Format-LifeOsAdbArguments {
+    param([string[]]$Command,[string]$Serial,[hashtable]$ApprovedInstallPaths)
+    if (-not $Command -or $Command.Count -eq 0) { throw 'Empty ADB command.' }
+    $isInstall = $Command[0] -ceq 'install'
+    if ($isInstall) {
+        if ($Command.Count -ne 5 -or $Command[1] -cne '-t' -or $Command[2] -cne '--user' -or $Command[3] -cne '0') {
+            throw 'Unsupported install command shape.'
+        }
+        if (-not $ApprovedInstallPaths.ContainsKey($Command[4])) { throw 'Unapproved local APK path.' }
+    }
+    $argv = if ($Serial) { @('-s',$Serial) + $Command } else { $Command }
+    for ($i=0; $i -lt $argv.Count; $i++) {
+        $a = $argv[$i]
+        if ($isInstall -and $i -eq ($argv.Count - 1)) {
+            # Exactly a pre-hashed local APK, passed to CreateProcess without a shell.
+            # Windows backslashes/spaces are allowed only in this one host-file field.
+            $absolute = ($a -match '^[A-Za-z]:[\\/]') -or ($a.StartsWith('/') -and -not $a.StartsWith('//'))
+            if (-not $absolute -or $a -match '["\x00-\x1F]' -or -not $a.EndsWith('.apk',[StringComparison]::OrdinalIgnoreCase)) {
+                throw 'Unsupported local APK path shape.'
+            }
+        } elseif ($a -notmatch '^[A-Za-z0-9._:/=,+~% \-]+$') {
+            throw 'Unsupported remote ADB argument shape.'
+        }
+    }
+    # Quotes and terminal backslashes are excluded above. Embedded Windows path
+    # separators therefore survive native argv parsing without shell expansion.
+    return [pscustomobject]@{ argv=[string[]]$argv; arguments=($argv | ForEach-Object { '"'+$_+'"' }) -join ' ' }
+}
 function Step {
     param([string]$Name,[string[]]$Command,[int[]]$AllowedExit = @(0),[int]$Timeout = 30000,[switch]$Binary)
     $control.counter++
     $prefix = '{0:d3}-{1}' -f $control.counter,$Name
-    $argv = if ($control.serial) { @('-s',$control.serial) + $Command } else { $Command }
-    # No shell expansion, quotes, backslashes or newlines in adb argv. Local APK paths are separately quoted for CreateProcess.
-    foreach ($a in $argv) { if ($a -notmatch '^[A-Za-z0-9._:/=,+~% \-]+$') { throw "Unsupported argv shape: $Name" } }
+    $prepared = Format-LifeOsAdbArguments -Command $Command -Serial $control.serial -ApprovedInstallPaths $approvedInstallPaths
+    $argv = $prepared.argv
+    if ($Command[0] -ceq 'install') {
+        if ((Get-FileHash -LiteralPath $Command[4] -Algorithm SHA256).Hash.ToLowerInvariant() -ne $approvedInstallPaths[$Command[4]]) {
+            throw 'Local APK bytes changed; preserve and stop.'
+        }
+    }
     Save-Json ($prefix+'.command.json') ([ordered]@{ executable=$adb; args=$argv; requested_utc=[DateTimeOffset]::UtcNow.ToString('o') })
     $outPath=Join-Path $dir ($prefix+'.stdout');$errPath=Join-Path $dir ($prefix+'.stderr')
     $o=[IO.File]::Open($outPath,[IO.FileMode]::CreateNew);$e=[IO.File]::Open($errPath,[IO.FileMode]::CreateNew)
     $p=New-Object Diagnostics.Process
-    $p.StartInfo.FileName=$adb;$p.StartInfo.Arguments=($argv | ForEach-Object { '"'+$_+'"' }) -join ' '
+    $p.StartInfo.FileName=$adb;$p.StartInfo.Arguments=$prepared.arguments
     $p.StartInfo.UseShellExecute=$false;$p.StartInfo.CreateNoWindow=$true
     $p.StartInfo.RedirectStandardOutput=$true;$p.StartInfo.RedirectStandardError=$true
     $exit=$null;$timedOut=$false;$failure=$null

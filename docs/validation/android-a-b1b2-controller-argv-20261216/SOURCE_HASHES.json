@@ -1,0 +1,5 @@
+{
+  "tests/android-a-platform/windows/Run-B1B2.ps1": "a66d21b8984dc7f180b4c0de214ee906de69b69f48aea853d2f2f42af5eb9060",
+  "tests/android-a-platform/windows/Test-Argv.ps1": "cf2f99d794206a7e30466e4b60dc9482dd2b70febc0ba13a98198081b9d8148a",
+  "tests/android-a-platform/test_controller.py": "df9f80366b8bf2c192becf7c73381790f31978901d86083179b47617362cff4f"
+}

@@ -1,0 +1,27 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[main-before-path] exit=0
+[main-before-hash] exit=0
+[main-package-details] exit=0
+[main-uid] exit=0
+[main-root] exit=0
+[main-native-base-names] exit=0
+[preflight-names] exit=0
+[preflight-hashes-before] exit=0
+[preflight-identities-before] exit=0
+[preflight-export-.v15-a.lock] exit=0
+[preflight-export-v15-a-fresh.receipt.json] exit=0
+[preflight-export-v15-a-synthetic.db] exit=0
+[preflight-hashes-after] exit=0
+[preflight-identities-after] exit=0
+[before-instrumentation-pid] exit=1
+[tar-capability] exit=0
+[conflict-com.lifeos.review.v15.a.b1b2] exit=0
+Test package already exists: com.lifeos.review.v15.a.b1b2. Preserve; no blind update/uninstall/re-entry.
+Evidence ZIP: /workspace/a-android-b1b2-argv-20261216/full-controller/test_package_conflict/life-os-b1b2-20261216T152233-a3ec2cf7.zip
+SHA-256: 85586f373214b06ce50909f8b04a3ee4af17962bd5a7e49f1e0416aac5580a5f
+Stop here. Do not rerun. Return ZIP and SUMMARY/STOP.

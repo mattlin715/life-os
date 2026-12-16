@@ -1,0 +1,111 @@
+diff --git a/tests/android-a-platform/test_controller.py b/tests/android-a-platform/test_controller.py
+index 889e6c4..3f22174 100644
+--- a/tests/android-a-platform/test_controller.py
++++ b/tests/android-a-platform/test_controller.py
+@@ -23,7 +23,10 @@ elif a[:3]==['shell','pm','path']:print('package:/data/app/mock/base.apk')
+ elif a[:2]==['shell','sha256sum']:print(('0'*64 if case=='apk_drift' else '14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca')+'  '+a[2])
+ elif a[:3]==['shell','dumpsys','package']:print('versionName=0.3.9 versionCode=10')
+ elif a[:2]==['shell','pidof']:sys.exit(1)
+-elif a[:4]==['shell','pm','list','packages']:print('package:com.lifeos.review.v15.a.b1b2')
++elif a[:4]==['shell','pm','list','packages']:
++ print('' if case=='test_install_failure' else 'package:com.lifeos.review.v15.a.b1b2')
++elif a[:1]==['install']:
++ print('inert install failure, no device contacted',file=sys.stderr);sys.exit(23)
+ elif a[:3]==['shell','run-as','com.lifeos.review.v15.a']:
+  cmd=a[3:]
+  if cmd==['id','-u']:print('999' if case=='uid_drift' else '10246')
+@@ -45,7 +48,7 @@ elif a[:4]==['exec-out','run-as','com.lifeos.review.v15.a','cat']:
+ else:print('unexpected mock command',a,file=sys.stderr);sys.exit(97)
+ ''');mock.chmod(0o700)
+ results=[]
+-for case,expected in [('no_draft_confirmation','NoUnfinishedDraft'),('wrong_serial','Not the previously authorized'),('unauthorized','exactly one authorized'),('apk_drift','Main APK differs'),('uid_drift','Main UID differs'),('db_drift','Existing accepted data drifted'),('unknown_sidecar','Unexpected A sidecar'),('test_package_conflict','Test package already exists')]:
++for case,expected in [('no_draft_confirmation','NoUnfinishedDraft'),('wrong_serial','Not the previously authorized'),('unauthorized','exactly one authorized'),('apk_drift','Main APK differs'),('uid_drift','Main UID differs'),('db_drift','Existing accepted data drifted'),('unknown_sidecar','Unexpected A sidecar'),('test_package_conflict','Test package already exists'),('test_install_failure','failed/unknown')]:
+  d=out/case;d.mkdir();commands=d/'mock.commands.jsonl'
+  env={**os.environ,'B1B2_MOCK_COMMANDS':str(commands),'B1B2_MOCK_CASE':case}
+  args=[str(pwsh),'-NoProfile','-NonInteractive','-File',str(root/'windows/Run-B1B2.ps1'),'-AdbPath',str(mock),'-ApkDirectory',str(apks),'-EvidenceParent',str(d)]
+@@ -56,8 +59,11 @@ for case,expected in [('no_draft_confirmation','NoUnfinishedDraft'),('wrong_seri
+  stops=list(d.glob('life-os-*/STOP.json'));text=r.stderr.decode(errors='replace')+'\n'+r.stdout.decode(errors='replace')+''.join(p.read_text() for p in stops)
+  calls=[json.loads(x) for x in commands.read_text().splitlines()] if commands.exists() else []
+  mutation=[a for a in calls if 'install' in a or 'instrument' in a or 'force-stop' in a or 'start' in a or 'clear' in a or 'uninstall' in a]
+- ok=expected in text and not mutation and not list(d.glob('life-os-*/SUMMARY.json'))
+- results.append({'case':case,'actual_exit':r.returncode,'expected_refusal':expected,'observed':ok,'mock_adb_commands':len(calls),'device_commands':0,'mutation_commands':mutation})
++ expected_installs=1 if case=='test_install_failure' else 0
++ installs=[a for a in mutation if 'install' in a]
++ forbidden=[a for a in mutation if 'install' not in a]
++ ok=expected in text and len(installs)==expected_installs and not forbidden and not list(d.glob('life-os-*/SUMMARY.json'))
++ results.append({'case':case,'actual_exit':r.returncode,'expected_refusal':expected,'observed':ok,'mock_adb_commands':len(calls),'device_commands':0,'mock_mutation_commands':mutation,'expected_mock_install_commands':expected_installs})
+  print(case,ok,'exit',r.returncode)
+ (out/'RESULTS.json').write_text(json.dumps({'scope':'inert Linux PowerShell controller negatives only, no device or Windows verification','cases':results},indent=2)+'\n')
+ raise SystemExit(0 if all(r['observed'] for r in results) else 1)
+diff --git a/tests/android-a-platform/windows/Run-B1B2.ps1 b/tests/android-a-platform/windows/Run-B1B2.ps1
+index 0bb6337..ce338ed 100644
+--- a/tests/android-a-platform/windows/Run-B1B2.ps1
++++ b/tests/android-a-platform/windows/Run-B1B2.ps1
+@@ -22,10 +22,12 @@ $artifacts = @{
+     'LifeOS-A-PlatformProof-r5-arm64-0202482b0207.apk' = '0202482b020745aa045e872fa0647bf2ce48ed11d45f2cc74876fc06aea50875'
+     'LifeOS-A-B1B2-Instrumentation-r7-3f09cf0ca447.apk' = '3f09cf0ca447c9f36beaa06d20238f5c73a29f1e7756ea9e18e7cb2a6a790e9a'
+ }
++$approvedInstallPaths = @{}
+ foreach ($name in $artifacts.Keys) {
+     $path = Join-Path $ApkDirectory $name
+     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing APK: $path. No device command was run." }
+     if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $artifacts[$name]) { throw "APK hash mismatch: $name. No device command was run." }
++    $approvedInstallPaths[(Resolve-Path -LiteralPath $path).Path] = $artifacts[$name]
+ }
+ $run = 'b1b2-' + [DateTimeOffset]::UtcNow.ToString('yyyyMMddTHHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0,8)
+ $dir = Join-Path $EvidenceParent ('life-os-' + $run)
+@@ -43,18 +45,50 @@ function Save-Json([string]$Name, $Value) {
+     $s = [IO.File]::Open((Join-Path $dir $Name), [IO.FileMode]::CreateNew)
+     try { $s.Write($bytes,0,$bytes.Length); $s.Flush($true) } finally { $s.Dispose() }
+ }
++function Format-LifeOsAdbArguments {
++    param([string[]]$Command,[string]$Serial,[hashtable]$ApprovedInstallPaths)
++    if (-not $Command -or $Command.Count -eq 0) { throw 'Empty ADB command.' }
++    $isInstall = $Command[0] -ceq 'install'
++    if ($isInstall) {
++        if ($Command.Count -ne 5 -or $Command[1] -cne '-t' -or $Command[2] -cne '--user' -or $Command[3] -cne '0') {
++            throw 'Unsupported install command shape.'
++        }
++        if (-not $ApprovedInstallPaths.ContainsKey($Command[4])) { throw 'Unapproved local APK path.' }
++    }
++    $argv = if ($Serial) { @('-s',$Serial) + $Command } else { $Command }
++    for ($i=0; $i -lt $argv.Count; $i++) {
++        $a = $argv[$i]
++        if ($isInstall -and $i -eq ($argv.Count - 1)) {
++            # Exactly a pre-hashed local APK, passed to CreateProcess without a shell.
++            # Windows backslashes/spaces are allowed only in this one host-file field.
++            $absolute = ($a -match '^[A-Za-z]:[\\/]') -or ($a.StartsWith('/') -and -not $a.StartsWith('//'))
++            if (-not $absolute -or $a -match '["\x00-\x1F]' -or -not $a.EndsWith('.apk',[StringComparison]::OrdinalIgnoreCase)) {
++                throw 'Unsupported local APK path shape.'
++            }
++        } elseif ($a -notmatch '^[A-Za-z0-9._:/=,+~% \-]+$') {
++            throw 'Unsupported remote ADB argument shape.'
++        }
++    }
++    # Quotes and terminal backslashes are excluded above. Embedded Windows path
++    # separators therefore survive native argv parsing without shell expansion.
++    return [pscustomobject]@{ argv=[string[]]$argv; arguments=($argv | ForEach-Object { '"'+$_+'"' }) -join ' ' }
++}
+ function Step {
+     param([string]$Name,[string[]]$Command,[int[]]$AllowedExit = @(0),[int]$Timeout = 30000,[switch]$Binary)
+     $control.counter++
+     $prefix = '{0:d3}-{1}' -f $control.counter,$Name
+-    $argv = if ($control.serial) { @('-s',$control.serial) + $Command } else { $Command }
+-    # No shell expansion, quotes, backslashes or newlines in adb argv. Local APK paths are separately quoted for CreateProcess.
+-    foreach ($a in $argv) { if ($a -notmatch '^[A-Za-z0-9._:/=,+~% \-]+$') { throw "Unsupported argv shape: $Name" } }
++    $prepared = Format-LifeOsAdbArguments -Command $Command -Serial $control.serial -ApprovedInstallPaths $approvedInstallPaths
++    $argv = $prepared.argv
++    if ($Command[0] -ceq 'install') {
++        if ((Get-FileHash -LiteralPath $Command[4] -Algorithm SHA256).Hash.ToLowerInvariant() -ne $approvedInstallPaths[$Command[4]]) {
++            throw 'Local APK bytes changed; preserve and stop.'
++        }
++    }
+     Save-Json ($prefix+'.command.json') ([ordered]@{ executable=$adb; args=$argv; requested_utc=[DateTimeOffset]::UtcNow.ToString('o') })
+     $outPath=Join-Path $dir ($prefix+'.stdout');$errPath=Join-Path $dir ($prefix+'.stderr')
+     $o=[IO.File]::Open($outPath,[IO.FileMode]::CreateNew);$e=[IO.File]::Open($errPath,[IO.FileMode]::CreateNew)
+     $p=New-Object Diagnostics.Process
+-    $p.StartInfo.FileName=$adb;$p.StartInfo.Arguments=($argv | ForEach-Object { '"'+$_+'"' }) -join ' '
++    $p.StartInfo.FileName=$adb;$p.StartInfo.Arguments=$prepared.arguments
+     $p.StartInfo.UseShellExecute=$false;$p.StartInfo.CreateNoWindow=$true
+     $p.StartInfo.RedirectStandardOutput=$true;$p.StartInfo.RedirectStandardError=$true
+     $exit=$null;$timedOut=$false;$failure=$null

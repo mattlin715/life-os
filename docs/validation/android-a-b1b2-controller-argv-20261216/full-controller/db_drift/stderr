@@ -1,0 +1,5 @@
+Exception: /workspace/a-android-publish-20261202/tests/android-a-platform/windows/Run-B1B2.ps1:242
+Line |
+ 242 |  … f($failed) {throw "B1+B2 stopped; return STOP.json and the evidence Z …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | B1+B2 stopped; return STOP.json and the evidence ZIP. Do not rerun.

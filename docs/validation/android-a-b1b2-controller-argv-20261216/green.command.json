@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/workspace/a-android-b1b2-20261216/tools/powershell-7.4.13/pwsh",
+    "-NoProfile",
+    "-NonInteractive",
+    "-File",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/windows/Test-Argv.ps1",
+    "-ControllerPath",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/windows/Run-B1B2.ps1",
+    "-EchoExecutable",
+    "/workspace/a-android-b1b2-argv-20261216/inert-argv-echo",
+    "-EvidenceDirectory",
+    "/workspace/a-android-b1b2-argv-20261216/green"
+  ],
+  "exit": 0,
+  "controller_sha256": "a66d21b8984dc7f180b4c0de214ee906de69b69f48aea853d2f2f42af5eb9060",
+  "actual_device_commands": 0
+}

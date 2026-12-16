@@ -1,0 +1,12 @@
+{
+  "executable": "/workspace/a-android-b1b2-argv-20261216/inert-argv-echo",
+  "args": [
+    "-s",
+    "synthetic-device",
+    "shell",
+    "run-as",
+    "com.lifeos.review.v15.a",
+    "pwd"
+  ],
+  "requested_utc": "2026-12-16T15:20:11.8726396+00:00"
+}

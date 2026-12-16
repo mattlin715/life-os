@@ -1,0 +1,13 @@
+{
+  "executable": "/workspace/a-android-b1b2-argv-20261216/inert-argv-echo",
+  "args": [
+    "-s",
+    "synthetic-device",
+    "install",
+    "-t",
+    "--user",
+    "0",
+    "D:\\Lin\\Project\\LifeOS-B1B2\\proof.apk"
+  ],
+  "requested_utc": "2026-12-16T15:21:30.6141599+00:00"
+}

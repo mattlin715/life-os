@@ -1,0 +1,10 @@
+{
+  "formal_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "formal_files_unchanged": 1185,
+  "formal_index_sha256": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "formal_status": "implementation/23",
+  "workflow_commands": 0,
+  "actual_device_commands_from_cloud": 0,
+  "apk_native_ui_rebuilt": false,
+  "protected_baseline_manifest": "../android-a-b1b2-20261216/PRESERVED_FORMAL_FILE_HASHES.json"
+}

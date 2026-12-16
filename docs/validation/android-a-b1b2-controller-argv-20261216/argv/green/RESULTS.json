@@ -1,0 +1,125 @@
+{
+  "scope": "Linux PowerShell, Windows-shaped paths through synthetic PSDrive and inert argv echo; not Windows ADB/canonical/device verification",
+  "cases": [
+    {
+      "case": "windows_absolute",
+      "expected_allowed": true,
+      "outcome": "dispatched_to_inert_echo",
+      "actual_exit": 0,
+      "argv_exact": true,
+      "error": null,
+      "passed": true,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "windows_spaces_unicode",
+      "expected_allowed": true,
+      "outcome": "dispatched_to_inert_echo",
+      "actual_exit": 0,
+      "argv_exact": true,
+      "error": null,
+      "passed": true,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "unix_spaces",
+      "expected_allowed": true,
+      "outcome": "dispatched_to_inert_echo",
+      "actual_exit": 0,
+      "argv_exact": true,
+      "error": null,
+      "passed": true,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "unapproved_windows",
+      "expected_allowed": false,
+      "outcome": "rejected",
+      "actual_exit": null,
+      "argv_exact": false,
+      "error": "Unapproved local APK path.",
+      "passed": true,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "remote_backslash",
+      "expected_allowed": false,
+      "outcome": "rejected",
+      "actual_exit": null,
+      "argv_exact": false,
+      "error": "Unsupported remote ADB argument shape.",
+      "passed": true,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "wrong_install_flags",
+      "expected_allowed": false,
+      "outcome": "rejected",
+      "actual_exit": null,
+      "argv_exact": false,
+      "error": "Unsupported install command shape.",
+      "passed": true,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "wrong_user",
+      "expected_allowed": false,
+      "outcome": "rejected",
+      "actual_exit": null,
+      "argv_exact": false,
+      "error": "Unsupported install command shape.",
+      "passed": true,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "remote_metacharacter",
+      "expected_allowed": false,
+      "outcome": "rejected",
+      "actual_exit": null,
+      "argv_exact": false,
+      "error": "Unsupported remote ADB argument shape.",
+      "passed": true,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "normal_remote",
+      "expected_allowed": true,
+      "outcome": "dispatched_to_inert_echo",
+      "actual_exit": 0,
+      "argv_exact": true,
+      "error": null,
+      "passed": true,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "local_quote",
+      "expected_allowed": false,
+      "outcome": "rejected",
+      "actual_exit": null,
+      "argv_exact": false,
+      "error": "Unsupported local APK path shape.",
+      "passed": true,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "local_newline",
+      "expected_allowed": false,
+      "outcome": "rejected",
+      "actual_exit": null,
+      "argv_exact": false,
+      "error": "Unsupported local APK path shape.",
+      "passed": true,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "local_bytes_drift",
+      "expected_allowed": false,
+      "passed": true,
+      "error": "Local APK bytes changed; preserve and stop.",
+      "actual_device_commands": 0
+    }
+  ],
+  "passed": 12,
+  "total": 12,
+  "actual_device_commands": 0
+}

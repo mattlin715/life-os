@@ -1,0 +1,7 @@
+{
+  "case": "local_bytes_drift",
+  "expected_allowed": false,
+  "passed": false,
+  "error": "Unsupported argv shape: local_bytes_drift",
+  "actual_device_commands": 0
+}

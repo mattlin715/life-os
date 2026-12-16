@@ -1,0 +1,6 @@
+Exception: /workspace/a-android-publish-20261202/tests/android-a-platform/windows/Run-B1B2.ps1:10
+Line |
+  10 |  … hedDraft) { throw 'Save or explicitly abandon any unfinished Life OS  …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Save or explicitly abandon any unfinished Life OS draft first. Then run
+     | with -NoUnfinishedDraft. No device command was run.

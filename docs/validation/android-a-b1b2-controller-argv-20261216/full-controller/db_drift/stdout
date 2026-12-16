@@ -1,0 +1,19 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[main-before-path] exit=0
+[main-before-hash] exit=0
+[main-package-details] exit=0
+[main-uid] exit=0
+[main-root] exit=0
+[main-native-base-names] exit=0
+[preflight-names] exit=0
+[preflight-hashes-before] exit=0
+[preflight-identities-before] exit=0
+Existing accepted data drifted. No instrumentation or data modification authorized against unknown contents.
+Evidence ZIP: /workspace/a-android-b1b2-argv-20261216/full-controller/db_drift/life-os-b1b2-20261216T152230-4d3ae2bd.zip
+SHA-256: a13fdb94649f09e24fc0f28c97f2c0fb49d927a01b6411c68517a8914e581d17
+Stop here. Do not rerun. Return ZIP and SUMMARY/STOP.

@@ -1,0 +1,10 @@
+{
+  "case": "unapproved_windows",
+  "expected_allowed": false,
+  "outcome": "rejected",
+  "actual_exit": null,
+  "argv_exact": false,
+  "error": "Unsupported argv shape: unapproved_windows",
+  "passed": true,
+  "actual_device_commands": 0
+}
