@@ -1,0 +1,33 @@
+{
+  "input_zip_sha256": "756980438e22756e4f4bec43ab84e3b0282e2e64b9bb95baba35b8aab7a50f0f",
+  "zip_manifest_verified": 186,
+  "native_snapshot_files_verified": 150,
+  "device_native_pass_or_refusal": 11,
+  "device_native_fail": 1,
+  "device_native_not_run": 3,
+  "ui": "crashed; after-data/ledger missing; effects unknown",
+  "new_r07_host_red": {
+    "hits": 1,
+    "actual_test_exit": 101,
+    "passed": 0,
+    "failed": 1
+  },
+  "new_r07_host_green": {
+    "hits": 1,
+    "actual_test_exit": 0,
+    "passed": 1,
+    "failed": 0
+  },
+  "proof_native_cross_compile_exit": 0,
+  "new_apk_built": false,
+  "collector_final_mock": {
+    "cases": 4,
+    "passed": 4,
+    "suite_exit": 0,
+    "actual_device_commands": 0
+  },
+  "collector_sha256": "ea20bd031597588bfc881fbbf7757bfe563bd59cd31aa5b8e97ece3fae516b34",
+  "windows_canonical": "not_run",
+  "pixel7": "not_run",
+  "old_unknown_journal_recovery": "unchanged not_run"
+}

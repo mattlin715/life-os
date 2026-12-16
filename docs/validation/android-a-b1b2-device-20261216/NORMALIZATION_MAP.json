@@ -1,0 +1,1124 @@
+[
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\001-devices.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/001-devices.command.json",
+    "bytes": 213,
+    "sha256": "3710ac49897bb06960f749cd094ad3c26cb2507c4b91755cbf3cb399c2c28af6"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\001-devices.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/001-devices.result.json",
+    "bytes": 134,
+    "sha256": "250b77dd76bafe1176a01ea6c377bcc2fad6745f888a08949b8c187dacfd7383"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\001-devices.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/001-devices.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\001-devices.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/001-devices.stdout",
+    "bytes": 129,
+    "sha256": "2b41e8cc5e645e9708c1492eb139b874c1dfed4cb6389f5312035cb5d021b17f"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\002-model.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/002-model.command.json",
+    "bytes": 315,
+    "sha256": "3dbbb0425ad8041fab34d25a68483e9f7c37420ebd2e518dfe96173136068c46"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\002-model.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/002-model.result.json",
+    "bytes": 134,
+    "sha256": "fadc18f3d086a5c15ea4f2005ee6a869c644009d3347025ea436be4571956d2d"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\002-model.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/002-model.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\002-model.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/002-model.stdout",
+    "bytes": 13,
+    "sha256": "22d8e643b60ba0934d61c7600e545cff2310ccbc6a129314395b0c35850bcb07"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\003-api.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/003-api.command.json",
+    "bytes": 319,
+    "sha256": "d4c26118461c375a3829488a7860d9201d8d7e8e36fcb751d2d2f249a7f76965"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\003-api.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/003-api.result.json",
+    "bytes": 134,
+    "sha256": "dd9df9ed0fe92a98934db23a7bb0e3266835c481bdd9e2548c49da640bde4fc2"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\003-api.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/003-api.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\003-api.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/003-api.stdout",
+    "bytes": 4,
+    "sha256": "f82cf59144a96566304c85bba4a1109856f78313add828a8e8629714ea2653ea"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\004-abi.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/004-abi.command.json",
+    "bytes": 317,
+    "sha256": "fe684c2e0b853591d45fe1b2615dc6c90df85911c9d87035b6e8978d685834e1"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\004-abi.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/004-abi.result.json",
+    "bytes": 134,
+    "sha256": "9371634533aa4dfe95c7f88a3e88915de95aeb17660b02669f397a9c21c265bf"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\004-abi.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/004-abi.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\004-abi.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/004-abi.stdout",
+    "bytes": 11,
+    "sha256": "93a5f09ca2fe8b37c612145e5749beaf159a7218b686023da3c3c22d9d363327"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\005-user.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/005-user.command.json",
+    "bytes": 310,
+    "sha256": "2c4f954708e78cc849c9e7b02be18ea7e4f588efd4795958f23f86314a9963f5"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\005-user.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/005-user.result.json",
+    "bytes": 134,
+    "sha256": "bbf37e03a83b960852a47d75a87c2610bddbd1c8d06f2f0b3f4ad9124c088af3"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\005-user.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/005-user.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\005-user.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/005-user.stdout",
+    "bytes": 3,
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\006-users.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/006-users.command.json",
+    "bytes": 325,
+    "sha256": "92a8275fb80affd9b74111f1e55101e4bc585ffbc62e178d4d8290de50c92777"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\006-users.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/006-users.result.json",
+    "bytes": 134,
+    "sha256": "1b85228ae5da34de5dcb3ed5762a0a5be2721c55cdcd17759348c6ef300114d6"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\006-users.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/006-users.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\006-users.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/006-users.stdout",
+    "bytes": 44,
+    "sha256": "62010e9552d600c34a9643e13a58481f4e500da0aea9ae0d602ce07cf39a5113"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\007-main-before-path.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/007-main-before-path.command.json",
+    "bytes": 394,
+    "sha256": "9d024922561e4078cd2184d69e4a12138f182a3bfe71cf28493407f596fa18c6"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\007-main-before-path.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/007-main-before-path.result.json",
+    "bytes": 134,
+    "sha256": "d75e9b582788f3cfc95ccca0b206b699268972535dd325e5e974ad605963841e"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\007-main-before-path.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/007-main-before-path.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\007-main-before-path.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/007-main-before-path.stdout",
+    "bytes": 104,
+    "sha256": "94014b00c6bd2762d8895a07b9a483cfeec9d28d9f7dc38626026395a1c5c1d0"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\008-main-before-hash.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/008-main-before-hash.command.json",
+    "bytes": 395,
+    "sha256": "d27329cdaf4d04b795667fa07a3cae8fb6f6ecbb6b26d5617de807cdf0cb6698"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\008-main-before-hash.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/008-main-before-hash.result.json",
+    "bytes": 134,
+    "sha256": "fed1316fc42a07a3f9858c060312814d3b6cbeff37857a5caf849cd76f6afa5f"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\008-main-before-hash.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/008-main-before-hash.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\008-main-before-hash.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/008-main-before-hash.stdout",
+    "bytes": 162,
+    "sha256": "167821dd78cdb08f3f5a20ce6fba8647716d5bfd49d1e7afa8bbe507d2f6621d"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\009-main-package-details.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/009-main-package-details.command.json",
+    "bytes": 351,
+    "sha256": "be2535bf8234a8f3949bda1ce0078e170c91fd210505dbdac598edfc630e7501"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\009-main-package-details.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/009-main-package-details.result.json",
+    "bytes": 134,
+    "sha256": "39980affb75eb837114002bed97cd4d4157622f4f162d17a6de45c36873bf54f"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\009-main-package-details.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/009-main-package-details.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\009-main-package-details.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/009-main-package-details.stdout",
+    "bytes": 13536,
+    "sha256": "1623f43dcf0e74c653e536e0ab32c77c980d75946df3440ec6997e10218db6d1"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\010-main-uid.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/010-main-uid.command.json",
+    "bytes": 369,
+    "sha256": "f84d398a588211a371b98ae9a49f44efda3a240f253b5b2a21932664bb4771b5"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\010-main-uid.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/010-main-uid.result.json",
+    "bytes": 134,
+    "sha256": "11d906817f33a25afb76bfbc133799f70060d068f0b5be7c291b5f70b2dd7f0d"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\010-main-uid.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/010-main-uid.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\010-main-uid.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/010-main-uid.stdout",
+    "bytes": 7,
+    "sha256": "a2618fcaaa2ec79a971022aa2aed7134050d5f32149537e0bceb4d5232bb3079"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\011-main-root.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/011-main-root.command.json",
+    "bytes": 346,
+    "sha256": "9751a7c51c09474323d237a69327e225c0b110c2f30c4f0577695b71791cd294"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\011-main-root.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/011-main-root.result.json",
+    "bytes": 134,
+    "sha256": "4f0834a4a0edd9e0a0071b39efae8e3b7cba71fe0a100734fc9f25d7779a0a7c"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\011-main-root.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/011-main-root.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\011-main-root.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/011-main-root.stdout",
+    "bytes": 38,
+    "sha256": "a929f7a9a5822dd412b708bb47d64c2ea1d9201ec13f2d267a45f7d48c58cd4f"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\012-main-native-base-names.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/012-main-native-base-names.command.json",
+    "bytes": 392,
+    "sha256": "37dbdcc7b9ab26049512ad8e3cd8434cc48065a87ab8933a45b7a83132d72d3f"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\012-main-native-base-names.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/012-main-native-base-names.result.json",
+    "bytes": 134,
+    "sha256": "7ae516ced9e813d3dc3bc18acc9e12391db34ba9b91def00261bb8fa6eeabdf2"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\012-main-native-base-names.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/012-main-native-base-names.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\012-main-native-base-names.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/012-main-native-base-names.stdout",
+    "bytes": 73,
+    "sha256": "f2cd1004f3cde60f316bad8fca6fd8fd82752d76699e075bc7ed9dce5b3206b6"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\013-preflight-names.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/013-preflight-names.command.json",
+    "bytes": 396,
+    "sha256": "08076697f0f09ba28a0c0e6c3ae0324571c0ef53e3677694710a944386c28bc9"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\013-preflight-names.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/013-preflight-names.result.json",
+    "bytes": 134,
+    "sha256": "65de9bbda43c923bfe33f9ca6380767ef6a5ef8a63c0b972bdc64065f9980d81"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\013-preflight-names.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/013-preflight-names.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\013-preflight-names.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/013-preflight-names.stdout",
+    "bytes": 59,
+    "sha256": "1b8504056695d738d540a06f4a9648755ce06a7b9baf6c137e612af40965066e"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\014-preflight-hashes-before.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/014-preflight-hashes-before.command.json",
+    "bytes": 489,
+    "sha256": "dda133836a2a6506e2f1cb44dbe41e3216aebee248655311e8ed42aa14b2f8cc"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\014-preflight-hashes-before.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/014-preflight-hashes-before.result.json",
+    "bytes": 134,
+    "sha256": "5c77f9d05223069fca7c30315dca8f8cbc5e064202100433dd69e2df5aebd015"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\014-preflight-hashes-before.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/014-preflight-hashes-before.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\014-preflight-hashes-before.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/014-preflight-hashes-before.stdout",
+    "bytes": 275,
+    "sha256": "28da69521fcab529c3dd37bb0810c465a3aaca408b854f97cb284432ad9f4279"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\015-preflight-identities-before.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/015-preflight-identities-before.command.json",
+    "bytes": 606,
+    "sha256": "a440e2ad8234a223070e323bb853db088db05720f2b85b3f6d74c128e9385dec"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\015-preflight-identities-before.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/015-preflight-identities-before.result.json",
+    "bytes": 134,
+    "sha256": "def851e332fcdc5733948eac28996002e85a878e656c7f770c80da8be839e1d2"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\015-preflight-identities-before.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/015-preflight-identities-before.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\015-preflight-identities-before.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/015-preflight-identities-before.stdout",
+    "bytes": 330,
+    "sha256": "2859973073bf575a3dc1a87ea811988a1f47af7d3ba5c409f6b491b1d2b4f77b"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\016-preflight-export-.v15-a.lock.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/016-preflight-export-.v15-a.lock.command.json",
+    "bytes": 388,
+    "sha256": "9cfc40fcfeff6313e9ef4e4cae31da813b68c605fb5853cde0c3f114666cff28"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\016-preflight-export-.v15-a.lock.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/016-preflight-export-.v15-a.lock.result.json",
+    "bytes": 134,
+    "sha256": "2df073f9252eee31467ad20fb56aaa4c6dc846df2a9c3a87144af01bb925bb76"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\016-preflight-export-.v15-a.lock.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/016-preflight-export-.v15-a.lock.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\016-preflight-export-.v15-a.lock.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/016-preflight-export-.v15-a.lock.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\017-preflight-export-v15-a-fresh.receipt.json.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/017-preflight-export-v15-a-fresh.receipt.json.command.json",
+    "bytes": 401,
+    "sha256": "67160cf04458d87c6f5e04d0856dd90d3cdcb33b7e1693484f90a13681f05bb7"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\017-preflight-export-v15-a-fresh.receipt.json.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/017-preflight-export-v15-a-fresh.receipt.json.result.json",
+    "bytes": 134,
+    "sha256": "71d87896bb5fe5ec5b286a564cf00cb63ad12cd67ae21571573d8ee501551940"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\017-preflight-export-v15-a-fresh.receipt.json.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/017-preflight-export-v15-a-fresh.receipt.json.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\017-preflight-export-v15-a-fresh.receipt.json.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/017-preflight-export-v15-a-fresh.receipt.json.stdout",
+    "bytes": 522,
+    "sha256": "1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\018-preflight-export-v15-a-synthetic.db.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/018-preflight-export-v15-a-synthetic.db.command.json",
+    "bytes": 395,
+    "sha256": "5471efc888c7e57adffaaaf4f073974232f773141bb6a204097056afe365eb92"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\018-preflight-export-v15-a-synthetic.db.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/018-preflight-export-v15-a-synthetic.db.result.json",
+    "bytes": 134,
+    "sha256": "24ce3e2325b21934323c7770e6e3a24cb471e0272468fa383524f55b45064e78"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\018-preflight-export-v15-a-synthetic.db.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/018-preflight-export-v15-a-synthetic.db.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\018-preflight-export-v15-a-synthetic.db.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/018-preflight-export-v15-a-synthetic.db.stdout",
+    "bytes": 430080,
+    "sha256": "c89f88a5cb5be2564ca86f7a847961fd90340da2d9d942967353da5de8d42f3f"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\019-preflight-hashes-after.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/019-preflight-hashes-after.command.json",
+    "bytes": 489,
+    "sha256": "b4e9820ef0b7b8cb6ab9ff4f424e091f2e68436fc9d11a47985a7bf34ae55ab9"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\019-preflight-hashes-after.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/019-preflight-hashes-after.result.json",
+    "bytes": 134,
+    "sha256": "c1eeeb262fb8b492eeb6c4168071c18ee15ff68849dd9b2837d4e84102b3f47a"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\019-preflight-hashes-after.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/019-preflight-hashes-after.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\019-preflight-hashes-after.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/019-preflight-hashes-after.stdout",
+    "bytes": 275,
+    "sha256": "28da69521fcab529c3dd37bb0810c465a3aaca408b854f97cb284432ad9f4279"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\020-preflight-identities-after.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/020-preflight-identities-after.command.json",
+    "bytes": 606,
+    "sha256": "63fe5eb90b93283189d0d4f5dad4744b8dc3fa11fa894fdf3d48f6b41a6b2a08"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\020-preflight-identities-after.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/020-preflight-identities-after.result.json",
+    "bytes": 134,
+    "sha256": "1c66f7447ba8b829866422a504d0ff85ec1be95a3aaabc186cfe185828bc4629"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\020-preflight-identities-after.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/020-preflight-identities-after.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\020-preflight-identities-after.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/020-preflight-identities-after.stdout",
+    "bytes": 330,
+    "sha256": "2859973073bf575a3dc1a87ea811988a1f47af7d3ba5c409f6b491b1d2b4f77b"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\021-before-instrumentation-pid.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/021-before-instrumentation-pid.command.json",
+    "bytes": 320,
+    "sha256": "4bd2b7388b316f6a8510458c1cc9c8032d8c097e48bcdb0163c9ecc03298e940"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\021-before-instrumentation-pid.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/021-before-instrumentation-pid.result.json",
+    "bytes": 134,
+    "sha256": "e24e2f316fbf784e1b813542b5dd8562bc533fd5aeef2324ccc1b783d04907c3"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\021-before-instrumentation-pid.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/021-before-instrumentation-pid.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\021-before-instrumentation-pid.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/021-before-instrumentation-pid.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\022-tar-capability.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/022-tar-capability.command.json",
+    "bytes": 374,
+    "sha256": "5e529a18ddd26c022fe4beec679f29fc7c716a063f8aad8ae2e5a9bd765b249c"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\022-tar-capability.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/022-tar-capability.result.json",
+    "bytes": 134,
+    "sha256": "ad09dbb9055d65e6c3e603914e8e37c11d294d0590399f0d8b9bbf6261073bcb"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\022-tar-capability.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/022-tar-capability.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\022-tar-capability.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/022-tar-capability.stdout",
+    "bytes": 1654,
+    "sha256": "51e0b67c57995b5940bba5cb57eeba43d611b54bc848c11ff61582e0f3aa8366"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\023-conflict-com.lifeos.review.v15.a.b1b2.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/023-conflict-com.lifeos.review.v15.a.b1b2.command.json",
+    "bytes": 429,
+    "sha256": "34e19be48925dfa8991dd9c07d17ae117ecb85e934337180922a79bd303634c5"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\023-conflict-com.lifeos.review.v15.a.b1b2.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/023-conflict-com.lifeos.review.v15.a.b1b2.result.json",
+    "bytes": 134,
+    "sha256": "47441ad3b3fb71f46b5e80c3b82ad3133ebaf2ce5d4d0bdb414973be3776d5c9"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\023-conflict-com.lifeos.review.v15.a.b1b2.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/023-conflict-com.lifeos.review.v15.a.b1b2.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\023-conflict-com.lifeos.review.v15.a.b1b2.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/023-conflict-com.lifeos.review.v15.a.b1b2.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\024-conflict-com.lifeos.review.v15.a.b1b2.runner.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/024-conflict-com.lifeos.review.v15.a.b1b2.runner.command.json",
+    "bytes": 436,
+    "sha256": "9024355b2b9b2cedcfa2072aff3b713796323edaa4b5ec91c2353cfb824af77b"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\024-conflict-com.lifeos.review.v15.a.b1b2.runner.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/024-conflict-com.lifeos.review.v15.a.b1b2.runner.result.json",
+    "bytes": 134,
+    "sha256": "5c766e5bbfaeee8632843c2b8e7bb0beea398472cbe9f8e20891c7ae49cdffce"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\024-conflict-com.lifeos.review.v15.a.b1b2.runner.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/024-conflict-com.lifeos.review.v15.a.b1b2.runner.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\024-conflict-com.lifeos.review.v15.a.b1b2.runner.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/024-conflict-com.lifeos.review.v15.a.b1b2.runner.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\025-install-com.lifeos.review.v15.a.b1b2.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/025-install-com.lifeos.review.v15.a.b1b2.command.json",
+    "bytes": 426,
+    "sha256": "9173473eed5bedcb63ab1307de006ccc58c4204443bf89104880e00f0c2b1909"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\025-install-com.lifeos.review.v15.a.b1b2.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/025-install-com.lifeos.review.v15.a.b1b2.result.json",
+    "bytes": 134,
+    "sha256": "e445c90cc7b7e86ee7e65ea0d5f85c7078838c092308a879c3fafeef843b6058"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\025-install-com.lifeos.review.v15.a.b1b2.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/025-install-com.lifeos.review.v15.a.b1b2.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\025-install-com.lifeos.review.v15.a.b1b2.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/025-install-com.lifeos.review.v15.a.b1b2.stdout",
+    "bytes": 38,
+    "sha256": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\026-installed-com.lifeos.review.v15.a.b1b2-path.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/026-installed-com.lifeos.review.v15.a.b1b2-path.command.json",
+    "bytes": 399,
+    "sha256": "3acdd3fcf4a768b4c24f862d0487e2ea035762ee388b9bc29c9bcce6c7cc0fd9"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\026-installed-com.lifeos.review.v15.a.b1b2-path.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/026-installed-com.lifeos.review.v15.a.b1b2-path.result.json",
+    "bytes": 134,
+    "sha256": "bc82cb631b7b5b280f43a202d6b1f4621817a67859afd7de7f54fc812dcd9560"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\026-installed-com.lifeos.review.v15.a.b1b2-path.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/026-installed-com.lifeos.review.v15.a.b1b2-path.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\026-installed-com.lifeos.review.v15.a.b1b2-path.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/026-installed-com.lifeos.review.v15.a.b1b2-path.stdout",
+    "bytes": 109,
+    "sha256": "7a8ddfdbaca6aef4ee649dc1d94dafc7244f4ca2b646657c1f75ffb136c5c304"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\027-installed-com.lifeos.review.v15.a.b1b2-hash.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/027-installed-com.lifeos.review.v15.a.b1b2-hash.command.json",
+    "bytes": 400,
+    "sha256": "721dbd9666fb6a89cde39d33aab94926ddadbd33c4d8a59962088cf501b979ba"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\027-installed-com.lifeos.review.v15.a.b1b2-hash.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/027-installed-com.lifeos.review.v15.a.b1b2-hash.result.json",
+    "bytes": 134,
+    "sha256": "886374394e590b45b999c18ea617ebe003d119685e3744b6fa316dec8e82991b"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\027-installed-com.lifeos.review.v15.a.b1b2-hash.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/027-installed-com.lifeos.review.v15.a.b1b2-hash.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\027-installed-com.lifeos.review.v15.a.b1b2-hash.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/027-installed-com.lifeos.review.v15.a.b1b2-hash.stdout",
+    "bytes": 167,
+    "sha256": "ea8542ea7ea731648f57a8bfea3556e9f30bbdcd57b2777b032d08c590d3daa2"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\028-package-com.lifeos.review.v15.a.b1b2.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/028-package-com.lifeos.review.v15.a.b1b2.command.json",
+    "bytes": 356,
+    "sha256": "2fa975b9ad0abf4b6619751faa4e7f2561b1a4080ce2e1cfa912584338299773"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\028-package-com.lifeos.review.v15.a.b1b2.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/028-package-com.lifeos.review.v15.a.b1b2.result.json",
+    "bytes": 134,
+    "sha256": "d8fb7a708029b2e286caa512cf35b163b43cea7640345a43a01d3d6da54bfe9b"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\028-package-com.lifeos.review.v15.a.b1b2.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/028-package-com.lifeos.review.v15.a.b1b2.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\028-package-com.lifeos.review.v15.a.b1b2.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/028-package-com.lifeos.review.v15.a.b1b2.stdout",
+    "bytes": 7968,
+    "sha256": "820aa8ebf590eb7a6853e8da07c2fdc2a5dc36e8514286e17112ec538bc05cb7"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\029-install-com.lifeos.review.v15.a.b1b2.runner.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/029-install-com.lifeos.review.v15.a.b1b2.runner.command.json",
+    "bytes": 427,
+    "sha256": "9cd062cb9ca6d04a70fcd20b8eef88f44781a91aa1f7986255a7cde9fa0ecc60"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\029-install-com.lifeos.review.v15.a.b1b2.runner.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/029-install-com.lifeos.review.v15.a.b1b2.runner.result.json",
+    "bytes": 134,
+    "sha256": "fc09854f78f6fb803f9f98f810e25a5c4f5bd0387303b2843ab8ced27c3beab6"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\029-install-com.lifeos.review.v15.a.b1b2.runner.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/029-install-com.lifeos.review.v15.a.b1b2.runner.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\029-install-com.lifeos.review.v15.a.b1b2.runner.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/029-install-com.lifeos.review.v15.a.b1b2.runner.stdout",
+    "bytes": 38,
+    "sha256": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\030-installed-com.lifeos.review.v15.a.b1b2.runner-path.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/030-installed-com.lifeos.review.v15.a.b1b2.runner-path.command.json",
+    "bytes": 406,
+    "sha256": "c1f8f5c4baacc79b6a0fce67ad4cf3eaf9c0c207f9964c315524add8ccfa18c0"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\030-installed-com.lifeos.review.v15.a.b1b2.runner-path.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/030-installed-com.lifeos.review.v15.a.b1b2.runner-path.result.json",
+    "bytes": 134,
+    "sha256": "6efa424120e3a97f4e770587215c5f0825af83d115e170c3ceda621616b6b00f"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\030-installed-com.lifeos.review.v15.a.b1b2.runner-path.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/030-installed-com.lifeos.review.v15.a.b1b2.runner-path.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\030-installed-com.lifeos.review.v15.a.b1b2.runner-path.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/030-installed-com.lifeos.review.v15.a.b1b2.runner-path.stdout",
+    "bytes": 116,
+    "sha256": "b45ae1848639cf9706d7fa8766d4048629ab54379b446ba346cd3e4522a9421e"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\031-installed-com.lifeos.review.v15.a.b1b2.runner-hash.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/031-installed-com.lifeos.review.v15.a.b1b2.runner-hash.command.json",
+    "bytes": 407,
+    "sha256": "d73ca9054c7db9adbaa9fdb6929b90534a0f6c3dbe02b22e007d37334de56196"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\031-installed-com.lifeos.review.v15.a.b1b2.runner-hash.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/031-installed-com.lifeos.review.v15.a.b1b2.runner-hash.result.json",
+    "bytes": 134,
+    "sha256": "04c370a0f15692c28b0ea536fa28d0d4bee8e407cb68628ff2ab4b6029f8b0c0"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\031-installed-com.lifeos.review.v15.a.b1b2.runner-hash.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/031-installed-com.lifeos.review.v15.a.b1b2.runner-hash.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\031-installed-com.lifeos.review.v15.a.b1b2.runner-hash.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/031-installed-com.lifeos.review.v15.a.b1b2.runner-hash.stdout",
+    "bytes": 174,
+    "sha256": "6e58ace6715fb1e7770fa7632b91d7656e4d5778591ebe3a4a6e68601fd1e139"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\032-package-com.lifeos.review.v15.a.b1b2.runner.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/032-package-com.lifeos.review.v15.a.b1b2.runner.command.json",
+    "bytes": 363,
+    "sha256": "6e5f9cc0b2f933616a7f95c65ead69a55edb0f219a976c2cfea004cfd35d3976"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\032-package-com.lifeos.review.v15.a.b1b2.runner.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/032-package-com.lifeos.review.v15.a.b1b2.runner.result.json",
+    "bytes": 134,
+    "sha256": "d7f91c7d903c34a410e6100d833f370459bf48594a4e10f9c2be27f936c438df"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\032-package-com.lifeos.review.v15.a.b1b2.runner.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/032-package-com.lifeos.review.v15.a.b1b2.runner.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\032-package-com.lifeos.review.v15.a.b1b2.runner.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/032-package-com.lifeos.review.v15.a.b1b2.runner.stdout",
+    "bytes": 8292,
+    "sha256": "33ac47a1e5bbb8124bcb841549b47b3992514cb5c64f0a4086ef3c317fa3fa4d"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\033-platform-instrumentation-once.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/033-platform-instrumentation-once.command.json",
+    "bytes": 610,
+    "sha256": "3e83f55d317d541ea225a6f50d5bb5df9c8145d1c13d0dcb23f43d118a8a805a"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\033-platform-instrumentation-once.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/033-platform-instrumentation-once.result.json",
+    "bytes": 134,
+    "sha256": "981b2955c4b982d2dd682deab51129954e41dc7514505a84fe814ebd524aa21b"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\033-platform-instrumentation-once.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/033-platform-instrumentation-once.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\033-platform-instrumentation-once.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/033-platform-instrumentation-once.stdout",
+    "bytes": 334,
+    "sha256": "21394d1ade108e069274826c3f25b21dd86bdee9330f30aabb67569031b3d6fc"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\034-platform-evidence-tar.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/034-platform-evidence-tar.command.json",
+    "bytes": 466,
+    "sha256": "88f9a9b3a16f1feabbe905bcad79698db6e559f663131b6df8750d47b659d3ff"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\034-platform-evidence-tar.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/034-platform-evidence-tar.result.json",
+    "bytes": 134,
+    "sha256": "be6f45968ec992041bf42d19a192d1677c91bbb937ba93282f74e90e21240258"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\034-platform-evidence-tar.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/034-platform-evidence-tar.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\034-platform-evidence-tar.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/034-platform-evidence-tar.stdout",
+    "bytes": 31920128,
+    "sha256": "2fe6016f118fe9315e54b5778c478b072077283601c78a5833d369a393e4ef18"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\035-between-native-ui-names.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/035-between-native-ui-names.command.json",
+    "bytes": 396,
+    "sha256": "6807b234599ab4d8940c0a1a178177d3439f0301543c716823798659669329a0"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\035-between-native-ui-names.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/035-between-native-ui-names.result.json",
+    "bytes": 134,
+    "sha256": "2dabff49d4bc26aab62613e167c164027e9e7d06c019dfbf3cbc401a76f99dcb"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\035-between-native-ui-names.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/035-between-native-ui-names.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\035-between-native-ui-names.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/035-between-native-ui-names.stdout",
+    "bytes": 59,
+    "sha256": "1b8504056695d738d540a06f4a9648755ce06a7b9baf6c137e612af40965066e"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\036-between-native-ui-hashes-before.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/036-between-native-ui-hashes-before.command.json",
+    "bytes": 489,
+    "sha256": "f0f9f683c9044307f71661aae2c4e02e679f32d044360ed790189a3ba5ccb8dc"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\036-between-native-ui-hashes-before.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/036-between-native-ui-hashes-before.result.json",
+    "bytes": 134,
+    "sha256": "1a03976c7912df594368d232246339315feb328b23db480481aba17b79bfb8d3"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\036-between-native-ui-hashes-before.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/036-between-native-ui-hashes-before.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\036-between-native-ui-hashes-before.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/036-between-native-ui-hashes-before.stdout",
+    "bytes": 275,
+    "sha256": "28da69521fcab529c3dd37bb0810c465a3aaca408b854f97cb284432ad9f4279"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\037-between-native-ui-identities-before.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/037-between-native-ui-identities-before.command.json",
+    "bytes": 606,
+    "sha256": "f7efe3481b1ccfbcce9ec3521f5ab219ab45a85f5fecb7196eedabffc85a1894"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\037-between-native-ui-identities-before.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/037-between-native-ui-identities-before.result.json",
+    "bytes": 134,
+    "sha256": "4681c1154e6138aa4311b0e18311d73aaef649ea77a0677ee6a0c2d4916e2520"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\037-between-native-ui-identities-before.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/037-between-native-ui-identities-before.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\037-between-native-ui-identities-before.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/037-between-native-ui-identities-before.stdout",
+    "bytes": 330,
+    "sha256": "2859973073bf575a3dc1a87ea811988a1f47af7d3ba5c409f6b491b1d2b4f77b"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\038-between-native-ui-export-.v15-a.lock.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/038-between-native-ui-export-.v15-a.lock.command.json",
+    "bytes": 388,
+    "sha256": "17797d7bc61fa3a3f00c1ae7b2dbffc3866ff8592e39f415c880b9edef956b36"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\038-between-native-ui-export-.v15-a.lock.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/038-between-native-ui-export-.v15-a.lock.result.json",
+    "bytes": 134,
+    "sha256": "555f0f41128afdbc19151a157b50dc03112e37b9ea44c6f9ededc9ecab251c9a"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\038-between-native-ui-export-.v15-a.lock.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/038-between-native-ui-export-.v15-a.lock.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\038-between-native-ui-export-.v15-a.lock.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/038-between-native-ui-export-.v15-a.lock.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\039-between-native-ui-export-v15-a-fresh.receipt.json.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/039-between-native-ui-export-v15-a-fresh.receipt.json.command.json",
+    "bytes": 401,
+    "sha256": "05294abf80a77a65e34f2c8840ace1af4301ec6d14de451310888ceb38ec2028"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\039-between-native-ui-export-v15-a-fresh.receipt.json.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/039-between-native-ui-export-v15-a-fresh.receipt.json.result.json",
+    "bytes": 134,
+    "sha256": "198bc073d3c3403b10b0a79d912ec25cef05dfbce4c1e11809b64af4133f6f5b"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\039-between-native-ui-export-v15-a-fresh.receipt.json.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/039-between-native-ui-export-v15-a-fresh.receipt.json.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\039-between-native-ui-export-v15-a-fresh.receipt.json.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/039-between-native-ui-export-v15-a-fresh.receipt.json.stdout",
+    "bytes": 522,
+    "sha256": "1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\040-between-native-ui-export-v15-a-synthetic.db.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/040-between-native-ui-export-v15-a-synthetic.db.command.json",
+    "bytes": 395,
+    "sha256": "bda1cfb91a438c5d66ec68416a8052a99cb33e50705c78a416a17eb3dd62256a"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\040-between-native-ui-export-v15-a-synthetic.db.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/040-between-native-ui-export-v15-a-synthetic.db.result.json",
+    "bytes": 134,
+    "sha256": "03f2f68e27f626c16d927476a1bae64d4129142d917006e910d13a1c31b8e28f"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\040-between-native-ui-export-v15-a-synthetic.db.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/040-between-native-ui-export-v15-a-synthetic.db.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\040-between-native-ui-export-v15-a-synthetic.db.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/040-between-native-ui-export-v15-a-synthetic.db.stdout",
+    "bytes": 430080,
+    "sha256": "c89f88a5cb5be2564ca86f7a847961fd90340da2d9d942967353da5de8d42f3f"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\041-between-native-ui-hashes-after.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/041-between-native-ui-hashes-after.command.json",
+    "bytes": 489,
+    "sha256": "266feb7e7446abc662db15bb9362bd3655a076a95d4e8090519567d2bdf9d8f8"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\041-between-native-ui-hashes-after.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/041-between-native-ui-hashes-after.result.json",
+    "bytes": 134,
+    "sha256": "4d6d134d87eca44ef15071fccc0bf939674725c9ea141c5062eb8eee688aca4f"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\041-between-native-ui-hashes-after.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/041-between-native-ui-hashes-after.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\041-between-native-ui-hashes-after.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/041-between-native-ui-hashes-after.stdout",
+    "bytes": 275,
+    "sha256": "28da69521fcab529c3dd37bb0810c465a3aaca408b854f97cb284432ad9f4279"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\042-between-native-ui-identities-after.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/042-between-native-ui-identities-after.command.json",
+    "bytes": 606,
+    "sha256": "2348e3b63a6458598ddade2415aba83077b2744d6298bb156ffaad006ab4925c"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\042-between-native-ui-identities-after.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/042-between-native-ui-identities-after.result.json",
+    "bytes": 134,
+    "sha256": "b97f1a286f3c7e065a29093d09e648b3c06bb0e0b30ef7a7bcdd734661737837"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\042-between-native-ui-identities-after.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/042-between-native-ui-identities-after.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\042-between-native-ui-identities-after.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/042-between-native-ui-identities-after.stdout",
+    "bytes": 330,
+    "sha256": "2859973073bf575a3dc1a87ea811988a1f47af7d3ba5c409f6b491b1d2b4f77b"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\043-original-ui-instrumentation-once.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/043-original-ui-instrumentation-once.command.json",
+    "bytes": 612,
+    "sha256": "c54626a4c35aa458a53d61b5af0655fc636e764a2d53b37981724e403a552611"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\043-original-ui-instrumentation-once.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/043-original-ui-instrumentation-once.result.json",
+    "bytes": 134,
+    "sha256": "11edbe64376eb2b296eb45363e02375090e7f421519fe2e7ec76411c0ca0704c"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\043-original-ui-instrumentation-once.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/043-original-ui-instrumentation-once.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\043-original-ui-instrumentation-once.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/043-original-ui-instrumentation-once.stdout",
+    "bytes": 76,
+    "sha256": "f3ca40e0a3bf20eaf9ab861db129a85ecafc52160588fc2089c7bb0239bc1d94"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\044-ui-evidence-tar.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/044-ui-evidence-tar.command.json",
+    "bytes": 462,
+    "sha256": "19cfefde981b2f99cec400615d3d689f908ea4bcdd8e119231825c37257efacb"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\044-ui-evidence-tar.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/044-ui-evidence-tar.result.json",
+    "bytes": 134,
+    "sha256": "f0332e2bc7a25ed84fb56d322bf8cebce01b9462486ba1aeee539eeba81fd6f7"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\044-ui-evidence-tar.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/044-ui-evidence-tar.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\044-ui-evidence-tar.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/044-ui-evidence-tar.stdout",
+    "bytes": 1277440,
+    "sha256": "d351c03f5a3d83a1115a31ed4d89066d4b177a5c5c7c556a66cf1bce7c5ecb63"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\045-failure-proof-process.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/045-failure-proof-process.command.json",
+    "bytes": 974,
+    "sha256": "f35ddd9aae9355c8d473b58843af7919ef5e23be62d505ed92be12e3e94c8b1c"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\045-failure-proof-process.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/045-failure-proof-process.result.json",
+    "bytes": 134,
+    "sha256": "af822cb72e3a85ca57eb74868e2cea5fc267c3288cf1cb5160eb0e4a13e42cc6"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\045-failure-proof-process.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/045-failure-proof-process.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\045-failure-proof-process.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/045-failure-proof-process.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\046-failure-main-pid.command.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/046-failure-main-pid.command.json",
+    "bytes": 320,
+    "sha256": "4daef26d014f3fb5636639728af65f3f884c4a4f117c4fe91d76a5de7afa1bd2"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\046-failure-main-pid.result.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/046-failure-main-pid.result.json",
+    "bytes": 134,
+    "sha256": "4b7a5fd4f1591efef10b00b0a02a92dbaa3d0b1ff170b6c7da174220e33d6448"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\046-failure-main-pid.stderr",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/046-failure-main-pid.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\046-failure-main-pid.stdout",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/046-failure-main-pid.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\FILE_HASHES.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/FILE_HASHES.json",
+    "bytes": 34844,
+    "sha256": "54e08599d2f3bb18f14f1839fbe2b34a783dc3e8f2c1f5059d1ff45dbfd2ecb5"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\RUN_CONTEXT.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/RUN_CONTEXT.json",
+    "bytes": 685,
+    "sha256": "f867abc9cefeff2121537b9b06d9a87822ea7972b4efb1d160e44503173c7341"
+  },
+  {
+    "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\STOP.json",
+    "normalized_copy": "normalized/life-os-b1b2-20261216T152856-b40cc72e/STOP.json",
+    "bytes": 465,
+    "sha256": "14dd2f8b1ffeb5750a10386da9f19287ef67e8ec3fe75d763f117fb193557334"
+  }
+]

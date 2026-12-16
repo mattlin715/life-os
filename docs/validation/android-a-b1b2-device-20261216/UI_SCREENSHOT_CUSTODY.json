@@ -1,0 +1,8 @@
+{
+  "raw_path_in_original_tar": "files/b1b2-ui/b1b2-20261216T152856-b40cc72e/00-start.png",
+  "bytes": 836598,
+  "sha256": "0e00d8af9feb44954507c4650d755c0e80146bc10e63cc982f2009caf55f4e7c",
+  "public_pixels": "not published; original bytes retained in uploaded ZIP",
+  "reason": "system/status UI; DOM and original hash supplied instead",
+  "not_a_claim": "no screenshot/DOM acceptance after the crash"
+}

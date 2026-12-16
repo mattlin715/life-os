@@ -1,0 +1,4 @@
+quiescent True exit 0
+live_main True exit 1
+sidecar True exit 1
+bad_source True exit 1

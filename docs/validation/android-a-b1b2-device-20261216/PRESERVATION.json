@@ -1,0 +1,10 @@
+{
+  "formal_files_unchanged": 1185,
+  "formal_index_sha256": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "formal_status": "implementation/23",
+  "workflow_mutations": 0,
+  "prior_apk_bindings": "../android-a-b1b2-20261216/APK_BINDING.json",
+  "new_apk_built": false,
+  "new_cloud_device_mutations": 0,
+  "ui_after_business_state": "unknown pending read-only postmortem"
+}

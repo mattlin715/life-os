@@ -1,0 +1,37 @@
+{
+  "scope": "Linux PowerShell inert collector cases; not Android/canonical PASS",
+  "cases": [
+    {
+      "case": "quiescent",
+      "actual_exit": 1,
+      "mock_exports": 0,
+      "passed": false,
+      "actual_device_commands": 0,
+      "forbidden_calls": []
+    },
+    {
+      "case": "live_main",
+      "actual_exit": 1,
+      "mock_exports": 0,
+      "passed": true,
+      "actual_device_commands": 0,
+      "forbidden_calls": []
+    },
+    {
+      "case": "sidecar",
+      "actual_exit": 1,
+      "mock_exports": 0,
+      "passed": true,
+      "actual_device_commands": 0,
+      "forbidden_calls": []
+    },
+    {
+      "case": "bad_source",
+      "actual_exit": 1,
+      "mock_exports": 0,
+      "passed": true,
+      "actual_device_commands": 0,
+      "forbidden_calls": []
+    }
+  ]
+}

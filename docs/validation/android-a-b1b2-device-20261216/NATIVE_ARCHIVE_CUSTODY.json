@@ -1,0 +1,9 @@
+{
+  "original_zip_entry": "life-os-b1b2-20261216T152856-b40cc72e\\034-platform-evidence-tar.stdout",
+  "original_tar_sha256": "2fe6016f118fe9315e54b5778c478b072077283601c78a5833d369a393e4ef18",
+  "gzip_sha256": "4756b4291e1c544d156d6a979e549feb66aa961054f309c568711914d7c81c8f",
+  "gzip_bytes": 837209,
+  "stream_roundtrip_sha256": "2fe6016f118fe9315e54b5778c478b072077283601c78a5833d369a393e4ef18",
+  "transformation": "lossless gzip container only, tar raw bytes unchanged",
+  "hardware_serial_scan": "not present in native archive; original private ZIP not published"
+}

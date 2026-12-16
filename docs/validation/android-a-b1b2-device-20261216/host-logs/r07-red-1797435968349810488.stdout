@@ -1,0 +1,17 @@
+cargo 1.96.1 (356927216 2026-06-26)
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::platform_r07_producer_reaches_pager_while_reader_holds_cooperative_lock ... 
+thread 'schema_v5_migration::a_f1_host::tests::platform_r07_producer_reaches_pager_while_reader_holds_cooperative_lock' (50) panicked at src/a_f1_host_tests.rs:2059:70:
+called `Result::unwrap()` on an `Err` value: MigrationError { code: "storage_busy_preserved", recovery_required: false }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    schema_v5_migration::a_f1_host::tests::platform_r07_producer_reaches_pager_while_reader_holds_cooperative_lock
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 370 filtered out; finished in 0.06s
+
+

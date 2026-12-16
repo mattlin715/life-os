@@ -1,0 +1,6 @@
+{
+  "canonical_zip_sha256": "756980438e22756e4f4bec43ab84e3b0282e2e64b9bb95baba35b8aab7a50f0f",
+  "removed": "only redundant normalized tar buffers, verified duplicate extraction, and interrupted derived tar expansion",
+  "canonical_zip_unchanged": true,
+  "reason": "disk ENOSPC during duplicate expansion; all original bytes remain in ZIP"
+}

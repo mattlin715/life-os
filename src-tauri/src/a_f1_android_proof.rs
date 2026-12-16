@@ -116,7 +116,7 @@ async fn worker(req:&Value)->Value {
     let root=PathBuf::from(req["root"].as_str().unwrap());assert!(root.starts_with(BASE.get().unwrap()));
     let token=req["token"].as_str().unwrap();let mode=req["mode"].as_str().unwrap();
     exclusive_json(&BASE.get().unwrap().join(format!("{token}.start.json")),&process_meta(std::process::id()));
-    let p=reopened(&root);
+    let p=platform_fixture_worker::profile(&root,mode).unwrap();
     if mode=="raw_hot" || mode=="raw_hot_race" {
         let lock=OpenOptions::new().read(true).write(true).open(root.join(LOCK)).unwrap();
         if mode=="raw_hot" {file_lock::try_lock(&lock).unwrap()}
@@ -128,7 +128,7 @@ async fn worker(req:&Value)->Value {
     if mode=="sqlite_busy" {
         let mut c=open(&root.join(DB),false).await.unwrap();raw_sql("BEGIN EXCLUSIVE").execute(&mut *c).await.unwrap();ready(token,json!({"sqlite_exclusive":true}));std::thread::park();unreachable!()
     }
-    let owner=admit(&p,Recovery::Preserve).await.unwrap();
+    let owner=admit(p.as_ref().expect("cooperative worker profile"),Recovery::Preserve).await.unwrap();
     if mode=="os_lock" {ready(token,json!({"owner_held":true}));std::thread::park();unreachable!()}
     if mode=="tx_crash" || mode=="ack_crash" || mode=="p_crash" {
         let r=Request::Moment{content:"x".repeat(32768)};let h=owner.begin(&r).await.unwrap();

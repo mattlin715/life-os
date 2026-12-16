@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/cache/target/debug/deps/life_os_lib-83de35954c85ba7a",
+    "schema_v5_migration::a_f1_host::tests::platform_r07_producer_reaches_pager_while_reader_holds_cooperative_lock",
+    "--nocapture",
+    "--test-threads=1",
+    "--exact"
+  ],
+  "exit": 0,
+  "scope": "one new platform-worker race regression; not a full baseline",
+  "expected_hits": 1,
+  "actual_hit_check": true
+}

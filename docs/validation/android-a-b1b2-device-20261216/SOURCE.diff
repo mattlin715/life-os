@@ -1,0 +1,74 @@
+diff --git a/src-tauri/src/a_f1_android_proof.rs b/src-tauri/src/a_f1_android_proof.rs
+index 3aaeee9..de4d0dd 100644
+--- a/src-tauri/src/a_f1_android_proof.rs
++++ b/src-tauri/src/a_f1_android_proof.rs
+@@ -116,7 +116,7 @@ async fn worker(req:&Value)->Value {
+     let root=PathBuf::from(req["root"].as_str().unwrap());assert!(root.starts_with(BASE.get().unwrap()));
+     let token=req["token"].as_str().unwrap();let mode=req["mode"].as_str().unwrap();
+     exclusive_json(&BASE.get().unwrap().join(format!("{token}.start.json")),&process_meta(std::process::id()));
+-    let p=reopened(&root);
++    let p=platform_fixture_worker::profile(&root,mode).unwrap();
+     if mode=="raw_hot" || mode=="raw_hot_race" {
+         let lock=OpenOptions::new().read(true).write(true).open(root.join(LOCK)).unwrap();
+         if mode=="raw_hot" {file_lock::try_lock(&lock).unwrap()}
+@@ -128,7 +128,7 @@ async fn worker(req:&Value)->Value {
+     if mode=="sqlite_busy" {
+         let mut c=open(&root.join(DB),false).await.unwrap();raw_sql("BEGIN EXCLUSIVE").execute(&mut *c).await.unwrap();ready(token,json!({"sqlite_exclusive":true}));std::thread::park();unreachable!()
+     }
+-    let owner=admit(&p,Recovery::Preserve).await.unwrap();
++    let owner=admit(p.as_ref().expect("cooperative worker profile"),Recovery::Preserve).await.unwrap();
+     if mode=="os_lock" {ready(token,json!({"owner_held":true}));std::thread::park();unreachable!()}
+     if mode=="tx_crash" || mode=="ack_crash" || mode=="p_crash" {
+         let r=Request::Moment{content:"x".repeat(32768)};let h=owner.begin(&r).await.unwrap();
+diff --git a/src-tauri/src/a_f1_host.rs b/src-tauri/src/a_f1_host.rs
+index b6d299a..6f2ad5d 100644
+--- a/src-tauri/src/a_f1_host.rs
++++ b/src-tauri/src/a_f1_host.rs
+@@ -28,6 +28,9 @@ where F: FnOnce() -> T + Send + 'static, T: Send + 'static {
+     tauri::async_runtime::spawn_blocking(job).await
+         .map_err(|_| "a_native_dispatch_unknown".to_string())
+ }
++#[cfg(any(test, all(target_os = "android", feature = "android-a-platform-proof")))]
++#[path = "a_f1_android_fixture_worker.rs"]
++mod platform_fixture_worker;
+ #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
+ #[path = "a_f1_android_proof.rs"]
+ mod platform_proof;
+diff --git a/src-tauri/src/a_f1_host_tests.rs b/src-tauri/src/a_f1_host_tests.rs
+index 7778fe5..9afb467 100644
+--- a/src-tauri/src/a_f1_host_tests.rs
++++ b/src-tauri/src/a_f1_host_tests.rs
+@@ -1044,6 +1044,10 @@ fn subprocess_fixture() {
+         if let Some(stage)=mode.strip_prefix("init_"){
+             initialize_with_hook(&p.root,AT,|point|{if point==stage{std::process::abort()}Ok(())}).await.unwrap();return
+         }
++        if mode=="platform_raw_hot_race" {
++            assert!(platform_fixture_worker::profile(&p.root,"raw_hot_race").unwrap().is_none());
++            raw_hot(&p,false).await;return
++        }
+         if mode=="raw_hot" || mode=="raw_hot_race" {raw_hot(&p,mode=="raw_hot").await;return}
+         if mode=="sqlite_busy" {
+             let mut c=open(&p.root.join(DB),false).await.unwrap();raw_sql("BEGIN EXCLUSIVE").execute(&mut *c).await.unwrap();
+@@ -2043,3 +2047,22 @@ async fn w04_same_core_story_matches_direct_fresh_and_migration_manifests() {
+         );
+     }
+ }
++
++#[tokio::test]
++async fn platform_r07_producer_reaches_pager_while_reader_holds_cooperative_lock() {
++    let (_t,p,o)=fixture().await;
++    snapshot(&p,"PLATFORM-R07-before");
++    let ordinary=platform_fixture_worker::profile(&p.root,"raw_hot").err().unwrap();
++    assert_eq!(ordinary.code,"storage_busy_preserved");
++    // This is the same preparation used by the Android fixed negative worker.
++    // It must not acquire the reader's cooperative lock before racing its SQLite open.
++    assert!(platform_fixture_worker::profile(&p.root,"raw_hot_race").unwrap().is_none());
++    drop(o);
++    let after_racer=std::cell::RefCell::new(None);
++    let failure=admit_with_read_hook(&p,Recovery::TrustedR1,||{
++        crash(&p,"platform_raw_hot_race","PLATFORM-R07-racer");
++        *after_racer.borrow_mut()=Some(snapshot(&p,"PLATFORM-R07-hot-original"));
++    }).await.err().unwrap();
++    assert_eq!(failure.sqlite_opens,1);assert!(!failure.recovery_attempted);
++    assert_eq!(after_racer.into_inner().unwrap(),snapshot(&p,"PLATFORM-R07-refused-preserved"));
++}

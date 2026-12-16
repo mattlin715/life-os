@@ -1044,6 +1044,10 @@ fn subprocess_fixture() {
         if let Some(stage)=mode.strip_prefix("init_"){
             initialize_with_hook(&p.root,AT,|point|{if point==stage{std::process::abort()}Ok(())}).await.unwrap();return
         }
+        if mode=="platform_raw_hot_race" {
+            assert!(platform_fixture_worker::profile(&p.root,"raw_hot_race").unwrap().is_none());
+            raw_hot(&p,false).await;return
+        }
         if mode=="raw_hot" || mode=="raw_hot_race" {raw_hot(&p,mode=="raw_hot").await;return}
         if mode=="sqlite_busy" {
             let mut c=open(&p.root.join(DB),false).await.unwrap();raw_sql("BEGIN EXCLUSIVE").execute(&mut *c).await.unwrap();
@@ -2042,4 +2046,23 @@ async fn w04_same_core_story_matches_direct_fresh_and_migration_manifests() {
             },
         );
     }
+}
+
+#[tokio::test]
+async fn platform_r07_producer_reaches_pager_while_reader_holds_cooperative_lock() {
+    let (_t,p,o)=fixture().await;
+    snapshot(&p,"PLATFORM-R07-before");
+    let ordinary=platform_fixture_worker::profile(&p.root,"raw_hot").err().unwrap();
+    assert_eq!(ordinary.code,"storage_busy_preserved");
+    // This is the same preparation used by the Android fixed negative worker.
+    // It must not acquire the reader's cooperative lock before racing its SQLite open.
+    assert!(platform_fixture_worker::profile(&p.root,"raw_hot_race").unwrap().is_none());
+    drop(o);
+    let after_racer=std::cell::RefCell::new(None);
+    let failure=admit_with_read_hook(&p,Recovery::TrustedR1,||{
+        crash(&p,"platform_raw_hot_race","PLATFORM-R07-racer");
+        *after_racer.borrow_mut()=Some(snapshot(&p,"PLATFORM-R07-hot-original"));
+    }).await.err().unwrap();
+    assert_eq!(failure.sqlite_opens,1);assert!(!failure.recovery_attempted);
+    assert_eq!(after_racer.into_inner().unwrap(),snapshot(&p,"PLATFORM-R07-refused-preserved"));
 }

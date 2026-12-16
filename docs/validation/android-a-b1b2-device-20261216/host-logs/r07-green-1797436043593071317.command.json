@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "python",
+    "/workspace/a-f1-native-baseline-20261129/docker.py",
+    "exec",
+    "--env",
+    "CARGO_INCREMENTAL=0",
+    "--env",
+    "CARGO_NET_OFFLINE=true",
+    "--env",
+    "AF1_EVIDENCE_DIR=/evidence/b1b2-r07-green-fixtures",
+    "--workdir",
+    "/evidence/b1b2-r07-source",
+    "--user",
+    "1000:1000",
+    "a-android-stage-20261202",
+    "bash",
+    "-c",
+    "set -eu\ncargo --version\ncargo test --config 'profile.test.package.life-os.debug=0' --config 'profile.test.package.life-os.strip=\"debuginfo\"' --locked --jobs 2 --manifest-path src-tauri/Cargo.toml --lib --no-run --message-format=json > /evidence/b1b2-r07-green-build.jsonl\npython3 - <<'INNER'\nimport json,pathlib,subprocess,sys\np=pathlib.Path('/evidence/b1b2-r07-green-build.jsonl');rows=[json.loads(x) for x in p.read_text().splitlines() if x.startswith('{')]\nbins=[x['executable'] for x in rows if x.get('reason')=='compiler-artifact' and x.get('executable') and x['target']['name']=='life_os_lib'];assert len(bins)==1,bins\nargs=[bins[0],'schema_v5_migration::a_f1_host::tests::platform_r07_producer_reaches_pager_while_reader_holds_cooperative_lock','--nocapture','--test-threads=1','--exact']\nr=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);pathlib.Path('/evidence/b1b2-r07-green-tests.log').write_bytes(r.stdout);text=r.stdout.decode(errors='replace');print(text,flush=True)\nresult={'argv':args,'exit':r.returncode,'scope':'one new platform-worker race regression; not a full baseline','expected_hits':1,'actual_hit_check':('test result: ok. 1 passed;' in text)};pathlib.Path('/evidence/b1b2-r07-green-RESULT.json').write_text(json.dumps(result,indent=2));assert result['actual_hit_check'] and r.returncode==0,result\nINNER\n"
+  ],
+  "started": 1797436043.5930872
+}

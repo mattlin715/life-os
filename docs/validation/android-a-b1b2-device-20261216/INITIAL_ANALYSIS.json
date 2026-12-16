@@ -1,0 +1,227 @@
+{
+  "zip_sha256": "756980438e22756e4f4bec43ab84e3b0282e2e64b9bb95baba35b8aab7a50f0f",
+  "zip_manifest_entries_verified": 186,
+  "native_snapshot_manifests_verified": [
+    {
+      "snapshot": "r04-3-r0-after",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r02-before",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r06_projection-after",
+      "files": 3,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r04-2-after",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r06_fk-before",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r01-hot",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r07-mixed-before",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r05_sqlite-before",
+      "files": 3,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r07-mixed-r0-after",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r06_receipt-after",
+      "files": 3,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r06_graph-after",
+      "files": 3,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r04-0-after",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r06_receipt-r0-preserved",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r06_projection-r0-preserved",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r04-1-before",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r02-after",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r05_sqlite-after",
+      "files": 3,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r03-r0-preserved",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r01-rollback",
+      "files": 3,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r04-3-after",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r04-1-r0-after",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r06_fk-after",
+      "files": 3,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r03-before",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r05_os-after",
+      "files": 3,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r01-r0-after",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r04-1-after",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r04-0-r0-after",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r04-2-before",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r05_os-before",
+      "files": 3,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r06_projection-before",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r06_receipt-before",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r06_graph-r0-preserved",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r07-mixed-after",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r04-3-before",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r03-after",
+      "files": 3,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r06_graph-before",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r06_fk-r0-preserved",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r04-2-r0-after",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r04-0-before",
+      "files": 4,
+      "all_hashes_match": true
+    },
+    {
+      "snapshot": "r02-r0-after",
+      "files": 4,
+      "all_hashes_match": true
+    }
+  ],
+  "native_completed_pass_or_refusal": 11,
+  "native_failures": [
+    {
+      "case": "R07_RACE",
+      "panic": "bounded checkpoint timeout: /data/data/com.lifeos.review.v15.a.b1b2/files/proofs/b1b2-20261216T152856-b40cc72e/r07-race.crash.json",
+      "status": "FAIL"
+    }
+  ],
+  "native_not_run": [
+    "B1_OWNER",
+    "B1_RECEIPT",
+    "B1_PENDING"
+  ],
+  "ui_instrumentation": "Process crashed, INSTRUMENTATION_CODE 0",
+  "ui_before_db_sha256": "c89f88a5cb5be2564ca86f7a847961fd90340da2d9d942967353da5de8d42f3f",
+  "ui_before_receipt_sha256": "1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1",
+  "ui_start_events": [],
+  "ui_ledger_files": 0,
+  "ui_after_db": "missing; current state must be observed read-only, no replay",
+  "ui_lifecycle_report": "missing because process crashed; not recreated",
+  "actual_new_business_effects": "unknown until postmortem DB/log evidence; lack of ledger is not proof of zero effects"
+}

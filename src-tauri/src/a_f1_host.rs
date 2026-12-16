@@ -28,6 +28,9 @@ where F: FnOnce() -> T + Send + 'static, T: Send + 'static {
     tauri::async_runtime::spawn_blocking(job).await
         .map_err(|_| "a_native_dispatch_unknown".to_string())
 }
+#[cfg(any(test, all(target_os = "android", feature = "android-a-platform-proof")))]
+#[path = "a_f1_android_fixture_worker.rs"]
+mod platform_fixture_worker;
 #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
 #[path = "a_f1_android_proof.rs"]
 mod platform_proof;

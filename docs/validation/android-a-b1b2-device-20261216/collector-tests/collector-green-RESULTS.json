@@ -1,0 +1,45 @@
+{
+  "scope": "Linux PowerShell inert collector cases; not Android/canonical PASS",
+  "cases": [
+    {
+      "case": "quiescent",
+      "actual_exit": 0,
+      "mock_exports": 3,
+      "passed": true,
+      "actual_device_commands": 0,
+      "forbidden_calls": [],
+      "error": "",
+      "expected_error": null
+    },
+    {
+      "case": "live_main",
+      "actual_exit": 1,
+      "mock_exports": 0,
+      "passed": true,
+      "actual_device_commands": 0,
+      "forbidden_calls": [],
+      "error": "Main process already running; logs retained, no quiescent DB export or process stop.",
+      "expected_error": "Main process already running"
+    },
+    {
+      "case": "sidecar",
+      "actual_exit": 1,
+      "mock_exports": 0,
+      "passed": true,
+      "actual_device_commands": 0,
+      "forbidden_calls": [],
+      "error": "Unknown sidecar/material; preserve, do not open or repair.",
+      "expected_error": "Unknown sidecar/material"
+    },
+    {
+      "case": "bad_source",
+      "actual_exit": 1,
+      "mock_exports": 0,
+      "passed": true,
+      "actual_device_commands": 0,
+      "forbidden_calls": [],
+      "error": "Proof APK changed.",
+      "expected_error": "Proof APK changed."
+    }
+  ]
+}

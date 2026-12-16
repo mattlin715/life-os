@@ -1,0 +1,100 @@
+[
+  {
+    "directory": "/workspace/a-android-b1b2-20261216/apk-build-1797352902156930315",
+    "hashes": {
+      "proof-aligned.apk": {
+        "bytes": 28115500,
+        "sha256": "bb13c3f93fd8c0bb9252bbe27340c2a6ef978d6536678bea13b69ae026c1b687"
+      },
+      "proof-unsigned.apk": {
+        "bytes": 28097017,
+        "sha256": "05f954247b53f231cc11fb80b059eb65cc60fce1d9b0a608edfe70daa6a957cd"
+      },
+      "proof.jar": {
+        "bytes": 11262,
+        "sha256": "2b564758943818a4d55514bcd229986684f3d1642e094f9dcc390e5491c40d9c"
+      },
+      "native/libproof_jni.so": {
+        "bytes": 7400,
+        "sha256": "08c79c40822d82650284c4922c7daa9094b9b8c5e6a0fa07ee020b516648524c"
+      },
+      "native/liblife_os_lib.so": {
+        "bytes": 28082376,
+        "sha256": "497c790a8eae38c5a7206f09e1afda61705056ae251ddf954a1cf2df313c9ab7"
+      },
+      "proof-dex/classes.dex": {
+        "bytes": 11188,
+        "sha256": "aa0472af9ea1e9215445b51b8d4fdbd5b10c8984d56742c54cc73e19c2fbff50"
+      },
+      "runner-classes/com/lifeos/review/v15/a/b1b2/runner/ProductionProbe$1.class": {
+        "bytes": 1863,
+        "sha256": "84e06235b6790db886f408d2a64f828754995f4f18d8dbcbf1505400b99594d0"
+      },
+      "runner-classes/com/lifeos/review/v15/a/b1b2/runner/ProductionProbe.class": {
+        "bytes": 34003,
+        "sha256": "327ce30f36b827281f7b4df6f970e216e8440947fcf96b99e66fec6657b6a934"
+      },
+      "runner-classes/com/lifeos/review/v15/a/b1b2/runner/PlatformProbe.class": {
+        "bytes": 4923,
+        "sha256": "dba189bb282bab49f978655a682f89f172115f47001283bdc56a39dc46c1e808"
+      },
+      "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService.class": {
+        "bytes": 2514,
+        "sha256": "a73a74d0fce37b12d07ad29329c9c47e81d82a278031aaadfe0aa8faebe5e233"
+      },
+      "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService5.class": {
+        "bytes": 257,
+        "sha256": "caa867f97cc24957da323410b95ccc0b15bcf227d45a5ebb4d52345caa9f3770"
+      },
+      "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService9.class": {
+        "bytes": 257,
+        "sha256": "638bd913dbb35a9e70f376f741a5a801d986797a028358f1e897c00ea1dee9f4"
+      },
+      "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService12.class": {
+        "bytes": 259,
+        "sha256": "0a9c984cf7a548455e0d330cae398b12f353cc77e2998f6c3fac936f8d169451"
+      },
+      "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService7.class": {
+        "bytes": 257,
+        "sha256": "af7bc6624d994606e085b52b759c195bcfa75474cf3df8edb4318391c805603a"
+      },
+      "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService4.class": {
+        "bytes": 257,
+        "sha256": "71cb3e1e4ba495cdb84e17122d8c4c08fdbc1f4811eecbb77463424a67ef6849"
+      },
+      "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService10.class": {
+        "bytes": 259,
+        "sha256": "f4553f2115440c5d748ae58e172f71bb0039b17e08530c5865dc8e63483146d3"
+      },
+      "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService3.class": {
+        "bytes": 257,
+        "sha256": "35335365c385e96cd5a7cce01e94c1a21d103db601b3dc208242023499503cc2"
+      },
+      "proof-classes/com/lifeos/review/v15/a/b1b2/NativeBridge.class": {
+        "bytes": 6850,
+        "sha256": "a1245bdf665c529372d554817f7a04192e04e5fa2cb34b1c532ec10d00d31766"
+      },
+      "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService2.class": {
+        "bytes": 257,
+        "sha256": "96501dd58cb51b1fc6f5c9edd8e048ddc1a3d19d63a4b9af168c364d1871d6c5"
+      },
+      "proof-classes/com/lifeos/review/v15/a/b1b2/ProofActivity.class": {
+        "bytes": 957,
+        "sha256": "781f7c87921584b02148cb39f936d0bf3b271a5985691b663ac36c9fdff43385"
+      },
+      "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService8.class": {
+        "bytes": 257,
+        "sha256": "5a6edf6e637e936660d44a26e0203e7b11429ba24378b282581fc83795278183"
+      },
+      "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService11.class": {
+        "bytes": 259,
+        "sha256": "e525618a03306b08f7bc70e4c067030a71a31d85dd909dee3e0c7fecb12193be"
+      },
+      "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService6.class": {
+        "bytes": 257,
+        "sha256": "144e39703069a9c039a78f06e8bb3b7f4991afb6bee548d7fe60b1eb2d7feb45"
+      }
+    },
+    "reason": "regenerable successful packaging intermediates only; selected signed APK, unstripped library and original build logs retained"
+  }
+]

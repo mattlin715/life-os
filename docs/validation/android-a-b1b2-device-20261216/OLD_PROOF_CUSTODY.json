@@ -1,0 +1,13 @@
+{
+  "original_path": "/workspace/a-android-b1b2-20261216/artifacts/liblife_os_proof.native-1797352786698429186.unstripped.so",
+  "bytes": 116991968,
+  "mode": 33152,
+  "uid": 1000,
+  "gid": 1000,
+  "sha256": "bdeb79c5537e54d30f4610ad3438366d42b6357224f299718e83f77a475663d0",
+  "compressed_path": "/workspace/a-android-b1b2-device-20261216/old-proof-native.unstripped.so.gz",
+  "compressed_bytes": 30616423,
+  "compressed_sha256": "75fb8c256695abd132898624db28eb1f1555e4ebcd0b3fdd9e00f3e02b0e01ce",
+  "stream_roundtrip_sha256": "bdeb79c5537e54d30f4610ad3438366d42b6357224f299718e83f77a475663d0",
+  "reason": "Reversible compaction of previous proof-build symbols; selected signed APK and source/evidence unchanged"
+}

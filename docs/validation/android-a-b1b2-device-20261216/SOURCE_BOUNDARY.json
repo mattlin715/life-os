@@ -1,0 +1,17 @@
+{
+  "base_commit": "ad317633acef0160f1003b0ed12dd9fa7d082fda",
+  "byte_unchanged": {
+    "src-tauri/Cargo.toml": "a8d773912f6d3dae4986f3e77ca886cd242d9f748a968d610d36a35b6a822a25",
+    "src-tauri/Cargo.lock": "a066c36a51c863c437a9a627990434729cc69182e77a6ac307a4c6200bb68600",
+    "pnpm-lock.yaml": "e7da853a62112834bf0ab44d39f0ea305b8e19aadea613180009178edf639b1f",
+    "src-tauri/src/a_f1_transactions.rs": "758728e434aaa9416a576bbbf4c1e8de7d38aa0fa27a527a1803fa101113795e",
+    "src-tauri/src/a_f1_api.rs": "29d91c827e6484345478a0352d09cdcd171b2891f754d997dcc3bbd2f95b333a",
+    "src-tauri/src/android_v15_a.rs": "e03bfd87038c4bb7e2c119c5e1aa85d1fa7c25cd5f3d9427532bc280008757bd",
+    "src-tauri/src/a_f1_android_alias.rs": "a9093b06c380b4aa91a9664109b0fca1ae720f409657ea2c57b287375c5ca5d3",
+    "src-tauri/src/a_f1_root_path.rs": "eb10f363851fde7fc34b2f734746431b76bdeaa86f3a6e74501badca46314a51"
+  },
+  "host_changes_only_test_gated_module": true,
+  "ui_product_diff_empty": true,
+  "normal_product_handlers_added": 0,
+  "old_apks_do_not_contain_new_fix": true
+}
