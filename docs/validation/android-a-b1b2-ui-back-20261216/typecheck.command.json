@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-android-b1b2-back-20261216/apk-source/node_modules/typescript/bin/tsc"
+  ],
+  "cwd": "/workspace/a-android-b1b2-back-20261216/apk-source",
+  "dependency_cache": "/workspace/r3-governance-source/node_modules",
+  "owned_node_modules_root": "/workspace/a-android-b1b2-back-20261216/apk-source/node_modules",
+  "reason": "Reuse verified existing dependencies without pnpm reinstall or changing its safety guard; equivalent repository tsc/Vite script commands"
+}

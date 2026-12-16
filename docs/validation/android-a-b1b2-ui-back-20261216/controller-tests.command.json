@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/test_ui_resume.py",
+    "/workspace/a-android-b1b2-20261216/tools/powershell-7.4.13/pwsh",
+    "/workspace/a-android-b1b2-back-20261216/artifacts",
+    "/workspace/a-android-b1b2-back-20261216/controller-tests"
+  ],
+  "scope": "20 inert UI-only controller cases; native instrumentation forbidden",
+  "controller_sha256": "f5220b84a8c49da2f4a628625f79c440b512fe951f475fdb421abeb0fb307b44"
+}

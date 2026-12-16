@@ -1,0 +1,14 @@
+[ERR_PNPM_UNSAFE_MODULES_DIR] Refusing to remove the modules directory at "/workspace/r3-governance-source/node_modules" because its resolved target is not a strict subdirectory of the project root at "/workspace/a-android-b1b2-back-20261216/apk-source".
+[ERROR] Command failed with exit code 1: pnpm install
+
+pnpm: Command failed with exit code 1: pnpm install
+    at getFinalError (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:36339:14)
+    at makeError (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:38646:21)
+    at getSyncResult (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:40490:10)
+    at spawnSubprocessSync (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:40450:14)
+    at execaCoreSync (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:40380:23)
+    at callBoundExeca (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:42908:23)
+    at boundExeca (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:42885:49)
+    at sync (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:43040:14)
+    at runPnpmCli (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:247665:5)
+    at runDepsStatusCheck (file:///workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/dist/pnpm.mjs:249406:7)

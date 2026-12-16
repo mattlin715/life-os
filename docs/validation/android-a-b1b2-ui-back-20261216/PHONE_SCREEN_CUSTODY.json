@@ -1,0 +1,7 @@
+{
+  "original_in_zip": "files/b1b2-ui/b1b2-tail-20261216T170909-c086d904/00-start.png",
+  "bytes": 792556,
+  "sha256": "0ff912343a41828bc76189d5136bf4ccb6d571d0a31f0ec7f777aa754d73f754",
+  "public_copy": false,
+  "reason": "Retain exact phone pixels privately, including system status bar; no regenerated screenshot"
+}

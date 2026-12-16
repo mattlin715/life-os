@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python3",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/build_apks.py"
+  ],
+  "selection": "runner only",
+  "reason": "add actual Android root Back background/return observation to existing B1-01; normal 0.3.11 APK and native proof r8 not rebuilt"
+}

@@ -1,0 +1,12 @@
+javac-proof exit 0
+javac-runner exit 0
+jar-runner exit 0
+d8-runner exit 0
+manifest-runner exit 0
+align-runner exit 0
+sign-runner exit 0
+verify-runner exit 0
+badging-runner exit 0
+manifest-tree-runner exit 0
+alignment-check-runner exit 0
+APK 29075 48ef681814863b7aec0567ebedb5738d3344cf71272d73224abfaecf378d089e LifeOS-A-B1B2-Instrumentation-r10.apk

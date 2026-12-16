@@ -1,0 +1,17 @@
+{
+  "path": "tests/android-a-platform/windows/Resume-Ui.ps1",
+  "sha256": "347e5df762f20d8daff1d5b62f6733208c3337549a2c74eff88ef47bec4cb503",
+  "native_execution_in_next_batch": false,
+  "expected_UI_case_groups": 9,
+  "required_installed_sources": [
+    "normal 0.3.10 vc11",
+    "proof r8 retained",
+    "runner r8"
+  ],
+  "selected_updates": [
+    "normal 0.3.11 vc12",
+    "runner r10"
+  ],
+  "main_clear_uninstall": false,
+  "device_execution": "not_run"
+}

@@ -1,0 +1,16 @@
+{"tag":"onCreate","uptime_ms":359982396,"pid":25729,"value":"com.lifeos.review.v15.a.MainActivity@78a9344"}
+{"tag":"onResume","uptime_ms":359982496,"pid":25729,"value":"com.lifeos.review.v15.a.MainActivity@78a9344"}
+{"tag":"same-process-observer","uptime_ms":359983164,"pid":25729,"value":{"pid":25729,"uid":10246}}
+{"tag":"ui_click_intent","uptime_ms":359983619,"pid":25729,"value":"記下片刻"}
+{"tag":"before_background_home","uptime_ms":359983821,"pid":25729,"value":0}
+{"tag":"onPause","uptime_ms":359983851,"pid":25729,"value":"com.lifeos.review.v15.a.MainActivity@78a9344"}
+{"tag":"onStop","uptime_ms":359984257,"pid":25729,"value":"com.lifeos.review.v15.a.MainActivity@78a9344"}
+{"tag":"onSaveInstanceState","uptime_ms":359984259,"pid":25729,"value":"com.lifeos.review.v15.a.MainActivity@78a9344"}
+{"tag":"before_background_return","uptime_ms":359984278,"pid":25729,"value":1}
+{"tag":"onResume","uptime_ms":359984292,"pid":25729,"value":"com.lifeos.review.v15.a.MainActivity@78a9344"}
+{"tag":"before_android_back","uptime_ms":359984336,"pid":25729,"value":{"activity":"com.lifeos.review.v15.a.MainActivity@78a9344","finishing":false}}
+{"tag":"after_android_back","uptime_ms":359984357,"pid":25729,"value":{"activity":"com.lifeos.review.v15.a.MainActivity@78a9344","finishing":false}}
+{"tag":"onPause","uptime_ms":359984370,"pid":25729,"value":"com.lifeos.review.v15.a.MainActivity@78a9344"}
+{"tag":"ui_click_intent","uptime_ms":359984658,"pid":25729,"value":"繼續未保存的草稿"}
+{"tag":"onStop","uptime_ms":359984786,"pid":25729,"value":"com.lifeos.review.v15.a.MainActivity@78a9344"}
+{"tag":"onDestroy","uptime_ms":359984789,"pid":25729,"value":"com.lifeos.review.v15.a.MainActivity@78a9344 changingConfigurations=false finishing=true"}

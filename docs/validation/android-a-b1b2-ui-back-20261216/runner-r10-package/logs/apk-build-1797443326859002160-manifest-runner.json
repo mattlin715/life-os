@@ -1,0 +1,22 @@
+{
+  "label": "manifest-runner",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/aapt2",
+    "link",
+    "-o",
+    "/workspace/a-android-b1b2-back-20261216/runner-r10-package/apk-build-1797443326859002160/runner-unsigned.apk",
+    "-I",
+    "/workspace/a-android-stage-20261202/tools/android-sdk/platforms/android-36/android.jar",
+    "--manifest",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/runner-manifest.xml",
+    "--version-code",
+    "10",
+    "--version-name",
+    "r10",
+    "--debug-mode"
+  ],
+  "cwd": "/workspace/a-android-b1b2-back-20261216/runner-r10-package/apk-build-1797443326859002160",
+  "started": 1797443332.5024426,
+  "exit": 0,
+  "finished": 1797443332.6757596
+}

@@ -1,0 +1,22 @@
+{
+  "label": "sign-runner",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/apksigner",
+    "sign",
+    "--ks",
+    "/workspace/a-android-stage-20261202/android-user-home/debug.keystore",
+    "--ks-key-alias",
+    "AndroidDebugKey",
+    "--ks-pass",
+    "env:LIFEOS_REVIEW_KS_PASS",
+    "--key-pass",
+    "env:LIFEOS_REVIEW_KS_PASS",
+    "--out",
+    "/workspace/a-android-b1b2-back-20261216/runner-r10-package/artifacts/LifeOS-A-B1B2-Instrumentation-r10.apk",
+    "/workspace/a-android-b1b2-back-20261216/runner-r10-package/apk-build-1797443326859002160/runner-aligned.apk"
+  ],
+  "cwd": "/workspace/a-android-b1b2-back-20261216/runner-r10-package/apk-build-1797443326859002160",
+  "started": 1797443332.6833925,
+  "exit": 0,
+  "finished": 1797443333.328423
+}

@@ -1,0 +1,133 @@
+{
+  "retired_reproducible_folder": "/workspace/a-android-b1b2-back-20261216/runner-package/apk-build-1797442601072894208",
+  "signed_apks_preserved": [
+    {
+      "role": "main",
+      "package": "com.lifeos.review.v15.a",
+      "version": "0.3.11",
+      "version_code": 12,
+      "path": "/workspace/a-android-b1b2-back-20261216/artifacts/LifeOS-Android-A-0.3.11-vc12-arm64-108140f8a958.apk",
+      "bytes": 34732702,
+      "sha256": "108140f8a9588a9c43291776943b02201b508ce56b746e6204cf104e02fd97ba",
+      "signer_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+      "device": "not_run"
+    },
+    {
+      "role": "runner",
+      "package": "com.lifeos.review.v15.a.b1b2.runner",
+      "version_code": 9,
+      "path": "/workspace/a-android-b1b2-back-20261216/artifacts/LifeOS-A-B1B2-Instrumentation-r9-45d2b3a96cd4.apk",
+      "bytes": 29075,
+      "sha256": "45d2b3a96cd43d6382339d106939c98bd533b212179b671586440d68e6bf8047",
+      "signer_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+      "device": "not_run"
+    }
+  ],
+  "files": [
+    {
+      "path": "runner-unsigned.apk",
+      "bytes": 20567,
+      "sha256": "9c765d098630cf3ee808df50cc3e43d15b220b7bbad12388ffaf4bcdb9ae3775"
+    },
+    {
+      "path": "runner-aligned.apk",
+      "bytes": 20567,
+      "sha256": "9c765d098630cf3ee808df50cc3e43d15b220b7bbad12388ffaf4bcdb9ae3775"
+    },
+    {
+      "path": "runner.jar",
+      "bytes": 22059,
+      "sha256": "8df122d656802b065d5ed6a10190cb633c3b19ad4a3946401011770f3fbc7e2d"
+    },
+    {
+      "path": "runner-dex/classes.dex",
+      "bytes": 40848,
+      "sha256": "168045fbb8c2c28edb00a4ff8297c677e8897edeb85fa7aa08c087bf663d63cd"
+    },
+    {
+      "path": "runner-classes/com/lifeos/review/v15/a/b1b2/runner/ProductionProbe$1.class",
+      "bytes": 2242,
+      "sha256": "a6139e1395e0bf86794470b2e2799b270aeeacd4a144ac2d7a266c768bb34941"
+    },
+    {
+      "path": "runner-classes/com/lifeos/review/v15/a/b1b2/runner/ProductionProbe.class",
+      "bytes": 36061,
+      "sha256": "2b30f2913a2b31d5c1c299ea6dfbf2ee29cd61f2ae0f777bf61b31003a17b949"
+    },
+    {
+      "path": "runner-classes/com/lifeos/review/v15/a/b1b2/runner/PlatformProbe.class",
+      "bytes": 5857,
+      "sha256": "97a124b26c912b9932fbcb97b707de2b031c62e496c9f685d9706aa6d01fb6b3"
+    },
+    {
+      "path": "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService.class",
+      "bytes": 2514,
+      "sha256": "a73a74d0fce37b12d07ad29329c9c47e81d82a278031aaadfe0aa8faebe5e233"
+    },
+    {
+      "path": "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService5.class",
+      "bytes": 257,
+      "sha256": "caa867f97cc24957da323410b95ccc0b15bcf227d45a5ebb4d52345caa9f3770"
+    },
+    {
+      "path": "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService9.class",
+      "bytes": 257,
+      "sha256": "638bd913dbb35a9e70f376f741a5a801d986797a028358f1e897c00ea1dee9f4"
+    },
+    {
+      "path": "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService12.class",
+      "bytes": 259,
+      "sha256": "0a9c984cf7a548455e0d330cae398b12f353cc77e2998f6c3fac936f8d169451"
+    },
+    {
+      "path": "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService7.class",
+      "bytes": 257,
+      "sha256": "af7bc6624d994606e085b52b759c195bcfa75474cf3df8edb4318391c805603a"
+    },
+    {
+      "path": "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService4.class",
+      "bytes": 257,
+      "sha256": "71cb3e1e4ba495cdb84e17122d8c4c08fdbc1f4811eecbb77463424a67ef6849"
+    },
+    {
+      "path": "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService10.class",
+      "bytes": 259,
+      "sha256": "f4553f2115440c5d748ae58e172f71bb0039b17e08530c5865dc8e63483146d3"
+    },
+    {
+      "path": "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService3.class",
+      "bytes": 257,
+      "sha256": "35335365c385e96cd5a7cce01e94c1a21d103db601b3dc208242023499503cc2"
+    },
+    {
+      "path": "proof-classes/com/lifeos/review/v15/a/b1b2/NativeBridge.class",
+      "bytes": 6850,
+      "sha256": "a1245bdf665c529372d554817f7a04192e04e5fa2cb34b1c532ec10d00d31766"
+    },
+    {
+      "path": "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService2.class",
+      "bytes": 257,
+      "sha256": "96501dd58cb51b1fc6f5c9edd8e048ddc1a3d19d63a4b9af168c364d1871d6c5"
+    },
+    {
+      "path": "proof-classes/com/lifeos/review/v15/a/b1b2/ProofActivity.class",
+      "bytes": 957,
+      "sha256": "781f7c87921584b02148cb39f936d0bf3b271a5985691b663ac36c9fdff43385"
+    },
+    {
+      "path": "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService8.class",
+      "bytes": 257,
+      "sha256": "5a6edf6e637e936660d44a26e0203e7b11429ba24378b282581fc83795278183"
+    },
+    {
+      "path": "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService11.class",
+      "bytes": 259,
+      "sha256": "e525618a03306b08f7bc70e4c067030a71a31d85dd909dee3e0c7fecb12193be"
+    },
+    {
+      "path": "proof-classes/com/lifeos/review/v15/a/b1b2/WorkerService6.class",
+      "bytes": 257,
+      "sha256": "144e39703069a9c039a78f06e8bb3b7f4991afb6bee548d7fe60b1eb2d7feb45"
+    }
+  ]
+}

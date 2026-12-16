@@ -1,0 +1,7 @@
+{
+  "original_bytes": 140271344,
+  "original_sha256": "4238817186c778c91097104c34609de6ac92a27f56363b8f2076f712523ccd45",
+  "preserved_lossless": "/workspace/a-android-b1b2-back-20261216/native-symbols/liblife_os_lib.so.gz",
+  "gzip_sha256": "ab50cd149e49a5693a009f430d35f83408736ba5b141c63c852575a72dccad53",
+  "roundtrip_verified": true
+}

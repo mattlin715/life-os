@@ -1,0 +1,21 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[before-com.lifeos.review.v15.a-path] exit=0
+[before-com.lifeos.review.v15.a-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-hash] exit=0
+[main-uid] exit=0
+[proof-uid] exit=0
+[main-root] exit=0
+[main-base-names] exit=0
+[pre-stop-observation-names] exit=0
+Unexpected A sidecar or missing material. Preserve and stop.
+Evidence ZIP: /workspace/a-android-b1b2-back-20261216/controller-tests/sidecar/life-os-b1b2-ui-20261216T174102-4ac66d6e.zip
+SHA-256: f35adf757db8a255b66afc4d2f20965b5245c42d72c83464b40bcfec336316e0
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

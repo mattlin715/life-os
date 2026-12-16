@@ -3,6 +3,7 @@ import { client, type AClient, type Moment, type Operation, type Receipt, type R
 import { AFlow, terminal, type Prepared } from "./flow";
 import { type Draft, request, valid, moveSource } from "./draft";
 import { displayTitle, storageFailureCode } from "./view";
+import { rootHistory, pushHistory } from "./navigation";
 import "./android-a.css";
 
 type Route = { page: "home" | "moments" | "understandings" | "edit" | "delete" | "operations" } | { page: "moment" | "understanding"; id: string; revision?: string | null };
@@ -32,11 +33,11 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [prepared, setPrepared] = useState<Prepared | null>(null);
   const [closureViews, setClosureViews] = useState<Record<string, Receipt>>({});
-  const go = (next: Route, push = true) => { ++epoch.current; setBlocked(true); setMoment(null); setUnderstanding(null); setRelated([]); if (push) window.history.pushState(next, ""); setRoute(next); };
+  const go = (next: Route, push = true) => { ++epoch.current; setBlocked(true); setMoment(null); setUnderstanding(null); setRelated([]); if (push) window.history.pushState(pushHistory(next, window.history.state), ""); setRoute(next); };
   useEffect(() => flow.subscribe(() => tick(n => n + 1)), [flow]);
   useEffect(() => {
     let live = true;
-    window.history.replaceState({ page: "home" }, "");
+    window.history.replaceState(rootHistory({ page: "home" }), "");
     store.ready().then(() => { if (live) setReady(true); }).catch(error => { if (live) { setBlocked(true); setNotice(`無法開啟儲存，操作已暫停。代碼：${storageFailureCode(error)}。請保留畫面供檢查，不要清除 App 資料。`); } });
     return () => { live = false; ++epoch.current; };
   }, [store]);

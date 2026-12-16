@@ -1,0 +1,9 @@
+{
+  "original_path": "/workspace/a-android-b1b2-postmortem-20261216/proof-package/artifacts/liblife_os_proof.native-1797438571916995377.unstripped.so",
+  "original_bytes": 116995040,
+  "original_sha256": "3bfad36c2d5786539dbff0a6f46b99186c6c3370ca58f4083ca30865f4a05294",
+  "preserved_gzip": "/workspace/a-android-b1b2-back-20261216/prior-proof-r8-symbols.so.gz",
+  "gzip_sha256": "fcfefa945f466819134d128e67e94e9e55f9cd94536fda95dddaf5b839d1d225",
+  "roundtrip_verified": true,
+  "previous_apks_unchanged": true
+}

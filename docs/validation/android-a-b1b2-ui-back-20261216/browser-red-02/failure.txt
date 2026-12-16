@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/a-android-publish-20261202/tests/android-a/browser_back.py", line 35, in <module>
+    assert page.evaluate("history.state.__lifeosADepth")==0,'Root entry lacks an explicit navigation depth'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Root entry lacks an explicit navigation depth

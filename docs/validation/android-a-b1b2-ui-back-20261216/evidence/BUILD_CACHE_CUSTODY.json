@@ -1,0 +1,22 @@
+[
+  {
+    "cache_aliases": [
+      "/workspace/a-android-stage-20261202/android-target/debug/build/life-os-b041f543b0bde314/build-script-build",
+      "/workspace/a-android-stage-20261202/android-target/debug/build/life-os-b041f543b0bde314/build_script_build-b041f543b0bde314"
+    ],
+    "bytes": 93835472,
+    "sha256": "fa83c840bd3d84da7491f8aa8857d2f9424f4439f0152c286707b760b1896d4b",
+    "lossless_gzip": "/workspace/a-android-b1b2-back-20261216/life-os-b041f543b0bde314-old-cache.gz",
+    "roundtrip_verified": true
+  },
+  {
+    "cache_aliases": [
+      "/workspace/a-android-stage-20261202/android-target/debug/build/life-os-1c64bc9bc5932ac0/build-script-build",
+      "/workspace/a-android-stage-20261202/android-target/debug/build/life-os-1c64bc9bc5932ac0/build_script_build-1c64bc9bc5932ac0"
+    ],
+    "bytes": 93835488,
+    "sha256": "1f4e723d25b2b88979e2ca93e71fab205f82c8529cd12f76a7f86b065105a5d4",
+    "lossless_gzip": "/workspace/a-android-b1b2-back-20261216/life-os-1c64bc9bc5932ac0-old-cache.gz",
+    "roundtrip_verified": true
+  }
+]

@@ -1,0 +1,5 @@
+[devices] exit=0
+Expected exactly one entry for the authorized Zenfone 10; no other device is eligible.
+Evidence ZIP: /workspace/a-android-b1b2-back-20261216/controller-tests/emulator_only/life-os-b1b2-ui-20261216T174135-57069b35.zip
+SHA-256: 780e1f3803d668d1ba6256ccfa49022fc3c4be1d4ede49c1097c91793f8ba454
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

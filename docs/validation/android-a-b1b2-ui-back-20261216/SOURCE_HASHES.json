@@ -1,0 +1,12 @@
+{
+  "src-tauri/android-a/MainActivity.kt": "0f19ae564f719eb432aa31eeb8c3a8d03cb9f2b17270d9469eda5d2bfc42613f",
+  "src-tauri/tauri.android-a.conf.json": "0ee471e45d6bc5fbbe85359bc300fbe61860232bb4e79c7a73c1f466e5c1c69e",
+  "src/android-v15-a/AndroidAApp.tsx": "fc18182a28a045d8d1fc1b83fe4128172d5eeec2868a0d2f7c12ccf92872a354",
+  "src/android-v15-a/navigation.ts": "4adc7f130ffbb71aa615683f64eacf7a716b849b608c1bdb43eb14ad066c27cc",
+  "tests/android-a/test_packaging.py": "11602cbe5c7c771b55f2a9bec9e6cabee8fe58e15c31648f84006d4d7ca43c06",
+  "tests/android-a/browser_back.py": "f865f0d7051c048cd81b836ec9f1ba1f1620b5c68fe2a239dc8fbec7876126ef",
+  "tests/android-a-platform/README.md": "ca6ea4cabadd3ccd883cb1dd06409d636fb209c246eeeb69765e8262231b0167",
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/runner/ProductionProbe.java": "c589452a53e7bbb12ef863463a97f8b01ec46f3fd538899df6486056f3238919",
+  "tests/android-a-platform/test_ui_resume.py": "b341ddf9d4b9e12a8a87124680d28bdd047f054e70f9dc9ed24bec48ad1610df",
+  "tests/android-a-platform/windows/Resume-Ui.ps1": "347e5df762f20d8daff1d5b62f6733208c3337549a2c74eff88ef47bec4cb503"
+}

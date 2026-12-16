@@ -1,0 +1,5 @@
+[devices] exit=0
+Authorized Zenfone 10 is not ready: unauthorized. Preserve evidence; confirm USB debugging on that phone only. No device command sent.
+Evidence ZIP: /workspace/a-android-b1b2-back-20261216/controller-tests/unauthorized/life-os-b1b2-ui-20261216T174059-da0091cf.zip
+SHA-256: b898123db3709bc36ed3375fce007360c1af43c62f8d8c8d21a45be39a0e43db
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

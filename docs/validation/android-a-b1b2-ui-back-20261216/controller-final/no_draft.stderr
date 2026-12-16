@@ -1,0 +1,6 @@
+Exception: /workspace/a-android-publish-20261202/tests/android-a-platform/windows/Resume-Ui.ps1:5
+Line |
+   5 |  … ishedDraft){throw 'Save or explicitly abandon unfinished drafts first …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Save or explicitly abandon unfinished drafts first; -NoUnfinishedDraft
+     | required. No device command run.

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/test_ui_resume.py",
+    "/workspace/a-android-b1b2-20261216/tools/powershell-7.4.13/pwsh",
+    "/workspace/a-android-b1b2-back-20261216/artifacts",
+    "/workspace/a-android-b1b2-back-20261216/controller-final"
+  ],
+  "scope": "20 inert UI-only controller cases; r10 includes real root Back observation; normal APK unchanged",
+  "controller_sha256": "347e5df762f20d8daff1d5b62f6733208c3337549a2c74eff88ef47bec4cb503"
+}

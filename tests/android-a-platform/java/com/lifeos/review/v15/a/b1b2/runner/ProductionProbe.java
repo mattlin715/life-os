@@ -16,6 +16,7 @@ import org.json.*;
 
 /** Acts on the unmodified target WebView; does not load a replacement native core. */
 public final class ProductionProbe extends Instrumentation {
+    private static final String[] EXPECTED_CASES={"B1-01","A-E1","B1-02","A-E2","B1-03-05","B1-03-recreate","B1-06","B1-06-recreate","A-E4-A-E5"};
     private String run,mark; private File base; private volatile Activity current;
     private final JSONArray events=new JSONArray(),cases=new JSONArray();
     private final Set<String> ids=new LinkedHashSet<>(),ops=new LinkedHashSet<>();
@@ -109,6 +110,14 @@ public final class ProductionProbe extends Instrumentation {
         require(resumed>beforeResume,"Actual onResume return checkpoint NOT_HIT");
     }
     private void androidBack()throws Exception{
+        final JSONObject view=new JSONObject();
+        runOnMainSync(()->{try{
+            WebView w=find(current.getWindow().getDecorView());
+            view.put("webview_present",w!=null);
+            if(w!=null){android.webkit.WebBackForwardList h=w.copyBackForwardList();view.put("canGoBack",w.canGoBack()).put("history_size",h.getSize()).put("history_index",h.getCurrentIndex());}
+        }catch(Exception e){throw new RuntimeException(e);}});
+        view.put("js_history",eval("({length:history.length,state:history.state})"));
+        event("native_back_view",view);
         event("before_android_back",new JSONObject().put("activity",String.valueOf(current)).put("finishing",current.isFinishing()));
         sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);
         event("after_android_back",new JSONObject().put("activity",String.valueOf(current)).put("finishing",current.isFinishing()));
@@ -140,10 +149,21 @@ public final class ProductionProbe extends Instrumentation {
             until("!!document.querySelector('h1') && document.body.innerText.includes('今天，想記下什麼')","Original renderer not usable");installHooks();snapshot("before-ui");
             write("PROCESS.json",new JSONObject().put("pid",android.os.Process.myPid()).put("uid",android.os.Process.myUid()).put("stat",new String(read(new File("/proc/self/stat")),StandardCharsets.UTF_8)).toString(2));
             event("same-process-observer",new JSONObject().put("pid",android.os.Process.myPid()).put("uid",android.os.Process.myUid()));capture("00-start");
+            // Exercise the real Activity's root-background branch, not only
+            // the host JS signal. No draft or business mutation exists yet.
+            require(((JSONObject)eval("history.state")).getInt("__lifeosADepth")==0,"Initial UI history is not rooted");
+            final Activity rootActivity=current;final int rootStopped=stopped,rootResumed=resumed;
+            androidBack();
+            for(int i=0;i<100&&stopped==rootStopped;i++)Thread.sleep(50);
+            require(stopped>rootStopped&&current==rootActivity&&!current.isFinishing()&&!current.isDestroyed(),"Root Back did not background the same live Activity");
+            c.startActivity(intent);
+            for(int i=0;i<100&&resumed==rootResumed;i++)Thread.sleep(50);
+            require(resumed>rootResumed&&current==rootActivity&&!current.isFinishing(),"Root Back return changed/destroyed Activity");
+            settled();snapshot("after-root-back");event("root-background-return-confirmed",current.toString());
             // B1-01: actual Home/Back and same-live-view draft, without submitting.
             click("記下片刻");fill("#a-body",mark+"unsaved");
             backgroundReturn(c,intent);require(String.valueOf(eval("document.querySelector('#a-body')&&document.querySelector('#a-body').value")).equals(mark+"unsaved"),"Live view draft did not remain");
-            androidBack();Thread.sleep(300);click("繼續未保存的草稿");require(String.valueOf(eval("document.querySelector('#a-body').value")).equals(mark+"unsaved"),"Back lost live draft");click("放下這份草稿");heading("今天，想記下什麼？");passed("B1-01","Home/Back/live draft/explicit abandon, no business submit");
+            androidBack();Thread.sleep(300);click("繼續未保存的草稿");require(String.valueOf(eval("document.querySelector('#a-body').value")).equals(mark+"unsaved"),"Back lost live draft");click("放下這份草稿");heading("今天，想記下什麼？");passed("B1-01","Root Back background/return and same Activity; Home/Back/live draft/explicit abandon, no business submit");
             // A-E1: genuine page input/save, nullable title, exact native revisions.
             String mBody=mark+"source",uBody=mark+"understanding";
             click("記下片刻");fill("#a-body",mBody);saveUi();JSONObject m=lastEffect();String mid=m.getString("result_id"),mr=m.getString("revision");
@@ -200,13 +220,16 @@ public final class ProductionProbe extends Instrumentation {
             click("刪除這份理解…");click("確認刪除");settled();recreate();
             require(!text().contains(uBody+"-all-removed-edit"),"Deleted understanding reappeared after recreation");require(nativeValue("v15_a_moment_get",new JSONObject().put("id",standaloneId)).getString("content").equals(mark+"standalone"),"Understanding deletion removed another moment");
             capture("05-after-deletion");passed("A-E4-A-E5","Correct/no rebind, stale re-preview, cancel, remove both sources, all-removed edit, delete understanding, Activity no resurrection");
-            snapshot("after-ui");sync();event("same-process-end",new JSONObject().put("pid",android.os.Process.myPid()).put("uid",android.os.Process.myUid()));status="PASS";
+            snapshot("after-ui");sync();event("same-process-end",new JSONObject().put("pid",android.os.Process.myPid()).put("uid",android.os.Process.myUid()));
+            require(cases.length()==EXPECTED_CASES.length,"Missing/zero UI case groups");
+            for(int i=0;i<EXPECTED_CASES.length;i++)require(EXPECTED_CASES[i].equals(cases.getJSONObject(i).getString("case")),"Unexpected UI case order/name");
+            status="PASS";
         }catch(Throwable e){event("FAIL",android.util.Log.getStackTraceString(e));try{if(base!=null){capture("failure");sync();snapshot("failure-profile");}}catch(Throwable capture){event("capture_failure",capture.toString());}}
         finally {
             try{if(base!=null){write("LIFECYCLE.json",events.toString(2));write("UI_SUITE.json",new JSONObject().put("status",status).put("cases",cases).put("new_ids",new JSONArray(ids)).put("new_ops",new JSONArray(ops)).put("scope","Real original APK WebView plus explicitly injected delivery faults; no replacement native store").toString(2));finishResult.putString("base",base.getAbsolutePath());}}catch(Throwable e){finishResult.putString("evidence_error",e.toString());}
             try{if(application!=null&&lifecycle!=null)application.unregisterActivityLifecycleCallbacks(lifecycle);}catch(Throwable e){finishResult.putString("observer_cleanup_error",e.toString());}
             try{if(status.equals("PASS"))eval("(()=>{const b=window.__b1;if(b){window.__TAURI_INTERNALS__.invoke=b.original;delete window.__b1}return true})()");}catch(Throwable e){status="FAIL";finishResult.putString("hook_cleanup_error",e.toString());}
-            finishResult.putString("status",status);finish(status.equals("PASS")?Activity.RESULT_OK:Activity.RESULT_CANCELED,finishResult);
+            finishResult.putInt("cases",cases.length());finishResult.putString("status",status);finish(status.equals("PASS")?Activity.RESULT_OK:Activity.RESULT_CANCELED,finishResult);
         }
     }
 }

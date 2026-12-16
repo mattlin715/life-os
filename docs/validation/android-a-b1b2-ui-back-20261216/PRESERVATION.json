@@ -1,0 +1,10 @@
+{
+  "formal_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "formal_index_sha256": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "protected_files_unchanged": 1185,
+  "changed": [],
+  "workflow": "implementation/23 unchanged",
+  "workflow_mutations": 0,
+  "Cloud_device_commands": 0,
+  "candidate_control_plane": "historical baseline only; not the active formal state"
+}

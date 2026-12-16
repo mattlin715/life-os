@@ -1,0 +1,15 @@
+{
+  "label": "jar-runner",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/jdk-21.0.13.1/usr/lib/jvm/java-21-openjdk-amd64/bin/jar",
+    "cf",
+    "/workspace/a-android-b1b2-back-20261216/runner-package/apk-build-1797442601072894208/runner.jar",
+    "-C",
+    "/workspace/a-android-b1b2-back-20261216/runner-package/apk-build-1797442601072894208/runner-classes",
+    "."
+  ],
+  "cwd": "/workspace/a-android-b1b2-back-20261216/runner-package/apk-build-1797442601072894208",
+  "started": 1797442603.9085615,
+  "exit": 0,
+  "finished": 1797442604.0553024
+}

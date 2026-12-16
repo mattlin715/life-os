@@ -59,7 +59,9 @@ class AndroidAPackaging(unittest.TestCase):
             expected = (ROOT / "src-tauri/android-a/MainActivity.kt").read_bytes()
             self.assertEqual(activity.read_bytes(), expected)
             self.assertIn(b"override val handleBackNavigation: Boolean = true", expected)
-            self.assertNotIn(b"evaluateJavascript", expected)
+            self.assertIn(b"override fun onBackPressed()", expected)
+            self.assertIn(b"moveTaskToBack(true)", expected)
+            self.assertNotIn(b"super.onBackPressed()", expected)
             self.assertNotIn(b"addJavascriptInterface", expected)
 
     def test_reentry_refuses_to_replace_preserved_scaffold(self):

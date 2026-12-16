@@ -1,0 +1,6 @@
+INSTRUMENTATION_RESULT: base=/data/user/0/com.lifeos.review.v15.a.b1b2/files/proofs/b1b2-tail-20261216T170909-c086d904
+INSTRUMENTATION_RESULT: cases=4
+INSTRUMENTATION_RESULT: not_passed=0
+INSTRUMENTATION_RESULT: passed=4
+INSTRUMENTATION_RESULT: scope=native test fixtures; not original AppHandle provenance
+INSTRUMENTATION_CODE: -1

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-android-b1b2-back-20261216/apk-source/node_modules/vite/bin/vite.js",
+    "build",
+    "--mode",
+    "android-v15-understanding-a"
+  ],
+  "cwd": "/workspace/a-android-b1b2-back-20261216/apk-source",
+  "reason": "Include unchanged repository index.html as required Vite entry; no verifier/config changes"
+}

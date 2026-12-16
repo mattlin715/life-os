@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/jdk-21.0.13.1/usr/lib/jvm/java-21-openjdk-amd64/bin/javap",
+    "-p",
+    "-c",
+    "/workspace/a-android-b1b2-back-20261216/apk-source/src-tauri/gen/android/app/build/tmp/kotlin-classes/debug/com/lifeos/review/v15/a/MainActivityKt.class",
+    "/workspace/a-android-b1b2-back-20261216/apk-source/src-tauri/gen/android/app/build/tmp/kotlin-classes/debug/com/lifeos/review/v15/a/MainActivity.class"
+  ],
+  "actual_exit": 0,
+  "legacy_override_present": true,
+  "evaluates_only_fixed_A_script": true,
+  "background_root_method_present": true,
+  "no_super_back_fallback": true,
+  "device_dispatch": "not_run"
+}

@@ -1,0 +1,12 @@
+127.0.0.1 - - [17/Dec/2026 01:28:18] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 01:28:18] "GET /assets/index-OGaSFFbq.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 01:28:18] "GET /assets/index-DT8JQoRk.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 01:28:18] "GET /assets/AndroidAApp-CMXEVafl.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 01:28:18] "GET /assets/AndroidAApp-BH7zpi0v.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 01:28:18] code 404, message File not found
+127.0.0.1 - - [17/Dec/2026 01:28:18] "GET /favicon.ico HTTP/1.1" 404 -
+Traceback (most recent call last):
+  File "/workspace/a-android-publish-20261202/tests/android-a/browser_back.py", line 35, in <module>
+    assert page.evaluate("history.state.__lifeosADepth")==0,'Root entry lacks an explicit navigation depth'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Root entry lacks an explicit navigation depth

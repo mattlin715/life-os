@@ -1,0 +1,17 @@
+{
+    "executable":  "D:\\Lin\\Project\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "ZENFONE10_REDACTED",
+                 "logcat",
+                 "-d",
+                 "-b",
+                 "main",
+                 "-b",
+                 "crash",
+                 "-v",
+                 "threadtime",
+                 "--uid=10246"
+             ],
+    "requested_utc":  "2026-12-16T17:09:25.4931421+00:00"
+}

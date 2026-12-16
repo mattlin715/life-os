@@ -1,0 +1,33 @@
+{
+  "provenance": "Exits observed in tool responses, transcribed metadata; not regenerated process output. Raw stdout/stderr and per-command inspection records are separate.",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "/workspace/a-android-b1b2-back-20261216/build_arm64.py"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "/workspace/a-android-b1b2-back-20261216/stage_native.py"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "/workspace/a-android-b1b2-back-20261216/assemble_apk.py"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "/workspace/a-android-b1b2-back-20261216/inspect_apk.py"
+      ],
+      "exit": 0
+    }
+  ]
+}

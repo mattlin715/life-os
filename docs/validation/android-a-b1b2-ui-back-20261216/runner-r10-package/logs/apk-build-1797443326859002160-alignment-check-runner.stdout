@@ -1,0 +1,8 @@
+Verifying alignment of /workspace/a-android-b1b2-back-20261216/runner-r10-package/artifacts/LifeOS-A-B1B2-Instrumentation-r10.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     852 resources.arsc (OK)
+     933 classes.dex (OK - compressed)
+   20709 META-INF/ANDROIDD.SF (OK - compressed)
+   21057 META-INF/ANDROIDD.RSA (OK - compressed)
+   22124 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful

@@ -1,0 +1,11 @@
+{
+  "compiled_source_matches_current_product_inputs": true,
+  "normal_features": [
+    "android-v15-understanding-a"
+  ],
+  "Rust_source_changes_since_b500": [],
+  "schema_lockfile_permission_changes": false,
+  "new_native_data_handler": false,
+  "new_JS_interface": false,
+  "native_recompile_reason": "new offline web assets and version context"
+}

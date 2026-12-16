@@ -1,0 +1,8 @@
+test_a_activity_routes_android_back_to_existing_web_history (__main__.AndroidAPackaging.test_a_activity_routes_android_back_to_existing_web_history) ... ok
+test_preparation_preserves_original_and_binds_update_version (__main__.AndroidAPackaging.test_preparation_preserves_original_and_binds_update_version) ... ok
+test_reentry_refuses_to_replace_preserved_scaffold (__main__.AndroidAPackaging.test_reentry_refuses_to_replace_preserved_scaffold) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.163s
+
+OK

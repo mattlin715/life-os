@@ -23,12 +23,30 @@ disconnected or stopped, and the script never resets the ADB server. Unlock the
 Zenfone 10 and accept its existing Windows USB-debugging prompt before retrying
 the revised controller; preserve the prior STOP evidence.
 
-The A-only generated Activity now enables Wry's existing history-aware Back
-callback, connecting Android Back to the UI's existing pushState/popstate.
-At history root the existing Wry/Android fallback remains. Original short
-FORTIFY output is preserved; the complete mutex failure stack was not acquired,
-so this source correction alone is not a proven diagnosis of that entire crash.
-Instrumentation now fsyncs lifecycle/action checkpoints incrementally.
+The initial 0.3.10 attempt enabled Wry's history-aware Back flag; actual device
+evidence still showed Activity finishing after hardware Back. That failure is
+retained, not a PASS. Instrumentation fsyncs lifecycle/action checkpoints.
+
+## UI-only continuation after all native groups were captured
+
+`windows/Resume-Ui.ps1` accepts the exact installed 0.3.10 / Proof r8 / runner r8
+and protected baseline, then updates only the same-signer higher-version normal
+0.3.11 and runner r9. It never invokes PlatformProbe or reruns the prior 11+4
+native groups. Every new UI run is fresh; failed or unknown effects are not
+replayed. The runner and controller require all nine exact UI case groups;
+zero/missing groups cannot yield UI PASS. Evidence collection remains separate
+from acceptance and offline protected-row analysis.
+
+0.3.11 routes the legacy Activity Back fallback to the existing React history
+using an explicit UI-only entry depth. The locked Tauri AppPlugin has its own
+callback/fallback, so the Wry flag alone was insufficient. At the true UI root
+the task moves to background; unknown history preserves the Activity. No Back
+path calls the superclass finish fallback, opens data, replays a mutation or
+changes admission. The depth is not durable draft state or a storage trust
+fact. Native canGoBack details and JS state are captured by the test runner.
+No JS interface, extra Tauri capability, network grant or product test hook was
+added. Complete mutex identity/stack and Android behavior of this new candidate
+remain device-pending; the host browser checks do not replace them.
 
 Only `R07_RACE`, `B1_OWNER`, `B1_RECEIPT`, `B1_PENDING` run in new native fixtures.
 The prior 11 cases are not rerun or counted again. Both Java and Rust enforce

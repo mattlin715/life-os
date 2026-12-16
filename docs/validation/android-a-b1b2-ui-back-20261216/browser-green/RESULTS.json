@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "root",
+      "status": "PASS",
+      "scope": "JS root signal only; native background API is device-pending"
+    },
+    {
+      "case": "draft-back-resume",
+      "status": "PASS",
+      "actual_page_controls": true
+    },
+    {
+      "case": "home-with-prior-entry",
+      "status": "PASS",
+      "detail": "home route is not necessarily the history root"
+    },
+    {
+      "case": "unknown-history-preserved",
+      "status": "PASS",
+      "inputs": 5
+    }
+  ],
+  "scope": "Linux Chromium sandbox enabled; actual React controls, inert read-only IPC; not Android/engine verification",
+  "activity_sha256": "0f19ae564f719eb432aa31eeb8c3a8d03cb9f2b17270d9469eda5d2bfc42613f"
+}

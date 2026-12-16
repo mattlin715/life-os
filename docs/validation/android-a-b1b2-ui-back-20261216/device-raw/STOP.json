@@ -1,0 +1,11 @@
+{
+    "instruction":  "Preserve all app/files/processes; do not rerun/clear/uninstall/replay; return ZIP",
+    "run":  "b1b2-tail-20261216T170909-c086d904",
+    "error":  "Candidate UI failed/unknown; preserve checkpoint and new-ID ledger; no retry",
+    "phase":  "candidate_0310_ui",
+    "ui_passed":  false,
+    "main_updated":  true,
+    "platform_passed":  true,
+    "ui_attempted":  true,
+    "platform_attempted":  true
+}

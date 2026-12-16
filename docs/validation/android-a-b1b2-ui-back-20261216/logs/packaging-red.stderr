@@ -1,0 +1,16 @@
+test_a_activity_routes_android_back_to_existing_web_history (__main__.AndroidAPackaging.test_a_activity_routes_android_back_to_existing_web_history) ... FAIL
+test_preparation_preserves_original_and_binds_update_version (__main__.AndroidAPackaging.test_preparation_preserves_original_and_binds_update_version) ... ok
+test_reentry_refuses_to_replace_preserved_scaffold (__main__.AndroidAPackaging.test_reentry_refuses_to_replace_preserved_scaffold) ... ok
+
+======================================================================
+FAIL: test_a_activity_routes_android_back_to_existing_web_history (__main__.AndroidAPackaging.test_a_activity_routes_android_back_to_existing_web_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/a-android-publish-20261202/tests/android-a/test_packaging.py", line 62, in test_a_activity_routes_android_back_to_existing_web_history
+    self.assertIn(b"override fun onBackPressed()", expected)
+AssertionError: b'override fun onBackPressed()' not found in b'package com.lifeos.review.v15.a\n\nimport android.os.Bundle\nimport androidx.activity.enableEdgeToEdge\n\n/** A-only navigation bridge; Wry handles WebView history and root fallback. */\nclass MainActivity : TauriActivity() {\n  override val handleBackNavigation: Boolean = true\n\n  override fun onCreate(savedInstanceState: Bundle?) {\n    enableEdgeToEdge()\n    super.onCreate(savedInstanceState)\n  }\n}\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.158s
+
+FAILED (failures=1)

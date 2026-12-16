@@ -1,0 +1,513 @@
+[
+  {
+    "original": "028-quiescent-before-update-hashes-before.command.json",
+    "original_bytes": 489,
+    "original_sha256": "90ab533f410e4bd18789709a85d9f6bccd442b364b2383c187a9bb6ea6517985",
+    "published": "commands-redacted/028-quiescent-before-update-hashes-before.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "034-quiescent-before-update-identities-after.command.json",
+    "original_bytes": 606,
+    "original_sha256": "66db31e3c7e17c2ca81bfdd2a216248ad7c17bc006a7c508cf7a2ee4ae1f1bd6",
+    "published": "commands-redacted/034-quiescent-before-update-identities-after.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "042-details-com.lifeos.review.v15.a.b1b2.command.json",
+    "original_bytes": 356,
+    "original_sha256": "d0ae4a73afc9960dcd2ea1585e4470a4879133dd5d34a3ba4474dcf58801046f",
+    "published": "commands-redacted/042-details-com.lifeos.review.v15.a.b1b2.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "053-after-update-before-start-export-v15-a-fresh.receipt.json.command.json",
+    "original_bytes": 401,
+    "original_sha256": "e07e7ffed00c825e2cbc5db4b78d4be8da103164d790dcf552f72fef53ebebc1",
+    "published": "commands-redacted/053-after-update-before-start-export-v15-a-fresh.receipt.json.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "064-between-native-ui-export-v15-a-fresh.receipt.json.command.json",
+    "original_bytes": 401,
+    "original_sha256": "91ab4d8fd5256a02c8f51b89885ca3e16be30a5b6781770c80aee8b2eac342a0",
+    "published": "commands-redacted/064-between-native-ui-export-v15-a-fresh.receipt.json.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "072-ui-main-exit-info.command.json",
+    "original_bytes": 383,
+    "original_sha256": "f010f7fb026291c476e1d1e2483e2d148a9253ba7f111e91351e14d69fede74f",
+    "published": "commands-redacted/072-ui-main-exit-info.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "066-between-native-ui-hashes-after.command.json",
+    "original_bytes": 489,
+    "original_sha256": "b922509331d555b8d2f4bd1a68941770e5ba1bcd785e93753a8aada704694b28",
+    "published": "commands-redacted/066-between-native-ui-hashes-after.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "045-after-update-com.lifeos.review.v15.a.b1b2.runner-hash.command.json",
+    "original_bytes": 407,
+    "original_sha256": "e5fbcd22c9ad4de50e0c0f318a038468b07433c4b9f3299d20ee2dd50be94012",
+    "published": "commands-redacted/045-after-update-com.lifeos.review.v15.a.b1b2.runner-hash.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "052-after-update-before-start-export-.v15-a.lock.command.json",
+    "original_bytes": 388,
+    "original_sha256": "2d24b0748f38d7948e1799197124dce729c960f1fbaff2a301f650ca3baf16cd",
+    "published": "commands-redacted/052-after-update-before-start-export-.v15-a.lock.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "014-proof-uid.command.json",
+    "original_bytes": 374,
+    "original_sha256": "690520b21682e23a57ecbab42d5a460b79e73072597828276b8940dbe0bbcfae",
+    "published": "commands-redacted/014-proof-uid.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "002-model.command.json",
+    "original_bytes": 315,
+    "original_sha256": "93b1544a4615b108274cd5c7bdb7f9070e346f414914ad035c172fab77eac767",
+    "published": "commands-redacted/002-model.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "012-before-com.lifeos.review.v15.a.b1b2.runner-hash.command.json",
+    "original_bytes": 407,
+    "original_sha256": "8aa03d7edc80b2fe6f9ea16070dd40244585bb933a4d99540e395de3ae01bc71",
+    "published": "commands-redacted/012-before-com.lifeos.review.v15.a.b1b2.runner-hash.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "054-after-update-before-start-export-v15-a-synthetic.db.command.json",
+    "original_bytes": 395,
+    "original_sha256": "d9a0903f21e053011bfa4fe3877d97736714a85befc1f35fb8a0afc945a5d796",
+    "published": "commands-redacted/054-after-update-before-start-export-v15-a-synthetic.db.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "003-api.command.json",
+    "original_bytes": 319,
+    "original_sha256": "0da71dd0d21d0d7e6ff9e876ff4364aeef2fbe0772c5aa42b630db3e35cea5da",
+    "published": "commands-redacted/003-api.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "030-quiescent-before-update-export-.v15-a.lock.command.json",
+    "original_bytes": 388,
+    "original_sha256": "fbb0323a0769f0691c03a50cdbd5624976914f5b103686aca6c15895532ba577",
+    "published": "commands-redacted/030-quiescent-before-update-export-.v15-a.lock.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "067-between-native-ui-identities-after.command.json",
+    "original_bytes": 606,
+    "original_sha256": "bc1e00743cf71bd3b006fb880af10c9aebba6dde0989f8ca8b827bbd4b9a43f4",
+    "published": "commands-redacted/067-between-native-ui-identities-after.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "007-before-com.lifeos.review.v15.a-path.command.json",
+    "original_bytes": 394,
+    "original_sha256": "fa27dce13d9fef5aa02601f764cfc9f2b35cdb53c4470b2464c2fd24012bcdab",
+    "published": "commands-redacted/007-before-com.lifeos.review.v15.a-path.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "011-before-com.lifeos.review.v15.a.b1b2.runner-path.command.json",
+    "original_bytes": 406,
+    "original_sha256": "1ded4d3824d4c36dab9af66330ec866223f123f42091764ec056de9b96a81ac1",
+    "published": "commands-redacted/011-before-com.lifeos.review.v15.a.b1b2.runner-path.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "031-quiescent-before-update-export-v15-a-fresh.receipt.json.command.json",
+    "original_bytes": 401,
+    "original_sha256": "14f2e847a9c5c554706f833e6afdf963cd7e6bea24a2abc6c851a85624ada9db",
+    "published": "commands-redacted/031-quiescent-before-update-export-v15-a-fresh.receipt.json.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "055-after-update-before-start-hashes-after.command.json",
+    "original_bytes": 489,
+    "original_sha256": "c89ffe979528f93da3c62fc90143855e2dc8c5018a73d545f87b997e041f89f0",
+    "published": "commands-redacted/055-after-update-before-start-hashes-after.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "021-pre-stop-observation-export-v15-a-fresh.receipt.json.command.json",
+    "original_bytes": 401,
+    "original_sha256": "df52fe3442dd0e11f9c60d9a3b6065d1bc3b71b806174f6365f092d64f4c6242",
+    "published": "commands-redacted/021-pre-stop-observation-export-v15-a-fresh.receipt.json.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "038-details-com.lifeos.review.v15.a.command.json",
+    "original_bytes": 351,
+    "original_sha256": "cc53be9996ae5464a1564af0cb68568b724780001cab7d27d8b94cb3532751b3",
+    "published": "commands-redacted/038-details-com.lifeos.review.v15.a.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "057-remaining-native-instrumentation-once.command.json",
+    "original_bytes": 697,
+    "original_sha256": "d3706667108223ba6853df0410987d978b9fa1704f0586fff27c37ae1d646a9c",
+    "published": "commands-redacted/057-remaining-native-instrumentation-once.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "051-after-update-before-start-identities-before.command.json",
+    "original_bytes": 606,
+    "original_sha256": "ca55f0c8d196d1aab9650e9f6198a27b53f7b013678c9015db7bac8005829d3c",
+    "published": "commands-redacted/051-after-update-before-start-identities-before.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "025-tar-capability.command.json",
+    "original_bytes": 374,
+    "original_sha256": "d070b29e6b93ad2506bf2d6945c697e77e78f350f875cea02209a64797b2edd7",
+    "published": "commands-redacted/025-tar-capability.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "023-pre-stop-observation-hashes-after.command.json",
+    "original_bytes": 489,
+    "original_sha256": "2394bfaef870b94996626bbfe8c744aa19722db8aa0f8ffc7148631bd6ba2ba5",
+    "published": "commands-redacted/023-pre-stop-observation-hashes-after.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "047-main-uid-after-update.command.json",
+    "original_bytes": 369,
+    "original_sha256": "1d3979abbe3437926c9cc62b0fd4f0d204b9e983d3dc754f9ae3a67e47e6de92",
+    "published": "commands-redacted/047-main-uid-after-update.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "043-update-com.lifeos.review.v15.a.b1b2.runner.command.json",
+    "original_bytes": 451,
+    "original_sha256": "c0c7253362d668717bc29b49e67f5ba709ad3dbdedd232b25a63af42bcdf75f3",
+    "published": "commands-redacted/043-update-com.lifeos.review.v15.a.b1b2.runner.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "020-pre-stop-observation-export-.v15-a.lock.command.json",
+    "original_bytes": 388,
+    "original_sha256": "e42629743a8d8d6f80524dfefb6e9531e3ef3161d5b356275c45a13869520e49",
+    "published": "commands-redacted/020-pre-stop-observation-export-.v15-a.lock.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "046-details-com.lifeos.review.v15.a.b1b2.runner.command.json",
+    "original_bytes": 363,
+    "original_sha256": "313984275c1f3049b600f79ea4e8e225b8a43b5d959a4a9a261100eb730284bd",
+    "published": "commands-redacted/046-details-com.lifeos.review.v15.a.b1b2.runner.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "050-after-update-before-start-hashes-before.command.json",
+    "original_bytes": 489,
+    "original_sha256": "5cba9f6cb61b9202f052fe89e3d7c2269cacdf468a48b22423571c5d0c8b920d",
+    "published": "commands-redacted/050-after-update-before-start-hashes-before.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "049-after-update-before-start-names.command.json",
+    "original_bytes": 396,
+    "original_sha256": "332858cb14d10f78b13f87cba3f694111730773295a03ef33335e7aafd10b5b9",
+    "published": "commands-redacted/049-after-update-before-start-names.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "058-remaining-native-evidence-tar.command.json",
+    "original_bytes": 471,
+    "original_sha256": "2a9781e5f475f3b519d7da6935d3fe0348abc0fa9f9969c492b0bdefb3caf44f",
+    "published": "commands-redacted/058-remaining-native-evidence-tar.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "059-workers-after-native.command.json",
+    "original_bytes": 974,
+    "original_sha256": "2d229b01b410ad2b1d499457e50b58a8be30f7110c8b0b1130ce21de896ee4c8",
+    "published": "commands-redacted/059-workers-after-native.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "071-ui-main-logcat.command.json",
+    "original_bytes": 463,
+    "original_sha256": "012b6ae04afcbe57b2ae1ad269c0420fb20fc5eb269ec4abd3dda2c9dd591556",
+    "published": "commands-redacted/071-ui-main-logcat.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "061-between-native-ui-hashes-before.command.json",
+    "original_bytes": 489,
+    "original_sha256": "619fd603226ee581f00525aebb0dcdc3427ce0f686229f30fef6a54ab3ad8568",
+    "published": "commands-redacted/061-between-native-ui-hashes-before.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "027-quiescent-before-update-names.command.json",
+    "original_bytes": 396,
+    "original_sha256": "3eedd5884d45e1c68e4abdaf629863cc51d81518724b5963a75f2e1f2104fbba",
+    "published": "commands-redacted/027-quiescent-before-update-names.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "033-quiescent-before-update-hashes-after.command.json",
+    "original_bytes": 489,
+    "original_sha256": "0a55c894bf8b3a8e2506b19fbee0abe92293c2dc433ce15b792ada09ae5462aa",
+    "published": "commands-redacted/033-quiescent-before-update-hashes-after.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "015-main-root.command.json",
+    "original_bytes": 346,
+    "original_sha256": "4d5fbb181a680a5c2b21b3ad443f76f0e25c427df23dc78bf28e84733cefef9e",
+    "published": "commands-redacted/015-main-root.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "024-pre-stop-observation-identities-after.command.json",
+    "original_bytes": 606,
+    "original_sha256": "36bcd21e8032352190c9f436c24b543a5e62f152f485f24fbf89a374a9874814",
+    "published": "commands-redacted/024-pre-stop-observation-identities-after.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "018-pre-stop-observation-hashes-before.command.json",
+    "original_bytes": 489,
+    "original_sha256": "baef9c276926a46dc62f5630304f68613719fc795784be9bd64956ac0065a44b",
+    "published": "commands-redacted/018-pre-stop-observation-hashes-before.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "017-pre-stop-observation-names.command.json",
+    "original_bytes": 396,
+    "original_sha256": "cc26fb42ae0f87b9b3428d317d9c49f8389b2d4c0802007cc7cca5d5a01cef36",
+    "published": "commands-redacted/017-pre-stop-observation-names.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "032-quiescent-before-update-export-v15-a-synthetic.db.command.json",
+    "original_bytes": 395,
+    "original_sha256": "7a5a98897b4607a2853314a74f294e6e4ac8f9f0772993a4f6853a9aab69a9ef",
+    "published": "commands-redacted/032-quiescent-before-update-export-v15-a-synthetic.db.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "008-before-com.lifeos.review.v15.a-hash.command.json",
+    "original_bytes": 395,
+    "original_sha256": "23113dc188465ce2c1116c82027ac5687f5d2be936b2ae2846cbaac0c919c657",
+    "published": "commands-redacted/008-before-com.lifeos.review.v15.a-hash.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "029-quiescent-before-update-identities-before.command.json",
+    "original_bytes": 606,
+    "original_sha256": "eb499295dd405616dcadc81440d0375d3d2d16b1546dc316bec637d91dfc7723",
+    "published": "commands-redacted/029-quiescent-before-update-identities-before.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "022-pre-stop-observation-export-v15-a-synthetic.db.command.json",
+    "original_bytes": 395,
+    "original_sha256": "79568b2a9af7a9167b9a398f66778ee04aa84e7f235a7d5d98f9d4de67354f60",
+    "published": "commands-redacted/022-pre-stop-observation-export-v15-a-synthetic.db.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "039-update-com.lifeos.review.v15.a.b1b2.command.json",
+    "original_bytes": 450,
+    "original_sha256": "d9e7ec9563c88767f24a265d04b1807a2d4862d4ae41394f7e1d38d76e4f7a86",
+    "published": "commands-redacted/039-update-com.lifeos.review.v15.a.b1b2.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "048-proof-uid-after-update.command.json",
+    "original_bytes": 374,
+    "original_sha256": "009dc4341519d765de74c67c83640541baefed1bfd62b7ba446c936c371817e3",
+    "published": "commands-redacted/048-proof-uid-after-update.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "019-pre-stop-observation-identities-before.command.json",
+    "original_bytes": 606,
+    "original_sha256": "12b0c1c10b91681657c344cc7a2669c2bc86d50273d988ad68c86438c237c2b7",
+    "published": "commands-redacted/019-pre-stop-observation-identities-before.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "036-after-update-com.lifeos.review.v15.a-path.command.json",
+    "original_bytes": 394,
+    "original_sha256": "62c5a9686c721e5fb57a81117a4bf8565e2b18a29449b4e415297f1a4b5fe67d",
+    "published": "commands-redacted/036-after-update-com.lifeos.review.v15.a-path.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "073-ui-main-logcat.command.json",
+    "original_bytes": 463,
+    "original_sha256": "8b10747c80bfa9a8f3377e068f307fe813db9491535ce714d31d1d5011341827",
+    "published": "commands-redacted/073-ui-main-logcat.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "013-main-uid.command.json",
+    "original_bytes": 369,
+    "original_sha256": "60432cf7bb63e2b9fb87c0a7e3d335e8701f458598bb476a51b78b0e4dd76e7f",
+    "published": "commands-redacted/013-main-uid.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "068-candidate-ui-instrumentation-once.command.json",
+    "original_bytes": 617,
+    "original_sha256": "ee29c2a28db0537a298c09555b55d7fe7d4900a68e590de9560bf1a47af7d9cb",
+    "published": "commands-redacted/068-candidate-ui-instrumentation-once.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "010-before-com.lifeos.review.v15.a.b1b2-hash.command.json",
+    "original_bytes": 400,
+    "original_sha256": "bedb8a4dc9e8f42ad61102d7425e750d35f37b3cab0846f244127fbf64d0f6cd",
+    "published": "commands-redacted/010-before-com.lifeos.review.v15.a.b1b2-hash.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "006-users.command.json",
+    "original_bytes": 325,
+    "original_sha256": "f05d7924ff615a1b6da3837241eab6a5eec5032403f0d440d218ae4961803819",
+    "published": "commands-redacted/006-users.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "009-before-com.lifeos.review.v15.a.b1b2-path.command.json",
+    "original_bytes": 399,
+    "original_sha256": "72da2a46dc3f6bea65274cdd43a298eaa603e2761932b851bd484bc6423be070",
+    "published": "commands-redacted/009-before-com.lifeos.review.v15.a.b1b2-path.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "056-after-update-before-start-identities-after.command.json",
+    "original_bytes": 606,
+    "original_sha256": "6a8f77396fd73dc534171071cf11df68143f548f0837d6f4174cd43da6a3c526",
+    "published": "commands-redacted/056-after-update-before-start-identities-after.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "069-candidate-ui-evidence-tar.command.json",
+    "original_bytes": 467,
+    "original_sha256": "e08d4b270933ed922afc6748eacd14d620f80781f1224caf27aa376d37710138",
+    "published": "commands-redacted/069-candidate-ui-evidence-tar.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "004-abi.command.json",
+    "original_bytes": 317,
+    "original_sha256": "de5e475e5ae5ef1f1119d16d411bad39538654647b5e9578e124062aeb1e2436",
+    "published": "commands-redacted/004-abi.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "016-main-base-names.command.json",
+    "original_bytes": 392,
+    "original_sha256": "6be480852e45dc2ce47a21314363c29935e319ae29dac81820e942a47ac20289",
+    "published": "commands-redacted/016-main-base-names.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "026-pre-stop-main-pid.command.json",
+    "original_bytes": 320,
+    "original_sha256": "1f15d6968091048797203fd0eb7bd7b9c2301fcec30580324a71d9a967227080",
+    "published": "commands-redacted/026-pre-stop-main-pid.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "062-between-native-ui-identities-before.command.json",
+    "original_bytes": 606,
+    "original_sha256": "4eeb65d9553c2dd51c79da5a9707fe677e5fcf425caa7aac0cdc35cfc326f942",
+    "published": "commands-redacted/062-between-native-ui-identities-before.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "040-after-update-com.lifeos.review.v15.a.b1b2-path.command.json",
+    "original_bytes": 399,
+    "original_sha256": "606c50006adeab29504b66bdf977d2af6b682b8ae893a342e1e51e1057c946da",
+    "published": "commands-redacted/040-after-update-com.lifeos.review.v15.a.b1b2-path.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "001-devices.command.json",
+    "original_bytes": 213,
+    "original_sha256": "24cd70208dc4f43777c5eb3fae206374f11cc0299b7918d5f257380907e63ab4",
+    "published": "commands-redacted/001-devices.command.json",
+    "serial_redacted": false
+  },
+  {
+    "original": "041-after-update-com.lifeos.review.v15.a.b1b2-hash.command.json",
+    "original_bytes": 400,
+    "original_sha256": "9c94d17f6f018f036ec9a2a99f1aa19db013dcb0a495f2a823138501d3cfb006",
+    "published": "commands-redacted/041-after-update-com.lifeos.review.v15.a.b1b2-hash.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "063-between-native-ui-export-.v15-a.lock.command.json",
+    "original_bytes": 388,
+    "original_sha256": "48c5306d2e0eb8fcf359d8fa25d537db1630eb93ebbc26022729200771c1e7f3",
+    "published": "commands-redacted/063-between-native-ui-export-.v15-a.lock.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "044-after-update-com.lifeos.review.v15.a.b1b2.runner-path.command.json",
+    "original_bytes": 406,
+    "original_sha256": "78ae17bac20cc728d96bc1e4852afd29649b0da8ce4e78024fc19150edc4bda2",
+    "published": "commands-redacted/044-after-update-com.lifeos.review.v15.a.b1b2.runner-path.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "070-ui-main-exit-info.command.json",
+    "original_bytes": 383,
+    "original_sha256": "aca06d0f6aed67bbd7ca76e0833378e448604f4301b19021f5b596e854997fd3",
+    "published": "commands-redacted/070-ui-main-exit-info.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "037-after-update-com.lifeos.review.v15.a-hash.command.json",
+    "original_bytes": 395,
+    "original_sha256": "9e6678c239c4596a1c519d804884e1ba53cb3664574f4c8c8ff10be1f3fe5e6e",
+    "published": "commands-redacted/037-after-update-com.lifeos.review.v15.a-hash.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "035-update-com.lifeos.review.v15.a.command.json",
+    "original_bytes": 429,
+    "original_sha256": "a5b2d31c5be0466001f05f3c4578ca3279f9b733512d7a3104a3301530354c01",
+    "published": "commands-redacted/035-update-com.lifeos.review.v15.a.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "065-between-native-ui-export-v15-a-synthetic.db.command.json",
+    "original_bytes": 395,
+    "original_sha256": "cc367f3db2c1063ef5fd16f1ad121b1820617f6857eb487c2ef23846611b7219",
+    "published": "commands-redacted/065-between-native-ui-export-v15-a-synthetic.db.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "005-user.command.json",
+    "original_bytes": 310,
+    "original_sha256": "dd7a424916ea8a7e9b01059ec03b1d80a6f8723b44a570844d5cb331163b29c9",
+    "published": "commands-redacted/005-user.command.json",
+    "serial_redacted": true
+  },
+  {
+    "original": "060-between-native-ui-names.command.json",
+    "original_bytes": 396,
+    "original_sha256": "ef8c45184d5687fb8af1de7b01d0d92fd053e34096cd029a6fab2c4a562e2c0e",
+    "published": "commands-redacted/060-between-native-ui-names.command.json",
+    "serial_redacted": true
+  }
+]

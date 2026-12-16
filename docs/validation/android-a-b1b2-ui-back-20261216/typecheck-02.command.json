@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-android-b1b2-back-20261216/apk-source/node_modules/typescript/bin/tsc"
+  ],
+  "cwd": "/workspace/a-android-b1b2-back-20261216/apk-source",
+  "dependency_cache": "/workspace/a-android-b1b2-back-20261216/apk-source/node_modules",
+  "reason": "Complete unchanged repository JSON fixtures required by full TypeScript check; no config/lockfile changes or skipped checks"
+}

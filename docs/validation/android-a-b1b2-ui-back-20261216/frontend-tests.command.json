@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-android-b1b2-back-20261216/apk-source/node_modules/vitest/vitest.mjs",
+    "run",
+    "src/android-v15-a/flow.test.ts",
+    "src/android-v15-a/draft.test.ts",
+    "src/android-v15-a/view.test.ts"
+  ],
+  "cwd": "/workspace/a-android-b1b2-back-20261216/apk-source",
+  "reason": "Include unchanged repository index.html as required Vite entry; no verifier/config changes"
+}

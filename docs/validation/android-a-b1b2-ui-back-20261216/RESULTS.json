@@ -1,0 +1,52 @@
+{
+  "input_zip_sha256": "60fd98fec2bf7b16661b6a3f7a60dd2de557e24621703efd8c40f69729e62a2d",
+  "input_manifest_entries_verified": 295,
+  "native_new_batch": {
+    "case_groups": 4,
+    "passed_or_refusal": 4,
+    "instrumentation_code": -1,
+    "original_11_groups": "retained separately; not rerun"
+  },
+  "ui_0310": {
+    "status": "process crashed",
+    "instrumentation_code": 0,
+    "completed_PASS_markers_captured": 0,
+    "after_ui_snapshot": "missing",
+    "ledger": "missing; no replay inferred"
+  },
+  "packaging": {
+    "red_exit": 1,
+    "green_exit": 0,
+    "green_hits": 3
+  },
+  "browser": {
+    "setup_failure_retained": true,
+    "meaningful_old_assets_red_exit": 1,
+    "new_assets_green_exit": 0,
+    "green_case_groups": 4,
+    "sandbox": true,
+    "native_backend": "inert read-only; no Android/engine PASS claim"
+  },
+  "frontend": {
+    "hits": 26,
+    "exit": 0
+  },
+  "ui_controller": {
+    "cases": 20,
+    "passed": 20,
+    "suite_exit": 0,
+    "actual_device_commands": 0,
+    "next_native_cases_run": 0,
+    "required_ui_case_groups": 9
+  },
+  "selected_packages": {
+    "normal": "0.3.11 vc12",
+    "runner": "r10",
+    "proof": "r8 unchanged"
+  },
+  "new_packages_device_execution": "not_run",
+  "windows_canonical": "not_run",
+  "pixel7": "not_run",
+  "old_unknown_journal_recovery": "unchanged not_run",
+  "workflow_mutations": 0
+}

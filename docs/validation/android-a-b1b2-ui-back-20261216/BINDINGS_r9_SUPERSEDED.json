@@ -1,0 +1,23 @@
+[
+  {
+    "role": "main",
+    "package": "com.lifeos.review.v15.a",
+    "version": "0.3.11",
+    "version_code": 12,
+    "path": "/workspace/a-android-b1b2-back-20261216/artifacts/LifeOS-Android-A-0.3.11-vc12-arm64-108140f8a958.apk",
+    "bytes": 34732702,
+    "sha256": "108140f8a9588a9c43291776943b02201b508ce56b746e6204cf104e02fd97ba",
+    "signer_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+    "device": "not_run"
+  },
+  {
+    "role": "runner",
+    "package": "com.lifeos.review.v15.a.b1b2.runner",
+    "version_code": 9,
+    "path": "/workspace/a-android-b1b2-back-20261216/artifacts/LifeOS-A-B1B2-Instrumentation-r9-45d2b3a96cd4.apk",
+    "bytes": 29075,
+    "sha256": "45d2b3a96cd43d6382339d106939c98bd533b212179b671586440d68e6bf8047",
+    "signer_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+    "device": "not_run"
+  }
+]

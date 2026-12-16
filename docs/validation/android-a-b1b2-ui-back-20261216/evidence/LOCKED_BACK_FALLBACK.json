@@ -1,0 +1,14 @@
+{
+  "dependency": "tauri 2.11.5",
+  "crate_sha256_matches_Cargo_lock": true,
+  "crate_sha256": "667b20e2726d572dea2de7370da16e188eb06008faf9a92fab7cdc46791190b5",
+  "registry_source_matches_verified_archive": true,
+  "file": "/workspace/a-f1-native-baseline-20261129/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.11.5/mobile/android/src/main/java/app/tauri/AppPlugin.kt",
+  "sha256": "931d4a7636b75c81e7daed48e1822fa8bf02d2993d620592ed7febca94702555",
+  "facts": [
+    "Separate AppPlugin OnBackPressedCallback",
+    "Without listener, native canGoBack true invokes goBack",
+    "Else activity.onBackPressed() fallback"
+  ],
+  "limit": "Failed 0.3.10 native canGoBack and complete mutex stack were not captured; no vendor dependency edits"
+}

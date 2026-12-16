@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-f1-native-baseline-20261129/tools/pnpm-11.10.0/node_modules/pnpm/bin/pnpm.cjs",
+    "run",
+    "build:android:a:web"
+  ],
+  "cwd": "/workspace/a-android-b1b2-back-20261216/apk-source",
+  "scope": "new Android A web assets; frozen project lockfiles"
+}

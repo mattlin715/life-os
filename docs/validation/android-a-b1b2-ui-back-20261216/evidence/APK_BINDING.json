@@ -1,0 +1,51 @@
+[
+  {
+    "role": "main",
+    "package": "com.lifeos.review.v15.a",
+    "version": "0.3.11",
+    "version_code": 12,
+    "path": "LifeOS-Android-A-0.3.11-vc12-arm64-108140f8a958.apk",
+    "bytes": 34732702,
+    "sha256": "108140f8a9588a9c43291776943b02201b508ce56b746e6204cf104e02fd97ba",
+    "signer_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+    "device": "not_run",
+    "drive_id": "1ntPbAyJ-p0PfgQbag2AtBTmDEObTtGNh",
+    "drive_url": "https://drive.google.com/file/d/1ntPbAyJ-p0PfgQbag2AtBTmDEObTtGNh/view?usp=drivesdk",
+    "server_sha256_matches": true,
+    "drive_parent_ids": [
+      "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+    ],
+    "checksum": {
+      "id": "1Ch64cicVMPQHLdWkyic8NC5zALjnkCO1",
+      "url": "https://drive.google.com/file/d/1Ch64cicVMPQHLdWkyic8NC5zALjnkCO1/view?usp=drivesdk",
+      "bytes": 118,
+      "sha256_of_text": "b976c0534afd2442ae52d1c6bba11383d80733e01154d9eb6ee6bde7f056cabf"
+    },
+    "download_back": "not_run this build; previous transfer-reference URLError retained; receiver computes SHA before installation",
+    "sharing_changes": 0
+  },
+  {
+    "role": "runner",
+    "package": "com.lifeos.review.v15.a.b1b2.runner",
+    "version_code": 10,
+    "path": "LifeOS-A-B1B2-Instrumentation-r10-48ef68181486.apk",
+    "bytes": 29075,
+    "sha256": "48ef681814863b7aec0567ebedb5738d3344cf71272d73224abfaecf378d089e",
+    "signer_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+    "device": "not_run",
+    "drive_id": "1SR17KThEk1z-xeGcbrn4JMlvBQND2Skj",
+    "drive_url": "https://drive.google.com/file/d/1SR17KThEk1z-xeGcbrn4JMlvBQND2Skj/view?usp=drivesdk",
+    "server_sha256_matches": true,
+    "drive_parent_ids": [
+      "1L8z0uDpBuVz1ouvDMf1jj3z2t8IcYlx5"
+    ],
+    "checksum": {
+      "id": "1dYxvc0vm3ImojJByvwbfYZm0uJktVbQR",
+      "url": "https://drive.google.com/file/d/1dYxvc0vm3ImojJByvwbfYZm0uJktVbQR/view?usp=drivesdk",
+      "bytes": 117,
+      "sha256_of_text": "d5aeb5a616ba0918a378af65478935e41be4cb17c78ef02aec670a50cfc83752"
+    },
+    "download_back": "not_run this build; previous transfer-reference URLError retained; receiver computes SHA before installation",
+    "sharing_changes": 0
+  }
+]

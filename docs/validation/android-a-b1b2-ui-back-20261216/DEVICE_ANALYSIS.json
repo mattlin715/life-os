@@ -1,0 +1,14 @@
+{
+  "original_zip_sha256": "60fd98fec2bf7b16661b6a3f7a60dd2de557e24621703efd8c40f69729e62a2d",
+  "manifest_verified": 295,
+  "actual_adb_commands": 73,
+  "non_target_commands": 0,
+  "native_result_count": 4,
+  "native_pass_or_refusal": 4,
+  "snapshot_files_verified": 8,
+  "protected_controller_db_exports_matching_baseline": 4,
+  "ui": "crashed after hardware Back; Activity finishing true; no save step reached in checkpoint trace",
+  "after_ui_db_snapshot": "missing, not recreated",
+  "ui_ledger": "missing, no mutation replay inferred",
+  "new_native_archive_gzip_sha256": "699e5aca8949017be08dcde5ace7a83a69e1e9c4f50b5203d97557d531c86cd7"
+}

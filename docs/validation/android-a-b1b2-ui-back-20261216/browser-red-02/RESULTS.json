@@ -1,0 +1,6 @@
+{
+  "status": "FAIL",
+  "cases": [],
+  "scope": "Linux Chromium sandbox enabled; actual React controls, inert read-only IPC; not Android/engine verification",
+  "activity_sha256": "0f19ae564f719eb432aa31eeb8c3a8d03cb9f2b17270d9469eda5d2bfc42613f"
+}

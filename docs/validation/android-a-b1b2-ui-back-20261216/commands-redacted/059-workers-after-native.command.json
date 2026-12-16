@@ -1,0 +1,22 @@
+{
+    "executable":  "D:\\Lin\\Project\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "ZENFONE10_REDACTED",
+                 "shell",
+                 "pidof",
+                 "com.lifeos.review.v15.a.b1b2:worker1",
+                 "com.lifeos.review.v15.a.b1b2:worker2",
+                 "com.lifeos.review.v15.a.b1b2:worker3",
+                 "com.lifeos.review.v15.a.b1b2:worker4",
+                 "com.lifeos.review.v15.a.b1b2:worker5",
+                 "com.lifeos.review.v15.a.b1b2:worker6",
+                 "com.lifeos.review.v15.a.b1b2:worker7",
+                 "com.lifeos.review.v15.a.b1b2:worker8",
+                 "com.lifeos.review.v15.a.b1b2:worker9",
+                 "com.lifeos.review.v15.a.b1b2:worker10",
+                 "com.lifeos.review.v15.a.b1b2:worker11",
+                 "com.lifeos.review.v15.a.b1b2:worker12"
+             ],
+    "requested_utc":  "2026-12-16T17:09:21.6192358+00:00"
+}
