@@ -1,0 +1,18 @@
+{
+  "zip_bytes": 2986,
+  "zip_sha256": "035047c036e1e6bab5b811c607e61e4c9e9ceba8a9f9ec0e25deab5fef71d380",
+  "manifest_verified": 6,
+  "original_stdout_bytes": 172,
+  "original_stdout_sha256": "6b3468dcf4da3d07a8a00499ddd6a514f67cb23bb27baf2387be1428fa4c1ffe",
+  "published_stdout_sha256": "8883a465ee3ed4493dcdbcd2b2e2f7680a451946261e064964e0451ae01d4540",
+  "redaction": "Only hardware serial token replaced; CRLF and all other bytes preserved; original ZIP/stdout retained privately",
+  "authorized_target_hash_matches_previous": true,
+  "authorized_target_state": "unauthorized",
+  "other_ready_entry": "emulator-5554",
+  "targeted_adb_commands": 0,
+  "app_updates": 0,
+  "app_stops_starts": 0,
+  "instrumentation_attempts": 0,
+  "adb_automatic_daemon_start_observed": true,
+  "explicit_adb_server_reset": false
+}

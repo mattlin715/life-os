@@ -1,0 +1,11 @@
+{
+    "instruction":  "Preserve all app/files/processes; do not rerun/clear/uninstall/replay; return ZIP",
+    "run":  "b1b2-tail-20261216T165432-a9c30b0c",
+    "error":  "Wrong authorized serial",
+    "phase":  "preflight",
+    "ui_passed":  false,
+    "main_updated":  false,
+    "platform_passed":  false,
+    "ui_attempted":  false,
+    "platform_attempted":  false
+}

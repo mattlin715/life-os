@@ -13,6 +13,16 @@ quiescent baseline and installs same-signer higher-version 0.3.10 / r8 / r8
 updates with `-r`, never clear/uninstall/downgrade. The accepted original 0.3.9
 APK stays preserved; the new candidate is not claimed to be that old APK.
 
+Device selection first requires exactly one listing entry whose serial hash
+matches the already authorized Zenfone 10, then requires that entry's state to
+be exactly `device`. An unauthorized/offline target never falls back to another
+ready device. Missing or duplicate matching entries are refused before any
+targeted command. Unrelated ADB entries may coexist; every subsequent command
+is explicitly scoped with `-s` to the matched target. No other device is probed,
+disconnected or stopped, and the script never resets the ADB server. Unlock the
+Zenfone 10 and accept its existing Windows USB-debugging prompt before retrying
+the revised controller; preserve the prior STOP evidence.
+
 The A-only generated Activity now enables Wry's existing history-aware Back
 callback, connecting Android Back to the UI's existing pushState/popstate.
 At history root the existing Wry/Android fallback remains. Original short

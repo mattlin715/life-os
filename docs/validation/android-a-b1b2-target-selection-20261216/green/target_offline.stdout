@@ -1,0 +1,5 @@
+[devices] exit=0
+Authorized Zenfone 10 is not ready: offline. Preserve evidence; confirm USB debugging on that phone only. No device command sent.
+Evidence ZIP: /workspace/a-android-b1b2-target-selection-20261216/green/target_offline/life-os-b1b2-tail-20261216T170314-97d0f3a7.zip
+SHA-256: 1f9754a9352b5a2376aebf3c0f445cd4f60f776063947286d99b5c338aa02d32
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

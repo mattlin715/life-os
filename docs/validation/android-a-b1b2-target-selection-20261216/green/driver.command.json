@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/test_resume.py",
+    "/workspace/a-android-b1b2-20261216/tools/powershell-7.4.13/pwsh",
+    "/workspace/a-android-b1b2-postmortem-20261216/artifacts",
+    "/workspace/a-android-b1b2-target-selection-20261216/green"
+  ],
+  "scope": "20 inert controller paths, no ADB/device",
+  "controller_sha256": "3852ac34f6f67d38af5d5541f41cecb58185449bd1739ae5c8ea9b695c123f14"
+}

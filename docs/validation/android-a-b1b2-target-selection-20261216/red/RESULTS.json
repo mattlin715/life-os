@@ -1,0 +1,27 @@
+{
+  "scope": "Linux pinned PowerShell inert controller paths; not Windows canonical/Android PASS",
+  "cases": [
+    {
+      "case": "actual_unauthorized_plus_other",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Wrong authorized serial",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "mixed_ready",
+      "actual_exit": 1,
+      "passed": false,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Need exactly one authorized device; no adb server reset",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    }
+  ]
+}

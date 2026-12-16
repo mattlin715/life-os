@@ -1,0 +1,13 @@
+{
+    "run":  "b1b2-tail-20261216T165432-a9c30b0c",
+    "old_main_apk":  "14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca",
+    "new_artifacts":  {
+                          "LifeOS-A-PlatformProof-r8-arm64-19b9e93f9be2.apk":  "19b9e93f9be29a68c25c396d6beddc4b0a6143f31ad0e9a4932b5ecca25434de",
+                          "LifeOS-Android-A-0.3.10-vc11-arm64-5918e1a4489c.apk":  "5918e1a4489c619bb78e93813e7662d94cde49d5a5d843e367dcc31225f5e57c",
+                          "LifeOS-A-B1B2-Instrumentation-r8-9ce37cb647b5.apk":  "9ce37cb647b5cd1b7bd4b97748876cf572be519aebd6f98edfc36cfe24c4db36"
+                      },
+    "windows_canonical":  "not_run",
+    "scope":  "only R07_RACE plus 3 unrun native cases; new-candidate UI; prior 11 results retained separately",
+    "no_unfinished_draft":  true,
+    "source_parent":  "61ced961e8a377cd5d8735ba75e1a4c320221af9"
+}

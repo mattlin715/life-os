@@ -1,0 +1,32 @@
+[
+    {
+        "path":  "001-devices.command.json",
+        "bytes":  213,
+        "sha256":  "b768b9dd5e46211da7508832ead993b54ca8446c638eaaca46667c79d23ec440"
+    },
+    {
+        "path":  "001-devices.result.json",
+        "bytes":  134,
+        "sha256":  "4319f7db60a9bed464b31ba87c9a3ae421756eb127887590b6a6b1431ea590f8"
+    },
+    {
+        "path":  "001-devices.stderr",
+        "bytes":  79,
+        "sha256":  "1ac362b61180a2afbeeabec06aed462ae82740149358c7a2ec926be3e1b1ecff"
+    },
+    {
+        "path":  "001-devices.stdout",
+        "bytes":  172,
+        "sha256":  "6b3468dcf4da3d07a8a00499ddd6a514f67cb23bb27baf2387be1428fa4c1ffe"
+    },
+    {
+        "path":  "RUN_CONTEXT.json",
+        "bytes":  896,
+        "sha256":  "db8d98f977f1be814d5aa882ab0b83427e64fc479bd0d0805b843140c2e4ddf2"
+    },
+    {
+        "path":  "STOP.json",
+        "bytes":  381,
+        "sha256":  "2e6e90e380d2de7b3d66d0f30afb30556cb0b6532c4a84982062f6f17f447dc1"
+    }
+]

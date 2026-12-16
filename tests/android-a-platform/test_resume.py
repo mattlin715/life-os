@@ -1,10 +1,10 @@
 """Continuation controller tests against an inert executable, never ADB/device.
-Usage: python test_resume.py PINNED_PWSH ACTUAL_APK_DIR NEW_OUTPUT_DIR
+Usage: python test_resume.py PINNED_PWSH ACTUAL_APK_DIR NEW_OUTPUT_DIR [CASE,...]
 Private fixture directory/serial are supplied only through environment variables.
 """
 from pathlib import Path
 import subprocess, json, os, sys
-pwsh,apks,out=map(Path,sys.argv[1:]);out.mkdir(exist_ok=False)
+pwsh,apks,out=map(Path,sys.argv[1:4]);out.mkdir(exist_ok=False)
 root=Path(__file__).resolve().parent
 mock=out/'inert-resume-adb'
 mock.write_text(r'''#!/usr/bin/env python3
@@ -15,7 +15,16 @@ with calls.open('a') as f:f.write(json.dumps(args)+'\n')
 a=args[2:] if args[:1]==['-s'] else args
 main='com.lifeos.review.v15.a';proof=main+'.b1b2';runner=proof+'.runner'
 old={main:'14fb9fbe8c81b9bf0a47da4ec8482138ed578b53fc8eed61443251f2e02076ca',proof:'0202482b020745aa045e872fa0647bf2ce48ed11d45f2cc74876fc06aea50875',runner:'3f09cf0ca447c9f36beaa06d20238f5c73a29f1e7756ea9e18e7cb2a6a790e9a'}
-if a==['devices','-l']:print('List of devices attached\n'+('wrong' if case=='wrong_serial' else os.environ['LIFEOS_CONTROLLER_TEST_SERIAL'])+' '+('unauthorized' if case=='unauthorized' else 'device model:ASUS_AI2302'))
+if a==['devices','-l']:
+ serial=os.environ['LIFEOS_CONTROLLER_TEST_SERIAL'];phone=serial+' device model:ASUS_AI2302';other='emulator-5554 device model:SCG02'
+ if case=='actual_unauthorized_plus_other':sys.stdout.buffer.write(pathlib.Path(os.environ['LIFEOS_DEVICES_CAPTURE']).read_bytes())
+ elif case=='mixed_ready':print('List of devices attached\n'+phone+'\n'+other)
+ elif case=='other_before_target':print('List of devices attached\n'+other+'\n'+phone)
+ elif case=='other_unauthorized':print('List of devices attached\n'+phone+'\nother-target unauthorized')
+ elif case=='duplicate_target':print('List of devices attached\n'+phone+'\n'+phone)
+ elif case=='target_offline':print('List of devices attached\n'+serial+' offline\n'+other)
+ elif case=='emulator_only':print('List of devices attached\n'+other)
+ else:print('List of devices attached\n'+('wrong' if case=='wrong_serial' else serial)+' '+('unauthorized' if case=='unauthorized' else 'device model:ASUS_AI2302'))
 elif a[:2]==['shell','getprop']:print({'ro.product.model':'ASUS_AI2302','ro.build.version.sdk':'35','ro.product.cpu.abi':'arm64-v8a'}[a[2]])
 elif a==['shell','am','get-current-user']:print('0')
 elif a==['shell','pm','list','users']:print('user0')
@@ -60,7 +69,10 @@ elif a[:1]==['exec-out'] and a[3:6]==['tar','-cf','-']:sys.stdout.buffer.write(b
 else:raise RuntimeError(('forbidden/unexpected',a))
 ''');mock.chmod(0o700)
 results=[]
-for case in ['quiescent','live','no_draft','unauthorized','wrong_serial','source_drift','sidecar','db_drift','inode_drift','birth_drift','install_failure','zero_hit','ui_failure']:
+available=['quiescent','live','no_draft','unauthorized','wrong_serial','source_drift','sidecar','db_drift','inode_drift','birth_drift','install_failure','zero_hit','ui_failure','actual_unauthorized_plus_other','mixed_ready','other_before_target','other_unauthorized','duplicate_target','target_offline','emulator_only']
+selected=sys.argv[4].split(',') if len(sys.argv)>4 else available
+assert selected and len(set(selected))==len(selected) and set(selected)<=set(available)
+for case in selected:
  d=out/case;d.mkdir();calls=d/'calls.jsonl';state=d/'state.json'
  args=[str(pwsh),'-NoProfile','-NonInteractive','-File',str(root/'windows/Resume-B1B2.ps1'),'-AdbPath',str(mock),'-ApkDirectory',str(apks),'-EvidenceParent',str(d)]
  if case!='no_draft':args+=['-NoUnfinishedDraft']
@@ -69,14 +81,17 @@ for case in ['quiescent','live','no_draft','unauthorized','wrong_serial','source
  (d/'stdout').write_bytes(r.stdout);(d/'stderr').write_bytes(r.stderr)
  commands=[json.loads(x) for x in calls.read_text().splitlines()] if calls.exists() else [];flat=[x[2:] if x[:1]==['-s'] else x for x in commands]
  installs=[x for x in flat if x[:1]==['install']];stops=[x for x in flat if 'force-stop' in x];instrument=[x for x in flat if 'instrument' in x];forbidden=[x for x in flat if any(v in x for v in ['clear','uninstall','kill-server','start-server','reboot','settings'])];summaries=list(d.glob('life-os-*/SUMMARY.json'));errors=list(d.glob('life-os-*/STOP.json'));error=json.loads(errors[0].read_text(encoding='utf-8-sig'))['error'] if errors else ''
- if case in ['quiescent','live','zero_hit']:
+ if case in ['quiescent','live','zero_hit','mixed_ready','other_before_target','other_unauthorized']:
   value=json.loads(summaries[0].read_text(encoding='utf-8-sig')) if summaries else {};ok=r.returncode==0 and len(installs)==3 and len(instrument)==2 and len(stops)==(1 if case=='live' else 0) and value.get('ui_instrumentation_passed') is True and value.get('platform_instrumentation_passed')==(case!='zero_hit')
  elif case=='ui_failure':ok=r.returncode==1 and len(installs)==3 and len(instrument)==2 and 'Candidate UI failed/unknown' in error and not summaries
  elif case=='install_failure':ok=r.returncode==1 and len(installs)==1 and not instrument and 'failed/unknown' in error
  else:
-  expected={'no_draft':'NoUnfinishedDraft','unauthorized':'exactly one authorized','wrong_serial':'Wrong authorized serial','source_drift':'Installed source differs','sidecar':'Unexpected A sidecar','db_drift':'Existing accepted data drifted','inode_drift':'Protected native identity changed','birth_drift':'Main process changed'}[case]
+  expected={'no_draft':'NoUnfinishedDraft','unauthorized':'Authorized Zenfone 10 is not ready: unauthorized','wrong_serial':'Expected exactly one entry for the authorized Zenfone 10','source_drift':'Installed source differs','sidecar':'Unexpected A sidecar','db_drift':'Existing accepted data drifted','inode_drift':'Protected native identity changed','birth_drift':'Main process changed','actual_unauthorized_plus_other':'Authorized Zenfone 10 is not ready: unauthorized','duplicate_target':'Expected exactly one entry for the authorized Zenfone 10','target_offline':'Authorized Zenfone 10 is not ready: offline','emulator_only':'Expected exactly one entry for the authorized Zenfone 10'}[case]
   ok=r.returncode==1 and not installs and not stops and not instrument and expected in (error+r.stdout.decode(errors='replace')+r.stderr.decode(errors='replace'))
- ok=ok and not forbidden
- results.append({'case':case,'actual_exit':r.returncode,'passed':ok,'mock_installs':len(installs),'mock_package_stops':len(stops),'mock_instrumentations':len(instrument),'error':error,'actual_device_commands':0});print(case,ok,r.returncode)
+ bad_targets=[x for x in commands if x!=['devices','-l'] and x[:2]!=['-s',os.environ['LIFEOS_CONTROLLER_TEST_SERIAL']]]
+ if case in ['actual_unauthorized_plus_other','duplicate_target','target_offline','emulator_only','unauthorized','wrong_serial']:
+  ok=ok and commands==[['devices','-l']]
+ ok=ok and not forbidden and not bad_targets
+ results.append({'case':case,'actual_exit':r.returncode,'passed':ok,'mock_installs':len(installs),'mock_package_stops':len(stops),'mock_instrumentations':len(instrument),'error':error,'other_target_command_count':len(bad_targets),'actual_device_commands':0});print(case,ok,r.returncode,flush=True)
 (out/'RESULTS.json').write_text(json.dumps({'scope':'Linux pinned PowerShell inert controller paths; not Windows canonical/Android PASS','cases':results},indent=2)+'\n')
 raise SystemExit(0 if all(x['passed'] for x in results) else 1)

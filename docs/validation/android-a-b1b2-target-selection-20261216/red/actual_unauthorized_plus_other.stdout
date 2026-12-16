@@ -1,0 +1,5 @@
+[devices] exit=0
+Wrong authorized serial
+Evidence ZIP: /workspace/a-android-b1b2-target-selection-20261216/red/actual_unauthorized_plus_other/life-os-b1b2-tail-20261216T170143-ce8a8f05.zip
+SHA-256: 589d230da0a0390325b7aee9572263049398858fd47bed28ba3223e7ae4ff05c
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

@@ -1,0 +1,14 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[before-com.lifeos.review.v15.a-path] exit=0
+[before-com.lifeos.review.v15.a-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2-hash] exit=0
+Installed source differs; no update/re-entry
+Evidence ZIP: /workspace/a-android-b1b2-target-selection-20261216/green/source_drift/life-os-b1b2-tail-20261216T170236-87206025.zip
+SHA-256: 4eddd057b1efdb19173256915429330bee92a582fc8e7da8bf9518b2a583298a
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

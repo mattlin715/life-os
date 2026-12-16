@@ -1,0 +1,225 @@
+{
+  "scope": "Linux pinned PowerShell inert controller paths; not Windows canonical/Android PASS",
+  "cases": [
+    {
+      "case": "quiescent",
+      "actual_exit": 0,
+      "passed": true,
+      "mock_installs": 3,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 2,
+      "error": "",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "live",
+      "actual_exit": 0,
+      "passed": true,
+      "mock_installs": 3,
+      "mock_package_stops": 1,
+      "mock_instrumentations": 2,
+      "error": "",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "no_draft",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "unauthorized",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Authorized Zenfone 10 is not ready: unauthorized. Preserve evidence; confirm USB debugging on that phone only. No device command sent.",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "wrong_serial",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Expected exactly one entry for the authorized Zenfone 10; no other device is eligible.",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "source_drift",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Installed source differs; no update/re-entry",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "sidecar",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Unexpected A sidecar or missing material. Preserve and stop.",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "db_drift",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Existing accepted data drifted. No instrumentation or data modification authorized against unknown contents.",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "inode_drift",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Protected native identity changed",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "birth_drift",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Main process changed; no stop",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "install_failure",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 1,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "update-com.lifeos.review.v15.a failed/unknown. Preserve evidence; do not rerun instrumentation.",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "zero_hit",
+      "actual_exit": 0,
+      "passed": true,
+      "mock_installs": 3,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 2,
+      "error": "",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "ui_failure",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 3,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 2,
+      "error": "Candidate UI failed/unknown; preserve checkpoint and new-ID ledger; no retry",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "actual_unauthorized_plus_other",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Authorized Zenfone 10 is not ready: unauthorized. Preserve evidence; confirm USB debugging on that phone only. No device command sent.",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "mixed_ready",
+      "actual_exit": 0,
+      "passed": true,
+      "mock_installs": 3,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 2,
+      "error": "",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "other_before_target",
+      "actual_exit": 0,
+      "passed": true,
+      "mock_installs": 3,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 2,
+      "error": "",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "other_unauthorized",
+      "actual_exit": 0,
+      "passed": true,
+      "mock_installs": 3,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 2,
+      "error": "",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "duplicate_target",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Expected exactly one entry for the authorized Zenfone 10; no other device is eligible.",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "target_offline",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Authorized Zenfone 10 is not ready: offline. Preserve evidence; confirm USB debugging on that phone only. No device command sent.",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    },
+    {
+      "case": "emulator_only",
+      "actual_exit": 1,
+      "passed": true,
+      "mock_installs": 0,
+      "mock_package_stops": 0,
+      "mock_instrumentations": 0,
+      "error": "Expected exactly one entry for the authorized Zenfone 10; no other device is eligible.",
+      "other_target_command_count": 0,
+      "actual_device_commands": 0
+    }
+  ]
+}

@@ -88,6 +88,26 @@ function Hash-Text([string]$Text) {
     $h=[Security.Cryptography.SHA256]::Create()
     try { return ([BitConverter]::ToString($h.ComputeHash($utf8.GetBytes($Text)))).Replace('-','').ToLowerInvariant() } finally {$h.Dispose()}
 }
+function Select-AuthorizedTarget([string]$Listing) {
+    # Select identity before readiness: another ready device must never become
+    # the fallback for an unauthorized/offline known phone.
+    $targetRows=@()
+    foreach($line in ($Listing -split '\r?\n')) {
+        if($line -match '^(\S+)\s+(\S+)(?:\s|$)') {
+            $rowSerial=$Matches[1];$rowState=$Matches[2]
+            if((Hash-Text $rowSerial) -ceq $expectedSerial) {
+                $targetRows+=([pscustomobject]@{serial=$rowSerial;state=$rowState})
+            }
+        }
+    }
+    if($targetRows.Count -ne 1) {
+        throw 'Expected exactly one entry for the authorized Zenfone 10; no other device is eligible.'
+    }
+    if($targetRows[0].state -cne 'device') {
+        throw ('Authorized Zenfone 10 is not ready: '+$targetRows[0].state+'. Preserve evidence; confirm USB debugging on that phone only. No device command sent.')
+    }
+    return $targetRows[0]
+}
 function Installed-Hash([string]$Tag,[string]$Package) {
     $p=(Step ($Tag+'-path') @('shell','pm','path','--user','0',$Package)).stdout.Trim()
     if($p -notmatch '^package:(/data/app/[A-Za-z0-9_./=+~\-]+/base\.apk)$') { throw "Unexpected/split APK path: $Package" }
@@ -174,9 +194,10 @@ function Capture-UiHistory {
 
 try {
     Save-Json 'RUN_CONTEXT.json' @{source_parent='61ced961e8a377cd5d8735ba75e1a4c320221af9';run=$run;old_main_apk=$expectedApk;new_artifacts=$artifacts;no_unfinished_draft=$true;scope='only R07_RACE plus 3 unrun native cases; new-candidate UI; prior 11 results retained separately';windows_canonical='not_run'}
-    $devices=(Step 'devices' @('devices','-l')).stdout;$ready=@($devices -split '\r?\n' | Where-Object {$_ -match '^\S+\s+device\s'})
-    if($ready.Count -ne 1){throw 'Need exactly one authorized device; no adb server reset'}
-    $control.serial=($ready[0] -split '\s+')[0];if((Hash-Text $control.serial) -ne $expectedSerial){throw 'Wrong authorized serial'}
+    $devices=(Step 'devices' @('devices','-l')).stdout
+    $target=Select-AuthorizedTarget $devices
+    $control.serial=$target.serial
+    Save-Json 'AUTHORIZED_TARGET_SELECTION.json' @{serial_sha256=$expectedSerial;state=$target.state;selection='exactly one matching authorized identity; all subsequent commands use -s; unrelated entries untouched'}
     foreach($row in @(@('model','ro.product.model','ASUS_AI2302'),@('api','ro.build.version.sdk','35'),@('abi','ro.product.cpu.abi','arm64-v8a'))){if((Step $row[0] @('shell','getprop',$row[1])).stdout.Trim() -ne $row[2]){throw 'Device differs'}}
     if((Step 'user' @('shell','am','get-current-user')).stdout.Trim() -ne '0'){throw 'Wrong user/profile'}
     $null=Step 'users' @('shell','pm','list','users')
