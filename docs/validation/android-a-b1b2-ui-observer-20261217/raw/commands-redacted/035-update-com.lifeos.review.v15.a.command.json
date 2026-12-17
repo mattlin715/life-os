@@ -1,0 +1,13 @@
+{
+    "executable":  "D:\\Lin\\Project\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "ZENFONE10_REDACTED",
+                 "install",
+                 "-r",
+                 "--user",
+                 "0",
+                 "D:\\Lin\\Project\\LifeOS-B1B2\\LifeOS-Android-A-0.3.11-vc12-arm64-108140f8a958.apk"
+             ],
+    "requested_utc":  "2026-12-17T14:18:56.0378848+00:00"
+}

@@ -1,0 +1,136 @@
+{
+  "analysis": "offline immutable snapshot copies, no device action",
+  "source_commit": "07deeaf370f52ebe331b0de929b212748b0dcdea",
+  "original_files_verified": 235,
+  "commands": 58,
+  "commands_to_other_targets": 0,
+  "process_pid": 10488,
+  "main_apk_sha256": "108140f8a9588a9c43291776943b02201b508ce56b746e6204cf104e02fd97ba",
+  "runner_apk_sha256": "48ef681814863b7aec0567ebedb5738d3344cf71272d73224abfaecf378d089e",
+  "profile_snapshots": {
+    "before-ui": {
+      ".v15-a.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dev": 65082,
+        "inode": 872191,
+        "uid": 10246,
+        "mode": 33152,
+        "nlink": 1
+      },
+      "v15-a-fresh.receipt.json": {
+        "bytes": 522,
+        "sha256": "1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1",
+        "dev": 65082,
+        "inode": 509347,
+        "uid": 10246,
+        "mode": 33152,
+        "nlink": 1
+      },
+      "v15-a-synthetic.db": {
+        "bytes": 430080,
+        "sha256": "c89f88a5cb5be2564ca86f7a847961fd90340da2d9d942967353da5de8d42f3f",
+        "dev": 65082,
+        "inode": 897004,
+        "uid": 10246,
+        "mode": 33152,
+        "nlink": 1
+      }
+    },
+    "after-root-back": {
+      ".v15-a.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dev": 65082,
+        "inode": 872191,
+        "uid": 10246,
+        "mode": 33152,
+        "nlink": 1
+      },
+      "v15-a-fresh.receipt.json": {
+        "bytes": 522,
+        "sha256": "1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1",
+        "dev": 65082,
+        "inode": 509347,
+        "uid": 10246,
+        "mode": 33152,
+        "nlink": 1
+      },
+      "v15-a-synthetic.db": {
+        "bytes": 430080,
+        "sha256": "c89f88a5cb5be2564ca86f7a847961fd90340da2d9d942967353da5de8d42f3f",
+        "dev": 65082,
+        "inode": 897004,
+        "uid": 10246,
+        "mode": 33152,
+        "nlink": 1
+      }
+    },
+    "failure-profile": {
+      ".v15-a.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dev": 65082,
+        "inode": 872191,
+        "uid": 10246,
+        "mode": 33152,
+        "nlink": 1
+      },
+      "v15-a-fresh.receipt.json": {
+        "bytes": 522,
+        "sha256": "1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1",
+        "dev": 65082,
+        "inode": 509347,
+        "uid": 10246,
+        "mode": 33152,
+        "nlink": 1
+      },
+      "v15-a-synthetic.db": {
+        "bytes": 430080,
+        "sha256": "7301b96960bd37d4300476090abc70d0d2a2329889b5ea4545c593bb9979ce0f",
+        "dev": 65082,
+        "inode": 897004,
+        "uid": 10246,
+        "mode": 33152,
+        "nlink": 1
+      }
+    }
+  },
+  "pre_existing_rows_changed_or_missing": 0,
+  "schema_unchanged": true,
+  "foreign_key_and_integrity_checks": "ok on all inspected exported DB copies",
+  "added_rows": {
+    "a_operation_receipts": 1,
+    "experience_entries": 1,
+    "provenance_records": 1,
+    "source_heads": 1,
+    "source_revision_content": 1,
+    "source_revision_provenance": 1,
+    "source_revisions": 1
+  },
+  "guard_ledger_original": {
+    "ids": [],
+    "ops": []
+  },
+  "reconciled_from_db_copies": {
+    "moment_id": "a-moment-77494df34542acfb1a44541beddcbb0b",
+    "body": "b1b2-b1b2-ui-20261217T141847-f31c42e9-source",
+    "source_revision": "v5sr_2797f1a6c8bf8dafbbb925466d3d39f01884a82322327089f7c08ccdf3009e50",
+    "op_id": "ua_bb30a9e737c03eea5ab041ed860be1aa",
+    "receipt_state": "committed",
+    "scope": "one added source and matching terminal operation. Preserve as captured and do not replay."
+  },
+  "instrumentation": {
+    "adb_exit": 0,
+    "instrumentation_code": 0,
+    "status": "FAIL",
+    "cases_passed": [
+      "B1-01"
+    ],
+    "cases_total_expected": 9
+  },
+  "A-E1": "partial: first moment committed and read back; understanding and revision not reached",
+  "native_groups_rerun": 0,
+  "new_crash_for_observed_pid_in_capture": false,
+  "exit_info_observed": "USER REQUESTED / FORCE STOP; exact initiator not established by the record"
+}

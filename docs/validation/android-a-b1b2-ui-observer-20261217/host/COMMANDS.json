@@ -1,0 +1,9 @@
+{
+  "platform": "Linux x86_64 Cloud",
+  "node": "v24.18.0",
+  "red": {"argv":["node","reproduce-observer.cjs","r10-observer.js"],"actual_exit":1,"hits":1},
+  "green": {"argv":["node","reproduce-observer.cjs","guarded-observer.js"],"actual_exit":0,"hits":2},
+  "setup": {"actual_exit":1,"reason":"Initial Java string extraction had an incorrect split and left the test input absent. This attempt had zero hits."},
+  "java": {"argv":["javac","--release","8","-classpath","/workspace/a-android-stage-20261202/tools/android-sdk/platforms/android-36/android.jar","-d","/workspace/a-android-b1b2-ui-result-20261217/javac","tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/runner/ProductionProbe.java"],"version":"21.0.13.1","actual_exit":0},
+  "snapshots": {"argv":["python3","analyze.py","/workspace/a-android-b1b2-ui-result-20261217"],"actual_exit":0}
+}

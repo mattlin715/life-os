@@ -1,0 +1,19 @@
+{
+    "executable":  "D:\\Lin\\Project\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "ZENFONE10_REDACTED",
+                 "shell",
+                 "am",
+                 "instrument",
+                 "--user",
+                 "0",
+                 "-w",
+                 "-r",
+                 "-e",
+                 "run",
+                 "b1b2-ui-20261217T141847-f31c42e9",
+                 "com.lifeos.review.v15.a.b1b2.runner/com.lifeos.review.v15.a.b1b2.runner.ProductionProbe"
+             ],
+    "requested_utc":  "2026-12-17T14:19:00.3090839+00:00"
+}

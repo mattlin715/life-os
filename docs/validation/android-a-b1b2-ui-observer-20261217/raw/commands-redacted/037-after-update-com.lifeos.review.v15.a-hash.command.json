@@ -1,0 +1,11 @@
+{
+    "executable":  "D:\\Lin\\Project\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "ZENFONE10_REDACTED",
+                 "shell",
+                 "sha256sum",
+                 "/data/app/~~zyUe4w169nPR9DgTB95QPQ==/com.lifeos.review.v15.a-FuVoNpER_XqZl4p72fyClw==/base.apk"
+             ],
+    "requested_utc":  "2026-12-17T14:18:58.6424406+00:00"
+}

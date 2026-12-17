@@ -1,0 +1,8 @@
+{
+  "tauri_version": "2.11.5",
+  "cargo_lock_package_checksum": "667b20e2726d572dea2de7370da16e188eb06008faf9a92fab7cdc46791190b5",
+  "script_sha256": "71056442a732cca1f03572ccae96d68e16104c3a591c64de9618cd304e063070",
+  "member": "tauri-2.11.5/scripts/core.js",
+  "locked_archive_checksum_matched": true,
+  "registry_member_bytes_matched": true
+}

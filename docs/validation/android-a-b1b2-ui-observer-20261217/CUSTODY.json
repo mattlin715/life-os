@@ -1,0 +1,69 @@
+{
+  "archive_file": "life-os-b1b2-ui-20261217T141847-f31c42e9.zip",
+  "bytes": 1029085,
+  "sha256": "7913434cd36a474638232e6bd623af8e3688d7ddce74c08f98ddde28415e2974",
+  "manifest_entries_verified": 235,
+  "private_raw_members": [
+    {
+      "name": "original/054-candidate-ui-evidence-tar.stdout",
+      "bytes": 2184704,
+      "sha256": "62b4c651d1d477f297ed91990ef6d3f6649b5fc4ac6c262e19df56762a8bece8"
+    },
+    {
+      "name": "ui/files/b1b2-ui/b1b2-ui-20261217T141847-f31c42e9/00-start.png",
+      "bytes": 21448,
+      "sha256": "e9b738e37ddbca6952b931c2108e92350fab79c7623f538796f7b73377b22f2f"
+    },
+    {
+      "name": "ui/files/b1b2-ui/b1b2-ui-20261217T141847-f31c42e9/after-root-back/.v15-a.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ui/files/b1b2-ui/b1b2-ui-20261217T141847-f31c42e9/after-root-back/v15-a-fresh.receipt.json",
+      "bytes": 522,
+      "sha256": "1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1"
+    },
+    {
+      "name": "ui/files/b1b2-ui/b1b2-ui-20261217T141847-f31c42e9/after-root-back/v15-a-synthetic.db",
+      "bytes": 430080,
+      "sha256": "c89f88a5cb5be2564ca86f7a847961fd90340da2d9d942967353da5de8d42f3f"
+    },
+    {
+      "name": "ui/files/b1b2-ui/b1b2-ui-20261217T141847-f31c42e9/before-ui/.v15-a.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ui/files/b1b2-ui/b1b2-ui-20261217T141847-f31c42e9/before-ui/v15-a-fresh.receipt.json",
+      "bytes": 522,
+      "sha256": "1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1"
+    },
+    {
+      "name": "ui/files/b1b2-ui/b1b2-ui-20261217T141847-f31c42e9/before-ui/v15-a-synthetic.db",
+      "bytes": 430080,
+      "sha256": "c89f88a5cb5be2564ca86f7a847961fd90340da2d9d942967353da5de8d42f3f"
+    },
+    {
+      "name": "ui/files/b1b2-ui/b1b2-ui-20261217T141847-f31c42e9/failure-profile/.v15-a.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ui/files/b1b2-ui/b1b2-ui-20261217T141847-f31c42e9/failure-profile/v15-a-fresh.receipt.json",
+      "bytes": 522,
+      "sha256": "1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1"
+    },
+    {
+      "name": "ui/files/b1b2-ui/b1b2-ui-20261217T141847-f31c42e9/failure-profile/v15-a-synthetic.db",
+      "bytes": 430080,
+      "sha256": "7301b96960bd37d4300476090abc70d0d2a2329889b5ea4545c593bb9979ce0f"
+    },
+    {
+      "name": "ui/files/b1b2-ui/b1b2-ui-20261217T141847-f31c42e9/failure.png",
+      "bytes": 837465,
+      "sha256": "3d1ebb3db2bf1e37936683118fa0f9504962f2e083a6bfd0e672827306f5b71f"
+    }
+  ],
+  "policy": "Received ZIP remains byte-identical in session custody. Device screenshots and database copies stay private. Selected diagnostics are published byte-identically. Command serial redactions are tracked separately."
+}

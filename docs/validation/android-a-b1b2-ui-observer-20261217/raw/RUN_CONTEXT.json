@@ -1,0 +1,14 @@
+{
+    "new_artifacts":  {
+                          "LifeOS-Android-A-0.3.11-vc12-arm64-108140f8a958.apk":  "108140f8a9588a9c43291776943b02201b508ce56b746e6204cf104e02fd97ba",
+                          "LifeOS-A-B1B2-Instrumentation-r10-48ef68181486.apk":  "48ef681814863b7aec0567ebedb5738d3344cf71272d73224abfaecf378d089e"
+                      },
+    "native_cases_run":  0,
+    "retained_native_evidence_sha256":  "60fd98fec2bf7b16661b6a3f7a60dd2de557e24621703efd8c40f69729e62a2d",
+    "run":  "b1b2-ui-20261217T141847-f31c42e9",
+    "windows_canonical":  "not_run",
+    "scope":  "UI-only continuation; all 15 native groups retained separately; no native execution",
+    "old_main_apk":  "5918e1a4489c619bb78e93813e7662d94cde49d5a5d843e367dcc31225f5e57c",
+    "no_unfinished_draft":  true,
+    "source_parent":  "b500881310855a4c9b0f21f3a90eee29a25b8b92"
+}

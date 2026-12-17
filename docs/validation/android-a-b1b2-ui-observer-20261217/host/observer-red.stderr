@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: Locked invoke must reject attachment before test calls
+
+true !== false
+
+    at check (/workspace/a-android-b1b2-ui-result-20261217/reproduce-observer.cjs:37:12)
+    at async /workspace/a-android-b1b2-ui-result-20261217/reproduce-observer.cjs:47:16 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

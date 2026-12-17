@@ -1,0 +1,12 @@
+{
+    "executable":  "D:\\Lin\\Project\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "ZENFONE10_REDACTED",
+                 "shell",
+                 "pm",
+                 "list",
+                 "users"
+             ],
+    "requested_utc":  "2026-12-17T14:18:53.4854756+00:00"
+}

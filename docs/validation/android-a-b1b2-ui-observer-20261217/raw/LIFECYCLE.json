@@ -1,0 +1,203 @@
+[
+  {
+    "tag": "onCreate",
+    "uptime_ms": 436158741,
+    "pid": 10488,
+    "value": "com.lifeos.review.v15.a.MainActivity@78a9344"
+  },
+  {
+    "tag": "onResume",
+    "uptime_ms": 436158834,
+    "pid": 10488,
+    "value": "com.lifeos.review.v15.a.MainActivity@78a9344"
+  },
+  {
+    "tag": "same-process-observer",
+    "uptime_ms": 436159602,
+    "pid": 10488,
+    "value": {
+      "pid": 10488,
+      "uid": 10246
+    }
+  },
+  {
+    "tag": "native_back_view",
+    "uptime_ms": 436159769,
+    "pid": 10488,
+    "value": {
+      "webview_present": true,
+      "canGoBack": false,
+      "history_size": 1,
+      "history_index": 0,
+      "js_history": {
+        "length": 1,
+        "state": {
+          "page": "home",
+          "__lifeosADepth": 0
+        }
+      }
+    }
+  },
+  {
+    "tag": "before_android_back",
+    "uptime_ms": 436159769,
+    "pid": 10488,
+    "value": {
+      "activity": "com.lifeos.review.v15.a.MainActivity@78a9344",
+      "finishing": false
+    }
+  },
+  {
+    "tag": "after_android_back",
+    "uptime_ms": 436159774,
+    "pid": 10488,
+    "value": {
+      "activity": "com.lifeos.review.v15.a.MainActivity@78a9344",
+      "finishing": false
+    }
+  },
+  {
+    "tag": "onPause",
+    "uptime_ms": 436159779,
+    "pid": 10488,
+    "value": "com.lifeos.review.v15.a.MainActivity@78a9344"
+  },
+  {
+    "tag": "onStop",
+    "uptime_ms": 436160131,
+    "pid": 10488,
+    "value": "com.lifeos.review.v15.a.MainActivity@78a9344"
+  },
+  {
+    "tag": "onSaveInstanceState",
+    "uptime_ms": 436160132,
+    "pid": 10488,
+    "value": "com.lifeos.review.v15.a.MainActivity@78a9344"
+  },
+  {
+    "tag": "onResume",
+    "uptime_ms": 436160202,
+    "pid": 10488,
+    "value": "com.lifeos.review.v15.a.MainActivity@78a9344"
+  },
+  {
+    "tag": "root-background-return-confirmed",
+    "uptime_ms": 436160252,
+    "pid": 10488,
+    "value": "com.lifeos.review.v15.a.MainActivity@78a9344"
+  },
+  {
+    "tag": "ui_click_intent",
+    "uptime_ms": 436160254,
+    "pid": 10488,
+    "value": "記下片刻"
+  },
+  {
+    "tag": "before_background_home",
+    "uptime_ms": 436160472,
+    "pid": 10488,
+    "value": 1
+  },
+  {
+    "tag": "onPause",
+    "uptime_ms": 436160499,
+    "pid": 10488,
+    "value": "com.lifeos.review.v15.a.MainActivity@78a9344"
+  },
+  {
+    "tag": "onStop",
+    "uptime_ms": 436160961,
+    "pid": 10488,
+    "value": "com.lifeos.review.v15.a.MainActivity@78a9344"
+  },
+  {
+    "tag": "onSaveInstanceState",
+    "uptime_ms": 436160961,
+    "pid": 10488,
+    "value": "com.lifeos.review.v15.a.MainActivity@78a9344"
+  },
+  {
+    "tag": "before_background_return",
+    "uptime_ms": 436160975,
+    "pid": 10488,
+    "value": 2
+  },
+  {
+    "tag": "onResume",
+    "uptime_ms": 436160992,
+    "pid": 10488,
+    "value": "com.lifeos.review.v15.a.MainActivity@78a9344"
+  },
+  {
+    "tag": "native_back_view",
+    "uptime_ms": 436161043,
+    "pid": 10488,
+    "value": {
+      "webview_present": true,
+      "canGoBack": false,
+      "history_size": 2,
+      "history_index": 1,
+      "js_history": {
+        "length": 2,
+        "state": {
+          "page": "edit",
+          "__lifeosADepth": 1
+        }
+      }
+    }
+  },
+  {
+    "tag": "before_android_back",
+    "uptime_ms": 436161044,
+    "pid": 10488,
+    "value": {
+      "activity": "com.lifeos.review.v15.a.MainActivity@78a9344",
+      "finishing": false
+    }
+  },
+  {
+    "tag": "after_android_back",
+    "uptime_ms": 436161064,
+    "pid": 10488,
+    "value": {
+      "activity": "com.lifeos.review.v15.a.MainActivity@78a9344",
+      "finishing": false
+    }
+  },
+  {
+    "tag": "ui_click_intent",
+    "uptime_ms": 436161365,
+    "pid": 10488,
+    "value": "繼續未保存的草稿"
+  },
+  {
+    "tag": "ui_click_intent",
+    "uptime_ms": 436161464,
+    "pid": 10488,
+    "value": "放下這份草稿"
+  },
+  {
+    "tag": "case_pass",
+    "uptime_ms": 436161566,
+    "pid": 10488,
+    "value": "B1-01"
+  },
+  {
+    "tag": "ui_click_intent",
+    "uptime_ms": 436161567,
+    "pid": 10488,
+    "value": "記下片刻"
+  },
+  {
+    "tag": "ui_click_intent",
+    "uptime_ms": 436161767,
+    "pid": 10488,
+    "value": "保存"
+  },
+  {
+    "tag": "FAIL",
+    "uptime_ms": 436172403,
+    "pid": 10488,
+    "value": "java.lang.AssertionError: Save did not leave editor\n\tat com.lifeos.review.v15.a.b1b2.runner.ProductionProbe.until(ProductionProbe.java:46)\n\tat com.lifeos.review.v15.a.b1b2.runner.ProductionProbe.saveUi(ProductionProbe.java:79)\n\tat com.lifeos.review.v15.a.b1b2.runner.ProductionProbe.onStart(ProductionProbe.java:169)\n\tat android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2600)\n"
+  }
+]

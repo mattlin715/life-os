@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "cases": [
+    {
+      "case": "B1-01",
+      "status": "PASS",
+      "detail": "Root Back background\/return and same Activity; Home\/Back\/live draft\/explicit abandon, no business submit"
+    }
+  ],
+  "new_ids": [],
+  "new_ops": [],
+  "scope": "Real original APK WebView plus explicitly injected delivery faults; no replacement native store"
+}

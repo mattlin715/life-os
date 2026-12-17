@@ -1,0 +1,73 @@
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-12-17 23:18:59.769
+  package: com.lifeos.review.v15.a
+    Historical Process Exit for uid=0
+        ApplicationExitInfo #0:
+          timestamp=2026-12-06 20:00:25.237 pid=10383 realUid=99740 packageUid=10246 definingUid=10163 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=3 (LOW_MEMORY) subreason=0 (UNKNOWN) status=0
+          importance=400 pss=60MB rss=144MB description=null state=empty trace=null
+    Historical Process Exit for uid=10246
+        ApplicationExitInfo #0:
+          timestamp=2026-12-17 23:19:02.883 pid=10544 realUid=99387 packageUid=10246 definingUid=10163 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=300 pss=0.00 rss=0.00 description=isolated not needed state=empty trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-12-17 23:19:02.871 pid=10488 realUid=10246 packageUid=10246 definingUid=10246 user=0
+          process=com.lifeos.review.v15.a reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.lifeos.review.v15.a due to finished inst state=71 bytes trace=null
+        ApplicationExitInfo #2:
+          timestamp=2026-12-17 02:09:14.852 pid=25776 realUid=99339 packageUid=10246 definingUid=10163 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=300 pss=0.00 rss=0.00 description=isolated not needed state=empty trace=null
+        ApplicationExitInfo #3:
+          timestamp=2026-12-17 02:09:14.846 pid=25729 realUid=10246 packageUid=10246 definingUid=10246 user=0
+          process=com.lifeos.review.v15.a reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
+          importance=125 pss=0.00 rss=0.00 description=null state=71 bytes trace=null
+        ApplicationExitInfo #4:
+          timestamp=2026-12-17 01:29:35.563 pid=32090 realUid=10246 packageUid=10246 definingUid=10246 user=0
+          process=com.lifeos.review.v15.a reason=3 (LOW_MEMORY) subreason=0 (UNKNOWN) status=9
+          importance=400 pss=16MB rss=70MB description=null state=empty trace=null
+        ApplicationExitInfo #5:
+          timestamp=2026-12-17 00:29:39.234 pid=31405 realUid=99327 packageUid=10246 definingUid=10163 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=300 pss=0.00 rss=0.00 description=isolated not needed state=empty trace=null
+        ApplicationExitInfo #6:
+          timestamp=2026-12-17 00:29:39.231 pid=31329 realUid=10246 packageUid=10246 definingUid=10246 user=0
+          process=com.lifeos.review.v15.a reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
+          importance=125 pss=0.00 rss=0.00 description=null state=71 bytes trace=null
+        ApplicationExitInfo #7:
+          timestamp=2026-12-17 00:25:35.395 pid=23606 realUid=10246 packageUid=10246 definingUid=10246 user=0
+          process=com.lifeos.review.v15.a reason=3 (LOW_MEMORY) subreason=0 (UNKNOWN) status=0
+          importance=400 pss=28MB rss=107MB description=null state=empty trace=null
+        ApplicationExitInfo #8:
+          timestamp=2026-12-15 03:17:07.785 pid=32383 realUid=99186 packageUid=10246 definingUid=10163 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=9 (EXCESSIVE RESOURCE USAGE) subreason=7 (EXCESSIVE CPU USAGE) status=0
+          importance=400 pss=25MB rss=89MB description=excessive cpu 20 during 300002 dur=1088959 limit=0 state=empty trace=null
+        ApplicationExitInfo #9:
+          timestamp=2026-12-15 03:17:07.784 pid=32337 realUid=10246 packageUid=10246 definingUid=10246 user=0
+          process=com.lifeos.review.v15.a reason=9 (EXCESSIVE RESOURCE USAGE) subreason=7 (EXCESSIVE CPU USAGE) status=0
+          importance=400 pss=66MB rss=120MB description=excessive cpu 110 during 300002 dur=1088959 limit=0 state=71 bytes trace=null
+        ApplicationExitInfo #10:
+          timestamp=2026-12-15 02:42:16.875 pid=21552 realUid=99181 packageUid=10246 definingUid=10163 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=300 pss=77MB rss=154MB description=isolated not needed state=empty trace=null
+        ApplicationExitInfo #11:
+          timestamp=2026-12-15 02:42:16.865 pid=21463 realUid=10246 packageUid=10246 definingUid=10246 user=0
+          process=com.lifeos.review.v15.a reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=65MB rss=111MB description=stop com.lifeos.review.v15.a due to from pid 13963 (com.android.settings) state=71 bytes trace=null
+        ApplicationExitInfo #12:
+          timestamp=2026-12-07 02:49:22.925 pid=7455 realUid=99778 packageUid=10246 definingUid=10163 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=10 (USER REQUESTED) subreason=22 (REMOVE TASK) status=0
+          importance=400 pss=36MB rss=105MB description=remove task state=empty trace=null
+        ApplicationExitInfo #13:
+          timestamp=2026-12-07 02:49:22.923 pid=7334 realUid=10246 packageUid=10246 definingUid=10246 user=0
+          process=com.lifeos.review.v15.a reason=10 (USER REQUESTED) subreason=22 (REMOVE TASK) status=0
+          importance=400 pss=84MB rss=161MB description=remove task state=71 bytes trace=null
+        ApplicationExitInfo #14:
+          timestamp=2026-12-06 21:04:21.333 pid=19885 realUid=10246 packageUid=10246 definingUid=10246 user=0
+          process=com.lifeos.review.v15.a reason=3 (LOW_MEMORY) subreason=0 (UNKNOWN) status=0
+          importance=400 pss=64MB rss=83MB description=null state=71 bytes trace=null
+        ApplicationExitInfo #15:
+          timestamp=2026-12-06 21:04:21.332 pid=19970 realUid=99744 packageUid=10246 definingUid=10163 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=400 pss=22MB rss=69MB description=isolated not needed state=empty trace=null
