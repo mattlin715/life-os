@@ -1,0 +1,7 @@
+{
+  "argv": [
+    "python3",
+    "/workspace/a-ui-guard-20261217/normal/build_arm64.py"
+  ],
+  "cwd": "/workspace/a-ui-guard-20261217/normal/apk-source"
+}

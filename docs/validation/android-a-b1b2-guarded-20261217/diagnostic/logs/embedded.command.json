@@ -1,0 +1,7 @@
+{
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-ui-guard-20261217/verify_embedded_assets.mjs"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202"
+}

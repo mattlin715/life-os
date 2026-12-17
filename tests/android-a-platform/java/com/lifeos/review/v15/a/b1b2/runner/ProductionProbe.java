@@ -14,9 +14,9 @@ import java.util.*;
 import java.util.concurrent.*;
 import org.json.*;
 
-/** Acts on the unmodified target WebView; does not load a replacement native core. */
+/** Acts on the diagnostic WebView through its guarded AClient; does not load a replacement native core. */
 public final class ProductionProbe extends Instrumentation {
-    private static final String[] EXPECTED_CASES={"B1-01","A-E1","B1-02","A-E2","B1-03-05","B1-03-recreate","B1-06","B1-06-recreate","A-E4-A-E5"};
+    private static final String[] EXPECTED_CASES={"A-E1","B1-02","A-E2","B1-03-05","B1-03-recreate","B1-06","B1-06-recreate","A-E4-A-E5"};
     private String run,mark; private File base; private volatile Activity current;
     private final JSONArray events=new JSONArray(),cases=new JSONArray();
     private final Set<String> ids=new LinkedHashSet<>(),ops=new LinkedHashSet<>();
@@ -50,34 +50,48 @@ public final class ProductionProbe extends Instrumentation {
         Object value=eval("(()=>{const e=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==="+JSONObject.quote(label)+");if(!e||e.matches(':disabled'))return false;e.click();return true})()");require(Boolean.TRUE.equals(value),"Missing/disabled control: "+label);Thread.sleep(90);
     }
     private void settled()throws Exception{until("!!document.querySelector('nav button')&&!document.querySelector('nav button').disabled","Native UI operation did not settle");}
-    private void containsClick(String label)throws Exception{Object value=eval("(()=>{const e=[...document.querySelectorAll('button.a-row')].find(e=>e.textContent.includes("+JSONObject.quote(label)+"));if(!e||e.matches(':disabled'))return false;e.click();return true})()");require(Boolean.TRUE.equals(value),"Missing row: "+label);Thread.sleep(100);}
-    private void fill(String selector,String text)throws Exception{require(Boolean.TRUE.equals(eval("(()=>{const e=document.querySelector("+JSONObject.quote(selector)+");if(!e||e.matches(':disabled'))return false;const p=e.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(p,'value').set.call(e,"+JSONObject.quote(text)+");e.dispatchEvent(new Event('input',{bubbles:true}));return true})()")),"Input unavailable");Thread.sleep(100);}
+    private void containsClick(String label)throws Exception{until("[...document.querySelectorAll('button.a-row')].some(e=>e.textContent.includes("+JSONObject.quote(label)+"))","Row not ready");
+        Object value=eval("(()=>{const e=[...document.querySelectorAll('button.a-row')].find(e=>e.textContent.includes("+JSONObject.quote(label)+"));if(!e||e.matches(':disabled'))return false;e.click();return true})()");require(Boolean.TRUE.equals(value),"Missing row: "+label);Thread.sleep(100);}
+    private void fill(String selector,String text)throws Exception{require(Boolean.TRUE.equals(eval("(()=>{const e=document.querySelector("+JSONObject.quote(selector)+");if(!e||e.matches(':disabled'))return false;const p=e.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(p,'value').set.call(e,"+JSONObject.quote(text)+");e.dispatchEvent(new Event('input',{bubbles:true}));return true})()")),"Input unavailable");until("document.querySelector("+JSONObject.quote(selector)+").value==="+JSONObject.quote(text),"Draft input mismatch");}
     private String text()throws Exception{return String.valueOf(eval("document.body.innerText"));}
     private void heading(String title)throws Exception{until("!!document.querySelector('h1') && document.querySelector('h1').textContent==="+JSONObject.quote(title),"Heading not reached: "+title);}
-    private void installHooks()throws Exception{
-        until("!!window.__TAURI_INTERNALS__ && typeof window.__TAURI_INTERNALS__.invoke==='function'","Real Tauri invoke unavailable");
-        String js="(()=>{const api=window.__TAURI_INTERNALS__;if(window.__b1)return api.invoke===window.__b1.observer;const descriptor=Object.getOwnPropertyDescriptor(api,'invoke');if(!descriptor||!descriptor.writable||typeof descriptor.value!=='function')return false;const original=descriptor.value;const b={calls:[],effects:[],results:{},ids:new Set("+new JSONArray(ids).toString()+"),ops:new Set("+new JSONArray(ops).toString()+"),handles:new Set(),gate:null,lastOps:[],original:original};const observer=function(c,a){a=a||{};const r=a.request;if(c==='v15_a_begin_edit'||c==='v15_a_submit'){if(r.id&&!b.ids.has(r.id)||r.understanding&&!b.ids.has(r.understanding)||(r.sources||[]).some(s=>s.source&&!b.ids.has(s.source))||(!r.id&&r.content&&!r.content.startsWith("+JSONObject.quote(mark)+"))||(!r.id&&r.body&&!r.body.startsWith("+JSONObject.quote(mark)+")))return Promise.reject('proof_guard_existing_record');if(c==='v15_a_submit'&&!b.handles.has(a.handle))return Promise.reject('proof_guard_unknown_handle')}if((c==='v15_a_acknowledge_operation'||c==='v15_a_resolve_pending')&&!b.ops.has(a.opId))return Promise.reject('proof_guard_existing_operation');b.calls.push({command:c,args:a,phase:'call'});const gate=b.gate;if(gate&&gate.command===c&&gate.mode==='rejectBefore'){b.gate=null;b.calls.push({command:c,phase:'delivery_refused_before_native'});return Promise.reject('proof_delivery_refused_before_native')}return original.call(this,c,a).then(v=>{b.calls.push({command:c,phase:'native_reply',value:v});if(c==='v15_a_begin_edit')b.handles.add(v.handle);if(c==='v15_a_operation_list')b.lastOps=v;if(c==='v15_a_submit'){b.ops.add(v.op_id);if(v.result_id)b.ids.add(v.result_id);b.effects.push({request:r,result:v})}if(gate&&gate.command===c){b.gate=null;b.gateResult=v;if(gate.mode==='rejectAfter')throw new Error('proof_reply_lost_after_native');if(gate.mode==='holdAfter')return new Promise((resolve,reject)=>{b.release=()=>resolve(v)})}return v},e=>{b.calls.push({command:c,phase:'native_error',error:String(e)});throw e})};api.invoke=observer;if(api.invoke!==observer)return false;b.observer=observer;window.__b1=b;return true})()";
-        require(Boolean.TRUE.equals(eval(js)),
-            "Test observer unsupported: invoke is sealed or attachment could not be verified");
+    private void attachObserver(boolean readOnly)throws Exception {
+        until("!!window.__b1 && typeof window.__b1.attach==='function'","Diagnostic AClient unavailable");
+        String token=JSONObject.quote("probe"+System.nanoTime());
+        String slot="window.__b1.results["+token+"]";
+        String prior=new JSONArray(effects.values()).toString();
+        eval("(()=>{window.__b1.attach("+JSONObject.quote(run)+","+prior+","+readOnly+").then(v=>"+slot+"=v,e=>"+slot+"={error:String(e)});return true})()");
+        until("!!"+slot,"Read-only observation handshake timed out");
+        JSONObject result=(JSONObject)eval(slot);
+        event("read_only_handshake",result);
+        require(!result.has("error") && result.getBoolean("armed")==!readOnly &&
+            result.getInt("protected_count")==3 && result.getJSONObject("ready").getBoolean("synthetic_only") &&
+            result.getJSONObject("ready").getString("capability").equals("v15-understanding-a") &&
+            result.getJSONObject("ready").getInt("schema_version")==15001,
+            "AClient observation or protection failed");
+        settled();
     }
     private void gate(String command,String mode)throws Exception{
         eval("(()=>{delete window.__b1.gateResult;window.__b1.gate={command:"+JSONObject.quote(command)+",mode:"+JSONObject.quote(mode)+"};return true})()");
     }
     private void sync()throws Exception{
-        Object value=eval("window.__b1?window.__b1.effects:[]");if(!(value instanceof JSONArray))return;
+        Object value=eval("window.__b1.effects");
+        require(value instanceof JSONArray,"Diagnostic observer lost");
         JSONArray rows=(JSONArray)value;
         for(int i=0;i<rows.length();i++){JSONObject row=rows.getJSONObject(i),r=row.getJSONObject("result");String op=r.getString("op_id");ops.add(op);if(!r.isNull("result_id"))ids.add(r.getString("result_id"));effects.put(op,row);}
         write("ledger-"+System.nanoTime()+".json",new JSONObject().put("new_ids",new JSONArray(ids)).put("new_ops",new JSONArray(ops)).put("effects",new JSONArray(effects.values())).toString(2));
     }
     private JSONObject rpc(String command,JSONObject args)throws Exception{
-        String token="r"+System.nanoTime();eval("(()=>{window.__TAURI_INTERNALS__.invoke("+JSONObject.quote(command)+","+args.toString()+").then(v=>window.__b1.results["+JSONObject.quote(token)+"]={ok:true,value:v},e=>window.__b1.results["+JSONObject.quote(token)+"]={ok:false,error:String(e)});return true})()");
+        String token="r"+System.nanoTime();eval("(()=>{window.__b1.rpc("+JSONObject.quote(command)+","+args.toString()+").then(v=>window.__b1.results["+JSONObject.quote(token)+"]={ok:true,value:v},e=>window.__b1.results["+JSONObject.quote(token)+"]={ok:false,error:String(e)});return true})()");
         until("!!window.__b1.results["+JSONObject.quote(token)+"]","Native command did not settle: "+command);
         JSONObject result=(JSONObject)eval("window.__b1.results["+JSONObject.quote(token)+"]");require(result.getBoolean("ok"),"Native refusal: "+result.optString("error"));sync();return result;
     }
     private JSONObject nativeValue(String command,JSONObject args)throws Exception{return rpc(command,args).getJSONObject("value");}
     private JSONObject submit(JSONObject request)throws Exception{JSONObject edit=nativeValue("v15_a_begin_edit",new JSONObject().put("request",request));return nativeValue("v15_a_submit",new JSONObject().put("handle",edit.getString("handle")).put("request",request));}
     private JSONObject lastEffect()throws Exception{sync();require(!effects.isEmpty(),"No actual native effect");JSONObject last=null;for(JSONObject e:effects.values())last=e;return last.getJSONObject("result");}
-    private void saveUi()throws Exception{int before=effects.size();click("保存");until("window.__b1.effects.length>0 && !document.querySelector('.a-draft-controls')","Save did not leave editor");sync();require(effects.size()==before+1,"Expected one new native effect");if(text().contains("查看目前版本，才能編輯"))click("查看目前版本，才能編輯");}
+    private void saveUi()throws Exception{int before=effects.size();int localCount=((JSONArray)eval("window.__b1.effects")).length();
+        click("保存");
+        until("window.__b1.effects.length==="+(localCount+1)+" && !!document.querySelector('main .a-prose')","Missing single save or rendered detail");sync();require(effects.size()==before+1,"Expected one new native effect");if(text().contains("查看目前版本，才能編輯"))click("查看目前版本，才能編輯");}
     private void capture(String name)throws Exception{
         write(name+".dom.html",String.valueOf(eval("document.documentElement.outerHTML")));
         write(name+".events.json",String.valueOf(eval("JSON.stringify(window.__b1?window.__b1.calls:[])")));
@@ -96,8 +110,9 @@ public final class ProductionProbe extends Instrumentation {
     private void openUnderstanding(String body)throws Exception{click("我的理解");heading("我的理解");until("[...document.querySelectorAll('button.a-row')].some(e=>e.textContent.includes("+JSONObject.quote(body)+"))","Understanding row not loaded");containsClick(body);until("!!document.querySelector('main details')","Understanding detail not loaded");}
     private void openMoment(String body)throws Exception{click("回看");heading("回看片刻");until("[...document.querySelectorAll('button.a-row')].some(e=>e.textContent.includes("+JSONObject.quote(body)+"))","Moment row not loaded");containsClick(body);heading("記下的片刻");}
     private void closeOwn(String op)throws Exception{
+        settled();
         nativeValueArrayOps();
-        require(Boolean.TRUE.equals(eval("(()=>{const i=window.__b1.lastOps.findIndex(o=>o.view.op_id==="+JSONObject.quote(op)+");if(i<0||!window.__b1.ops.has("+JSONObject.quote(op)+"))return false;const row=document.querySelectorAll('section.a-operation')[i];const b=row&&[...row.querySelectorAll('button')].find(e=>e.textContent.trim()==='我已核對，完成這次確認');if(!b||b.matches(':disabled'))return false;b.click();return true})()")),"Own terminal closure unavailable");
+        require(Boolean.TRUE.equals(eval("(()=>{const i=window.__b1.lastOps.findIndex(o=>o.view.op_id==="+JSONObject.quote(op)+");if(i<0||!window.__b1.owns("+JSONObject.quote(op)+"))return false;const row=document.querySelectorAll('section.a-operation')[i];const b=row&&[...row.querySelectorAll('button')].find(e=>e.textContent.trim()==='我已核對，完成這次確認');if(!b||b.matches(':disabled'))return false;window.__b1.confirm="+JSONObject.quote(op)+";b.click();return true})()")),"Own terminal closure unavailable");
     }
     private void nativeValueArrayOps()throws Exception{rpc("v15_a_operation_list",new JSONObject());}
     private void backgroundReturn(Context c,Intent intent)throws Exception{
@@ -123,12 +138,16 @@ public final class ProductionProbe extends Instrumentation {
         sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);
         event("after_android_back",new JSONObject().put("activity",String.valueOf(current)).put("finishing",current.isFinishing()));
     }
-    private void recreate()throws Exception{
+    private void recreate()throws Exception{ recreate(false); }
+    private void recreate(boolean finalReadOnly)throws Exception{
+        sync();
+        require(Boolean.TRUE.equals(eval("(()=>{window.__b1.disarm();return true})()")),"Disarm before recreation failed");
         final Activity previous=current;final int oldCreated=created,oldDestroyed=destroyed;
         runOnMainSync(()->previous.recreate());
         for(int i=0;i<250;i++){if(current!=previous&&created>oldCreated&&destroyed>oldDestroyed)break;Thread.sleep(50);}
         require(current!=previous&&created>oldCreated&&destroyed>oldDestroyed,"Activity recreation checkpoint NOT_HIT");
-        until("!!document.querySelector('h1') && !document.body.innerText.includes('正在核對儲存')","Recreated renderer not ready");installHooks();
+        event("activity_recreated",current.toString());
+        until("!!document.querySelector('h1') && !document.body.innerText.includes('正在核對儲存')","Recreated renderer not ready");attachObserver(finalReadOnly);
     }
     @Override public void onCreate(Bundle args){super.onCreate(args);run=args==null?null:args.getString("run");start();}
     @Override public void onStart(){
@@ -147,31 +166,20 @@ public final class ProductionProbe extends Instrumentation {
                 public void onActivityStarted(Activity a){} public void onActivitySaveInstanceState(Activity a,Bundle b){event("onSaveInstanceState",a.toString());}
             };application.registerActivityLifecycleCallbacks(lifecycle);
             Intent intent=new Intent();intent.setClassName(c.getPackageName(),c.getPackageName()+".MainActivity");intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);current=startActivitySync(intent);waitForIdleSync();
-            until("!!document.querySelector('h1') && document.body.innerText.includes('今天，想記下什麼')","Original renderer not usable");installHooks();snapshot("before-ui");
+            until("!!document.querySelector('h1') && document.body.innerText.includes('今天，想記下什麼')","Original renderer not usable");attachObserver(false);snapshot("before-ui");
             write("PROCESS.json",new JSONObject().put("pid",android.os.Process.myPid()).put("uid",android.os.Process.myUid()).put("stat",new String(read(new File("/proc/self/stat")),StandardCharsets.UTF_8)).toString(2));
+            require(sha(read(new File(base,"before-ui/v15-a-synthetic.db"))).equals("7301b96960bd37d4300476090abc70d0d2a2329889b5ea4545c593bb9979ce0f"),"Protected DB changed before UI");
             event("same-process-observer",new JSONObject().put("pid",android.os.Process.myPid()).put("uid",android.os.Process.myUid()));capture("00-start");
-            // Exercise the real Activity's root-background branch, not only
-            // the host JS signal. No draft or business mutation exists yet.
-            require(((JSONObject)eval("history.state")).getInt("__lifeosADepth")==0,"Initial UI history is not rooted");
-            final Activity rootActivity=current;final int rootStopped=stopped,rootResumed=resumed;
-            androidBack();
-            for(int i=0;i<100&&stopped==rootStopped;i++)Thread.sleep(50);
-            require(stopped>rootStopped&&current==rootActivity&&!current.isFinishing()&&!current.isDestroyed(),"Root Back did not background the same live Activity");
-            c.startActivity(intent);
-            for(int i=0;i<100&&resumed==rootResumed;i++)Thread.sleep(50);
-            require(resumed>rootResumed&&current==rootActivity&&!current.isFinishing(),"Root Back return changed/destroyed Activity");
-            settled();snapshot("after-root-back");event("root-background-return-confirmed",current.toString());
-            // B1-01: actual Home/Back and same-live-view draft, without submitting.
-            click("記下片刻");fill("#a-body",mark+"unsaved");
-            backgroundReturn(c,intent);require(String.valueOf(eval("document.querySelector('#a-body')&&document.querySelector('#a-body').value")).equals(mark+"unsaved"),"Live view draft did not remain");
-            androidBack();Thread.sleep(300);click("繼續未保存的草稿");require(String.valueOf(eval("document.querySelector('#a-body').value")).equals(mark+"unsaved"),"Back lost live draft");click("放下這份草稿");heading("今天，想記下什麼？");passed("B1-01","Root Back background/return and same Activity; Home/Back/live draft/explicit abandon, no business submit");
+            // B1-01 is retained on 0.3.11/r10. Start fresh IDs for the eight remaining groups.
             // A-E1: genuine page input/save, nullable title, exact native revisions.
             String mBody=mark+"source",uBody=mark+"understanding";
             click("記下片刻");fill("#a-body",mBody);saveUi();JSONObject m=lastEffect();String mid=m.getString("result_id"),mr=m.getString("revision");
             click("寫下我的理解");fill("#a-body",uBody);saveUi();JSONObject u=lastEffect();String uid=u.getString("result_id"),ur1=u.getString("revision");
             JSONObject first=nativeValue("v15_a_understanding_get",new JSONObject().put("id",uid).put("revision",ur1));require(first.isNull("title")&&first.getInt("seq")==1,"Nullable title or revision1 mismatch");
             click("修訂我的理解");fill("#a-body",uBody+"-v2");saveUi();JSONObject u2=lastEffect();String ur2=u2.getString("revision");
-            require(nativeValue("v15_a_understanding_get",new JSONObject().put("id",uid).put("revision",ur1)).getString("body").equals(uBody),"Old revision changed");snapshot("after-AE1");passed("A-E1","Null title, two exact native versions; rendered detail and list; DB bytes for author/source analysis");
+            require(nativeValue("v15_a_understanding_get",new JSONObject().put("id",uid).put("revision",ur1)).getString("body").equals(uBody),"Old revision changed");snapshot("after-AE1");require(first.getJSONArray("refs").length()==1 && first.getJSONArray("refs").getJSONObject(0).getString("source").equals(mid) &&
+                first.getJSONArray("refs").getJSONObject(0).getString("revision").equals(mr),"Exact initial source mismatch");
+            passed("A-E1","Null title, two exact native versions; rendered detail and list; DB bytes for author/source analysis");
             recreate();capture("01-recreated");openUnderstanding(uBody);require(text().contains(uBody+"-v2"),"Saved content lost on Activity recreate");passed("B1-02","Actual onDestroy/onCreate and different Activity object; saved readback");
             // A-E2: preserve link intent on return; explicit standalone and linked saves.
             click("新增後來的片刻");fill("#a-body",mark+"standalone");click("先放著，回到今天");click("繼續未保存的草稿");heading("後來，發生了什麼？");click("改為單獨保存片刻");saveUi();JSONObject standalone=lastEffect();String standaloneId=standalone.getString("result_id");
@@ -183,10 +191,14 @@ public final class ProductionProbe extends Instrumentation {
             require(Boolean.TRUE.equals(eval("(()=>{const label=[...document.querySelectorAll('label.a-choice')].find(e=>e.textContent.includes("+JSONObject.quote(mark+"later")+"));if(!label)return false;label.querySelector('input[type=checkbox]').click();return true})()")),"Later-source checkbox missing");
             saveUi();JSONObject u3=lastEffect();require(nativeValue("v15_a_understanding_get",new JSONObject().put("id",uid)).getJSONArray("refs").length()==2,"Explicit revision missing later source");snapshot("after-AE2");passed("A-E2","Return intent, standalone without link, linked exact version, explicit revision adds source");
             // B1 delivery fault: actual commit is held before application consumer receives it.
+            int callsBeforeHold=((Number)eval("window.__b1.calls.filter(x=>x.command==='v15_a_submit' && x.phase==='call').length")).intValue();
             click("Life OS");click("記下片刻");fill("#a-body",mark+"lost-save-reply");gate("v15_a_submit","holdAfter");click("保存");until("!!window.__b1.gateResult","Native COMMIT reply checkpoint NOT_HIT");sync();
-            require(Boolean.TRUE.equals(eval("document.querySelector('#a-body').matches(':disabled')")),"In-flight editor not locked");backgroundReturn(c,intent);androidBack();Thread.sleep(200);capture("02-save-waiter-left");
+            require(Boolean.TRUE.equals(eval("document.querySelector('#a-body').matches(':disabled')")),"In-flight editor not locked");backgroundReturn(c,intent);androidBack();
+            until("document.body.innerText.includes('已送出的保存仍可能完成') && !document.querySelector('#a-body')","Back while saving not observed");
+            capture("02-save-waiter-left");
             eval("(()=>{window.__b1.release();return true})()");Thread.sleep(500);sync();
-            require(Boolean.TRUE.equals(eval("window.__b1.effects.filter(e=>e.request.content==="+JSONObject.quote(mark+"lost-save-reply")+").length===1")),"Held native save duplicated");passed("B1-03-05","One actual native committed effect; Back during held reply; no second submit");
+            require(Boolean.TRUE.equals(eval("window.__b1.effects.filter(e=>e.request.content==="+JSONObject.quote(mark+"lost-save-reply")+").length===1")),"Held native save duplicated");require(Boolean.TRUE.equals(eval("window.__b1.calls.filter(x=>x.command==='v15_a_submit' && x.phase==='call').length==="+(callsBeforeHold+1))),"Unexpected number of submit calls during hold");
+            passed("B1-03-05","One actual native committed effect; Back during held reply; no second submit");
             // Actual Activity recreation destroys the held renderer waiter after COMMIT.
             click("Life OS");click("記下片刻");fill("#a-body",mark+"recreated-save-reply");gate("v15_a_submit","holdAfter");click("保存");until("!!window.__b1.gateResult","Recreate save checkpoint NOT_HIT");sync();JSONObject recreatedSaved=lastEffect();capture("02b-before-recreate");recreate();
             require(nativeValue("v15_a_operation_status",new JSONObject().put("opId",recreatedSaved.getString("op_id"))).getString("state").equals("committed_current"),"Recreated waiter lost durable receipt");
@@ -212,13 +224,32 @@ public final class ProductionProbe extends Instrumentation {
             click("刪除片刻…");heading("先確認刪除影響");capture("04-preview");
             JSONArray keep=new JSONArray().put(new JSONObject().put("action","keep").put("ordinal",1)).put(new JSONObject().put("action","keep").put("ordinal",2));
             submit(new JSONObject().put("kind","u_revise").put("id",uid).put("expected",ur.getString("revision")).put("title",JSONObject.NULL).put("body",uBody+"-v4").put("sources",keep));
-            click("確認刪除");settled();require(nativeValue("v15_a_moment_get",new JSONObject().put("id",mid)).getString("revision").equals(corrected.getString("revision")),"Stale preview deleted source");snapshot("after-stale-delete");
-            openMoment(mBody+"-corrected");click("刪除片刻…");click("取消，不刪除");require(nativeValue("v15_a_moment_get",new JSONObject().put("id",mid)).getString("revision").equals(corrected.getString("revision")),"Cancel changed source");
+            JSONArray priorOps=(JSONArray)rpc("v15_a_operation_list",new JSONObject()).get("value");
+            click("確認刪除");settled();
+            until("window.__b1.calls.some(x=>x.command==='v15_a_submit' && x.phase==='native_error' && x.error==='a_stale_preview')","Stale preview was not rejected by native");
+            require(nativeValue("v15_a_moment_get",new JSONObject().put("id",mid)).getString("revision").equals(corrected.getString("revision")),"Stale preview deleted source");JSONArray afterOps=(JSONArray)rpc("v15_a_operation_list",new JSONObject()).get("value");
+            Set<String> previousOps=new HashSet<>();
+            for(int i=0;i<priorOps.length();i++)previousOps.add(priorOps.getJSONObject(i).getJSONObject("view").getString("op_id"));
+            int refused=0;
+            for(int i=0;i<afterOps.length();i++){
+                JSONObject record=afterOps.getJSONObject(i),view=record.getJSONObject("view");
+                if(previousOps.contains(view.getString("op_id")))continue;
+                require("moment_delete".equals(record.getString("kind")) && "not_applied".equals(view.getString("state")),"Unexpected stale operation");
+                event("stale_refusal_readback",view);refused++;
+            }
+            require(refused==1 && afterOps.length()==priorOps.length()+1,"Stale operation could not be reconciled");
+            snapshot("after-stale-delete");
+            click("我已檢查已存內容，另開新操作");
+            openMoment(mBody+"-corrected");click("刪除片刻…");click("取消，不刪除");settled();
+            until("window.__b1.calls.some(x=>x.command==='v15_a_abandon_edit' && x.phase==='native_reply')","Abandon did not reach native");
+            require(nativeValue("v15_a_moment_get",new JSONObject().put("id",mid)).getString("revision").equals(corrected.getString("revision")),"Cancel changed source");
             openMoment(mBody+"-corrected");click("刪除片刻…");click("確認刪除");settled();
             JSONObject retained=nativeValue("v15_a_understanding_get",new JSONObject().put("id",uid));require(retained.getJSONArray("refs").getJSONObject(0).getString("state").equals("removed"),"Deleted source not removed");require(retained.getString("body").equals(uBody+"-v4"),"Deleted user's own words");snapshot("after-first-source-delete");
             openMoment(mark+"later");click("刪除片刻…");click("確認刪除");settled();openUnderstanding(uBody);click("修訂我的理解");fill("#a-body",uBody+"-all-removed-edit");saveUi();
             JSONObject all=nativeValue("v15_a_understanding_get",new JSONObject().put("id",uid));require(all.getJSONArray("refs").getJSONObject(0).getString("state").equals("removed")&&all.getJSONArray("refs").getJSONObject(1).getString("state").equals("removed"),"All-removed revision mismatch");
-            click("刪除這份理解…");click("確認刪除");settled();recreate();
+            click("刪除這份理解…");click("確認刪除");settled();recreate(true);
+            click("我的理解");heading("我的理解");settled();
+            require(Boolean.TRUE.equals(eval("!window.__b1.lastOps.some(o=>o.view.result_id==="+JSONObject.quote(uid)+")")),"Deletion retained result ID");
             require(!text().contains(uBody+"-all-removed-edit"),"Deleted understanding reappeared after recreation");require(nativeValue("v15_a_moment_get",new JSONObject().put("id",standaloneId)).getString("content").equals(mark+"standalone"),"Understanding deletion removed another moment");
             capture("05-after-deletion");passed("A-E4-A-E5","Correct/no rebind, stale re-preview, cancel, remove both sources, all-removed edit, delete understanding, Activity no resurrection");
             snapshot("after-ui");sync();event("same-process-end",new JSONObject().put("pid",android.os.Process.myPid()).put("uid",android.os.Process.myUid()));
@@ -227,9 +258,9 @@ public final class ProductionProbe extends Instrumentation {
             status="PASS";
         }catch(Throwable e){event("FAIL",android.util.Log.getStackTraceString(e));try{if(base!=null){capture("failure");sync();snapshot("failure-profile");}}catch(Throwable capture){event("capture_failure",capture.toString());}}
         finally {
-            try{if(base!=null){write("LIFECYCLE.json",events.toString(2));write("UI_SUITE.json",new JSONObject().put("status",status).put("cases",cases).put("new_ids",new JSONArray(ids)).put("new_ops",new JSONArray(ops)).put("scope","Real original APK WebView plus explicitly injected delivery faults; no replacement native store").toString(2));finishResult.putString("base",base.getAbsolutePath());}}catch(Throwable e){finishResult.putString("evidence_error",e.toString());}
+            try{if(base!=null){write("LIFECYCLE.json",events.toString(2));write("UI_SUITE.json",new JSONObject().put("status",status).put("cases",cases).put("new_ids",new JSONArray(ids)).put("new_ops",new JSONArray(ops)).put("scope","Diagnostic AClient / real IPC WebView plus explicitly injected delivery faults; no replacement native store").toString(2));finishResult.putString("base",base.getAbsolutePath());}}catch(Throwable e){finishResult.putString("evidence_error",e.toString());}
             try{if(application!=null&&lifecycle!=null)application.unregisterActivityLifecycleCallbacks(lifecycle);}catch(Throwable e){finishResult.putString("observer_cleanup_error",e.toString());}
-            try{if(status.equals("PASS"))eval("(()=>{const b=window.__b1;if(b){window.__TAURI_INTERNALS__.invoke=b.original;delete window.__b1}return true})()");}catch(Throwable e){status="FAIL";finishResult.putString("hook_cleanup_error",e.toString());}
+            try{if(base!=null)eval("(()=>{const b=window.__b1;if(b){b.disarm()}return true})()");}catch(Throwable e){status="FAIL";finishResult.putString("hook_cleanup_error",e.toString());}
             finishResult.putInt("cases",cases.length());finishResult.putString("status",status);finish(status.equals("PASS")?Activity.RESULT_OK:Activity.RESULT_CANCELED,finishResult);
         }
     }

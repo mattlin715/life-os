@@ -1,0 +1,8 @@
+Verifying alignment of /workspace/a-ui-guard-20261217/runner/artifacts/LifeOS-A-B1B2-Instrumentation-r11.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     852 resources.arsc (OK)
+     933 classes.dex (OK - compressed)
+   21006 META-INF/ANDROIDD.SF (OK - compressed)
+   21356 META-INF/ANDROIDD.RSA (OK - compressed)
+   22421 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful

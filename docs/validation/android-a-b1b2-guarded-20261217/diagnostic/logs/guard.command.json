@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/test_diagnostic.mjs",
+    "/workspace/a-ui-guard-20261217/apk-source/dist/assets/diagnostic-B3fvPRJE.js",
+    "/workspace/a-ui-guard-20261217/baseline.json"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202"
+}

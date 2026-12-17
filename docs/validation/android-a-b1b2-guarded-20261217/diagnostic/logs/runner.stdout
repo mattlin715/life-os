@@ -1,0 +1,12 @@
+javac-proof exit 0
+javac-runner exit 0
+jar-runner exit 0
+d8-runner exit 0
+manifest-runner exit 0
+align-runner exit 0
+sign-runner exit 0
+verify-runner exit 0
+badging-runner exit 0
+manifest-tree-runner exit 0
+alignment-check-runner exit 0
+APK 29075 c8145daee4f3d45ccd42538df66085b0a24c029c9c04047b54b963928db4034d LifeOS-A-B1B2-Instrumentation-r11.apk

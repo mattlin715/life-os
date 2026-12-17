@@ -1,0 +1,29 @@
+[
+  {
+    "kind": "moment_create",
+    "view": {
+      "op_id": "ua_2586060af845ae917dc3de1b87615887",
+      "result_id": "a-moment-0d280ec282b35f08590ce04dc9c80324",
+      "revision": "v5sr_175fa2537980385cffee862deb5425f8c7ebead41bf98a2298f802385cb7fefd",
+      "state": "committed_current"
+    }
+  },
+  {
+    "kind": "u_create",
+    "view": {
+      "op_id": "ua_bb4b4a2d667470d30e8202de49df9a0a",
+      "result_id": "u_355cfff962ab3ed3977861d46015cdb5",
+      "revision": "ur_1849a0798bb13a2e9b5ec953a8244186",
+      "state": "committed_current"
+    }
+  },
+  {
+    "kind": "moment_create",
+    "view": {
+      "op_id": "ua_bb30a9e737c03eea5ab041ed860be1aa",
+      "result_id": "a-moment-77494df34542acfb1a44541beddcbb0b",
+      "revision": "v5sr_2797f1a6c8bf8dafbbb925466d3d39f01884a82322327089f7c08ccdf3009e50",
+      "state": "committed_current"
+    }
+  }
+]

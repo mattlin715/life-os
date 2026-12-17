@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "method": "decode only compiler dep-info referenced cache files using Node built-in Brotli; compare exact SHA-256 with frozen new web assets",
+  "matches": [
+    {
+      "web_asset": "assets/diagnostic-B3fvPRJE.js",
+      "sha256": "7568a0e9e1da470f0f19363bbc782c5ef0cd81c99ef37c2a78837c42c39c3f9f",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-cbddb54c15c8e0ba/out/tauri-codegen-assets/f0ab879e8a66a5d121d5cc02c4b6606c5108b9c813938435787ba5ef6c5d3f59.js",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "b41a9c73e501cd5a77ef559437fed3e29764b30353b430c1fdd8541049ba959b",
+      "offset_in_apk_library": 1743177
+    },
+    {
+      "web_asset": "assets/index-h741jIKs.js",
+      "sha256": "358dde3b8a2413cdda92f081615f49bd2bdbd935256d113b1d0d6f617244079a",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-cbddb54c15c8e0ba/out/tauri-codegen-assets/57453f24626d41b0fa5199ee66a04f443fb1c492f7650571a39ec163c5fc8dd5.js",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "ba7168936360d00fe4c37b7780d6b7893e3565eb2d3664da591dca650f2e50f5",
+      "offset_in_apk_library": 1760812
+    },
+    {
+      "web_asset": "assets/AndroidAApp-BH7zpi0v.css",
+      "sha256": "e9562caa9b16a447d4f509202b7ddc5b8c4bcfa2609c9334c481b12a4c91abf0",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-cbddb54c15c8e0ba/out/tauri-codegen-assets/02d66ffb3ec242367a5c21b1eda871eaeadbce32b6339f06a5413cab871ff661.css",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "e76a3aa78bcba55c4f803c28adf702214a975d2d13d4d0a2cc3bf8f4d4cad265",
+      "offset_in_apk_library": 1751666
+    },
+    {
+      "web_asset": "assets/index-OGaSFFbq.css",
+      "sha256": "541c263308b4ea2eb377ce16e99900623fc54a618c7d0981a1439e0342a22fee",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-cbddb54c15c8e0ba/out/tauri-codegen-assets/cab1b10e4bc7fdba65f105670a082bf95761cc321d14232ab7216e9fdb8fcc55.css",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "9aeee43b01fa1f22c78effd2c57040720491d9f789fe940b5036ceef0ace66e0",
+      "offset_in_apk_library": 1745884
+    },
+    {
+      "web_asset": "assets/client-BKbvtwrq.js",
+      "sha256": "8fe8453b4d00ef610a142870f36e408af97a368f57c642d9fe193c35e3ae1156",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-cbddb54c15c8e0ba/out/tauri-codegen-assets/a59a8083f0eef563facd75b4d261d22ca3727e6c3e707f459831bca0a1e5d066.js",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "69d37ffef36f661d0cdab505b8c6ff0f5bce83841ba465188f0e33d91fb35732",
+      "offset_in_apk_library": 1742761
+    },
+    {
+      "web_asset": "assets/AndroidAApp-BBE2g4hU.js",
+      "sha256": "f1f586ba3e33f248c9043caaaf6426014e9f5efc68e0e5bc40a33d0d8fa4a0bd",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-cbddb54c15c8e0ba/out/tauri-codegen-assets/f9c74078fa27145d22c90e695145a81f245771a8c5245f936363f091fceb239c.js",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "75454f7a786dcfe516a4b03c9230ce887cfecb4938e488ba74a3b5b9070ca248",
+      "offset_in_apk_library": 1752780
+    }
+  ],
+  "compiled_html": {
+    "file": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-cbddb54c15c8e0ba/out/tauri-codegen-assets/7cff15db480161d416d941dd8f83c3a72f9fcdf6b338e4c3dffdb32a1fbaecd7.html",
+    "decoded_sha256": "2655585272a3126e39862555fba0d6e87705a4f2f95a48f838e8aafc48dcf983",
+    "contains_new_entry_bundle": true
+  },
+  "cache_files_referenced": 7,
+  "interpretation": "Other old files remaining in the codegen cache are not claimed as embedded. HTML may be transformed by Tauri; raw input and compiler bytes are both preserved."
+}

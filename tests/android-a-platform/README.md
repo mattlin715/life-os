@@ -2,6 +2,24 @@
 
 This is an authorized test harness. Initial device results and failures are preserved separately; remaining cases and the updated candidate are pending device execution. It does not register workflow artifacts or replace the product verifier/writer.
 
+## Guarded continuation on the Zenfone 10
+
+Use only the controller and APK pair in the [guarded device handoff](../../docs/validation/android-a-b1b2-guarded-20261217/INDEX.md).
+The previous controller sections describe archived batches. The original r10
+attempt to wrap Tauri invoke failed on a read-only property. Retain its
+B1-01 result and the independently reconciled first source as protected data.
+
+Prepare each variant in its own fresh build mirror with
+`python3 tests/android-a-platform/prepare_ui.py MIRROR diagnostic` or
+`python3 tests/android-a-platform/prepare_ui.py MIRROR normal` before Vite.
+The diagnostic overlay passes a guarded AClient to the original AndroidAApp.
+Runner r11 uses only that bridge for test RPCs. After every Activity recreation
+it disarms old handles and verifies native readbacks before writes. Original
+data, including the r10 moment and receipt, remain outside the new fixture.
+Terminal confirmation is scoped to the selected new op. The normal mirror
+uses the original entry, with only the higher package version.
+For archived build inputs, raw exits and acceptance boundaries see the handoff.
+
 ## Bounded continuation after the first device batch
 
 `windows/Resume-B1B2.ps1` is a separate, hash-pinned continuation. It requires
@@ -31,7 +49,7 @@ retained, not a PASS. Instrumentation fsyncs lifecycle/action checkpoints.
 
 `windows/Resume-Ui.ps1` accepts the exact installed 0.3.10 / Proof r8 / runner r8
 and protected baseline, then updates only the same-signer higher-version normal
-0.3.11 and runner r9. It never invokes PlatformProbe or reruns the prior 11+4
+0.3.11 and runner r10. It never invokes PlatformProbe or reruns the prior 11+4
 native groups. Every new UI run is fresh; failed or unknown effects are not
 replayed. The runner and controller require all nine exact UI case groups;
 zero/missing groups cannot yield UI PASS. Evidence collection remains separate

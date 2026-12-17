@@ -1,0 +1,14 @@
+--- src/main.tsx
++++ diagnostic/src/main.tsx
+@@ -7,7 +7,10 @@
+ async function mountRoot() {
+   if (import.meta.env.VITE_LIFE_OS_ANDROID_A === "1") {
+     const { AndroidAApp } = await import("./android-v15-a/AndroidAApp");
+-    root.render(<React.StrictMode><AndroidAApp /></React.StrictMode>);
++    const { client } = await import("./android-v15-a/client");
++    const { diagnosticStore } = await import("./android-v15-a/diagnostic");
++    const store = diagnosticStore(client);
++    root.render(<React.StrictMode><AndroidAApp store={store} /></React.StrictMode>);
+     return;
+   }
+   if (import.meta.env.VITE_LIFE_OS_ANDROID_M2C === "1") {

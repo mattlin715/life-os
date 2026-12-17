@@ -1,0 +1,858 @@
+{
+  "APK_BINDING.json": {
+    "bytes": 1244,
+    "sha256": "104f6588e4edda7f3edc70e7badd679b68e6eff21459f9c1361904d1e85a6156"
+  },
+  "INDEX.md": {
+    "bytes": 4959,
+    "sha256": "1c86488afdf637d3af3280a6e7b9145eee89618cf04ad2eb2a6bcc45a3535b9f"
+  },
+  "LifeOS-A-B1B2-Instrumentation-r11-c8145daee4f3.apk.sha256": {
+    "bytes": 117,
+    "sha256": "1adb0032fa5346ee49f2ca0d2327e2773e195ceff020abf038c5218b79d3d329"
+  },
+  "LifeOS-Android-A-0.3.13-vc14-arm64-fa4c191ddd30.apk.sha256": {
+    "bytes": 118,
+    "sha256": "275ab3211e376a0f258d52e71a10e113794f484cd298fa800e4b12e94793cca6"
+  },
+  "LifeOS-Android-A-Diagnostic-0.3.12-vc13-arm64-35b40a297188.apk.sha256": {
+    "bytes": 129,
+    "sha256": "824f868efa652941368fab50bd029e0fbb60d2e1a2c98295df916bae02c7e5ba"
+  },
+  "PRESERVATION.json": {
+    "bytes": 329,
+    "sha256": "e50b9fc93dd461d040a1f84a26c0c4b736a6c61c87bd70ea58e84660bf396665"
+  },
+  "SOURCE_HASHES.json": {
+    "bytes": 3490,
+    "sha256": "85b17fa42dc9aeb73def31ef3b4fda39759d21216f39837af3739d92f1fe04a7"
+  },
+  "baseline.json": {
+    "bytes": 862,
+    "sha256": "14b34bfc2c9dd3423cca21ae0bef0c6fa6699b5f2b6fce92f8c3c5f361e59eaa"
+  },
+  "cache.json": {
+    "bytes": 813,
+    "sha256": "43969594c516dbde34bab1dc86a428c43623530e4557fa0cd3e4b404000eca71"
+  },
+  "controller/RESULTS.json": {
+    "bytes": 6741,
+    "sha256": "20120550ae68170685c33ecae1e784cfe58cf3adeddb3784a8df1f2bf3b11607"
+  },
+  "controller/actual_unauthorized_plus_other.command.json": {
+    "bytes": 571,
+    "sha256": "ef608959413dbaca1ea97eb225ecbb2aa07e619af7a9948d6209954fd770839e"
+  },
+  "controller/actual_unauthorized_plus_other.stderr": {
+    "bytes": 338,
+    "sha256": "11960edd326acd335ffc93d3f8fc04d9e54381958448bd536866f59deb178ea7"
+  },
+  "controller/actual_unauthorized_plus_other.stdout": {
+    "bytes": 407,
+    "sha256": "3ca53acfce43b684dbfa5feaac2001746bb1fd91c30cf99137bed22f2a1f08c5"
+  },
+  "controller/birth_drift.command.json": {
+    "bytes": 552,
+    "sha256": "277999dd04993a8dba2d0b1b0ec966a1cfd9b59047ab5c807e619ca9b011c696"
+  },
+  "controller/birth_drift.stderr": {
+    "bytes": 338,
+    "sha256": "11960edd326acd335ffc93d3f8fc04d9e54381958448bd536866f59deb178ea7"
+  },
+  "controller/birth_drift.stdout": {
+    "bytes": 1268,
+    "sha256": "fca1fc128a4e7f13069986419875d6b05151166b696493f7dfff0144ef296df8"
+  },
+  "controller/db_drift.command.json": {
+    "bytes": 549,
+    "sha256": "965409c3fa4b8ac17718e8379f1476d1e39b21e699be88a10700c48a2d5455d4"
+  },
+  "controller/db_drift.stderr": {
+    "bytes": 338,
+    "sha256": "11960edd326acd335ffc93d3f8fc04d9e54381958448bd536866f59deb178ea7"
+  },
+  "controller/db_drift.stdout": {
+    "bytes": 942,
+    "sha256": "d739e98d08431ae4d47149ac0e909a44b9f3aa4ba6a14249903c31f8f19e3e56"
+  },
+  "controller/duplicate_target.command.json": {
+    "bytes": 557,
+    "sha256": "7edde50adb1644e87fedee25ae514cbf4d451f2272ba0e1aff13b1285b8342c8"
+  },
+  "controller/duplicate_target.stderr": {
+    "bytes": 338,
+    "sha256": "11960edd326acd335ffc93d3f8fc04d9e54381958448bd536866f59deb178ea7"
+  },
+  "controller/duplicate_target.stdout": {
+    "bytes": 345,
+    "sha256": "071d6fc76cda9ddb1ea783f2e2f1023b81d9643a31b73b08b6c2ee715a4b2229"
+  },
+  "controller/emulator_only.command.json": {
+    "bytes": 554,
+    "sha256": "efb8d4ab2652d1795f3d4957ce0b2c97dbfdb4b8ba469c9bb5fab3896ffeb85a"
+  },
+  "controller/emulator_only.stderr": {
+    "bytes": 338,
+    "sha256": "11960edd326acd335ffc93d3f8fc04d9e54381958448bd536866f59deb178ea7"
+  },
+  "controller/emulator_only.stdout": {
+    "bytes": 342,
+    "sha256": "43e522e46f83f2d61a6b6cf3f153f68ce5cd250296b50a5b29359decd6449d4a"
+  },
+  "controller/inode_drift.command.json": {
+    "bytes": 552,
+    "sha256": "fe59bdc698b09894b4fe88cc6eef8cf491cdbca6cfbb41d8881a7aff39647caa"
+  },
+  "controller/inode_drift.stderr": {
+    "bytes": 338,
+    "sha256": "11960edd326acd335ffc93d3f8fc04d9e54381958448bd536866f59deb178ea7"
+  },
+  "controller/inode_drift.stdout": {
+    "bytes": 870,
+    "sha256": "e366b33fc8db0f17e34347e481c2a531f245e88245efe6fb2f1f2a3c07f61d40"
+  },
+  "controller/install_failure.command.json": {
+    "bytes": 556,
+    "sha256": "06b504b8da0934cd31dbc4141c9a4c487ffc91dea6e14503897c403e6f9e7b68"
+  },
+  "controller/install_failure.stderr": {
+    "bytes": 338,
+    "sha256": "11960edd326acd335ffc93d3f8fc04d9e54381958448bd536866f59deb178ea7"
+  },
+  "controller/install_failure.stdout": {
+    "bytes": 1694,
+    "sha256": "31bf58a9acb06ae0245c2644b7283a258e54bc02c18e4d8752589e6470ea4d67"
+  },
+  "controller/live.command.json": {
+    "bytes": 545,
+    "sha256": "0e2ca4496eaa247da69428742abf5397b85cc265538737733328073d9752cada"
+  },
+  "controller/live.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "controller/live.stdout": {
+    "bytes": 3202,
+    "sha256": "1b7c729397003376fc2959455606443110ec814d1de1cfa0388dd9ec72c4874b"
+  },
+  "controller/mixed_ready.command.json": {
+    "bytes": 552,
+    "sha256": "be2c4365a0cb0560592b7714aaa7de6b71075f57183ff8d78baffbae348bfbc9"
+  },
+  "controller/mixed_ready.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "controller/mixed_ready.stdout": {
+    "bytes": 3051,
+    "sha256": "5293814a76518c82e7040093b505fa7bc6fb361f80b51b2af5852788b6abab2b"
+  },
+  "controller/no_draft.command.json": {
+    "bytes": 523,
+    "sha256": "916d18014e95e5ca4495115576e37cc2a6418b40a0d792c4249459ad3d086d82"
+  },
+  "controller/no_draft.stderr": {
+    "bytes": 394,
+    "sha256": "63a71bc6971f7db713784cd09fec14afac5d90cd23ca780c2bf99bc43f8ee664"
+  },
+  "controller/no_draft.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "controller/other_before_target.command.json": {
+    "bytes": 560,
+    "sha256": "8a3c2fa9f5823fa1e3604540069144286eb3569e7bfc16d4cbc6f6ba1163d901"
+  },
+  "controller/other_before_target.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "controller/other_before_target.stdout": {
+    "bytes": 3059,
+    "sha256": "0d302647639023b1e5d4c967cec7704ea17e99ab1acb809aa879375b0e8d3c82"
+  },
+  "controller/other_unauthorized.command.json": {
+    "bytes": 559,
+    "sha256": "bf19cee861d2963f4418c9b7ceadcb79db1be533ce29d7ec383456ce852437e2"
+  },
+  "controller/other_unauthorized.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "controller/other_unauthorized.stdout": {
+    "bytes": 3058,
+    "sha256": "5d5d75cf9aeb402f307eb3c6e5f93c07e215b24628d1c1511a639a485ad271d5"
+  },
+  "controller/quiescent.command.json": {
+    "bytes": 550,
+    "sha256": "548bbd5dde73c00749de6cc9568c452c26eaf32d441baf64673f8b7bed17b65c"
+  },
+  "controller/quiescent.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "controller/quiescent.stdout": {
+    "bytes": 3049,
+    "sha256": "812fc90e968c7a63945431dd4bf195e48c7abd084068f591917f34ffa698c009"
+  },
+  "controller/sidecar.command.json": {
+    "bytes": 548,
+    "sha256": "2626932a8c6852586fdd1ae73b5cf06c4706f5c2c921ccaef673124a4bda724d"
+  },
+  "controller/sidecar.stderr": {
+    "bytes": 338,
+    "sha256": "11960edd326acd335ffc93d3f8fc04d9e54381958448bd536866f59deb178ea7"
+  },
+  "controller/sidecar.stdout": {
+    "bytes": 801,
+    "sha256": "157ae3035e80b01ab5eeb3cd1bc068f8e58d34e6b2b48dd8a382de50f1db58e4"
+  },
+  "controller/source_drift.command.json": {
+    "bytes": 553,
+    "sha256": "8d2f8b2be94f3accae7c4b4918577a8e539c37d26e01bef4cde74d73ecb70a72"
+  },
+  "controller/source_drift.stderr": {
+    "bytes": 338,
+    "sha256": "11960edd326acd335ffc93d3f8fc04d9e54381958448bd536866f59deb178ea7"
+  },
+  "controller/source_drift.stdout": {
+    "bytes": 559,
+    "sha256": "4b40ef93ab7e5077096095165131bbcf9dd8878570318d1447f668596f4fd649"
+  },
+  "controller/target_offline.command.json": {
+    "bytes": 555,
+    "sha256": "5e4dc58759f1641439f45c6290fd9fd9574f50e0caecc19ee5a0ce104497d8bd"
+  },
+  "controller/target_offline.stderr": {
+    "bytes": 338,
+    "sha256": "11960edd326acd335ffc93d3f8fc04d9e54381958448bd536866f59deb178ea7"
+  },
+  "controller/target_offline.stdout": {
+    "bytes": 386,
+    "sha256": "d7f7c82f9bef71302a9d3becf2721b4af0be0c1bf04f47431104766cc8fe9cf1"
+  },
+  "controller/ui_failure.command.json": {
+    "bytes": 551,
+    "sha256": "5d46c0eeea083c584d79b370329a9e44701acfa9ad013035d19faca2bf0eeb10"
+  },
+  "controller/ui_failure.stderr": {
+    "bytes": 338,
+    "sha256": "11960edd326acd335ffc93d3f8fc04d9e54381958448bd536866f59deb178ea7"
+  },
+  "controller/ui_failure.stdout": {
+    "bytes": 2839,
+    "sha256": "3491f3d1fee272ab68202a4e0fa1c1a4565391b46f27c1c260c813d5245942fb"
+  },
+  "controller/unauthorized.command.json": {
+    "bytes": 553,
+    "sha256": "24a74f7f4eb17c9478907d1937bc974fb3f6bcbe9e1540767050282efc5caf5c"
+  },
+  "controller/unauthorized.stderr": {
+    "bytes": 338,
+    "sha256": "11960edd326acd335ffc93d3f8fc04d9e54381958448bd536866f59deb178ea7"
+  },
+  "controller/unauthorized.stdout": {
+    "bytes": 389,
+    "sha256": "452ca6e170eb6120fb12051e09f76661b25303c7ed534ae00d00214c73274c8f"
+  },
+  "controller/wrong_serial.command.json": {
+    "bytes": 553,
+    "sha256": "6f8a8215fa0b2f4d35cfd2cb377e94a0f30d02c8e1c0b38d8988bf12ccfdf64c"
+  },
+  "controller/wrong_serial.stderr": {
+    "bytes": 338,
+    "sha256": "11960edd326acd335ffc93d3f8fc04d9e54381958448bd536866f59deb178ea7"
+  },
+  "controller/wrong_serial.stdout": {
+    "bytes": 341,
+    "sha256": "872a559aee39bc29cba43e5a8633cfe6575aa28f671674f22ce767378058c648"
+  },
+  "controller/zero_hit.command.json": {
+    "bytes": 549,
+    "sha256": "cc325659ec8ec3a6954710522a74eb372de77280dca0b6fadbb889b196fc2c86"
+  },
+  "controller/zero_hit.stderr": {
+    "bytes": 338,
+    "sha256": "11960edd326acd335ffc93d3f8fc04d9e54381958448bd536866f59deb178ea7"
+  },
+  "controller/zero_hit.stdout": {
+    "bytes": 2837,
+    "sha256": "0f02d3b3e73f1cb2727c8f6b6cc0bf10b050af7c6254a1c7f4f6ff5ddf04c62b"
+  },
+  "diagnostic/APK_BUILD_SOURCE_HASHES.json": {
+    "bytes": 26872,
+    "sha256": "76fb444403e0c2e7dfe51a0d94ff498b2c85e107afd439a09b5b667027829493"
+  },
+  "diagnostic/ASSET_SOURCE_HASHES.json": {
+    "bytes": 694,
+    "sha256": "440a85c2dd98178f51e3e7b8e50e884ddda6c7cf265af221abe04059d2ae6713"
+  },
+  "diagnostic/assemble_apk.py": {
+    "bytes": 1195,
+    "sha256": "356625f1413e8b4ddf86bbfe0fe65264ef20dabf5f9b2c3583c91dad88735ee2"
+  },
+  "diagnostic/build.py": {
+    "bytes": 820,
+    "sha256": "28c6ab5c4d9b707c6ff09dae2af72282db94369bb5cc01a38d8ab8d8760a6454"
+  },
+  "diagnostic/build_arm64.py": {
+    "bytes": 3344,
+    "sha256": "6b2d8daf4f471683f5f55f5b6977ab683b3c214d38d2b75d24eb64ae719fc9ab"
+  },
+  "diagnostic/evidence/APK_INSPECTION.json": {
+    "bytes": 85174,
+    "sha256": "7d8de42e53dba4285fa23fd6f19341fb231f31e0b7a7f11175f4abbb7c9d01bf"
+  },
+  "diagnostic/evidence/NATIVE_ARTIFACT_CUSTODY.json": {
+    "bytes": 933,
+    "sha256": "c9b037ac512f01ba3c3dcb97770ba9757353917cc882ce14accecaab81e1a56d"
+  },
+  "diagnostic/evidence/NATIVE_STAGING.json": {
+    "bytes": 6396,
+    "sha256": "bc4b73bb74dc7ddf51eebb1c828b4d24f3342c900d21c5f651d10a81ed8140ca"
+  },
+  "diagnostic/evidence/compiled-context/liblife_os_lib.d": {
+    "bytes": 5352,
+    "sha256": "8cf16a4e65816ef6ea97556e3cf601ba3e91f1ba4be65f2d497249d2515b02e9"
+  },
+  "diagnostic/evidence/embedded.json": {
+    "bytes": 4067,
+    "sha256": "c13ee87ef59ed05f78b0553907edc0e456f648331f623efd258cb2f8aff5e9be"
+  },
+  "diagnostic/evidence/merged-AndroidManifest.xml": {
+    "bytes": 3277,
+    "sha256": "317844a36a4e593bfbce93e00cc73f981bcad3965b7b6ece72cbaab2135620fe"
+  },
+  "diagnostic/evidence/packaging-cache.json": {
+    "bytes": 108698,
+    "sha256": "5dea8fe8c74a7597a17a796db8fd0c263077549228d419ceaf7f1a318f41fce5"
+  },
+  "diagnostic/evidence/symbol-custody.json": {
+    "bytes": 174,
+    "sha256": "854b0966ca9c338715c2170f3eac7d0b0eaad6172e8aae515a9023f3b8535a6f"
+  },
+  "diagnostic/inspect_apk.py": {
+    "bytes": 3411,
+    "sha256": "389863884494937c154a95153a31214fd93451627d44256da3dd7d1e8e445f3c"
+  },
+  "diagnostic/logs/assemble_apk.command.json": {
+    "bytes": 141,
+    "sha256": "498c1ede93bc7088b8f725dc2e472c37e405b6c8c7febf50c717d794edf340f5"
+  },
+  "diagnostic/logs/assemble_apk.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "diagnostic/logs/assemble_apk.stderr": {
+    "bytes": 884,
+    "sha256": "a7f7ba348e9dd81f173af6d1f7b9a0c105f5c22da56ed271d4134a7864edf295"
+  },
+  "diagnostic/logs/assemble_apk.stdout": {
+    "bytes": 7607,
+    "sha256": "ed0da184a427db005474c7487732a87085e28c15f917ba57a2b74f6208e4c754"
+  },
+  "diagnostic/logs/browser.command.json": {
+    "bytes": 337,
+    "sha256": "6b108f5e5ddd1e9875e72c86b3010d7c49df9ea7b5d2187f573ab25d2e5580f9"
+  },
+  "diagnostic/logs/browser.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "diagnostic/logs/browser.stderr": {
+    "bytes": 1336,
+    "sha256": "1f6c615055fd5bfd87fdb130594dc671898907c828aefbfe3f80a9f6112980c9"
+  },
+  "diagnostic/logs/browser.stdout": {
+    "bytes": 202,
+    "sha256": "631bdb141195a0eff5eb2de9d256492922526dcd45b27e2e8b6834e36070d3c4"
+  },
+  "diagnostic/logs/build_arm64.command.json": {
+    "bytes": 140,
+    "sha256": "7a99c7e296663b37d1d1bc5e4f09e901e4adec65aee60a2caaec43eb5f4649c4"
+  },
+  "diagnostic/logs/build_arm64.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "diagnostic/logs/build_arm64.stderr": {
+    "bytes": 23536,
+    "sha256": "c6f1d6459a5bc9b99bc2c2c1f711483da0ecbc0614a0f15343174fc18f4615aa"
+  },
+  "diagnostic/logs/build_arm64.stdout": {
+    "bytes": 3069,
+    "sha256": "c28a932314527d8842e04a150421a769e340e2c386d53c0e144ff98196c0ab2b"
+  },
+  "diagnostic/logs/controller.command.json": {
+    "bytes": 344,
+    "sha256": "147396276d66ced3a5512f944dc5055d35d2838a332df221789aed22035c70f4"
+  },
+  "diagnostic/logs/controller.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "diagnostic/logs/controller.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "diagnostic/logs/controller.stdout": {
+    "bytes": 408,
+    "sha256": "c74ca9c299eb8b35b23ac89bf9e0fb8e471fc41ced15f26f42688037b5406e22"
+  },
+  "diagnostic/logs/embedded.command.json": {
+    "bytes": 204,
+    "sha256": "035f2393f43ea7968c5a570fad799450b9838410ff504b7619d3a252251aba9f"
+  },
+  "diagnostic/logs/embedded.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "diagnostic/logs/embedded.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "diagnostic/logs/embedded.stdout": {
+    "bytes": 123,
+    "sha256": "451d1a6ae9fe92d144b04eaedec92ac096af11e5a164757f842f6b60cb5e0ce8"
+  },
+  "diagnostic/logs/guard.command.json": {
+    "bytes": 365,
+    "sha256": "efa7c65a57f42516197912fb0ccc5823daf9b1dc9380684b875f3d42f9c8b3fc"
+  },
+  "diagnostic/logs/guard.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "diagnostic/logs/guard.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "diagnostic/logs/guard.stdout": {
+    "bytes": 1949,
+    "sha256": "144070e9ba5397a8930c061e45e2e909a101cc0035f001f1c123cd51038cf997"
+  },
+  "diagnostic/logs/inspect_apk.command.json": {
+    "bytes": 140,
+    "sha256": "bfc27419a5c0bf7ee6c7878e61a0f5921bbe9476d034ec5ee5ff5ef5d7dce5bd"
+  },
+  "diagnostic/logs/inspect_apk.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "diagnostic/logs/inspect_apk.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "diagnostic/logs/inspect_apk.stdout": {
+    "bytes": 1176,
+    "sha256": "70727fb240e8906bbb7c4a6107ced297ac3fae23a077972a698382f7f360b475"
+  },
+  "diagnostic/logs/runner.command.json": {
+    "bytes": 167,
+    "sha256": "5e74c2649b8c71ecc48bd52d9b648abad21f451e11997078fdc63da5743c895b"
+  },
+  "diagnostic/logs/runner.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "diagnostic/logs/runner.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "diagnostic/logs/runner.stdout": {
+    "bytes": 350,
+    "sha256": "2e653d8d6ae654aaaf624e7929a9706d9ab749df6d0b5d796f3582b89b4eb264"
+  },
+  "diagnostic/logs/stage_native.command.json": {
+    "bytes": 141,
+    "sha256": "bc5b3724d04ff1d55149189a7fd2673230632614dae21892500f476c9b36b004"
+  },
+  "diagnostic/logs/stage_native.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "diagnostic/logs/stage_native.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "diagnostic/logs/stage_native.stdout": {
+    "bytes": 1490,
+    "sha256": "d76924a267cf6ab2a48e9be8d9ec9a3dfb5793a9df53f6f46d1c3821f7a32c8a"
+  },
+  "diagnostic/logs/tsc.command.json": {
+    "bytes": 224,
+    "sha256": "b3e93ca6e5afe49448f96a304f3f7c47bbc4ad153d0104d4526adfeada91bf2b"
+  },
+  "diagnostic/logs/tsc.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "diagnostic/logs/tsc.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "diagnostic/logs/tsc.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "diagnostic/logs/vite.command.json": {
+    "bytes": 284,
+    "sha256": "7978c72ca831631d3f75b768f25835245cb01203735c2b495685dd7cb80d31d4"
+  },
+  "diagnostic/logs/vite.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "diagnostic/logs/vite.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "diagnostic/logs/vite.stdout": {
+    "bytes": 633,
+    "sha256": "e17cf91055fb0ed524f929802de1512ab91a2d77d414cc37111e3a205d1bd188"
+  },
+  "diagnostic/main.tsx.diff": {
+    "bytes": 643,
+    "sha256": "0b4a629ddcd177f6420c056e989aeac4e9c761e253c59fc8f3094ae754a6eaec"
+  },
+  "diagnostic/print-build-inputs.gradle": {
+    "bytes": 270,
+    "sha256": "0ef021d778772c5cd19c0e3be6378b9bcd4cb338182484db00547a42c70e538b"
+  },
+  "diagnostic/retire.py": {
+    "bytes": 934,
+    "sha256": "93ba23b3305bd65a8c370cd9678d80157d0987985bd0a7e11e9ab3fd8413d625"
+  },
+  "diagnostic/run.py": {
+    "bytes": 596,
+    "sha256": "bc0e81911cc1c829c6115c4cd689d40acc2e5ffb2a497b4ab35a07e0b92025a3"
+  },
+  "diagnostic/stage_native.py": {
+    "bytes": 2425,
+    "sha256": "3a5cd74f2b62c834960c9c4f53ca5cd365a77de5e39ccbe467b98ea1024ba4bc"
+  },
+  "diagnostic/tauri.android-a.conf.json.diff": {
+    "bytes": 498,
+    "sha256": "ff564d6a416a0676638a959623a816d125d123dc8be84c137e10a8df5c1f2c07"
+  },
+  "diagnostic/verify_embedded_assets.mjs": {
+    "bytes": 2263,
+    "sha256": "c3334a855ec8b8354e9658adf3588c285499bfb57bfa099c46e3b086dd6a6563"
+  },
+  "drive.json": {
+    "bytes": 4153,
+    "sha256": "e7d6f0fa57d44605c3ab9df422e73987c08caa91109d0fa105dcb894a10a7085"
+  },
+  "normal/APK_BUILD_SOURCE_HASHES.json": {
+    "bytes": 26555,
+    "sha256": "57524a27aacad0c9fc8412f489cb6c35eb858fbe906fe790829716d5faa7f97d"
+  },
+  "normal/ASSET_SOURCE_HASHES.json": {
+    "bytes": 492,
+    "sha256": "68d6b395b8e86d29c65fd2ba0b46a93b8b76d4c5441e14fa64d8a2e5b9957cc5"
+  },
+  "normal/assemble_apk.py": {
+    "bytes": 1202,
+    "sha256": "f37f01b2eba34add7d2f1acf4bf68f291b6605add3c4e3d6741b313da9f0d90e"
+  },
+  "normal/build.py": {
+    "bytes": 820,
+    "sha256": "28c6ab5c4d9b707c6ff09dae2af72282db94369bb5cc01a38d8ab8d8760a6454"
+  },
+  "normal/build_arm64.py": {
+    "bytes": 3351,
+    "sha256": "307cd0588b325a8256b34654b522d012b910aeb4999d8864a3d12b5641cd5c30"
+  },
+  "normal/evidence/APK_INSPECTION.json": {
+    "bytes": 85216,
+    "sha256": "238352f88c670971114bb8b54c60744f3ad986d47364626790b360c529568e90"
+  },
+  "normal/evidence/NATIVE_ARTIFACT_CUSTODY.json": {
+    "bytes": 940,
+    "sha256": "22a816bf93c099c229522113fb7e1ceb1eb2e56b23fc527e38f439aa738cecbe"
+  },
+  "normal/evidence/NATIVE_STAGING.json": {
+    "bytes": 6424,
+    "sha256": "439bb9d8c95b30dfcb09b26b955550d364c3d1adb5fbefbc23de3077cbe96a0e"
+  },
+  "normal/evidence/compiled-context/liblife_os_lib.d": {
+    "bytes": 5078,
+    "sha256": "b5acea5f04548377116d69095277a9dfe54f81825edf16ce4aac6e902a42cdf5"
+  },
+  "normal/evidence/embedded.json": {
+    "bytes": 3043,
+    "sha256": "eb4e689d27cb645c3cf4c803a3e7e6e9022ac28f1ab0c5e31dd371497b6dee72"
+  },
+  "normal/evidence/merged-AndroidManifest.xml": {
+    "bytes": 3277,
+    "sha256": "d42f234f0cfc408cc204ad4463469ad374a92916860023665644306f39e0e402"
+  },
+  "normal/evidence/packaging-cache.json": {
+    "bytes": 108698,
+    "sha256": "91aa6ec0f6521767fa7041170f3e1e9244bc9526e2ca4099f588ed5c8f46e399"
+  },
+  "normal/evidence/symbol-custody.json": {
+    "bytes": 174,
+    "sha256": "c9ba5b6d2d6f7b6d8b581de980709de69b77d530527f9e812772ce442cd25692"
+  },
+  "normal/inspect_apk.py": {
+    "bytes": 3418,
+    "sha256": "9812003ba5a2fea2b9c2b1e40369ddd9e807299df96bb4e74346fdcac8012853"
+  },
+  "normal/logs/assemble_apk.command.json": {
+    "bytes": 155,
+    "sha256": "010fa24f230c338464dfd7be21f0ea162bdb8ebacffd85f2c4a14ad70d5b9c9e"
+  },
+  "normal/logs/assemble_apk.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "normal/logs/assemble_apk.stderr": {
+    "bytes": 891,
+    "sha256": "a0e3540e9538015d08e15c48aae25a4db074b92a7dfa9f711752e55b92949a1f"
+  },
+  "normal/logs/assemble_apk.stdout": {
+    "bytes": 7656,
+    "sha256": "3d889451c7de98583cb1b4a13d46f5fbadff4fbad9184c4343b9a2a8cb68f852"
+  },
+  "normal/logs/build_arm64.command.json": {
+    "bytes": 154,
+    "sha256": "b973393dd2e49cda7cbff36f8d308079cd8fe3ef86619934ac776523ca8e0352"
+  },
+  "normal/logs/build_arm64.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "normal/logs/build_arm64.stderr": {
+    "bytes": 23543,
+    "sha256": "cddc1c2bb8ccd64e65f662843d7133510d4a4f46949c4508fc57684243563e5c"
+  },
+  "normal/logs/build_arm64.stdout": {
+    "bytes": 3090,
+    "sha256": "6cf685da21ea9e12ec4f792949cde97d3754ecd529489a409e5bfc57448d87d8"
+  },
+  "normal/logs/embedded.command.json": {
+    "bytes": 211,
+    "sha256": "ec3c8a5cbd0cafe2df1098b4a64d02c5bff6473aab1b61b8af8c4ad9c7a427fb"
+  },
+  "normal/logs/embedded.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "normal/logs/embedded.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "normal/logs/embedded.stdout": {
+    "bytes": 123,
+    "sha256": "29676aecf9aa10867a22b8a2093e7067531ba8caba426e968aacc2126060ee81"
+  },
+  "normal/logs/inspect_apk.command.json": {
+    "bytes": 154,
+    "sha256": "c6ce0d894f7286ad3f4befc3a8cd14ce4c521afd1f32861005d6cb737e140a16"
+  },
+  "normal/logs/inspect_apk.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "normal/logs/inspect_apk.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "normal/logs/inspect_apk.stdout": {
+    "bytes": 1183,
+    "sha256": "1d76f9937129ad032a59cf68c93fa08a835a61076fb89811b7751f71e8ab348b"
+  },
+  "normal/logs/stage_native.command.json": {
+    "bytes": 155,
+    "sha256": "2ef6f693626ed7d947b59d49df9f3e8dbbe2e3fbafc1abce36654ca8c3fccd2f"
+  },
+  "normal/logs/stage_native.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "normal/logs/stage_native.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "normal/logs/stage_native.stdout": {
+    "bytes": 1532,
+    "sha256": "ade29d375cc5d56fb865ff9b6909b67fe801f0698c517b8defef3da3079a0289"
+  },
+  "normal/logs/vite.command.json": {
+    "bytes": 298,
+    "sha256": "1486aeadc0b4d7f736a48a7fb3fb73de996430d8e41b557a6943d07589afd83a"
+  },
+  "normal/logs/vite.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "normal/logs/vite.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "normal/logs/vite.stdout": {
+    "bytes": 499,
+    "sha256": "ff5b65b772db3bdf7cb830d1184c491db6fd1e82bf5b7346a7b1d3bf0ed8f969"
+  },
+  "normal/main.tsx.diff": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "normal/print-build-inputs.gradle": {
+    "bytes": 270,
+    "sha256": "0ef021d778772c5cd19c0e3be6378b9bcd4cb338182484db00547a42c70e538b"
+  },
+  "normal/retire.py": {
+    "bytes": 934,
+    "sha256": "93ba23b3305bd65a8c370cd9678d80157d0987985bd0a7e11e9ab3fd8413d625"
+  },
+  "normal/run.py": {
+    "bytes": 596,
+    "sha256": "bc0e81911cc1c829c6115c4cd689d40acc2e5ffb2a497b4ab35a07e0b92025a3"
+  },
+  "normal/stage_native.py": {
+    "bytes": 2432,
+    "sha256": "8f3436fd05680ae74d19b0114c085ccebcb05bb301544356c657fb32fe6b0619"
+  },
+  "normal/tauri.android-a.conf.json.diff": {
+    "bytes": 494,
+    "sha256": "c7c71a120f95e5e8645ac5d68941af7ddcd9ac0a4db8f675db9678ba496c023e"
+  },
+  "normal/verify_embedded_assets.mjs": {
+    "bytes": 2270,
+    "sha256": "6986ca5a97ee09ba0af7b10aed421fa7be3f4a4d39589aeac99718d30f81c590"
+  },
+  "runner/apk-build-1797518277360876619-align-runner.json": {
+    "bytes": 523,
+    "sha256": "46a80df61b47020aa6dd9d60839487fd7a7465629b061517923343175ff87765"
+  },
+  "runner/apk-build-1797518277360876619-align-runner.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-align-runner.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-alignment-check-runner.json": {
+    "bytes": 445,
+    "sha256": "3310117cdd181e098a359fac81c54e131268195509f8c42a1a606ce994e0212a"
+  },
+  "runner/apk-build-1797518277360876619-alignment-check-runner.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-alignment-check-runner.stdout": {
+    "bytes": 400,
+    "sha256": "6c8f472025268bbe29cd58584367654614dc37268ae48b3fef9ae8ed889b6d9c"
+  },
+  "runner/apk-build-1797518277360876619-badging-runner.json": {
+    "bytes": 414,
+    "sha256": "ddde2356fee879688bb5b72c8acae8541eee1d8ac154360f488c164d9fc686e8"
+  },
+  "runner/apk-build-1797518277360876619-badging-runner.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-badging-runner.stdout": {
+    "bytes": 609,
+    "sha256": "0cbe1a1c8f875d0257245298b7ba102d94446dffa0c8d2c8c7f1513d674b6ad7"
+  },
+  "runner/apk-build-1797518277360876619-d8-runner.json": {
+    "bytes": 607,
+    "sha256": "06b89ab90b5056cfe824d739ed00793c863732be2507bb7ee92827f15280275d"
+  },
+  "runner/apk-build-1797518277360876619-d8-runner.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-d8-runner.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-jar-runner.json": {
+    "bytes": 514,
+    "sha256": "d4da29a612e32e79376fa6e70650a36fc43caeaa432bd307c180a45ccae75502"
+  },
+  "runner/apk-build-1797518277360876619-jar-runner.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-jar-runner.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-javac-proof.json": {
+    "bytes": 2284,
+    "sha256": "4774377916ac61db9304003749644d4855be160bfc14cfbc3a377aee13fb7b79"
+  },
+  "runner/apk-build-1797518277360876619-javac-proof.stderr": {
+    "bytes": 268,
+    "sha256": "312e9bd919c699a2f8409f70240177012720c94095f0f4374d44152defc50f7e"
+  },
+  "runner/apk-build-1797518277360876619-javac-proof.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-javac-runner.json": {
+    "bytes": 895,
+    "sha256": "af16a0b8c3a9acf899fa7857fece72160a4f5a5f8265d89d00a26b5cc35fee46"
+  },
+  "runner/apk-build-1797518277360876619-javac-runner.stderr": {
+    "bytes": 268,
+    "sha256": "312e9bd919c699a2f8409f70240177012720c94095f0f4374d44152defc50f7e"
+  },
+  "runner/apk-build-1797518277360876619-javac-runner.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-manifest-runner.json": {
+    "bytes": 709,
+    "sha256": "6dbe234fcaeb6691b5fdb3c4f807ad4c5c7b04b3ec18a5b6762b3196d16fe124"
+  },
+  "runner/apk-build-1797518277360876619-manifest-runner.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-manifest-runner.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-manifest-tree-runner.json": {
+    "bytes": 459,
+    "sha256": "d96f4513a84ecd8164de2ff34cd2468735e55947cc2a141a3e53edd1f5a1905f"
+  },
+  "runner/apk-build-1797518277360876619-manifest-tree-runner.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-manifest-tree-runner.stdout": {
+    "bytes": 2216,
+    "sha256": "9e5a75bcfe43aafe7b2929a043b9dd5f67b9ffcecf266da797e5efbc8428e034"
+  },
+  "runner/apk-build-1797518277360876619-sign-runner.json": {
+    "bytes": 740,
+    "sha256": "c4a6bdebde3e1b83d815064ba934fd3b5b98a7930e7b1fd93a5f21e72d2a5554"
+  },
+  "runner/apk-build-1797518277360876619-sign-runner.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-sign-runner.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-verify-runner.json": {
+    "bytes": 442,
+    "sha256": "da9768cb81a3a25e8f9cc3ac821ab360bfa7e3ea16ef6955d807fb03d006b4a7"
+  },
+  "runner/apk-build-1797518277360876619-verify-runner.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runner/apk-build-1797518277360876619-verify-runner.stdout": {
+    "bytes": 954,
+    "sha256": "bd66cc6ca6f2b76f286254107f44398ba6a5a160b8e2735579f6673f97a3f32e"
+  }
+}

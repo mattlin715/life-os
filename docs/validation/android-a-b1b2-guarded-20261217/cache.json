@@ -1,0 +1,9 @@
+{
+  "retained": "/workspace/a-android-stage-20261202/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+  "sha256": "bfa32a99ca53b5cf207f0b6ddfd5488082c46405346fc7e62746f53f49beee58",
+  "retired_duplicate_gradle_intermediates": [
+    "/workspace/a-android-stage-20261202/apk-source/src-tauri/gen/android/app/build/intermediates/merged_native_libs/debug/mergeDebugNativeLibs/out/lib/arm64-v8a/liblife_os_lib.so",
+    "/workspace/a-android-stage-20261202/apk-source/src-tauri/gen/android/app/build/intermediates/merged_jni_libs/debug/mergeDebugJniLibFolders/out/arm64-v8a/liblife_os_lib.so",
+    "/workspace/a-android-stage-20261202/apk-source/src-tauri/gen/android/app/build/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/arm64-v8a/liblife_os_lib.so"
+  ]
+}

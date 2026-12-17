@@ -1,0 +1,14 @@
+{
+  "label": "verify-runner",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/apksigner",
+    "verify",
+    "--verbose",
+    "--print-certs",
+    "/workspace/a-ui-guard-20261217/runner/artifacts/LifeOS-A-B1B2-Instrumentation-r11.apk"
+  ],
+  "cwd": "/workspace/a-ui-guard-20261217/runner/apk-build-1797518277360876619",
+  "started": 1797518284.7609587,
+  "exit": 0,
+  "finished": 1797518285.0461326
+}

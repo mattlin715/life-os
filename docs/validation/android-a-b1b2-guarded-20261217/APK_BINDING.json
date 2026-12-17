@@ -1,0 +1,32 @@
+[
+  {
+    "variant": "diagnostic",
+    "versionCode": 13,
+    "file": "LifeOS-Android-A-Diagnostic-0.3.12-vc13-arm64-35b40a297188.apk",
+    "size": 34736222,
+    "sha256": "35b40a297188ec692419a1b1c4be2d93605c09656683066ef3b45a0ed6f0f58e",
+    "signer_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+    "device": "not_run",
+    "distribution": "restricted Drive; server size and checksum verified"
+  },
+  {
+    "variant": "runner",
+    "versionCode": 11,
+    "file": "LifeOS-A-B1B2-Instrumentation-r11-c8145daee4f3.apk",
+    "size": 29075,
+    "sha256": "c8145daee4f3d45ccd42538df66085b0a24c029c9c04047b54b963928db4034d",
+    "signer_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+    "device": "not_run",
+    "distribution": "restricted Drive; server size and checksum verified"
+  },
+  {
+    "variant": "normal",
+    "versionCode": 14,
+    "file": "LifeOS-Android-A-0.3.13-vc14-arm64-fa4c191ddd30.apk",
+    "size": 34732702,
+    "sha256": "fa4c191ddd306470a266f70e03eb15de3c2ffa90e7b719c499d9dea3d216c622",
+    "signer_sha256": "29820760733987b9805c14c52cceaddc1cf13964f8a82e7a1986afc337fdfd68",
+    "device": "not_run",
+    "distribution": "pending diagnostic reconciliation"
+  }
+]

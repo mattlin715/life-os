@@ -1,0 +1,2 @@
+/workspace/a-ui-guard-20261217/normal/apk-source/dist frozen IPC; bridge False spy writes []
+/workspace/a-ui-guard-20261217/apk-source/dist frozen IPC; bridge True spy writes ['begin', 'submit', 'ack']
