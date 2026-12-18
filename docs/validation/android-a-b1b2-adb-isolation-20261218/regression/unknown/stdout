@@ -1,0 +1,22 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[before-com.lifeos.review.v15.a-path] exit=0
+[before-com.lifeos.review.v15.a-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-hash] exit=0
+[main-uid] exit=0
+[proof-uid] exit=0
+[main-root] exit=0
+[main-base-names] exit=0
+[before-pid] exit=1
+[post-crash-names] exit=0
+Unexpected A sidecar or missing material. Preserve and stop.
+Evidence ZIP: /workspace/a-adb-isolation-5a51b79c/regression/unknown/life-os-b1b2-normal-20261218T152056-a2627c7f.zip
+SHA-256: fd7307ed03802be3f2eabfd5e3ad35eb8b65ad12f972adf6c027ce5208909938
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

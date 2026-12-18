@@ -1,0 +1,12 @@
+{
+  "executable": "/workspace/a-android-stage-20261202/tools/android-sdk/platform-tools/adb",
+  "args": [
+    "-H",
+    "127.0.0.1",
+    "-P",
+    "44739",
+    "devices",
+    "-l"
+  ],
+  "requested_utc": "2026-12-18T15:19:42.9409777+00:00"
+}

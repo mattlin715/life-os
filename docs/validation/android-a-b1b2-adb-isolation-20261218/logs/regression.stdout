@@ -1,0 +1,17 @@
+bad_binding 1 (0, 0) True
+mismatch 1 (0, 0) True
+dead 1 (0, 0) False
+disconnect 1 (0, 0) True
+valid 0 (1, 1) True
+unauthorized 1 (0, 0) True
+profile 1 (0, 0) True
+baseline 1 (0, 0) True
+live 1 (0, 0) True
+unknown 1 (0, 0) True
+db 1 (0, 0) True
+corrupt 1 (0, 0) True
+install 1 (1, 0) True
+apkchange 1 (1, 0) True
+postdb 1 (1, 0) True
+timeout 1 (1, 1) True
+wrong_lock 1 (1, 1) True

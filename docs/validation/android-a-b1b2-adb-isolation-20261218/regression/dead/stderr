@@ -1,0 +1,5 @@
+Exception: /workspace/a-android-publish-20261202/tests/android-a-platform/windows/Install-Normal.ps1:353
+Line |
+ 353 |  if($failed){throw 'Normal update stopped; return evidence. Do not rer …
+     |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Normal update stopped; return evidence. Do not rerun.

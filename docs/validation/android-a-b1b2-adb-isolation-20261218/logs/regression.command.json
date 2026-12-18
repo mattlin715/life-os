@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "tests/android-a-platform/test_install_normal.py",
+    "/workspace/a-android-b1b2-20261216/tools/powershell-7.4.13/pwsh",
+    "/workspace/a-delete-guard-20261217/normal/artifacts",
+    "/workspace/a-adb-isolation-5a51b79c/regression"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202"
+}

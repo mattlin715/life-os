@@ -16,11 +16,99 @@ $approvedInstallPaths=@{}
 foreach($name in $artifacts.Keys){$p=(Resolve-Path -LiteralPath (Join-Path $ApkDirectory $name)).Path;if((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant() -ne $artifacts[$name]){throw 'Local APK hash differs; no device command run.'};$approvedInstallPaths[$p]=$artifacts[$name]}
 $run='b1b2-normal-'+[DateTimeOffset]::UtcNow.ToString('yyyyMMddTHHmmss')+'-'+[Guid]::NewGuid().ToString('N').Substring(0,8)
 $dir=Join-Path $EvidenceParent ('life-os-'+$run);if(Test-Path -LiteralPath $dir){throw 'Existing evidence directory'};$null=New-Item -ItemType Directory -Path $dir
-$control=@{counter=0;serial=$null};$failed=$false;$phase='preflight';$mainUpdated=$false;$installAttempted=$false;$startAttempted=$false
+$control=@{counter=0;serial=$null;started=$false};$failed=$false;$phase='preflight';$mainUpdated=$false;$installAttempted=$false;$startAttempted=$false
 function Save-Json([string]$Name, $Value) {
     $bytes = $utf8.GetBytes(($Value | ConvertTo-Json -Depth 16))
     $s = [IO.File]::Open((Join-Path $dir $Name), [IO.FileMode]::CreateNew)
     try { $s.Write($bytes,0,$bytes.Length); $s.Flush($true) } finally { $s.Dispose() }
+}
+# Only this controller's foreground process can own the session. Never start
+# the client against the shared server or use "kill-server" as cleanup.
+function Set-LifeOsEnvironment([Diagnostics.ProcessStartInfo]$Info) {
+    foreach($name in @('ADB_SERVER_SOCKET','ANDROID_ADB_SERVER_ADDRESS','ANDROID_ADB_SERVER_PORT','ANDROID_SERIAL','ADB_TRACE')) {
+        $Info.EnvironmentVariables.Remove($name)
+    }
+    $Info.EnvironmentVariables['ADB_LOCAL_TRANSPORT_MAX_PORT']='5553'
+    $Info.EnvironmentVariables['ADB_MDNS_AUTO_CONNECT']='0'
+    $Info.EnvironmentVariables['ADB_MDNS']='0'
+}
+function Confirm-LifeOsServer {
+    if(-not $control.started -or $control.server.HasExited -or $control.server.Id -ne $control.owner -or $control.server.StartTime.ToUniversalTime().Ticks -ne $control.birth) {
+        throw 'Private ADB owner lost. No fallback or restart.'
+    }
+}
+function Start-LifeOsServer {
+    $key=Join-Path $EvidenceParent 'life-os-b1b2-normal-20261218T141330-5a51b79c\002-model.command.json'
+    $prior=[IO.File]::ReadAllBytes($key)
+    $digest=[Security.Cryptography.SHA256]::Create()
+    try { $sum=([BitConverter]::ToString($digest.ComputeHash($prior))).Replace('-','').ToLowerInvariant() } finally { $digest.Dispose() }
+    if($sum -cne '1d1cf2f2ad3a9d9f2f1e5e9db909825cf95b42798f788e03ac1a1d168107d84e'){throw 'Prior target record does not match'}
+    # Read only the serial as data. No recorded command is evaluated.
+    $targetSerial=($utf8.GetString($prior) | ConvertFrom-Json).args[1]
+    if($targetSerial -cnotmatch '^[A-Za-z0-9]+$' -or (Hash-Text $targetSerial) -cne $expectedSerial){throw 'Target hash mismatch'}
+    $listener=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0)
+    try {
+        $listener.Start()
+        $control.port=$listener.LocalEndpoint.Port
+    } finally { $listener.Stop() }
+    if($control.port -le 1024 -or $control.port -eq 5037 -or ($control.port -ge 5554 -and $control.port -le 5585)){throw 'Unusable local port'}
+    $endpoint='tcp:localhost:'+$control.port
+    $child=New-Object Diagnostics.Process
+    $control.server=$child
+    $child.StartInfo.FileName=$adb
+    $child.StartInfo.Arguments='-L '+$endpoint+' --one-device '+$targetSerial+' server nodaemon'
+    $child.StartInfo.UseShellExecute=$false
+    $child.StartInfo.CreateNoWindow=$true
+    $child.StartInfo.RedirectStandardOutput=$true
+    $child.StartInfo.RedirectStandardError=$true
+    Set-LifeOsEnvironment $child.StartInfo
+    Save-Json 'PRIVATE_SERVER.json' @{port=$control.port;serial_sha256=$expectedSerial;args=@('-L',$endpoint,'--one-device','<target>','server','nodaemon');prior_record_sha256=$sum;adb_sha256=(Get-FileHash -LiteralPath $adb -Algorithm SHA256).Hash.ToLowerInvariant()}
+    if(-not $child.Start()){throw 'Private server failed to start'}
+    $control.started=$true
+    $control.owner=$child.Id
+    $control.birth=$child.StartTime.ToUniversalTime().Ticks
+    $control.outTask=$child.StandardOutput.ReadToEndAsync()
+    $control.errTask=$child.StandardError.ReadToEndAsync()
+    $listening=$false
+    for($i=0;$i -lt 80;$i++){
+        Confirm-LifeOsServer
+        $bound=@([Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners() | Where-Object {$_.Port -eq $control.port})
+        if($bound.Count -gt 0){
+            if($bound.Count -ne 1 -or $bound[0].Address.ToString() -ne '127.0.0.1'){throw 'Unexpected listener address'}
+            $listening=$true
+            break
+        }
+        Start-Sleep -Milliseconds 125
+    }
+    if(-not $listening){throw 'No private ADB listener'}
+    if([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT){
+        $owners=@(Get-NetTCPConnection -LocalAddress '127.0.0.1' -LocalPort $control.port -State Listen -ErrorAction Stop)
+        if($owners.Count -ne 1 -or $owners[0].OwningProcess -ne $control.owner){throw 'Unexpected private listener PID'}
+    }
+    Confirm-LifeOsServer
+    Save-Json 'PRIVATE_OWNER.json' @{pid=$control.owner;birth=$control.birth;port=$control.port;endpoint=$endpoint}
+    Start-Sleep -Seconds 3
+}
+function Close-LifeOsServer {
+    if(-not $control.started){return}
+    $child=$control.server
+    try {
+        $ended=$child.HasExited
+        if(-not $ended){
+            Confirm-LifeOsServer
+            # Same process object returned by Start(), no PID lookup, tree or other server.
+            $child.Kill()
+        }
+        if(-not $child.WaitForExit(5000)){throw 'Unable to confirm private process exit'}
+        foreach($item in @('out','err')){
+            $task=$control[$item+'Task']
+            if($null -ne $task -and $task.Wait(2500)){
+                [IO.File]::WriteAllText((Join-Path $dir ('server.std'+$item)),$task.GetAwaiter().GetResult(),$utf8)
+            }
+        }
+        Save-Json 'PRIVATE_EXIT.json' @{pid=$control.owner;birth=$control.birth;already_exited=$ended;exit=$child.ExitCode}
+        if($ended){throw 'Private server exited early'}
+    } finally { $child.Dispose() }
 }
 function Format-LifeOsAdbArguments {
     param([string[]]$Command,[string]$Serial,[hashtable]$ApprovedInstallPaths)
@@ -33,6 +121,8 @@ function Format-LifeOsAdbArguments {
         if (-not $ApprovedInstallPaths.ContainsKey($Command[-1])) { throw 'Unapproved local APK path.' }
     }
     $argv = if ($Serial) { @('-s',$Serial) + $Command } else { $Command }
+    Confirm-LifeOsServer
+    $argv=@('-H','127.0.0.1','-P',[string]$control.port)+$argv
     for ($i=0; $i -lt $argv.Count; $i++) {
         $a = $argv[$i]
         if ($isInstall -and $i -eq ($argv.Count - 1)) {
@@ -70,6 +160,8 @@ function Step {
     $p.StartInfo.RedirectStandardOutput=$true;$p.StartInfo.RedirectStandardError=$true
     $exit=$null;$timedOut=$false;$failure=$null
     try {
+        Set-LifeOsEnvironment $p.StartInfo
+        Confirm-LifeOsServer
         $null=$p.Start()
         $ot=$p.StandardOutput.BaseStream.CopyToAsync($o);$et=$p.StandardError.BaseStream.CopyToAsync($e)
         if(-not $p.WaitForExit($Timeout)) { $timedOut=$true;$p.Kill();$p.WaitForExit() }
@@ -78,6 +170,8 @@ function Step {
     Save-Json ($prefix+'.result.json') ([ordered]@{exit=$exit;timed_out=$timedOut;wrapper_error=$failure;finished_utc=[DateTimeOffset]::UtcNow.ToString('o')})
     Write-Host "[$Name] exit=$exit"
     if($timedOut -or $failure -or $AllowedExit -notcontains $exit) { throw "$Name failed/unknown. Preserve evidence; do not retry." }
+    Confirm-LifeOsServer
+    if([IO.File]::ReadAllText($errPath,$utf8) -match '(?i)daemon not running|daemon started|server version|protocol fault|killing\.\.\.'){throw 'Private ADB transport changed; stop'}
     $text=if($Binary){$null}else{[IO.File]::ReadAllText($outPath,[Text.Encoding]::UTF8)}
     return [pscustomobject]@{stdout=$text;path=$outPath;exit=$exit}
 }
@@ -183,6 +277,9 @@ function Assert-Quiescent([string]$Name){
 }
 try {
     Save-Json 'RUN_CONTEXT.json' @{source='9404e2e10849efa43314109b9b4255dad3beab5a';apk=$artifacts[$normalName];old_main=$expectedApk;protected_db=$expectedDb;prior_zip='44a10be40af7a05ee9ca2ff1d097045965c3113ec23b1e50a49ebf1cb88d7057';run=$run;prior_exit=255;scope='Verify post-crash bytes before normal update, then one normal start. No instrumentation, mutation replay or removal.'}
+    $phase='isolated_adb'
+    Start-LifeOsServer
+    $phase='preflight'
     $devices=(Step 'devices' @('devices','-l')).stdout
     $target=Select-AuthorizedTarget $devices
     $control.serial=$target.serial
@@ -235,13 +332,18 @@ try {
     $failed=$true
     Save-Json 'STOP.json' @{phase=$phase;run=$run;error=$_.ToString();install_attempted=$installAttempted;main_update_verified=$mainUpdated;start_attempted=$startAttempted;instruction='Preserve files. No retries, clears or downgrades.'}
     Write-Host $_.ToString()
-    if($startAttempted){
+    if($startAttempted -and $control.started -and -not $control.server.HasExited){
         try{
             $null=Step 'normal-exit-info' @('shell','dumpsys','activity','exit-info',$main)
             $null=Step 'normal-logcat' @('logcat','-d','-b','main','-b','crash','-v','threadtime','--uid=10246')
         }catch{Save-Json 'MISSING_LOGS.json' @{error=$_.ToString()}}
     }
 } finally {
+    try { Close-LifeOsServer } catch {
+        $failed=$true
+        Save-Json 'SERVER_STOP.json' @{error=$_.ToString();instruction='Preserve evidence; do not retry or kill any process'}
+        Write-Host $_.ToString()
+    }
     $rows=@(Get-ChildItem -LiteralPath $dir -File -Recurse | Sort-Object FullName | ForEach-Object {[ordered]@{path=$_.FullName.Substring($dir.Length+1);bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}})
     Save-Json 'FILE_HASHES.json' $rows
     $zip=$dir+'.zip';Compress-Archive -LiteralPath $dir -DestinationPath $zip -CompressionLevel Optimal

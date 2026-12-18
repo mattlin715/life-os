@@ -1,0 +1,138 @@
+[
+  {
+    "case": "bad_binding",
+    "mock_installs": 0,
+    "mock_starts": 0,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  },
+  {
+    "case": "mismatch",
+    "mock_installs": 0,
+    "mock_starts": 0,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  },
+  {
+    "case": "dead",
+    "mock_installs": 0,
+    "mock_starts": 0,
+    "exit": 1,
+    "ok": false,
+    "device_calls": 0
+  },
+  {
+    "case": "disconnect",
+    "mock_installs": 0,
+    "mock_starts": 0,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  },
+  {
+    "case": "valid",
+    "mock_installs": 1,
+    "mock_starts": 1,
+    "exit": 0,
+    "ok": true,
+    "device_calls": 0
+  },
+  {
+    "case": "unauthorized",
+    "mock_installs": 0,
+    "mock_starts": 0,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  },
+  {
+    "case": "profile",
+    "mock_installs": 0,
+    "mock_starts": 0,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  },
+  {
+    "case": "baseline",
+    "mock_installs": 0,
+    "mock_starts": 0,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  },
+  {
+    "case": "live",
+    "mock_installs": 0,
+    "mock_starts": 0,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  },
+  {
+    "case": "unknown",
+    "mock_installs": 0,
+    "mock_starts": 0,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  },
+  {
+    "case": "db",
+    "mock_installs": 0,
+    "mock_starts": 0,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  },
+  {
+    "case": "corrupt",
+    "mock_installs": 0,
+    "mock_starts": 0,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  },
+  {
+    "case": "install",
+    "mock_installs": 1,
+    "mock_starts": 0,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  },
+  {
+    "case": "apkchange",
+    "mock_installs": 1,
+    "mock_starts": 0,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  },
+  {
+    "case": "postdb",
+    "mock_installs": 1,
+    "mock_starts": 0,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  },
+  {
+    "case": "timeout",
+    "mock_installs": 1,
+    "mock_starts": 1,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  },
+  {
+    "case": "wrong_lock",
+    "mock_installs": 1,
+    "mock_starts": 1,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  }
+]

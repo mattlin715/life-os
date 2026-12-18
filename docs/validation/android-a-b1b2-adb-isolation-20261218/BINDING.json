@@ -1,0 +1,14 @@
+{
+  "parent": "5446b5001b1d402145bdd2586a11a67e12f08096",
+  "zip_sha256": "f0ae9ff87e856293e4e2d0d09495c6623999597ef0bf7b61e84b82bd00940e14",
+  "input_records_verified": 11,
+  "prior_model_command": "1d1cf2f2ad3a9d9f2f1e5e9db909825cf95b42798f788e03ac1a1d168107d84e",
+  "controller_sha256": "3e3bbc785100f59ddda294e167f85da91949df9f51f82aa38989818988f91848",
+  "harness_sha256": "a9e655e10f895a1e88ca8fd19a7a5de4cd712be220eac7c0871e5e1d8ce232cd",
+  "first_harness": "7c09e03442e6f9451d255ec8ea2912e14779dd4569e3b408112007a54c82c1a7",
+  "unchanged_apk_sha256": "659673fb891b8971168f5311dc4df0981bb71893834d120a479f1a3eaf466e83",
+  "protected_files_checked": 1185,
+  "index_unchanged": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "formal_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "sequence": 23
+}

@@ -1,0 +1,9 @@
+{
+  "start_attempted": false,
+  "instruction": "Preserve files. No retries, clears or downgrades.",
+  "phase": "isolated_adb",
+  "run": "b1b2-normal-20261218T152036-156c80c0",
+  "main_update_verified": false,
+  "error": "Private ADB owner lost. No fallback or restart.",
+  "install_attempted": false
+}

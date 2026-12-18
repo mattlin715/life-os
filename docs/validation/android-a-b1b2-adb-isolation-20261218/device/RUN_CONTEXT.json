@@ -1,0 +1,10 @@
+{
+    "apk":  "659673fb891b8971168f5311dc4df0981bb71893834d120a479f1a3eaf466e83",
+    "old_main":  "5ea69528e5d4242c3063bf00d68f0da134cf814efdcd816f630f5be43057d0d6",
+    "run":  "b1b2-normal-20261218T141330-5a51b79c",
+    "source":  "9404e2e10849efa43314109b9b4255dad3beab5a",
+    "protected_db":  "bf33aeab622054ce4f3123335cd0df87693d46a7446c5ef1e682d09c9b9072fc",
+    "scope":  "Verify post-crash bytes before normal update, then one normal start. No instrumentation, mutation replay or removal.",
+    "prior_zip":  "44a10be40af7a05ee9ca2ff1d097045965c3113ec23b1e50a49ebf1cb88d7057",
+    "prior_exit":  255
+}

@@ -1,0 +1,5 @@
+[devices] exit=0
+Private ADB transport changed; stop
+Evidence ZIP: /workspace/a-adb-isolation-5a51b79c/regression/mismatch/life-os-b1b2-normal-20261218T152007-6fcd4289.zip
+SHA-256: 560bde5ded12daa467037a587eee46d99b7d287450529efe22df776315203251
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

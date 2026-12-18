@@ -1,0 +1,5 @@
+[devices] exit=0
+Expected exactly one entry for the authorized Zenfone 10; no other device is eligible.
+Evidence ZIP: /workspace/a-adb-isolation-5a51b79c/unix-private/life-os-b1b2-normal-20261218T151939-c4767030.zip
+SHA-256: 64062d37082231f72dcddb8fff8f1eeeb508573cff595e1428428799057e55d2
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

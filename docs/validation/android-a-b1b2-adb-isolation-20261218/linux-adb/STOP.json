@@ -1,0 +1,9 @@
+{
+  "install_attempted": false,
+  "start_attempted": false,
+  "main_update_verified": false,
+  "phase": "preflight",
+  "instruction": "Preserve files. No retries, clears or downgrades.",
+  "error": "Expected exactly one entry for the authorized Zenfone 10; no other device is eligible.",
+  "run": "b1b2-normal-20261218T151939-c4767030"
+}

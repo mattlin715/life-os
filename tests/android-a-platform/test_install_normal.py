@@ -1,7 +1,7 @@
 """Normal-only controller regression. Uses a local inert program and synthetic file exports."""
 from pathlib import Path
 import os,json,sys,subprocess
-pwsh,apks,out=map(Path,sys.argv[1:])
+pwsh,apks,out=map(Path,sys.argv[1:4])
 out.mkdir()
 mock=out/'inert-adb'
 mock.write_text(r'''#!/usr/bin/env python3
@@ -9,12 +9,30 @@ import sys,os,hashlib,json
 from pathlib import Path
 a=sys.argv[1:];case=os.environ['CASE'];serial=os.environ['TARGET_SERIAL']
 d=Path(os.environ['CASE_DIR']);fx=Path(os.environ['FIXTURE'])
+import socket,time
+if a[:1]==['-L']:
+ assert a[1].startswith('tcp:localhost:') and a[2:]==['--one-device',serial,'server','nodaemon']
+ port=int(a[1].split(':')[-1])
+ assert port!=5037 and os.getenv('ADB_LOCAL_TRANSPORT_MAX_PORT')=='5553' and os.getenv('ADB_MDNS_AUTO_CONNECT')=='0'
+ assert not os.getenv('ADB_SERVER_SOCKET')
+ if case=='dead':sys.exit(8)
+ sock=socket.socket();sock.bind(('127.0.0.1',port));sock.listen()
+ (d/'private').write_text(str(port))
+ for _ in range(1200):
+  if (d/'disconnect').exists():sys.exit(9)
+  time.sleep(.05)
+ sys.exit(1)
+assert a[:4]==['-H','127.0.0.1','-P',(d/'private').read_text()]
+a=a[4:]
 main='com.lifeos.review.v15.a'
 proof=main+'.b1b2'
 runner=proof+'.runner'
 apk={main:'5ea69528e5d4242c3063bf00d68f0da134cf814efdcd816f630f5be43057d0d6',runner:'91c795f3b936a2992cdfb4e76affff4d492d55f60a4d9ecff66ebc618cc1e9d5',proof:'19b9e93f9be29a68c25c396d6beddc4b0a6143f31ad0e9a4932b5ecca25434de'}
 normal='659673fb891b8971168f5311dc4df0981bb71893834d120a479f1a3eaf466e83'
 if a==['devices','-l']:
+ if case=='mismatch':print("adb server version (36) doesn't match this client (41); killing...",file=sys.stderr)
+ if case=='disconnect':
+  (d/'disconnect').touch();time.sleep(.3)
  print('List of devices attached\nemulator-5554 device\n'+serial+(' unauthorized' if case=='unauthorized' else ' device'))
  sys.exit()
 assert a[:2]==['-s',serial]
@@ -66,18 +84,32 @@ elif a[0]=='logcat':assert '--uid=10246' in a and '-d' in a
 else:raise ValueError(a)
 ''')
 mock.chmod(0o700)
-expected={'valid':(1,1,''),'unauthorized':(0,0,'not ready'),'profile':(0,0,'inventory'),'baseline':(0,0,'Installed source differs'),'live':(0,0,'Expected absent'),'unknown':(0,0,'sidecar'),'db':(0,0,'drifted'),'corrupt':(0,0,'export'),'install':(1,0,'failed/unknown'),'apkchange':(1,0,'Updated APK mismatch'),'postdb':(1,0,'drifted'),'timeout':(1,1,'Ambiguous launch'),'wrong_lock':(1,1,'lock not observed')}
+expected={'bad_binding':(0,0,'Prior target record'),'mismatch':(0,0,'transport changed'),'dead':(0,0,'Private server exited early'),'disconnect':(0,0,'Private ADB owner lost'),'valid':(1,1,''),'unauthorized':(0,0,'not ready'),'profile':(0,0,'inventory'),'baseline':(0,0,'Installed source differs'),'live':(0,0,'Expected absent'),'unknown':(0,0,'sidecar'),'db':(0,0,'drifted'),'corrupt':(0,0,'export'),'install':(1,0,'failed/unknown'),'apkchange':(1,0,'Updated APK mismatch'),'postdb':(1,0,'drifted'),'timeout':(1,1,'Ambiguous launch'),'wrong_lock':(1,1,'lock not observed')}
+if len(sys.argv)>4:
+    expected={name:expected[name] for name in sys.argv[4:]}
 rows=[]
 for case,(installs,starts,error) in expected.items():
     d=out/case;d.mkdir()
+    prior=d/'life-os-b1b2-normal-20261218T141330-5a51b79c'
+    prior.mkdir()
+    data=Path(os.environ['PRIOR_MODEL_RECORD']).read_bytes()
+    (prior/'002-model.command.json').write_bytes(data if case!='bad_binding' else data+b'x')
     cmd=[str(pwsh),'-NoProfile','-NonInteractive','-File',str(Path(__file__).parent/'windows/Install-Normal.ps1'),'-ApkDirectory',str(apks),'-AdbPath',str(mock),'-EvidenceParent',str(d),'-NoUnfinishedDraft']
-    res=subprocess.run(cmd,capture_output=True,env=dict(os.environ,CASE_DIR=str(d),CASE=case))
+    res=subprocess.run(cmd,capture_output=True,env=dict(os.environ,CASE_DIR=str(d),CASE=case,ADB_SERVER_SOCKET='tcp:localhost:5037'))
     (d/'stdout').write_bytes(res.stdout);(d/'stderr').write_bytes(res.stderr)
     calls=[json.loads(v) for v in (d/'calls').read_text().splitlines()] if (d/'calls').exists() else []
     actual=(sum(v[0]=='install' for v in calls),sum(v[:3]==['shell','am','start'] for v in calls))
     ok=actual==(installs,starts) and not any(set(v)&{'instrument','force-stop','clear','uninstall','settings','kill','reboot'} for v in calls)
     ok=ok and res.returncode==int(bool(error)) and error in res.stdout.decode(errors='replace') and len(list(d.glob('life-os-*/SUMMARY.json')))==int(not error)
-    if case=='unauthorized':ok=ok and not calls
+    if case in ('unauthorized','dead','mismatch','disconnect','bad_binding'):ok=ok and not calls
+    if case=='bad_binding':ok=ok and not (d/'private').exists()
+    if case not in ('bad_binding','dead','disconnect'):
+        record,=d.glob('life-os-*/PRIVATE_EXIT.json')
+        ok=ok and not json.loads(record.read_text())['already_exited']
+    if case=='dead':
+        stop,=d.glob('life-os-*/STOP.json')
+        early,=d.glob('life-os-*/PRIVATE_EXIT.json')
+        ok=ok and not (d/'private').exists() and json.loads(stop.read_text())['phase']=='isolated_adb' and json.loads(early.read_text())['already_exited']
     print(case,res.returncode,actual,ok,flush=True)
     rows.append(dict(case=case,mock_installs=actual[0],mock_starts=actual[1],exit=res.returncode,ok=ok,device_calls=0))
 (out/'results.json').write_text(json.dumps(rows,indent=2))

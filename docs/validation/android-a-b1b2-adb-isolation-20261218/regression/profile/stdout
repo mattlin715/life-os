@@ -1,0 +1,10 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+Unexpected user/profile inventory
+Evidence ZIP: /workspace/a-adb-isolation-5a51b79c/regression/profile/life-os-b1b2-normal-20261218T152038-ea4f851f.zip
+SHA-256: 87ffb67eb805152426117444cabcdcf2a36571f005711f5d2bd7f2fe48b8a0a4
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

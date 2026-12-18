@@ -1,0 +1,21 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[before-com.lifeos.review.v15.a-path] exit=0
+[before-com.lifeos.review.v15.a-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-hash] exit=0
+[main-uid] exit=0
+[proof-uid] exit=0
+[main-root] exit=0
+[main-base-names] exit=0
+[before-pid] exit=0
+Expected absent Life OS process; no automatic stop or restart
+Evidence ZIP: /workspace/a-adb-isolation-5a51b79c/regression/live/life-os-b1b2-normal-20261218T152050-8e15bb9c.zip
+SHA-256: 71d6a35b65fb772494f50d9af4b4d57750a2353933687fb997e064001431f1f1
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

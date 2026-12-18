@@ -1,0 +1,6 @@
+[devices] exit=0
+Private ADB owner lost. No fallback or restart.
+Private server exited early
+Evidence ZIP: /workspace/a-adb-isolation-5a51b79c/regression/disconnect/life-os-b1b2-normal-20261218T152013-e92c99bc.zip
+SHA-256: 24b5ae6606242c264aff27b6880c9a370ba502a62a65021921481685b38e58af
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

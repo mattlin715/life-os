@@ -1,0 +1,34 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[before-com.lifeos.review.v15.a-path] exit=0
+[before-com.lifeos.review.v15.a-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-hash] exit=0
+[main-uid] exit=0
+[proof-uid] exit=0
+[main-root] exit=0
+[main-base-names] exit=0
+[before-pid] exit=1
+[post-crash-names] exit=0
+[post-crash-hashes-before] exit=0
+[post-crash-identities-before] exit=0
+[post-crash-export-.v15-a.lock] exit=0
+[post-crash-export-v15-a-fresh.receipt.json] exit=0
+[post-crash-export-v15-a-synthetic.db] exit=0
+[post-crash-hashes-after] exit=0
+[post-crash-identities-after] exit=0
+[confirm-before-pid] exit=1
+[confirm-current-user] exit=0
+[confirm-diagnostic-path] exit=0
+[confirm-diagnostic-hash] exit=0
+[update-normal-once] exit=255
+update-normal-once failed/unknown. Preserve evidence; do not retry.
+Evidence ZIP: /workspace/a-adb-isolation-5a51b79c/regression/install/life-os-b1b2-normal-20261218T152113-7e276866.zip
+SHA-256: 90d5a201dd3ee46d90cbda83b7c7de44c62b3b1ad72fdee9144a743e7acc1ed1
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

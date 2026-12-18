@@ -1,0 +1,10 @@
+[
+  {
+    "case": "dead",
+    "mock_installs": 0,
+    "mock_starts": 0,
+    "exit": 1,
+    "ok": true,
+    "device_calls": 0
+  }
+]

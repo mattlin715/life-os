@@ -1,0 +1,11 @@
+{
+    "executable":  "<project>\\platform-tools\\adb.exe",
+    "args":  [
+                 "-s",
+                 "<target>",
+                 "shell",
+                 "getprop",
+                 "ro.product.model"
+             ],
+    "requested_utc":  "2026-12-18T14:13:34.1506439+00:00"
+}

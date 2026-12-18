@@ -1,0 +1,4 @@
+List of devices attached
+<target>        device product:JP_AI2302 model:ASUS_AI2302 device:ASUS_AI2302 transport_id:1
+emulator-5554          device product:SCG02_jp_kdi model:SCG02 device:SCG02 transport_id:2
+

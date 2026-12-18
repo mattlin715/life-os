@@ -1,0 +1,8 @@
+{
+    "executable":  "<project>\\platform-tools\\adb.exe",
+    "args":  [
+                 "devices",
+                 "-l"
+             ],
+    "requested_utc":  "2026-12-18T14:13:30.9205846+00:00"
+}

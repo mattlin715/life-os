@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/a-android-publish-20261202/tests/android-a-platform/test_install_normal.py", line 111, in <module>
+    early,=d.glob('life-os-*/PRIVATE_EXIT.json')
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

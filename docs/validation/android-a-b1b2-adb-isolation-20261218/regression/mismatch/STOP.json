@@ -1,0 +1,9 @@
+{
+  "error": "Private ADB transport changed; stop",
+  "start_attempted": false,
+  "main_update_verified": false,
+  "instruction": "Preserve files. No retries, clears or downgrades.",
+  "run": "b1b2-normal-20261218T152007-6fcd4289",
+  "phase": "preflight",
+  "install_attempted": false
+}

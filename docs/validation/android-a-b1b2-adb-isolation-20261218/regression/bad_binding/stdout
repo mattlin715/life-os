@@ -1,0 +1,4 @@
+Prior target record does not match
+Evidence ZIP: /workspace/a-adb-isolation-5a51b79c/regression/bad_binding/life-os-b1b2-normal-20261218T152006-a33b87c6.zip
+SHA-256: a6bd04c5c7fb65b173791a11bc1bd173a0e2826dfffa6b430d206b6991c241de
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

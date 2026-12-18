@@ -1,0 +1,9 @@
+{
+    "run":  "b1b2-normal-20261218T141330-5a51b79c",
+    "error":  "model failed/unknown. Preserve evidence; do not retry.",
+    "start_attempted":  false,
+    "main_update_verified":  false,
+    "phase":  "preflight",
+    "install_attempted":  false,
+    "instruction":  "Preserve files. No retries, clears or downgrades."
+}

@@ -1,0 +1,12 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[before-com.lifeos.review.v15.a-path] exit=0
+[before-com.lifeos.review.v15.a-hash] exit=0
+Installed source differs; no update/re-entry
+Evidence ZIP: /workspace/a-adb-isolation-5a51b79c/regression/baseline/life-os-b1b2-normal-20261218T152044-6c9792f1.zip
+SHA-256: bd7512335fb174618978ad17ab544699d23abffc897bd8ef9f59c50f7c3a3509
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

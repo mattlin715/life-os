@@ -1,0 +1,9 @@
+{
+  "run": "b1b2-normal-20261218T152013-e92c99bc",
+  "instruction": "Preserve files. No retries, clears or downgrades.",
+  "error": "Private ADB owner lost. No fallback or restart.",
+  "install_attempted": false,
+  "main_update_verified": false,
+  "start_attempted": false,
+  "phase": "preflight"
+}
