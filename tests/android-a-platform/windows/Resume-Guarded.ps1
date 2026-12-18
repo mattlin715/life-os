@@ -6,13 +6,13 @@ if(-not $NoUnfinishedDraft){throw 'Save or explicitly abandon unfinished drafts 
 $adb=(Resolve-Path -LiteralPath $AdbPath).Path
 $utf8=[Text.UTF8Encoding]::new($false)
 $main='com.lifeos.review.v15.a';$proof=$main+'.b1b2';$runner=$proof+'.runner'
-$expectedApk='108140f8a9588a9c43291776943b02201b508ce56b746e6204cf104e02fd97ba'
-$expectedDb='7301b96960bd37d4300476090abc70d0d2a2329889b5ea4545c593bb9979ce0f'
+$expectedApk='35b40a297188ec692419a1b1c4be2d93605c09656683066ef3b45a0ed6f0f58e'
+$expectedDb='3af3438644aa048ebdc09d56e45852c989411a8a71cada1f0887f83c72f81f74'
 $expectedReceipt='1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1'
 $expectedSerial='c22e1a96317995c13539ea0fa712a46a8dd34d8908ff762123de97e42b89fc8c'
 $artifacts=@{
-    'LifeOS-Android-A-Diagnostic-0.3.12-vc13-arm64-35b40a297188.apk'='35b40a297188ec692419a1b1c4be2d93605c09656683066ef3b45a0ed6f0f58e'
-    'LifeOS-A-B1B2-Instrumentation-r11-c8145daee4f3.apk'='c8145daee4f3d45ccd42538df66085b0a24c029c9c04047b54b963928db4034d'
+    'LifeOS-Android-A-Diagnostic-0.3.14-vc15-arm64-5ea69528e5d4.apk'='5ea69528e5d4242c3063bf00d68f0da134cf814efdcd816f630f5be43057d0d6'
+    'LifeOS-A-B1B2-Instrumentation-r12-91c795f3b936.apk'='91c795f3b936a2992cdfb4e76affff4d492d55f60a4d9ecff66ebc618cc1e9d5'
 }
 $approvedInstallPaths=@{}
 foreach($name in $artifacts.Keys){$p=(Resolve-Path -LiteralPath (Join-Path $ApkDirectory $name)).Path;if((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant() -ne $artifacts[$name]){throw 'Local APK hash differs; no device command run.'};$approvedInstallPaths[$p]=$artifacts[$name]}
@@ -192,7 +192,7 @@ function Capture-UiHistory {
 }
 
 try {
-    Save-Json 'RUN_CONTEXT.json' @{source_parent='74bb89d4c0c3a1a6ec5d668c8941fd73e6358fab';run=$run;old_main_apk=$expectedApk;new_artifacts=$artifacts;no_unfinished_draft=$true;protected_db=$expectedDb;retained_ui_zip='7913434cd36a474638232e6bd623af8e3688d7ddce74c08f98ddde28415e2974';scope='Diagnostic eight groups, B1-01 retained separately; UI-only continuation; all 15 native groups retained separately; no native execution';retained_native_evidence_sha256='60fd98fec2bf7b16661b6a3f7a60dd2de557e24621703efd8c40f69729e62a2d';native_cases_run=0;windows_canonical='not_run'}
+    Save-Json 'RUN_CONTEXT.json' @{source_parent='f9443b64f993ac13033b3e263dae5292bb24eb34';run=$run;old_main_apk=$expectedApk;new_artifacts=$artifacts;no_unfinished_draft=$true;protected_db=$expectedDb;retained_ui_zip='c9448cf4e9cd390abebe4e1a2a80f0000c628da460d6f7e57e897e08f4a331e0';scope='Only A-E4-A-E5 with fresh IDs; 7 groups retained on 0.3.12, B1-01 retained separately; UI-only continuation; all 15 native groups retained separately; no native execution';retained_native_evidence_sha256='60fd98fec2bf7b16661b6a3f7a60dd2de557e24621703efd8c40f69729e62a2d';native_cases_run=0;windows_canonical='not_run'}
     $devices=(Step 'devices' @('devices','-l')).stdout
     $target=Select-AuthorizedTarget $devices
     $control.serial=$target.serial
@@ -200,7 +200,7 @@ try {
     foreach($row in @(@('model','ro.product.model','ASUS_AI2302'),@('api','ro.build.version.sdk','35'),@('abi','ro.product.cpu.abi','arm64-v8a'))){if((Step $row[0] @('shell','getprop',$row[1])).stdout.Trim() -ne $row[2]){throw 'Device differs'}}
     if((Step 'user' @('shell','am','get-current-user')).stdout.Trim() -ne '0'){throw 'Wrong user/profile'}
     $null=Step 'users' @('shell','pm','list','users')
-    foreach($x in @(@($main,$expectedApk),@($proof,'19b9e93f9be29a68c25c396d6beddc4b0a6143f31ad0e9a4932b5ecca25434de'),@($runner,'48ef681814863b7aec0567ebedb5738d3344cf71272d73224abfaecf378d089e'))){if((Installed-Hash ('before-'+$x[0]) $x[0]) -ne $x[1]){throw 'Installed source differs; no update/re-entry'}}
+    foreach($x in @(@($main,$expectedApk),@($proof,'19b9e93f9be29a68c25c396d6beddc4b0a6143f31ad0e9a4932b5ecca25434de'),@($runner,'c8145daee4f3d45ccd42538df66085b0a24c029c9c04047b54b963928db4034d'))){if((Installed-Hash ('before-'+$x[0]) $x[0]) -ne $x[1]){throw 'Installed source differs; no update/re-entry'}}
     if((Step 'main-uid' @('shell','run-as',$main,'id','-u')).stdout.Trim() -ne '10246'){throw 'Main UID differs'}
     if((Step 'proof-uid' @('shell','run-as',$proof,'id','-u')).stdout.Trim() -ne '10332'){throw 'Proof UID differs'}
     if((Step 'main-root' @('shell','run-as',$main,'pwd')).stdout.Trim() -ne '/data/user/0/com.lifeos.review.v15.a'){throw 'Main native root differs'}
@@ -212,7 +212,7 @@ try {
     $phase='freeze_main';Freeze-CheckedMain
     Capture-Main 'quiescent-before-update' -RequireBaseline
     $phase='signed_higher_version_updates'
-    foreach($entry in @(@($main,'LifeOS-Android-A-Diagnostic-0.3.12-vc13-arm64-35b40a297188.apk'),@($runner,'LifeOS-A-B1B2-Instrumentation-r11-c8145daee4f3.apk'))) {
+    foreach($entry in @(@($main,'LifeOS-Android-A-Diagnostic-0.3.14-vc15-arm64-5ea69528e5d4.apk'),@($runner,'LifeOS-A-B1B2-Instrumentation-r12-91c795f3b936.apk'))) {
         $local=(Resolve-Path -LiteralPath (Join-Path $ApkDirectory $entry[1])).Path
         $updateCommand=if($entry[0] -ceq $main){@('install','-r','--user','0',$local)}else{@('install','-r','-t','--user','0',$local)}
         $r=Step ('update-'+$entry[0]) $updateCommand -Timeout 120000
@@ -224,18 +224,18 @@ try {
     if((Step 'main-uid-after-update' @('shell','run-as',$main,'id','-u')).stdout.Trim() -ne '10246'){throw 'Main UID changed'}
     if((Step 'proof-uid-after-update' @('shell','run-as',$proof,'id','-u')).stdout.Trim() -ne '10332'){throw 'Proof UID changed'}
     Capture-Main 'after-update-before-start' -RequireBaseline
-    if((Installed-Hash 'verified-runner' $runner) -ne $artifacts['LifeOS-A-B1B2-Instrumentation-r11-c8145daee4f3.apk']){throw 'Runner drift'}
-    if((Installed-Hash 'verified-diagnostic' $main) -ne $artifacts['LifeOS-Android-A-Diagnostic-0.3.12-vc13-arm64-35b40a297188.apk']){throw 'Diagnostic drift'}
-    $phase='diagnostic_0312_ui';$uiAttempted=$true
+    if((Installed-Hash 'verified-runner' $runner) -ne $artifacts['LifeOS-A-B1B2-Instrumentation-r12-91c795f3b936.apk']){throw 'Runner drift'}
+    if((Installed-Hash 'verified-diagnostic' $main) -ne $artifacts['LifeOS-Android-A-Diagnostic-0.3.14-vc15-arm64-5ea69528e5d4.apk']){throw 'Diagnostic drift'}
+    $phase='diagnostic_0314_deletion';$uiAttempted=$true
     $ui=Step 'candidate-ui-instrumentation-once' @('shell','am','instrument','--user','0','-w','-r','-e','run',$run,($runner+'/com.lifeos.review.v15.a.b1b2.runner.ProductionProbe')) -Timeout 360000
     $null=Collect-Run 'candidate-ui-evidence' $main ('files/b1b2-ui/'+$run);$uiCollected=$true
     Capture-UiHistory
-    $uiPassed=($ui.stdout -match '(?m)^INSTRUMENTATION_CODE: -1\s*$' -and $ui.stdout -match '(?m)^INSTRUMENTATION_RESULT: status=PASS\s*$' -and $ui.stdout -match '(?m)^INSTRUMENTATION_RESULT: cases=8\s*$')
+    $uiPassed=($ui.stdout -match '(?m)^INSTRUMENTATION_CODE: -1\s*$' -and $ui.stdout -match '(?m)^INSTRUMENTATION_RESULT: status=PASS\s*$' -and $ui.stdout -match '(?m)^INSTRUMENTATION_RESULT: cases=1\s*$')
     if(-not $uiPassed){throw 'Candidate UI failed/unknown; preserve checkpoint and new-ID ledger; no retry'}
     Capture-Main 'after-ui'
-    if((Installed-Hash 'main-final' $main) -ne '35b40a297188ec692419a1b1c4be2d93605c09656683066ef3b45a0ed6f0f58e'){throw 'Candidate APK drift'}
+    if((Installed-Hash 'main-final' $main) -ne '5ea69528e5d4242c3063bf00d68f0da134cf814efdcd816f630f5be43057d0d6'){throw 'Candidate APK drift'}
     $phase='captured_pending_analysis'
-    Save-Json 'SUMMARY.json' @{phase=$phase;run=$run;main_updated=$mainUpdated;main_apk='35b40a297188ec692419a1b1c4be2d93605c09656683066ef3b45a0ed6f0f58e';ui_instrumentation_passed=$uiPassed;expected_ui_case_groups=8;retained_B101="0.3.11 r10";native_cases_run=0;prior_native_results='11 plus 4 retained; not rerun';overall_acceptance='pending offline protected-row and raw evidence review';windows_canonical='not_run';pixel7='not_run';workflow_mutations=0;clear_uninstall=0}
+    Save-Json 'SUMMARY.json' @{phase=$phase;run=$run;main_updated=$mainUpdated;main_apk='5ea69528e5d4242c3063bf00d68f0da134cf814efdcd816f630f5be43057d0d6';ui_instrumentation_passed=$uiPassed;expected_ui_case_groups=1;retained_B101="0.3.11 r10";native_cases_run=0;prior_native_results='11 plus 4 retained; not rerun';overall_acceptance='pending offline protected-row and raw evidence review';windows_canonical='not_run';pixel7='not_run';workflow_mutations=0;clear_uninstall=0}
 } catch {
     $failed=$true
     Save-Json 'STOP.json' @{phase=$phase;error=$_.ToString();run=$run;main_updated=$mainUpdated;ui_attempted=$uiAttempted;ui_passed=$uiPassed;native_cases_run=0;instruction='Preserve all app/files/processes; do not rerun/clear/uninstall/replay; return ZIP'}

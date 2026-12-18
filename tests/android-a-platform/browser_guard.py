@@ -53,6 +53,13 @@ with sync_playwright() as pw:
         expect(page.get_by_role('button',name='記下片刻',exact=True)).to_be_enabled()
         assert page.evaluate("!!window.__b1") == (directory==diagnostic)
         assert not page.evaluate("Object.getOwnPropertyDescriptor(window.__TAURI_INTERNALS__,'invoke').writable")
+        click('確認保存結果（'+str(len(fixtures))+'）')
+        rows=page.locator('section.a-operation h2')
+        expect(rows).to_have_count(len(fixtures))
+        labels=rows.all_text_contents()
+        assert all(labels) and labels.count('已保存，之後已有新版')==sum(row['view']['state']=='committed_superseded' for row in fixtures),labels
+        assert page.evaluate('writes')==[]
+        click('今天')
         if directory==diagnostic:
             click('記下片刻')
             page.locator('#a-body').fill(body)

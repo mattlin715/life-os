@@ -1,0 +1,16 @@
+{
+    "new_artifacts":  {
+                          "LifeOS-A-B1B2-Instrumentation-r11-c8145daee4f3.apk":  "c8145daee4f3d45ccd42538df66085b0a24c029c9c04047b54b963928db4034d",
+                          "LifeOS-Android-A-Diagnostic-0.3.12-vc13-arm64-35b40a297188.apk":  "35b40a297188ec692419a1b1c4be2d93605c09656683066ef3b45a0ed6f0f58e"
+                      },
+    "native_cases_run":  0,
+    "retained_native_evidence_sha256":  "60fd98fec2bf7b16661b6a3f7a60dd2de557e24621703efd8c40f69729e62a2d",
+    "run":  "b1b2-ui-20261217T152130-f57f350a",
+    "windows_canonical":  "not_run",
+    "scope":  "Diagnostic eight groups, B1-01 retained separately; UI-only continuation; all 15 native groups retained separately; no native execution",
+    "protected_db":  "7301b96960bd37d4300476090abc70d0d2a2329889b5ea4545c593bb9979ce0f",
+    "retained_ui_zip":  "7913434cd36a474638232e6bd623af8e3688d7ddce74c08f98ddde28415e2974",
+    "old_main_apk":  "108140f8a9588a9c43291776943b02201b508ce56b746e6204cf104e02fd97ba",
+    "no_unfinished_draft":  true,
+    "source_parent":  "74bb89d4c0c3a1a6ec5d668c8941fd73e6358fab"
+}

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/a-android-publish-20261202/tests/android-a-platform/build_apks.py", line 17, in <module>
+    run('javac-proof',[jdk/'bin/javac','--release','8','-classpath',sdk/'platforms/android-36/android.jar','-d',proofclasses,*proofjava])
+  File "/workspace/a-android-publish-20261202/tests/android-a-platform/build_apks.py", line 10, in run
+    with p.with_suffix('.stdout').open('wb') as out,p.with_suffix('.stderr').open('wb') as err:r=subprocess.run([str(a) for a in args],cwd=build,env=env,stdout=out,stderr=err)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/a-delete-guard-20261217/runner/logs/apk-build-1797521381145051689-javac-proof.stdout'

@@ -1,0 +1,16 @@
+{
+  "label": "align-runner",
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/zipalign",
+    "-P",
+    "16",
+    "-f",
+    "4",
+    "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332/runner-unsigned.apk",
+    "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332/runner-aligned.apk"
+  ],
+  "cwd": "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332",
+  "started": 1797521397.346821,
+  "exit": 0,
+  "finished": 1797521397.3497758
+}

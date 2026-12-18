@@ -10,7 +10,7 @@ type Route = { page: "home" | "moments" | "understandings" | "edit" | "delete" |
 const date = (s: string) => new Date(s).toLocaleString("zh-TW", { hour12: false });
 const labels: Record<Receipt["state"], string> = {
   in_progress: "仍在處理", unknown: "保存結果待確認", not_applied: "這次沒有保存", committed_current: "已讀回保存結果",
-  committed_not_current: "已保存，之後已有新版", committed_result_removed: "曾保存的內容已移除", committed_deleted: "已完成刪除", not_found: "查無此操作紀錄；不能據此判定未保存",
+  committed_superseded: "已保存，之後已有新版", committed_not_current: "已保存，之後已有新版", committed_result_removed: "曾保存的內容已移除", committed_deleted: "已完成刪除", not_found: "查無此操作紀錄；不能據此判定未保存",
 };
 export function AndroidAApp({ store = client }: { store?: AClient }) {
   const flow = useMemo(() => new AFlow(store), [store]);

@@ -39,8 +39,15 @@ const last=rows.pop();
 await denied("protected receipt missing",()=>b.attach(run,[],false));
 await denied("after failed handshake",()=>direct(req));
 rows.push(last);
+const savedState=last.view.state;
+last.view.state="committed_deleted";
+await denied("protected state drift",()=>b.attach(run,[],false));
+last.view.state=savedState;
+rows.push(structuredClone(last));
+await denied("duplicate baseline op",()=>b.attach(run,[],false));
+rows.pop();
 const mounted = await b.attach(run,[],false);
-assert(mounted.armed && mounted.protected_count===3);
+assert(mounted.armed && mounted.protected_count===15);
 for(const {view:v} of original) {
   const old={kind:"moment_delete",id:v.result_id,expected:v.revision};
   await denied("old ID UI",()=>store.begin(old));

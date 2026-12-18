@@ -1,0 +1,12 @@
+127.0.0.1 - - [17/Dec/2026 23:27:27] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:27:28] "GET /assets/index-OGaSFFbq.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:27:28] "GET /assets/index-qbvvBr6b.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:27:28] "GET /assets/AndroidAApp-BH7zpi0v.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:27:28] "GET /assets/AndroidAApp-BTQlRsmL.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:27:28] code 404, message File not found
+127.0.0.1 - - [17/Dec/2026 23:27:28] "GET /favicon.ico HTTP/1.1" 404 -
+Traceback (most recent call last):
+  File "/workspace/a-android-publish-20261202/tests/android-a-platform/browser_guard.py", line 60, in <module>
+    assert all(labels) and labels.count('已保存，之後已有新版')==sum(row['view']['state']=='committed_superseded' for row in fixtures),labels
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['已讀回保存結果', '已讀回保存結果', '已讀回保存結果', '', '', '已讀回保存結果', '曾保存的內容已移除', '', '已讀回保存結果', '曾保存的內容已移除', '', '這次沒有保存', '已完成刪除', '已完成刪除', '已讀回保存結果']

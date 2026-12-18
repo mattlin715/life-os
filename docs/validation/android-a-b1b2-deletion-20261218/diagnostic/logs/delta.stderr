@@ -1,0 +1,9 @@
+Exception in thread "main" java.lang.AssertionError: single save regression
+	at Delta.require(Delta.java:33)
+	at Delta.main(Delta.java:89)
+Traceback (most recent call last):
+  File "/workspace/a-android-publish-20261202/tests/android-a-platform/test_effect_delta.py", line 77, in <module>
+    subprocess.run([sys.argv[1],path],check=True)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/workspace/a-android-stage-20261202/tools/jdk-21.0.13.1/usr/lib/jvm/java-21-openjdk-amd64/bin/java', PosixPath('/workspace/a-delete-guard-20261217/tmprk11gh7q/Delta.java')]' returned non-zero exit status 1.

@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python3",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/prepare_ui.py",
+    "/workspace/a-delete-guard-20261217/normal/apk-source",
+    "normal"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202"
+}

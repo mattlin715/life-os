@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/node-24.18.0/bin/node",
+    "/workspace/a-delete-guard-20261217/apk-source/node_modules/vitest/vitest.mjs",
+    "run",
+    "src/android-v15-a/flow.test.ts"
+  ],
+  "cwd": "/workspace/a-delete-guard-20261217/apk-source"
+}

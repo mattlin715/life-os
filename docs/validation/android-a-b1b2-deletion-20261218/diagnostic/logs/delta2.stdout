@@ -1,0 +1,7 @@
+old Expected one new native effect ledger=13
+one PASS delta=1 ledger=13
+zero Expected one renderer effect: u_revise ledger=12
+double Expected one renderer effect: u_revise ledger=12
+repeat Expected one new native effect ledger=12
+wrong-kind Wrong effect kind ledger=13
+wrong-id Wrong fixture ID ledger=13

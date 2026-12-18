@@ -1,0 +1,48 @@
+{
+  "apk": "5ea69528e5d4242c3063bf00d68f0da134cf814efdcd816f630f5be43057d0d6",
+  "matches": [
+    {
+      "web_asset": "assets/diagnostic-KVVZmtV6.js",
+      "sha256": "0c94b25b847aacc2a986af91b93504cdcdf20e9d85e33a9817e9b68b34ae5f38",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-cbddb54c15c8e0ba/out/tauri-codegen-assets/d1e70ed70e652af0bb04ed1f88e8c678181ca8910fbd2e647346ee7907595137.js",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "31f091a35e43d8238d3cf3f22e8c43dd07234180e78c5edaeca0de1613bdf39d"
+    },
+    {
+      "web_asset": "assets/AndroidAApp-BH7zpi0v.css",
+      "sha256": "e9562caa9b16a447d4f509202b7ddc5b8c4bcfa2609c9334c481b12a4c91abf0",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-cbddb54c15c8e0ba/out/tauri-codegen-assets/02d66ffb3ec242367a5c21b1eda871eaeadbce32b6339f06a5413cab871ff661.css",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "e76a3aa78bcba55c4f803c28adf702214a975d2d13d4d0a2cc3bf8f4d4cad265"
+    },
+    {
+      "web_asset": "assets/index-D0B-Q6Yv.js",
+      "sha256": "b9dd00ff5f4cc10907b8e29e67efe884b4f392eef64e5be30c16796532358ac3",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-cbddb54c15c8e0ba/out/tauri-codegen-assets/c3239a199cb54d57ff1fb85a3464132b62edb581ff20fa2221bf812e6e7f5ad9.js",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "ea3ba9f8eea92350d4f3e5d6b98c5ae1f5701ab48acae312a0674f7e2201393a"
+    },
+    {
+      "web_asset": "assets/index-OGaSFFbq.css",
+      "sha256": "541c263308b4ea2eb377ce16e99900623fc54a618c7d0981a1439e0342a22fee",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-cbddb54c15c8e0ba/out/tauri-codegen-assets/cab1b10e4bc7fdba65f105670a082bf95761cc321d14232ab7216e9fdb8fcc55.css",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "9aeee43b01fa1f22c78effd2c57040720491d9f789fe940b5036ceef0ace66e0"
+    },
+    {
+      "web_asset": "assets/AndroidAApp-B5vmolc0.js",
+      "sha256": "f3570ca0fbacb0d66982af6eb61613f1bdfaacca1cf793d38379c73dada2b11c",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-cbddb54c15c8e0ba/out/tauri-codegen-assets/9ccfc993554e1fbaed4d5373a883ba958622afb5361391f0854eb0aa039d5e8d.js",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "f553e0386fb486c5fca88f90673f4cd0948ece2302a5133c37d8c5e2340d4ef7"
+    },
+    {
+      "web_asset": "assets/client-BKbvtwrq.js",
+      "sha256": "8fe8453b4d00ef610a142870f36e408af97a368f57c642d9fe193c35e3ae1156",
+      "compiled_dependency": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/build/life-os-cbddb54c15c8e0ba/out/tauri-codegen-assets/a59a8083f0eef563facd75b4d261d22ca3727e6c3e707f459831bca0a1e5d066.js",
+      "encoding": "brotli",
+      "compiled_bytes_sha256": "69d37ffef36f661d0cdab505b8c6ff0f5bce83841ba465188f0e33d91fb35732"
+    }
+  ],
+  "exact_compiled_bytes_in_signed_lib": true
+}

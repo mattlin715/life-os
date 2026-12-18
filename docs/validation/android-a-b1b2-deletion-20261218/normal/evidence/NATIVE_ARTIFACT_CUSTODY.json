@@ -1,0 +1,20 @@
+{
+  "preserved_symbols": "/workspace/a-delete-guard-20261217/normal/native-symbols/liblife_os_lib.so",
+  "sha256": "1dbc2aae45c935ef763135a7ab4e9e68f66b0abb03700d6ca483381674e9d621",
+  "method": "link verified owned build output to preserved symbols then unlink all known build-cache aliases; final link count1 prevents later build mutation",
+  "retired_build_cache_aliases": [
+    {
+      "path": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/liblife_os_lib.so",
+      "bytes": 140271416,
+      "sha256": "1dbc2aae45c935ef763135a7ab4e9e68f66b0abb03700d6ca483381674e9d621",
+      "inode": 1512988
+    },
+    {
+      "path": "/workspace/a-android-stage-20261202/android-target/aarch64-linux-android/debug/deps/liblife_os_lib.so",
+      "bytes": 140271416,
+      "sha256": "1dbc2aae45c935ef763135a7ab4e9e68f66b0abb03700d6ca483381674e9d621",
+      "inode": 1512988
+    }
+  ],
+  "unique_evidence_removed": false
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "kind": "moment_create",
+    "view": {
+      "op_id": "ua_2586060af845ae917dc3de1b87615887",
+      "state": "committed_current",
+      "result_id": "a-moment-0d280ec282b35f08590ce04dc9c80324",
+      "revision": "v5sr_175fa2537980385cffee862deb5425f8c7ebead41bf98a2298f802385cb7fefd"
+    },
+    "prepared_at": "2026-12-17T00:00:00Z"
+  },
+  {
+    "kind": "u_create",
+    "view": {
+      "op_id": "ua_bb4b4a2d667470d30e8202de49df9a0a",
+      "state": "committed_current",
+      "result_id": "u_355cfff962ab3ed3977861d46015cdb5",
+      "revision": "ur_1849a0798bb13a2e9b5ec953a8244186"
+    },
+    "prepared_at": "2026-12-17T00:00:00Z"
+  },
+  {
+    "kind": "moment_create",
+    "view": {
+      "op_id": "ua_bb30a9e737c03eea5ab041ed860be1aa",
+      "state": "committed_current",
+      "result_id": "a-moment-77494df34542acfb1a44541beddcbb0b",
+      "revision": "v5sr_2797f1a6c8bf8dafbbb925466d3d39f01884a82322327089f7c08ccdf3009e50"
+    },
+    "prepared_at": "2026-12-17T00:00:00Z"
+  },
+  {
+    "kind": "u_create",
+    "view": {
+      "op_id": "ua_37c31de0f79cb10840f229b7b0397e31",
+      "state": "committed_superseded",
+      "result_id": "u_0461420b507ca715e1ca51a3e199d12f",
+      "revision": "ur_8db4f22dd67701d16865d1384d68404d"
+    },
+    "prepared_at": "2026-12-17T00:00:00Z"
+  },
+  {
+    "kind": "u_revise",
+    "view": {
+      "op_id": "ua_4c7b43d2000933e36dd31a54aed09c06",
+      "state": "committed_superseded",
+      "result_id": "u_0461420b507ca715e1ca51a3e199d12f",
+      "revision": "ur_76f784403d536bbe9f17b98be637fbc8"
+    },
+    "prepared_at": "2026-12-17T00:00:00Z"
+  },
+  {
+    "kind": "moment_create",
+    "view": {
+      "op_id": "ua_a00a5159a1636504367676aa762a8325",
+      "state": "committed_current",
+      "result_id": "a-moment-631fbb91d76569d7a8fe9abee3a9558f",
+      "revision": "v5sr_7d80ec29e50e956327a0849e00cbee01cc65e3a753303ddea51f59ab4595e3f4"
+    },
+    "prepared_at": "2026-12-17T00:00:00Z"
+  },
+  {
+    "kind": "moment_create_linked",
+    "view": {
+      "op_id": "ua_f7d31f15b9ffbeb60719c8f478f6d28b",
+      "state": "committed_result_removed",
+      "result_id": null,
+      "revision": null
+    },
+    "prepared_at": "2026-12-17T00:00:00Z"
+  },
+  {
+    "kind": "u_revise",
+    "view": {
+      "op_id": "ua_399b11ed8041d422ebbd29c403846d5d",
+      "state": "committed_superseded",
+      "result_id": "u_0461420b507ca715e1ca51a3e199d12f",
+      "revision": "ur_3205412275ca5dae5317934eab93cef7"
+    },
+    "prepared_at": "2026-12-17T00:00:00Z"
+  },
+  {
+    "kind": "moment_create",
+    "view": {
+      "op_id": "ua_abc8eb9b4f24add6eafc93c7e5bcc48f",
+      "state": "committed_current",
+      "result_id": "a-moment-c2e0dc379147583d38ecda503843ff94",
+      "revision": "v5sr_a4a329aa575fca82e603855857051cb0e616415494a93d66123ace441ab41fa4"
+    },
+    "prepared_at": "2026-12-17T00:00:00Z"
+  },
+  {
+    "kind": "moment_correct",
+    "view": {
+      "op_id": "ua_1ea5dbbee92f5647012bf0d3a39ed343",
+      "state": "committed_result_removed",
+      "result_id": null,
+      "revision": null
+    },
+    "prepared_at": "2026-12-17T00:00:00Z"
+  },
+  {
+    "kind": "u_revise",
+    "view": {
+      "op_id": "ua_6879421a8e90ed38f422a6e118c63dfc",
+      "state": "committed_superseded",
+      "result_id": "u_0461420b507ca715e1ca51a3e199d12f",
+      "revision": "ur_0db8250e59ab1dbe5f2bcedbf86a71fd"
+    },
+    "prepared_at": "2026-12-17T00:00:00Z"
+  },
+  {
+    "kind": "moment_delete",
+    "view": {
+      "op_id": "ua_a919099501fce9515a5838e54199b8c0",
+      "state": "not_applied",
+      "result_id": null,
+      "revision": null
+    },
+    "prepared_at": "2026-12-17T00:00:00Z"
+  },
+  {
+    "kind": "moment_delete",
+    "view": {
+      "op_id": "ua_7a11308ee5bdf21d81eab16720074283",
+      "state": "committed_deleted",
+      "result_id": null,
+      "revision": null
+    },
+    "prepared_at": "2026-12-17T00:00:00Z"
+  },
+  {
+    "kind": "moment_delete",
+    "view": {
+      "op_id": "ua_8625c24566e598dfd2cbe9bc75dd8a2f",
+      "state": "committed_deleted",
+      "result_id": null,
+      "revision": null
+    },
+    "prepared_at": "2026-12-17T00:00:00Z"
+  },
+  {
+    "kind": "u_revise",
+    "view": {
+      "op_id": "ua_d6a4e5486ffc1c32df7fe0a03ef862f0",
+      "state": "committed_current",
+      "result_id": "u_0461420b507ca715e1ca51a3e199d12f",
+      "revision": "ur_ee9a3dc71dae171b88c1f3fea5542616"
+    },
+    "prepared_at": "2026-12-17T00:00:00Z"
+  }
+]

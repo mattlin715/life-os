@@ -14,7 +14,7 @@ s=json.loads(state.read_text()) if state.exists() else {'updated':{},'stopped':F
 with calls.open('a') as f:f.write(json.dumps(args)+'\n')
 a=args[2:] if args[:1]==['-s'] else args
 main='com.lifeos.review.v15.a';proof=main+'.b1b2';runner=proof+'.runner'
-old={main:'108140f8a9588a9c43291776943b02201b508ce56b746e6204cf104e02fd97ba',proof:'19b9e93f9be29a68c25c396d6beddc4b0a6143f31ad0e9a4932b5ecca25434de',runner:'48ef681814863b7aec0567ebedb5738d3344cf71272d73224abfaecf378d089e'}
+old={main:'35b40a297188ec692419a1b1c4be2d93605c09656683066ef3b45a0ed6f0f58e',proof:'19b9e93f9be29a68c25c396d6beddc4b0a6143f31ad0e9a4932b5ecca25434de',runner:'c8145daee4f3d45ccd42538df66085b0a24c029c9c04047b54b963928db4034d'}
 if a==['devices','-l']:
  serial=os.environ['LIFEOS_CONTROLLER_TEST_SERIAL'];phone=serial+' device model:ASUS_AI2302';other='emulator-5554 device model:SCG02'
  if case=='actual_unauthorized_plus_other':sys.stdout.buffer.write(pathlib.Path(os.environ['LIFEOS_DEVICES_CAPTURE']).read_bytes())
@@ -42,7 +42,7 @@ elif a[:3]==['shell','am','force-stop']:
  assert a[3:]==['--user','0',main];s['stopped']=True;state.write_text(json.dumps(s))
 elif a[:3]==['shell','am','instrument']:
  assert a[-1]==runner+'/com.lifeos.review.v15.a.b1b2.runner.ProductionProbe','Closed native cases must never rerun'
- print('INSTRUMENTATION_RESULT: cases='+('0' if case=='zero_hit' else '8')+'\nINSTRUMENTATION_RESULT: status='+('FAIL' if case=='ui_failure' else 'PASS')+'\nINSTRUMENTATION_CODE: -1')
+ print('INSTRUMENTATION_RESULT: cases='+('0' if case=='zero_hit' else '1')+'\nINSTRUMENTATION_RESULT: status='+('FAIL' if case=='ui_failure' else 'PASS')+'\nINSTRUMENTATION_CODE: -1')
 elif a[:2]==['shell','pidof']:
  if len(a)>3:sys.exit(1)
  if case in ['live','birth_drift'] and not s['stopped']:print('4321')
@@ -54,7 +54,7 @@ elif a[:3]==['shell','run-as',main]:
  elif c==['pwd']:print('/data/user/0/'+main)
  elif c==['ls','-A','.']:print('files\nv15-a')
  elif c==['ls','-A','v15-a']:print('.v15-a.lock\nv15-a-fresh.receipt.json\nv15-a-synthetic.db'+('\nunknown-journal' if case=='sidecar' else ''))
- elif c[:1]==['sha256sum']:print('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  v15-a/.v15-a.lock\n1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1  v15-a/v15-a-fresh.receipt.json\n'+('0'*64 if case=='db_drift' else '7301b96960bd37d4300476090abc70d0d2a2329889b5ea4545c593bb9979ce0f')+'  v15-a/v15-a-synthetic.db')
+ elif c[:1]==['sha256sum']:print('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  v15-a/.v15-a.lock\n1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1  v15-a/v15-a-fresh.receipt.json\n'+('0'*64 if case=='db_drift' else '3af3438644aa048ebdc09d56e45852c989411a8a71cada1f0887f83c72f81f74')+'  v15-a/v15-a-synthetic.db')
  elif c[:1]==['stat']:print('65082,767033,10246,10246,700,9,3452,directory,.\n65082,896869,10246,10246,700,2,3452,directory,v15-a\n65082,'+('1' if case=='inode_drift' else '872191')+',10246,10246,600,1,0,regular empty file,v15-a/.v15-a.lock\n65082,509347,10246,10246,600,1,522,regular file,v15-a/v15-a-fresh.receipt.json\n65082,897004,10246,10246,600,1,430080,regular file,v15-a/v15-a-synthetic.db')
  elif c==['tar','--help']:print('inert tar help')
  elif c[:1]==['cat'] and c[1]=='/proc/4321/stat':

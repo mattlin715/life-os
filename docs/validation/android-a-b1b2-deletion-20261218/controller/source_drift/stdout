@@ -1,0 +1,14 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[before-com.lifeos.review.v15.a-path] exit=0
+[before-com.lifeos.review.v15.a-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2-hash] exit=0
+Installed source differs; no update/re-entry
+Evidence ZIP: /workspace/a-delete-guard-20261217/controller/run/source_drift/life-os-b1b2-ui-20261217T153058-fb0659e3.zip
+SHA-256: 9b5f1513e88c85ab5aaa4d626f4f7b57dfe03327ec0254f4a27db14ed3dfbff5
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

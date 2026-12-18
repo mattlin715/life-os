@@ -1,0 +1,5 @@
+[devices] exit=0
+Expected exactly one entry for the authorized Zenfone 10; no other device is eligible.
+Evidence ZIP: /workspace/a-delete-guard-20261217/controller/run/emulator_only/life-os-b1b2-ui-20261217T153304-69475e0f.zip
+SHA-256: 14ba504d6e421c2e79747a0c8e01224f6dfb49c8cdf19d1d984dd4ae98ce0531
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

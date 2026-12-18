@@ -16,7 +16,9 @@ import org.json.*;
 
 /** Acts on the diagnostic WebView through its guarded AClient; does not load a replacement native core. */
 public final class ProductionProbe extends Instrumentation {
-    private static final String[] EXPECTED_CASES={"A-E1","B1-02","A-E2","B1-03-05","B1-03-recreate","B1-06","B1-06-recreate","A-E4-A-E5"};
+    // r12 has no runtime switch for the seven already captured groups.
+    private static final boolean DELETION_ONLY=true;
+    private static final String[] EXPECTED_CASES=DELETION_ONLY ? new String[]{"A-E4-A-E5"} : new String[]{"A-E1","B1-02","A-E2","B1-03-05","B1-03-recreate","B1-06","B1-06-recreate","A-E4-A-E5"};
     private String run,mark; private File base; private volatile Activity current;
     private final JSONArray events=new JSONArray(),cases=new JSONArray();
     private final Set<String> ids=new LinkedHashSet<>(),ops=new LinkedHashSet<>();
@@ -65,7 +67,7 @@ public final class ProductionProbe extends Instrumentation {
         JSONObject result=(JSONObject)eval(slot);
         event("read_only_handshake",result);
         require(!result.has("error") && result.getBoolean("armed")==!readOnly &&
-            result.getInt("protected_count")==3 && result.getJSONObject("ready").getBoolean("synthetic_only") &&
+            result.getInt("protected_count")==15 && result.getJSONObject("ready").getBoolean("synthetic_only") &&
             result.getJSONObject("ready").getString("capability").equals("v15-understanding-a") &&
             result.getJSONObject("ready").getInt("schema_version")==15001,
             "AClient observation or protection failed");
@@ -89,9 +91,33 @@ public final class ProductionProbe extends Instrumentation {
     private JSONObject nativeValue(String command,JSONObject args)throws Exception{return rpc(command,args).getJSONObject("value");}
     private JSONObject submit(JSONObject request)throws Exception{JSONObject edit=nativeValue("v15_a_begin_edit",new JSONObject().put("request",request));return nativeValue("v15_a_submit",new JSONObject().put("handle",edit.getString("handle")).put("request",request));}
     private JSONObject lastEffect()throws Exception{sync();require(!effects.isEmpty(),"No actual native effect");JSONObject last=null;for(JSONObject e:effects.values())last=e;return last.getJSONObject("result");}
-    private void saveUi()throws Exception{int before=effects.size();int localCount=((JSONArray)eval("window.__b1.effects")).length();
-        click("保存");
-        until("window.__b1.effects.length==="+(localCount+1)+" && !!document.querySelector('main .a-prose')","Missing single save or rendered detail");sync();require(effects.size()==before+1,"Expected one new native effect");if(text().contains("查看目前版本，才能編輯"))click("查看目前版本，才能編輯");}
+    private void singleEffect(String label,String kind,String expectedId)throws Exception{
+        // The previous UI action may not have crossed an RPC sync boundary.
+        // Flush it before measuring the delta, then check both observers independently.
+        settled();sync();
+        int before=effects.size(), local=((JSONArray)eval("window.__b1.effects")).length();
+        Set<String> seen=new HashSet<>(effects.keySet());
+        event("before_single_effect",new JSONObject().put("kind",kind).put("java",before).put("renderer",local));
+        click(label);
+        until("window.__b1.effects.length==="+(local+1),"Expected one renderer effect: "+kind);
+        settled();sync();
+        require(effects.size()==before+1,"Expected one new native effect");
+        JSONObject row=((JSONArray)eval("window.__b1.effects")).getJSONObject(local);
+        JSONObject request=row.getJSONObject("request"),result=row.getJSONObject("result");
+        require(!seen.contains(result.getString("op_id")) && effects.containsKey(result.getString("op_id")),"Repeated operation");
+        if(kind!=null)require(kind.equals(request.getString("kind")),"Wrong effect kind");
+        if(expectedId!=null)require(expectedId.equals(request.getString("id")),"Wrong fixture ID");
+        event("checked_single_effect",row);
+    }
+    private void saveUi()throws Exception{saveUi(null,null);}
+    private void saveUi(String kind,String id)throws Exception{
+        singleEffect("保存",kind,id);
+        until("!!document.querySelector('main .a-prose')","Missing rendered detail");
+        if(text().contains("查看目前版本，才能編輯"))click("查看目前版本，才能編輯");
+    }
+    private JSONObject add(JSONObject moment,String role)throws Exception{
+        return new JSONObject().put("action","add").put("source",moment.getString("result_id")).put("revision",moment.getString("revision")).put("role",role);
+    }
     private void capture(String name)throws Exception{
         write(name+".dom.html",String.valueOf(eval("document.documentElement.outerHTML")));
         write(name+".events.json",String.valueOf(eval("JSON.stringify(window.__b1?window.__b1.calls:[])")));
@@ -168,13 +194,32 @@ public final class ProductionProbe extends Instrumentation {
             Intent intent=new Intent();intent.setClassName(c.getPackageName(),c.getPackageName()+".MainActivity");intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);current=startActivitySync(intent);waitForIdleSync();
             until("!!document.querySelector('h1') && document.body.innerText.includes('今天，想記下什麼')","Original renderer not usable");attachObserver(false);snapshot("before-ui");
             write("PROCESS.json",new JSONObject().put("pid",android.os.Process.myPid()).put("uid",android.os.Process.myUid()).put("stat",new String(read(new File("/proc/self/stat")),StandardCharsets.UTF_8)).toString(2));
-            require(sha(read(new File(base,"before-ui/v15-a-synthetic.db"))).equals("7301b96960bd37d4300476090abc70d0d2a2329889b5ea4545c593bb9979ce0f"),"Protected DB changed before UI");
+            require(sha(read(new File(base,"before-ui/v15-a-synthetic.db"))).equals("3af3438644aa048ebdc09d56e45852c989411a8a71cada1f0887f83c72f81f74"),"Protected DB changed before UI");
             event("same-process-observer",new JSONObject().put("pid",android.os.Process.myPid()).put("uid",android.os.Process.myUid()));capture("00-start");
             // B1-01 is retained on 0.3.11/r10. Start fresh IDs for the eight remaining groups.
             // A-E1: genuine page input/save, nullable title, exact native revisions.
             String mBody=mark+"source",uBody=mark+"understanding";
-            click("記下片刻");fill("#a-body",mBody);saveUi();JSONObject m=lastEffect();String mid=m.getString("result_id"),mr=m.getString("revision");
-            click("寫下我的理解");fill("#a-body",uBody);saveUi();JSONObject u=lastEffect();String uid=u.getString("result_id"),ur1=u.getString("revision");
+            String mid,mr,uid,standaloneId;
+            if(DELETION_ONLY){
+                click("確認保存結果（15）");heading("確認保存結果");
+                until("[...document.querySelectorAll('section.a-operation h2')].filter(e=>e.textContent==='已保存，之後已有新版').length===4","Protected superseded labels missing");
+                capture("00b-receipt-labels");
+                // Create only the new inputs for the deletion scenario via guarded AClient.
+                JSONObject source=submit(new JSONObject().put("kind","moment_create").put("content",mBody));
+                mid=source.getString("result_id");mr=source.getString("revision");
+                JSONObject understanding=submit(new JSONObject().put("kind","u_create").put("body",uBody).put("title",JSONObject.NULL)
+                    .put("sources",new JSONArray().put(add(source,"start"))));
+                uid=understanding.getString("result_id");
+                String initial=understanding.getString("revision");
+                JSONObject later=submit(new JSONObject().put("kind","moment_create_linked").put("understanding",uid).put("expected",initial).put("content",mark+"later"));
+                submit(new JSONObject().put("kind","u_revise").put("id",uid).put("expected",initial).put("title",JSONObject.NULL).put("body",uBody+"-v2")
+                    .put("sources",new JSONArray().put(new JSONObject().put("action","keep").put("ordinal",1)).put(add(later,"later"))));
+                standaloneId=submit(new JSONObject().put("kind","moment_create").put("content",mark+"standalone")).getString("result_id");
+                require(effects.size()==5 && ids.size()==4,"New fixture ledger mismatch");
+                snapshot("new-deletion-fixture");
+            }else{
+            click("記下片刻");fill("#a-body",mBody);saveUi();JSONObject m=lastEffect();mid=m.getString("result_id");mr=m.getString("revision");
+            click("寫下我的理解");fill("#a-body",uBody);saveUi();JSONObject u=lastEffect();uid=u.getString("result_id");String ur1=u.getString("revision");
             JSONObject first=nativeValue("v15_a_understanding_get",new JSONObject().put("id",uid).put("revision",ur1));require(first.isNull("title")&&first.getInt("seq")==1,"Nullable title or revision1 mismatch");
             click("修訂我的理解");fill("#a-body",uBody+"-v2");saveUi();JSONObject u2=lastEffect();String ur2=u2.getString("revision");
             require(nativeValue("v15_a_understanding_get",new JSONObject().put("id",uid).put("revision",ur1)).getString("body").equals(uBody),"Old revision changed");snapshot("after-AE1");require(first.getJSONArray("refs").length()==1 && first.getJSONArray("refs").getJSONObject(0).getString("source").equals(mid) &&
@@ -182,7 +227,7 @@ public final class ProductionProbe extends Instrumentation {
             passed("A-E1","Null title, two exact native versions; rendered detail and list; DB bytes for author/source analysis");
             recreate();capture("01-recreated");openUnderstanding(uBody);require(text().contains(uBody+"-v2"),"Saved content lost on Activity recreate");passed("B1-02","Actual onDestroy/onCreate and different Activity object; saved readback");
             // A-E2: preserve link intent on return; explicit standalone and linked saves.
-            click("新增後來的片刻");fill("#a-body",mark+"standalone");click("先放著，回到今天");click("繼續未保存的草稿");heading("後來，發生了什麼？");click("改為單獨保存片刻");saveUi();JSONObject standalone=lastEffect();String standaloneId=standalone.getString("result_id");
+            click("新增後來的片刻");fill("#a-body",mark+"standalone");click("先放著，回到今天");click("繼續未保存的草稿");heading("後來，發生了什麼？");click("改為單獨保存片刻");saveUi();JSONObject standalone=lastEffect();standaloneId=standalone.getString("result_id");
             JSONObject sm=nativeValue("v15_a_moment_get",new JSONObject().put("id",standaloneId));require(sm.getJSONArray("links").length()==0,"Standalone silently linked");
             openUnderstanding(uBody);click("新增後來的片刻");fill("#a-body",mark+"later");saveUi();JSONObject later=lastEffect();String laterId=later.getString("result_id");
             JSONObject unchanged=nativeValue("v15_a_understanding_get",new JSONObject().put("id",uid));require(unchanged.getString("revision").equals(ur2)&&unchanged.getJSONArray("refs").length()==1,"Link silently revised understanding");
@@ -218,8 +263,9 @@ public final class ProductionProbe extends Instrumentation {
             require(nativeValue("v15_a_operation_status",new JSONObject().put("opId",m.getString("op_id"))).getString("state").equals("not_found"),"Closed receipt recreated after Activity rebuild");
             require(nativeValue("v15_a_moment_get",new JSONObject().put("id",mid)).getString("content").equals(mBody),"Closure recreation lost original save");
             passed("B1-06-recreate","Activity destroyed with actual committed closure reply held; not_found is distinct from business save and no receipt rebuilt");
+            }
             // A-E4: actual UI stale preview and deletion, only registered new IDs.
-            openMoment(mBody);click("更正片刻");fill("#a-body",mBody+"-corrected");saveUi();JSONObject corrected=lastEffect();
+            openMoment(mBody);click("更正片刻");fill("#a-body",mBody+"-corrected");saveUi("moment_correct",mid);JSONObject corrected=lastEffect();
             JSONObject ur=nativeValue("v15_a_understanding_get",new JSONObject().put("id",uid));require(ur.getJSONArray("refs").getJSONObject(0).getString("revision").equals(mr),"Correction rebound old reference");snapshot("before-stale-delete");
             click("刪除片刻…");heading("先確認刪除影響");capture("04-preview");
             JSONArray keep=new JSONArray().put(new JSONObject().put("action","keep").put("ordinal",1)).put(new JSONObject().put("action","keep").put("ordinal",2));
@@ -240,14 +286,20 @@ public final class ProductionProbe extends Instrumentation {
             require(refused==1 && afterOps.length()==priorOps.length()+1,"Stale operation could not be reconciled");
             snapshot("after-stale-delete");
             click("我已檢查已存內容，另開新操作");
-            openMoment(mBody+"-corrected");click("刪除片刻…");click("取消，不刪除");settled();
+            openMoment(mBody+"-corrected");click("刪除片刻…");capture("04b-repreview");click("取消，不刪除");settled();
             until("window.__b1.calls.some(x=>x.command==='v15_a_abandon_edit' && x.phase==='native_reply')","Abandon did not reach native");
             require(nativeValue("v15_a_moment_get",new JSONObject().put("id",mid)).getString("revision").equals(corrected.getString("revision")),"Cancel changed source");
-            openMoment(mBody+"-corrected");click("刪除片刻…");click("確認刪除");settled();
+            openMoment(mBody+"-corrected");click("刪除片刻…");singleEffect("確認刪除","moment_delete",mid);
             JSONObject retained=nativeValue("v15_a_understanding_get",new JSONObject().put("id",uid));require(retained.getJSONArray("refs").getJSONObject(0).getString("state").equals("removed"),"Deleted source not removed");require(retained.getString("body").equals(uBody+"-v4"),"Deleted user's own words");snapshot("after-first-source-delete");
-            openMoment(mark+"later");click("刪除片刻…");click("確認刪除");settled();openUnderstanding(uBody);click("修訂我的理解");fill("#a-body",uBody+"-all-removed-edit");saveUi();
+            String laterToDelete=retained.getJSONArray("refs").getJSONObject(1).getString("source");
+            require(nativeValue("v15_a_moment_get",new JSONObject().put("id",laterToDelete)).getString("content").equals(mark+"later"),"Remaining source lost");
+            openMoment(mark+"later");click("刪除片刻…");capture("04c-last-source");singleEffect("確認刪除","moment_delete",laterToDelete);
+            snapshot("after-last-source-delete");openUnderstanding(uBody);click("修訂我的理解");fill("#a-body",uBody+"-all-removed-edit");saveUi("u_revise",uid);
             JSONObject all=nativeValue("v15_a_understanding_get",new JSONObject().put("id",uid));require(all.getJSONArray("refs").getJSONObject(0).getString("state").equals("removed")&&all.getJSONArray("refs").getJSONObject(1).getString("state").equals("removed"),"All-removed revision mismatch");
-            click("刪除這份理解…");click("確認刪除");settled();recreate(true);
+            require(all.getString("body").equals(uBody+"-all-removed-edit"),"All removed body mismatch");
+            snapshot("after-all-removed-edit");
+            click("刪除這份理解…");heading("先確認刪除影響");capture("04d-understanding-preview");
+            singleEffect("確認刪除","u_delete",uid);snapshot("before-final-recreation");recreate(true);
             click("我的理解");heading("我的理解");settled();
             require(Boolean.TRUE.equals(eval("!window.__b1.lastOps.some(o=>o.view.result_id==="+JSONObject.quote(uid)+")")),"Deletion retained result ID");
             require(!text().contains(uBody+"-all-removed-edit"),"Deleted understanding reappeared after recreation");require(nativeValue("v15_a_moment_get",new JSONObject().put("id",standaloneId)).getString("content").equals(mark+"standalone"),"Understanding deletion removed another moment");

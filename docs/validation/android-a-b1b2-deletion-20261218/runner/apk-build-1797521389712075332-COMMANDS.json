@@ -1,0 +1,200 @@
+[
+  {
+    "label": "javac-proof",
+    "argv": [
+      "/workspace/a-android-stage-20261202/tools/jdk-21.0.13.1/usr/lib/jvm/java-21-openjdk-amd64/bin/javac",
+      "--release",
+      "8",
+      "-classpath",
+      "/workspace/a-android-stage-20261202/tools/android-sdk/platforms/android-36/android.jar",
+      "-d",
+      "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332/proof-classes",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/ProofActivity.java",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService9.java",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService7.java",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService4.java",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService6.java",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService.java",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService5.java",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService8.java",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/NativeBridge.java",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService11.java",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService2.java",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService3.java",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService12.java",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService10.java"
+    ],
+    "cwd": "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332",
+    "started": 1797521389.7124774,
+    "exit": 0,
+    "finished": 1797521392.7394836
+  },
+  {
+    "label": "javac-runner",
+    "argv": [
+      "/workspace/a-android-stage-20261202/tools/jdk-21.0.13.1/usr/lib/jvm/java-21-openjdk-amd64/bin/javac",
+      "--release",
+      "8",
+      "-classpath",
+      "/workspace/a-android-stage-20261202/tools/android-sdk/platforms/android-36/android.jar:/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332/proof-classes",
+      "-d",
+      "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332/runner-classes",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/runner/PlatformProbe.java",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/runner/ProductionProbe.java"
+    ],
+    "cwd": "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332",
+    "started": 1797521392.7408473,
+    "exit": 0,
+    "finished": 1797521394.3411698
+  },
+  {
+    "label": "jar-runner",
+    "argv": [
+      "/workspace/a-android-stage-20261202/tools/jdk-21.0.13.1/usr/lib/jvm/java-21-openjdk-amd64/bin/jar",
+      "cf",
+      "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332/runner.jar",
+      "-C",
+      "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332/runner-classes",
+      "."
+    ],
+    "cwd": "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332",
+    "started": 1797521394.3415496,
+    "exit": 0,
+    "finished": 1797521394.525133
+  },
+  {
+    "label": "d8-runner",
+    "argv": [
+      "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/d8",
+      "--lib",
+      "/workspace/a-android-stage-20261202/tools/android-sdk/platforms/android-36/android.jar",
+      "--min-api",
+      "24",
+      "--output",
+      "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332/runner-dex",
+      "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332/runner.jar"
+    ],
+    "cwd": "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332",
+    "started": 1797521394.5254774,
+    "exit": 0,
+    "finished": 1797521397.2378733
+  },
+  {
+    "label": "manifest-runner",
+    "argv": [
+      "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/aapt2",
+      "link",
+      "-o",
+      "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332/runner-unsigned.apk",
+      "-I",
+      "/workspace/a-android-stage-20261202/tools/android-sdk/platforms/android-36/android.jar",
+      "--manifest",
+      "/workspace/a-android-publish-20261202/tests/android-a-platform/runner-manifest.xml",
+      "--version-code",
+      "12",
+      "--version-name",
+      "r12",
+      "--debug-mode"
+    ],
+    "cwd": "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332",
+    "started": 1797521397.239038,
+    "exit": 0,
+    "finished": 1797521397.3416123
+  },
+  {
+    "label": "align-runner",
+    "argv": [
+      "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/zipalign",
+      "-P",
+      "16",
+      "-f",
+      "4",
+      "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332/runner-unsigned.apk",
+      "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332/runner-aligned.apk"
+    ],
+    "cwd": "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332",
+    "started": 1797521397.346821,
+    "exit": 0,
+    "finished": 1797521397.3497758
+  },
+  {
+    "label": "sign-runner",
+    "argv": [
+      "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/apksigner",
+      "sign",
+      "--ks",
+      "/workspace/a-android-stage-20261202/android-user-home/debug.keystore",
+      "--ks-key-alias",
+      "AndroidDebugKey",
+      "--ks-pass",
+      "env:LIFEOS_REVIEW_KS_PASS",
+      "--key-pass",
+      "env:LIFEOS_REVIEW_KS_PASS",
+      "--out",
+      "/workspace/a-delete-guard-20261217/runner/artifacts/LifeOS-A-B1B2-Instrumentation-r12.apk",
+      "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332/runner-aligned.apk"
+    ],
+    "cwd": "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332",
+    "started": 1797521397.3500676,
+    "exit": 0,
+    "finished": 1797521398.0045366
+  },
+  {
+    "label": "verify-runner",
+    "argv": [
+      "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/apksigner",
+      "verify",
+      "--verbose",
+      "--print-certs",
+      "/workspace/a-delete-guard-20261217/runner/artifacts/LifeOS-A-B1B2-Instrumentation-r12.apk"
+    ],
+    "cwd": "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332",
+    "started": 1797521398.005293,
+    "exit": 0,
+    "finished": 1797521398.2636049
+  },
+  {
+    "label": "badging-runner",
+    "argv": [
+      "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/aapt2",
+      "dump",
+      "badging",
+      "/workspace/a-delete-guard-20261217/runner/artifacts/LifeOS-A-B1B2-Instrumentation-r12.apk"
+    ],
+    "cwd": "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332",
+    "started": 1797521398.2639654,
+    "exit": 0,
+    "finished": 1797521398.266389
+  },
+  {
+    "label": "manifest-tree-runner",
+    "argv": [
+      "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/aapt2",
+      "dump",
+      "xmltree",
+      "/workspace/a-delete-guard-20261217/runner/artifacts/LifeOS-A-B1B2-Instrumentation-r12.apk",
+      "--file",
+      "AndroidManifest.xml"
+    ],
+    "cwd": "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332",
+    "started": 1797521398.266731,
+    "exit": 0,
+    "finished": 1797521398.269751
+  },
+  {
+    "label": "alignment-check-runner",
+    "argv": [
+      "/workspace/a-android-stage-20261202/tools/android-sdk/build-tools/36.0.0/zipalign",
+      "-c",
+      "-P",
+      "16",
+      "-v",
+      "4",
+      "/workspace/a-delete-guard-20261217/runner/artifacts/LifeOS-A-B1B2-Instrumentation-r12.apk"
+    ],
+    "cwd": "/workspace/a-delete-guard-20261217/runner/apk-build-1797521389712075332",
+    "started": 1797521398.2699418,
+    "exit": 0,
+    "finished": 1797521398.2723632
+  }
+]

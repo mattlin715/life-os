@@ -35,6 +35,6 @@ if diagnostic:
     shutil.copyfile(here / "diagnostic.ts", overlay)
     entry.write_text(source.replace(anchor, injection))
 settings = json.loads(config.read_text())
-settings["version"] = "0.3.12" if diagnostic else "0.3.13"
-settings["bundle"]["android"]["versionCode"] = 13 if diagnostic else 14
+settings["version"] = "0.3.14" if diagnostic else "0.3.15"
+settings["bundle"]["android"]["versionCode"] = 15 if diagnostic else 16
 config.write_text(json.dumps(settings, indent=2) + "\n")

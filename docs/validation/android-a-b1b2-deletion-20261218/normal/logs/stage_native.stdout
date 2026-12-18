@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/workspace/a-android-stage-20261202/tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip",
+    "--strip-debug",
+    "-o",
+    "/workspace/a-delete-guard-20261217/normal/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+    "/workspace/a-delete-guard-20261217/normal/native-symbols/liblife_os_lib.so"
+  ],
+  "purpose": "remove only nonruntime debug information from new staging copy; retain original symbol library"
+}
+{
+  "command": [
+    "/workspace/a-android-stage-20261202/tools/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip",
+    "--strip-debug",
+    "-o",
+    "/workspace/a-delete-guard-20261217/normal/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+    "/workspace/a-delete-guard-20261217/normal/native-symbols/liblife_os_lib.so"
+  ],
+  "exit": 0,
+  "unstripped_path": "/workspace/a-delete-guard-20261217/normal/native-symbols/liblife_os_lib.so",
+  "unstripped_bytes": 140271416,
+  "unstripped_sha256": "1dbc2aae45c935ef763135a7ab4e9e68f66b0abb03700d6ca483381674e9d621",
+  "staged_path": "/workspace/a-delete-guard-20261217/normal/apk-source/src-tauri/gen/android/app/src/main/jniLibs/arm64-v8a/liblife_os_lib.so",
+  "staged_bytes": 27567200,
+  "staged_sha256": "e817e7d900e14fd66be44cdfe7e0815e102fa9a2ab1bcce07ed656f8134af704",
+  "all_allocated_sections_identical": true,
+  "dynamic_symbols_and_strings_identical": true,
+  "version_properties": "tauri.android.versionCode=16\ntauri.android.versionName=0.3.15\n"
+}

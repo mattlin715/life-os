@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python3",
+    "/workspace/a-android-publish-20261202/tests/android-a-platform/test_effect_delta.py",
+    "/workspace/a-android-stage-20261202/tools/jdk-21.0.13.1/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+    "/workspace/a-delete-guard-20261217"
+  ],
+  "cwd": "/workspace/a-android-publish-20261202"
+}

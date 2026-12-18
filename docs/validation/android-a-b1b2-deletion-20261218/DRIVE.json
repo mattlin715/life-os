@@ -1,0 +1,30 @@
+[
+  {
+    "title": "LifeOS-A-B1B2-Instrumentation-r12-91c795f3b936.apk",
+    "size": "29075",
+    "sha256": "91c795f3b936a2992cdfb4e76affff4d492d55f60a4d9ecff66ebc618cc1e9d5",
+    "owner_only": true,
+    "correct_parent": true
+  },
+  {
+    "title": "LifeOS-A-B1B2-Instrumentation-r12-91c795f3b936.apk.sha256",
+    "size": "117",
+    "sha256": "68126101bc6fb486b98c5006804f6fd2aacb4bf2287b5d754022fab001b53d52",
+    "owner_only": true,
+    "correct_parent": true
+  },
+  {
+    "title": "LifeOS-Android-A-Diagnostic-0.3.14-vc15-arm64-5ea69528e5d4.apk",
+    "size": "34737298",
+    "sha256": "5ea69528e5d4242c3063bf00d68f0da134cf814efdcd816f630f5be43057d0d6",
+    "owner_only": true,
+    "correct_parent": true
+  },
+  {
+    "title": "LifeOS-Android-A-Diagnostic-0.3.14-vc15-arm64-5ea69528e5d4.apk.sha256",
+    "size": "129",
+    "sha256": "04ef2085065a17e10172885131d4570b30315bbe3e670d430516a1d7ec871391",
+    "owner_only": true,
+    "correct_parent": true
+  }
+]

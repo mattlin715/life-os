@@ -1,12 +1,35 @@
 // Copied only into the diagnostic build mirror, alongside client.ts.
 import type { AClient, Request, Receipt, Operation } from "./client";
 
+// Frozen f57f350a snapshot. Closed operations and removed IDs remain protected too.
 const baseline = [
-  ["ua_2586060af845ae917dc3de1b87615887", "a-moment-0d280ec282b35f08590ce04dc9c80324", "v5sr_175fa2537980385cffee862deb5425f8c7ebead41bf98a2298f802385cb7fefd"],
-  ["ua_bb4b4a2d667470d30e8202de49df9a0a", "u_355cfff962ab3ed3977861d46015cdb5", "ur_1849a0798bb13a2e9b5ec953a8244186"],
-  ["ua_bb30a9e737c03eea5ab041ed860be1aa", "a-moment-77494df34542acfb1a44541beddcbb0b", "v5sr_2797f1a6c8bf8dafbbb925466d3d39f01884a82322327089f7c08ccdf3009e50"],
+  ["ua_2586060af845ae917dc3de1b87615887", "a-moment-0d280ec282b35f08590ce04dc9c80324", "v5sr_175fa2537980385cffee862deb5425f8c7ebead41bf98a2298f802385cb7fefd", "committed_current", "moment_create"],
+  ["ua_bb4b4a2d667470d30e8202de49df9a0a", "u_355cfff962ab3ed3977861d46015cdb5", "ur_1849a0798bb13a2e9b5ec953a8244186", "committed_current", "u_create"],
+  ["ua_bb30a9e737c03eea5ab041ed860be1aa", "a-moment-77494df34542acfb1a44541beddcbb0b", "v5sr_2797f1a6c8bf8dafbbb925466d3d39f01884a82322327089f7c08ccdf3009e50", "committed_current", "moment_create"],
+  ["ua_37c31de0f79cb10840f229b7b0397e31", "u_0461420b507ca715e1ca51a3e199d12f", "ur_8db4f22dd67701d16865d1384d68404d", "committed_superseded", "u_create"],
+  ["ua_4c7b43d2000933e36dd31a54aed09c06", "u_0461420b507ca715e1ca51a3e199d12f", "ur_76f784403d536bbe9f17b98be637fbc8", "committed_superseded", "u_revise"],
+  ["ua_a00a5159a1636504367676aa762a8325", "a-moment-631fbb91d76569d7a8fe9abee3a9558f", "v5sr_7d80ec29e50e956327a0849e00cbee01cc65e3a753303ddea51f59ab4595e3f4", "committed_current", "moment_create"],
+  ["ua_f7d31f15b9ffbeb60719c8f478f6d28b", null, null, "committed_result_removed", "moment_create_linked"],
+  ["ua_399b11ed8041d422ebbd29c403846d5d", "u_0461420b507ca715e1ca51a3e199d12f", "ur_3205412275ca5dae5317934eab93cef7", "committed_superseded", "u_revise"],
+  ["ua_abc8eb9b4f24add6eafc93c7e5bcc48f", "a-moment-c2e0dc379147583d38ecda503843ff94", "v5sr_a4a329aa575fca82e603855857051cb0e616415494a93d66123ace441ab41fa4", "committed_current", "moment_create"],
+  ["ua_1ea5dbbee92f5647012bf0d3a39ed343", null, null, "committed_result_removed", "moment_correct"],
+  ["ua_6879421a8e90ed38f422a6e118c63dfc", "u_0461420b507ca715e1ca51a3e199d12f", "ur_0db8250e59ab1dbe5f2bcedbf86a71fd", "committed_superseded", "u_revise"],
+  ["ua_a919099501fce9515a5838e54199b8c0", null, null, "not_applied", "moment_delete"],
+  ["ua_7a11308ee5bdf21d81eab16720074283", null, null, "committed_deleted", "moment_delete"],
+  ["ua_8625c24566e598dfd2cbe9bc75dd8a2f", null, null, "committed_deleted", "moment_delete"],
+  ["ua_d6a4e5486ffc1c32df7fe0a03ef862f0", "u_0461420b507ca715e1ca51a3e199d12f", "ur_ee9a3dc71dae171b88c1f3fea5542616", "committed_current", "u_revise"],
 ];
-const protectedValues = new Set(baseline.flat());
+const protectedValues = new Set([...baseline.flat(),
+  "a-moment-93533082fc50ed482210c70a67e82915",
+  "a-moment-bef1337a83bb3c047f88029b0043b9dc",
+  "a-moment-f32e60b301d33be10952801402f209bf",
+  "ua_e36e1538636ffbe5ed99de13b84da884",
+  "ua_fecd90654a454d124d7db36f1c849a18",
+  "v5sr_25c449ef167908dcd67a2100481570ca47d0234a93c07eb121bc5f83cc18d5eb",
+  "v5sr_529a46b5e4dd20dd007ff197ad8a7a554ad1b411ac701085610c79604703519b",
+  "v5sr_5ab1b23ca4d8c70ed051d7444a1b9e89fc289d504d71b5583e60ab69572fd270",
+  "v5sr_613bea95668b3c49cbbd5a22e29e1900b49ef71f60eee8c5e2b92ecefc490498",
+]);
 type Effect = {request: Request; result: Receipt};
 type Gate = {command: string; mode: "holdAfter" | "rejectAfter" | "rejectBefore"};
 function check(value: unknown): asserts value {
@@ -176,9 +199,12 @@ export function diagnosticStore(client: AClient): AClient {
     const ready = await rpc("v15_a_storage_status",{}) as Awaited<ReturnType<AClient["ready"]>>;
     const rows = await store.operations();
     check(ready.state === "ready" && ready.synthetic_only === true);
-    for (const [op,id,revision] of baseline) {
-      const row = rows.find(x=>x.view.op_id === op)?.view;
-      check(row?.state === "committed_current" && row.result_id === id && row.revision === revision);
+    check(new Set(rows.map(o=>o.view.op_id)).size === rows.length);
+    for (const [op,id,revision,state,kind] of baseline) {
+      const entry = rows.find(x=>x.view.op_id === op);
+      check(entry && entry.kind === kind);
+      const row = entry.view;
+      check(row.state === state && row.result_id === id && row.revision === revision);
     }
     check(!rows.some(o=>["unknown","in_progress"].includes(o.view.state)));
     if (!finalReadOnly) {
@@ -206,7 +232,7 @@ export function diagnosticStore(client: AClient): AClient {
           check("content" in r && m.id === id && m.content === r.content && m.revision === last.result.revision);
         }
       }
-      check(rows.every(o=>protectedValues.has(o.view.op_id) || receipts.has(o.view.op_id)));
+      check(rows.every(o=>baseline.some(([op])=>op===o.view.op_id) || receipts.has(o.view.op_id)));
     }
     const trace = calls.slice(offset);
     check(["v15_a_storage_status","v15_a_operation_list"].every(command =>

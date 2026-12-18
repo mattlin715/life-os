@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 /workspace/a-delete-guard-20261217/apk-source
+
+ ✓ src/android-v15-a/flow.test.ts (16 tests) 19ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  23:28:29
+   Duration  669ms (transform 106ms, setup 0ms, collect 109ms, tests 19ms, environment 0ms, prepare 176ms)
+

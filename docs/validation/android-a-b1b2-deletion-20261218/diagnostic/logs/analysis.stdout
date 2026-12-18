@@ -1,0 +1,102 @@
+{
+  "zip_sha256": "c9448cf4e9cd390abebe4e1a2a80f0000c628da460d6f7e57e897e08f4a331e0",
+  "manifest_entries": 272,
+  "tar_files": 105,
+  "adb_instrumentation_exit": 0,
+  "runner_status": "FAIL",
+  "completed": [
+    "A-E1",
+    "B1-02",
+    "A-E2",
+    "B1-03-05",
+    "B1-03-recreate",
+    "B1-06",
+    "B1-06-recreate"
+  ],
+  "unfinished": "A-E4-A-E5",
+  "handshakes": 4,
+  "recreations": 3,
+  "protected_table_count": 29,
+  "all_prior_rows_retained": true,
+  "identities": {
+    ".v15-a.lock": [
+      65082,
+      872191,
+      10246,
+      33152,
+      1
+    ],
+    "v15-a-fresh.receipt.json": [
+      65082,
+      509347,
+      10246,
+      33152,
+      1
+    ],
+    "v15-a-synthetic.db": [
+      65082,
+      897004,
+      10246,
+      33152,
+      1
+    ]
+  },
+  "snapshots": {
+    "before-ui": {
+      "db": "7301b96960bd37d4300476090abc70d0d2a2329889b5ea4545c593bb9979ce0f",
+      "new_receipts": 0,
+      "new_versions": 0,
+      "source_rows": 0
+    },
+    "after-AE1": {
+      "db": "f7ffa626f52c7875a89640a1055f2606fc8b7e7fcce7341628c47618c8942334",
+      "new_receipts": 3,
+      "new_versions": 2,
+      "source_rows": 2
+    },
+    "after-AE2": {
+      "db": "5fdf462d397ee54fc34455ca5034a4dad05372404898ec4bad605389e6ce8ccc",
+      "new_receipts": 6,
+      "new_versions": 3,
+      "source_rows": 4
+    },
+    "before-stale-delete": {
+      "db": "bec494e35dd44318ee425b24f5c93ad1d732407858c4c6a539ee4216d4f5195c",
+      "new_receipts": 7,
+      "new_versions": 3,
+      "source_rows": 4
+    },
+    "after-stale-delete": {
+      "db": "18e1ef5d9ea8fa4f37f2eee2e7d726666e00626a63846a452e742b456d399a25",
+      "new_receipts": 9,
+      "new_versions": 4,
+      "source_rows": 6
+    },
+    "after-first-source-delete": {
+      "db": "fbe6ef8d46ccf75204057db86f637c883b74df07acdbef799b9148d4d91d8876",
+      "new_receipts": 10,
+      "new_versions": 4,
+      "source_rows": 6
+    },
+    "failure-profile": {
+      "db": "3af3438644aa048ebdc09d56e45852c989411a8a71cada1f0887f83c72f81f74",
+      "new_receipts": 12,
+      "new_versions": 5,
+      "source_rows": 8
+    }
+  },
+  "observed_ledger_tail": [
+    11,
+    13,
+    13
+  ],
+  "distinct_commits": 13,
+  "closed": [
+    "ua_fecd90654a454d124d7db36f1c849a18",
+    "ua_e36e1538636ffbe5ed99de13b84da884"
+  ],
+  "not_applied": "ua_a919099501fce9515a5838e54199b8c0",
+  "total_receipts": 15,
+  "all_removed_revision": "ur_ee9a3dc71dae171b88c1f3fea5542616",
+  "understanding_deletion": "not reached"
+}

@@ -1,0 +1,86 @@
+before mount refused; additional native writes 0
+before handshake UI refused; additional native writes 0
+before handshake RPC refused; additional native writes 0
+protected receipt missing refused; additional native writes 0
+after failed handshake refused; additional native writes 0
+protected state drift refused; additional native writes 0
+duplicate baseline op refused; additional native writes 0
+old ID UI refused; additional native writes 0
+old ID RPC refused; additional native writes 0
+old source refused; additional native writes 0
+protected receipt refused; additional native writes 0
+old ID UI refused; additional native writes 0
+old ID RPC refused; additional native writes 0
+old source refused; additional native writes 0
+protected receipt refused; additional native writes 0
+old ID UI refused; additional native writes 0
+old ID RPC refused; additional native writes 0
+old source refused; additional native writes 0
+protected receipt refused; additional native writes 0
+old ID UI refused; additional native writes 0
+old ID RPC refused; additional native writes 0
+old source refused; additional native writes 0
+protected receipt refused; additional native writes 0
+old ID UI refused; additional native writes 0
+old ID RPC refused; additional native writes 0
+old source refused; additional native writes 0
+protected receipt refused; additional native writes 0
+old ID UI refused; additional native writes 0
+old ID RPC refused; additional native writes 0
+old source refused; additional native writes 0
+protected receipt refused; additional native writes 0
+old ID UI refused; additional native writes 0
+old ID RPC refused; additional native writes 0
+old source refused; additional native writes 0
+protected receipt refused; additional native writes 0
+old ID UI refused; additional native writes 0
+old ID RPC refused; additional native writes 0
+old source refused; additional native writes 0
+protected receipt refused; additional native writes 0
+old ID UI refused; additional native writes 0
+old ID RPC refused; additional native writes 0
+old source refused; additional native writes 0
+protected receipt refused; additional native writes 0
+old ID UI refused; additional native writes 0
+old ID RPC refused; additional native writes 0
+old source refused; additional native writes 0
+protected receipt refused; additional native writes 0
+old ID UI refused; additional native writes 0
+old ID RPC refused; additional native writes 0
+old source refused; additional native writes 0
+protected receipt refused; additional native writes 0
+old ID UI refused; additional native writes 0
+old ID RPC refused; additional native writes 0
+old source refused; additional native writes 0
+protected receipt refused; additional native writes 0
+old ID UI refused; additional native writes 0
+old ID RPC refused; additional native writes 0
+old source refused; additional native writes 0
+protected receipt refused; additional native writes 0
+old ID UI refused; additional native writes 0
+old ID RPC refused; additional native writes 0
+old source refused; additional native writes 0
+protected receipt refused; additional native writes 0
+old ID UI refused; additional native writes 0
+old ID RPC refused; additional native writes 0
+old source refused; additional native writes 0
+protected receipt refused; additional native writes 0
+foreign fixture refused; additional native writes 0
+unknown handle UI refused; additional native writes 0
+unknown handle RPC refused; additional native writes 0
+unknown abandon refused; additional native writes 0
+unknown receipt refused; additional native writes 0
+resolution refused; additional native writes 0
+arbitrary direct ack refused; additional native writes 0
+same handle different input refused; additional native writes 0
+reused handle refused; additional native writes 0
+after activity destroyed refused; additional native writes 0
+recreated before handshake refused; additional native writes 0
+unreconciled ledger refused; additional native writes 0
+no explicit terminal confirmation refused; additional native writes 0
+closure refused before native refused; additional native writes 0
+no double ack refused; additional native writes 0
+final read-only refused; additional native writes 0
+lost observer UI refused; additional native writes 0
+lost observer RPC refused; additional native writes 0
+{"refusals":85,"allowedFakeCalls":["begin","submit","ack"],"deviceCalls":0}

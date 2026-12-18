@@ -1,0 +1,64 @@
+{
+  "status": "FAIL",
+  "cases": [
+    {
+      "case": "A-E1",
+      "status": "PASS",
+      "detail": "Null title, two exact native versions; rendered detail and list; DB bytes for author\/source analysis"
+    },
+    {
+      "case": "B1-02",
+      "status": "PASS",
+      "detail": "Actual onDestroy\/onCreate and different Activity object; saved readback"
+    },
+    {
+      "case": "A-E2",
+      "status": "PASS",
+      "detail": "Return intent, standalone without link, linked exact version, explicit revision adds source"
+    },
+    {
+      "case": "B1-03-05",
+      "status": "PASS",
+      "detail": "One actual native committed effect; Back during held reply; no second submit"
+    },
+    {
+      "case": "B1-03-recreate",
+      "status": "PASS",
+      "detail": "Actual Activity destroyed with committed reply held; receipt and exact content queried without replay"
+    },
+    {
+      "case": "B1-06",
+      "status": "PASS",
+      "detail": "Before-native refusal \/ real committed close reply lost \/ not_found \/ business retained"
+    },
+    {
+      "case": "B1-06-recreate",
+      "status": "PASS",
+      "detail": "Activity destroyed with actual committed closure reply held; not_found is distinct from business save and no receipt rebuilt"
+    }
+  ],
+  "new_ids": [
+    "a-moment-bef1337a83bb3c047f88029b0043b9dc",
+    "u_0461420b507ca715e1ca51a3e199d12f",
+    "a-moment-631fbb91d76569d7a8fe9abee3a9558f",
+    "a-moment-93533082fc50ed482210c70a67e82915",
+    "a-moment-c2e0dc379147583d38ecda503843ff94",
+    "a-moment-f32e60b301d33be10952801402f209bf"
+  ],
+  "new_ops": [
+    "ua_fecd90654a454d124d7db36f1c849a18",
+    "ua_37c31de0f79cb10840f229b7b0397e31",
+    "ua_4c7b43d2000933e36dd31a54aed09c06",
+    "ua_a00a5159a1636504367676aa762a8325",
+    "ua_f7d31f15b9ffbeb60719c8f478f6d28b",
+    "ua_399b11ed8041d422ebbd29c403846d5d",
+    "ua_abc8eb9b4f24add6eafc93c7e5bcc48f",
+    "ua_e36e1538636ffbe5ed99de13b84da884",
+    "ua_1ea5dbbee92f5647012bf0d3a39ed343",
+    "ua_6879421a8e90ed38f422a6e118c63dfc",
+    "ua_7a11308ee5bdf21d81eab16720074283",
+    "ua_8625c24566e598dfd2cbe9bc75dd8a2f",
+    "ua_d6a4e5486ffc1c32df7fe0a03ef862f0"
+  ],
+  "scope": "Diagnostic AClient \/ real IPC WebView plus explicitly injected delivery faults; no replacement native store"
+}
