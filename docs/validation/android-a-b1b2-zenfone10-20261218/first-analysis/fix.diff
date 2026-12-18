@@ -1,0 +1,16 @@
+--- first.py
++++ analyze.py
+@@ -43,7 +43,7 @@
+ assert context['prior_zip'] == '44a10be40af7a05ee9ca2ff1d097045965c3113ec23b1e50a49ebf1cb88d7057'
+ prior = read_archive(previous_zip, context['prior_zip'])
+ assert json.loads(prior['057-candidate-ui-instrumentation-once.result.json'])['exit'] == 255
+-with tarfile.open(fileobj=io.BytesIO(prior['058-candidate-ui-evidence-tar.stdout'])) as tar:
++with tarfile.open(fileobj=io.BytesIO(prior['058-failure-ui-evidence-tar.stdout'])) as tar:
+     previous = {m.name.split('/', 3)[3]: tar.extractfile(m).read() for m in tar if m.isfile()}
+ assert len(previous) == 94
+ reference = json.loads(previous['after-ui-FILES.json'])
+@@ -152,4 +152,3 @@
+     file_identities=reference, quick_check='ok', foreign_key_violations=0, tables=29,
+     rows=counts, receipt_states=states, manual_ui='not captured', previous_instrumentation_exit=255
+ ), indent=2))
+-

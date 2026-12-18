@@ -1,0 +1,78 @@
+{
+  "input_sha256": "dbdeda70afa0688a04190a32fd992e1b42352be54a69977d7a2a5ab36955eb84",
+  "manifest_verified": 284,
+  "prior_manifest_verified": 243,
+  "adb_commands": 69,
+  "exit_zero": 65,
+  "expected_pidof_exit_one": [
+    17,
+    26,
+    36,
+    45
+  ],
+  "private_server_exit": {
+    "exit": -1,
+    "pid": 30536,
+    "already_exited": false,
+    "birth": 639332045914857315
+  },
+  "diagnostic_sha256": "5ea69528e5d4242c3063bf00d68f0da134cf814efdcd816f630f5be43057d0d6",
+  "normal_apk_sha256": "659673fb891b8971168f5311dc4df0981bb71893834d120a479f1a3eaf466e83",
+  "library_sha256": "e817e7d900e14fd66be44cdfe7e0815e102fa9a2ab1bcce07ed656f8134af704",
+  "normal_version": "0.3.15 (16)",
+  "install": "Success",
+  "launch": "COLD, Status ok",
+  "uid": 10246,
+  "pid": 8025,
+  "birth_ticks": 52681787,
+  "lock": "two FD 289 observations, FLOCK WRITE 8025 fe:3a:872191 0 EOF",
+  "byte_identical_to_prior_after_ui": [
+    "post-crash",
+    "normal-prelaunch",
+    "normal-running"
+  ],
+  "file_identities": {
+    ".v15-a.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dev": 65082,
+      "inode": 872191,
+      "uid": 10246,
+      "mode": 33152,
+      "nlink": 1
+    },
+    "v15-a-fresh.receipt.json": {
+      "bytes": 522,
+      "sha256": "1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1",
+      "dev": 65082,
+      "inode": 509347,
+      "uid": 10246,
+      "mode": 33152,
+      "nlink": 1
+    },
+    "v15-a-synthetic.db": {
+      "bytes": 438272,
+      "sha256": "bf33aeab622054ce4f3123335cd0df87693d46a7446c5ef1e682d09c9b9072fc",
+      "dev": 65082,
+      "inode": 897004,
+      "uid": 10246,
+      "mode": 33152,
+      "nlink": 1
+    }
+  },
+  "quick_check": "ok",
+  "foreign_key_violations": 0,
+  "tables": 29,
+  "rows": {
+    "experience_entries": 6,
+    "a_understanding_heads": 2,
+    "a_understanding_revisions": 6,
+    "a_operation_receipts": 27
+  },
+  "receipt_states": {
+    "committed": 25,
+    "not_applied": 2
+  },
+  "manual_ui": "not captured",
+  "previous_instrumentation_exit": 255
+}

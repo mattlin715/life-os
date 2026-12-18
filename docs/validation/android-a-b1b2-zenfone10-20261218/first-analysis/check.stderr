@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/a-android-publish-20261202/docs/validation/android-a-b1b2-zenfone10-20261218/analyze.py", line 46, in <module>
+    with tarfile.open(fileobj=io.BytesIO(prior['058-candidate-ui-evidence-tar.stdout'])) as tar:
+                                         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: '058-candidate-ui-evidence-tar.stdout'

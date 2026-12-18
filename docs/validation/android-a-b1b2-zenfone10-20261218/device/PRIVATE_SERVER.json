@@ -1,0 +1,14 @@
+{
+    "port":  61823,
+    "serial_sha256":  "c22e1a96317995c13539ea0fa712a46a8dd34d8908ff762123de97e42b89fc8c",
+    "prior_record_sha256":  "1d1cf2f2ad3a9d9f2f1e5e9db909825cf95b42798f788e03ac1a1d168107d84e",
+    "args":  [
+                 "-L",
+                 "tcp:localhost:61823",
+                 "--one-device",
+                 "\u003ctarget\u003e",
+                 "server",
+                 "nodaemon"
+             ],
+    "adb_sha256":  "bae5ce98846b19caa74a34900850caa8b21d01976932b2ad83baeb5de5651aee"
+}

@@ -1,0 +1,34 @@
+{
+    "prior_finish":  "crash retained",
+    "clear_uninstall":  0,
+    "prior_instrumentation_exit":  255,
+    "workflow_mutations":  0,
+    "main_updated":  true,
+    "run":  "b1b2-normal-20261218T152951-c09819f5",
+    "pixel7":  "not_run",
+    "db_sha256":  "bf33aeab622054ce4f3123335cd0df87693d46a7446c5ef1e682d09c9b9072fc",
+    "windows_canonical":  "not_run",
+    "starts":  1,
+    "manual_ui":  "pending separate observation",
+    "normal_apk":  "659673fb891b8971168f5311dc4df0981bb71893834d120a479f1a3eaf466e83",
+    "phase":  "captured_pending_independent_readback",
+    "owner_after":  {
+                        "pid":  "8025",
+                        "uid":  10246,
+                        "birth_ticks":  "52681787",
+                        "original_inode":  872191,
+                        "lock_fds":  [
+                                         "289"
+                                     ]
+                    },
+    "instrumentations":  0,
+    "owner_before":  {
+                         "pid":  "8025",
+                         "uid":  10246,
+                         "birth_ticks":  "52681787",
+                         "original_inode":  872191,
+                         "lock_fds":  [
+                                          "289"
+                                      ]
+                     }
+}

@@ -1,0 +1,5 @@
+pos:	0
+flags:	02400002
+mnt_id:	10552
+ino:	872191
+lock:	1: FLOCK  ADVISORY  WRITE 8025 fe:3a:872191 0 EOF
