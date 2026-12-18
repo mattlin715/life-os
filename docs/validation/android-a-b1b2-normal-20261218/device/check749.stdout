@@ -1,0 +1,128 @@
+{
+  "zip_sha256": "44a10be40af7a05ee9ca2ff1d097045965c3113ec23b1e50a49ebf1cb88d7057",
+  "zip_verified": 243,
+  "tar_files": 94,
+  "raw_exit": {
+    "exit": 255,
+    "timed_out": false,
+    "wrapper_error": null,
+    "finished_utc": "2026-12-18T13:14:09.9672937+00:00"
+  },
+  "controller": "STOP",
+  "runner_result_file": "PASS",
+  "android_finish": "fatal UiAutomation.disconnect DeadObjectException",
+  "last_png": "unavailable",
+  "case": "A-E4-A-E5",
+  "handshakes": 2,
+  "old_tables": 29,
+  "all_prior_rows_retained": true,
+  "old_receipts": 15,
+  "identities": {
+    ".v15-a.lock": [
+      65082,
+      872191,
+      10246,
+      33152,
+      1
+    ],
+    "v15-a-fresh.receipt.json": [
+      65082,
+      509347,
+      10246,
+      33152,
+      1
+    ],
+    "v15-a-synthetic.db": [
+      65082,
+      897004,
+      10246,
+      33152,
+      1
+    ]
+  },
+  "snapshots": {
+    "before-ui": {
+      "db_sha256": "3af3438644aa048ebdc09d56e45852c989411a8a71cada1f0887f83c72f81f74",
+      "new_business_effects": 0,
+      "receipts": 15,
+      "fixture_moments": 0,
+      "fixture_versions": 0,
+      "fixture_refs": 0,
+      "removed": 0
+    },
+    "new-deletion-fixture": {
+      "db_sha256": "c6108b80f795d4b105992a95402a0779d60dc2a8ef0dbfa904de6702ecebafa1",
+      "new_business_effects": 5,
+      "receipts": 20,
+      "fixture_moments": 3,
+      "fixture_versions": 2,
+      "fixture_refs": 3,
+      "removed": 0
+    },
+    "before-stale-delete": {
+      "db_sha256": "40baaa7d26c924951b0d96a0f195cc8943063f23e77ea9745a92c66c324ecf06",
+      "new_business_effects": 6,
+      "receipts": 21,
+      "fixture_moments": 3,
+      "fixture_versions": 2,
+      "fixture_refs": 3,
+      "removed": 0
+    },
+    "after-stale-delete": {
+      "db_sha256": "7529f4b841d5910244e8179750a7ed426bc526a7f29c0426ffe618fb1c0a48cf",
+      "new_business_effects": 7,
+      "receipts": 23,
+      "fixture_moments": 3,
+      "fixture_versions": 3,
+      "fixture_refs": 5,
+      "removed": 0
+    },
+    "after-first-source-delete": {
+      "db_sha256": "ff65650aebc0586dd81e3f3ca69325d0730bdd2934beac2b55a5d59df55a9d83",
+      "new_business_effects": 8,
+      "receipts": 24,
+      "fixture_moments": 2,
+      "fixture_versions": 3,
+      "fixture_refs": 5,
+      "removed": 3
+    },
+    "after-last-source-delete": {
+      "db_sha256": "34e3542adce643ea11c6b848a8582ad72ffafc674750f655bf9a4026197bb08f",
+      "new_business_effects": 9,
+      "receipts": 25,
+      "fixture_moments": 1,
+      "fixture_versions": 3,
+      "fixture_refs": 5,
+      "removed": 5
+    },
+    "after-all-removed-edit": {
+      "db_sha256": "9ecee87da8e8900d17dd8a0ab8e4ed04a606fd8009be887eeee8ba842c165908",
+      "new_business_effects": 10,
+      "receipts": 26,
+      "fixture_moments": 1,
+      "fixture_versions": 4,
+      "fixture_refs": 7,
+      "removed": 7
+    },
+    "before-final-recreation": {
+      "db_sha256": "bf33aeab622054ce4f3123335cd0df87693d46a7446c5ef1e682d09c9b9072fc",
+      "new_business_effects": 11,
+      "receipts": 27,
+      "fixture_moments": 1,
+      "fixture_versions": 0,
+      "fixture_refs": 0,
+      "removed": 0
+    },
+    "after-ui": {
+      "db_sha256": "bf33aeab622054ce4f3123335cd0df87693d46a7446c5ef1e682d09c9b9072fc",
+      "new_business_effects": 11,
+      "receipts": 27,
+      "fixture_moments": 1,
+      "fixture_versions": 0,
+      "fixture_refs": 0,
+      "removed": 0
+    }
+  },
+  "post_crash_live_state": "not observed yet",
+  "normal_update": "not run"
+}

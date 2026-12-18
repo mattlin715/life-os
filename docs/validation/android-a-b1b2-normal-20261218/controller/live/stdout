@@ -1,0 +1,21 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[before-com.lifeos.review.v15.a-path] exit=0
+[before-com.lifeos.review.v15.a-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-hash] exit=0
+[main-uid] exit=0
+[proof-uid] exit=0
+[main-root] exit=0
+[main-base-names] exit=0
+[before-pid] exit=0
+Expected absent Life OS process; no automatic stop or restart
+Evidence ZIP: /workspace/a-deletion-result-749ea616/controller/live/life-os-b1b2-normal-20261218T132344-f57bc400.zip
+SHA-256: e9fa92e039fb55029e6cb60ed0049f38b21533f26882b52ba2a92215cb4f1092
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

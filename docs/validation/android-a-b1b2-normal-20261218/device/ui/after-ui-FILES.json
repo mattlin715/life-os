@@ -1,0 +1,29 @@
+{
+  ".v15-a.lock": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dev": 65082,
+    "inode": 872191,
+    "uid": 10246,
+    "mode": 33152,
+    "nlink": 1
+  },
+  "v15-a-fresh.receipt.json": {
+    "bytes": 522,
+    "sha256": "1b9aaba2b45934a1145f9782fd1cb6673a306bfbc49401b71f3abef620fa84c1",
+    "dev": 65082,
+    "inode": 509347,
+    "uid": 10246,
+    "mode": 33152,
+    "nlink": 1
+  },
+  "v15-a-synthetic.db": {
+    "bytes": 438272,
+    "sha256": "bf33aeab622054ce4f3123335cd0df87693d46a7446c5ef1e682d09c9b9072fc",
+    "dev": 65082,
+    "inode": 897004,
+    "uid": 10246,
+    "mode": 33152,
+    "nlink": 1
+  }
+}

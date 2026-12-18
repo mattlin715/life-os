@@ -1,0 +1,16 @@
+{
+    "new_artifacts":  {
+                          "LifeOS-A-B1B2-Instrumentation-r12-91c795f3b936.apk":  "91c795f3b936a2992cdfb4e76affff4d492d55f60a4d9ecff66ebc618cc1e9d5",
+                          "LifeOS-Android-A-Diagnostic-0.3.14-vc15-arm64-5ea69528e5d4.apk":  "5ea69528e5d4242c3063bf00d68f0da134cf814efdcd816f630f5be43057d0d6"
+                      },
+    "native_cases_run":  0,
+    "retained_native_evidence_sha256":  "60fd98fec2bf7b16661b6a3f7a60dd2de557e24621703efd8c40f69729e62a2d",
+    "run":  "b1b2-ui-20261218T131348-749ea616",
+    "windows_canonical":  "not_run",
+    "scope":  "Only A-E4-A-E5 with fresh IDs; 7 groups retained on 0.3.12, B1-01 retained separately; UI-only continuation; all 15 native groups retained separately; no native execution",
+    "protected_db":  "3af3438644aa048ebdc09d56e45852c989411a8a71cada1f0887f83c72f81f74",
+    "retained_ui_zip":  "c9448cf4e9cd390abebe4e1a2a80f0000c628da460d6f7e57e897e08f4a331e0",
+    "old_main_apk":  "35b40a297188ec692419a1b1c4be2d93605c09656683066ef3b45a0ed6f0f58e",
+    "no_unfinished_draft":  true,
+    "source_parent":  "f9443b64f993ac13033b3e263dae5292bb24eb34"
+}

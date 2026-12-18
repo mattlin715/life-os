@@ -1,0 +1,212 @@
+{
+  "new_ids": [
+    "a-moment-bfc1325174bb3a567008ec927f032846",
+    "u_8723599d0d853bef365f59b5dc537d3a",
+    "a-moment-3e8c95ad361b63befa1fa62e467d1476",
+    "a-moment-2e0bd5b423ab5ed0fc4e14bb747111a2"
+  ],
+  "new_ops": [
+    "ua_30911568fcc7002bcf64caf2145b7319",
+    "ua_36ab676dd0b79d5ea1d689d599392510",
+    "ua_2eeb1693c5b0cfac82736119c64a5582",
+    "ua_f209242100d1d0b5e2e00ec232ab5acd",
+    "ua_540f56f5d8bbfb937e35191ab107f9fe",
+    "ua_88f8fffad95a20517ab33b859a4dde11",
+    "ua_ea5975275da6fa87a362f0c9b64bab7b",
+    "ua_1b6b6fd52b763286e5d125ca3294ddf9",
+    "ua_42c968fec79631f586a27b53d1814b7a",
+    "ua_591445925d0d6be4319b1c695b3f33a0",
+    "ua_ba79514ae74599bcd7bec7dce91c9672"
+  ],
+  "effects": [
+    {
+      "request": {
+        "kind": "moment_create",
+        "content": "b1b2-b1b2-ui-20261218T131348-749ea616-source"
+      },
+      "result": {
+        "op_id": "ua_30911568fcc7002bcf64caf2145b7319",
+        "result_id": "a-moment-bfc1325174bb3a567008ec927f032846",
+        "revision": "v5sr_941b7081f4c569234f8689ada3650fa493bfdabcb07e7fcc61e3717ddaab86b3",
+        "state": "committed_current"
+      }
+    },
+    {
+      "request": {
+        "kind": "u_create",
+        "body": "b1b2-b1b2-ui-20261218T131348-749ea616-understanding",
+        "title": null,
+        "sources": [
+          {
+            "action": "add",
+            "source": "a-moment-bfc1325174bb3a567008ec927f032846",
+            "revision": "v5sr_941b7081f4c569234f8689ada3650fa493bfdabcb07e7fcc61e3717ddaab86b3",
+            "role": "start"
+          }
+        ]
+      },
+      "result": {
+        "op_id": "ua_36ab676dd0b79d5ea1d689d599392510",
+        "result_id": "u_8723599d0d853bef365f59b5dc537d3a",
+        "revision": "ur_2b2be7f24303a684d1e326dd7f285ebb",
+        "state": "committed_current"
+      }
+    },
+    {
+      "request": {
+        "kind": "moment_create_linked",
+        "understanding": "u_8723599d0d853bef365f59b5dc537d3a",
+        "expected": "ur_2b2be7f24303a684d1e326dd7f285ebb",
+        "content": "b1b2-b1b2-ui-20261218T131348-749ea616-later"
+      },
+      "result": {
+        "op_id": "ua_2eeb1693c5b0cfac82736119c64a5582",
+        "result_id": "a-moment-3e8c95ad361b63befa1fa62e467d1476",
+        "revision": "v5sr_c479943f5b4a48f7f893f07a439ddd73d323bcc7847e6ebe4b5d49af1990a8c9",
+        "state": "committed_current"
+      }
+    },
+    {
+      "request": {
+        "kind": "u_revise",
+        "id": "u_8723599d0d853bef365f59b5dc537d3a",
+        "expected": "ur_2b2be7f24303a684d1e326dd7f285ebb",
+        "title": null,
+        "body": "b1b2-b1b2-ui-20261218T131348-749ea616-understanding-v2",
+        "sources": [
+          {
+            "action": "keep",
+            "ordinal": 1
+          },
+          {
+            "action": "add",
+            "source": "a-moment-3e8c95ad361b63befa1fa62e467d1476",
+            "revision": "v5sr_c479943f5b4a48f7f893f07a439ddd73d323bcc7847e6ebe4b5d49af1990a8c9",
+            "role": "later"
+          }
+        ]
+      },
+      "result": {
+        "op_id": "ua_f209242100d1d0b5e2e00ec232ab5acd",
+        "result_id": "u_8723599d0d853bef365f59b5dc537d3a",
+        "revision": "ur_ca31bb11aadd9e000bab1354d409f85d",
+        "state": "committed_current"
+      }
+    },
+    {
+      "request": {
+        "kind": "moment_create",
+        "content": "b1b2-b1b2-ui-20261218T131348-749ea616-standalone"
+      },
+      "result": {
+        "op_id": "ua_540f56f5d8bbfb937e35191ab107f9fe",
+        "result_id": "a-moment-2e0bd5b423ab5ed0fc4e14bb747111a2",
+        "revision": "v5sr_c1d3ef493a2a9d9fa324210165efdfcb79d40636844654848de6452491caabcc",
+        "state": "committed_current"
+      }
+    },
+    {
+      "request": {
+        "kind": "moment_correct",
+        "id": "a-moment-bfc1325174bb3a567008ec927f032846",
+        "expected": "v5sr_941b7081f4c569234f8689ada3650fa493bfdabcb07e7fcc61e3717ddaab86b3",
+        "content": "b1b2-b1b2-ui-20261218T131348-749ea616-source-corrected"
+      },
+      "result": {
+        "op_id": "ua_88f8fffad95a20517ab33b859a4dde11",
+        "result_id": "a-moment-bfc1325174bb3a567008ec927f032846",
+        "revision": "v5sr_d5506b79c06ef35304692f55f20c8039c5b002fefca19b0714631e0ed7de3f17",
+        "state": "committed_current"
+      }
+    },
+    {
+      "request": {
+        "kind": "u_revise",
+        "id": "u_8723599d0d853bef365f59b5dc537d3a",
+        "expected": "ur_ca31bb11aadd9e000bab1354d409f85d",
+        "title": null,
+        "body": "b1b2-b1b2-ui-20261218T131348-749ea616-understanding-v4",
+        "sources": [
+          {
+            "action": "keep",
+            "ordinal": 1
+          },
+          {
+            "action": "keep",
+            "ordinal": 2
+          }
+        ]
+      },
+      "result": {
+        "op_id": "ua_ea5975275da6fa87a362f0c9b64bab7b",
+        "result_id": "u_8723599d0d853bef365f59b5dc537d3a",
+        "revision": "ur_f3104f9a52615ca24834050d0efd5761",
+        "state": "committed_current"
+      }
+    },
+    {
+      "request": {
+        "kind": "moment_delete",
+        "id": "a-moment-bfc1325174bb3a567008ec927f032846",
+        "expected": "v5sr_d5506b79c06ef35304692f55f20c8039c5b002fefca19b0714631e0ed7de3f17"
+      },
+      "result": {
+        "op_id": "ua_1b6b6fd52b763286e5d125ca3294ddf9",
+        "result_id": null,
+        "revision": null,
+        "state": "committed_deleted"
+      }
+    },
+    {
+      "request": {
+        "kind": "moment_delete",
+        "id": "a-moment-3e8c95ad361b63befa1fa62e467d1476",
+        "expected": "v5sr_c479943f5b4a48f7f893f07a439ddd73d323bcc7847e6ebe4b5d49af1990a8c9"
+      },
+      "result": {
+        "op_id": "ua_42c968fec79631f586a27b53d1814b7a",
+        "result_id": null,
+        "revision": null,
+        "state": "committed_deleted"
+      }
+    },
+    {
+      "request": {
+        "kind": "u_revise",
+        "id": "u_8723599d0d853bef365f59b5dc537d3a",
+        "expected": "ur_f3104f9a52615ca24834050d0efd5761",
+        "title": null,
+        "body": "b1b2-b1b2-ui-20261218T131348-749ea616-understanding-all-removed-edit",
+        "sources": [
+          {
+            "action": "keep",
+            "ordinal": 1
+          },
+          {
+            "action": "keep",
+            "ordinal": 2
+          }
+        ]
+      },
+      "result": {
+        "op_id": "ua_591445925d0d6be4319b1c695b3f33a0",
+        "result_id": "u_8723599d0d853bef365f59b5dc537d3a",
+        "revision": "ur_d79f658e36c50ac3395367ccb2a43fdc",
+        "state": "committed_current"
+      }
+    },
+    {
+      "request": {
+        "kind": "u_delete",
+        "id": "u_8723599d0d853bef365f59b5dc537d3a",
+        "expected": "ur_d79f658e36c50ac3395367ccb2a43fdc"
+      },
+      "result": {
+        "op_id": "ua_ba79514ae74599bcd7bec7dce91c9672",
+        "result_id": null,
+        "revision": null,
+        "state": "committed_deleted"
+      }
+    }
+  ]
+}

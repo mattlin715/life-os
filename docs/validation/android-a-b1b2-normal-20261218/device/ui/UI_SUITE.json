@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "A-E4-A-E5",
+      "status": "PASS",
+      "detail": "Correct\/no rebind, stale re-preview, cancel, remove both sources, all-removed edit, delete understanding, Activity no resurrection"
+    }
+  ],
+  "new_ids": [
+    "a-moment-bfc1325174bb3a567008ec927f032846",
+    "u_8723599d0d853bef365f59b5dc537d3a",
+    "a-moment-3e8c95ad361b63befa1fa62e467d1476",
+    "a-moment-2e0bd5b423ab5ed0fc4e14bb747111a2"
+  ],
+  "new_ops": [
+    "ua_30911568fcc7002bcf64caf2145b7319",
+    "ua_36ab676dd0b79d5ea1d689d599392510",
+    "ua_2eeb1693c5b0cfac82736119c64a5582",
+    "ua_f209242100d1d0b5e2e00ec232ab5acd",
+    "ua_540f56f5d8bbfb937e35191ab107f9fe",
+    "ua_88f8fffad95a20517ab33b859a4dde11",
+    "ua_ea5975275da6fa87a362f0c9b64bab7b",
+    "ua_1b6b6fd52b763286e5d125ca3294ddf9",
+    "ua_42c968fec79631f586a27b53d1814b7a",
+    "ua_591445925d0d6be4319b1c695b3f33a0",
+    "ua_ba79514ae74599bcd7bec7dce91c9672"
+  ],
+  "scope": "Diagnostic AClient \/ real IPC WebView plus explicitly injected delivery faults; no replacement native store"
+}

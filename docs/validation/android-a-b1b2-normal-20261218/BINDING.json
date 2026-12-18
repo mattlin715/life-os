@@ -1,0 +1,25 @@
+{
+  "input_zip": "44a10be40af7a05ee9ca2ff1d097045965c3113ec23b1e50a49ebf1cb88d7057",
+  "input_sidecar": "f3db2add7b06e32425a5537aa33fb1f47f00b7376c80d1067f154d971945639a",
+  "source_apk_commit": "9404e2e10849efa43314109b9b4255dad3beab5a",
+  "normal_build_reused": true,
+  "normal_apk": "659673fb891b8971168f5311dc4df0981bb71893834d120a479f1a3eaf466e83",
+  "lib_sha256": "e817e7d900e14fd66be44cdfe7e0815e102fa9a2ab1bcce07ed656f8134af704",
+  "server_size_sha256_parent_owner_checked": true,
+  "download_back": false,
+  "uploads": [
+    {
+      "name": "LifeOS-Android-A-0.3.15-vc16-arm64-659673fb891b.apk",
+      "size": "34732766",
+      "sha256": "659673fb891b8971168f5311dc4df0981bb71893834d120a479f1a3eaf466e83"
+    },
+    {
+      "name": "LifeOS-Android-A-0.3.15-vc16-arm64-659673fb891b.apk.sha256",
+      "size": "118",
+      "sha256": "1df57337c9cdefce9f0fd5c49baed7c195cd06c0a53dd78780ab139b602cac80"
+    }
+  ],
+  "confirmed_original_source_files": 49,
+  "controller": "e323ee90b8d43eea0411a6683970b423c5cca8ce8b63779c797aa804cc1a984d",
+  "test": "47c50a92d6f5be6c817a5bfdc2a325a2a14c5873659ca2a3a8cc7c97c9667547"
+}

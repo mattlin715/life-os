@@ -1,0 +1,1241 @@
+[
+  {
+    "file": "001-devices.command.json",
+    "original_sha256": "ba5b8281e2424cfde910835326a130c113d372fdd102b6f3d6161a69ae0ae1bb",
+    "args": [
+      "devices",
+      "-l"
+    ],
+    "request_utc": "2026-12-18T13:13:48.0950979+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:53.3469337+00:00"
+    }
+  },
+  {
+    "file": "002-model.command.json",
+    "original_sha256": "c03013f1b611b988f3f0a9d3d16b6b8113bb25372ed79ccc5d45f073d877118c",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "getprop",
+      "ro.product.model"
+    ],
+    "request_utc": "2026-12-18T13:13:53.3865489+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:53.4583880+00:00"
+    }
+  },
+  {
+    "file": "003-api.command.json",
+    "original_sha256": "b37338cf51d901d2e865f8a33f00af3525c8367fc9ca1e523c7eb7ba2cfbf1cd",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "getprop",
+      "ro.build.version.sdk"
+    ],
+    "request_utc": "2026-12-18T13:13:53.4679304+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:53.5225300+00:00"
+    }
+  },
+  {
+    "file": "004-abi.command.json",
+    "original_sha256": "e1bf144ba973bc46e3384fa1b5810afa334c0600e613187058d30f6937a9d3d2",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "getprop",
+      "ro.product.cpu.abi"
+    ],
+    "request_utc": "2026-12-18T13:13:53.5300432+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:53.5992111+00:00"
+    }
+  },
+  {
+    "file": "005-user.command.json",
+    "original_sha256": "8e82670753c35c4bca69484c89f808ce6d3fe4616b0047ec5088718201def99e",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "am",
+      "get-current-user"
+    ],
+    "request_utc": "2026-12-18T13:13:53.6097386+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:53.6750805+00:00"
+    }
+  },
+  {
+    "file": "006-users.command.json",
+    "original_sha256": "7e1a6ffe33232c884537c3f1a4b644bff89084329a4b196dd6932b8933ded781",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "pm",
+      "list",
+      "users"
+    ],
+    "request_utc": "2026-12-18T13:13:53.6891311+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:53.7538507+00:00"
+    }
+  },
+  {
+    "file": "007-before-com.lifeos.review.v15.a-path.command.json",
+    "original_sha256": "cdbc840a56bf9a852b2d6aa71f2526cf5cc7a5e53debba51b608012589798c75",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "pm",
+      "path",
+      "--user",
+      "0",
+      "com.lifeos.review.v15.a"
+    ],
+    "request_utc": "2026-12-18T13:13:53.7648576+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:53.8260093+00:00"
+    }
+  },
+  {
+    "file": "008-before-com.lifeos.review.v15.a-hash.command.json",
+    "original_sha256": "7975d5d9ac6c85501b3288f2f99bfaaa0f3d0e9f7ca45d83ddc7468133de5fcd",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "sha256sum",
+      "/data/app/~~Gf-QIhGiUTXs0Os3r9TqEA==/com.lifeos.review.v15.a-93-gmhmQgfZMzvx1B51KSw==/base.apk"
+    ],
+    "request_utc": "2026-12-18T13:13:53.8345311+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:53.9802523+00:00"
+    }
+  },
+  {
+    "file": "009-before-com.lifeos.review.v15.a.b1b2-path.command.json",
+    "original_sha256": "1a023c8b01b845f33809d6d0570f8ef9423b329230bab28f7d250428de49c1ff",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "pm",
+      "path",
+      "--user",
+      "0",
+      "com.lifeos.review.v15.a.b1b2"
+    ],
+    "request_utc": "2026-12-18T13:13:53.9942805+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:54.0554572+00:00"
+    }
+  },
+  {
+    "file": "010-before-com.lifeos.review.v15.a.b1b2-hash.command.json",
+    "original_sha256": "8b5012f4924439c2bb9d56d4459dbe5a2339798cf0b8f5fcfe46ca7897fc0a14",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "sha256sum",
+      "/data/app/~~Qh1581jd_pSHYtQw7pjYMg==/com.lifeos.review.v15.a.b1b2-exq5U3f-RQfPrpLNJku2ZQ==/base.apk"
+    ],
+    "request_utc": "2026-12-18T13:13:54.0634581+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:54.1712898+00:00"
+    }
+  },
+  {
+    "file": "011-before-com.lifeos.review.v15.a.b1b2.runner-path.command.json",
+    "original_sha256": "1fb26beb9dd1b6ba1c8b14960340ba40ae6c33e014b688f362d89674dfa073e5",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "pm",
+      "path",
+      "--user",
+      "0",
+      "com.lifeos.review.v15.a.b1b2.runner"
+    ],
+    "request_utc": "2026-12-18T13:13:54.1813001+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:54.2404841+00:00"
+    }
+  },
+  {
+    "file": "012-before-com.lifeos.review.v15.a.b1b2.runner-hash.command.json",
+    "original_sha256": "70a86d3154f34782209dadbe14b65d2321ec7f3f77204216c738a1138065d1cf",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "sha256sum",
+      "/data/app/~~Cgdgjt1Gq_2IGGOLYZR4aw==/com.lifeos.review.v15.a.b1b2.runner-1UWuXrKLoeJCREYQf_Hv0w==/base.apk"
+    ],
+    "request_utc": "2026-12-18T13:13:54.2485049+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:54.3106480+00:00"
+    }
+  },
+  {
+    "file": "013-main-uid.command.json",
+    "original_sha256": "42852744dc555dfb3af414959df3231098a2ede1bfc7f34f32d0a7e5da1152ab",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "id",
+      "-u"
+    ],
+    "request_utc": "2026-12-18T13:13:54.3186706+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:54.4050307+00:00"
+    }
+  },
+  {
+    "file": "014-proof-uid.command.json",
+    "original_sha256": "d9b6b239aaf8636cd39b254786975af25bed49d59c6a40cb9f2072d614621182",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a.b1b2",
+      "id",
+      "-u"
+    ],
+    "request_utc": "2026-12-18T13:13:54.4125807+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:54.4804605+00:00"
+    }
+  },
+  {
+    "file": "015-main-root.command.json",
+    "original_sha256": "799aecb075de9a127cfe713279233548bf520085ea360e235dc8c1dd27857ec9",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "pwd"
+    ],
+    "request_utc": "2026-12-18T13:13:54.4885200+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:54.5497765+00:00"
+    }
+  },
+  {
+    "file": "016-main-base-names.command.json",
+    "original_sha256": "e5fe9f6c129f5415ff36008cd62f4d5a7e562cc1ce6aced0ee72d5bf7f3a57cc",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-A",
+      "."
+    ],
+    "request_utc": "2026-12-18T13:13:54.5573152+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:54.6235747+00:00"
+    }
+  },
+  {
+    "file": "017-pre-stop-observation-names.command.json",
+    "original_sha256": "f599744f7a4c926e94166175494bf589ee518cfdfae117c863ece83bff2319c2",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-A",
+      "v15-a"
+    ],
+    "request_utc": "2026-12-18T13:13:54.6505783+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:54.7188755+00:00"
+    }
+  },
+  {
+    "file": "018-pre-stop-observation-hashes-before.command.json",
+    "original_sha256": "9db249c4461e9f26255c62f0468ad8584060c6f8b652ec726e86cf3af8b5dc2c",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "sha256sum",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-fresh.receipt.json",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "request_utc": "2026-12-18T13:13:54.7485042+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:54.8193057+00:00"
+    }
+  },
+  {
+    "file": "019-pre-stop-observation-identities-before.command.json",
+    "original_sha256": "61e4c6db330b49fb20defb59558c9e34692c86889fa34e3c18a8adac8cb1cff5",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "stat",
+      "-c",
+      "%d,%i,%u,%g,%a,%h,%s,%F,%n",
+      ".",
+      "v15-a",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-fresh.receipt.json",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "request_utc": "2026-12-18T13:13:54.8278553+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:54.8887180+00:00"
+    }
+  },
+  {
+    "file": "020-pre-stop-observation-export-.v15-a.lock.command.json",
+    "original_sha256": "fe201d281fceaffbf1a84fa07c792545523dd4188ec67359b52e940d8c755f12",
+    "args": [
+      "-s",
+      "<target>",
+      "exec-out",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "v15-a/.v15-a.lock"
+    ],
+    "request_utc": "2026-12-18T13:13:54.9022549+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:54.9650214+00:00"
+    }
+  },
+  {
+    "file": "021-pre-stop-observation-export-v15-a-fresh.receipt.json.command.json",
+    "original_sha256": "9e0ddce1c0b67259739e788c36f278f537fa4962b0dda0da49606e0e22412f9c",
+    "args": [
+      "-s",
+      "<target>",
+      "exec-out",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "v15-a/v15-a-fresh.receipt.json"
+    ],
+    "request_utc": "2026-12-18T13:13:54.9856015+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:55.0503089+00:00"
+    }
+  },
+  {
+    "file": "022-pre-stop-observation-export-v15-a-synthetic.db.command.json",
+    "original_sha256": "b7e4827d56630160a00bff37d58e2efb54f63bac1b4e96541bafc4b0aea10ce6",
+    "args": [
+      "-s",
+      "<target>",
+      "exec-out",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "request_utc": "2026-12-18T13:13:55.0598226+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:55.1391297+00:00"
+    }
+  },
+  {
+    "file": "023-pre-stop-observation-hashes-after.command.json",
+    "original_sha256": "053743f908e52d034c77b6e67e043b40360c65878dbed81204b157665d491c6d",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "sha256sum",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-fresh.receipt.json",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "request_utc": "2026-12-18T13:13:55.1481547+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:55.2117781+00:00"
+    }
+  },
+  {
+    "file": "024-pre-stop-observation-identities-after.command.json",
+    "original_sha256": "6774b6400b0ac6f872658d8b6bfbaea700a37bd10270c9d2d29eacf05ae2a807",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "stat",
+      "-c",
+      "%d,%i,%u,%g,%a,%h,%s,%F,%n",
+      ".",
+      "v15-a",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-fresh.receipt.json",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "request_utc": "2026-12-18T13:13:55.2268578+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:55.2845645+00:00"
+    }
+  },
+  {
+    "file": "025-tar-capability.command.json",
+    "original_sha256": "7f4fdb442d1699b7d6d3f3b974a6d86ec22b66da30f9e5504ee929e671224e91",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "tar",
+      "--help"
+    ],
+    "request_utc": "2026-12-18T13:13:55.2925704+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:55.3552330+00:00"
+    }
+  },
+  {
+    "file": "026-pre-stop-main-pid.command.json",
+    "original_sha256": "d81d14f9fec1e1419a9d3c0d6918cf91f263ac5e41aff89632fc656bf556ffb0",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "pidof",
+      "com.lifeos.review.v15.a"
+    ],
+    "request_utc": "2026-12-18T13:13:55.3672640+00:00",
+    "result": {
+      "exit": 1,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:55.4404600+00:00"
+    }
+  },
+  {
+    "file": "027-quiescent-before-update-names.command.json",
+    "original_sha256": "2534758524a47c3b33e75342c3097da05890c4de14b4765cf6df31dc4780d54c",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-A",
+      "v15-a"
+    ],
+    "request_utc": "2026-12-18T13:13:55.4495129+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:55.5136377+00:00"
+    }
+  },
+  {
+    "file": "028-quiescent-before-update-hashes-before.command.json",
+    "original_sha256": "54bc51ac87e5b1eb3303ea1a9a985ae0a6f78ba36ae021fa84eb938d8252aba8",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "sha256sum",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-fresh.receipt.json",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "request_utc": "2026-12-18T13:13:55.5211477+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:55.5847976+00:00"
+    }
+  },
+  {
+    "file": "029-quiescent-before-update-identities-before.command.json",
+    "original_sha256": "c0d503a820df67096433149ea8d91a1e77f8d673b3f68e981db488784d249939",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "stat",
+      "-c",
+      "%d,%i,%u,%g,%a,%h,%s,%F,%n",
+      ".",
+      "v15-a",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-fresh.receipt.json",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "request_utc": "2026-12-18T13:13:55.5923039+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:55.6519614+00:00"
+    }
+  },
+  {
+    "file": "030-quiescent-before-update-export-.v15-a.lock.command.json",
+    "original_sha256": "baa3a0bdcfce765bf3a797599dde060d6ef8a7aa8b4a34008ef50312bbbf7aaf",
+    "args": [
+      "-s",
+      "<target>",
+      "exec-out",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "v15-a/.v15-a.lock"
+    ],
+    "request_utc": "2026-12-18T13:13:55.6604864+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:55.7221176+00:00"
+    }
+  },
+  {
+    "file": "031-quiescent-before-update-export-v15-a-fresh.receipt.json.command.json",
+    "original_sha256": "486cbec85e81792360fb6b4119552a07ed5fc1daf45167a8b074d9e1a5374155",
+    "args": [
+      "-s",
+      "<target>",
+      "exec-out",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "v15-a/v15-a-fresh.receipt.json"
+    ],
+    "request_utc": "2026-12-18T13:13:55.7316425+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:55.7922994+00:00"
+    }
+  },
+  {
+    "file": "032-quiescent-before-update-export-v15-a-synthetic.db.command.json",
+    "original_sha256": "a6f72646304623c24fdce88adf120d12abe0edb975bf7b46f153da9f3b5fe868",
+    "args": [
+      "-s",
+      "<target>",
+      "exec-out",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "request_utc": "2026-12-18T13:13:55.8023202+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:55.8775275+00:00"
+    }
+  },
+  {
+    "file": "033-quiescent-before-update-hashes-after.command.json",
+    "original_sha256": "0d61d6a262544466e71f2d8a7de8a20c45f25a5c15671fb6eec372ef0bd6cc26",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "sha256sum",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-fresh.receipt.json",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "request_utc": "2026-12-18T13:13:55.8880526+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:55.9505653+00:00"
+    }
+  },
+  {
+    "file": "034-quiescent-before-update-identities-after.command.json",
+    "original_sha256": "43d1c56dfe35e2afbfbcaa7be21dcf1c71d7f192aa6671c9aba69e8718e379bf",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "stat",
+      "-c",
+      "%d,%i,%u,%g,%a,%h,%s,%F,%n",
+      ".",
+      "v15-a",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-fresh.receipt.json",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "request_utc": "2026-12-18T13:13:55.9590803+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:56.0177142+00:00"
+    }
+  },
+  {
+    "file": "035-update-com.lifeos.review.v15.a.command.json",
+    "original_sha256": "bf951f2d7818fe0843801546f46b1fdd7878c4c3d17610503990191f28396673",
+    "args": [
+      "-s",
+      "<target>",
+      "install",
+      "-r",
+      "--user",
+      "0",
+      "<project>\\LifeOS-B1B2\\LifeOS-Android-A-Diagnostic-0.3.14-vc15-arm64-5ea69528e5d4.apk"
+    ],
+    "request_utc": "2026-12-18T13:13:56.0698199+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:58.4521952+00:00"
+    }
+  },
+  {
+    "file": "036-after-update-com.lifeos.review.v15.a-path.command.json",
+    "original_sha256": "1c5f9ad736b7caac7705514d332e32feba1768a3a96f7ca40099554d94261765",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "pm",
+      "path",
+      "--user",
+      "0",
+      "com.lifeos.review.v15.a"
+    ],
+    "request_utc": "2026-12-18T13:13:58.4622058+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:58.5349228+00:00"
+    }
+  },
+  {
+    "file": "037-after-update-com.lifeos.review.v15.a-hash.command.json",
+    "original_sha256": "8330c8d62dba6e6c2b2a72de12c136ea49ea064c05e6915b3a1b07d5a3c09e33",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "sha256sum",
+      "/data/app/~~iA5EmPwoDw3b5MtE-X5VnQ==/com.lifeos.review.v15.a-87gPs2hQ2K9h_fJTamWljQ==/base.apk"
+    ],
+    "request_utc": "2026-12-18T13:13:58.5434309+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:58.6351824+00:00"
+    }
+  },
+  {
+    "file": "038-details-com.lifeos.review.v15.a.command.json",
+    "original_sha256": "f6cf4844b315f75f3aa25d576d1ea1cc8ead25b097a553d70352c9339d9f48bd",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "dumpsys",
+      "package",
+      "com.lifeos.review.v15.a"
+    ],
+    "request_utc": "2026-12-18T13:13:58.6456969+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:58.7063910+00:00"
+    }
+  },
+  {
+    "file": "039-update-com.lifeos.review.v15.a.b1b2.runner.command.json",
+    "original_sha256": "0a1ca077f59b4bf72b820bd269f666907078c929e5de1562bd548c887947cdc9",
+    "args": [
+      "-s",
+      "<target>",
+      "install",
+      "-r",
+      "-t",
+      "--user",
+      "0",
+      "<project>\\LifeOS-B1B2\\LifeOS-A-B1B2-Instrumentation-r12-91c795f3b936.apk"
+    ],
+    "request_utc": "2026-12-18T13:13:58.7174148+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:59.1960980+00:00"
+    }
+  },
+  {
+    "file": "040-after-update-com.lifeos.review.v15.a.b1b2.runner-path.command.json",
+    "original_sha256": "c99c3e3973b8a58490ad85a93aa22160d1872864ebdf31de62453629cbdaa16f",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "pm",
+      "path",
+      "--user",
+      "0",
+      "com.lifeos.review.v15.a.b1b2.runner"
+    ],
+    "request_utc": "2026-12-18T13:13:59.2059772+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:59.2566140+00:00"
+    }
+  },
+  {
+    "file": "041-after-update-com.lifeos.review.v15.a.b1b2.runner-hash.command.json",
+    "original_sha256": "c23d0db9cd3732c14f7855d67ebcb492a6bb860642fc5ae63f3c92206f2d97ca",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "sha256sum",
+      "/data/app/~~IE5QqBpPf4n4N5tb5OtP2w==/com.lifeos.review.v15.a.b1b2.runner-8sf9lFtHNNl_t4bvDtln2g==/base.apk"
+    ],
+    "request_utc": "2026-12-18T13:13:59.2626149+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:59.3142644+00:00"
+    }
+  },
+  {
+    "file": "042-details-com.lifeos.review.v15.a.b1b2.runner.command.json",
+    "original_sha256": "b6c92b250e0a606c0f344ed0da0b4911166f3a0415593a1ade52e9f76f45a6dc",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "dumpsys",
+      "package",
+      "com.lifeos.review.v15.a.b1b2.runner"
+    ],
+    "request_utc": "2026-12-18T13:13:59.3222686+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:59.3789180+00:00"
+    }
+  },
+  {
+    "file": "043-main-uid-after-update.command.json",
+    "original_sha256": "931420e52802e1be9a6502c81bb056bded8935bb6b74231e884de6450019fcfa",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "id",
+      "-u"
+    ],
+    "request_utc": "2026-12-18T13:13:59.3889349+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:59.4395708+00:00"
+    }
+  },
+  {
+    "file": "044-proof-uid-after-update.command.json",
+    "original_sha256": "7244dd4d42b0bc5d4200f97cda87f9bef65e1741747294fba5bb6924f4f53869",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a.b1b2",
+      "id",
+      "-u"
+    ],
+    "request_utc": "2026-12-18T13:13:59.4458967+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:59.4980484+00:00"
+    }
+  },
+  {
+    "file": "045-after-update-before-start-names.command.json",
+    "original_sha256": "fa2882aab824c1b1f9d02c4727c1a9ff565403e3b246d34643011bfe9eaa20b9",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "ls",
+      "-A",
+      "v15-a"
+    ],
+    "request_utc": "2026-12-18T13:13:59.5045596+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:59.5667276+00:00"
+    }
+  },
+  {
+    "file": "046-after-update-before-start-hashes-before.command.json",
+    "original_sha256": "28df152d8cfa93fec6c31b52f753907459a5f1fdf367949ff17ac7e6cf465849",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "sha256sum",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-fresh.receipt.json",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "request_utc": "2026-12-18T13:13:59.5747544+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:59.6414107+00:00"
+    }
+  },
+  {
+    "file": "047-after-update-before-start-identities-before.command.json",
+    "original_sha256": "f2dbe37b8f21ff5b347e2a44ee0685b750584f13804585c62664d862ea1045f3",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "stat",
+      "-c",
+      "%d,%i,%u,%g,%a,%h,%s,%F,%n",
+      ".",
+      "v15-a",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-fresh.receipt.json",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "request_utc": "2026-12-18T13:13:59.6489313+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:59.7049324+00:00"
+    }
+  },
+  {
+    "file": "048-after-update-before-start-export-.v15-a.lock.command.json",
+    "original_sha256": "11c5176841170e50add13c29b5de7d437d3d93f9540b39047230e0c717ed00e1",
+    "args": [
+      "-s",
+      "<target>",
+      "exec-out",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "v15-a/.v15-a.lock"
+    ],
+    "request_utc": "2026-12-18T13:13:59.7119384+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:59.7746112+00:00"
+    }
+  },
+  {
+    "file": "049-after-update-before-start-export-v15-a-fresh.receipt.json.command.json",
+    "original_sha256": "f15c717f45f3d7eea34ff524447c93c905cd5d20d3229a70c9afbf84164c4f47",
+    "args": [
+      "-s",
+      "<target>",
+      "exec-out",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "v15-a/v15-a-fresh.receipt.json"
+    ],
+    "request_utc": "2026-12-18T13:13:59.7836346+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:59.8422586+00:00"
+    }
+  },
+  {
+    "file": "050-after-update-before-start-export-v15-a-synthetic.db.command.json",
+    "original_sha256": "b8686cad122a939d0acc88b5ada9c8fe5aa37718bae4f20c41b603b25aab9308",
+    "args": [
+      "-s",
+      "<target>",
+      "exec-out",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "cat",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "request_utc": "2026-12-18T13:13:59.8523049+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:59.9224773+00:00"
+    }
+  },
+  {
+    "file": "051-after-update-before-start-hashes-after.command.json",
+    "original_sha256": "2a174154324546cc038c6f0d588e0b8fdfca140259138b2401e5410b2a149619",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "sha256sum",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-fresh.receipt.json",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "request_utc": "2026-12-18T13:13:59.9323994+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:13:59.9865300+00:00"
+    }
+  },
+  {
+    "file": "052-after-update-before-start-identities-after.command.json",
+    "original_sha256": "6a212c96b9c02d9185dbab1844df27b839263aa7e8ab1e0151a85bd3e44e5d25",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "stat",
+      "-c",
+      "%d,%i,%u,%g,%a,%h,%s,%F,%n",
+      ".",
+      "v15-a",
+      "v15-a/.v15-a.lock",
+      "v15-a/v15-a-fresh.receipt.json",
+      "v15-a/v15-a-synthetic.db"
+    ],
+    "request_utc": "2026-12-18T13:13:59.9935355+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:14:00.0516967+00:00"
+    }
+  },
+  {
+    "file": "053-verified-runner-path.command.json",
+    "original_sha256": "f7e629a4e972bc61f166b48c3963a7e096e4089dd81509f9ab79492fc7294071",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "pm",
+      "path",
+      "--user",
+      "0",
+      "com.lifeos.review.v15.a.b1b2.runner"
+    ],
+    "request_utc": "2026-12-18T13:14:00.0597169+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:14:00.1186977+00:00"
+    }
+  },
+  {
+    "file": "054-verified-runner-hash.command.json",
+    "original_sha256": "a4b8b35eecce53806d8fb287d76bc213357d5e6c4927f561d33ac6a4322dbf02",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "sha256sum",
+      "/data/app/~~IE5QqBpPf4n4N5tb5OtP2w==/com.lifeos.review.v15.a.b1b2.runner-8sf9lFtHNNl_t4bvDtln2g==/base.apk"
+    ],
+    "request_utc": "2026-12-18T13:14:00.1272064+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:14:00.1798641+00:00"
+    }
+  },
+  {
+    "file": "055-verified-diagnostic-path.command.json",
+    "original_sha256": "4951a7440e9e69ff8672b3607dc2873fe2269ea3a74b3e9ee7ca8ef2f689a0da",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "pm",
+      "path",
+      "--user",
+      "0",
+      "com.lifeos.review.v15.a"
+    ],
+    "request_utc": "2026-12-18T13:14:00.1871192+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:14:00.2482418+00:00"
+    }
+  },
+  {
+    "file": "056-verified-diagnostic-hash.command.json",
+    "original_sha256": "7bf2f5456113aa98c39ff70d71da49dda19c27fa6b459b21858a96856cc80a4e",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "sha256sum",
+      "/data/app/~~iA5EmPwoDw3b5MtE-X5VnQ==/com.lifeos.review.v15.a-87gPs2hQ2K9h_fJTamWljQ==/base.apk"
+    ],
+    "request_utc": "2026-12-18T13:14:00.2612620+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:14:00.3509584+00:00"
+    }
+  },
+  {
+    "file": "057-candidate-ui-instrumentation-once.command.json",
+    "original_sha256": "b36c24e4853cd54071c09be09ccacdd5007ff85bc03aac11ad629b22a32d4eaa",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "am",
+      "instrument",
+      "--user",
+      "0",
+      "-w",
+      "-r",
+      "-e",
+      "run",
+      "b1b2-ui-20261218T131348-749ea616",
+      "com.lifeos.review.v15.a.b1b2.runner/com.lifeos.review.v15.a.b1b2.runner.ProductionProbe"
+    ],
+    "request_utc": "2026-12-18T13:14:00.3644964+00:00",
+    "result": {
+      "exit": 255,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:14:09.9672937+00:00"
+    }
+  },
+  {
+    "file": "058-failure-ui-evidence-tar.command.json",
+    "original_sha256": "ca9a97541a337e42076ba19e67ca15e60a62b99373b5f606715b44f64c8fe7b9",
+    "args": [
+      "-s",
+      "<target>",
+      "exec-out",
+      "run-as",
+      "com.lifeos.review.v15.a",
+      "tar",
+      "-cf",
+      "-",
+      "files/b1b2-ui/b1b2-ui-20261218T131348-749ea616"
+    ],
+    "request_utc": "2026-12-18T13:14:09.9953663+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:14:15.5662624+00:00"
+    }
+  },
+  {
+    "file": "059-ui-main-exit-info.command.json",
+    "original_sha256": "b7e2f753359b9b3cb124961173b41ad199a5317676288e33d6a68018ed312b7d",
+    "args": [
+      "-s",
+      "<target>",
+      "shell",
+      "dumpsys",
+      "activity",
+      "exit-info",
+      "com.lifeos.review.v15.a"
+    ],
+    "request_utc": "2026-12-18T13:14:15.5938283+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:14:15.6599457+00:00"
+    }
+  },
+  {
+    "file": "060-ui-main-logcat.command.json",
+    "original_sha256": "f063954c1609cb77abc8043cd66c8fc0529b7049df139e8c389fbb0404df25ae",
+    "args": [
+      "-s",
+      "<target>",
+      "logcat",
+      "-d",
+      "-b",
+      "main",
+      "-b",
+      "crash",
+      "-v",
+      "threadtime",
+      "--uid=10246"
+    ],
+    "request_utc": "2026-12-18T13:14:15.6724640+00:00",
+    "result": {
+      "exit": 0,
+      "timed_out": false,
+      "wrapper_error": null,
+      "finished_utc": "2026-12-18T13:14:15.8493640+00:00"
+    }
+  }
+]

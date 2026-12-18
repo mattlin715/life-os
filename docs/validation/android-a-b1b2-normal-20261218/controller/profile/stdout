@@ -1,0 +1,10 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+Unexpected user/profile inventory
+Evidence ZIP: /workspace/a-deletion-result-749ea616/controller/profile/life-os-b1b2-normal-20261218T132342-d251046c.zip
+SHA-256: 06fe134083d2e79253261ca36357f727b1dc49ae538b6535bfa6d61d54d4c020
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

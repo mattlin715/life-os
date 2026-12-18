@@ -1,0 +1,12 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[before-com.lifeos.review.v15.a-path] exit=0
+[before-com.lifeos.review.v15.a-hash] exit=0
+Installed source differs; no update/re-entry
+Evidence ZIP: /workspace/a-deletion-result-749ea616/controller/baseline/life-os-b1b2-normal-20261218T132343-6c2536a9.zip
+SHA-256: 6c5c9751a0fdfa65957ed89c91dd6c04d5c8baea2385593f35e38b257224182c
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

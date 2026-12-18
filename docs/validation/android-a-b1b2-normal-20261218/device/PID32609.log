@@ -1,0 +1,23 @@
+12-18 22:14:00.386 32609 32626 E UiAutomation: Error while taking screenshot of display 0
+12-18 22:14:00.386 32609 32626 E UiAutomation: android.os.DeadObjectException
+12-18 22:14:00.386 32609 32626 E UiAutomation: 	at android.os.BinderProxy.transactNative(Native Method)
+12-18 22:14:00.386 32609 32626 E UiAutomation: 	at android.os.BinderProxy.transact(BinderProxy.java:588)
+12-18 22:14:00.386 32609 32626 E UiAutomation: 	at android.app.IUiAutomationConnection$Stub$Proxy.takeScreenshot(IUiAutomationConnection.java:625)
+12-18 22:14:00.386 32609 32626 E UiAutomation: 	at android.app.UiAutomation.takeScreenshot(UiAutomation.java:1276)
+12-18 22:14:00.386 32609 32626 E UiAutomation: 	at com.lifeos.review.v15.a.b1b2.runner.ProductionProbe.capture(ProductionProbe.java:124)
+12-18 22:14:00.386 32609 32626 E UiAutomation: 	at com.lifeos.review.v15.a.b1b2.runner.ProductionProbe.onStart(ProductionProbe.java:306)
+12-18 22:14:00.386 32609 32626 E UiAutomation: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2600)
+12-18 22:14:00.404 32609 32626 E AndroidRuntime: FATAL EXCEPTION: Instr: com.lifeos.review.v15.a.b1b2.runner.ProductionProbe
+12-18 22:14:00.404 32609 32626 E AndroidRuntime: Process: com.lifeos.review.v15.a, PID: 32609
+12-18 22:14:00.404 32609 32626 E AndroidRuntime: java.lang.RuntimeException: Error while disconnecting UiAutomation@3cee875[id=-1, displayId=0, flags=0]
+12-18 22:14:00.404 32609 32626 E AndroidRuntime: 	at android.app.UiAutomation.disconnect(UiAutomation.java:455)
+12-18 22:14:00.404 32609 32626 E AndroidRuntime: 	at android.app.Instrumentation.finish(Instrumentation.java:285)
+12-18 22:14:00.404 32609 32626 E AndroidRuntime: 	at com.lifeos.review.v15.a.b1b2.runner.ProductionProbe.onStart(ProductionProbe.java:316)
+12-18 22:14:00.404 32609 32626 E AndroidRuntime: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2600)
+12-18 22:14:00.404 32609 32626 E AndroidRuntime: Caused by: android.os.DeadObjectException
+12-18 22:14:00.404 32609 32626 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-18 22:14:00.404 32609 32626 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:588)
+12-18 22:14:00.404 32609 32626 E AndroidRuntime: 	at android.app.IUiAutomationConnection$Stub$Proxy.disconnect(IUiAutomationConnection.java:540)
+12-18 22:14:00.404 32609 32626 E AndroidRuntime: 	at android.app.UiAutomation.disconnect(UiAutomation.java:453)
+12-18 22:14:00.404 32609 32626 E AndroidRuntime: 	... 3 more
+12-18 22:14:00.407 32609 32626 I Process : Sending signal. PID: 32609 SIG: 9

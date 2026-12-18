@@ -1,0 +1,25 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[before-com.lifeos.review.v15.a-path] exit=0
+[before-com.lifeos.review.v15.a-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-hash] exit=0
+[main-uid] exit=0
+[proof-uid] exit=0
+[main-root] exit=0
+[main-base-names] exit=0
+[before-pid] exit=1
+[post-crash-names] exit=0
+[post-crash-hashes-before] exit=0
+[post-crash-identities-before] exit=0
+[post-crash-export-.v15-a.lock] exit=0
+Binary export does not match native bytes
+Evidence ZIP: /workspace/a-deletion-result-749ea616/controller/corrupt/life-os-b1b2-normal-20261218T132350-ca0beec5.zip
+SHA-256: c707822d30e4e1a681f4cacfc0d725e5c804426503ddc4f1f28c49b72d0947c3
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.

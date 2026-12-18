@@ -1,0 +1,10 @@
+{
+    "main_updated":  true,
+    "ui_passed":  false,
+    "ui_attempted":  true,
+    "run":  "b1b2-ui-20261218T131348-749ea616",
+    "error":  "candidate-ui-instrumentation-once failed/unknown. Preserve evidence; do not rerun instrumentation.",
+    "phase":  "diagnostic_0314_deletion",
+    "native_cases_run":  0,
+    "instruction":  "Preserve all app/files/processes; do not rerun/clear/uninstall/replay; return ZIP"
+}

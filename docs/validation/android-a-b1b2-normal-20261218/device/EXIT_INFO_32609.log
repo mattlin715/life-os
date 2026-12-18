@@ -1,0 +1,4 @@
+        ApplicationExitInfo #1:
+          timestamp=2026-12-18 22:14:00.406 pid=32609 realUid=10246 packageUid=10246 definingUid=10246 user=0
+          process=com.lifeos.review.v15.a reason=4 (APP CRASH(EXCEPTION)) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=220MB rss=342MB description=crash state=71 bytes trace=null

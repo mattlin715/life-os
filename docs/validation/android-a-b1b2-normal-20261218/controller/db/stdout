@@ -1,0 +1,24 @@
+[devices] exit=0
+[model] exit=0
+[api] exit=0
+[abi] exit=0
+[user] exit=0
+[users] exit=0
+[before-com.lifeos.review.v15.a-path] exit=0
+[before-com.lifeos.review.v15.a-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2-hash] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-path] exit=0
+[before-com.lifeos.review.v15.a.b1b2.runner-hash] exit=0
+[main-uid] exit=0
+[proof-uid] exit=0
+[main-root] exit=0
+[main-base-names] exit=0
+[before-pid] exit=1
+[post-crash-names] exit=0
+[post-crash-hashes-before] exit=0
+[post-crash-identities-before] exit=0
+Existing accepted data drifted. No instrumentation or data modification authorized against unknown contents.
+Evidence ZIP: /workspace/a-deletion-result-749ea616/controller/db/life-os-b1b2-normal-20261218T132348-49a7f3cc.zip
+SHA-256: 5455951ea25b13468e94b5b10aba4df3cf40bd5a753829bcdb9b5b6720e5cfd9
+Stop; return ZIP and SUMMARY/STOP. Do not rerun.
