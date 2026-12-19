@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "node",
+    "scripts/ai-workflow.mjs",
+    "validate"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T13:22:31.404290+00:00",
+  "exit": 0,
+  "start": "2026-12-19T13:22:31.333000+00:00"
+}

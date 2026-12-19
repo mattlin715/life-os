@@ -1,0 +1,1 @@
+powershell -NoProfile -Command \$e=\$null\;\ \$null=\[System.Management.Automation.Language.Parser\]::ParseFile\(\(Resolve-Path\ ./windows-cloud/run.ps1\).Path\,\[ref\]\$null\,\[ref\]\$e\)\;\ if\(\$e.Count\)\{\$e\;exit\ 1\}\;\ \"Parsed\" 

@@ -1,0 +1,1 @@
+node windows-cloud/check.mjs /workspace/windows-cloud-0526b2e/test2 

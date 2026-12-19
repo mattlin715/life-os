@@ -1,0 +1,10 @@
+test_approved_command (__main__.Tests.test_approved_command) ... ok
+test_disposable_tree_and_rejections (__main__.Tests.test_disposable_tree_and_rejections) ... ok
+test_public_inputs (__main__.Tests.test_public_inputs) ... ok
+test_raw_stream_and_nonzero_exit (__main__.Tests.test_raw_stream_and_nonzero_exit) ... ok
+test_refuses_secret_marker (__main__.Tests.test_refuses_secret_marker) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.807s
+
+OK

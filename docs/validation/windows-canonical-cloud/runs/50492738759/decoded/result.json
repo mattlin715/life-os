@@ -1,0 +1,19 @@
+{
+  "GITHUB_RUN_ID": "50492738759",
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_SHA": "c52d4fd5ba1043aec9fe80e7963d8344e5d6a194",
+  "ImageOS": "win22",
+  "ImageVersion": "20261213.394.1",
+  "command": [
+    "powershell",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    ".\\scripts\\verify.ps1"
+  ],
+  "exit": 0,
+  "post": 1,
+  "stdout": "77ad5f6bad835ee12553e7c8cf92478d58d77470109068912fd03512ad0a350a",
+  "stderr": "54ed4fdbd4d03346d82e8d75d643e8f2e3948e23f9e4a5338f522a3978c487ad"
+}

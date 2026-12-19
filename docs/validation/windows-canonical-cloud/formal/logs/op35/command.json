@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "node",
+    "scripts/ai-workflow.mjs",
+    "record-verification",
+    "--status",
+    "passed",
+    "--exit-code",
+    "0",
+    "--expected-sequence",
+    "34"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T14:20:43.636085+00:00",
+  "exit": 0,
+  "start": "2026-12-19T14:20:43.538548+00:00"
+}

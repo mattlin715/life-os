@@ -1,0 +1,8 @@
+{"counts": {"android": 1212, "r3": 17, "stage": 5, "validation25": 3, "pilot": 9}, "full_manifest": "6bd6bdb65ae86abc39031f2c6b96005e2d7a5143c6b778a2d03fcd425956a313", "history_base": "0e8e464c2a6057ec557f315571f3e9e0c80f550f"}
+exact mirror exit 0
+{"counts": {"android": 1212, "r3": 17, "stage": 5, "validation25": 3, "pilot": 9}, "full_manifest": "6bd6bdb65ae86abc39031f2c6b96005e2d7a5143c6b778a2d03fcd425956a313", "history_base": "0e8e464c2a6057ec557f315571f3e9e0c80f550f"}
+extra hard link in synthetic mirror exit 1
+unknown file exit 1
+byte drift exit 1
+staged change exit 1
+{"counts": {"android": 1212, "r3": 17, "stage": 5, "validation25": 3, "pilot": 9}, "full_manifest": "6bd6bdb65ae86abc39031f2c6b96005e2d7a5143c6b778a2d03fcd425956a313", "history_base": "0e8e464c2a6057ec557f315571f3e9e0c80f550f"}

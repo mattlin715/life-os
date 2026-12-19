@@ -1,0 +1,8 @@
+$ node --test scripts/ai-workflow.node-test.mjs
+AI workflow contract tests failed with exit code 1.
+At D:\lifeos-50491489088-1\src\scripts\verify.ps1:21 char:7
++       throw "$Name failed with exit code $LASTEXITCODE."
++       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (AI workflow con...th exit code 1.:String) [], RuntimeException
+    + FullyQualifiedErrorId : AI workflow contract tests failed with exit code 1.
+ 

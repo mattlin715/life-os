@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "node",
+    "scripts/ai-workflow.mjs",
+    "transition",
+    "--to",
+    "validation",
+    "--reason",
+    "Verify synchronized Tauri generated inventory, Windows interruption proof and all frozen source hashes.",
+    "--expected-sequence",
+    "33"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T13:53:27.330414+00:00",
+  "exit": 0,
+  "start": "2026-12-19T13:53:27.235368+00:00"
+}

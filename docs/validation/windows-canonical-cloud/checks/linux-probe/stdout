@@ -1,0 +1,20 @@
+{"governance_fault":"prepared","mode":"KILL","status":null,"signal":"SIGKILL","stderr":""}
+{"governance_fault":"write:EVENTS.jsonl","mode":"KILL","status":null,"signal":"SIGKILL","stderr":""}
+{"governance_fault":"before-write:WORKFLOW_STATE.json","mode":"FAIL","status":1,"signal":null,"stderr":"Injected governance failure: before-write:WORKFLOW_STATE.json"}
+{"governance_fault":"write:WORKFLOW_STATE.json","mode":"KILL","status":null,"signal":"SIGKILL","stderr":""}
+{"governance_fault":"published","mode":"KILL","status":null,"signal":"SIGKILL","stderr":""}
+{"governance_fault":"write:EVENTS.jsonl","mode":"KILL","status":null,"signal":"SIGKILL","stderr":""}
+{"governance_fault":"write:EVENTS.jsonl","mode":"KILL","status":null,"signal":"SIGKILL","stderr":""}
+✔ forced termination needs a matching self-kill witness on Windows (58.24759ms)
+✔ SIGKILL cancellation at prepared preserves recovery and blocks all mutations (1017.787104ms)
+✔ recovery failure and a second SIGKILL preserve the sole record and permit exact reentry (658.861822ms)
+✔ SIGKILL archive at published retains verified checkpoint and resumes only this reset (788.927323ms)
+✔ R3-GOV-01 preserves original CRLF and unterminated event prefixes during normal recovery (893.18938ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3531.589461

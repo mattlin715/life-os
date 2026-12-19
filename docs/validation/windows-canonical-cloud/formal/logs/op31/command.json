@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "node",
+    "scripts/ai-workflow.mjs",
+    "transition",
+    "--to",
+    "revision_required",
+    "--reason",
+    "Windows 50492738759 attempt 1 verifier exit 0 but post-check exit 1: Tauri regenerated tracked capabilities.json. No verification registration. Senior engineer must synchronize the exact generated projection and recheck all files.",
+    "--expected-sequence",
+    "30"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T13:52:59.351463+00:00",
+  "exit": 0,
+  "start": "2026-12-19T13:52:59.193473+00:00"
+}

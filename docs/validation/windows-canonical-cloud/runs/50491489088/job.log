@@ -1,0 +1,528 @@
+﻿2026-12-19T13:11:27.2522816Z Current runner version: '2.338.2'
+2026-12-19T13:11:27.2557890Z ##[group]Runner Image Provisioner
+2026-12-19T13:11:27.2559238Z Hosted Compute Agent
+2026-12-19T13:11:27.2560175Z Version: 20261207.648
+2026-12-19T13:11:27.2561186Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-19T13:11:27.2562454Z Build Date: 2026-12-07T12:11:09Z
+2026-12-19T13:11:27.2563545Z Worker ID: {9ad12439-54db-4c40-af09-63f96b69d691}
+2026-12-19T13:11:27.2564738Z Region: eastus
+2026-12-19T13:11:27.2565620Z Cloud: Azure
+2026-12-19T13:11:27.2566486Z ##[endgroup]
+2026-12-19T13:11:27.2568631Z ##[group]Operating System
+2026-12-19T13:11:27.2569615Z Microsoft Windows Server 2022
+2026-12-19T13:11:27.2570584Z 10.0.20348
+2026-12-19T13:11:27.2571380Z Datacenter
+2026-12-19T13:11:27.2572230Z ##[endgroup]
+2026-12-19T13:11:27.2573139Z ##[group]Runner Image
+2026-12-19T13:11:27.2574054Z Image: windows-2022
+2026-12-19T13:11:27.2574984Z Version: 20261213.394.1
+2026-12-19T13:11:27.2577548Z Included Software: https://github.com/actions/runner-images/blob/win22/20261213.394/images/windows/Windows2022-Readme.md
+2026-12-19T13:11:27.2580386Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261213.394
+2026-12-19T13:11:27.2582078Z ##[endgroup]
+2026-12-19T13:11:27.2583884Z ##[group]GITHUB_TOKEN Permissions
+2026-12-19T13:11:27.2586676Z Contents: read
+2026-12-19T13:11:27.2587525Z Metadata: read
+2026-12-19T13:11:27.2588511Z ##[endgroup]
+2026-12-19T13:11:27.2591413Z Secret source: Actions
+2026-12-19T13:11:27.2592853Z Cache mode: write
+2026-12-19T13:11:27.2593995Z Prepare workflow directory
+2026-12-19T13:11:27.2956185Z Prepare all required actions
+2026-12-19T13:11:27.3065119Z Complete job name: canonical
+2026-12-19T13:11:27.4998402Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-19T13:11:27.4999578Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-19T13:11:27.5000569Z [36;1m$PSNativeCommandUseErrorActionPreference = $true[0m
+2026-12-19T13:11:27.5001463Z [36;1mgit init -q[0m
+2026-12-19T13:11:27.5002156Z [36;1mgit config core.autocrlf false[0m
+2026-12-19T13:11:27.5002913Z [36;1mgit config core.longpaths true[0m
+2026-12-19T13:11:27.5004290Z [36;1mgit fetch -q --no-tags https://github.com/mattlin715/life-os.git $env:GITHUB_SHA 5df116fc8327c184bed057ba0ac54c45d7a5d751[0m
+2026-12-19T13:11:27.5006003Z [36;1mgit merge-base --is-ancestor 0526b2e7fc876c0dd0f5fd9ac09acb5d297b2467 $env:GITHUB_SHA[0m
+2026-12-19T13:11:27.5007348Z [36;1mgit checkout -q $env:GITHUB_SHA -- windows-cloud docs/validation/android-a-closeout-harness-pilot/formal25.json[0m
+2026-12-19T13:11:27.5008441Z [36;1m& .\windows-cloud\run.ps1[0m
+2026-12-19T13:11:27.5125388Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-19T13:11:27.5126556Z env:
+2026-12-19T13:11:27.5127022Z   GIT_TERMINAL_PROMPT: 0
+2026-12-19T13:11:27.5127565Z   HOST_KIND: github-hosted
+2026-12-19T13:11:27.5128106Z   GIT_CONFIG_COUNT: 1
+2026-12-19T13:11:27.5128609Z   GIT_CONFIG_KEY_0: core.autocrlf
+2026-12-19T13:11:27.5129177Z   GIT_CONFIG_VALUE_0: false
+2026-12-19T13:11:27.5129762Z   GIT_NO_REPLACE_OBJECTS: 1
+2026-12-19T13:11:27.5130272Z ##[endgroup]
+2026-12-19T13:11:30.6570585Z 7.6.11
+2026-12-19T13:11:33.6519882Z 5.1.20348.6016
+2026-12-19T13:11:33.8219916Z 
+2026-12-19T13:11:33.9432940Z git version 2.56.1.windows.2
+2026-12-19T13:11:34.1074660Z Python 3.12.10
+2026-12-19T13:11:34.5974245Z [32;1mCaption                                 [0m[32;1m Version   [0m[32;1m OSArchitecture[0m
+2026-12-19T13:11:34.5975978Z [32;1m-------                                 [0m [32;1m-------   [0m [32;1m--------------[0m
+2026-12-19T13:11:34.5976664Z Microsoft Windows Server 2022 Datacenter 10.0.20348 64-bit
+2026-12-19T13:11:34.5977191Z                                                     
+2026-12-19T13:11:34.5977615Z Visual Studio 17.14.37930.15
+2026-12-19T13:11:34.5977951Z 10.0.10240.0
+2026-12-19T13:11:34.5978220Z 10.0.17763.0
+2026-12-19T13:11:34.6072350Z 10.0.19041.0
+2026-12-19T13:11:34.6072638Z 10.0.22621.0
+2026-12-19T13:11:34.6075816Z 10.0.26100.0
+2026-12-19T13:11:34.6076112Z wdf
+2026-12-19T13:11:38.5285615Z {"counts": {"android": 1212, "r3": 17, "stage": 5, "validation25": 3, "pilot": 9}, "full_manifest": "6bd6bdb65ae86abc39031f2c6b96005e2d7a5143c6b778a2d03fcd425956a313", "history_base": "0e8e464c2a6057ec557f315571f3e9e0c80f550f"}
+2026-12-19T13:11:39.0580155Z 0ae68406b42d7725661da979b1403ec9926da205c6770827f33aac9d8f26e821  node-v24.18.0-win-x64.zip
+2026-12-19T13:11:43.3990940Z {"head":"0e8e464c2a6057ec557f315571f3e9e0c80f550f","branch":"codex/r3-gov-01-governance-candidate","working_tree_digest":"a26cc26c04bbb894f2194e2aea4590608a36b17fce85373be2fb09900a10889d","sequence":25,"commits":157,"history":"a87ec256d8350ad5a1070ddba7a04c83cde5350fff3cd4047dae5a12f64ed066","objects":2871,"files":1246,"identities":1246,"manifest":"6bd6bdb65ae86abc39031f2c6b96005e2d7a5143c6b778a2d03fcd425956a313","raw":"253f53c3d845418dd6cfeb51832813eb90c2002d401f4f18bfacdb1f6f1a8a09","nativeGzipOS":10,"linuxGzip":"be308f494cbc923c432fc885285e9c5e3390e292cb102b2631f2efac3294b631"}
+2026-12-19T13:11:45.1730736Z 
+2026-12-19T13:11:45.1731385Z added 1 package in 2s
+2026-12-19T13:11:46.2956468Z info: syncing channel updates for 1.96.1-x86_64-pc-windows-msvc
+2026-12-19T13:11:46.4554631Z info: latest update on 2026-06-30 for version 1.96.1 (31fca3adb 2026-06-26)
+2026-12-19T13:11:46.4557895Z info: downloading 3 components
+2026-12-19T13:11:52.8664735Z 
+2026-12-19T13:11:53.0547886Z   1.96.1-x86_64-pc-windows-msvc installed - rustc 1.96.1 (31fca3adb 2026-06-26)
+2026-12-19T13:11:53.0548670Z 
+2026-12-19T13:11:53.0555170Z info: default toolchain set to 1.96.1-x86_64-pc-windows-msvc
+2026-12-19T13:11:55.4760731Z Life OS local dev environment loaded.
+2026-12-19T13:11:55.4774373Z Repo: D:\lifeos-50491489088-1\src
+2026-12-19T13:11:55.4976647Z Node: v24.18.0
+2026-12-19T13:11:56.1785219Z pnpm: 11.10.0
+2026-12-19T13:11:56.2152873Z Rust: rustc 1.96.1 (31fca3adb 2026-06-26)
+2026-12-19T13:11:56.2702069Z Cargo: cargo 1.96.1 (356927216 2026-06-26)
+2026-12-19T13:11:56.8510572Z rustc 1.96.1 (31fca3adb 2026-06-26)
+2026-12-19T13:11:56.8511320Z binary: rustc
+2026-12-19T13:11:56.8511888Z commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+2026-12-19T13:11:56.8512595Z commit-date: 2026-06-26
+2026-12-19T13:11:56.8513039Z host: x86_64-pc-windows-msvc
+2026-12-19T13:11:56.8513504Z release: 1.96.1
+2026-12-19T13:11:56.8514845Z LLVM version: 22.1.2
+2026-12-19T13:11:57.4044554Z ? Verifying lockfile against supply-chain policies (167 entries)...
+2026-12-19T13:11:57.4171053Z Lockfile is up to date, resolution step is skipped
+2026-12-19T13:11:57.5298251Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-19T13:11:57.5564452Z Packages: +111
+2026-12-19T13:11:57.5613563Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-19T13:11:58.5322042Z Progress: resolved 111, reused 0, downloaded 45, added 4
+2026-12-19T13:11:59.5453567Z ✓ Lockfile passes supply-chain policies (167 entries in 2.1s)
+2026-12-19T13:11:59.5460538Z Progress: resolved 111, reused 0, downloaded 111, added 90
+2026-12-19T13:11:59.5722082Z Progress: resolved 111, reused 0, downloaded 111, added 111, done
+2026-12-19T13:11:59.6890465Z .../esbuild@0.21.5/node_modules/esbuild postinstall$ node install.js
+2026-12-19T13:11:59.8255177Z .../esbuild@0.21.5/node_modules/esbuild postinstall: Done
+2026-12-19T13:11:59.8639888Z 
+2026-12-19T13:11:59.8640833Z dependencies:
+2026-12-19T13:11:59.8641424Z + @tauri-apps/api 2.11.1
+2026-12-19T13:11:59.8641881Z + @tauri-apps/plugin-dialog 2.7.1
+2026-12-19T13:11:59.8642356Z + @tauri-apps/plugin-fs 2.5.1
+2026-12-19T13:11:59.8642793Z + @tauri-apps/plugin-sql 2.4.0
+2026-12-19T13:11:59.8643179Z + react 18.3.1
+2026-12-19T13:11:59.8643557Z + react-dom 18.3.1
+2026-12-19T13:11:59.8643804Z 
+2026-12-19T13:11:59.8643950Z devDependencies:
+2026-12-19T13:11:59.8644287Z + @tauri-apps/cli 2.11.4
+2026-12-19T13:11:59.8644662Z + @types/react 18.3.31
+2026-12-19T13:11:59.8645017Z + @types/react-dom 18.3.7
+2026-12-19T13:11:59.8645417Z + @vitejs/plugin-react 4.7.0
+2026-12-19T13:11:59.8647412Z + typescript 5.9.3
+2026-12-19T13:11:59.8647756Z + vite 5.4.21
+2026-12-19T13:11:59.8648073Z + vitest 3.2.7
+2026-12-19T13:11:59.8648272Z 
+2026-12-19T13:11:59.8918342Z Done in 2.9s using pnpm v11.10.0
+2026-12-19T13:11:59.9802318Z     Updating crates.io index
+2026-12-19T13:12:01.0208412Z  Downloading crates ...
+2026-12-19T13:12:01.2591509Z   Downloaded itoa v1.0.18
+2026-12-19T13:12:01.2695759Z   Downloaded alloc-stdlib v0.2.4
+2026-12-19T13:12:01.2807809Z   Downloaded unicode-segmentation v1.13.3
+2026-12-19T13:12:01.2975891Z   Downloaded windows-version v0.1.7
+2026-12-19T13:12:01.3109456Z   Downloaded block-buffer v0.10.4
+2026-12-19T13:12:01.3410756Z   Downloaded winreg v0.55.0
+2026-12-19T13:12:01.3592640Z   Downloaded tauri-winres v0.3.6
+2026-12-19T13:12:01.3690348Z   Downloaded proc-macro-crate v3.5.0
+2026-12-19T13:12:01.3789609Z   Downloaded sha1 v0.10.6
+2026-12-19T13:12:01.3867558Z   Downloaded want v0.3.1
+2026-12-19T13:12:01.3922851Z   Downloaded try-lock v0.2.5
+2026-12-19T13:12:01.3984893Z   Downloaded atomic-waker v1.1.2
+2026-12-19T13:12:01.4048385Z   Downloaded rfd v0.16.0
+2026-12-19T13:12:01.4245370Z   Downloaded http-body-util v0.1.3
+2026-12-19T13:12:01.4334123Z   Downloaded hyper-rustls v0.27.9
+2026-12-19T13:12:01.4387364Z   Downloaded hyper-util v0.1.20
+2026-12-19T13:12:01.4593989Z   Downloaded reqwest v0.12.28
+2026-12-19T13:12:01.4770636Z   Downloaded hyper v1.10.1
+2026-12-19T13:12:01.5011339Z   Downloaded zerocopy v0.8.53
+2026-12-19T13:12:01.5830009Z   Downloaded tower-http v0.6.11
+2026-12-19T13:12:01.6196952Z   Downloaded webpki-roots v1.0.8
+2026-12-19T13:12:01.6263905Z   Downloaded vcpkg v0.2.15
+2026-12-19T13:12:01.8145919Z   Downloaded quinn-proto v0.11.16
+2026-12-19T13:12:01.8347619Z   Downloaded tauri-plugin-fs v2.5.1
+2026-12-19T13:12:01.8630290Z   Downloaded num-bigint-dig v0.8.6
+2026-12-19T13:12:01.8779725Z   Downloaded window-vibrancy v0.6.0
+2026-12-19T13:12:01.8943123Z   Downloaded tracing v0.1.44
+2026-12-19T13:12:01.9314676Z   Downloaded hkdf v0.12.4
+2026-12-19T13:12:01.9379161Z   Downloaded regex-syntax v0.8.11
+2026-12-19T13:12:01.9549540Z   Downloaded rustls v0.23.41
+2026-12-19T13:12:01.9946955Z   Downloaded regex-automata v0.4.14
+2026-12-19T13:12:02.0462693Z   Downloaded rand v0.10.2
+2026-12-19T13:12:02.0588328Z   Downloaded quinn v0.11.11
+2026-12-19T13:12:02.0700572Z   Downloaded tower v0.5.3
+2026-12-19T13:12:02.1082903Z   Downloaded tauri-plugin-dialog v2.7.1
+2026-12-19T13:12:02.1244453Z   Downloaded unicode-normalization v0.1.25
+2026-12-19T13:12:02.1337794Z   Downloaded sqlx-postgres v0.8.6
+2026-12-19T13:12:02.1663493Z   Downloaded httparse v1.10.1
+2026-12-19T13:12:02.1752631Z   Downloaded rustls-webpki v0.103.13
+2026-12-19T13:12:02.1853355Z   Downloaded windows_x86_64_msvc v0.52.6
+2026-12-19T13:12:02.1987552Z   Downloaded der v0.7.10
+2026-12-19T13:12:02.2187999Z   Downloaded rsa v0.9.10
+2026-12-19T13:12:02.2377931Z   Downloaded futures-intrusive v0.5.0
+2026-12-19T13:12:02.2531480Z   Downloaded tokio v1.52.3
+2026-12-19T13:12:02.4193221Z   Downloaded unicode-bidi v0.3.18
+2026-12-19T13:12:02.4312524Z   Downloaded hashbrown v0.15.5
+2026-12-19T13:12:02.4460019Z   Downloaded bitvec v1.1.1
+2026-12-19T13:12:02.5084271Z   Downloaded syn v1.0.109
+2026-12-19T13:12:02.5665783Z   Downloaded winnow v0.7.15
+2026-12-19T13:12:02.6010156Z   Downloaded serde_json v1.0.150
+2026-12-19T13:12:02.6261743Z   Downloaded windows_x86_64_msvc v0.48.5
+2026-12-19T13:12:02.6391982Z   Downloaded ipnet v2.12.0
+2026-12-19T13:12:02.6460851Z   Downloaded chacha20 v0.10.1
+2026-12-19T13:12:02.6547752Z   Downloaded quinn-udp v0.5.15
+2026-12-19T13:12:02.6610694Z   Downloaded windows_x86_64_msvc v0.53.1
+2026-12-19T13:12:02.6750836Z   Downloaded tokio-rustls v0.26.4
+2026-12-19T13:12:02.6826304Z   Downloaded sync_wrapper v1.0.2
+2026-12-19T13:12:02.6857771Z   Downloaded sqlx-mysql v0.8.6
+2026-12-19T13:12:02.7201328Z   Downloaded ryu v1.0.23
+2026-12-19T13:12:02.7332861Z   Downloaded futures-util v0.3.32
+2026-12-19T13:12:02.7848702Z   Downloaded allocator-api2 v0.2.21
+2026-12-19T13:12:02.7937470Z   Downloaded lru-slab v0.1.2
+2026-12-19T13:12:02.7967712Z   Downloaded cpufeatures v0.3.0
+2026-12-19T13:12:02.8017031Z   Downloaded rand_pcg v0.10.2
+2026-12-19T13:12:02.8077273Z   Downloaded untrusted v0.9.0
+2026-12-19T13:12:02.8144545Z   Downloaded http-body v1.0.1
+2026-12-19T13:12:02.8181869Z   Downloaded tower-layer v0.3.3
+2026-12-19T13:12:02.8219125Z   Downloaded rustls-pki-types v1.15.0
+2026-12-19T13:12:02.8310692Z   Downloaded sqlx-macros-core v0.8.6
+2026-12-19T13:12:02.8389932Z   Downloaded num-integer v0.1.46
+2026-12-19T13:12:02.8451840Z   Downloaded pkcs1 v0.7.5
+2026-12-19T13:12:02.8546919Z   Downloaded pkcs8 v0.10.2
+2026-12-19T13:12:02.8650518Z   Downloaded base64ct v1.8.3
+2026-12-19T13:12:02.8757136Z   Downloaded pem-rfc7468 v0.7.0
+2026-12-19T13:12:02.8830889Z   Downloaded spki v0.7.3
+2026-12-19T13:12:02.8892218Z   Downloaded hmac v0.12.1
+2026-12-19T13:12:02.8960627Z   Downloaded unicode-properties v0.1.4
+2026-12-19T13:12:02.9017390Z   Downloaded whoami v1.6.1
+2026-12-19T13:12:02.9091796Z   Downloaded spin v0.9.8
+2026-12-19T13:12:02.9171622Z   Downloaded futures-channel v0.3.32
+2026-12-19T13:12:02.9236304Z   Downloaded windows-sys v0.61.2
+2026-12-19T13:12:03.0664811Z   Downloaded crossbeam-queue v0.3.13
+2026-12-19T13:12:03.0711815Z   Downloaded event-listener v5.4.1
+2026-12-19T13:12:03.0775563Z   Downloaded tower-service v0.3.3
+2026-12-19T13:12:03.0803319Z   Downloaded windows-targets v0.53.5
+2026-12-19T13:12:03.0838835Z   Downloaded sqlx-macros v0.8.6
+2026-12-19T13:12:03.0884095Z   Downloaded lazy_static v1.5.0
+2026-12-19T13:12:03.0950418Z   Downloaded num-iter v0.1.45
+2026-12-19T13:12:03.0984344Z   Downloaded signature v2.2.0
+2026-12-19T13:12:03.1038563Z   Downloaded ring v0.17.14
+2026-12-19T13:12:03.2318035Z   Downloaded zeroize v1.9.0
+2026-12-19T13:12:03.2372037Z   Downloaded dotenvy v0.15.7
+2026-12-19T13:12:03.2479685Z   Downloaded windows-targets v0.48.5
+2026-12-19T13:12:03.2515729Z   Downloaded etcetera v0.8.0
+2026-12-19T13:12:03.2576900Z   Downloaded home v0.5.12
+2026-12-19T13:12:03.2612591Z   Downloaded md-5 v0.10.6
+2026-12-19T13:12:03.2666802Z   Downloaded stringprep v0.1.5
+2026-12-19T13:12:03.2717119Z   Downloaded atoi v2.0.0
+2026-12-19T13:12:03.2765480Z   Downloaded futures-executor v0.3.32
+2026-12-19T13:12:03.2814611Z   Downloaded pkg-config v0.3.33
+2026-12-19T13:12:03.2868699Z   Downloaded serde_urlencoded v0.7.1
+2026-12-19T13:12:03.2931970Z   Downloaded crc-catalog v2.5.0
+2026-12-19T13:12:03.2981117Z   Downloaded crc v3.4.0
+2026-12-19T13:12:03.3046733Z   Downloaded either v1.16.0
+2026-12-19T13:12:03.3096886Z   Downloaded concurrent-queue v2.5.0
+2026-12-19T13:12:03.3156356Z   Downloaded parking v2.2.1
+2026-12-19T13:12:03.3197319Z   Downloaded futures-io v0.3.32
+2026-12-19T13:12:03.3238096Z   Downloaded futures-macro v0.3.32
+2026-12-19T13:12:03.3275344Z   Downloaded futures-sink v0.3.32
+2026-12-19T13:12:03.3310428Z   Downloaded toml_edit v0.25.12+spec-1.1.0
+2026-12-19T13:12:03.3453837Z   Downloaded borsh v1.7.0
+2026-12-19T13:12:03.3734121Z   Downloaded rand v0.8.6
+2026-12-19T13:12:03.3848169Z   Downloaded rkyv v0.7.46
+2026-12-19T13:12:03.4166646Z   Downloaded rust_decimal v1.42.1
+2026-12-19T13:12:03.4379118Z   Downloaded sqlx-core v0.8.6
+2026-12-19T13:12:03.4667959Z   Downloaded sqlx v0.8.6
+2026-12-19T13:12:03.5165204Z   Downloaded cc v1.2.66
+2026-12-19T13:12:03.5260857Z   Downloaded wry v0.55.1
+2026-12-19T13:12:03.5530628Z   Downloaded serde_with v3.21.0
+2026-12-19T13:12:03.6008531Z   Downloaded time v0.3.53
+2026-12-19T13:12:03.6538083Z   Downloaded flume v0.11.1
+2026-12-19T13:12:03.6662903Z   Downloaded futures-task v0.3.32
+2026-12-19T13:12:03.6710369Z   Downloaded slab v0.4.12
+2026-12-19T13:12:03.6757796Z   Downloaded foldhash v0.1.5
+2026-12-19T13:12:03.6804137Z   Downloaded hashlink v0.10.0
+2026-12-19T13:12:03.6864134Z   Downloaded arrayvec v0.7.8
+2026-12-19T13:12:03.6936954Z   Downloaded borsh-derive v1.7.0
+2026-12-19T13:12:03.7048849Z   Downloaded ppv-lite86 v0.2.21
+2026-12-19T13:12:03.7098691Z   Downloaded windows-sys v0.59.0
+2026-12-19T13:12:03.8457456Z   Downloaded rand_core v0.6.4
+2026-12-19T13:12:03.8505335Z   Downloaded radium v0.7.0
+2026-12-19T13:12:03.8542048Z   Downloaded wyz v0.5.1
+2026-12-19T13:12:03.8583341Z   Downloaded bytecheck_derive v0.6.12
+2026-12-19T13:12:03.8610868Z   Downloaded ptr_meta_derive v0.1.4
+2026-12-19T13:12:03.8634941Z   Downloaded ptr_meta v0.1.4
+2026-12-19T13:12:03.8668037Z   Downloaded simdutf8 v0.1.5
+2026-12-19T13:12:03.8756679Z   Downloaded bytecheck v0.6.12
+2026-12-19T13:12:03.8789701Z   Downloaded rend v0.4.2
+2026-12-19T13:12:03.8842057Z   Downloaded rkyv_derive v0.7.46
+2026-12-19T13:12:03.8896840Z   Downloaded seahash v4.1.0
+2026-12-19T13:12:03.8952253Z   Downloaded futures-core v0.3.32
+2026-12-19T13:12:03.9001857Z   Downloaded tokio-stream v0.1.18
+2026-12-19T13:12:03.9198485Z   Downloaded sqlx-sqlite v0.8.6
+2026-12-19T13:12:03.9367004Z   Downloaded getrandom v0.3.4
+2026-12-19T13:12:03.9500488Z   Downloaded mime v0.3.17
+2026-12-19T13:12:03.9545154Z   Downloaded serde_repr v0.1.20
+2026-12-19T13:12:03.9623454Z   Downloaded toml v0.9.12+spec-1.1.0
+2026-12-19T13:12:03.9776075Z   Downloaded cargo_toml v0.22.3
+2026-12-19T13:12:03.9819136Z   Downloaded windows-sys v0.60.2
+2026-12-19T13:12:04.1263593Z   Downloaded find-msvc-tools v0.1.9
+2026-12-19T13:12:04.1323799Z   Downloaded tracing-core v0.1.36
+2026-12-19T13:12:04.1420526Z   Downloaded winnow v1.0.3
+2026-12-19T13:12:04.2457205Z   Downloaded aho-corasick v1.1.4
+2026-12-19T13:12:04.2620587Z   Downloaded regex v1.12.4
+2026-12-19T13:12:04.2796455Z   Downloaded icu_properties_data v2.2.0
+2026-12-19T13:12:04.3213833Z   Downloaded windows-sys v0.48.0
+2026-12-19T13:12:04.5509113Z   Downloaded tauri-utils v2.9.3
+2026-12-19T13:12:04.5640125Z   Downloaded cfg_aliases v0.2.1
+2026-12-19T13:12:04.5675130Z   Downloaded rand_chacha v0.3.1
+2026-12-19T13:12:04.5715749Z   Downloaded funty v2.0.0
+2026-12-19T13:12:04.5737693Z   Downloaded tap v1.0.1
+2026-12-19T13:12:04.5769612Z   Downloaded serialize-to-javascript-impl v0.1.2
+2026-12-19T13:12:04.5795307Z   Downloaded serialize-to-javascript v0.1.2
+2026-12-19T13:12:04.5841804Z   Downloaded toml_datetime v0.7.5+spec-1.1.0
+2026-12-19T13:12:04.5885302Z   Downloaded option-ext v0.2.0
+2026-12-19T13:12:04.5916080Z   Downloaded dirs-sys v0.5.0
+2026-12-19T13:12:04.5954692Z   Downloaded dirs v6.0.0
+2026-12-19T13:12:04.6001915Z   Downloaded shlex v2.0.1
+2026-12-19T13:12:04.6049154Z   Downloaded vswhom-sys v0.1.3
+2026-12-19T13:12:04.6096619Z   Downloaded vswhom v0.1.0
+2026-12-19T13:12:04.6137912Z   Downloaded sha2 v0.10.9
+2026-12-19T13:12:04.6241198Z   Downloaded tauri-codegen v2.6.3
+2026-12-19T13:12:04.6289943Z   Downloaded tauri-macros v2.6.3
+2026-12-19T13:12:04.6369344Z   Downloaded libc v0.2.186
+2026-12-19T13:12:04.7637520Z   Downloaded brotli v8.0.4
+2026-12-19T13:12:04.7964097Z   Downloaded hashbrown v0.17.1
+2026-12-19T13:12:04.8120070Z   Downloaded indexmap v2.14.0
+2026-12-19T13:12:04.8262041Z   Downloaded memchr v2.8.2
+2026-12-19T13:12:04.8455464Z   Downloaded zerotrie v0.2.4
+2026-12-19T13:12:04.8606510Z   Downloaded zerovec v0.11.6
+2026-12-19T13:12:04.8824471Z   Downloaded idna v1.1.0
+2026-12-19T13:12:04.8913740Z   Downloaded flate2 v1.1.9
+2026-12-19T13:12:04.9100673Z   Downloaded miniz_oxide v0.8.9
+2026-12-19T13:12:04.9184238Z   Downloaded png v0.17.16
+2026-12-19T13:12:04.9306607Z   Downloaded tracing-attributes v0.1.31
+2026-12-19T13:12:04.9407529Z   Downloaded tao v0.35.3
+2026-12-19T13:12:04.9786071Z   Downloaded cookie v0.18.1
+2026-12-19T13:12:04.9880688Z   Downloaded tauri-runtime-wry v2.11.4
+2026-12-19T13:12:04.9961362Z   Downloaded crossbeam-channel v0.5.16
+2026-12-19T13:12:05.0114892Z   Downloaded muda v0.19.3
+2026-12-19T13:12:05.0246508Z   Downloaded tray-icon v0.24.1
+2026-12-19T13:12:05.0323241Z   Downloaded tauri v2.11.5
+2026-12-19T13:12:05.0823709Z   Downloaded schemars v1.2.1
+2026-12-19T13:12:05.1505435Z   Downloaded darling_core v0.23.0
+2026-12-19T13:12:05.1718422Z   Downloaded darling v0.23.0
+2026-12-19T13:12:05.1939011Z   Downloaded toml v1.1.2+spec-1.1.0
+2026-12-19T13:12:05.2077502Z   Downloaded icu_normalizer_data v2.2.0
+2026-12-19T13:12:05.2139514Z   Downloaded icu_normalizer v2.2.0
+2026-12-19T13:12:05.2262586Z   Downloaded icu_collections v2.2.0
+2026-12-19T13:12:05.2490579Z   Downloaded litemap v0.8.2
+2026-12-19T13:12:05.2569289Z   Downloaded icu_locale_core v2.2.0
+2026-12-19T13:12:05.2824923Z   Downloaded icu_provider v2.2.0
+2026-12-19T13:12:05.2911487Z   Downloaded icu_properties v2.2.0
+2026-12-19T13:12:05.2994265Z   Downloaded smallvec v1.15.2
+2026-12-19T13:12:05.3039127Z   Downloaded uuid v1.23.4
+2026-12-19T13:12:05.3137626Z   Downloaded tauri-plugin-sql v2.4.0
+2026-12-19T13:12:05.3240242Z   Downloaded serde_derive v1.0.228
+2026-12-19T13:12:05.3353140Z   Downloaded embed-resource v3.0.11
+2026-12-19T13:12:05.3422925Z   Downloaded tauri-build v2.6.3
+2026-12-19T13:12:05.3476297Z   Downloaded heck v0.5.0
+2026-12-19T13:12:05.3525980Z   Downloaded ico v0.5.0
+2026-12-19T13:12:05.3628789Z   Downloaded bitflags v1.3.2
+2026-12-19T13:12:05.3746673Z   Downloaded fdeflate v0.3.7
+2026-12-19T13:12:05.3800341Z   Downloaded crc32fast v1.5.0
+2026-12-19T13:12:05.3861004Z   Downloaded adler2 v2.0.1
+2026-12-19T13:12:05.3903690Z   Downloaded simd-adler32 v0.3.9
+2026-12-19T13:12:05.3970447Z   Downloaded cpufeatures v0.2.17
+2026-12-19T13:12:05.4020785Z   Downloaded const-oid v0.9.6
+2026-12-19T13:12:05.4080395Z   Downloaded generic-array v0.14.7
+2026-12-19T13:12:05.4132889Z   Downloaded typenum v1.20.1
+2026-12-19T13:12:05.4226571Z   Downloaded crypto-common v0.1.7
+2026-12-19T13:12:05.4259082Z   Downloaded subtle v2.6.1
+2026-12-19T13:12:05.4300243Z   Downloaded digest v0.10.7
+2026-12-19T13:12:05.4369424Z   Downloaded softbuffer v0.4.8
+2026-12-19T13:12:05.4474695Z   Downloaded tauri-runtime v2.11.3
+2026-12-19T13:12:05.4525948Z   Downloaded crossbeam-utils v0.8.22
+2026-12-19T13:12:05.4630609Z   Downloaded dpi v0.1.2
+2026-12-19T13:12:05.4668029Z   Downloaded keyboard-types v0.7.0
+2026-12-19T13:12:05.4725029Z   Downloaded windows-future v0.2.1
+2026-12-19T13:12:05.4775545Z   Downloaded windows-core v0.61.2
+2026-12-19T13:12:05.4892205Z   Downloaded anyhow v1.0.103
+2026-12-19T13:12:05.5047306Z   Downloaded brotli-decompressor v5.0.3
+2026-12-19T13:12:05.5654060Z   Downloaded derive_more-impl v2.1.1
+2026-12-19T13:12:05.5840927Z   Downloaded derive_more v2.1.1
+2026-12-19T13:12:05.6333503Z   Downloaded zmij v1.0.21
+2026-12-19T13:12:05.6393364Z   Downloaded serde_with_macros v3.21.0
+2026-12-19T13:12:05.6461731Z   Downloaded toml_datetime v1.1.1+spec-1.1.0
+2026-12-19T13:12:05.6502870Z   Downloaded toml_parser v1.1.2+spec-1.1.0
+2026-12-19T13:12:05.6577214Z   Downloaded toml_writer v1.1.1+spec-1.1.0
+2026-12-19T13:12:05.6620986Z   Downloaded tinystr v0.8.3
+2026-12-19T13:12:05.6693278Z   Downloaded writeable v0.6.3
+2026-12-19T13:12:05.6767560Z   Downloaded displaydoc v0.2.6
+2026-12-19T13:12:05.6839617Z   Downloaded yoke v0.8.3
+2026-12-19T13:12:05.6900742Z   Downloaded synstructure v0.13.2
+2026-12-19T13:12:05.6940392Z   Downloaded fastrand v2.4.1
+2026-12-19T13:12:05.6986538Z   Downloaded once_cell v1.21.4
+2026-12-19T13:12:05.7078393Z   Downloaded tempfile v3.27.0
+2026-12-19T13:12:05.7164841Z   Downloaded deranged v0.5.8
+2026-12-19T13:12:05.7205647Z   Downloaded time-macros v0.2.31
+2026-12-19T13:12:05.7290145Z   Downloaded mio v1.2.1
+2026-12-19T13:12:05.7514430Z   Downloaded socket2 v0.6.4
+2026-12-19T13:12:05.7566291Z   Downloaded tokio-macros v2.7.0
+2026-12-19T13:12:05.7601959Z   Downloaded webview2-com-macros v0.8.1
+2026-12-19T13:12:05.7627797Z   Downloaded webview2-com v0.38.2
+2026-12-19T13:12:05.7667448Z   Downloaded raw-window-handle v0.6.2
+2026-12-19T13:12:05.7736834Z   Downloaded windows-collections v0.2.0
+2026-12-19T13:12:05.7778104Z   Downloaded windows-implement v0.60.2
+2026-12-19T13:12:05.7813862Z   Downloaded windows-interface v0.59.3
+2026-12-19T13:12:05.7844386Z   Downloaded windows-result v0.3.4
+2026-12-19T13:12:05.7893644Z   Downloaded webview2-com-sys v0.38.2
+2026-12-19T13:12:05.8617723Z   Downloaded windows-link v0.1.3
+2026-12-19T13:12:05.8652716Z   Downloaded windows-numerics v0.2.0
+2026-12-19T13:12:05.8700366Z   Downloaded alloc-no-stdlib v2.0.4
+2026-12-19T13:12:05.8771862Z   Downloaded camino v1.2.4
+2026-12-19T13:12:05.8847968Z   Downloaded cargo_metadata v0.19.2
+2026-12-19T13:12:05.8909240Z   Downloaded ctor-proc-macro v0.0.7
+2026-12-19T13:12:05.8937657Z   Downloaded bit-vec v0.8.0
+2026-12-19T13:12:05.8988351Z   Downloaded bit-set v0.8.0
+2026-12-19T13:12:05.9032669Z   Downloaded foldhash v0.2.0
+2026-12-19T13:12:05.9073778Z   Downloaded scopeguard v1.2.0
+2026-12-19T13:12:05.9117282Z   Downloaded lock_api v0.4.14
+2026-12-19T13:12:05.9155542Z   Downloaded parking_lot_core v0.9.12
+2026-12-19T13:12:05.9230237Z   Downloaded parking_lot v0.12.5
+2026-12-19T13:12:05.9319138Z   Downloaded string_cache v0.9.0
+2026-12-19T13:12:05.9379247Z   Downloaded string_cache_codegen v0.6.1
+2026-12-19T13:12:05.9403850Z   Downloaded web_atoms v0.2.5
+2026-12-19T13:12:05.9439441Z   Downloaded html5ever v0.38.0
+2026-12-19T13:12:05.9559548Z   Downloaded bitflags v2.13.0
+2026-12-19T13:12:05.9743503Z   Downloaded cssparser-macros v0.6.1
+2026-12-19T13:12:05.9763058Z   Downloaded dtoa v1.0.11
+2026-12-19T13:12:05.9818854Z   Downloaded cssparser v0.36.0
+2026-12-19T13:12:05.9897375Z   Downloaded rustc_version v0.4.1
+2026-12-19T13:12:05.9943651Z   Downloaded phf_codegen v0.13.1
+2026-12-19T13:12:05.9975218Z   Downloaded precomputed-hash v0.1.1
+2026-12-19T13:12:05.9994966Z   Downloaded selectors v0.36.1
+2026-12-19T13:12:06.0069940Z   Downloaded dom_query v0.27.0
+2026-12-19T13:12:06.0255686Z   Downloaded dunce v1.0.5
+2026-12-19T13:12:06.0295808Z   Downloaded glob v0.3.3
+2026-12-19T13:12:06.0348028Z   Downloaded byteorder v1.5.0
+2026-12-19T13:12:06.0399855Z   Downloaded libsqlite3-sys v0.30.1
+2026-12-19T13:12:06.1058438Z   Downloaded thiserror-impl v1.0.69
+2026-12-19T13:12:06.1109917Z   Downloaded log v0.4.33
+2026-12-19T13:12:06.1188082Z   Downloaded schemars_derive v0.8.22
+2026-12-19T13:12:06.1244271Z   Downloaded schemars v0.8.22
+2026-12-19T13:12:06.1760063Z   Downloaded semver v1.0.28
+2026-12-19T13:12:06.1851001Z   Downloaded typeid v1.0.3
+2026-12-19T13:12:06.1897752Z   Downloaded chrono v0.4.45
+2026-12-19T13:12:06.2088132Z   Downloaded ref-cast-impl v1.0.25
+2026-12-19T13:12:06.2114982Z   Downloaded ref-cast v1.0.25
+2026-12-19T13:12:06.2222358Z   Downloaded strsim v0.11.1
+2026-12-19T13:12:06.2265404Z   Downloaded equivalent v1.0.2
+2026-12-19T13:12:06.2302061Z   Downloaded serde_spanned v1.1.1
+2026-12-19T13:12:06.2338095Z   Downloaded unic-char-property v0.9.0
+2026-12-19T13:12:06.2379871Z   Downloaded unic-ucd-ident v0.9.0
+2026-12-19T13:12:06.2438296Z   Downloaded form_urlencoded v1.2.2
+2026-12-19T13:12:06.2466716Z   Downloaded stable_deref_trait v1.2.1
+2026-12-19T13:12:06.2501300Z   Downloaded yoke-derive v0.8.2
+2026-12-19T13:12:06.2538003Z   Downloaded zerofrom-derive v0.1.7
+2026-12-19T13:12:06.2582043Z   Downloaded thiserror-impl v2.0.18
+2026-12-19T13:12:06.2638678Z   Downloaded num-conv v0.2.2
+2026-12-19T13:12:06.2668010Z   Downloaded serde v1.0.228
+2026-12-19T13:12:06.2776753Z   Downloaded windows-targets v0.52.6
+2026-12-19T13:12:06.2804694Z   Downloaded windows-threading v0.1.0
+2026-12-19T13:12:06.2837606Z   Downloaded windows-strings v0.4.2
+2026-12-19T13:12:06.2896948Z   Downloaded cargo-platform v0.1.9
+2026-12-19T13:12:06.2939402Z   Downloaded dtor-proc-macro v0.0.6
+2026-12-19T13:12:06.2967511Z   Downloaded dtor v0.3.0
+2026-12-19T13:12:06.3002213Z   Downloaded ctor v0.8.0
+2026-12-19T13:12:06.3038778Z   Downloaded markup5ever v0.38.0
+2026-12-19T13:12:06.3077751Z   Downloaded dtoa-short v0.3.5
+2026-12-19T13:12:06.3103620Z   Downloaded rustc-hash v2.1.3
+2026-12-19T13:12:06.3153387Z   Downloaded servo_arc v0.4.3
+2026-12-19T13:12:06.3180390Z   Downloaded new_debug_unreachable v1.0.6
+2026-12-19T13:12:06.3217475Z   Downloaded http v1.4.2
+2026-12-19T13:12:06.3339969Z   Downloaded fnv v1.0.7
+2026-12-19T13:12:06.3370056Z   Downloaded jsonptr v0.6.3
+2026-12-19T13:12:06.3459408Z   Downloaded thiserror v1.0.69
+2026-12-19T13:12:06.3678630Z   Downloaded siphasher v1.0.3
+2026-12-19T13:12:06.3729384Z   Downloaded phf_shared v0.13.1
+2026-12-19T13:12:06.3765735Z   Downloaded phf v0.13.1
+2026-12-19T13:12:06.3806497Z   Downloaded quick-xml v0.41.0
+2026-12-19T13:12:06.3971388Z   Downloaded serde_derive_internals v0.29.1
+2026-12-19T13:12:06.4026164Z   Downloaded base64 v0.22.1
+2026-12-19T13:12:06.4152686Z   Downloaded libm v0.2.16
+2026-12-19T13:12:06.4558832Z   Downloaded darling_macro v0.23.0
+2026-12-19T13:12:06.4583064Z   Downloaded unic-char-range v0.9.0
+2026-12-19T13:12:06.4632772Z   Downloaded unic-common v0.9.0
+2026-12-19T13:12:06.4656900Z   Downloaded unic-ucd-version v0.9.0
+2026-12-19T13:12:06.4688236Z   Downloaded potential_utf v0.1.5
+2026-12-19T13:12:06.4722834Z   Downloaded zerofrom v0.1.8
+2026-12-19T13:12:06.4754981Z   Downloaded zerovec-derive v0.11.3
+2026-12-19T13:12:06.4805290Z   Downloaded idna_adapter v1.2.2
+2026-12-19T13:12:06.4837969Z   Downloaded utf8_iter v1.0.4
+2026-12-19T13:12:06.4874286Z   Downloaded percent-encoding v2.3.2
+2026-12-19T13:12:06.4903525Z   Downloaded winapi-util v0.1.11
+2026-12-19T13:12:06.4955852Z   Downloaded thiserror v2.0.18
+2026-12-19T13:12:06.5218232Z   Downloaded cfg-if v1.0.4
+2026-12-19T13:12:06.5265384Z   Downloaded time-core v0.1.9
+2026-12-19T13:12:06.5301643Z   Downloaded cfb v0.7.3
+2026-12-19T13:12:06.5434035Z   Downloaded infer v0.19.0
+2026-12-19T13:12:06.5510999Z   Downloaded json-patch v3.0.1
+2026-12-19T13:12:06.5591147Z   Downloaded phf_generator v0.13.1
+2026-12-19T13:12:06.5628029Z   Downloaded phf_macros v0.13.1
+2026-12-19T13:12:06.5663459Z   Downloaded plist v1.10.0
+2026-12-19T13:12:06.5811025Z   Downloaded erased-serde v0.4.10
+2026-12-19T13:12:06.5899306Z   Downloaded serde-untagged v0.1.9
+2026-12-19T13:12:06.5956923Z   Downloaded tinyvec_macros v0.1.1
+2026-12-19T13:12:06.5986493Z   Downloaded tinyvec v1.11.0
+2026-12-19T13:12:06.6071957Z   Downloaded bs58 v0.5.1
+2026-12-19T13:12:06.6145702Z   Downloaded num-traits v0.2.19
+2026-12-19T13:12:06.6238733Z   Downloaded autocfg v1.5.1
+2026-12-19T13:12:06.6308822Z   Downloaded getrandom v0.2.17
+2026-12-19T13:12:06.6416224Z   Downloaded version_check v0.9.5
+2026-12-19T13:12:06.6459854Z   Downloaded ahash v0.7.8
+2026-12-19T13:12:06.6543584Z   Downloaded hashbrown v0.12.3
+2026-12-19T13:12:06.6657740Z   Downloaded indexmap v1.9.3
+2026-12-19T13:12:06.6765910Z   Downloaded schemars v0.9.0
+2026-12-19T13:12:06.7303922Z   Downloaded dyn-clone v1.0.20
+2026-12-19T13:12:06.7362928Z   Downloaded serde_core v1.0.228
+2026-12-19T13:12:06.7451425Z   Downloaded bytes v1.12.0
+2026-12-19T13:12:06.7581005Z   Downloaded proc-macro2 v1.0.106
+2026-12-19T13:12:06.7682264Z   Downloaded quote v1.0.46
+2026-12-19T13:12:06.7781650Z   Downloaded unicode-ident v1.0.24
+2026-12-19T13:12:06.8553071Z   Downloaded syn v2.0.118
+2026-12-19T13:12:06.8898876Z   Downloaded windows-link v0.2.1
+2026-12-19T13:12:06.8928906Z   Downloaded tendril v0.5.1
+2026-12-19T13:12:06.8993932Z   Downloaded hex v0.4.3
+2026-12-19T13:12:06.9050501Z   Downloaded url v2.5.8
+2026-12-19T13:12:06.9127773Z   Downloaded urlpattern v0.3.0
+2026-12-19T13:12:06.9200596Z   Downloaded same-file v1.0.6
+2026-12-19T13:12:06.9251680Z   Downloaded walkdir v2.5.0
+2026-12-19T13:12:06.9315200Z   Downloaded tauri-plugin v2.6.3
+2026-12-19T13:12:06.9352713Z   Downloaded rand_core v0.10.1
+2026-12-19T13:12:06.9411684Z   Downloaded getrandom v0.4.3
+2026-12-19T13:12:06.9555524Z   Downloaded ident_case v1.0.1
+2026-12-19T13:12:06.9587903Z   Downloaded powerfmt v0.2.0
+2026-12-19T13:12:06.9627389Z   Downloaded pin-project-lite v0.2.17
+2026-12-19T13:12:06.9870497Z   Downloaded windows v0.61.3
+2026-12-19T13:12:08.8960717Z {"head":"0e8e464c2a6057ec557f315571f3e9e0c80f550f","branch":"codex/r3-gov-01-governance-candidate","working_tree_digest":"a26cc26c04bbb894f2194e2aea4590608a36b17fce85373be2fb09900a10889d","sequence":25,"commits":157,"history":"a87ec256d8350ad5a1070ddba7a04c83cde5350fff3cd4047dae5a12f64ed066","objects":2871,"files":1246,"identities":1246,"manifest":"6bd6bdb65ae86abc39031f2c6b96005e2d7a5143c6b778a2d03fcd425956a313","raw":"253f53c3d845418dd6cfeb51832813eb90c2002d401f4f18bfacdb1f6f1a8a09","nativeGzipOS":10,"linuxGzip":"be308f494cbc923c432fc885285e9c5e3390e292cb102b2631f2efac3294b631"}
+2026-12-19T13:12:08.9062257Z LIFEOS_START {"GITHUB_RUN_ID": "50491489088", "GITHUB_RUN_ATTEMPT": "1", "GITHUB_SHA": "5e685c77de2a006ec497d6177522fd74e7b1ee91", "ImageOS": "win22", "ImageVersion": "20261213.394.1", "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".\\scripts\\verify.ps1"]}
+2026-12-19T13:20:51.3277045Z LIFEOS_EXIT 1
+2026-12-19T13:20:52.4968737Z {"head":"0e8e464c2a6057ec557f315571f3e9e0c80f550f","branch":"codex/r3-gov-01-governance-candidate","working_tree_digest":"a26cc26c04bbb894f2194e2aea4590608a36b17fce85373be2fb09900a10889d","sequence":25,"commits":157,"history":"a87ec256d8350ad5a1070ddba7a04c83cde5350fff3cd4047dae5a12f64ed066","objects":2871,"files":1246,"identities":1246,"manifest":"6bd6bdb65ae86abc39031f2c6b96005e2d7a5143c6b778a2d03fcd425956a313","raw":"253f53c3d845418dd6cfeb51832813eb90c2002d401f4f18bfacdb1f6f1a8a09","nativeGzipOS":10,"linuxGzip":"be308f494cbc923c432fc885285e9c5e3390e292cb102b2631f2efac3294b631"}
+2026-12-19T13:20:52.5073502Z LIFEOS_POST 0
+2026-12-19T13:20:52.5130656Z LIFEOS_PART stdout 0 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
+2026-12-19T13:20:52.5162225Z LIFEOS_PART stdout 1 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
+2026-12-19T13:20:52.5183261Z LIFEOS_PART stdout 2 PpOydt+F6bou5GX0iH8CGYGMQPYqvwRo6Z2Ypsq4ZdI0GYGMQEYg6/UHAC0RTLfpgdhEMCIYEaw/gjWY2iXzcphlubTbgrhF3CJutcYtXYV6kdwq4ps4uYsVv0hTATy6voerDirhgBoZoHAgFYvI88Ucr5l52Qzwguiqcecn8SQCHRFdkyITMgKTokrjAG2pEohI5OBvuMLH0LzHKTLdYbZj0NrltnJ11fwG+aar+kBzLOIb8a1lvqFjJd8a2JRcypTAm4M5gVL7QQnxe6aIWxHLuFImkH3NgCdZsVhEZf7mJ2kgsXcgqbfA/Cy9hbvC2E9QxVzgwYVXQhN8rUPdMteln2RuZYCNKfQ3RzZsgIZJZCOytUw2GOiUZAu8eBphPhWEACgQB8S6n8ORmzI1q75gapanSVQmcpCwiWXOhwHQjEE3pW2AMdNiqs6JY1sj3tW/xQzNhchxCGOEsXYxZhh6hbGxcfj+/NOhqjUZmo8RE0Xl8LPJ3+5mkJ+Vq5vVRJpfXoGaiDSDtC2ZK94EnLc6vwYE013mcBpibivXMIxvMBGTDU1TiWBEsJYJZvInCQbwCIMaVnKarMKSXAaQg0yv4hbmX6l3J4efOY4hJ+FnhJamM4tbtGC5Nb4t9VukFjQuTmkXQattaEE7fgpa0JZTT/EWC3APoEQC6TBKpgqMIpv5MZmEJcCvLPYW2SzJK9iBR5Bajsu47dBD/LfGt21+i9QCedwlahG1WqaWoz2i1nIKPknDaYgT+Sfj03cy2yrQKXM4ltccqxIrnP4vUpwzi5N07kWrS5EmVxlkEzRO3BrlDv8GJ7oMRx9YNEwkdr2AXX8dno7eDU/+cnI6/JtyksznCJ2JBw0xKAd34nOYS90Uje39PyLIDARTOgEA
+2026-12-19T13:20:52.5192213Z LIFEOS_END stdout 80467 9138ac0c1a7ce7dab9e7b0f52a018d718d210a9d0496e2a7997063a8dc029115
+2026-12-19T13:20:52.5196079Z LIFEOS_PART stderr 0 H4sIAAAAAAACCp2QQUuEUBSF94L/4TK4KCZfY0zkuJMZAyEaylkE2eKh1/GV+uS+a85s+u1pNQUDLepsP8754DjQ6BzBdRkNg8lItWzOpXJ7TS9FpXsx8g8q6mdjhTEcCGS6YZIZw0gNFFJVmEOvuATcKR74sOwJ2woZVkFaqQK1cS9n84U39xcz33e91FCWflnTVyRV7EVrvODCg6yUFFzZ1hQ+wyUNzolzK2v8xeXchMkmeog3y/UqEpOf7tufY1tjbwpLybjVtI+bQsN3Ali3SJKVbhLWbYt5ACdH1wghjo4IEibVbE/h8ekM7ruGVY3RLsN23DkIr7uq2t91cnhLYR4RaYrzQfiv48G23gHZXKoP4QEAAA==
+2026-12-19T13:20:52.5199781Z LIFEOS_END stderr 481 dbbf82fa9d29c81eecd48341d8b7ed1f37a99c4cc18d65722c2730b3eee23397
+2026-12-19T13:20:52.6577485Z [31;1mNativeCommandExitException: [0mD:\a\life-os\life-os\windows-cloud\run.ps1:60[0m
+2026-12-19T13:20:52.6665093Z [31;1m[0m[36;1mLine |[0m
+2026-12-19T13:20:52.6666795Z [31;1m[0m[36;1m[36;1m  60 | [0m [36;1mpython "$PSScriptRoot\execute.py" $root[0m
+2026-12-19T13:20:52.6667911Z [31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+2026-12-19T13:20:52.6669146Z [31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mProgram "python.exe" ended with non-zero exit code: 1 (0x00000001).[0m
+2026-12-19T13:20:52.6810234Z ##[error]Process completed with exit code 1.
+2026-12-19T13:20:52.6988410Z Cleaning up orphan processes

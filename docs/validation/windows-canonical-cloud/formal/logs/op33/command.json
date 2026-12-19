@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "node",
+    "scripts/ai-workflow.mjs",
+    "record-artifact",
+    "--artifact",
+    "engineering_report",
+    "--status",
+    "completed_with_follow_up",
+    "--expected-sequence",
+    "32"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T13:53:26.896171+00:00",
+  "exit": 0,
+  "start": "2026-12-19T13:53:26.822746+00:00"
+}

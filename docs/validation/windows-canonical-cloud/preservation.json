@@ -1,0 +1,73 @@
+{
+  "appended_events": 10,
+  "branch": "codex/r3-gov-01-governance-candidate",
+  "delta": {
+    ".ai/workflow/ENGINEERING_REPORT.md": {
+      "after": "6e7c7c97ca833c137d776eb2c73ec3d5d770b4d9d396d82836603d093a2878ab",
+      "before": "ca6c340bc163d2e7b3b6e9c0104ba2994249e87c38d74e15cd67f88823c2843b"
+    },
+    ".ai/workflow/EVENTS.jsonl": {
+      "after": "769341d9486d0880db7ce2c4d86033178d45081ceb3d8bc6d28ec6f051e4b3fd",
+      "before": "a0d268fe8bb2d43621e5359352cfcf4e0b89e9a547f37d49ca7cfb3bd35fd18d"
+    },
+    ".ai/workflow/WORKFLOW_STATE.json": {
+      "after": "453b4619116570b02ce4a8c6ee087d70eb24facd646f73ef5fb9771678ba80f8",
+      "before": "1a33ca7dd6229c949e9654dca6cb4cce0cf548136d5d1988b232bae6de57428a"
+    },
+    "scripts/ai-workflow.node-test.mjs": {
+      "after": "7747aa6fcd9d3bac7ee7239ebd10dfbb2037bd9ecc954fd3cd33f41cbfcb1c2b",
+      "before": "63fd3f58975401d6b72d33b28a531f63e925a3acc2ca11502132d40d1a9cc913"
+    },
+    "src-tauri/gen/schemas/capabilities.json": {
+      "after": "faf258845aaa525fbb9cda4657bac7ba54ae4064f53ff8b166c35ce28add77f5",
+      "before": "6702c2458e670b69fe24c62ba46dc04db5c15472e6af36f51aaa5ff9ad765b25"
+    }
+  },
+  "events_prefix_25": true,
+  "files": 1246,
+  "head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "index_sha256": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "last_hash": "1596fb14b256976d6325381eb831cbc013bb9bc289a4b35e60289847c6ba61a7",
+  "protected_R3": {
+    ".ai/workflow/.governance-receipts/760892ec-e514-4b95-8d33-8d66cbb19806/operation.json": "6519fd96fe9569f73806d14fab7c8cae7e6ac28fa684078999ed1a2b8b019cc7",
+    ".ai/workflow/.governance-receipts/85f42815-c703-4a00-af8a-5c00d0607945/operation.json": "e9993f21c28c8ddb748d710faa33a89523f18fd237d39d473be5d6628e109ab5",
+    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/ARCHIVE_MANIFEST.json": "55433e098b4aea04518eb48403a12919e8e8ba3fc5e5c32864e27c8d41cab34b",
+    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/CANCELLATION_CHECKPOINT.json": "fe3410992f6b0683824740df2a82ef02887a0c49b0f604e7d776bdd451ff52d8",
+    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/CURRENT_MISSION.md": "8e6448963e4af3a92b35ac95b541b6c8a4d0f1e7c1bec7ba0b2ba3358c4e1f5a",
+    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/DECISION_REQUIRED.md": "e48050a9435693311b5c9899b2088ccf35591013b42872b0c82e886c51b33039",
+    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/ENGINEERING_PLAN.md": "0a21afbb44a9bc3b9389f1dc0cc277536717caf8f14d071fbe9c4bf4271be309",
+    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/ENGINEERING_REPORT.md": "cbe1a4c65707b591679c16fb919ef68cfe66532569c95925e01a0f6808e27671",
+    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/EVENTS.jsonl": "7f361bb9d633f457214aa2405d2c6313639a62cd4b8fc882e3ec7024a97a6ff2",
+    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/PRODUCT_REVIEW.md": "c3013310d8505101fe7ea90b54a3dbc25bb29702d6f49be83daec2f19b9245ad",
+    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/SPRINT_DISPOSITION.json": "0b58743c52fbab06cb880bfbe37831c8289f30392f365cd19d4917a451257ff9",
+    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/SPRINT_DISPOSITION_EVIDENCE.json": "2a94f7f01dab950b88a6f535ba8bf7476ab10de27e043e3b687d27edc82ca7ed",
+    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/SPRINT_REPORT.md": "b31b8be9e744c12c4340cade561b3dd0df5d8e9a7332964226f93aaee7962d1b",
+    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/THEORY_ALIGNMENT_REVIEW.md": "2d36bb051c4fe21c2fe430c33a98d584ddae59221c573851231ad9b91d4fbce6",
+    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/WORKFLOW_CONTRACT.json": "87a51f7a819348f0aec5a4ef82173a8a7d0539979006be67f9894b255812f6a2",
+    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/WORKFLOW_STATE.json": "f66eaca44d7273b2429fed5ef090f4187ca80c822edb068188a1f37b2abfc8b8",
+    "docs/validation/r3-disposition-20261128/founder-disposition.json": "2a94f7f01dab950b88a6f535ba8bf7476ab10de27e043e3b687d27edc82ca7ed"
+  },
+  "seq": 35,
+  "snapshot": {
+    "branch": "codex/r3-gov-01-governance-candidate",
+    "head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+    "working_tree_digest": "a0d535f01c3cd201e604ad86c420ff29237cb0c49ae1201b89a8c1d9a0d27679"
+  },
+  "untouched_since_25": 1241,
+  "verification": {
+    "manual_ui": {
+      "completed_at": null,
+      "evidence_reference": null,
+      "owner": "founder",
+      "status": "not_run"
+    },
+    "repository_verify": {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\verify.ps1",
+      "completed_at": "2026-12-19T14:20:43.621Z",
+      "exit_code": 0,
+      "repository_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+      "status": "passed",
+      "working_tree_digest": "a0d535f01c3cd201e604ad86c420ff29237cb0c49ae1201b89a8c1d9a0d27679"
+    }
+  }
+}

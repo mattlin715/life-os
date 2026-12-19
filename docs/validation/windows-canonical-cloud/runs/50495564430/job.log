@@ -1,0 +1,532 @@
+﻿2026-12-19T13:54:11.4281057Z Current runner version: '2.338.2'
+2026-12-19T13:54:11.4304785Z ##[group]Runner Image Provisioner
+2026-12-19T13:54:11.4305515Z Hosted Compute Agent
+2026-12-19T13:54:11.4306088Z Version: 20261207.648
+2026-12-19T13:54:11.4306645Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-19T13:54:11.4307297Z Build Date: 2026-12-07T12:11:09Z
+2026-12-19T13:54:11.4307972Z Worker ID: {5a3c6add-fb82-46f4-afc5-17077a68b5b0}
+2026-12-19T13:54:11.4308591Z Region: westcentralus
+2026-12-19T13:54:11.4309116Z Cloud: Azure
+2026-12-19T13:54:11.4309574Z ##[endgroup]
+2026-12-19T13:54:11.4310726Z ##[group]Operating System
+2026-12-19T13:54:11.4311331Z Microsoft Windows Server 2022
+2026-12-19T13:54:11.4311864Z 10.0.20348
+2026-12-19T13:54:11.4312323Z Datacenter
+2026-12-19T13:54:11.4312773Z ##[endgroup]
+2026-12-19T13:54:11.4313229Z ##[group]Runner Image
+2026-12-19T13:54:11.4313815Z Image: windows-2022
+2026-12-19T13:54:11.4314299Z Version: 20261213.394.1
+2026-12-19T13:54:11.4315601Z Included Software: https://github.com/actions/runner-images/blob/win22/20261213.394/images/windows/Windows2022-Readme.md
+2026-12-19T13:54:11.4317027Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261213.394
+2026-12-19T13:54:11.4317917Z ##[endgroup]
+2026-12-19T13:54:11.4318880Z ##[group]GITHUB_TOKEN Permissions
+2026-12-19T13:54:11.4320657Z Contents: read
+2026-12-19T13:54:11.4321172Z Metadata: read
+2026-12-19T13:54:11.4321670Z ##[endgroup]
+2026-12-19T13:54:11.4323541Z Secret source: Actions
+2026-12-19T13:54:11.4324376Z Cache mode: write
+2026-12-19T13:54:11.4324969Z Prepare workflow directory
+2026-12-19T13:54:11.4710997Z Prepare all required actions
+2026-12-19T13:54:11.4818500Z Complete job name: canonical
+2026-12-19T13:54:11.6534125Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-19T13:54:11.6535561Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-19T13:54:11.6537613Z [36;1m$PSNativeCommandUseErrorActionPreference = $true[0m
+2026-12-19T13:54:11.6538900Z [36;1mgit init -q[0m
+2026-12-19T13:54:11.6540314Z [36;1mgit config core.autocrlf false[0m
+2026-12-19T13:54:11.6541362Z [36;1mgit config core.longpaths true[0m
+2026-12-19T13:54:11.6543162Z [36;1mgit fetch -q --no-tags https://github.com/mattlin715/life-os.git $env:GITHUB_SHA 5df116fc8327c184bed057ba0ac54c45d7a5d751[0m
+2026-12-19T13:54:11.6545526Z [36;1mgit merge-base --is-ancestor 0526b2e7fc876c0dd0f5fd9ac09acb5d297b2467 $env:GITHUB_SHA[0m
+2026-12-19T13:54:11.6547764Z [36;1mgit checkout -q $env:GITHUB_SHA -- windows-cloud docs/validation/android-a-closeout-harness-pilot/formal25.json[0m
+2026-12-19T13:54:11.6549511Z [36;1m& .\windows-cloud\run.ps1[0m
+2026-12-19T13:54:11.6664072Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-19T13:54:11.6665100Z env:
+2026-12-19T13:54:11.6665542Z   GIT_TERMINAL_PROMPT: 0
+2026-12-19T13:54:11.6666113Z   HOST_KIND: github-hosted
+2026-12-19T13:54:11.6666657Z   GIT_CONFIG_COUNT: 1
+2026-12-19T13:54:11.6667300Z   GIT_CONFIG_KEY_0: core.autocrlf
+2026-12-19T13:54:11.6667865Z   GIT_CONFIG_VALUE_0: false
+2026-12-19T13:54:11.6668369Z   GIT_NO_REPLACE_OBJECTS: 1
+2026-12-19T13:54:11.6668879Z ##[endgroup]
+2026-12-19T13:54:14.5458528Z 7.6.11
+2026-12-19T13:54:16.3935944Z 5.1.20348.6016
+2026-12-19T13:54:16.5229392Z 
+2026-12-19T13:54:16.6475492Z git version 2.56.1.windows.2
+2026-12-19T13:54:16.7699410Z Python 3.12.10
+2026-12-19T13:54:17.1017300Z [32;1mCaption                                 [0m[32;1m Version   [0m[32;1m OSArchitecture[0m
+2026-12-19T13:54:17.1018410Z [32;1m-------                                 [0m [32;1m-------   [0m [32;1m--------------[0m
+2026-12-19T13:54:17.1019006Z Microsoft Windows Server 2022 Datacenter 10.0.20348 64-bit
+2026-12-19T13:54:17.1019585Z                                                     
+2026-12-19T13:54:17.1020058Z Visual Studio 17.14.37930.15
+2026-12-19T13:54:17.1109403Z 10.0.10240.0
+2026-12-19T13:54:17.1109911Z 10.0.17763.0
+2026-12-19T13:54:17.1110287Z 10.0.19041.0
+2026-12-19T13:54:17.1110608Z 10.0.22621.0
+2026-12-19T13:54:17.1113801Z 10.0.26100.0
+2026-12-19T13:54:17.1114226Z wdf
+2026-12-19T13:54:20.7624457Z {"counts": {"android": 1212, "r3": 17, "stage": 5, "validation25": 3, "pilot": 9}, "full_manifest": "6bd6bdb65ae86abc39031f2c6b96005e2d7a5143c6b778a2d03fcd425956a313", "history_base": "0e8e464c2a6057ec557f315571f3e9e0c80f550f"}
+2026-12-19T13:54:20.7627455Z {"revision": "31a81aecf1df770a037eb8ee777ea3b961242889", "delta": {"scripts/ai-workflow.node-test.mjs": "scripts/ai-workflow.node-test.mjs", ".ai/workflow/ENGINEERING_REPORT.md": "docs/validation/windows-canonical-cloud/formal/30/ENGINEERING_REPORT.md", ".ai/workflow/WORKFLOW_STATE.json": "docs/validation/windows-canonical-cloud/formal/30/WORKFLOW_STATE.json", ".ai/workflow/EVENTS.jsonl": "docs/validation/windows-canonical-cloud/formal/30/EVENTS.jsonl"}, "manifest": "812af33010bbd7f9f5bd9ecf6c781ab2fc807bfecaef74c7aa9836d27dba0e58"}
+2026-12-19T13:54:20.7631050Z {"revision": "1fefb9d16b35f58cb885c2d9c854b1dea672d349", "delta": {"src-tauri/gen/schemas/capabilities.json": "src-tauri/gen/schemas/capabilities.json", ".ai/workflow/ENGINEERING_REPORT.md": "docs/validation/windows-canonical-cloud/formal/34/ENGINEERING_REPORT.md", ".ai/workflow/WORKFLOW_STATE.json": "docs/validation/windows-canonical-cloud/formal/34/WORKFLOW_STATE.json", ".ai/workflow/EVENTS.jsonl": "docs/validation/windows-canonical-cloud/formal/34/EVENTS.jsonl"}, "manifest": "1cc0fb318a46bb6ffdad13a615e77e32a6aa5fa16f97a74e35aaafb30757c7e5"}
+2026-12-19T13:54:21.4665254Z 0ae68406b42d7725661da979b1403ec9926da205c6770827f33aac9d8f26e821  node-v24.18.0-win-x64.zip
+2026-12-19T13:54:25.4730729Z {"head":"0e8e464c2a6057ec557f315571f3e9e0c80f550f","branch":"codex/r3-gov-01-governance-candidate","working_tree_digest":"a0d535f01c3cd201e604ad86c420ff29237cb0c49ae1201b89a8c1d9a0d27679","sequence":34,"commits":157,"history":"a87ec256d8350ad5a1070ddba7a04c83cde5350fff3cd4047dae5a12f64ed066","objects":2871,"files":1246,"identities":1246,"manifest":"1cc0fb318a46bb6ffdad13a615e77e32a6aa5fa16f97a74e35aaafb30757c7e5","raw":"aa20542501c59be42300f6257e55bb1593ecde4bbf25af8bab4a301d67b359d8","nativeGzipOS":10,"linuxGzip":"041a5ff675cdb8f4dea9532e77fb8a6c8cb431b5b39df8bea65e6aadf9981fb3"}
+2026-12-19T13:54:27.0679844Z 
+2026-12-19T13:54:27.0680405Z added 1 package in 1s
+2026-12-19T13:54:28.1478985Z info: syncing channel updates for 1.96.1-x86_64-pc-windows-msvc
+2026-12-19T13:54:28.5581525Z info: latest update on 2026-06-30 for version 1.96.1 (31fca3adb 2026-06-26)
+2026-12-19T13:54:28.5584453Z info: downloading 3 components
+2026-12-19T13:54:35.6931925Z 
+2026-12-19T13:54:35.8815476Z   1.96.1-x86_64-pc-windows-msvc installed - rustc 1.96.1 (31fca3adb 2026-06-26)
+2026-12-19T13:54:35.8816067Z 
+2026-12-19T13:54:35.8823498Z info: default toolchain set to 1.96.1-x86_64-pc-windows-msvc
+2026-12-19T13:54:37.9649872Z Life OS local dev environment loaded.
+2026-12-19T13:54:37.9659068Z Repo: D:\lifeos-50495564430-1\src
+2026-12-19T13:54:37.9844885Z Node: v24.18.0
+2026-12-19T13:54:38.6728613Z pnpm: 11.10.0
+2026-12-19T13:54:38.7092275Z Rust: rustc 1.96.1 (31fca3adb 2026-06-26)
+2026-12-19T13:54:38.7592813Z Cargo: cargo 1.96.1 (356927216 2026-06-26)
+2026-12-19T13:54:39.3261808Z rustc 1.96.1 (31fca3adb 2026-06-26)
+2026-12-19T13:54:39.3262386Z binary: rustc
+2026-12-19T13:54:39.3262792Z commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+2026-12-19T13:54:39.3263309Z commit-date: 2026-06-26
+2026-12-19T13:54:39.3263622Z host: x86_64-pc-windows-msvc
+2026-12-19T13:54:39.3263948Z release: 1.96.1
+2026-12-19T13:54:39.3265522Z LLVM version: 22.1.2
+2026-12-19T13:54:39.8553862Z ? Verifying lockfile against supply-chain policies (167 entries)...
+2026-12-19T13:54:39.8656627Z Lockfile is up to date, resolution step is skipped
+2026-12-19T13:54:39.9583355Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-19T13:54:39.9829676Z Packages: +111
+2026-12-19T13:54:39.9868183Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-19T13:54:40.9613657Z Progress: resolved 111, reused 0, downloaded 55, added 4
+2026-12-19T13:54:41.9258226Z ✓ Lockfile passes supply-chain policies (167 entries in 2s)
+2026-12-19T13:54:41.9354084Z Progress: resolved 111, reused 0, downloaded 111, added 111, done
+2026-12-19T13:54:42.0378336Z .../esbuild@0.21.5/node_modules/esbuild postinstall$ node install.js
+2026-12-19T13:54:42.1726216Z .../esbuild@0.21.5/node_modules/esbuild postinstall: Done
+2026-12-19T13:54:42.2091359Z 
+2026-12-19T13:54:42.2092384Z dependencies:
+2026-12-19T13:54:42.2092832Z + @tauri-apps/api 2.11.1
+2026-12-19T13:54:42.2093255Z + @tauri-apps/plugin-dialog 2.7.1
+2026-12-19T13:54:42.2093690Z + @tauri-apps/plugin-fs 2.5.1
+2026-12-19T13:54:42.2094077Z + @tauri-apps/plugin-sql 2.4.0
+2026-12-19T13:54:42.2094525Z + react 18.3.1
+2026-12-19T13:54:42.2094989Z + react-dom 18.3.1
+2026-12-19T13:54:42.2095207Z 
+2026-12-19T13:54:42.2095332Z devDependencies:
+2026-12-19T13:54:42.2095638Z + @tauri-apps/cli 2.11.4
+2026-12-19T13:54:42.2095985Z + @types/react 18.3.31
+2026-12-19T13:54:42.2096316Z + @types/react-dom 18.3.7
+2026-12-19T13:54:42.2096750Z + @vitejs/plugin-react 4.7.0
+2026-12-19T13:54:42.2097117Z + typescript 5.9.3
+2026-12-19T13:54:42.2097419Z + vite 5.4.21
+2026-12-19T13:54:42.2097666Z + vitest 3.2.7
+2026-12-19T13:54:42.2097845Z 
+2026-12-19T13:54:42.2338427Z Done in 2.8s using pnpm v11.10.0
+2026-12-19T13:54:42.3236485Z     Updating crates.io index
+2026-12-19T13:54:43.7272775Z  Downloading crates ...
+2026-12-19T13:54:43.9869309Z   Downloaded windows-targets v0.52.6
+2026-12-19T13:54:43.9911939Z   Downloaded cfg-if v1.0.4
+2026-12-19T13:54:43.9959813Z   Downloaded winapi-util v0.1.11
+2026-12-19T13:54:44.0034342Z   Downloaded same-file v1.0.6
+2026-12-19T13:54:44.0095020Z   Downloaded tokio-macros v2.7.0
+2026-12-19T13:54:44.0139555Z   Downloaded schemars v0.9.0
+2026-12-19T13:54:44.0737630Z   Downloaded webview2-com-macros v0.8.1
+2026-12-19T13:54:44.0793455Z   Downloaded scopeguard v1.2.0
+2026-12-19T13:54:44.0885856Z   Downloaded windows-future v0.2.1
+2026-12-19T13:54:44.1009258Z   Downloaded dpi v0.1.2
+2026-12-19T13:54:44.1089236Z   Downloaded cookie v0.18.1
+2026-12-19T13:54:44.1267885Z   Downloaded tauri-runtime-wry v2.11.4
+2026-12-19T13:54:44.1426325Z   Downloaded serde_repr v0.1.20
+2026-12-19T13:54:44.1545133Z   Downloaded rand_core v0.6.4
+2026-12-19T13:54:44.1632527Z   Downloaded borsh-derive v1.7.0
+2026-12-19T13:54:44.1754773Z   Downloaded allocator-api2 v0.2.21
+2026-12-19T13:54:44.1892848Z   Downloaded futures-util v0.3.32
+2026-12-19T13:54:44.2375171Z   Downloaded crc-catalog v2.5.0
+2026-12-19T13:54:44.2441176Z   Downloaded atoi v2.0.0
+2026-12-19T13:54:44.2510160Z   Downloaded sqlx-macros v0.8.6
+2026-12-19T13:54:44.2546445Z   Downloaded pkcs1 v0.7.5
+2026-12-19T13:54:44.2629412Z   Downloaded rfd v0.16.0
+2026-12-19T13:54:44.2785223Z   Downloaded rsa v0.9.10
+2026-12-19T13:54:44.2958652Z   Downloaded der v0.7.10
+2026-12-19T13:54:44.3178120Z   Downloaded tauri-plugin-dialog v2.7.1
+2026-12-19T13:54:44.3374649Z   Downloaded sync_wrapper v1.0.2
+2026-12-19T13:54:44.3410016Z   Downloaded tokio-rustls v0.26.4
+2026-12-19T13:54:44.3478730Z   Downloaded http-body v1.0.1
+2026-12-19T13:54:44.3515422Z   Downloaded tower v0.5.3
+2026-12-19T13:54:44.3904330Z   Downloaded webpki-roots v1.0.8
+2026-12-19T13:54:44.3972448Z   Downloaded rustls v0.23.41
+2026-12-19T13:54:44.4368181Z   Downloaded tower-http v0.6.11
+2026-12-19T13:54:44.4677501Z   Downloaded reqwest v0.12.28
+2026-12-19T13:54:44.4829895Z   Downloaded windows_x86_64_msvc v0.53.1
+2026-12-19T13:54:44.4978789Z   Downloaded lru-slab v0.1.2
+2026-12-19T13:54:44.5012439Z   Downloaded tower-layer v0.3.3
+2026-12-19T13:54:44.5046797Z   Downloaded rand v0.10.2
+2026-12-19T13:54:44.5163489Z   Downloaded tower-service v0.3.3
+2026-12-19T13:54:44.5191726Z   Downloaded cpufeatures v0.3.0
+2026-12-19T13:54:44.5238351Z   Downloaded hyper-rustls v0.27.9
+2026-12-19T13:54:44.5280701Z   Downloaded atomic-waker v1.1.2
+2026-12-19T13:54:44.5319892Z   Downloaded http-body-util v0.1.3
+2026-12-19T13:54:44.5380686Z   Downloaded try-lock v0.2.5
+2026-12-19T13:54:44.5407843Z   Downloaded want v0.3.1
+2026-12-19T13:54:44.5435567Z   Downloaded hyper v1.10.1
+2026-12-19T13:54:44.5633814Z   Downloaded untrusted v0.9.0
+2026-12-19T13:54:44.5687118Z   Downloaded hyper-util v0.1.20
+2026-12-19T13:54:44.5864045Z   Downloaded chacha20 v0.10.1
+2026-12-19T13:54:44.5939347Z   Downloaded rustls-webpki v0.103.13
+2026-12-19T13:54:44.6025945Z   Downloaded windows-sys v0.48.0
+2026-12-19T13:54:44.7842249Z   Downloaded httparse v1.10.1
+2026-12-19T13:54:44.7915517Z   Downloaded ipnet v2.12.0
+2026-12-19T13:54:44.7978183Z   Downloaded quinn v0.11.11
+2026-12-19T13:54:44.8069363Z   Downloaded rand_pcg v0.10.2
+2026-12-19T13:54:44.8115212Z   Downloaded quinn-proto v0.11.16
+2026-12-19T13:54:44.8289352Z   Downloaded quinn-udp v0.5.15
+2026-12-19T13:54:44.8339811Z   Downloaded rustls-pki-types v1.15.0
+2026-12-19T13:54:44.8425707Z   Downloaded windows-targets v0.53.5
+2026-12-19T13:54:44.8453967Z   Downloaded tauri-plugin-fs v2.5.1
+2026-12-19T13:54:44.8703078Z   Downloaded vcpkg v0.2.15
+2026-12-19T13:54:45.0291625Z   Downloaded windows-sys v0.61.2
+2026-12-19T13:54:45.1572291Z   Downloaded windows-sys v0.59.0
+2026-12-19T13:54:45.2834799Z   Downloaded num-bigint-dig v0.8.6
+2026-12-19T13:54:45.2969385Z   Downloaded windows_x86_64_msvc v0.48.5
+2026-12-19T13:54:45.3102832Z   Downloaded sqlx-postgres v0.8.6
+2026-12-19T13:54:45.3386209Z   Downloaded sqlx-mysql v0.8.6
+2026-12-19T13:54:45.3574474Z   Downloaded unicode-normalization v0.1.25
+2026-12-19T13:54:45.3658266Z   Downloaded sqlx-macros-core v0.8.6
+2026-12-19T13:54:45.3731002Z   Downloaded zeroize v1.9.0
+2026-12-19T13:54:45.3779252Z   Downloaded hkdf v0.12.4
+2026-12-19T13:54:45.3838581Z   Downloaded unicode-bidi v0.3.18
+2026-12-19T13:54:45.3909138Z   Downloaded pkcs8 v0.10.2
+2026-12-19T13:54:45.3999310Z   Downloaded base64ct v1.8.3
+2026-12-19T13:54:45.4082834Z   Downloaded pem-rfc7468 v0.7.0
+2026-12-19T13:54:45.4149135Z   Downloaded spki v0.7.3
+2026-12-19T13:54:45.4203886Z   Downloaded dotenvy v0.15.7
+2026-12-19T13:54:45.4306457Z   Downloaded windows-targets v0.48.5
+2026-12-19T13:54:45.4333043Z   Downloaded etcetera v0.8.0
+2026-12-19T13:54:45.4384926Z   Downloaded hmac v0.12.1
+2026-12-19T13:54:45.4448857Z   Downloaded home v0.5.12
+2026-12-19T13:54:45.4478875Z   Downloaded md-5 v0.10.6
+2026-12-19T13:54:45.4525892Z   Downloaded flume v0.11.1
+2026-12-19T13:54:45.4633327Z   Downloaded ryu v1.0.23
+2026-12-19T13:54:45.4740223Z   Downloaded lazy_static v1.5.0
+2026-12-19T13:54:45.4798409Z   Downloaded num-iter v0.1.45
+2026-12-19T13:54:45.4834471Z   Downloaded num-integer v0.1.46
+2026-12-19T13:54:45.4883331Z   Downloaded signature v2.2.0
+2026-12-19T13:54:45.4931133Z   Downloaded sha1 v0.10.6
+2026-12-19T13:54:45.4979257Z   Downloaded unicode-properties v0.1.4
+2026-12-19T13:54:45.5029955Z   Downloaded stringprep v0.1.5
+2026-12-19T13:54:45.5075146Z   Downloaded whoami v1.6.1
+2026-12-19T13:54:45.5142955Z   Downloaded spin v0.9.8
+2026-12-19T13:54:45.5217878Z   Downloaded futures-channel v0.3.32
+2026-12-19T13:54:45.5275534Z   Downloaded futures-executor v0.3.32
+2026-12-19T13:54:45.5319142Z   Downloaded pkg-config v0.3.33
+2026-12-19T13:54:45.5368928Z   Downloaded serde_urlencoded v0.7.1
+2026-12-19T13:54:45.5426657Z   Downloaded libc v0.2.186
+2026-12-19T13:54:45.6510646Z   Downloaded crossbeam-queue v0.3.13
+2026-12-19T13:54:45.6554517Z   Downloaded event-listener v5.4.1
+2026-12-19T13:54:45.6611634Z   Downloaded futures-intrusive v0.5.0
+2026-12-19T13:54:45.6753348Z   Downloaded tokio v1.52.3
+2026-12-19T13:54:45.8294908Z   Downloaded windows_x86_64_msvc v0.52.6
+2026-12-19T13:54:45.8430233Z   Downloaded crc v3.4.0
+2026-12-19T13:54:45.8488224Z   Downloaded either v1.16.0
+2026-12-19T13:54:45.8535564Z   Downloaded concurrent-queue v2.5.0
+2026-12-19T13:54:45.8586847Z   Downloaded parking v2.2.1
+2026-12-19T13:54:45.8621995Z   Downloaded futures-io v0.3.32
+2026-12-19T13:54:45.8650861Z   Downloaded futures-macro v0.3.32
+2026-12-19T13:54:45.8688340Z   Downloaded futures-sink v0.3.32
+2026-12-19T13:54:45.8718154Z   Downloaded futures-task v0.3.32
+2026-12-19T13:54:45.8758549Z   Downloaded slab v0.4.12
+2026-12-19T13:54:45.8798416Z   Downloaded zerocopy v0.8.53
+2026-12-19T13:54:45.9482759Z   Downloaded tracing v0.1.44
+2026-12-19T13:54:45.9818011Z   Downloaded tao v0.35.3
+2026-12-19T13:54:46.0138821Z   Downloaded window-vibrancy v0.6.0
+2026-12-19T13:54:46.0295076Z   Downloaded foldhash v0.1.5
+2026-12-19T13:54:46.0334229Z   Downloaded hashbrown v0.15.5
+2026-12-19T13:54:46.0468633Z   Downloaded bitvec v1.1.1
+2026-12-19T13:54:46.1019723Z   Downloaded syn v1.0.109
+2026-12-19T13:54:46.1295566Z   Downloaded rkyv v0.7.46
+2026-12-19T13:54:46.1567577Z   Downloaded rust_decimal v1.42.1
+2026-12-19T13:54:46.1756934Z   Downloaded sqlx v0.8.6
+2026-12-19T13:54:46.2186705Z   Downloaded regex-automata v0.4.14
+2026-12-19T13:54:46.2534138Z   Downloaded hashlink v0.10.0
+2026-12-19T13:54:46.2588920Z   Downloaded arrayvec v0.7.8
+2026-12-19T13:54:46.2660793Z   Downloaded toml_edit v0.25.12+spec-1.1.0
+2026-12-19T13:54:46.2796411Z   Downloaded proc-macro-crate v3.5.0
+2026-12-19T13:54:46.2839328Z   Downloaded borsh v1.7.0
+2026-12-19T13:54:46.3079988Z   Downloaded sqlx-core v0.8.6
+2026-12-19T13:54:46.3331153Z   Downloaded sqlx-sqlite v0.8.6
+2026-12-19T13:54:46.3481190Z   Downloaded png v0.17.16
+2026-12-19T13:54:46.3591432Z   Downloaded cfg_aliases v0.2.1
+2026-12-19T13:54:46.3625642Z   Downloaded ppv-lite86 v0.2.21
+2026-12-19T13:54:46.3665442Z   Downloaded rand_chacha v0.3.1
+2026-12-19T13:54:46.3702211Z   Downloaded ptr_meta v0.1.4
+2026-12-19T13:54:46.3729397Z   Downloaded rkyv_derive v0.7.46
+2026-12-19T13:54:46.3781358Z   Downloaded seahash v4.1.0
+2026-12-19T13:54:46.3830062Z   Downloaded futures-core v0.3.32
+2026-12-19T13:54:46.3876405Z   Downloaded tokio-stream v0.1.18
+2026-12-19T13:54:46.4044057Z   Downloaded getrandom v0.3.4
+2026-12-19T13:54:46.4157680Z   Downloaded mime v0.3.17
+2026-12-19T13:54:46.4201589Z   Downloaded ring v0.17.14
+2026-12-19T13:54:46.5751784Z   Downloaded windows-sys v0.60.2
+2026-12-19T13:54:46.7112399Z   Downloaded winnow v0.7.15
+2026-12-19T13:54:46.7410403Z   Downloaded flate2 v1.1.9
+2026-12-19T13:54:46.7568244Z   Downloaded miniz_oxide v0.8.9
+2026-12-19T13:54:46.7639988Z   Downloaded typenum v1.20.1
+2026-12-19T13:54:46.7726431Z   Downloaded brotli v8.0.4
+2026-12-19T13:54:46.8030627Z   Downloaded rand v0.8.6
+2026-12-19T13:54:46.8134270Z   Downloaded funty v2.0.0
+2026-12-19T13:54:46.8154092Z   Downloaded radium v0.7.0
+2026-12-19T13:54:46.8187685Z   Downloaded tap v1.0.1
+2026-12-19T13:54:46.8218338Z   Downloaded wyz v0.5.1
+2026-12-19T13:54:46.8254477Z   Downloaded bytecheck_derive v0.6.12
+2026-12-19T13:54:46.8274788Z   Downloaded ptr_meta_derive v0.1.4
+2026-12-19T13:54:46.8294508Z   Downloaded simdutf8 v0.1.5
+2026-12-19T13:54:46.8369533Z   Downloaded bytecheck v0.6.12
+2026-12-19T13:54:46.8400318Z   Downloaded rend v0.4.2
+2026-12-19T13:54:46.8441650Z   Downloaded toml_datetime v0.7.5+spec-1.1.0
+2026-12-19T13:54:46.8478419Z   Downloaded toml v0.9.12+spec-1.1.0
+2026-12-19T13:54:46.8608860Z   Downloaded cargo_toml v0.22.3
+2026-12-19T13:54:46.8648318Z   Downloaded option-ext v0.2.0
+2026-12-19T13:54:46.8676956Z   Downloaded dirs v6.0.0
+2026-12-19T13:54:46.8718109Z   Downloaded find-msvc-tools v0.1.9
+2026-12-19T13:54:46.8769248Z   Downloaded shlex v2.0.1
+2026-12-19T13:54:46.8809492Z   Downloaded cc v1.2.66
+2026-12-19T13:54:46.8891316Z   Downloaded vswhom v0.1.0
+2026-12-19T13:54:46.8927365Z   Downloaded winreg v0.55.0
+2026-12-19T13:54:46.9026605Z   Downloaded embed-resource v3.0.11
+2026-12-19T13:54:46.9079461Z   Downloaded tauri-winres v0.3.6
+2026-12-19T13:54:46.9133441Z   Downloaded tauri-build v2.6.3
+2026-12-19T13:54:46.9183637Z   Downloaded heck v0.5.0
+2026-12-19T13:54:46.9238457Z   Downloaded ico v0.5.0
+2026-12-19T13:54:46.9331239Z   Downloaded bitflags v1.3.2
+2026-12-19T13:54:46.9442788Z   Downloaded fdeflate v0.3.7
+2026-12-19T13:54:46.9494336Z   Downloaded crc32fast v1.5.0
+2026-12-19T13:54:46.9547302Z   Downloaded adler2 v2.0.1
+2026-12-19T13:54:46.9584265Z   Downloaded simd-adler32 v0.3.9
+2026-12-19T13:54:46.9647216Z   Downloaded cpufeatures v0.2.17
+2026-12-19T13:54:46.9691591Z   Downloaded block-buffer v0.10.4
+2026-12-19T13:54:46.9722992Z   Downloaded const-oid v0.9.6
+2026-12-19T13:54:46.9774875Z   Downloaded generic-array v0.14.7
+2026-12-19T13:54:46.9820814Z   Downloaded crypto-common v0.1.7
+2026-12-19T13:54:46.9853151Z   Downloaded subtle v2.6.1
+2026-12-19T13:54:46.9887395Z   Downloaded digest v0.10.7
+2026-12-19T13:54:46.9943636Z   Downloaded sha2 v0.10.9
+2026-12-19T13:54:47.0024615Z   Downloaded tauri-codegen v2.6.3
+2026-12-19T13:54:47.0068491Z   Downloaded tauri-macros v2.6.3
+2026-12-19T13:54:47.0114417Z   Downloaded tracing-attributes v0.1.31
+2026-12-19T13:54:47.0197675Z   Downloaded tracing-core v0.1.36
+2026-12-19T13:54:47.0283807Z   Downloaded softbuffer v0.4.8
+2026-12-19T13:54:47.0377793Z   Downloaded tauri-runtime v2.11.3
+2026-12-19T13:54:47.0423194Z   Downloaded regex-syntax v0.8.11
+2026-12-19T13:54:47.0583357Z   Downloaded time v0.3.53
+2026-12-19T13:54:47.1355032Z   Downloaded serialize-to-javascript-impl v0.1.2
+2026-12-19T13:54:47.1378066Z   Downloaded serialize-to-javascript v0.1.2
+2026-12-19T13:54:47.1410605Z   Downloaded dirs-sys v0.5.0
+2026-12-19T13:54:47.1444556Z   Downloaded vswhom-sys v0.1.3
+2026-12-19T13:54:47.1486881Z   Downloaded wry v0.55.1
+2026-12-19T13:54:47.1714799Z   Downloaded crossbeam-channel v0.5.16
+2026-12-19T13:54:47.1846159Z   Downloaded unicode-segmentation v1.13.3
+2026-12-19T13:54:47.1915703Z   Downloaded muda v0.19.3
+2026-12-19T13:54:47.2030638Z   Downloaded tauri v2.11.5
+2026-12-19T13:54:47.2467267Z   Downloaded brotli-decompressor v5.0.3
+2026-12-19T13:54:47.2600985Z   Downloaded http v1.4.2
+2026-12-19T13:54:47.2709569Z   Downloaded quick-xml v0.41.0
+2026-12-19T13:54:47.2860164Z   Downloaded libm v0.2.16
+2026-12-19T13:54:47.3218199Z   Downloaded chrono v0.4.45
+2026-12-19T13:54:47.3397789Z   Downloaded webview2-com-sys v0.38.2
+2026-12-19T13:54:47.4132225Z   Downloaded hashbrown v0.12.3
+2026-12-19T13:54:47.4238470Z   Downloaded serde_json v1.0.150
+2026-12-19T13:54:47.4469861Z   Downloaded serde_with v3.21.0
+2026-12-19T13:54:47.4874926Z   Downloaded hashbrown v0.17.1
+2026-12-19T13:54:47.5013260Z   Downloaded indexmap v2.14.0
+2026-12-19T13:54:47.5135278Z   Downloaded winnow v1.0.3
+2026-12-19T13:54:47.5430676Z   Downloaded aho-corasick v1.1.4
+2026-12-19T13:54:47.5572264Z   Downloaded memchr v2.8.2
+2026-12-19T13:54:47.5734468Z   Downloaded regex v1.12.4
+2026-12-19T13:54:47.5889376Z   Downloaded icu_normalizer v2.2.0
+2026-12-19T13:54:47.5997253Z   Downloaded icu_properties_data v2.2.0
+2026-12-19T13:54:47.6474855Z   Downloaded zerovec v0.11.6
+2026-12-19T13:54:47.6667475Z   Downloaded idna v1.1.0
+2026-12-19T13:54:47.6755916Z   Downloaded tauri-utils v2.9.3
+2026-12-19T13:54:47.6874856Z   Downloaded tauri-plugin-sql v2.4.0
+2026-12-19T13:54:47.6963257Z   Downloaded mio v1.2.1
+2026-12-19T13:54:47.7148459Z   Downloaded syn v2.0.118
+2026-12-19T13:54:47.7444367Z   Downloaded html5ever v0.38.0
+2026-12-19T13:54:47.7550105Z   Downloaded derive_more-impl v2.1.1
+2026-12-19T13:54:47.7715091Z   Downloaded derive_more v2.1.1
+2026-12-19T13:54:47.8144523Z   Downloaded dom_query v0.27.0
+2026-12-19T13:54:47.8304299Z   Downloaded schemars v1.2.1
+2026-12-19T13:54:47.8866439Z   Downloaded darling_core v0.23.0
+2026-12-19T13:54:47.9053254Z   Downloaded icu_normalizer_data v2.2.0
+2026-12-19T13:54:47.9107484Z   Downloaded icu_collections v2.2.0
+2026-12-19T13:54:47.9302137Z   Downloaded icu_locale_core v2.2.0
+2026-12-19T13:54:47.9525981Z   Downloaded zerotrie v0.2.4
+2026-12-19T13:54:47.9645301Z   Downloaded icu_properties v2.2.0
+2026-12-19T13:54:47.9710250Z   Downloaded url v2.5.8
+2026-12-19T13:54:47.9780440Z   Downloaded serde v1.0.228
+2026-12-19T13:54:47.9877500Z   Downloaded bytes v1.12.0
+2026-12-19T13:54:47.9985722Z   Downloaded socket2 v0.6.4
+2026-12-19T13:54:48.0032040Z   Downloaded unicode-ident v1.0.24
+2026-12-19T13:54:48.0111891Z   Downloaded crossbeam-utils v0.8.22
+2026-12-19T13:54:48.0199320Z   Downloaded tray-icon v0.24.1
+2026-12-19T13:54:48.0264614Z   Downloaded anyhow v1.0.103
+2026-12-19T13:54:48.0394687Z   Downloaded camino v1.2.4
+2026-12-19T13:54:48.0455421Z   Downloaded parking_lot_core v0.9.12
+2026-12-19T13:54:48.0520353Z   Downloaded parking_lot v0.12.5
+2026-12-19T13:54:48.0599326Z   Downloaded web_atoms v0.2.5
+2026-12-19T13:54:48.0632740Z   Downloaded bitflags v2.13.0
+2026-12-19T13:54:48.0784356Z   Downloaded cssparser v0.36.0
+2026-12-19T13:54:48.0852313Z   Downloaded selectors v0.36.1
+2026-12-19T13:54:48.0918432Z   Downloaded cfb v0.7.3
+2026-12-19T13:54:48.1050040Z   Downloaded jsonptr v0.6.3
+2026-12-19T13:54:48.1135316Z   Downloaded log v0.4.33
+2026-12-19T13:54:48.1205418Z   Downloaded plist v1.10.0
+2026-12-19T13:54:48.1361413Z   Downloaded schemars v0.8.22
+2026-12-19T13:54:48.1803452Z   Downloaded semver v1.0.28
+2026-12-19T13:54:48.1878931Z   Downloaded erased-serde v0.4.10
+2026-12-19T13:54:48.1953912Z   Downloaded base64 v0.22.1
+2026-12-19T13:54:48.2064887Z   Downloaded tinyvec v1.11.0
+2026-12-19T13:54:48.2142672Z   Downloaded num-traits v0.2.19
+2026-12-19T13:54:48.2224864Z   Downloaded getrandom v0.2.17
+2026-12-19T13:54:48.2322114Z   Downloaded ahash v0.7.8
+2026-12-19T13:54:48.2399184Z   Downloaded indexmap v1.9.3
+2026-12-19T13:54:48.2495048Z   Downloaded toml v1.1.2+spec-1.1.0
+2026-12-19T13:54:48.2618773Z   Downloaded icu_provider v2.2.0
+2026-12-19T13:54:48.2696318Z   Downloaded uuid v1.23.4
+2026-12-19T13:54:48.2781483Z   Downloaded getrandom v0.4.3
+2026-12-19T13:54:48.2897877Z   Downloaded serde_core v1.0.228
+2026-12-19T13:54:48.2984232Z   Downloaded serde_derive v1.0.228
+2026-12-19T13:54:48.3086006Z   Downloaded proc-macro2 v1.0.106
+2026-12-19T13:54:48.3175413Z   Downloaded keyboard-types v0.7.0
+2026-12-19T13:54:48.3228529Z   Downloaded webview2-com v0.38.2
+2026-12-19T13:54:48.3264528Z   Downloaded libsqlite3-sys v0.30.1
+2026-12-19T13:54:48.3989193Z   Downloaded raw-window-handle v0.6.2
+2026-12-19T13:54:48.4049810Z   Downloaded windows-core v0.61.2
+2026-12-19T13:54:48.4146904Z   Downloaded cargo_metadata v0.19.2
+2026-12-19T13:54:48.4207966Z   Downloaded bit-vec v0.8.0
+2026-12-19T13:54:48.4252809Z   Downloaded foldhash v0.2.0
+2026-12-19T13:54:48.4290525Z   Downloaded lock_api v0.4.14
+2026-12-19T13:54:48.4326432Z   Downloaded cssparser-macros v0.6.1
+2026-12-19T13:54:48.4343755Z   Downloaded dtoa v1.0.11
+2026-12-19T13:54:48.4392833Z   Downloaded tendril v0.5.1
+2026-12-19T13:54:48.4452552Z   Downloaded byteorder v1.5.0
+2026-12-19T13:54:48.4498402Z   Downloaded thiserror v1.0.69
+2026-12-19T13:54:48.4687562Z   Downloaded json-patch v3.0.1
+2026-12-19T13:54:48.4761121Z   Downloaded serde_derive_internals v0.29.1
+2026-12-19T13:54:48.4962645Z   Downloaded bs58 v0.5.1
+2026-12-19T13:54:48.5051258Z   Downloaded darling v0.23.0
+2026-12-19T13:54:48.5239256Z   Downloaded serde_with_macros v3.21.0
+2026-12-19T13:54:48.5296996Z   Downloaded toml_parser v1.1.2+spec-1.1.0
+2026-12-19T13:54:48.5364410Z   Downloaded toml_writer v1.1.1+spec-1.1.0
+2026-12-19T13:54:48.5403340Z   Downloaded litemap v0.8.2
+2026-12-19T13:54:48.5478061Z   Downloaded writeable v0.6.3
+2026-12-19T13:54:48.5539284Z   Downloaded yoke v0.8.3
+2026-12-19T13:54:48.5593189Z   Downloaded smallvec v1.15.2
+2026-12-19T13:54:48.5633592Z   Downloaded tauri-plugin v2.6.3
+2026-12-19T13:54:48.5665409Z   Downloaded once_cell v1.21.4
+2026-12-19T13:54:48.5746903Z   Downloaded time-macros v0.2.31
+2026-12-19T13:54:48.5822564Z   Downloaded string_cache v0.9.0
+2026-12-19T13:54:48.5869636Z   Downloaded glob v0.3.3
+2026-12-19T13:54:48.5914882Z   Downloaded infer v0.19.0
+2026-12-19T13:54:48.5982472Z   Downloaded phf_macros v0.13.1
+2026-12-19T13:54:48.6015364Z   Downloaded phf v0.13.1
+2026-12-19T13:54:48.6052720Z   Downloaded serde-untagged v0.1.9
+2026-12-19T13:54:48.6102914Z   Downloaded autocfg v1.5.1
+2026-12-19T13:54:48.6160169Z   Downloaded zmij v1.0.21
+2026-12-19T13:54:48.6213585Z   Downloaded urlpattern v0.3.0
+2026-12-19T13:54:48.6273969Z   Downloaded fastrand v2.4.1
+2026-12-19T13:54:48.6314668Z   Downloaded tempfile v3.27.0
+2026-12-19T13:54:48.6392285Z   Downloaded phf_codegen v0.13.1
+2026-12-19T13:54:48.6419455Z   Downloaded precomputed-hash v0.1.1
+2026-12-19T13:54:48.6437265Z   Downloaded rustc-hash v2.1.3
+2026-12-19T13:54:48.6477772Z   Downloaded servo_arc v0.4.3
+2026-12-19T13:54:48.6502787Z   Downloaded dunce v1.0.5
+2026-12-19T13:54:48.6531090Z   Downloaded fnv v1.0.7
+2026-12-19T13:54:48.6562886Z   Downloaded thiserror-impl v1.0.69
+2026-12-19T13:54:48.6608325Z   Downloaded phf_generator v0.13.1
+2026-12-19T13:54:48.6641192Z   Downloaded siphasher v1.0.3
+2026-12-19T13:54:48.6685851Z   Downloaded phf_shared v0.13.1
+2026-12-19T13:54:48.6714718Z   Downloaded schemars_derive v0.8.22
+2026-12-19T13:54:48.6762818Z   Downloaded typeid v1.0.3
+2026-12-19T13:54:48.6801373Z   Downloaded hex v0.4.3
+2026-12-19T13:54:48.6850191Z   Downloaded version_check v0.9.5
+2026-12-19T13:54:48.6889094Z   Downloaded toml_datetime v1.1.1+spec-1.1.0
+2026-12-19T13:54:48.6925257Z   Downloaded tinystr v0.8.3
+2026-12-19T13:54:48.6989775Z   Downloaded displaydoc v0.2.6
+2026-12-19T13:54:48.7053930Z   Downloaded synstructure v0.13.2
+2026-12-19T13:54:48.7082854Z   Downloaded zerovec-derive v0.11.3
+2026-12-19T13:54:48.7132230Z   Downloaded walkdir v2.5.0
+2026-12-19T13:54:48.7186618Z   Downloaded thiserror-impl v2.0.18
+2026-12-19T13:54:48.7234805Z   Downloaded thiserror v2.0.18
+2026-12-19T13:54:48.7451137Z   Downloaded rand_core v0.10.1
+2026-12-19T13:54:48.7501984Z   Downloaded deranged v0.5.8
+2026-12-19T13:54:48.7539421Z   Downloaded pin-project-lite v0.2.17
+2026-12-19T13:54:48.7731831Z   Downloaded quote v1.0.46
+2026-12-19T13:54:48.7820924Z   Downloaded windows-version v0.1.7
+2026-12-19T13:54:48.7849196Z   Downloaded windows-collections v0.2.0
+2026-12-19T13:54:48.7884313Z   Downloaded windows-threading v0.1.0
+2026-12-19T13:54:48.7914966Z   Downloaded windows-implement v0.60.2
+2026-12-19T13:54:48.7947940Z   Downloaded windows-interface v0.59.3
+2026-12-19T13:54:48.7974576Z   Downloaded windows-result v0.3.4
+2026-12-19T13:54:48.8018116Z   Downloaded windows-strings v0.4.2
+2026-12-19T13:54:48.8071648Z   Downloaded windows-link v0.1.3
+2026-12-19T13:54:48.8097896Z   Downloaded windows-numerics v0.2.0
+2026-12-19T13:54:48.8135377Z   Downloaded alloc-no-stdlib v2.0.4
+2026-12-19T13:54:48.8193433Z   Downloaded alloc-stdlib v0.2.4
+2026-12-19T13:54:48.8229203Z   Downloaded cargo-platform v0.1.9
+2026-12-19T13:54:48.8266614Z   Downloaded ctor-proc-macro v0.0.7
+2026-12-19T13:54:48.8292295Z   Downloaded dtor-proc-macro v0.0.6
+2026-12-19T13:54:48.8316795Z   Downloaded dtor v0.3.0
+2026-12-19T13:54:48.8349079Z   Downloaded ctor v0.8.0
+2026-12-19T13:54:48.8382208Z   Downloaded bit-set v0.8.0
+2026-12-19T13:54:48.8422701Z   Downloaded string_cache_codegen v0.6.1
+2026-12-19T13:54:48.8443930Z   Downloaded markup5ever v0.38.0
+2026-12-19T13:54:48.8478080Z   Downloaded dtoa-short v0.3.5
+2026-12-19T13:54:48.8512760Z   Downloaded rustc_version v0.4.1
+2026-12-19T13:54:48.8553123Z   Downloaded new_debug_unreachable v1.0.6
+2026-12-19T13:54:48.8585427Z   Downloaded tinyvec_macros v0.1.1
+2026-12-19T13:54:48.8611157Z   Downloaded ref-cast-impl v1.0.25
+2026-12-19T13:54:48.8635716Z   Downloaded ref-cast v1.0.25
+2026-12-19T13:54:48.9189261Z   Downloaded itoa v1.0.18
+2026-12-19T13:54:48.9234149Z   Downloaded ident_case v1.0.1
+2026-12-19T13:54:48.9260167Z   Downloaded strsim v0.11.1
+2026-12-19T13:54:48.9298303Z   Downloaded darling_macro v0.23.0
+2026-12-19T13:54:48.9319183Z   Downloaded equivalent v1.0.2
+2026-12-19T13:54:48.9351359Z   Downloaded serde_spanned v1.1.1
+2026-12-19T13:54:48.9385278Z   Downloaded unic-char-property v0.9.0
+2026-12-19T13:54:48.9421749Z   Downloaded unic-char-range v0.9.0
+2026-12-19T13:54:48.9467101Z   Downloaded unic-common v0.9.0
+2026-12-19T13:54:48.9488691Z   Downloaded unic-ucd-version v0.9.0
+2026-12-19T13:54:48.9516966Z   Downloaded unic-ucd-ident v0.9.0
+2026-12-19T13:54:48.9571877Z   Downloaded form_urlencoded v1.2.2
+2026-12-19T13:54:48.9596276Z   Downloaded potential_utf v0.1.5
+2026-12-19T13:54:48.9628517Z   Downloaded stable_deref_trait v1.2.1
+2026-12-19T13:54:48.9657027Z   Downloaded yoke-derive v0.8.2
+2026-12-19T13:54:48.9692511Z   Downloaded zerofrom-derive v0.1.7
+2026-12-19T13:54:48.9728318Z   Downloaded zerofrom v0.1.8
+2026-12-19T13:54:48.9758801Z   Downloaded idna_adapter v1.2.2
+2026-12-19T13:54:48.9788469Z   Downloaded utf8_iter v1.0.4
+2026-12-19T13:54:48.9821714Z   Downloaded percent-encoding v2.3.2
+2026-12-19T13:54:48.9855089Z   Downloaded time-core v0.1.9
+2026-12-19T13:54:48.9889260Z   Downloaded dyn-clone v1.0.20
+2026-12-19T13:54:48.9943933Z   Downloaded powerfmt v0.2.0
+2026-12-19T13:54:48.9978325Z   Downloaded num-conv v0.2.2
+2026-12-19T13:54:49.0004854Z   Downloaded windows-link v0.2.1
+2026-12-19T13:54:49.0036034Z   Downloaded windows v0.61.3
+2026-12-19T13:54:50.8293563Z {"head":"0e8e464c2a6057ec557f315571f3e9e0c80f550f","branch":"codex/r3-gov-01-governance-candidate","working_tree_digest":"a0d535f01c3cd201e604ad86c420ff29237cb0c49ae1201b89a8c1d9a0d27679","sequence":34,"commits":157,"history":"a87ec256d8350ad5a1070ddba7a04c83cde5350fff3cd4047dae5a12f64ed066","objects":2871,"files":1246,"identities":1246,"manifest":"1cc0fb318a46bb6ffdad13a615e77e32a6aa5fa16f97a74e35aaafb30757c7e5","raw":"aa20542501c59be42300f6257e55bb1593ecde4bbf25af8bab4a301d67b359d8","nativeGzipOS":10,"linuxGzip":"041a5ff675cdb8f4dea9532e77fb8a6c8cb431b5b39df8bea65e6aadf9981fb3"}
+2026-12-19T13:54:50.8403527Z LIFEOS_START {"GITHUB_RUN_ID": "50495564430", "GITHUB_RUN_ATTEMPT": "1", "GITHUB_SHA": "1483269f8408ff2ba89aa501c61e859443150b04", "ImageOS": "win22", "ImageVersion": "20261213.394.1", "command": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".\\scripts\\verify.ps1"]}
+2026-12-19T14:20:16.4877964Z LIFEOS_EXIT 0
+2026-12-19T14:20:17.6497247Z {"head":"0e8e464c2a6057ec557f315571f3e9e0c80f550f","branch":"codex/r3-gov-01-governance-candidate","working_tree_digest":"a0d535f01c3cd201e604ad86c420ff29237cb0c49ae1201b89a8c1d9a0d27679","sequence":34,"commits":157,"history":"a87ec256d8350ad5a1070ddba7a04c83cde5350fff3cd4047dae5a12f64ed066","objects":2871,"files":1246,"identities":1246,"manifest":"1cc0fb318a46bb6ffdad13a615e77e32a6aa5fa16f97a74e35aaafb30757c7e5","raw":"aa20542501c59be42300f6257e55bb1593ecde4bbf25af8bab4a301d67b359d8","nativeGzipOS":10,"linuxGzip":"041a5ff675cdb8f4dea9532e77fb8a6c8cb431b5b39df8bea65e6aadf9981fb3"}
+2026-12-19T14:20:17.6635103Z LIFEOS_POST 0
+2026-12-19T14:20:17.6758121Z LIFEOS_PART stdout 0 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
+2026-12-19T14:20:17.6810528Z LIFEOS_PART stdout 1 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
+2026-12-19T14:20:17.6866689Z LIFEOS_PART stdout 2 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
+2026-12-19T14:20:17.6898649Z LIFEOS_PART stdout 3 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
+2026-12-19T14:20:17.6926676Z LIFEOS_PART stdout 4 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
+2026-12-19T14:20:17.6955731Z LIFEOS_PART stdout 5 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
+2026-12-19T14:20:17.6987941Z LIFEOS_PART stdout 6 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
+2026-12-19T14:20:17.7034730Z LIFEOS_PART stdout 7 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
+2026-12-19T14:20:17.7088127Z LIFEOS_PART stdout 8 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
+2026-12-19T14:20:17.7114198Z LIFEOS_END stdout 218141 f3cb0f92efc2fd58bc6849666d026b4655cfc11345f70252f849178441111c71
+2026-12-19T14:20:17.7140005Z LIFEOS_PART stderr 0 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
+2026-12-19T14:20:17.7172159Z LIFEOS_PART stderr 1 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
+2026-12-19T14:20:17.7185672Z LIFEOS_END stderr 22048 3deca9acc32d908b563ab9c2db33bd6be4da065de0078abe0423b43a0446467c
+2026-12-19T14:20:17.7186080Z 
+2026-12-19T14:20:17.7400338Z Cleaning up orphan processes
+2026-12-19T14:20:17.7756851Z Terminate orphan process: pid (2684) (vctip)

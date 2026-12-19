@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "node",
+    "scripts/ai-workflow.mjs",
+    "transition",
+    "--to",
+    "revision_required",
+    "--reason",
+    "Windows canonical run 50491489088 attempt 1 exit 1: 52/99 workflow tests reject Windows self-termination reporting. Senior engineer must prove forced termination at the exact synthetic checkpoint and retain every recovery assertion.",
+    "--expected-sequence",
+    "26"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T13:22:30.803005+00:00",
+  "exit": 0,
+  "start": "2026-12-19T13:22:30.698004+00:00"
+}

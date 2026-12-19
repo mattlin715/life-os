@@ -1,0 +1,72 @@
+{
+  "added_entry": {
+    "description": "Only the fixed A application handler; no generic core path, filesystem, SQL, provider or external navigation grants.",
+    "identifier": "v15-understanding-a",
+    "local": true,
+    "permissions": [],
+    "platforms": [
+      "android"
+    ],
+    "windows": [
+      "main"
+    ]
+  },
+  "after": "faf258845aaa525fbb9cda4657bac7ba54ae4064f53ff8b166c35ce28add77f5",
+  "before": "6702c2458e670b69fe24c62ba46dc04db5c15472e6af36f51aaa5ff9ad765b25",
+  "captures": [
+    {
+      "branch": "codex/r3-gov-01-governance-candidate",
+      "commits": 157,
+      "files": 1246,
+      "head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+      "history": "a87ec256d8350ad5a1070ddba7a04c83cde5350fff3cd4047dae5a12f64ed066",
+      "identities": 1246,
+      "linuxGzip": "54efc6b5902750ed3feae65a8575579f813f432cb3b410dfe48f1f33184f9685",
+      "manifest": "812af33010bbd7f9f5bd9ecf6c781ab2fc807bfecaef74c7aa9836d27dba0e58",
+      "nativeGzipOS": 10,
+      "objects": 2871,
+      "raw": "4787c9f5abe5411d6687eacf4e7dfe1227d5b9fe92e7be8f2a683bab0e66920f",
+      "sequence": 30,
+      "working_tree_digest": "2be7278a2f4f91ddc4bd5d4d32ea592456664ee131fa2ba345f0dd2986fcc2e0"
+    },
+    {
+      "branch": "codex/r3-gov-01-governance-candidate",
+      "commits": 157,
+      "files": 1246,
+      "head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+      "history": "a87ec256d8350ad5a1070ddba7a04c83cde5350fff3cd4047dae5a12f64ed066",
+      "identities": 1246,
+      "linuxGzip": "54efc6b5902750ed3feae65a8575579f813f432cb3b410dfe48f1f33184f9685",
+      "manifest": "812af33010bbd7f9f5bd9ecf6c781ab2fc807bfecaef74c7aa9836d27dba0e58",
+      "nativeGzipOS": 10,
+      "objects": 2871,
+      "raw": "4787c9f5abe5411d6687eacf4e7dfe1227d5b9fe92e7be8f2a683bab0e66920f",
+      "sequence": 30,
+      "working_tree_digest": "2be7278a2f4f91ddc4bd5d4d32ea592456664ee131fa2ba345f0dd2986fcc2e0"
+    }
+  ],
+  "eligible_for_registration": false,
+  "job_log_sha256": "b14a7632d37d2b7e7d69b8986469c7b8a35c4e4df590ad623667fd745925a942",
+  "mismatch": "src-tauri/gen/schemas/capabilities.json",
+  "post_check": "failed at first mismatch, remaining paths not asserted",
+  "prior_entries_unchanged": true,
+  "verified_output": {
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "50492738759",
+    "GITHUB_SHA": "c52d4fd5ba1043aec9fe80e7963d8344e5d6a194",
+    "ImageOS": "win22",
+    "ImageVersion": "20261213.394.1",
+    "command": [
+      "powershell",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      ".\\scripts\\verify.ps1"
+    ],
+    "exit": 0,
+    "post": 1,
+    "stderr": "54ed4fdbd4d03346d82e8d75d643e8f2e3948e23f9e4a5338f522a3978c487ad",
+    "stdout": "77ad5f6bad835ee12553e7c8cf92478d58d77470109068912fd03512ad0a350a"
+  }
+}

@@ -1,0 +1,11 @@
+✔ ordinary schema-v5 review uses the real ordinary identity with a disposable-only title (8.536564ms)
+✔ ordinary desktop identity remains separate from the current disposable Android M2-C identity (2.017473ms)
+✔ the main desktop capability grants and records the explicit window close command (1.514517ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.848262

@@ -1,0 +1,21 @@
+{
+  "stdout_sha256": "9138ac0c1a7ce7dab9e7b0f52a018d718d210a9d0496e2a7997063a8dc029115",
+  "steps": [
+    "pnpm toolchain",
+    "AI workflow contract tests"
+  ],
+  "node": {
+    "AI workflow contract tests": {
+      "tests": 99,
+      "pass": 47,
+      "fail": 52,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "rust": {},
+  "vitest": {},
+  "termination_witnesses": 0,
+  "final_marker": false
+}

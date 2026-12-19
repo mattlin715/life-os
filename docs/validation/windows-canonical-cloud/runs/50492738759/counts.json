@@ -1,0 +1,278 @@
+{
+  "stdout_sha256": "77ad5f6bad835ee12553e7c8cf92478d58d77470109068912fd03512ad0a350a",
+  "steps": [
+    "pnpm toolchain",
+    "AI workflow contract tests",
+    "AI workflow state validation",
+    "Windows Founder dogfooding package contract tests",
+    "Founder schema-v5 candidate package contract tests",
+    "Ordinary schema-v5 review package contract tests",
+    "Android M1 disposable persistence contract tests",
+    "Android M2-A direct fresh-v5 contract tests",
+    "Android M2-B synthetic lifecycle contract tests",
+    "Android M2-C synthetic Reflection contract tests",
+    "Vitest",
+    "TypeScript typecheck",
+    "Frontend build",
+    "Rust tests",
+    "Rust check",
+    "Legacy schema-v4 binary compatibility check",
+    "Legacy schema-v4 refusal tests",
+    "Ordinary desktop schema-v5 activation tests",
+    "Founder schema-v5 feature check",
+    "Founder schema-v5 activation tests",
+    "Founder schema-v5 runtime tests",
+    "Unstaged whitespace errors",
+    "Staged whitespace errors",
+    "UTF-8 and replacement-character scan",
+    "Repository secret-file check",
+    "Local Markdown-link sanity",
+    "Constitution diff report"
+  ],
+  "node": {
+    "AI workflow contract tests": {
+      "tests": 100,
+      "pass": 100,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "Windows Founder dogfooding package contract tests": {
+      "tests": 31,
+      "pass": 31,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "Founder schema-v5 candidate package contract tests": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "Ordinary schema-v5 review package contract tests": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "Android M1 disposable persistence contract tests": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "Android M2-A direct fresh-v5 contract tests": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "Android M2-B synthetic lifecycle contract tests": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "Android M2-C synthetic Reflection contract tests": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "rust": {
+    "Rust tests": {
+      "pass": 294,
+      "targets": [
+        {
+          "pass": 274,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "pass": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "pass": 12,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "pass": 8,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "pass": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        }
+      ]
+    },
+    "Legacy schema-v4 refusal tests": {
+      "pass": 33,
+      "targets": [
+        {
+          "pass": 33,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 214
+        },
+        {
+          "pass": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "pass": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 12
+        },
+        {
+          "pass": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 8
+        }
+      ]
+    },
+    "Ordinary desktop schema-v5 activation tests": {
+      "pass": 10,
+      "targets": [
+        {
+          "pass": 10,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 264
+        },
+        {
+          "pass": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "pass": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 12
+        },
+        {
+          "pass": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 8
+        }
+      ]
+    },
+    "Founder schema-v5 activation tests": {
+      "pass": 10,
+      "targets": [
+        {
+          "pass": 10,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 265
+        },
+        {
+          "pass": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "pass": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 12
+        },
+        {
+          "pass": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 8
+        }
+      ]
+    },
+    "Founder schema-v5 runtime tests": {
+      "pass": 8,
+      "targets": [
+        {
+          "pass": 8,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 267
+        },
+        {
+          "pass": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "pass": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 12
+        },
+        {
+          "pass": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 8
+        }
+      ]
+    }
+  },
+  "vitest": {
+    "Test Files": 63,
+    "Tests": 613
+  },
+  "termination_witnesses": 64,
+  "final_marker": true
+}

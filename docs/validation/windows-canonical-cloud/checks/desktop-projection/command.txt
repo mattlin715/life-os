@@ -1,0 +1,1 @@
+node --test scripts/ordinary-schema-v5-review-package.node-test.mjs 

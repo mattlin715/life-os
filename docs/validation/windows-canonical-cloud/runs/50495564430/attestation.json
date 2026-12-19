@@ -1,0 +1,73 @@
+{
+  "attempt": 1,
+  "captures": [
+    {
+      "branch": "codex/r3-gov-01-governance-candidate",
+      "commits": 157,
+      "files": 1246,
+      "head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+      "history": "a87ec256d8350ad5a1070ddba7a04c83cde5350fff3cd4047dae5a12f64ed066",
+      "identities": 1246,
+      "linuxGzip": "041a5ff675cdb8f4dea9532e77fb8a6c8cb431b5b39df8bea65e6aadf9981fb3",
+      "manifest": "1cc0fb318a46bb6ffdad13a615e77e32a6aa5fa16f97a74e35aaafb30757c7e5",
+      "nativeGzipOS": 10,
+      "objects": 2871,
+      "raw": "aa20542501c59be42300f6257e55bb1593ecde4bbf25af8bab4a301d67b359d8",
+      "sequence": 34,
+      "working_tree_digest": "a0d535f01c3cd201e604ad86c420ff29237cb0c49ae1201b89a8c1d9a0d27679"
+    },
+    {
+      "branch": "codex/r3-gov-01-governance-candidate",
+      "commits": 157,
+      "files": 1246,
+      "head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+      "history": "a87ec256d8350ad5a1070ddba7a04c83cde5350fff3cd4047dae5a12f64ed066",
+      "identities": 1246,
+      "linuxGzip": "041a5ff675cdb8f4dea9532e77fb8a6c8cb431b5b39df8bea65e6aadf9981fb3",
+      "manifest": "1cc0fb318a46bb6ffdad13a615e77e32a6aa5fa16f97a74e35aaafb30757c7e5",
+      "nativeGzipOS": 10,
+      "objects": 2871,
+      "raw": "aa20542501c59be42300f6257e55bb1593ecde4bbf25af8bab4a301d67b359d8",
+      "sequence": 34,
+      "working_tree_digest": "a0d535f01c3cd201e604ad86c420ff29237cb0c49ae1201b89a8c1d9a0d27679"
+    },
+    {
+      "branch": "codex/r3-gov-01-governance-candidate",
+      "commits": 157,
+      "files": 1246,
+      "head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+      "history": "a87ec256d8350ad5a1070ddba7a04c83cde5350fff3cd4047dae5a12f64ed066",
+      "identities": 1246,
+      "linuxGzip": "041a5ff675cdb8f4dea9532e77fb8a6c8cb431b5b39df8bea65e6aadf9981fb3",
+      "manifest": "1cc0fb318a46bb6ffdad13a615e77e32a6aa5fa16f97a74e35aaafb30757c7e5",
+      "nativeGzipOS": 10,
+      "objects": 2871,
+      "raw": "aa20542501c59be42300f6257e55bb1593ecde4bbf25af8bab4a301d67b359d8",
+      "sequence": 34,
+      "working_tree_digest": "a0d535f01c3cd201e604ad86c420ff29237cb0c49ae1201b89a8c1d9a0d27679"
+    }
+  ],
+  "id": 50495564430,
+  "job": "https://github.com/mattlin715/life-os/actions/runs/50495564430/job/155807447120",
+  "job_log_sha256": "fc11c0c27b1c295de8a89283d85e1a8cfc94d292650230c81efb673c8ead4fec",
+  "run": "https://github.com/mattlin715/life-os/actions/runs/50495564430",
+  "verified_output": {
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "50495564430",
+    "GITHUB_SHA": "1483269f8408ff2ba89aa501c61e859443150b04",
+    "ImageOS": "win22",
+    "ImageVersion": "20261213.394.1",
+    "command": [
+      "powershell",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      ".\\scripts\\verify.ps1"
+    ],
+    "exit": 0,
+    "post": 0,
+    "stderr": "3deca9acc32d908b563ab9c2db33bd6be4da065de0078abe0423b43a0446467c",
+    "stdout": "f3cb0f92efc2fd58bc6849666d026b4655cfc11345f70252f849178441111c71"
+  }
+}

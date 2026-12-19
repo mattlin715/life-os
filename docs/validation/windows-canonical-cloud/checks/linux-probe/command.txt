@@ -1,0 +1,1 @@
+node --test --test-name-pattern=forced\ termination\|SIGKILL\ cancellation\ at\ prepared\|SIGKILL\ archive\ at\ published\|second\ SIGKILL\|R3-GOV-01\ preserves\ original\ CRLF scripts/ai-workflow.node-test.mjs 

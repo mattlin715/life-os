@@ -1,0 +1,15 @@
+{
+  "cycle": 1,
+  "events_after": "e46e62057398c5a85be31243021e876204e4824c91aa06fad5551ff2f28a3dbc",
+  "events_before": "d0e99cb9d934a24b41b660eeafaa2605226946e3e12f37675507b0966dd36ac1",
+  "index_sha256": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "original_prefix": true,
+  "protected_R3": 17,
+  "seq": 29,
+  "snapshot": {
+    "branch": "codex/r3-gov-01-governance-candidate",
+    "head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+    "working_tree_digest": "2be7278a2f4f91ddc4bd5d4d32ea592456664ee131fa2ba345f0dd2986fcc2e0"
+  },
+  "status": "implementation"
+}

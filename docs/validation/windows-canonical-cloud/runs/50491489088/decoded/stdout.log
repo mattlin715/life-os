@@ -1,0 +1,1426 @@
+Life OS local dev environment loaded.
+Repo: D:\lifeos-50491489088-1\src
+Node: v24.18.0
+pnpm: 11.10.0
+Rust: rustc 1.96.1 (31fca3adb 2026-06-26)
+Cargo: cargo 1.96.1 (356927216 2026-06-26)
+
+==> pnpm toolchain
+11.10.0
+
+==> AI workflow contract tests
+{"governance_fault":"prepared","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"before-write:EVENTS.jsonl","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"before-rename:EVENTS.jsonl","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"write:EVENTS.jsonl","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"before-write:WORKFLOW_STATE.json","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"before-rename:WORKFLOW_STATE.json","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"write:WORKFLOW_STATE.json","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"verified","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"write:EVENTS.jsonl","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"prepared","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"copy:CURRENT_MISSION.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"copy:PRODUCT_REVIEW.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"copy:ENGINEERING_PLAN.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"copy:ENGINEERING_REPORT.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"copy:THEORY_ALIGNMENT_REVIEW.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"copy:DECISION_REQUIRED.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"copy:SPRINT_REPORT.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"copy:WORKFLOW_STATE.json","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"copy:EVENTS.jsonl","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"copy:WORKFLOW_CONTRACT.json","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"copy:SPRINT_DISPOSITION.json","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"copy:CANCELLATION_CHECKPOINT.json","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"copy:SPRINT_DISPOSITION_EVIDENCE.json","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"copy:ARCHIVE_MANIFEST.json","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"before-publish","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"published","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"before-write:CURRENT_MISSION.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"write:CURRENT_MISSION.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"before-write:PRODUCT_REVIEW.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"write:PRODUCT_REVIEW.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"before-write:ENGINEERING_PLAN.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"write:ENGINEERING_PLAN.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"before-write:ENGINEERING_REPORT.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"write:ENGINEERING_REPORT.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"before-write:THEORY_ALIGNMENT_REVIEW.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"write:THEORY_ALIGNMENT_REVIEW.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"before-write:DECISION_REQUIRED.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"write:DECISION_REQUIRED.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"before-write:SPRINT_REPORT.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"write:SPRINT_REPORT.md","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"before-write:WORKFLOW_STATE.json","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"write:WORKFLOW_STATE.json","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"before-write:EVENTS.jsonl","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"write:EVENTS.jsonl","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"verified","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"prepared","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"copy:CURRENT_MISSION.md","mode":"FAIL","status":1,"signal":null,"stderr":"Injected governance failure: copy:CURRENT_MISSION.md"}
+{"governance_fault":"before-publish","mode":"FAIL","status":1,"signal":null,"stderr":"Injected governance failure: before-publish"}
+{"governance_fault":"before-rename:CURRENT_MISSION.md","mode":"FAIL","status":1,"signal":null,"stderr":"Injected governance failure: before-rename:CURRENT_MISSION.md"}
+{"governance_fault":"before-rename:WORKFLOW_STATE.json","mode":"FAIL","status":1,"signal":null,"stderr":"Injected governance failure: before-rename:WORKFLOW_STATE.json"}
+{"governance_fault":"before-rename:EVENTS.jsonl","mode":"FAIL","status":1,"signal":null,"stderr":"Injected governance failure: before-rename:EVENTS.jsonl"}
+{"governance_fault":"prepared","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"prepared","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"prepared","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"prepared","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"prepared","mode":"KILL","status":1,"signal":null,"stderr":""}
+{"governance_fault":"write:EVENTS.jsonl","mode":"KILL","status":1,"signal":null,"stderr":""}
+✔ scoped manual registration preserves gates, old decision and observation planes; archive retains result (13764.5168ms)
+✔ scoped manual refuses stale, malformed, missing, forged scope and cross-binding drift without writes (12922.4085ms)
+✔ scoped extension does not promote legacy state; wrong active state and tampered projection refuse (11023.1945ms)
+✔ scoped optional fields leave an existing historical archive valid and unpromoted (704.1404ms)
+✔ scoped manual pair write failures roll back with no acceptance event (11024.0799ms)
+✔ idle repository workflow validates (592.7479ms)
+✔ copied test workflow resets an active repository state to idle (572.7851ms)
+✔ validator treats LF and CRLF artifact line endings equivalently (5835.0709ms)
+✔ contract rejects a direct intake to implementation transition (1.1098ms)
+✔ bounded revision loop refuses a fourth revision (0.6394ms)
+✔ revision transition requires concrete evidence (0.4289ms)
+✔ human decision transition requires structured resume data (1.0074ms)
+✔ human decision cannot resume without exact resolution evidence (0.4325ms)
+✔ validator rejects state and Markdown artifact disagreement (632.5408ms)
+✔ validator rejects an over-limit review cycle (815.5855ms)
+✔ validator fails closed when the event journal is ahead of workflow state (7374.5257ms)
+✔ validator fails closed when workflow state is ahead of the event journal (7116.4286ms)
+✔ first atomic rename failure removes its temp and preserves the workflow pair (7173.2726ms)
+✔ second atomic rename failure restores events and state without orphan temps (7298.9927ms)
+✔ CLI rejects an artifact-incomplete transition without advancing state or events (6051.6513ms)
+✔ CLI rejects an approved artifact that still contains required placeholders (6535.4609ms)
+✔ CLI records exact founder decision evidence before resuming (8069.2236ms)
+✔ resolved theory gate reproduces the stale-verification deadlock through the old command (11139.0918ms)
+✔ resolved theory gate records fresh canonical verification and resumes (11723.9079ms)
+✔ verification refresh rejects an unresolved decision (12318.4419ms)
+✔ verification refresh rejects a resolved decision with another resume phase (11807.6619ms)
+✔ verification refresh accepts only passed status with exit code zero (11735.9399ms)
+✔ failed and skipped validation evidence cannot satisfy theory review freshness (24479.2144ms)
+✔ verification refresh rejects stale sequence and decision-reference mismatch (12643.7327ms)
+✔ repository mutation after resolved-gate verification remains stale (11591.2899ms)
+✔ verification refresh preserves the resolved decision and exact Founder response (11024.8135ms)
+✔ verification refresh rolls back the workflow pair on either atomic rename failure (22012.8717ms)
+✔ resumed theory review can open a new decision that still requires a new Founder response (12783.9374ms)
+✔ authorized completed follow-up preserves terminal evidence and requires fresh verification (14992.889ms)
+✔ terminal follow-up rejects mismatched coordinates and authorization evidence (13451.0236ms)
+✔ terminal follow-up rejects a damaged event chain without writing (12440.8593ms)
+✔ terminal follow-up rolls back state and events on either atomic rename failure (25458.5735ms)
+✔ CLI records role artifacts, verification, completion, and terminal archive (11715.6632ms)
+✔ disposition cancels unresolved schema without resolving it, granting PASS, or changing historical artifacts (3626.0462ms)
+✔ disposition refuses missing authority, stale coordinates, changed hash and scope without any state/artifact writes (3300.7811ms)
+✖ SIGKILL cancellation at prepared preserves recovery and blocks all mutations (2452.5866ms)
+✖ SIGKILL cancellation at before-write:EVENTS.jsonl preserves recovery and blocks all mutations (2476.4459ms)
+✖ SIGKILL cancellation at before-rename:EVENTS.jsonl preserves recovery and blocks all mutations (2487.3191ms)
+✖ SIGKILL cancellation at write:EVENTS.jsonl preserves recovery and blocks all mutations (2462.9177ms)
+✖ SIGKILL cancellation at before-write:WORKFLOW_STATE.json preserves recovery and blocks all mutations (2473.9409ms)
+✖ SIGKILL cancellation at before-rename:WORKFLOW_STATE.json preserves recovery and blocks all mutations (2482.4746ms)
+✖ SIGKILL cancellation at write:WORKFLOW_STATE.json preserves recovery and blocks all mutations (2489.8072ms)
+✖ SIGKILL cancellation at verified preserves recovery and blocks all mutations (2492.0333ms)
+✖ recovery failure and a second SIGKILL preserve the sole record and permit exact reentry (2511.648ms)
+✖ SIGKILL archive at prepared retains verified checkpoint and resumes only this reset (2799.3155ms)
+✖ SIGKILL archive at copy:CURRENT_MISSION.md retains verified checkpoint and resumes only this reset (2837.9539ms)
+✖ SIGKILL archive at copy:PRODUCT_REVIEW.md retains verified checkpoint and resumes only this reset (2830.3705ms)
+✖ SIGKILL archive at copy:ENGINEERING_PLAN.md retains verified checkpoint and resumes only this reset (2865.6077ms)
+✖ SIGKILL archive at copy:ENGINEERING_REPORT.md retains verified checkpoint and resumes only this reset (2839.8701ms)
+✖ SIGKILL archive at copy:THEORY_ALIGNMENT_REVIEW.md retains verified checkpoint and resumes only this reset (2848.2686ms)
+✖ SIGKILL archive at copy:DECISION_REQUIRED.md retains verified checkpoint and resumes only this reset (2892.6862ms)
+✖ SIGKILL archive at copy:SPRINT_REPORT.md retains verified checkpoint and resumes only this reset (2882.938ms)
+✖ SIGKILL archive at copy:WORKFLOW_STATE.json retains verified checkpoint and resumes only this reset (2925.2183ms)
+✖ SIGKILL archive at copy:EVENTS.jsonl retains verified checkpoint and resumes only this reset (2963.5252ms)
+✖ SIGKILL archive at copy:WORKFLOW_CONTRACT.json retains verified checkpoint and resumes only this reset (2865.6501ms)
+✖ SIGKILL archive at copy:SPRINT_DISPOSITION.json retains verified checkpoint and resumes only this reset (2980.1796ms)
+✖ SIGKILL archive at copy:CANCELLATION_CHECKPOINT.json retains verified checkpoint and resumes only this reset (2901.8671ms)
+✖ SIGKILL archive at copy:SPRINT_DISPOSITION_EVIDENCE.json retains verified checkpoint and resumes only this reset (2973.7109ms)
+✖ SIGKILL archive at copy:ARCHIVE_MANIFEST.json retains verified checkpoint and resumes only this reset (2929.6976ms)
+✖ SIGKILL archive at before-publish retains verified checkpoint and resumes only this reset (2912.8573ms)
+✖ SIGKILL archive at published retains verified checkpoint and resumes only this reset (2925.103ms)
+✖ SIGKILL archive at before-write:CURRENT_MISSION.md retains verified checkpoint and resumes only this reset (2909.4866ms)
+✖ SIGKILL archive at write:CURRENT_MISSION.md retains verified checkpoint and resumes only this reset (2915.6835ms)
+✖ SIGKILL archive at before-write:PRODUCT_REVIEW.md retains verified checkpoint and resumes only this reset (2911.2906ms)
+✖ SIGKILL archive at write:PRODUCT_REVIEW.md retains verified checkpoint and resumes only this reset (2876.9359ms)
+✖ SIGKILL archive at before-write:ENGINEERING_PLAN.md retains verified checkpoint and resumes only this reset (2945.158ms)
+✖ SIGKILL archive at write:ENGINEERING_PLAN.md retains verified checkpoint and resumes only this reset (2950.9165ms)
+✖ SIGKILL archive at before-write:ENGINEERING_REPORT.md retains verified checkpoint and resumes only this reset (2978.0764ms)
+✖ SIGKILL archive at write:ENGINEERING_REPORT.md retains verified checkpoint and resumes only this reset (3047.2074ms)
+✖ SIGKILL archive at before-write:THEORY_ALIGNMENT_REVIEW.md retains verified checkpoint and resumes only this reset (2931.5849ms)
+✖ SIGKILL archive at write:THEORY_ALIGNMENT_REVIEW.md retains verified checkpoint and resumes only this reset (2976.1497ms)
+✖ SIGKILL archive at before-write:DECISION_REQUIRED.md retains verified checkpoint and resumes only this reset (2908.0922ms)
+✖ SIGKILL archive at write:DECISION_REQUIRED.md retains verified checkpoint and resumes only this reset (2894.2205ms)
+✖ SIGKILL archive at before-write:SPRINT_REPORT.md retains verified checkpoint and resumes only this reset (2851.5903ms)
+✖ SIGKILL archive at write:SPRINT_REPORT.md retains verified checkpoint and resumes only this reset (2910.272ms)
+✖ SIGKILL archive at before-write:WORKFLOW_STATE.json retains verified checkpoint and resumes only this reset (3003.6814ms)
+✖ SIGKILL archive at write:WORKFLOW_STATE.json retains verified checkpoint and resumes only this reset (2888.2771ms)
+✖ SIGKILL archive at before-write:EVENTS.jsonl retains verified checkpoint and resumes only this reset (2940.9543ms)
+✖ SIGKILL archive at write:EVENTS.jsonl retains verified checkpoint and resumes only this reset (2926.8573ms)
+✖ SIGKILL archive at verified retains verified checkpoint and resumes only this reset (2947.5585ms)
+✖ unknown current bytes, operation files, replacement hashes and archive conflicts refuse without writes or deleting recovery (2827.6732ms)
+✔ prior repository PASS stays historical after cancellation/archive and is not inherited by a new mission (8209.0496ms)
+✔ archive exception at copy:CURRENT_MISSION.md retains all recovery images and safely completes on reentry (3242.7239ms)
+✔ archive exception at before-publish retains all recovery images and safely completes on reentry (3084.7415ms)
+✔ archive exception at before-rename:CURRENT_MISSION.md retains all recovery images and safely completes on reentry (3136.8322ms)
+✔ archive exception at before-rename:WORKFLOW_STATE.json retains all recovery images and safely completes on reentry (3084.2958ms)
+✔ archive exception at before-rename:EVENTS.jsonl retains all recovery images and safely completes on reentry (3081.1981ms)
+✔ unsafe idle candidates and duplicate sprint archive names refuse before creating an operation (3039.2388ms)
+✖ recovery refuses damaged internal images even with freshly supplied record hash, and preserves incomplete preparations (2465.889ms)
+✖ dangling directory symlinks and symlink control files are unknown content and refuse without writes (2445.0299ms)
+✖ R3-GOV-01 refuses cancellation recovery when before verification differs from after checkpoint (2428.792ms)
+✖ R3-GOV-01 refuses valid before and after chains with a different raw event prefix (2412.5953ms)
+✖ R3-GOV-01 refuses extra appended event-log lines even when both snapshots validate (2478.9678ms)
+✖ R3-GOV-01 preserves original CRLF and unterminated event prefixes during normal recovery (2490.1352ms)
+ℹ tests 99
+ℹ suites 0
+ℹ pass 47
+ℹ fail 52
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 517565.2069
+
+✖ failing tests:
+
+test at scripts\ai-workflow.node-test.mjs:1146:3
+✖ SIGKILL cancellation at prepared preserves recovery and blocks all mutations (2452.5866ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1148:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1146:94)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1146:3
+✖ SIGKILL cancellation at before-write:EVENTS.jsonl preserves recovery and blocks all mutations (2476.4459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1148:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1146:94)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1146:3
+✖ SIGKILL cancellation at before-rename:EVENTS.jsonl preserves recovery and blocks all mutations (2487.3191ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1148:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1146:94)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1146:3
+✖ SIGKILL cancellation at write:EVENTS.jsonl preserves recovery and blocks all mutations (2462.9177ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1148:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1146:94)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1146:3
+✖ SIGKILL cancellation at before-write:WORKFLOW_STATE.json preserves recovery and blocks all mutations (2473.9409ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1148:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1146:94)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1146:3
+✖ SIGKILL cancellation at before-rename:WORKFLOW_STATE.json preserves recovery and blocks all mutations (2482.4746ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1148:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1146:94)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1146:3
+✖ SIGKILL cancellation at write:WORKFLOW_STATE.json preserves recovery and blocks all mutations (2489.8072ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1148:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1146:94)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1146:3
+✖ SIGKILL cancellation at verified preserves recovery and blocks all mutations (2492.0333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1148:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1146:94)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1162:1
+✖ recovery failure and a second SIGKILL preserve the sole record and permit exact reentry (2511.648ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1163:3
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1162:103)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at prepared retains verified checkpoint and resumes only this reset (2799.3155ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at copy:CURRENT_MISSION.md retains verified checkpoint and resumes only this reset (2837.9539ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at copy:PRODUCT_REVIEW.md retains verified checkpoint and resumes only this reset (2830.3705ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at copy:ENGINEERING_PLAN.md retains verified checkpoint and resumes only this reset (2865.6077ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at copy:ENGINEERING_REPORT.md retains verified checkpoint and resumes only this reset (2839.8701ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at copy:THEORY_ALIGNMENT_REVIEW.md retains verified checkpoint and resumes only this reset (2848.2686ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at copy:DECISION_REQUIRED.md retains verified checkpoint and resumes only this reset (2892.6862ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at copy:SPRINT_REPORT.md retains verified checkpoint and resumes only this reset (2882.938ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at copy:WORKFLOW_STATE.json retains verified checkpoint and resumes only this reset (2925.2183ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at copy:EVENTS.jsonl retains verified checkpoint and resumes only this reset (2963.5252ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at copy:WORKFLOW_CONTRACT.json retains verified checkpoint and resumes only this reset (2865.6501ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at copy:SPRINT_DISPOSITION.json retains verified checkpoint and resumes only this reset (2980.1796ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at copy:CANCELLATION_CHECKPOINT.json retains verified checkpoint and resumes only this reset (2901.8671ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at copy:SPRINT_DISPOSITION_EVIDENCE.json retains verified checkpoint and resumes only this reset (2973.7109ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at copy:ARCHIVE_MANIFEST.json retains verified checkpoint and resumes only this reset (2929.6976ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at before-publish retains verified checkpoint and resumes only this reset (2912.8573ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at published retains verified checkpoint and resumes only this reset (2925.103ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at before-write:CURRENT_MISSION.md retains verified checkpoint and resumes only this reset (2909.4866ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at write:CURRENT_MISSION.md retains verified checkpoint and resumes only this reset (2915.6835ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at before-write:PRODUCT_REVIEW.md retains verified checkpoint and resumes only this reset (2911.2906ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at write:PRODUCT_REVIEW.md retains verified checkpoint and resumes only this reset (2876.9359ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at before-write:ENGINEERING_PLAN.md retains verified checkpoint and resumes only this reset (2945.158ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at write:ENGINEERING_PLAN.md retains verified checkpoint and resumes only this reset (2950.9165ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at before-write:ENGINEERING_REPORT.md retains verified checkpoint and resumes only this reset (2978.0764ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at write:ENGINEERING_REPORT.md retains verified checkpoint and resumes only this reset (3047.2074ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at before-write:THEORY_ALIGNMENT_REVIEW.md retains verified checkpoint and resumes only this reset (2931.5849ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at write:THEORY_ALIGNMENT_REVIEW.md retains verified checkpoint and resumes only this reset (2976.1497ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at before-write:DECISION_REQUIRED.md retains verified checkpoint and resumes only this reset (2908.0922ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at write:DECISION_REQUIRED.md retains verified checkpoint and resumes only this reset (2894.2205ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at before-write:SPRINT_REPORT.md retains verified checkpoint and resumes only this reset (2851.5903ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at write:SPRINT_REPORT.md retains verified checkpoint and resumes only this reset (2910.272ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at before-write:WORKFLOW_STATE.json retains verified checkpoint and resumes only this reset (3003.6814ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at write:WORKFLOW_STATE.json retains verified checkpoint and resumes only this reset (2888.2771ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at before-write:EVENTS.jsonl retains verified checkpoint and resumes only this reset (2940.9543ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at write:EVENTS.jsonl retains verified checkpoint and resumes only this reset (2926.8573ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1176:3
+✖ SIGKILL archive at verified retains verified checkpoint and resumes only this reset (2947.5585ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1180:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1176:101)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1201:1
+✖ unknown current bytes, operation files, replacement hashes and archive conflicts refuse without writes or deleting recovery (2827.6732ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1204:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1202:175)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1265:1
+✖ recovery refuses damaged internal images even with freshly supplied record hash, and preserves incomplete preparations (2465.889ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1266:3
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1265:134)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1280:1
+✖ dangling directory symlinks and symlink control files are unknown content and refuse without writes (2445.0299ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1282:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1281:77)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1332:1
+✖ R3-GOV-01 refuses cancellation recovery when before verification differs from after checkpoint (2428.792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1333:3
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1332:110)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1349:1
+✖ R3-GOV-01 refuses valid before and after chains with a different raw event prefix (2412.5953ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1350:3
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1349:97)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1363:1
+✖ R3-GOV-01 refuses extra appended event-log lines even when both snapshots validate (2478.9678ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1364:3
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1363:98)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\ai-workflow.node-test.mjs:1371:1
+✖ R3-GOV-01 preserves original CRLF and unterminated event prefixes during normal recovery (2490.1352ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'SIGKILL'
+  
+      at injectGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1076:33)
+      at file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1379:5
+      at withGovernance (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1063:5)
+      at TestContext.<anonymous> (file:///D:/lifeos-50491489088-1/src/scripts/ai-workflow.node-test.mjs:1372:50)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'SIGKILL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+[ELIFECYCLE] Command failed with exit code 1.
