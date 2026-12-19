@@ -1,0 +1,39 @@
+name: Windows canonical cloud
+on:
+  push:
+    branches: [codex/windows-canonical-cloud-verification]
+    paths: [windows-cloud/attempt.txt]
+
+permissions:
+  contents: read
+
+jobs:
+  canonical:
+    if: >-
+      github.repository == 'mattlin715/life-os' &&
+      github.repository_id == '1289862714' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/codex/windows-canonical-cloud-verification' &&
+      github.run_attempt == '1'
+    runs-on: windows-2022
+    timeout-minutes: 75
+    steps:
+      - name: Public Git inputs and original Windows verifier
+        shell: pwsh
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+          HOST_KIND: ${{ runner.environment }}
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+          GIT_NO_REPLACE_OBJECTS: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          git init -q
+          git config core.autocrlf false
+          git config core.longpaths true
+          git fetch -q --no-tags https://github.com/mattlin715/life-os.git $env:GITHUB_SHA 5df116fc8327c184bed057ba0ac54c45d7a5d751
+          git merge-base --is-ancestor 0526b2e7fc876c0dd0f5fd9ac09acb5d297b2467 $env:GITHUB_SHA
+          git checkout -q $env:GITHUB_SHA -- windows-cloud docs/validation/android-a-closeout-harness-pilot/formal25.json
+          & .\windows-cloud\run.ps1
