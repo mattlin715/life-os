@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.1",
+  "state_revision": 9,
+  "last_event_id": "v15-android-core-experience:0009",
+  "last_event_hash": "dd0f36c594fdde601a6a048f5d772f13b5d898aeb3f5865db237e1f63d418471",
+  "sprint_id": "v15-android-core-experience",
+  "mission_title": "Life OS v15 Android — Core Experience",
+  "status": "validation",
+  "current_phase": "validation",
+  "current_role": "orchestrator",
+  "review_cycle": 0,
+  "max_review_cycles": 3,
+  "human_approval_required": false,
+  "blocking_reason": null,
+  "blocked_phase": null,
+  "resume_phase": null,
+  "active_decision_ids": [],
+  "decision_resolution": null,
+  "last_completed_phase": "implementation",
+  "next_action": null,
+  "base_branch": "develop",
+  "working_branch": "codex/v15-android-core-experience",
+  "repository_head": "c13bcecc63c9cad0e617d7241debc0bdd82a6e0a",
+  "working_tree_digest": "26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e",
+  "artifacts": {
+    "current_mission": "ready",
+    "product_review": "approved",
+    "engineering_plan": "approved",
+    "engineering_report": "completed_with_follow_up",
+    "theory_alignment_review": "pending",
+    "decision_required": "not_required",
+    "sprint_report": "pending"
+  },
+  "verification": {
+    "repository_verify": {
+      "status": "not_run",
+      "command": null,
+      "exit_code": null,
+      "completed_at": null,
+      "repository_head": null,
+      "working_tree_digest": null
+    },
+    "manual_ui": {
+      "status": "not_run",
+      "owner": "founder",
+      "completed_at": null,
+      "evidence_reference": null
+    }
+  },
+  "created_at": "2026-12-19T21:16:04.784Z",
+  "updated_at": "2026-12-19T21:39:32.298Z"
+}

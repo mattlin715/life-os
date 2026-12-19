@@ -1,0 +1,39 @@
+name: Android v15 core Windows canonical
+on:
+  push:
+    branches: [codex/v15-android-core-verification]
+    paths: [windows-cloud/attempt.txt]
+
+permissions:
+  contents: read
+
+jobs:
+  canonical:
+    if: >-
+      github.repository == 'mattlin715/life-os' &&
+      github.repository_id == '1289862714' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/codex/v15-android-core-verification' &&
+      github.run_attempt == '1'
+    runs-on: windows-2022
+    timeout-minutes: 75
+    steps:
+      - name: Public Git inputs and original Windows verifier
+        shell: pwsh
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+          HOST_KIND: ${{ runner.environment }}
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+          GIT_NO_REPLACE_OBJECTS: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          git init -q
+          git config core.autocrlf false
+          git config core.longpaths true
+          git fetch -q --no-tags https://github.com/mattlin715/life-os.git $env:GITHUB_SHA
+          git merge-base --is-ancestor c13bcecc63c9cad0e617d7241debc0bdd82a6e0a $env:GITHUB_SHA
+          git checkout -q $env:GITHUB_SHA -- windows-cloud
+          & .\windows-cloud\run.ps1
