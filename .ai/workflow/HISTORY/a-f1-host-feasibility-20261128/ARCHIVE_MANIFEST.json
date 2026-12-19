@@ -1,0 +1,39 @@
+{
+  "schema_version": "2.0",
+  "sprint_id": "a-f1-host-feasibility-20261128",
+  "terminal_status": "completed",
+  "archived_at": "2026-12-19T21:14:48.166Z",
+  "repository_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "working_branch": "codex/r3-gov-01-governance-candidate",
+  "working_tree_digest": "a0d535f01c3cd201e604ad86c420ff29237cb0c49ae1201b89a8c1d9a0d27679",
+  "last_event_id": "a-f1-host-feasibility-20261128:0039",
+  "last_event_hash": "420ffdb9a8b4d9de5a57d23c053b42e91735030def31b54db92ea18a62c05c90",
+  "files": [
+    "CURRENT_MISSION.md",
+    "PRODUCT_REVIEW.md",
+    "ENGINEERING_PLAN.md",
+    "ENGINEERING_REPORT.md",
+    "THEORY_ALIGNMENT_REVIEW.md",
+    "DECISION_REQUIRED.md",
+    "SPRINT_REPORT.md",
+    "WORKFLOW_STATE.json",
+    "EVENTS.jsonl",
+    "WORKFLOW_CONTRACT.json"
+  ],
+  "hashes": {
+    "CURRENT_MISSION.md": "fcadda022b1426f432ea45d10fc0996d639668195203f45a195be82c1ca070c5",
+    "PRODUCT_REVIEW.md": "61184b764b919b4b64285e9acc33f3f488496ea156d7866e8d20ad45788c0e67",
+    "ENGINEERING_PLAN.md": "1aa73041d287043fed32e1e595bbd1055382b7618514099347b2373ee8ed898c",
+    "ENGINEERING_REPORT.md": "6e7c7c97ca833c137d776eb2c73ec3d5d770b4d9d396d82836603d093a2878ab",
+    "THEORY_ALIGNMENT_REVIEW.md": "74827bab1f8b552959311d011822e9941ff57a02b8d4ccee92a075e43154222a",
+    "DECISION_REQUIRED.md": "d26275a5eac5aa8b0c72881a158550e42d2784f69ae8b98ff0b2b4b91b96fa8f",
+    "SPRINT_REPORT.md": "aff9aa4e26609fe78e846cf29d635f5153a78438339db828f7bcd7de13bd0258",
+    "WORKFLOW_STATE.json": "cbf95b58575b68810ec1421680590c42784bd32d816e4f868141b6ab5075ec2c",
+    "EVENTS.jsonl": "70ed51b2b5090a72c022f6a48ce889aa4a228d97eabd0dd9a7a520e2e4386085",
+    "WORKFLOW_CONTRACT.json": "87a51f7a819348f0aec5a4ef82173a8a7d0539979006be67f9894b255812f6a2"
+  },
+  "external_logs": {
+    "status": "not_acquired",
+    "detail": "Original external logs were not read or copied. Embedded historical verification records are retained; no raw external-log archival claim."
+  }
+}

@@ -1,46 +1,44 @@
 {
   "schema_version": "1.1",
-  "state_revision": 56,
-  "last_event_id": "android-pilot-byo-gemini-r1:0056",
-  "last_event_hash": "0c61f25a776dffcaf14b590f60423c9a742552efe7d17edc52672fc77516e88f",
-  "sprint_id": "android-pilot-byo-gemini-r1",
-  "mission_title": "Android Pilot settings and one Gemini question",
-  "status": "human_decision_required",
-  "current_phase": "human_decision_required",
+  "state_revision": 0,
+  "last_event_id": null,
+  "last_event_hash": null,
+  "sprint_id": null,
+  "mission_title": null,
+  "status": "idle",
+  "current_phase": "intake",
   "current_role": "orchestrator",
-  "review_cycle": 2,
+  "review_cycle": 0,
   "max_review_cycles": 3,
-  "human_approval_required": true,
-  "blocking_reason": "Item 1 source and bounded host tests complete; items 5/6 unimplemented because exact v5 cannot honestly represent typed feedback/supplement lineage. Proposed ADR-0013 needs Founder schema/upgrade review; no bypass or interim package.",
-  "blocked_phase": "implementation",
-  "resume_phase": "engineering_planning",
-  "active_decision_ids": [
-    "ANDROID-M3-GEMINI-R3-TYPED-MODEL-SCHEMA"
-  ],
+  "human_approval_required": false,
+  "blocking_reason": null,
+  "blocked_phase": null,
+  "resume_phase": null,
+  "active_decision_ids": [],
   "decision_resolution": null,
-  "last_completed_phase": "implementation",
+  "last_completed_phase": null,
   "next_action": null,
   "base_branch": "develop",
-  "working_branch": "codex/android-pilot-arm64-r1",
-  "repository_head": "26130b9106f9efe52496ca5de659879ddc85d3e8",
-  "working_tree_digest": "8b1b18aef869fda10066f7d9d93ec00b52c16dab309d692938a07ef244630aec",
+  "working_branch": null,
+  "repository_head": null,
+  "working_tree_digest": null,
   "artifacts": {
-    "current_mission": "ready",
-    "product_review": "approved_with_conditions",
-    "engineering_plan": "approved",
-    "engineering_report": "human_decision_required",
+    "current_mission": "idle",
+    "product_review": "pending",
+    "engineering_plan": "pending",
+    "engineering_report": "pending",
     "theory_alignment_review": "pending",
-    "decision_required": "open",
-    "sprint_report": "human_decision_required"
+    "decision_required": "not_required",
+    "sprint_report": "pending"
   },
   "verification": {
     "repository_verify": {
-      "status": "failed",
-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\verify.ps1",
-      "exit_code": 1,
-      "completed_at": "2026-11-17T17:01:26.738Z",
-      "repository_head": "26130b9106f9efe52496ca5de659879ddc85d3e8",
-      "working_tree_digest": "d22833455a4a88e9305100857a0754bec1534049465ab20cfbcb5658d2c1fac4"
+      "status": "not_run",
+      "command": null,
+      "exit_code": null,
+      "completed_at": null,
+      "repository_head": null,
+      "working_tree_digest": null
     },
     "manual_ui": {
       "status": "not_run",
@@ -49,6 +47,6 @@
       "evidence_reference": null
     }
   },
-  "created_at": "2026-11-14T17:26:26.627Z",
-  "updated_at": "2026-11-18T14:21:29.771Z"
+  "created_at": null,
+  "updated_at": null
 }

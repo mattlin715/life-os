@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.lifeos.review.v15.a.b1b2">
+  <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36" />
+  <application android:label="Life OS Platform Proof" android:debuggable="true" android:testOnly="true" android:allowBackup="false" android:usesCleartextTraffic="false" android:extractNativeLibs="true">
+    <activity android:name=".ProofActivity" android:exported="false" />
+    <service android:name=".WorkerService" android:exported="false" android:process=":worker1" android:stopWithTask="false" />
+    <service android:name=".WorkerService2" android:exported="false" android:process=":worker2" android:stopWithTask="false" />
+    <service android:name=".WorkerService3" android:exported="false" android:process=":worker3" android:stopWithTask="false" />
+    <service android:name=".WorkerService4" android:exported="false" android:process=":worker4" android:stopWithTask="false" />
+    <service android:name=".WorkerService5" android:exported="false" android:process=":worker5" android:stopWithTask="false" />
+    <service android:name=".WorkerService6" android:exported="false" android:process=":worker6" android:stopWithTask="false" />
+    <service android:name=".WorkerService7" android:exported="false" android:process=":worker7" android:stopWithTask="false" />
+    <service android:name=".WorkerService8" android:exported="false" android:process=":worker8" android:stopWithTask="false" />
+    <service android:name=".WorkerService9" android:exported="false" android:process=":worker9" android:stopWithTask="false" />
+    <service android:name=".WorkerService10" android:exported="false" android:process=":worker10" android:stopWithTask="false" />
+    <service android:name=".WorkerService11" android:exported="false" android:process=":worker11" android:stopWithTask="false" />
+    <service android:name=".WorkerService12" android:exported="false" android:process=":worker12" android:stopWithTask="false" />
+  </application>
+</manifest>

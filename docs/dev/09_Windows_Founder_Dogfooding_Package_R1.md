@@ -1,5 +1,20 @@
 # Windows Founder Dogfooding Package R1
 
+## Repository verification during Android A closeout
+
+The Windows package build still calls `verify-source` with the original exact
+path policy. Uncommitted Android A additions continue to block that package.
+No installer or execution approval follows from repository checks.
+
+The repository contract test runs the same product, schema, build, ignore and
+Git checks with one additional check for untracked successor inputs. The pinned
+`scripts/founder-repository-inputs.json` contains 82 Android A engineering files
+(including two updated documents) and 17 preserved R3 artifacts. Each extra file
+must match its exact path and bytes and have a single link. The inventory itself
+is pinned in the verifier. No directory-wide exemption applies. Staged and
+tracked changes remain subject to the original path boundary. The inventory is
+reviewed source, never refreshed from a dirty tree by the verifier.
+
 ## Reflection projection-order follow-up — 2026/10/31
 
 The generation-r1-001 candidate remains preserved, unaccepted, and is not replaced

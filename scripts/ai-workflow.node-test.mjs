@@ -1068,12 +1068,61 @@ function pendingRecord(root) {
   const path = join(root, ".ai/workflow/.governance-operation/operation.json");
   return { path, bytes: readFileSync(path), hash: digestBytes(readFileSync(path)), record: JSON.parse(readFileSync(path, "utf8")) };
 }
+// Windows reports termination by process.kill(self, "SIGKILL") as status 1
+// with no signal. Observe the native call only in the synthetic child. An
+// ordinary exit(1), a thrown error, or a kill that returns must never pass.
+const killWitness = "data:text/javascript," + encodeURIComponent(`
+  import { writeSync } from "node:fs";
+  const kill = process.kill.bind(process);
+  process.kill = (pid, signal) => {
+    if (pid !== process.pid || signal !== "SIGKILL") throw new Error("Unexpected termination request");
+    writeSync(1, JSON.stringify([pid, signal, process.env.LIFE_OS_GOVERNANCE_KILL_AT]));
+    try { return kill(pid, signal); }
+    finally { writeSync(1, "returned"); }
+  };
+`);
+
+function assertInterrupted(result, point, windows) {
+  assert.ifError(result.error);
+  if (!windows) {
+    assert.equal(result.signal, "SIGKILL");
+    assert.equal(result.status, null);
+    return;
+  }
+  assert.equal(result.signal, null);
+  assert.equal(result.status, 1);
+  assert.ok(Number.isInteger(result.pid) && result.pid > 0);
+  assert.equal(result.stderr, "");
+  assert.equal(result.stdout, JSON.stringify([result.pid, "SIGKILL", point]));
+}
+
+test("forced termination needs a matching self-kill witness on Windows", () => {
+  const point = "prepared";
+  const good = { status: 1, signal: null, pid: 73, stdout: '[73,"SIGKILL","prepared"]', stderr: "" };
+  assertInterrupted(good, point, true);
+  for (const override of [
+    { stdout: "" }, { stdout: good.stdout + "returned" }, { stderr: "failure" },
+    { pid: 74 }, { status: 0 }, { error: new Error("spawn failed") },
+    { stdout: '[73,"SIGTERM","prepared"]' },
+  ]) assert.throws(() => assertInterrupted({ ...good, ...override }, point, true));
+  assert.throws(() => assertInterrupted(good, "verified", true));
+  assert.throws(() => assertInterrupted(good, point, false));
+
+  const probe = spawnSync(process.execPath, ["--import", killWitness, "-e", 'process.kill(process.pid, "SIGKILL")'], {
+    encoding: "utf8", env: { ...process.env, LIFE_OS_GOVERNANCE_KILL_AT: point },
+  });
+  assertInterrupted(probe, point, process.platform === "win32");
+  assert.equal(probe.stdout, JSON.stringify([probe.pid, "SIGKILL", point]));
+});
+
 function injectGovernance(root, args, point, mode = "KILL") {
-  const result = spawnSync(process.execPath, [join(root, "scripts/ai-workflow.mjs"), ...args], {
+  const windowsKill = mode === "KILL" && process.platform === "win32";
+  const options = windowsKill ? ["--import", killWitness] : [];
+  const result = spawnSync(process.execPath, [...options, join(root, "scripts/ai-workflow.mjs"), ...args], {
     cwd: root, encoding: "utf8", env: { ...process.env, NODE_ENV: "test", [`LIFE_OS_GOVERNANCE_${mode}_AT`]: point },
   });
-  process.stdout.write(`${JSON.stringify({ governance_fault: point, mode, status: result.status, signal: result.signal, stderr: result.stderr.trim() })}\n`);
-  if (mode === "KILL") { assert.equal(result.signal, "SIGKILL"); assert.equal(result.status, null); }
+  process.stdout.write(`${JSON.stringify({ governance_fault: point, mode, status: result.status, signal: result.signal, ...(windowsKill ? { pid: result.pid, witness: result.stdout } : {}), stderr: result.stderr.trim() })}\n`);
+  if (mode === "KILL") assertInterrupted(result, point, windowsKill);
   else { assert.equal(result.status, 1); assert.match(result.stderr, /Injected governance failure/); }
   const output = process.env.LIFE_OS_GOVERNANCE_EVIDENCE_DIRECTORY;
   const kind = args[0] === "cancel-sprint" ? "cancel" : args[0];

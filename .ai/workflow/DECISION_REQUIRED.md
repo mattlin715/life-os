@@ -1,81 +1,93 @@
 # Decision Required
 
-Status: open
-- Sprint ID: android-pilot-byo-gemini-r1
+Status: not_required
+
+- Sprint ID: required
 - Artifact schema: 1.0
 - Authoring role: orchestrator
-- Updated at: 2026-11-18 JST
+- Created at: required
+- Updated at: required
 
 ## Decision ID
 
-ANDROID-M3-GEMINI-R3-TYPED-MODEL-SCHEMA
+Required.
+
+## Sprint ID
+
+Required.
 
 ## Decision Summary
 
-R3 user-flow items 1,5,6 were approved for sources/host tests. Item 1 is
-implemented and host-tested; items 5 and 6 require the now-concrete schema
-decision described in proposed ADR-0013. Do not mistake this for another
-request to approve the same flow, or a completed R3 implementation.
+Required.
 
-## Concrete Blocker
+## Why Automation Stopped
 
-Current v5 kinds, provenance/dependency roles and exact schema/version checks
-cannot express independent feedback and supplement chains. Patterns require
-Evidence; Reflection cannot be repurposed as arbitrary dialog. Neither a
-fake artifact nor JSON sidecar is an acceptable shortcut.
+Required.
 
-## Proposed Decision
+## Relevant Constitution Clauses
 
-Approve or revise ADR-0013's isolated Model Pilot v6 design: retain same app
-identity/store and old question/answer data; add normalized typed model-turn
-revisions, content, provenance, dependencies, lifecycle and separate upgrade
-receipt. Correcting or deleting sources/answers/turns invalidates dependents;
-parent deletion purges content. Preserve v5 history, require exact pre/post
-upgrade verification, and refuse unsafe automatic downgrade. Then complete
-the exact DDL/upgrade engineering artifact before enabling migration code.
-Offline/desktop remain v5.
+Required; cite without proposing unauthorized edits.
 
-## Default Safe Action
+## Relevant Primary Definitions
 
-Leave installed 3101 and all user content unchanged; keep feedback ephemeral.
-Do not build a credential-only APK, add storage bypasses, accept an ADR
-automatically, execute a migration or ask for secrets.
+Required.
+
+## Relevant ADRs
+
+Required.
 
 ## Available Options
 
-A. Accept the proposed Model Pilot v6 design and proceed with its exact
-schema/upgrade plan under the already approved source/host scope.
+Required, mutually understandable alternatives.
 
-B. Revise the storage/upgrade boundary before implementing feedback save
-and supplements. Existing credential/UI source work remains preserved.
+## Benefits
 
-## Out of Scope
+Required per option.
 
-APK/sign/install, actual API, real journals, cross-moment Pattern feature,
-migration execution on a profile, destructive recovery, signing-secret
-access, commit/push. Canonical local pnpm failure is not waived.
+## Risks
+
+Required per option.
+
+## Reversibility
+
+Required per option.
+
+## Data And Privacy Impact
+
+Required.
+
+## Orchestrator Recommendation
+
+Required; recommendation is not approval.
+
+## Default Safe Action
+
+Required.
+
+## Blocked Files Or Phases
+
+Required.
 
 ## Exact Founder Response Needed
 
-Accept or revise the concrete typed model-turn/schema-v6 design in
-`docs/adr/ADR-0013-proposed-model-pilot-feedback-and-supplement-lifecycle.md`.
+Required. Silence never resolves the decision.
 
 ## Resolution Status
 
-open
+Required: `open`, `resolved`, or `cancelled`.
 
 ## Exact Founder Response
 
-Not recorded.
+Required after resolution; preserve the response without inferring authority.
 
 ## Selected Option And Authorized Scope
 
-Not recorded.
+Required after resolution.
 
 ## Decided At And Evidence Reference
 
-Not recorded.
+Required after resolution.
 
 ## Resume Phase
 
-engineering_planning
+Required after resolution and must match workflow state.

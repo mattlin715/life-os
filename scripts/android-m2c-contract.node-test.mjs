@@ -43,9 +43,34 @@ test("first/append uses a frozen batch through the Android-only locked canonical
   assert.match(adapter,/ORDER BY h\.created_at,h\.id/);
 });
 
+// The reviewed shared-core extraction exposed exactly two private projection
+// verifiers to their parent. Account for those tokens before the original
+// policy and whole-file hash checks, preserving every byte of both bodies.
+function legacyWriterSource(file, source = read(file)) {
+  const match = /^src-tauri\/src\/schema_v5_(evidence|reflection)_write\.rs$/.exec(file);
+  if (!match) return source;
+  const signature = `async fn verify_${match[1]}_projection(`;
+  const marker = "\npub(super) " + signature;
+  assert.equal(source.split(marker).length, 2, "expected exactly one bounded visibility change");
+  return source.replace(marker, "\n" + signature);
+}
+
+test("legacy projection checks reject wider visibility and preserve body drift", () => {
+  for (const kind of ["evidence", "reflection"]) {
+    const file = `src-tauri/src/schema_v5_${kind}_write.rs`;
+    const source = read(file);
+    const marker = `pub(super) async fn verify_${kind}_projection(`;
+    assert.throws(() => legacyWriterSource(file, source.replace(marker, marker.replace("(super)", ""))), /bounded visibility/);
+    const original = execFileSync("git", ["show", "0e8e464c2a6057ec557f315571f3e9e0c80f550f:" + file],
+      { encoding: "utf8", windowsHide: true }).replaceAll("\r\n", "\n");
+    assert.equal(legacyWriterSource(file), original);
+    assert.notEqual(legacyWriterSource(file, source.replace(marker, marker + "extra: bool,")), original);
+  }
+});
+
 test("canonical R2 source-linkage policy stays pinned outside the isolated M3 dispatch",()=>{
   for(const [kind,hash] of [["evidence","a91999686be17067cad6aef35e1308e4fb2005266644ab39a7ffda2ca3708409"],["reflection","340360238d461959afc145795b1fd3cdeb7c09e5749c02d8ed3e6392b6e3ec7c"]]){
-    let policy=read(`src-tauri/src/schema_v5_${kind}_write.rs`).split("async fn prepare_write(")[0];
+    let policy=legacyWriterSource(`src-tauri/src/schema_v5_${kind}_write.rs`).split("async fn prepare_write(")[0];
     if(kind==="reflection"){
       for(const marker of ["CreateAnsweredModelTrial {\n","ReflectionWriteCommand::CreateAnsweredModelTrial {"]){
         const start=policy.indexOf('    #[cfg(feature = "android-pilot-online")]\n'+(marker.startsWith("Reflection")?"        ":"    ")+marker);
@@ -114,7 +139,7 @@ test("UX001 preserves accepted behavior-bearing blocks and protected contracts",
   // R3 adds readback-only historical model presentation; mutation handlers stay pinned above.
   const blocks=[["src/android-m2c/AndroidM2CApp.tsx","export function AndroidM2CApp","  if (storage !== \"ready\")","8def1e937883c2e6a11668616d4b7fde0c5364743fcfc883be15627971ea49ae"],["src/android-m2c/ReflectionJourney.tsx","export function currentEvidence","  return <section data-testid=\"m2c-journey\"","37d92d9dd85cec6df7bd602d2b8c5601009796339bc8f8ff2bec6100dc817c07"]];
   for(const [p,start,end,expected] of blocks){const code=read(p);assert.equal(createHash("sha256").update(code.slice(code.indexOf(start),code.indexOf(end))).digest("hex"),expected,p);}
-  for(const [p,expected] of [["src/android-m2c/androidM2CStore.ts","5c3e56b7c68d24b30988a26569da888489fa281fd4d4d5fbf3f48d66a785957e"],["src/ai/providers/placeholderProvider.ts","17f27a8dd71ad70a8c74f03dcd9a83824852dd70a317d1a3cf8cf99cefafda53"],["src/ai/harness/contextPacket.ts","bea4eab27ea715e42165f71ad8d953dee28695e9b888c03f9a3ccedb180e75c0"],["src/ai/harness/gateDecision.ts","68a72ff9d810c587188b66652835b3ee80c094c118e75f2f3824040096daaa56"],["src/ai/harness/reflectionResponse.ts","ea19c1d36933abca4528bf2a907ec6e8d6a2751d59b8de7bf87dd49f6b91f519"],["src/types/domain.ts","44a365a37e18212a57d578a1b36c39f22055bea873aeb76afb2640243e7fc784"],["src-tauri/src/android_m2c.rs","3da34a0aa4553cc1af47baf29e82da70b335eb860c9c4e00f5f7753eef62a560"],["src-tauri/src/schema_v5_android_reflection.rs","91fb6f37d224f82b94ed5a1fba9d3f1aea093002e6c787c1a89d54de447e6642"],["src-tauri/src/schema_v5_evidence_write.rs","67b8f93164069b46ee63fdbda72c48efc61991242fa9e2199e112ef08edd6593"],["src-tauri/src/schema_v5_reflection_write.rs","e188e83bad51d1c7f46b01b23071cb51947969e81867cd3cd3fee641fdd85fb2"],["src-tauri/tauri.android.conf.json","360eabf48c9cc0f5ebd5703d6b9ecf8ea6cbbb81f7473532ba8f480049fd93d4"]])assert.equal(createHash("sha256").update(read(p)).digest("hex"),expected,p);
+  for(const [p,expected] of [["src/android-m2c/androidM2CStore.ts","5c3e56b7c68d24b30988a26569da888489fa281fd4d4d5fbf3f48d66a785957e"],["src/ai/providers/placeholderProvider.ts","17f27a8dd71ad70a8c74f03dcd9a83824852dd70a317d1a3cf8cf99cefafda53"],["src/ai/harness/contextPacket.ts","bea4eab27ea715e42165f71ad8d953dee28695e9b888c03f9a3ccedb180e75c0"],["src/ai/harness/gateDecision.ts","68a72ff9d810c587188b66652835b3ee80c094c118e75f2f3824040096daaa56"],["src/ai/harness/reflectionResponse.ts","ea19c1d36933abca4528bf2a907ec6e8d6a2751d59b8de7bf87dd49f6b91f519"],["src/types/domain.ts","44a365a37e18212a57d578a1b36c39f22055bea873aeb76afb2640243e7fc784"],["src-tauri/src/android_m2c.rs","3da34a0aa4553cc1af47baf29e82da70b335eb860c9c4e00f5f7753eef62a560"],["src-tauri/src/schema_v5_android_reflection.rs","91fb6f37d224f82b94ed5a1fba9d3f1aea093002e6c787c1a89d54de447e6642"],["src-tauri/src/schema_v5_evidence_write.rs","67b8f93164069b46ee63fdbda72c48efc61991242fa9e2199e112ef08edd6593"],["src-tauri/src/schema_v5_reflection_write.rs","e188e83bad51d1c7f46b01b23071cb51947969e81867cd3cd3fee641fdd85fb2"],["src-tauri/tauri.android.conf.json","360eabf48c9cc0f5ebd5703d6b9ecf8ea6cbbb81f7473532ba8f480049fd93d4"]])assert.equal(createHash("sha256").update(legacyWriterSource(p)).digest("hex"),expected,p);
   const ui=read("src/android-m2c/AndroidM2CApp.tsx"),journey=read("src/android-m2c/ReflectionJourney.tsx");
   assert.match(ui,/<textarea autoFocus aria-describedby="m2c-source-hint" id="m2c-edit"/);
   assert.match(journey,/<textarea autoFocus aria-describedby="m2c-correction-help" id="m2c-correction"/);

@@ -21,6 +21,9 @@ mod evidence_lifecycle;
 mod evidence_write;
 #[path = "schema_v5_experience_write.rs"]
 mod experience_write;
+#[cfg(any(all(test, target_os = "linux"), all(target_os = "android", feature = "android-v15-understanding-a")))]
+#[path = "a_f1_host.rs"]
+pub(crate) mod a_f1_host;
 #[path = "schema_v5_historical_question_write.rs"]
 mod historical_question_write;
 #[path = "schema_v5_pattern_write.rs"]

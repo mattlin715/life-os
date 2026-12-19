@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.1",
+  "state_revision": 57,
+  "last_event_id": "android-pilot-byo-gemini-r1:0057",
+  "last_event_hash": "a2831bb260b31faf745ecd7470ca1f4bf676bdabd2f3c1252721bbbb35f1bb45",
+  "sprint_id": "android-pilot-byo-gemini-r1",
+  "mission_title": "Android Pilot settings and one Gemini question",
+  "status": "cancelled",
+  "current_phase": "cancelled",
+  "current_role": "orchestrator",
+  "review_cycle": 2,
+  "max_review_cycles": 3,
+  "human_approval_required": false,
+  "blocking_reason": "Item 1 source and bounded host tests complete; items 5/6 unimplemented because exact v5 cannot honestly represent typed feedback/supplement lineage. Proposed ADR-0013 needs Founder schema/upgrade review; no bypass or interim package.",
+  "blocked_phase": "implementation",
+  "resume_phase": "engineering_planning",
+  "active_decision_ids": [
+    "ANDROID-M3-GEMINI-R3-TYPED-MODEL-SCHEMA"
+  ],
+  "decision_resolution": null,
+  "last_completed_phase": "implementation",
+  "next_action": null,
+  "base_branch": "develop",
+  "working_branch": "codex/r3-gov-01-governance-candidate",
+  "repository_head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "working_tree_digest": "fa4e2d996da9113513f95870ca9c8e9d0cacc9b584427076d2a8db13cb86be91",
+  "artifacts": {
+    "current_mission": "ready",
+    "product_review": "approved_with_conditions",
+    "engineering_plan": "approved",
+    "engineering_report": "human_decision_required",
+    "theory_alignment_review": "pending",
+    "decision_required": "open",
+    "sprint_report": "human_decision_required"
+  },
+  "verification": {
+    "repository_verify": {
+      "status": "failed",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\verify.ps1",
+      "exit_code": 1,
+      "completed_at": "2026-11-17T17:01:26.738Z",
+      "repository_head": "26130b9106f9efe52496ca5de659879ddc85d3e8",
+      "working_tree_digest": "d22833455a4a88e9305100857a0754bec1534049465ab20cfbcb5658d2c1fac4"
+    },
+    "manual_ui": {
+      "status": "not_run",
+      "owner": "founder",
+      "completed_at": null,
+      "evidence_reference": null
+    }
+  },
+  "created_at": "2026-11-14T17:26:26.627Z",
+  "updated_at": "2026-11-28T07:54:47.677Z",
+  "sprint_disposition": {
+    "format": "life-os/sprint-disposition-record-v1",
+    "disposition": "cancelled",
+    "scope": "cancel-current-sprint-only",
+    "evidence": {
+      "path": "docs/validation/r3-disposition-20261128/founder-disposition.json",
+      "sha256": "2a94f7f01dab950b88a6f535ba8bf7476ab10de27e043e3b687d27edc82ca7ed",
+      "content": "{\n  \"format\": \"life-os/sprint-disposition-v1\",\n  \"disposition\": \"cancelled\",\n  \"sprint_id\": \"android-pilot-byo-gemini-r1\",\n  \"expected_sequence\": 56,\n  \"scope\": \"cancel-current-sprint-only\",\n  \"authorization_source\": \"direct-founder-chat\",\n  \"authorization_reference\": \"Founder explicit A/B/C acceptance and execution authorization in this Codex chat, 2026-11-28 Asia/Taipei; candidate 0e8e464c2a6057ec557f315571f3e9e0c80f550f\",\n  \"exact_founder_response\": \"> 我接受精確工具候選 `0e8e464c2a6057ec557f315571f3e9e0c80f550f`，接受本次僅有 Linux workflow 程序中斷恢復證據、Windows canonical 與跨平台斷電耐久性未驗的限制。\\n>\\n> 授權工程在已核對的 `/workspace/r3-governance-source` 執行下列限定操作：\\n>\\n> **A｜取消：** 起始 R3 為 `android-pilot-byo-gemini-r1`、sequence 56。重新核對來源、工具、控制面 hashes 與單 writer 後，將本次實際核定記為獨立 disposition 證據，使用官方入口取消本輪 sprint。schema 仍未解、ADR-0013 仍 Proposed，不代表功能完成、PASS、產品方向否決或能力授權。\\n>\\n> **B｜封存：** 僅在 A 成功、sequence 57、原事件前綴與取消前 checkpoint 完整核對後，執行一次官方 archive／idle reset。成功只到 idle。\\n>\\n> **C｜必要恢復：** 僅限 A／B 本次產生的中斷紀錄。核對精確 operation SHA、前後映像與 current bytes 後，使用官方 forward recovery。未知內容、衝突、不完整 preparing 或來源漂移均保全停止。\\n>\\n> 不授權手改 state/events、解除 schema gate、接受 ADR、Git stage／commit／push、merge／release 或啟動 A-F1。\",\n  \"retained_constraints\": {\n    \"schema_decision\": \"unresolved\",\n    \"adr_status\": \"unchanged\",\n    \"product_authority\": \"none\"\n  }\n}\n"
+    },
+    "checkpoint": {
+      "schema_version": "1.1",
+      "state_revision": 56,
+      "last_event_id": "android-pilot-byo-gemini-r1:0056",
+      "last_event_hash": "0c61f25a776dffcaf14b590f60423c9a742552efe7d17edc52672fc77516e88f",
+      "sprint_id": "android-pilot-byo-gemini-r1",
+      "mission_title": "Android Pilot settings and one Gemini question",
+      "status": "human_decision_required",
+      "current_phase": "human_decision_required",
+      "current_role": "orchestrator",
+      "review_cycle": 2,
+      "max_review_cycles": 3,
+      "human_approval_required": true,
+      "blocking_reason": "Item 1 source and bounded host tests complete; items 5/6 unimplemented because exact v5 cannot honestly represent typed feedback/supplement lineage. Proposed ADR-0013 needs Founder schema/upgrade review; no bypass or interim package.",
+      "blocked_phase": "implementation",
+      "resume_phase": "engineering_planning",
+      "active_decision_ids": [
+        "ANDROID-M3-GEMINI-R3-TYPED-MODEL-SCHEMA"
+      ],
+      "decision_resolution": null,
+      "last_completed_phase": "implementation",
+      "next_action": null,
+      "base_branch": "develop",
+      "working_branch": "codex/android-pilot-arm64-r1",
+      "repository_head": "26130b9106f9efe52496ca5de659879ddc85d3e8",
+      "working_tree_digest": "8b1b18aef869fda10066f7d9d93ec00b52c16dab309d692938a07ef244630aec",
+      "artifacts": {
+        "current_mission": "ready",
+        "product_review": "approved_with_conditions",
+        "engineering_plan": "approved",
+        "engineering_report": "human_decision_required",
+        "theory_alignment_review": "pending",
+        "decision_required": "open",
+        "sprint_report": "human_decision_required"
+      },
+      "verification": {
+        "repository_verify": {
+          "status": "failed",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\verify.ps1",
+          "exit_code": 1,
+          "completed_at": "2026-11-17T17:01:26.738Z",
+          "repository_head": "26130b9106f9efe52496ca5de659879ddc85d3e8",
+          "working_tree_digest": "d22833455a4a88e9305100857a0754bec1534049465ab20cfbcb5658d2c1fac4"
+        },
+        "manual_ui": {
+          "status": "not_run",
+          "owner": "founder",
+          "completed_at": null,
+          "evidence_reference": null
+        }
+      },
+      "created_at": "2026-11-14T17:26:26.627Z",
+      "updated_at": "2026-11-18T14:21:29.771Z"
+    },
+    "recorded_at": "2026-11-28T07:54:47.677Z"
+  }
+}

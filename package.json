@@ -50,7 +50,8 @@
     "dev:android:m2c:web": "vite --mode android-m2c",
     "android:m2c:build": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/android-m2c.ps1 -Action Build",
     "android:m2c:inspect": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/android-m2c.ps1 -Action Inspect",
-    "android:m2c:native": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/android-m2c-native-review.ps1"
+    "android:m2c:native": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/android-m2c-native-review.ps1",
+    "build:android:a:web": "tsc && vite build --mode android-v15-understanding-a"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.0.0",
