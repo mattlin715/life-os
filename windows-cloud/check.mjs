@@ -10,12 +10,12 @@ import assert from 'node:assert/strict';
 const root = realpathSync(resolve(process.argv[2]));
 const base = '0e8e464c2a6057ec557f315571f3e9e0c80f550f';
 const branch = 'codex/r3-gov-01-governance-candidate';
-const digest = 'a26cc26c04bbb894f2194e2aea4590608a36b17fce85373be2fb09900a10889d';
+const digest = '2be7278a2f4f91ddc4bd5d4d32ea592456664ee131fa2ba345f0dd2986fcc2e0';
 const hash = data => createHash('sha256').update(data).digest('hex');
 const git = (...args) => execFileSync('git',args,{cwd:root,encoding:'utf8'}).trimEnd();
 assert.equal(process.version,'v24.18.0');
-const list = readFileSync(new URL('../docs/validation/android-a-closeout-harness-pilot/formal25.json',import.meta.url));
-assert.equal(hash(list),'6bd6bdb65ae86abc39031f2c6b96005e2d7a5143c6b778a2d03fcd425956a313');
+const list = readFileSync(new URL('./validation30.json',import.meta.url));
+assert.equal(hash(list),'812af33010bbd7f9f5bd9ecf6c781ab2fc807bfecaef74c7aa9836d27dba0e58');
 const pins = JSON.parse(list);
 assert.equal(git('rev-parse','HEAD'),base);
 assert.equal(git('branch','--show-current'),branch);
@@ -44,19 +44,19 @@ for(const name of names){
 }
 assert.equal(paths.size,names.length);
 const raw = Buffer.from(JSON.stringify(map));
-assert.equal(hash(raw),'253f53c3d845418dd6cfeb51832813eb90c2002d401f4f18bfacdb1f6f1a8a09');
+assert.equal(hash(raw),'4787c9f5abe5411d6687eacf4e7dfe1227d5b9fe92e7be8f2a683bab0e66920f');
 const zipped = gzipSync(raw);
 const nativeGzipOS = zipped[9];
 zipped[9] = 3; // match original Linux gzip OS header only, after checking the uncompressed bytes
-assert.equal(hash(zipped),'be308f494cbc923c432fc885285e9c5e3390e292cb102b2631f2efac3294b631');
+assert.equal(hash(zipped),'54efc6b5902750ed3feae65a8575579f813f432cb3b410dfe48f1f33184f9685');
 const {repositorySnapshot} = await import(pathToFileURL(join(root,'scripts/ai-workflow.mjs')));
 const snapshot = repositorySnapshot(root);
 assert.deepEqual(snapshot,{head:base,branch,working_tree_digest:digest});
 const state = JSON.parse(readFileSync(join(root,'.ai/workflow/WORKFLOW_STATE.json')));
 assert.equal(state.sprint_id,'a-f1-host-feasibility-20261128');
-assert.equal(state.state_revision,25);
+assert.equal(state.state_revision,30);
 assert.equal(state.status,'validation');
 assert.equal(state.working_tree_digest,digest);
-assert.equal(state.last_event_hash,'4c49f75e25d442f91fe73cf70672176de5b110579609808b21c6a26c4a7e4db2');
-console.log(JSON.stringify({...snapshot,sequence:25,commits,history,objects:ids.length,files:names.length,
+assert.equal(state.last_event_hash,'682d5c08f8e192facd258c3028ee3b34f4fcbc3dc290232eea72325d5d9f13e2');
+console.log(JSON.stringify({...snapshot,sequence:30,commits,history,objects:ids.length,files:names.length,
   identities:paths.size,manifest:hash(list),raw:hash(raw),nativeGzipOS,linuxGzip:hash(zipped)}));
