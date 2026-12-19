@@ -1,0 +1,541 @@
+Life OS — Android A Closeout & Engineering Harness Pilot
+1. Founder 正式核定與工作模式變更
+本訊息為 Founder 正式授權，可作為本次 Mission 的授權原文保存及引用。
+
+經 Engineering Harness Evolution Review，Founder 已正式核定以下兩項決定。
+決定一｜Mission Mode 成為預設工程開發模式
+核定 Life OS 未來以 Mission Mode 作為一般完整工程任務的預設協作方式。
+- Founder 負責產品目標、核心價值、重大架構方向、風險接受與授權邊界。
+- Reviewer session 負責產品方向、架構、風險、驗收條件及獨立成果審閱。
+- Engineering session 在已授權的能力範圍內，自主完成工程規劃、技術決策、實作、除錯、測試、驗證及交付。
+取消普通工程工作額外的逐步請示要求。
+
+保留既有正式治理、安全限制、歷史 STOP、重大決策權限及尚未修改的 Repository 契約。
+
+此項核定不直接授權變更 Constitution、Product Harness Policy、ADR status、正式 workflow state machine 或永久自主部署權限。
+決定二｜Android A Closeout & Engineering Harness Pilot
+核定本次 Mission 作為上述工作模式的第一次正式試點。
+
+授權工程完成 Android A 限定成果的正式來源收斂、工程報告、必要驗證相容性修正、正式 validation 及授權範圍內可完成的後續工作。
+
+同時授權使用專用 GitHub candidate branch 交付本次成果及必要證據。
+
+本次採用完整 Mission 授權，不需要每個子任務另外取得 Founder 批准。
+2. Engineering Agent 自主執行原則
+本次請以完整工程成果為單位工作。
+
+你可以自行決定：
+- 任務拆解與實作順序。
+- 技術調查方式。
+- 程式碼抽取與必要重構。
+- 測試策略與合成 fixture 設計。
+- 工具、環境及依賴診斷。
+- 除錯方法。
+- 修正與回歸順序。
+- 證據整理方式。
+- 可安全並行或獨立推進的工作。
+你需要對最終工程正確性、資料安全性、驗證可信度以及交付完整性負責。
+不需要重新請示的普通工程問題
+以下事項在本 Mission 既有授權範圍內，由你自行處理：
+- Syntax Error。
+- Build Error。
+- TypeScript／Rust／PowerShell 一般工程錯誤。
+- Test Fixture Failure。
+- Parser Failure。
+- Output Adapter Failure。
+- Script Path Discovery。
+- Toolchain 路徑與版本辨識。
+- 已核定版本的工具與依賴取得。
+- 文件格式及空白問題。
+- 合成測試失敗與必要補測。
+- 可逆且所有權明確的工程環境操作。
+- 已授權範圍內的來源修正及重構。
+- 本次明確授權的驗證相容性修正。
+- 工程報告事實與格式更正。
+- 一般 Git candidate 交付問題。
+上述問題發生時，請自行診斷、修正、驗證並繼續。
+
+不要將普通工程問題轉換成新的 Founder Decision。
+
+不要每完成一個中間步驟就停止等待下一個 Prompt。
+3. Mission Objective
+完成已接受 Android A／Zenfone 10 限定工程成果的正式工程收尾。
+
+同時使用這個任務驗證 Mission Mode 是否能夠減少不必要的人工介入與治理成本，保留原有工程品質、安全性及可追溯性。
+
+本輪沿用現有活動 mission，不另建平行 workflow 或第二個活動 mission。
+
+最終期待取得：
+1. 與已接受 Android 候選一致的正式工程來源。
+2. 完整且事實正確的 Engineering Report。
+3. 已處理本次具體驗證相容性問題的工程候選。
+4. 符合原有安全要求的受影響測試與回歸證據。
+5. 正式 workflow 合法進入 validation。
+6. 在合格環境可用時完成 Windows canonical 及真實結果登記。
+7. 一個其他 session 可以直接獨立審閱的固定 GitHub commit。
+8. 清楚列出真正剩餘的外部阻擋及必要 Founder 決策。
+不為本次試點另外建立大型 Harness Framework、通用 Task Graph Engine 或多 Agent 管理平台。
+4. Fixed Baselines
+Repository
+https://github.com/mattlin715/life-os
+正式活動 checkout
+/workspace/r3-governance-source
+預期 HEAD：
+0e8e464c2a6057ec557f315571f3e9e0c80f550f
+預期 branch：
+codex/r3-gov-01-governance-candidate
+正式活動 mission
+Sprint ID:
+a-f1-host-feasibility-20261128
+
+Phase:
+implementation
+
+Sequence:
+23
+
+Review cycle:
+0/3
+預期正式工作樹 digest：
+301043b1bc1e9553119eb931d7e1394e28a62d7ca43c9312bb197c7fae11c544
+預期正式 index SHA-256：
+d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7
+以上為先前正式盤點座標，執行前重新核對。若因環境恢復、正常 Git metadata 或其他原因出現差異，先判斷是否真的涉及來源或控制面內容漂移，不因單純可解釋且無害的 metadata 差異反覆請示。
+已接受 Android A 候選
+Branch:
+codex/a-android-synthetic-candidate
+
+Commit:
+11cf43bbf6b0b44b0fba7f779ff979f84b681fbb
+正常 APK 建包來源
+9404e2e10849efa43314109b9b4255dad3beab5a
+正常 APK
+Version: 0.3.15
+versionCode: 16
+Package: com.lifeos.review.v15.a
+ABI: ARM64
+Size: 34,732,766 bytes
+
+SHA-256:
+659673fb891b8971168f5311dc4df0981bb71893834d120a479f1a3eaf466e83
+已接受 Linux host 候選
+82e8b46765042856818f84db20437b0c6af8460d
+正式接受操作證據：
+20580b827c5a71fcd118ec6ac656de6eeeeb7b67
+主要證據入口
+- Android A 最終補證
+- 正常版人工確認
+- B1＋B2 原始案例映射
+- 正式保全清單
+- 正式 Android Engineering Plan
+5. Founder 成果接受及 Reviewer 正式結論
+Founder 接受紀錄
+本訊息再次明確確認：
+Android A／Zenfone 10 限定工程成果已由 Founder 接受。
+
+接受對象為：
+11cf43bbf6b0b44b0fba7f779ff979f84b681fbb
+接受範圍包含：
+- Android A 離線合成候選核心工程。
+- Zenfone 10 最小操作旅程。
+- Fresh initialization。
+- 保存、修訂、刪除與新程序讀回。
+- B1 生命週期、保存及 receipt 補證。
+- B2 限定 R1 Android 平台補證。
+- 正常版0.3.15同簽更新、冷啟動及資料保全。
+- 正常版首頁人工確認。
+保留原有全部失敗、證據限制及未驗項目。
+
+本次接受不等於完整 v15、Windows canonical、Pixel 7、production、真實資料、B 真實 AI 或其他未核定能力的接受。
+Founder 正常版人工觀察原文
+手機上的 Life OS 正常顯示「今天」頁面，且原有片刻仍然可見，沒有儲存錯誤
+
+Reviewer 最終獨立審閱原文
+是。Android A／Zenfone 10 的 B1＋B2 補證，已足以支持 Founder 接受本階段限定工程成果。
+
+本次獨立審閱通過。沒有發現仍阻擋限定成果接受的必要缺項，也不建議再要求你操作手機或重跑九組案例。
+
+可以開始下一階段 v15 產品開發規劃。
+
+以上提供工程端此前缺少的 Reviewer 結論引用。
+
+不需要另行要求 Founder 傳遞相同文字，不需要重新進行該輪獨立審閱。
+
+此結論不替代正式 Theory Alignment Review。
+6. 正式工程來源同步授權
+授權將已接受候選中適用的工程來源同步至正式活動 checkout。
+
+前次雙方盤點均確認：
+類別	數量
+已存在但內容不同的工程檔案	14
+正式區尚缺的一般來源、文件及測試	19
+隔離 Android 平台測試資產	41
+合計	74
+允許依已確認的74份工程差異進行保全及同步。
+
+同時允許為本次明確授權的驗證相容性修正，增加必要且直接相關的測試、工程工具與文件差異。
+必須保護
+- 原有正式活動控制面。
+- 狀態與完整舊事件前綴。
+- R3 archive。
+- R3 cancellation／archive receipts。
+- R3 原始處置證據。
+- 無關的既有工作。
+- 原 Git index。
+- 所有不可重製的原始證據。
+- 已接受候選的歷史 commit。
+候選 branch 內的下列狀態屬於歷史基準：
+android-pilot-byo-gemini-r1
+human_decision_required
+sequence 56
+不得用它覆蓋正式活動控制面。
+
+不得重新處置 R3。
+
+額外9,897份候選驗證證據原則上沿用固定 GitHub SHA 及證據索引，不整批複製回活動工作樹。
+APK 版本差異
+既有 Git config 的0.3.11／vc12與正常 APK 建包鏡像的0.3.15／vc16差異已知。
+
+保留實際建包時的版本覆寫與 hash 對應。
+
+允許同步更正已經過時的工程文件及目前交付版本說明，但不得因此宣稱 Git 原始 config 與先前實際建包輸入完全相同。
+
+本輪不需要重新建包。
+7. Engineering Harness 最小相容性修正授權
+Reviewer 在本次 Architecture Review 發現兩項具體問題。
+問題 A｜歷史 Windows Founder Package allowlist
+相關程式：
+scripts/founder-dogfood-package.mjs
+scripts/founder-dogfood-package.node-test.mjs
+scripts/verify.ps1
+原有 Windows Founder package source contract 會檢查全 repository 的 tracked diff 及 non-ignored untracked paths。
+
+依正式保全清單靜態推演：
+- 正式同步前，預計39個路徑位於歷史 allowlist 外。
+- 同步後，預計99個路徑位於歷史 allowlist 外。
+其中可能包括 Android A、A-F1、隔離平台測試、R3 archive、治理 receipts 及先前處置證據。
+
+以上為靜態預測，實際結果須自行核對。
+
+本次明確授權你調查並修正這項跨任務驗證耦合。
+
+你可以自行決定技術方案，不必逐個檔案請示。
+
+優先讓歷史 package 的安全檢查正確約束原本受保護的工程行為，避免無關且合法的新工程差異造成永久阻擋。
+
+允許修改直接相關的 source contract、驗證工具、對應測試及必要文件。
+
+必須證明：
+- 原 Windows Founder package 的產品身分與設定保護仍然成立。
+- 原有禁止行為仍然被拒絕。
+- 未授權的相鄰路徑及範圍擴張仍可被識別。
+- 合法的 Android A 工程差異可以通過適用的檢查。
+- 歷史安全契約沒有被實質削弱。
+- 修正前失敗與修正後回歸均保留。
+不得採用下列方式求 PASS：
+- 全面放行所有路徑。
+- 直接忽略全部 untracked。
+- 無依據地刪除 assertion。
+- 關閉原測試。
+- 隱藏失敗。
+- 將當前所有差異自動認定為安全。
+- 修改產品或安全政策來配合測試。
+- 建立無約束的 bypass。
+- 透過未授權的 commit、reset 或清理工作樹，使差異暫時消失。
+若發現原安全意圖與新設計確實無法同時成立，才將該項升級為 Founder／Reviewer 決策。
+問題 B｜歷史證據引用與 Markdown 相容性
+目前：
+tests/android-a-platform/README.md
+引用：
+../../docs/validation/android-a-b1b2-guarded-20261217/INDEX.md
+該目標文件不在74份同步範圍內。
+
+請核對本機 Markdown 驗證及其他類似問題，自主採用最小合理修正。
+
+可使用固定 commit 永久連結、明確歷史索引或其他保持可追溯性的方式。
+
+不得為解決單一文件連結而強制回填全部歷史證據。
+其他相容性缺陷
+若發現與本次正式來源同步直接相關的其他普通驗證相容性問題，可在相同原則下自主修正。
+
+本次不授權全面重寫 verification framework、CI 平台、正式 workflow 契約或 revision policy。
+8. Verification Strategy
+本次採用分層驗證方式執行日常工程工作。
+Fast Verification
+- 基本格式與語法。
+- 局部型別檢查。
+- 修改模組直接測試。
+- 相關安全不變條件。
+Affected Verification
+- 受影響工程 contract tests。
+- 必要 caller 回歸。
+- 新增具體負向測試。
+- 必要的資料完整性與拒絕案例。
+- 證據及來源相容性。
+Full Repository Verification
+原有 Windows canonical 仍然有效：
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1
+不得以 Linux、Android 或局部測試 PASS 假冒正式 canonical。
+
+既有結案案例不進行無關的全面重跑，但正式 canonical 本身要求執行的項目仍依原契約執行。
+Evidence Integrity
+明確區分：
+1. 可重建的 Synthetic Fixtures。
+2. 不可任意修改的 Authoritative Evidence。
+3. 可重新產生的 Build Output。
+4. 仍被測試依賴的 Historical Fixtures。
+5. 持續追加的 Live Operational Logs。
+允許對本輪自行建立、確定可重建且完全擁有的暫存資料進行必要管理。
+
+不得刪除歷史證據、唯一原件、未確認所有權的資料或其他 session 的工作。
+
+不得使用可能污染權威原件的 hard link 共用可寫工作副本。
+9. Windows Canonical 執行與環境授權
+授權你自主調查及使用既有、明確可存取、無新增費用與帳號權限的合格隔離 Windows 環境。
+
+若已有符合條件的遠端 Windows 環境，允許：
+- 建立本 Mission 專用隔離驗證工作區。
+- 精確建立正式來源鏡像。
+- 取得既定版本工具及必要 native 前置。
+- 依現有 lockfiles 安裝依賴。
+- 執行完整 Windows canonical。
+- 診斷及修正本次授權範圍內的普通工程問題。
+- 保存完整原始輸出、失敗、實際退出碼及 hashes。
+- 核對正式 HEAD、適用 branch、工作樹 digest 及來源一致性。
+- 依官方入口登記真實驗證結果。
+不得用其他來源的結果冒充正式來源驗證。
+
+正式 Cloud checkout 持續作為唯一 workflow writer。
+
+若目前沒有可用 Windows 環境：
+1. 不要因此停止所有其他工程工作。
+2. 自行完成所有無需 Windows 即可完成的授權工作。
+3. 準備必要的可重現來源移交與執行方式。
+4. 優先考慮完全遠端、隔離且低維護成本的方法。
+5. 在整體交付時集中說明剩餘選項、費用、權限與最小 Founder 決策。
+不自行購買服務、建立付費 VM、新增帳號權限、修改 CI 執行權限或降低安全設定。
+
+不預設要求 Founder 在私人電腦上自行建立完整開發環境。
+10. 正式 Engineering Report 及 Workflow 授權
+授權在正式來源完成收斂並核對後：
+- 更新正式 Engineering Report。
+- 保留 Linux host 原始接受紀錄。
+- 引用本訊息提供的 Android Founder 接受及 Reviewer 原文。
+- 保存 Android A 完整成果及必要限制。
+- 記錄實際來源、差異、工作樹 digest、測試與驗證結果。
+- 透過官方入口登記 completed_with_follow_up。
+- 依現有正式契約進入 validation。
+- 在取得合格 canonical 結果後，登記真實 repository verification。
+預計流程：
+implementation / 23
+        ↓
+Engineering Report
+        ↓
+validation
+        ↓
+Windows canonical
+        ↓
+record-verification
+        ↓
+等待正式 Theory Alignment Review
+實際 sequence 以每次官方操作前後的真實狀態為準。
+
+不直接手改 state／events。
+
+不以 Android 裝置證據假填現有 Windows scoped manual UI 欄位。
+
+若 Windows 尚未執行，repository verification 誠實維持適用的未執行狀態。
+
+本次不授權：
+- 正式 Theory Alignment Review approved。
+- Sprint Report completed。
+- Workflow completed。
+- Archive／idle reset。
+- 啟動新的 mission。
+- 修改正式 workflow transition contract。
+- 變更既有 max_review_cycles。
+- 解除 M2-D／036 STOP。
+11. GitHub Candidate 交付授權
+授權以以下受審候選為起點：
+11cf43bbf6b0b44b0fba7f779ff979f84b681fbb
+建立本次專用 branch：
+codex/android-a-closeout-harness-pilot
+允許使用獨立發布 checkout，自主完成：
+- 必要的 branch 建立。
+- 來源及差異核對。
+- 本次適用的程式、工具及測試修正。
+- 工程文件。
+- 正式工程報告與控制面操作證據的適當副本。
+- 驗證 logs、hashes、必要失敗及證據索引。
+- stage。
+- commit。
+- push。
+- 遠端 SHA 核對。
+- 必要的追加修正 commit。
+本 Mission 範圍內的正常追加交付不需要逐次取得 Founder 授權。
+
+正式活動 checkout 不切換到發布 branch。
+
+不得：
+- 改寫原候選或審閱歷史。
+- Force-push。
+- 修改 develop／master／main。
+- Merge。
+- Release。
+- 上傳 secrets、真實使用者資料或未授權私人材料。
+候選 branch 的歷史 .ai 不作正式活動控制面。
+
+必要正式流程證據可放在明確標示的獨立驗證目錄。
+
+最終交回完整 commit SHA 與固定證據連結。
+
+Git 發布不構成 Founder 成果接受。
+12. Progress-based Error Recovery
+本次不額外設定普通工程 Debug 的固定修正次數。
+
+在以下條件成立時，請自主繼續：
+- 有新的診斷資訊。
+- 有不同且合理的根因假設。
+- 有可驗證的工程進展。
+- 有更安全或更簡潔的替代方案。
+- 工作仍在核定權限及合理資源範圍內。
+- 失敗可以安全重現或修正。
+不要無新資訊地反覆執行相同命令。
+
+不要為取得 PASS 而無限消耗時間、磁碟、算力或外部資源。
+
+普通編譯及測試修正不自行升級為正式 review revision。
+
+若正式 workflow 已經要求進入 revision 或 human decision，仍依現有契約處理，不得繞過。
+
+涉及有副作用且結果未知的操作，必須先查明實際結果及所有權，不得盲目重送。
+
+對原有高風險操作的單次限制及既有 STOP，持續完整遵守。
+13. Long-running Autonomous Execution
+請在內部自行維護必要的任務分解及依賴關係。
+
+某一工作項目被阻擋時，繼續其他已授權、安全且與該項目無依賴的工作。
+
+例如：
+- Windows 主機不可用，仍可完成來源同步、受影響測試、驗證相容性處理、報告及交接準備。
+- 某項驗證環境不足，仍可進行其他適用的工程回歸。
+- 某項技術方案不可行，可以自主選擇其他符合原安全標準的方法。
+- 某個問題需要 Founder 決定，先完成其他能確定推進的工作。
+不需要每完成一個子項目就停止並回報。
+
+可提供必要的簡短進度更新，不需等待我的回覆才繼續。
+
+只在真正的決策依賴或正式全域 gate 成立時停止相應工作。
+14. Hard Constraints｜不可突破的邊界
+完整保留：
+- We Build Mirrors, Not Oracles。
+- Constitution。
+- Book Zero／Book One 權威順序。
+- User Agency。
+- Evidence 與 AI Inference 分離。
+- Privacy、Consent、Provenance。
+- Local-first。
+- 既有資料完整性與拒絕語意。
+- Schema 15001。
+- Tx P、唯一 Tx E、CAS、receipt。
+- 限定 R1。
+- 正式資料與合成 fixture 隔離。
+- Hard link 與檔案身分安全。
+- Native resource ownership。
+- 既有 Git 與 Release 安全邊界。
+禁止：
+- 修改 Constitution。
+- 變更 Product Harness 行為政策。
+- 接受或變更 ADR status。
+- 接受 ADR-0013。
+- 解除 R3 原 schema 未決事項。
+- 解除 M2-D／036 STOP。
+- 操作原 M2-D native runtime。
+- 操作手機或重建 APK。
+- 重跑 B1／B2 實機補證。
+- 使用真實使用者資料。
+- 新增模型、金鑰或 provider 傳輸。
+- 修改產品使用者語義。
+- 新增資料遷移、同步或 production 能力。
+- 擅自清除未知資料或程序。
+- 建立替代 workflow 繞過 gate。
+- 偽造完成、PASS、Founder 授權或獨立審閱。
+- 隱藏中間失敗或覆蓋原始失敗證據。
+15. Genuine Stop Conditions
+只有遇到下列真正的停止條件，才需要升級處理：
+1. 正式來源、資料或控制面出現無法安全調和的衝突。
+2. 必須改變產品語義、核心架構、信任模型或資料生命週期。
+3. 必須降低原本的安全或驗證標準。
+4. 必須操作真實資料、不可逆資源或所有權不明的程序。
+5. 必須新增費用、帳號權限或降低安全設定。
+6. 超出本次明確授權的 Git、外部傳輸或工程範圍。
+7. 正式 workflow 契約要求 human decision 或其他必要停止。
+8. 已完成所有其他安全工作，剩餘工作缺乏必要外部條件。
+9. 已無合理的新資訊、新方法或安全推進方式。
+發生時請集中提供：
+- 具體問題。
+- 原因及現有證據。
+- 已嘗試的方法。
+- 已完成且可保留的成果。
+- 剩餘可行選項。
+- 你的推薦方案。
+- 真正需要 Founder 決定或提供的最小事項。
+請明確區分技術問題、缺少權限、缺少外部資源及產品決策。
+16. Acceptance Criteria
+本輪工程交付至少需要符合以下要求：
+- 正式來源與已接受候選之間的差異已完成核對及授權範圍內的收斂。
+- 既有工作、控制面、R3 archive／receipts 完整保留。
+- APK 來源及版本差異如實記錄。
+- Engineering Report 完整反映已接受成果與未驗限制。
+- 歷史 Windows package 耦合問題有實際診斷與適用修正。
+- 原安全要求具有正向及負向回歸證據。
+- 文件引用可追溯。
+- 正式 workflow 依授權合法推進。
+- Windows canonical 取得真實結果，或在環境不可得時明確交付剩餘阻擋及可執行方案。
+- 所有工程成果具備固定 GitHub SHA 及可跨 session 閱讀的必要證據。
+- 沒有因普通工程錯誤要求 Founder 反覆批准。
+如果部分驗收因外部條件尚未成立，請明確標示部分完成與阻擋範圍，不擴大 PASS。
+17. Final Delivery
+任務完成或達到真正授權邊界時，集中交付一份精簡報告。
+
+包含：
+1. 完整 GitHub commit SHA 及 branch。
+2. 實際完成的工程成果。
+3. 正式 checkout 與已接受候選的來源對照。
+4. Harness 相容性問題、修正方式與原有安全保障。
+5. 實際修改檔案及 diff。
+6. 驗證命令、命中數、actual exits 及失敗保留。
+7. 正式 workflow 真實狀態。
+8. Windows canonical 真實結果或剩餘外部條件。
+9. 未完成事項及適用限制。
+10. 需要 Founder 決定的最小事項。
+11. 固定證據索引與必要文件。
+另外，作為第一次 Mission Mode 試點，請簡短記錄：
+- 自主處理了哪些原本可能需要逐次請示的工程問題。
+- 實際需要 Founder 介入幾次。
+- 哪些現有 Harness 機制提供了實質安全價值。
+- 哪些機制造成了不必要的工作。
+- 後續最值得精簡的具體項目。
+不需要為此另建監控系統、通用 Harness 或大型報告。
+18. Execution Instruction
+以上為完整 Founder 授權及 Mission 定義。
+
+請立即依此開始工作，自主完成所有已授權且可以安全完成的事項。
+
+不需要先回覆一份新的工程計畫等待批准。
+
+不需要針對普通工程問題重新申請授權。
+
+不需要我在 Engineering session 與 Reviewer session 之間反覆轉傳中間技術問題。
+
+若有適用的正式 Repository 前置程序，依現有合法契約執行。若確實需要新的治理決策，清楚指出具體契約依據及不可替代的原因。
+
+請持續推進至整體工程成果可供獨立審閱，或所有剩餘工作均受真正停止條件限制。
+
+最終停止於：
+
+「Android A Closeout & Engineering Harness Pilot 工程成果待獨立審閱」
+
+或在仍有外部必要條件時：
+
+「Android A Closeout & Engineering Harness Pilot 已完成全部可執行工作，待必要外部條件」

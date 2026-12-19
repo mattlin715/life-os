@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "node",
+    "scripts/founder-dogfood-package.mjs",
+    "verify-source",
+    "--root",
+    "."
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T09:29:10.013075+00:00",
+  "exit": 1,
+  "start": "2026-12-19T09:29:09.968336+00:00"
+}

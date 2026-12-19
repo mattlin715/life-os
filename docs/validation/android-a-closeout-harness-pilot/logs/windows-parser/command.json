@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "powershell",
+    "-NoProfile",
+    "-Command",
+    "$errors=$null; $null=[System.Management.Automation.Language.Parser]::ParseFile('/workspace/android-closeout-pilot-11cf43b/evidence/windows/Invoke-CanonicalOnce.ps1',[ref]$null,[ref]$errors);if($errors.Count){$errors;exit 1};'Parsed only'"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T09:34:57.728251+00:00",
+  "exit": 0,
+  "start": "2026-12-19T09:34:57.493013+00:00"
+}

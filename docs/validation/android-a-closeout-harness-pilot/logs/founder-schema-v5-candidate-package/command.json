@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "node",
+    "--test",
+    "scripts/founder-schema-v5-candidate-package.node-test.mjs"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T09:29:08.741097+00:00",
+  "exit": 0,
+  "start": "2026-12-19T09:29:08.635952+00:00"
+}

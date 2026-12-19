@@ -1,10 +1,10 @@
 # Android A B1+B2 isolated platform proof
 
-This is an authorized test harness. Initial device results and failures are preserved separately; remaining cases and the updated candidate are pending device execution. It does not register workflow artifacts or replace the product verifier/writer.
+This is an authorized test harness. Archived runs and failures are listed in the [Zenfone 10 results](https://github.com/mattlin715/life-os/blob/11cf43bbf6b0b44b0fba7f779ff979f84b681fbb/docs/validation/android-a-b1b2-zenfone10-20261218/INDEX.md). Do not rerun archived controllers. It does not register workflow artifacts or replace the product verifier/writer.
 
 ## Guarded continuation on the Zenfone 10
 
-Use only the controller and APK pair in the [guarded device handoff](../../docs/validation/android-a-b1b2-guarded-20261217/INDEX.md).
+The historical controller and APK pair are in the [guarded device handoff](https://github.com/mattlin715/life-os/blob/11cf43bbf6b0b44b0fba7f779ff979f84b681fbb/docs/validation/android-a-b1b2-guarded-20261217/INDEX.md).
 The previous controller sections describe archived batches. The original r10
 attempt to wrap Tauri invoke failed on a read-only property. Retain its
 B1-01 result and the independently reconciled first source as protected data.

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "node",
+    "/workspace/android-closeout-pilot-11cf43b/evidence/windows/mirror.mjs",
+    "pack",
+    "/workspace/r3-governance-source",
+    "/workspace/android-closeout-pilot-11cf43b/transfer"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T09:34:32.411378+00:00",
+  "exit": 0,
+  "start": "2026-12-19T09:34:31.772809+00:00"
+}

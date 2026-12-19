@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "node",
+    "--test",
+    "scripts/ordinary-schema-v5-review-package.node-test.mjs"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T09:29:08.875966+00:00",
+  "exit": 0,
+  "start": "2026-12-19T09:29:08.775171+00:00"
+}

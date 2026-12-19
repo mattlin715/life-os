@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "cwd": "/workspace/android-closeout-pilot-11cf43b/publish",
+      "exit": 2,
+      "stderr": "",
+      "stdout": "docs/validation/android-a-closeout-harness-pilot/engineering.patch:7: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:24: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:32: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:55: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:67: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:80: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:101: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:107: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:141: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:178: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:188: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:245: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:306: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:343: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:565: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:568: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/engineering.patch:570: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/guard-order.diff:4: trailing whitespace.\n+ \ndocs/validation/android-a-closeout-harness-pilot/links.ps1:22: new blank line at EOF.\ndocs/validation/android-a-closeout-harness-pilot/logs/android-m1-contract/stdout.log:24: trailing whitespace.\n+  \ndocs/validation/android-a-closeout-harness-pilot/logs/android-m1-contract/stdout.log:26: trailing whitespace.\n+  \ndocs/validation/android-a-closeout-harness-pilot/logs/android-m2a-contract/stdout.log:25: trailing whitespace.\n+  \ndocs/validation/android-a-closeout-harness-pilot/logs/android-m2a-contract/stdout.log:27: trailing whitespace.\n+  \ndocs/validation/android-a-closeout-harness-pilot/logs/android-m2c-contract/stdout.log:36: trailing whitespace.\n+  \ndocs/validation/android-a-closeout-harness-pilot/logs/android-m2c-contract/stdout.log:39: trailing whitespace.\n+  \ndocs/validation/android-a-closeout-harness-pilot/logs/android-m2c-contract/stdout.log:59: trailing whitespace.\n+  \ndocs/validation/android-a-closeout-harness-pilot/logs/android-m2c-contract/stdout.log:62: trailing whitespace.\n+  \ndocs/validation/android-a-closeout-harness-pilot/logs/final-founder-dogfood-package/stdout.log:46: trailing whitespace.\n+  \ndocs/validation/android-a-closeout-harness-pilot/logs/final-founder-dogfood-package/stdout.log:48: trailing whitespace.\n+  \n"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        "scripts/",
+        "docs/dev/",
+        "tests/"
+      ],
+      "cwd": "/workspace/android-closeout-pilot-11cf43b/publish",
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "stage": "before publication-check note and hashes refresh"
+}

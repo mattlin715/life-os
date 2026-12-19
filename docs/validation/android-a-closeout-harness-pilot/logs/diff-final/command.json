@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T09:31:30.163770+00:00",
+  "exit": 0,
+  "start": "2026-12-19T09:31:30.142767+00:00"
+}

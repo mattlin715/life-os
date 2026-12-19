@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
-import { access, open, readFile, stat, writeFile } from "node:fs/promises";
+import { access, lstat, open, readFile, realpath, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -261,7 +261,60 @@ export async function sha256File(filePath) {
   });
 }
 
-export async function validateSourceContract(root, { inspectGit = true } = {}) {
+// Repository verification may see preserved, untracked inputs from an accepted
+// successor. The package build and verify-source CLI never select this policy.
+// Pins are reviewed with code, never generated from the checkout at runtime.
+const inventory = "scripts/founder-repository-inputs.json";
+const inventoryDigest = "e2a73992361a93c973088f0eed1efa069a6ac2f4ecd2c4949ee72ebf8d39adce";
+
+async function readSingleFile(root, item) {
+  const file = path.join(root, item);
+  const info = await lstat(file);
+  assert(info.isFile() && info.nlink === 1 && await realpath(file) === file,
+    `Expected a private regular file for repository input: ${item}`);
+  return readFile(file);
+}
+
+async function checkChangedPaths(root, repositoryCheck) {
+  // NUL delimiters preserve spaces, tabs and newlines. Keep both paths of
+  // renames and check staged changes even if the worktree restores HEAD.
+  const list = (args) => runGit(root, args).split("\0").filter(Boolean);
+  const tracked = new Set([
+    ...list(["diff", "--no-renames", "--name-only", "-z", "HEAD", "--"]),
+    ...list(["diff", "--cached", "--no-renames", "--name-only", "-z", "HEAD", "--"]),
+  ]);
+  const untracked = list(["ls-files", "--others", "--exclude-standard", "-z"]);
+  const paths = [...new Set([...tracked, ...untracked])].sort();
+  const outside = paths.filter((item) => item.includes("\\") || !isFounderPackageChangedPathAllowed(item));
+  if (!outside.length) return;
+
+  const failure = "Changed paths outside the Founder package allowlist: ";
+  assert(repositoryCheck, failure + outside.join(", "));
+  // Reject tracked inventory changes (including deletion) before reading it.
+  for (const item of outside) assert(!tracked.has(item), failure + item);
+  const base = await realpath(root);
+  const data = await readSingleFile(base, inventory);
+  assert(createHash("sha256").update(data).digest("hex") === inventoryDigest,
+    "Repository input inventory changed.");
+  const pins = JSON.parse(data).sha256;
+  for (const item of outside) {
+    if (item === inventory) continue;
+    assert(Object.hasOwn(pins, item), failure + item);
+    const bytes = await readSingleFile(base, item);
+    assert(createHash("sha256").update(bytes).digest("hex") === pins[item],
+      `Repository input content changed: ${item}`);
+  }
+}
+
+export function validateRepositorySourceContract(root) {
+  return validateContract(root, true, true);
+}
+
+export function validateSourceContract(root, { inspectGit = true } = {}) {
+  return validateContract(root, inspectGit, false);
+}
+
+async function validateContract(root, inspectGit, repositoryCheck) {
   const basePath = path.join(root, "src-tauri", "tauri.conf.json");
   const overridePath = path.join(root, "src-tauri", "tauri.founder-dogfood.conf.json");
   const packagePath = path.join(root, "package.json");
@@ -332,15 +385,7 @@ export async function validateSourceContract(root, { inspectGit = true } = {}) {
   );
 
   if (inspectGit) {
-    const changed = runGit(root, ["diff", "HEAD", "--name-only", "--"])
-      .split(/\r?\n/)
-      .filter(Boolean);
-    const untracked = runGit(root, ["ls-files", "--others", "--exclude-standard"])
-      .split(/\r?\n/)
-      .filter(Boolean);
-    const paths = [...new Set([...changed, ...untracked].map(normalizeRepositoryPath))].sort();
-    const outside = paths.filter((item) => !isFounderPackageChangedPathAllowed(item));
-    assert(outside.length === 0, `Changed paths outside the Founder package allowlist: ${outside.join(", ")}`);
+    await checkChangedPaths(root, repositoryCheck);
     const ignoreCheck = spawnSync(
       "git",
       ["check-ignore", "--quiet", "--no-index", ".artifacts/windows-founder-dogfood-r1/review-placeholder.exe"],

@@ -1,0 +1,38 @@
+{
+  "docs/dev/09_Windows_Founder_Dogfooding_Package_R1.md": {
+    "accepted": "f08043c0a657ede32f46c1c2925071b3fb28d9f8c6e6cba53e8d3d83872b392a",
+    "pilot": "d28aa707fa217632e3891571d9496a16f71980a6014e2da671b53e87a2d56366"
+  },
+  "docs/dev/30_Android_A_Synthetic_Candidate.md": {
+    "accepted": "2df5e212b4760ef3ba5bd5ed39dfc99ca956349e9cfb6e79d4417238bc64a0cf",
+    "pilot": "f74089bb259d5ca7cfacf4cc41af11a3d52ffca3d8d3df7e6764144c47de2f25"
+  },
+  "scripts/android-m1-contract.node-test.mjs": {
+    "accepted": "ee6f61cfb5ce6a81f55a389c14524e2a40788ccb9b1beb89d398ad7e28169af7",
+    "pilot": "b21bc9394adcfd7a873d71d59a69be24eef75fcc37223cc4ba3015b7969d2913"
+  },
+  "scripts/android-m2a-contract.node-test.mjs": {
+    "accepted": "6f44840161cb5942e19bfdacd3dddee3e8f88943eb642a7ab5cd5258726f730c",
+    "pilot": "0555933ad22e45ce2312ee44890064fbf24a6fed15eb4dc94fb1db555391c220"
+  },
+  "scripts/android-m2c-contract.node-test.mjs": {
+    "accepted": "f560cc971ab931ed70bcc84ca1f91e167e20c76e16399f6f273f6fac0e1d271c",
+    "pilot": "db5d90029c89a2d45453fad36a2aca1122a4831f8b717c545913d041270a69a3"
+  },
+  "scripts/founder-dogfood-package.mjs": {
+    "accepted": "dfcd0eb8323acfc7dd79ae19e4e5282f409b3753fe02dd014aa127ca9e0a447f",
+    "pilot": "faeb83e50d0be04f727fb3bc948a83e29492cd7355d56266ae2a3f3e9d9a6c22"
+  },
+  "scripts/founder-dogfood-package.node-test.mjs": {
+    "accepted": "82f1fc01b5aef727cb08cefeb026fa1bef92eccd2ac9c2f88f35c45b650ec508",
+    "pilot": "0331f19804b7cd09f06ccca8a6844b123ff3e5319c7e51c5e7ae349c1760c237"
+  },
+  "scripts/founder-repository-inputs.json": {
+    "accepted": null,
+    "pilot": "e2a73992361a93c973088f0eed1efa069a6ac2f4ecd2c4949ee72ebf8d39adce"
+  },
+  "tests/android-a-platform/README.md": {
+    "accepted": "7d3e00eb68da40fa429fe582deab16161ef8f2458089ec6c10bb178b1138ccd7",
+    "pilot": "79426e8f0bd5d842fc344d1b8c37f0539eeac1b3b6972aed09219cadcbd1e2fc"
+  }
+}

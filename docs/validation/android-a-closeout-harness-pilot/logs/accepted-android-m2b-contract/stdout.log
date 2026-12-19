@@ -1,0 +1,19 @@
+✔ M2-B frontend has an exact narrow reviewable surface (4.813523ms)
+✔ fixed temporary identity, backup exclusions and no runtime permission (10.096954ms)
+✔ mode selects M2-B before desktop while preserving old mobile entries (1.302566ms)
+✔ direct initializer is shared with fixed identity-bound storage profiles (1.253121ms)
+✔ immutable exact request identities and content-free acknowledgements (1.070805ms)
+✔ explicit confirmation, safe retry and optional disclosure without provider features (0.806366ms)
+✔ packaging preserves accepted APK and pins separate debug artifact (0.664051ms)
+✔ M2-B contract checks are on canonical verification path (0.887859ms)
+✔ native final supplement is exact-owned and cannot replay or reset failed state (1.026779ms)
+✔ copy correction keeps two separately bound disclosures and native three-language coverage (2.329915ms)
+✔ status correction is presentation-only, contextual, and keeps all abnormal outcomes visible (1.417108ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.849638

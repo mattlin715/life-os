@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "bundle",
+    "create",
+    "/workspace/android-closeout-pilot-11cf43b/transfer/base.bundle",
+    "refs/heads/codex/r3-gov-01-governance-candidate"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T09:34:07.211041+00:00",
+  "exit": 0,
+  "start": "2026-12-19T09:34:07.136384+00:00"
+}

@@ -1,0 +1,575 @@
+diff --git a/docs/dev/09_Windows_Founder_Dogfooding_Package_R1.md b/docs/dev/09_Windows_Founder_Dogfooding_Package_R1.md
+index 1c01b72..095b62c 100644
+--- a/docs/dev/09_Windows_Founder_Dogfooding_Package_R1.md
++++ b/docs/dev/09_Windows_Founder_Dogfooding_Package_R1.md
+@@ -1,5 +1,20 @@
+ # Windows Founder Dogfooding Package R1
+ 
++## Repository verification during Android A closeout
++
++The Windows package build still calls `verify-source` with the original exact
++path policy. Uncommitted Android A additions continue to block that package.
++No installer or execution approval follows from repository checks.
++
++The repository contract test runs the same product, schema, build, ignore and
++Git checks with one additional check for untracked successor inputs. The pinned
++`scripts/founder-repository-inputs.json` contains 82 Android A engineering files
++(including two updated documents) and 17 preserved R3 artifacts. Each extra file
++must match its exact path and bytes and have a single link. The inventory itself
++is pinned in the verifier. No directory-wide exemption applies. Staged and
++tracked changes remain subject to the original path boundary. The inventory is
++reviewed source, never refreshed from a dirty tree by the verifier.
++
+ ## Reflection projection-order follow-up — 2026/10/31
+ 
+ The generation-r1-001 candidate remains preserved, unaccepted, and is not replaced
+diff --git a/docs/dev/30_Android_A_Synthetic_Candidate.md b/docs/dev/30_Android_A_Synthetic_Candidate.md
+index c190647..a38b735 100644
+--- a/docs/dev/30_Android_A_Synthetic_Candidate.md
++++ b/docs/dev/30_Android_A_Synthetic_Candidate.md
+@@ -1,8 +1,20 @@
+ # Android A synthetic candidate
+ 
+-Status: engineering candidate; Android device acceptance pending.
+-
+-Current APK **0.3.9 / vc10** reconnects the original fresh initializer only for a
++The Founder accepted the offline synthetic Android A milestone on Zenfone 10
++(API 35, ARM64). See the [device evidence](https://github.com/mattlin715/life-os/blob/11cf43bbf6b0b44b0fba7f779ff979f84b681fbb/docs/validation/android-a-b1b2-zenfone10-20261218/INDEX.md)
++and the [operator confirmation](https://github.com/mattlin715/life-os/blob/11cf43bbf6b0b44b0fba7f779ff979f84b681fbb/docs/validation/android-a-b1b2-normal-ui-confirmation/INDEX.md).
++The normal APK is **0.3.15 / vc16**, SHA-256
++`659673fb891b8971168f5311dc4df0981bb71893834d120a479f1a3eaf466e83`.
++The isolated packaging mirror used source `9404e2e10849efa43314109b9b4255dad3beab5a`
++and overrode the checked-in 0.3.11 / vc12 version fields. Preserve that distinction
++for future builds. Do not install a lower version or repeat past device procedures.
++The diagnostic and normal builds have separate evidence. The diagnostic runner
++exited 255 after the last case and its last PNG is missing. The normal build
++excludes diagnostic assets. Windows canonical and Pixel 7 remain separate checks.
++
++## Initialization history
++
++Historical APK **0.3.9 / vc10** reconnects the original fresh initializer only for a
+ genuinely blank fixed native `v15-a` root. The native AppHandle/package/OS alias
+ binding is unchanged. An absent root is created once with mode0700; a present
+ root must actually be empty and private, with owner/group/device bound to its
+@@ -29,10 +41,11 @@ the normal full verifier. Admission errors remain latched within each process.
+ 
+ Linux regressions cover the native publication primitive, 13 real process-abort
+ points and separate-process reopen without inherited receipt/identity capability.
+-Actual Android **fresh-install** admission remains not_run until a separately
+-specified disposable ARM64 environment is available. The accepted existing-data
+-Zenfone10 journey and cold-start evidence are retained, not rerun. The user's
+-current installation must not be uninstalled or cleared to test this candidate.
++The [vc10 device record](https://github.com/mattlin715/life-os/blob/11cf43bbf6b0b44b0fba7f779ff979f84b681fbb/docs/validation/android-a-fresh-device-20261215/INDEX.md)
++covers initialization of an empty app root after an authorized update and
++app-data clear, synthetic saves and new-process readback. The paired saved
++snapshot immediately before the manual stop is missing. No device operations
++are authorized by this document.
+ 
+ Historical APK **0.3.8 / vc9** completes only the separately authorized existing
+ stopped pending publication. It does not initialize a new profile or replay any
+@@ -54,9 +67,9 @@ conflicts and incomplete operation evidence stop and preserve material, without
+ automatic retry. Only a fully consistent completed record allows ordinary reopen;
+ the current business DB may subsequently change through normal authorized work.
+ These records are operation evidence, not authenticated provenance or general
+-backup/recovery. Current native entry accepts this exact pending case or an
+-already complete profile; fresh/sole-lock initialization is intentionally paused.
+-Actual Android publication, P0 and the user journey remain pending observation.
++backup/recovery. The vc9 entry accepted this exact pending case or an
++already complete profile; fresh/sole-lock initialization was paused.
++Device publication and reopening are documented in the later records.
+ 
+ Historical APK 0.3.7 / vc8 was a **temporary read-only diagnostic candidate** after
+ the device reported `a_io_preserved` on vc7. Storage stays paused intentionally,
+@@ -179,7 +192,7 @@ compile-time assertion rejects Tauri's mobile dev-server proxy. A debug APK can
+ still serve embedded offline assets; Cargo's debug profile does not imply that
+ the Tauri `dev` configuration is appropriate for this candidate. Do not work
+ around a page-load failure by enabling network access or a development server.
+-The A config sets versionCode 10 / versionName 0.3.9 using
++The historical A config set versionCode 10 / versionName 0.3.9 using
+ the same application ID and signer. VersionCode 2 repaired offline asset loading;
+ its first device run then exposed an unclassified storage-startup failure.
+ VersionCode 3 displays only a bounded native error code and disables navigation
+@@ -216,10 +229,7 @@ The historical startup failures above are retained verbatim as history. The
+ subsequent vc9 Zenfone10 manual journey and native cold-start evidence are in
+ `docs/validation/android-a-zenfone10-manual-20261206/` and
+ `docs/validation/android-a-native-restart-20261207/`. They cover existing data;
+-vc10 fresh installation is a distinct, still unobserved device path. A new APK
+-is bound to vc10 native code and unchanged offline assets, with the same signer
+-and package. Its publication does not request another update/restart test on the
+-current Zenfone10 or establish full P0/R1/platform acceptance.
++vc10 empty-root initialization has its own evidence linked above.
+ 
+ Use Rust/Cargo 1.96.1 with `aarch64-linux-android`, Node 24.18.0, pnpm 11.10.0,
+ full JDK 21, SDK 36, build-tools 36.0.0, NDK 30.0.16248370, Gradle 8.14.3,
+@@ -291,9 +301,6 @@ an explicitly injected test-only loopback bridge to a fresh real Rust/SQLite
+ fixture. It is not Tauri IPC or Android execution. Each attempt retains its own
+ raw logs, DOM and screenshots; native admission/restart has separate process tests.
+ 
+-Android Activity/background/back integration, real process death/force-stop,
+-normal APK reopening, private-root/SELinux/VFS behavior, Android WebView IPC,
+-accessibility/font scaling and device layouts remain not_run until observed on a
+-specified device. Windows canonical remains independently not_run. Neither result
+-can be inferred from the Linux or ARM64 build. See the candidate evidence index
+-for actual commands, exits, counts, raw failures and per-stage limits.
++For Activity recreation, Back, background, process changes, IPC and storage,
++use the specific device and case records above. They do not establish full
++accessibility, font scaling, all device layouts or power-loss durability.
+diff --git a/scripts/android-m1-contract.node-test.mjs b/scripts/android-m1-contract.node-test.mjs
+index 243a303..05f5a17 100644
+--- a/scripts/android-m1-contract.node-test.mjs
++++ b/scripts/android-m1-contract.node-test.mjs
+@@ -188,7 +188,11 @@ test("Android activity applies system-bar and display-cutout insets outside the
+ test("accepted M1 Rust entry is preserved and current Android delegates only to bounded M2-A", async () => {
+   const lib = await read("src-tauri/src/lib.rs");
+   const cargo = await read("src-tauri/Cargo.toml");
+-  const androidRun = lib.match(/#\[cfg\(target_os = "android"\)\][\s\S]*$/)?.[0] ?? "";
++  // Check the entire legacy dispatch, including the separate opt-in vault.
++  const guard = '#[cfg(all(target_os = "android", not(feature = "android-v15-understanding-a")))]';
++  const branches = lib.split(guard);
++  assert.equal(branches.length, 2, "expected exactly one non-A Android entry");
++  const androidRun = branches[1];
+   const acceptedLib = execFileSync(
+     "git",
+     ["show", "d0e38640a53361c281d65b4befb6208b33f84346:src-tauri/src/lib.rs"],
+diff --git a/scripts/android-m2a-contract.node-test.mjs b/scripts/android-m2a-contract.node-test.mjs
+index c9e833b..9a68754 100644
+--- a/scripts/android-m2a-contract.node-test.mjs
++++ b/scripts/android-m2a-contract.node-test.mjs
+@@ -181,10 +181,41 @@ test("Android activity applies system-bar and display-cutout insets outside the
+   assert.doesNotMatch(css, /env\(safe-area-inset-/);
+ });
+ 
++// The isolated branch is pinned separately. Never exempt a provider or plugin
++// by slicing away a second Android entry without checking that entry too.
++function checkAndroidDispatch(input) {
++  const lib = input.replaceAll("\r\n", "\n");
++  const start = '#[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]';
++  const legacy = '#[cfg(all(target_os = "android", not(feature = "android-v15-understanding-a")))]';
++  const parts = lib.split(legacy);
++  assert.equal(parts.length, 2);
++  const offset = parts[0].indexOf(start);
++  assert.ok(offset >= 0);
++  assert.equal(createHash("sha256").update(parts[0].slice(offset)).digest("hex"),
++    "1fabd5e32502d19bdc1de753c0189268faf86575f43f28831526164c541281f0", "isolated A entry drift");
++  const original = execFileSync("git", ["show", "0e8e464c2a6057ec557f315571f3e9e0c80f550f:src-tauri/src/lib.rs"],
++    { cwd: root, encoding: "utf8", windowsHide: true }).replaceAll("\r\n", "\n");
++  const previous = original.split('#[cfg(target_os = "android")]');
++  assert.equal(previous.length, 2);
++  assert.equal(parts[1], previous[1], "non-A Android entry drift");
++}
++
++test("isolated A dispatch and original Android dispatch both reject injected commands", async () => {
++  const lib = await read("src-tauri/src/lib.rs");
++  checkAndroidDispatch(lib);
++  assert.throws(() => checkAndroidDispatch(lib.replace("v15_a_submit,", "v15_a_submit, extra,")), /isolated A entry drift/);
++  assert.throws(() => checkAndroidDispatch(lib.replace("android_m2a::m2a_list_experiences,",
++    "android_m2a::m2a_list_experiences, extra,")), /non-A Android entry drift/);
++});
++
+ test("Android Rust entry exposes only the bounded M2-A façade and no desktop plugin or provider", async () => {
+   const lib = await read("src-tauri/src/lib.rs");
+   const cargo = await read("src-tauri/Cargo.toml");
+-  const androidRun = lib.match(/#\[cfg\(target_os = "android"\)\][\s\S]*$/)?.[0] ?? "";
++  // Check the entire legacy dispatch, including the separate opt-in vault.
++  const guard = '#[cfg(all(target_os = "android", not(feature = "android-v15-understanding-a")))]';
++  const branches = lib.split(guard);
++  assert.equal(branches.length, 2, "expected exactly one non-A Android entry");
++  const androidRun = branches[1];
+ 
+   assert.match(androidRun, /#\[cfg_attr\(mobile, tauri::mobile_entry_point\)\]\s*pub fn run\(\)/);
+   assert.match(androidRun, /tauri::Builder::default\(\)/);
+diff --git a/scripts/android-m2c-contract.node-test.mjs b/scripts/android-m2c-contract.node-test.mjs
+index c3ddca7..0f25219 100644
+--- a/scripts/android-m2c-contract.node-test.mjs
++++ b/scripts/android-m2c-contract.node-test.mjs
+@@ -43,9 +43,34 @@ test("first/append uses a frozen batch through the Android-only locked canonical
+   assert.match(adapter,/ORDER BY h\.created_at,h\.id/);
+ });
+ 
++// The reviewed shared-core extraction exposed exactly two private projection
++// verifiers to their parent. Account for those tokens before the original
++// policy and whole-file hash checks, preserving every byte of both bodies.
++function legacyWriterSource(file, source = read(file)) {
++  const match = /^src-tauri\/src\/schema_v5_(evidence|reflection)_write\.rs$/.exec(file);
++  if (!match) return source;
++  const signature = `async fn verify_${match[1]}_projection(`;
++  const marker = "\npub(super) " + signature;
++  assert.equal(source.split(marker).length, 2, "expected exactly one bounded visibility change");
++  return source.replace(marker, "\n" + signature);
++}
++
++test("legacy projection checks reject wider visibility and preserve body drift", () => {
++  for (const kind of ["evidence", "reflection"]) {
++    const file = `src-tauri/src/schema_v5_${kind}_write.rs`;
++    const source = read(file);
++    const marker = `pub(super) async fn verify_${kind}_projection(`;
++    assert.throws(() => legacyWriterSource(file, source.replace(marker, marker.replace("(super)", ""))), /bounded visibility/);
++    const original = execFileSync("git", ["show", "0e8e464c2a6057ec557f315571f3e9e0c80f550f:" + file],
++      { encoding: "utf8", windowsHide: true }).replaceAll("\r\n", "\n");
++    assert.equal(legacyWriterSource(file), original);
++    assert.notEqual(legacyWriterSource(file, source.replace(marker, marker + "extra: bool,")), original);
++  }
++});
++
+ test("canonical R2 source-linkage policy stays pinned outside the isolated M3 dispatch",()=>{
+   for(const [kind,hash] of [["evidence","a91999686be17067cad6aef35e1308e4fb2005266644ab39a7ffda2ca3708409"],["reflection","340360238d461959afc145795b1fd3cdeb7c09e5749c02d8ed3e6392b6e3ec7c"]]){
+-    let policy=read(`src-tauri/src/schema_v5_${kind}_write.rs`).split("async fn prepare_write(")[0];
++    let policy=legacyWriterSource(`src-tauri/src/schema_v5_${kind}_write.rs`).split("async fn prepare_write(")[0];
+     if(kind==="reflection"){
+       for(const marker of ["CreateAnsweredModelTrial {\n","ReflectionWriteCommand::CreateAnsweredModelTrial {"]){
+         const start=policy.indexOf('    #[cfg(feature = "android-pilot-online")]\n'+(marker.startsWith("Reflection")?"        ":"    ")+marker);
+@@ -114,7 +139,7 @@ test("UX001 preserves accepted behavior-bearing blocks and protected contracts",
+   // R3 adds readback-only historical model presentation; mutation handlers stay pinned above.
+   const blocks=[["src/android-m2c/AndroidM2CApp.tsx","export function AndroidM2CApp","  if (storage !== \"ready\")","8def1e937883c2e6a11668616d4b7fde0c5364743fcfc883be15627971ea49ae"],["src/android-m2c/ReflectionJourney.tsx","export function currentEvidence","  return <section data-testid=\"m2c-journey\"","37d92d9dd85cec6df7bd602d2b8c5601009796339bc8f8ff2bec6100dc817c07"]];
+   for(const [p,start,end,expected] of blocks){const code=read(p);assert.equal(createHash("sha256").update(code.slice(code.indexOf(start),code.indexOf(end))).digest("hex"),expected,p);}
+-  for(const [p,expected] of [["src/android-m2c/androidM2CStore.ts","5c3e56b7c68d24b30988a26569da888489fa281fd4d4d5fbf3f48d66a785957e"],["src/ai/providers/placeholderProvider.ts","17f27a8dd71ad70a8c74f03dcd9a83824852dd70a317d1a3cf8cf99cefafda53"],["src/ai/harness/contextPacket.ts","bea4eab27ea715e42165f71ad8d953dee28695e9b888c03f9a3ccedb180e75c0"],["src/ai/harness/gateDecision.ts","68a72ff9d810c587188b66652835b3ee80c094c118e75f2f3824040096daaa56"],["src/ai/harness/reflectionResponse.ts","ea19c1d36933abca4528bf2a907ec6e8d6a2751d59b8de7bf87dd49f6b91f519"],["src/types/domain.ts","44a365a37e18212a57d578a1b36c39f22055bea873aeb76afb2640243e7fc784"],["src-tauri/src/android_m2c.rs","3da34a0aa4553cc1af47baf29e82da70b335eb860c9c4e00f5f7753eef62a560"],["src-tauri/src/schema_v5_android_reflection.rs","91fb6f37d224f82b94ed5a1fba9d3f1aea093002e6c787c1a89d54de447e6642"],["src-tauri/src/schema_v5_evidence_write.rs","67b8f93164069b46ee63fdbda72c48efc61991242fa9e2199e112ef08edd6593"],["src-tauri/src/schema_v5_reflection_write.rs","e188e83bad51d1c7f46b01b23071cb51947969e81867cd3cd3fee641fdd85fb2"],["src-tauri/tauri.android.conf.json","360eabf48c9cc0f5ebd5703d6b9ecf8ea6cbbb81f7473532ba8f480049fd93d4"]])assert.equal(createHash("sha256").update(read(p)).digest("hex"),expected,p);
++  for(const [p,expected] of [["src/android-m2c/androidM2CStore.ts","5c3e56b7c68d24b30988a26569da888489fa281fd4d4d5fbf3f48d66a785957e"],["src/ai/providers/placeholderProvider.ts","17f27a8dd71ad70a8c74f03dcd9a83824852dd70a317d1a3cf8cf99cefafda53"],["src/ai/harness/contextPacket.ts","bea4eab27ea715e42165f71ad8d953dee28695e9b888c03f9a3ccedb180e75c0"],["src/ai/harness/gateDecision.ts","68a72ff9d810c587188b66652835b3ee80c094c118e75f2f3824040096daaa56"],["src/ai/harness/reflectionResponse.ts","ea19c1d36933abca4528bf2a907ec6e8d6a2751d59b8de7bf87dd49f6b91f519"],["src/types/domain.ts","44a365a37e18212a57d578a1b36c39f22055bea873aeb76afb2640243e7fc784"],["src-tauri/src/android_m2c.rs","3da34a0aa4553cc1af47baf29e82da70b335eb860c9c4e00f5f7753eef62a560"],["src-tauri/src/schema_v5_android_reflection.rs","91fb6f37d224f82b94ed5a1fba9d3f1aea093002e6c787c1a89d54de447e6642"],["src-tauri/src/schema_v5_evidence_write.rs","67b8f93164069b46ee63fdbda72c48efc61991242fa9e2199e112ef08edd6593"],["src-tauri/src/schema_v5_reflection_write.rs","e188e83bad51d1c7f46b01b23071cb51947969e81867cd3cd3fee641fdd85fb2"],["src-tauri/tauri.android.conf.json","360eabf48c9cc0f5ebd5703d6b9ecf8ea6cbbb81f7473532ba8f480049fd93d4"]])assert.equal(createHash("sha256").update(legacyWriterSource(p)).digest("hex"),expected,p);
+   const ui=read("src/android-m2c/AndroidM2CApp.tsx"),journey=read("src/android-m2c/ReflectionJourney.tsx");
+   assert.match(ui,/<textarea autoFocus aria-describedby="m2c-source-hint" id="m2c-edit"/);
+   assert.match(journey,/<textarea autoFocus aria-describedby="m2c-correction-help" id="m2c-correction"/);
+diff --git a/scripts/founder-dogfood-package.mjs b/scripts/founder-dogfood-package.mjs
+index fb8c8ae..4ec794f 100644
+--- a/scripts/founder-dogfood-package.mjs
++++ b/scripts/founder-dogfood-package.mjs
+@@ -1,6 +1,6 @@
+ import { createHash } from "node:crypto";
+ import { createReadStream } from "node:fs";
+-import { access, open, readFile, stat, writeFile } from "node:fs/promises";
++import { access, lstat, open, readFile, realpath, stat, writeFile } from "node:fs/promises";
+ import path from "node:path";
+ import { spawnSync } from "node:child_process";
+ import { fileURLToPath } from "node:url";
+@@ -261,7 +261,60 @@ export async function sha256File(filePath) {
+   });
+ }
+ 
+-export async function validateSourceContract(root, { inspectGit = true } = {}) {
++// Repository verification may see preserved, untracked inputs from an accepted
++// successor. The package build and verify-source CLI never select this policy.
++// Pins are reviewed with code, never generated from the checkout at runtime.
++const inventory = "scripts/founder-repository-inputs.json";
++const inventoryDigest = "e2a73992361a93c973088f0eed1efa069a6ac2f4ecd2c4949ee72ebf8d39adce";
++
++async function readSingleFile(root, item) {
++  const file = path.join(root, item);
++  const info = await lstat(file);
++  assert(info.isFile() && info.nlink === 1 && await realpath(file) === file,
++    `Expected a private regular file for repository input: ${item}`);
++  return readFile(file);
++}
++
++async function checkChangedPaths(root, repositoryCheck) {
++  // NUL delimiters preserve spaces, tabs and newlines. Keep both paths of
++  // renames and check staged changes even if the worktree restores HEAD.
++  const list = (args) => runGit(root, args).split("\0").filter(Boolean);
++  const tracked = new Set([
++    ...list(["diff", "--no-renames", "--name-only", "-z", "HEAD", "--"]),
++    ...list(["diff", "--cached", "--no-renames", "--name-only", "-z", "HEAD", "--"]),
++  ]);
++  const untracked = list(["ls-files", "--others", "--exclude-standard", "-z"]);
++  const paths = [...new Set([...tracked, ...untracked])].sort();
++  const outside = paths.filter((item) => item.includes("\\") || !isFounderPackageChangedPathAllowed(item));
++  if (!outside.length) return;
++
++  const failure = "Changed paths outside the Founder package allowlist: ";
++  assert(repositoryCheck, failure + outside.join(", "));
++  // Reject tracked inventory changes (including deletion) before reading it.
++  for (const item of outside) assert(!tracked.has(item), failure + item);
++  const base = await realpath(root);
++  const data = await readSingleFile(base, inventory);
++  assert(createHash("sha256").update(data).digest("hex") === inventoryDigest,
++    "Repository input inventory changed.");
++  const pins = JSON.parse(data).sha256;
++  for (const item of outside) {
++    if (item === inventory) continue;
++    assert(Object.hasOwn(pins, item), failure + item);
++    const bytes = await readSingleFile(base, item);
++    assert(createHash("sha256").update(bytes).digest("hex") === pins[item],
++      `Repository input content changed: ${item}`);
++  }
++}
++
++export function validateRepositorySourceContract(root) {
++  return validateContract(root, true, true);
++}
++
++export function validateSourceContract(root, { inspectGit = true } = {}) {
++  return validateContract(root, inspectGit, false);
++}
++
++async function validateContract(root, inspectGit, repositoryCheck) {
+   const basePath = path.join(root, "src-tauri", "tauri.conf.json");
+   const overridePath = path.join(root, "src-tauri", "tauri.founder-dogfood.conf.json");
+   const packagePath = path.join(root, "package.json");
+@@ -332,15 +385,7 @@ export async function validateSourceContract(root, { inspectGit = true } = {}) {
+   );
+ 
+   if (inspectGit) {
+-    const changed = runGit(root, ["diff", "HEAD", "--name-only", "--"])
+-      .split(/\r?\n/)
+-      .filter(Boolean);
+-    const untracked = runGit(root, ["ls-files", "--others", "--exclude-standard"])
+-      .split(/\r?\n/)
+-      .filter(Boolean);
+-    const paths = [...new Set([...changed, ...untracked].map(normalizeRepositoryPath))].sort();
+-    const outside = paths.filter((item) => !isFounderPackageChangedPathAllowed(item));
+-    assert(outside.length === 0, `Changed paths outside the Founder package allowlist: ${outside.join(", ")}`);
++    await checkChangedPaths(root, repositoryCheck);
+     const ignoreCheck = spawnSync(
+       "git",
+       ["check-ignore", "--quiet", "--no-index", ".artifacts/windows-founder-dogfood-r1/review-placeholder.exe"],
+diff --git a/scripts/founder-dogfood-package.node-test.mjs b/scripts/founder-dogfood-package.node-test.mjs
+index cee3cd8..28fea53 100644
+--- a/scripts/founder-dogfood-package.node-test.mjs
++++ b/scripts/founder-dogfood-package.node-test.mjs
+@@ -1,5 +1,5 @@
+ import assert from "node:assert/strict";
+-import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
++import { link, mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import test from "node:test";
+@@ -11,6 +11,7 @@ import {
+   readWindowsSubsystem,
+   validateManifest,
+   validateFounderBinary,
++  validateRepositorySourceContract,
+   validateSourceContract,
+   validateWindowsGuiBinary,
+ } from "./founder-dogfood-package.mjs";
+@@ -332,9 +333,105 @@ test("allows only the exact Android M2-B workflow archive prefix", () => {
+   assert.equal(isFounderPackageChangedPathAllowed(`${prefix}2/WORKFLOW_STATE.json`), false);
+ });
+ 
++async function repositoryFixture(t) {
++  const root = await fixtureRoot();
++  t.after(() => rm(root, { recursive: true, force: true }));
++  function git(...args) {
++    const r = spawnSync("git", args, { cwd: root, encoding: "utf8" });
++    assert.equal(r.status, 0, r.stderr);
++  }
++  git("init", "-q");
++  git("add", "--", ".");
++  git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
++    "-c", "commit.gpgsign=false", "commit", "-qm", "synthetic package baseline");
++  const put = async (item, bytes) => {
++    const target = path.join(root, item);
++    await mkdir(path.dirname(target), { recursive: true });
++    await writeFile(target, bytes ?? await readFile(new URL("../" + item, import.meta.url)));
++    return target;
++  };
++  await put("scripts/founder-repository-inputs.json");
++  return { root, put, git };
++}
++
++test("strict package and repository checks agree on clean, forbidden tracked and deleted paths", async (t) => {
++  const { root, git, put } = await repositoryFixture(t);
++  // Commit only in this synthetic repository. A clean checkout has no exception to apply.
++  git("add", "--", "scripts/founder-repository-inputs.json");
++  git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
++    "-c", "commit.gpgsign=false", "commit", "-qm", "fixture inventory");
++  assert.deepEqual(await validateSourceContract(root), await validateRepositorySourceContract(root));
++  const file = await put("scripts/founder-repository-inputs.json", "{}");
++  for (const check of [validateSourceContract, validateRepositorySourceContract]) {
++    await assert.rejects(check(root), /outside the Founder package allowlist/);
++  }
++  await rm(file);
++  for (const check of [validateSourceContract, validateRepositorySourceContract]) {
++    await assert.rejects(check(root), /outside the Founder package allowlist/);
++  }
++});
++
++test("repository accepts exact synthetic Android inputs but the package CLI remains strict", async (t) => {
++  const { root, put } = await repositoryFixture(t);
++  for (const item of ["src-tauri/schema/schema_a_f1.sql", "src/android-v15-a/navigation.ts",
++    "tests/android-a-platform/runner-manifest.xml"]) await put(item);
++  assert.equal((await validateRepositorySourceContract(root)).schemaVersion, 4);
++  await assert.rejects(validateSourceContract(root), /outside the Founder package allowlist/);
++  const cli = spawnSync(process.execPath, [path.join(import.meta.dirname, "founder-dogfood-package.mjs"),
++    "verify-source", "--root", root], { encoding: "utf8" });
++  assert.equal(cli.status, 1);
++  assert.match(cli.stderr, /schema_a_f1\.sql/);
++});
++
++test("repository refuses unregistered neighbors, unrelated files and staged scope expansion", async (t) => {
++  const { root, put, git } = await repositoryFixture(t);
++  for (const item of ["tests/android-a-platform/extra.ts", "src/android-v15-a/other.ts",
++    "src-tauri/src/a_f1_host_extra.rs", ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/extra.json",
++    ".ai/workflow/.governance-receipts/new/operation.json",
++    "docs/validation/r3-disposition-20261128/other.json", "unrelated.txt"]) {
++    const file = await put(item, "outside");
++    await assert.rejects(validateRepositorySourceContract(root), /outside the Founder package allowlist/);
++    await rm(file);
++  }
++  await put("src/android-v15-a/navigation.ts");
++  git("add", "--", "src/android-v15-a/navigation.ts");
++  await assert.rejects(validateRepositorySourceContract(root), /outside the Founder package allowlist/);
++});
++
++test("repository fails closed on pin, input and link drift", async (t) => {
++  const { root, put } = await repositoryFixture(t);
++  const item = "src/android-v15-a/navigation.ts";
++  await put(item, "changed");
++  await assert.rejects(validateRepositorySourceContract(root), /input content changed/);
++  const file = await put(item);
++  const alias = path.join(root, ".artifacts", "alias");
++  await mkdir(path.dirname(alias), { recursive: true });
++  await link(file, alias);
++  await assert.rejects(validateRepositorySourceContract(root), /private regular file/);
++  await rm(alias);
++  await put("scripts/founder-repository-inputs.json", "{}");
++  await assert.rejects(validateRepositorySourceContract(root), /inventory changed/);
++});
++
++test("accepted successor files never override Founder identity, install mode or schema", async (t) => {
++  const { root, put } = await repositoryFixture(t);
++  await put("src/android-v15-a/navigation.ts");
++  const conf = "src-tauri/tauri.founder-dogfood.conf.json";
++  const original = JSON.parse(await readFile(path.join(root, conf)));
++  await put(conf, JSON.stringify({ ...original, identifier: "com.lifeos.app" }));
++  await assert.rejects(validateRepositorySourceContract(root), /Founder identifier/);
++  const altered = structuredClone(original);
++  altered.bundle.windows.nsis.installMode = "perMachine";
++  await put(conf, JSON.stringify(altered));
++  await assert.rejects(validateRepositorySourceContract(root), /current-user only/);
++  await put(conf, JSON.stringify(original));
++  await put("src-tauri/src/sqlite.rs", "const SCHEMA_VERSION: i64 = 5;");
++  await assert.rejects(validateRepositorySourceContract(root), /must remain 4/);
++});
++
+ test("the real repository satisfies the package source contract", async () => {
+-  const repositoryRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(.:)/, "$1")), "..");
+-  const result = await validateSourceContract(repositoryRoot);
++  const repositoryRoot = path.resolve(import.meta.dirname, "..");
++  const result = await validateRepositorySourceContract(repositoryRoot);
+   assert.equal(result.developmentIdentifier, "com.lifeos.app");
+   assert.equal(result.founderIdentifier, FOUNDER_IDENTIFIER);
+ });
+diff --git a/scripts/founder-repository-inputs.json b/scripts/founder-repository-inputs.json
+new file mode 100644
+index 0000000..d5d2fea
+--- /dev/null
++++ b/scripts/founder-repository-inputs.json
+@@ -0,0 +1,105 @@
++{
++  "android_candidate": "11cf43bbf6b0b44b0fba7f779ff979f84b681fbb",
++  "base": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
++  "sha256": {
++    ".ai/workflow/.governance-receipts/760892ec-e514-4b95-8d33-8d66cbb19806/operation.json": "6519fd96fe9569f73806d14fab7c8cae7e6ac28fa684078999ed1a2b8b019cc7",
++    ".ai/workflow/.governance-receipts/85f42815-c703-4a00-af8a-5c00d0607945/operation.json": "e9993f21c28c8ddb748d710faa33a89523f18fd237d39d473be5d6628e109ab5",
++    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/ARCHIVE_MANIFEST.json": "55433e098b4aea04518eb48403a12919e8e8ba3fc5e5c32864e27c8d41cab34b",
++    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/CANCELLATION_CHECKPOINT.json": "fe3410992f6b0683824740df2a82ef02887a0c49b0f604e7d776bdd451ff52d8",
++    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/CURRENT_MISSION.md": "8e6448963e4af3a92b35ac95b541b6c8a4d0f1e7c1bec7ba0b2ba3358c4e1f5a",
++    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/DECISION_REQUIRED.md": "e48050a9435693311b5c9899b2088ccf35591013b42872b0c82e886c51b33039",
++    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/ENGINEERING_PLAN.md": "0a21afbb44a9bc3b9389f1dc0cc277536717caf8f14d071fbe9c4bf4271be309",
++    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/ENGINEERING_REPORT.md": "cbe1a4c65707b591679c16fb919ef68cfe66532569c95925e01a0f6808e27671",
++    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/EVENTS.jsonl": "7f361bb9d633f457214aa2405d2c6313639a62cd4b8fc882e3ec7024a97a6ff2",
++    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/PRODUCT_REVIEW.md": "c3013310d8505101fe7ea90b54a3dbc25bb29702d6f49be83daec2f19b9245ad",
++    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/SPRINT_DISPOSITION.json": "0b58743c52fbab06cb880bfbe37831c8289f30392f365cd19d4917a451257ff9",
++    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/SPRINT_DISPOSITION_EVIDENCE.json": "2a94f7f01dab950b88a6f535ba8bf7476ab10de27e043e3b687d27edc82ca7ed",
++    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/SPRINT_REPORT.md": "b31b8be9e744c12c4340cade561b3dd0df5d8e9a7332964226f93aaee7962d1b",
++    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/THEORY_ALIGNMENT_REVIEW.md": "2d36bb051c4fe21c2fe430c33a98d584ddae59221c573851231ad9b91d4fbce6",
++    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/WORKFLOW_CONTRACT.json": "87a51f7a819348f0aec5a4ef82173a8a7d0539979006be67f9894b255812f6a2",
++    ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/WORKFLOW_STATE.json": "f66eaca44d7273b2429fed5ef090f4187ca80c822edb068188a1f37b2abfc8b8",
++    "docs/dev/30_Android_A_Synthetic_Candidate.md": "f74089bb259d5ca7cfacf4cc41af11a3d52ffca3d8d3df7e6764144c47de2f25",
++    "docs/validation/r3-disposition-20261128/founder-disposition.json": "2a94f7f01dab950b88a6f535ba8bf7476ab10de27e043e3b687d27edc82ca7ed",
++    "scripts/prepare-android-a-gradle.py": "2f9f902ef9afe7b1d79ee7655fe968a0cf12fbba90743527cb9f7d3cbd698005",
++    "src-tauri/android-a/MainActivity.kt": "0f19ae564f719eb432aa31eeb8c3a8d03cb9f2b17270d9469eda5d2bfc42613f",
++    "src-tauri/capabilities/v15-understanding-a.json": "98aae78d6981d72b2bf830f696a3e86291d97a9f86a0bc29442c26079415518f",
++    "src-tauri/schema/schema_a_f1.sql": "053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58",
++    "src-tauri/src/a_f1_android_alias.rs": "a9093b06c380b4aa91a9664109b0fca1ae720f409657ea2c57b287375c5ca5d3",
++    "src-tauri/src/a_f1_android_fixture_worker.rs": "5e5811b7d4792b2a604618069efed845d30cf458b6882b4ff2fe627e5cd20823",
++    "src-tauri/src/a_f1_android_proof.rs": "fcc5ecae317386fb97f90cef6fb3842de0b318c0b0907ba2fe769f4b42dd769b",
++    "src-tauri/src/a_f1_android_publish.rs": "78e3e2e7a23d61d403f9a06b7fe7498759c057ff349160a2cf163e9c019d0a10",
++    "src-tauri/src/a_f1_api.rs": "29d91c827e6484345478a0352d09cdcd171b2891f754d997dcc3bbd2f95b333a",
++    "src-tauri/src/a_f1_api_tests.rs": "bfb22aba38ddbaf3301c03dd5e6a98b8ca84042c2c83c960337fe7c2ee8ec79c",
++    "src-tauri/src/a_f1_file_lock.rs": "15317f1c6fa804c34d60184488f810fdf269ca6c4fe91196641ad7ac6cb890de",
++    "src-tauri/src/a_f1_fresh_entry.rs": "193cf9827c7fccfafaf77dc4084e98914aa21702ba2eed603ee5b3b1ea53e004",
++    "src-tauri/src/a_f1_fresh_entry_tests.rs": "72c6dcd40a316b193917a588f565d229b0ad5f1e75b7c3dd24aaa925158514e0",
++    "src-tauri/src/a_f1_host.rs": "ae5eadc2928ea334607078b456d11ae543d48f1b8ba567259bdaaebe7a0beb5d",
++    "src-tauri/src/a_f1_host_tests.rs": "61207b06138d4078ee5ebcf3326017831560f99c9ecc547b5d7ab9497255c07c",
++    "src-tauri/src/a_f1_initialization_repair.rs": "089e515ca789bc97feb70aa04682ad2a84c593f650873e218d006fde4eed3c0c",
++    "src-tauri/src/a_f1_initialization_repair_tests.rs": "3d9ae96817d59cd46e254477f183287862e3d9037fb47d6d6125fe5f701af36f",
++    "src-tauri/src/a_f1_io_probe.rs": "695c8eefae64c153bb4300748d89aeca47103439c8d6d54af660b6340ab27808",
++    "src-tauri/src/a_f1_io_probe_tests.rs": "d9ed646a5408f9d1a20452bf766f0e57db5419f2cc50da15a66178a31add591b",
++    "src-tauri/src/a_f1_pending_finish.rs": "fe23f389375476aebf1ed68f33829644f67b71990f8c638c04ad141e4f8ffc54",
++    "src-tauri/src/a_f1_pending_finish_tests.rs": "72b30f96f506e92377efaf95e83e3cb50811f33b0717d7b4a1979b8c0c7de1a5",
++    "src-tauri/src/a_f1_root_path.rs": "eb10f363851fde7fc34b2f734746431b76bdeaa86f3a6e74501badca46314a51",
++    "src-tauri/src/a_f1_transactions.rs": "758728e434aaa9416a576bbbf4c1e8de7d38aa0fa27a527a1803fa101113795e",
++    "src-tauri/src/android_v15_a.rs": "e03bfd87038c4bb7e2c119c5e1aa85d1fa7c25cd5f3d9427532bc280008757bd",
++    "src-tauri/tauri.android-a.conf.json": "0ee471e45d6bc5fbbe85359bc300fbe61860232bb4e79c7a73c1f466e5c1c69e",
++    "src/android-v15-a/AndroidAApp.tsx": "94be9d7d8fa0e5145941dea4f6092af71266784fa2039ee3b063d2dae68b1d03",
++    "src/android-v15-a/android-a.css": "fd0d00251af67636c789b44dfd73efebb3467535688e5fbb1afc2ebfa33b5369",
++    "src/android-v15-a/client.ts": "be08bfb94ec4b5cf113a9fa0ab606b5d7fba20f2eb7908aa49f0df213c60be3c",
++    "src/android-v15-a/draft.test.ts": "2149af2abbdd3af5a9ee1a1716c560b0ffbc48aee6d214dae1e051bacd149680",
++    "src/android-v15-a/draft.ts": "c2b3519132b75dec5b6462ccdf95daac6ac4fc8a589e7eb38b039db54dd44199",
++    "src/android-v15-a/flow.test.ts": "2c18e019923ba36a0c8f86bc84513ed3f8c81cc11d15d438a968a02a5d6ced84",
++    "src/android-v15-a/flow.ts": "6c31364903680b65ba2730e913ce29641aa6da1c1a3ef72e6c0e89025aabbc45",
++    "src/android-v15-a/navigation.ts": "4adc7f130ffbb71aa615683f64eacf7a716b849b608c1bdb43eb14ad066c27cc",
++    "src/android-v15-a/view.test.ts": "f6f26c71fc18229126b39ce3c89d20772098224afff4637cfb8c92bb736798ca",
++    "src/android-v15-a/view.ts": "f783f10630ca39ddeb91bdd151a854b0957d36735175f7841171599db5c87fac",
++    "tests/android-a-platform/README.md": "79426e8f0bd5d842fc344d1b8c37f0539eeac1b3b6972aed09219cadcbd1e2fc",
++    "tests/android-a-platform/analyze_preservation.py": "ab3fb43333705a43cc92a266f12cc1546eb5fc2fa95d2d7bcfc1350df72a07a4",
++    "tests/android-a-platform/browser_guard.py": "1ddd45e777f7b276fbe77dc69d8268bf86f1346bdb1bc94c396835e985066905",
++    "tests/android-a-platform/build_apks.py": "c45a8c8e921e499be553bf30584071bd45a7762325365384aa3ded364d4bb2bf",
++    "tests/android-a-platform/build_native.py": "2c804d239b3ba3999d127f25ab7a1a2f10a7a6d50bd5218e70cfb41831716a88",
++    "tests/android-a-platform/diagnostic.ts": "5dac091f8c490c517877d236825e9658e329a5b05c86230cecf544a6892dd0e5",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/NativeBridge.java": "cb850ad80ec03d8250761efe2e2446b1df208d62ed27409584117785358510dc",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/ProofActivity.java": "083efbac4391fc6c4c37babbe6e41bcf52dfaac6d03ea5c0acf898f73af102bb",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService.java": "e6e3a9d82c0b10e2a45e16023bfebc76da77a4b35531dda27424749f5e8cb7c7",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService10.java": "88fc1478ae14634ecffa8ef6153918ea9c9c8a0c53883047b89991b5c723e63a",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService11.java": "3840a22543e5572f1c1ed822074907a85de3eaeba02ac812ee88a6e72d8b0b4c",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService12.java": "c6f4b3d5d0d7b9ac87dc917be75b946219daee907897a0100b5cfc6f776fb5e5",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService2.java": "8d660a308e28a7361ac2699ca262ef9ef0d89e972bec98d18f60b40832bc8700",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService3.java": "27859c0a694ad3074d90f02d2edea847bace497634d6411a19ddb791ef7e77cd",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService4.java": "88423e506aef2f7dbe12dc21ca44177b538f7f26c0cf4aa941721353b25543b0",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService5.java": "897b5f01e0f3acdedfcd76ed902ca878a4e280cef19ad8b105c18fea9f6ffbec",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService6.java": "2c40013473176c75699d6ef13549b45747210d92ce2249b8f5db22a8f72c1f59",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService7.java": "79d07293e72ae0285d3bdd3c2c3e26965222973839349ff3c03c964f7a079a0c",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService8.java": "5301afc6f43cb68bfe59d4b3836d94e46159acb14dec28bf0d331103191cc2bd",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService9.java": "1d51c07e3cbe39acce7bb28f57781831054bd0a408280700f93affa2c910ea55",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/runner/PlatformProbe.java": "87318bfa55daf7d1006d35db11a09c292e17bb116146eba9e309b3a98c85f7c2",
++    "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/runner/ProductionProbe.java": "f2f17f8de67af96982fa2ca6576b0fb717b74fdf607abe041b6d94d20349f15d",
++    "tests/android-a-platform/native/proof_jni.c": "9fb97035a3f1d003df1d2d37dc6e17fb2ad514b4dd7342bb1edbed4c5b9ab67d",
++    "tests/android-a-platform/prepare_ui.py": "16878c3cfcc94e36f03767bf96fe52967a12205681c02e170c2355f350ec3cd8",
++    "tests/android-a-platform/proof-manifest.xml": "92c103e8f0dff257c7b0a983bba47abcb8bd7d0e253302adf52345b2fd9f9ea3",
++    "tests/android-a-platform/runner-manifest.xml": "9ff01afc72b30b7ccf0540bd845a64af5fd3ff5fa11b065df2739f19ca939063",
++    "tests/android-a-platform/test_controller.py": "df9f80366b8bf2c192becf7c73381790f31978901d86083179b47617362cff4f",
++    "tests/android-a-platform/test_diagnostic.mjs": "829a1d4445736580e52d8864ff1657e672249fc62d3999d5c1173a81b7841eb7",
++    "tests/android-a-platform/test_effect_delta.py": "b0e0d99006b7ed73b82dbc355f1ffa6131a974f3f10232a65354ee4492903b0d",
++    "tests/android-a-platform/test_guarded_resume.py": "9723173914c4d9e06aa2e8ee1a7717c6f77934553320510569821c1acf36adf9",
++    "tests/android-a-platform/test_install_normal.py": "a9e655e10f895a1e88ca8fd19a7a5de4cd712be220eac7c0871e5e1d8ce232cd",
++    "tests/android-a-platform/test_postmortem.py": "906633ee3b20678a8c98a146da691a644f2f82d32865f15ad693834f9cc794d9",
++    "tests/android-a-platform/test_resume.py": "667afb3146a3301fe8fad71ac3ff996dc328582724d17c8651783f9a8a7a6757",
++    "tests/android-a-platform/test_ui_resume.py": "b341ddf9d4b9e12a8a87124680d28bdd047f054e70f9dc9ed24bec48ad1610df",
++    "tests/android-a-platform/windows/Collect-Postmortem.ps1": "ea20bd031597588bfc881fbbf7757bfe563bd59cd31aa5b8e97ece3fae516b34",
++    "tests/android-a-platform/windows/Install-Normal.ps1": "3e3bbc785100f59ddda294e167f85da91949df9f51f82aa38989818988f91848",
++    "tests/android-a-platform/windows/Resume-B1B2.ps1": "3852ac34f6f67d38af5d5541f41cecb58185449bd1739ae5c8ea9b695c123f14",
++    "tests/android-a-platform/windows/Resume-Guarded.ps1": "0373d7eb279c5482714db45b4c5ce21b99b97af56cb990f57689bfed0eb82d72",
++    "tests/android-a-platform/windows/Resume-Ui.ps1": "347e5df762f20d8daff1d5b62f6733208c3337549a2c74eff88ef47bec4cb503",
++    "tests/android-a-platform/windows/Run-B1B2.ps1": "a66d21b8984dc7f180b4c0de214ee906de69b69f48aea853d2f2f42af5eb9060",
++    "tests/android-a-platform/windows/Test-Argv.ps1": "cf2f99d794206a7e30466e4b60dc9482dd2b70febc0ba13a98198081b9d8148a",
++    "tests/android-a/browser_back.py": "f865f0d7051c048cd81b836ec9f1ba1f1620b5c68fe2a239dc8fbec7876126ef",
++    "tests/android-a/browser_delayed_save.py": "e209a0895c6e2673af4f0e32c691b53361e80d1ec67e2bd31e6e8ca2a3f2e94c",
++    "tests/android-a/browser_native.py": "d800039481d97f511009e2def4daa99c2f108043ca3dd8e92617c01c4720adea",
++    "tests/android-a/browser_startup.py": "625383eb1ec93b4b5d7bfc1fc925a451b51a8b164f5546fd965b2b07c7119a94",
++    "tests/android-a/test_packaging.py": "11602cbe5c7c771b55f2a9bec9e6cabee8fe58e15c31648f84006d4d7ca43c06"
++  }
++}
+diff --git a/tests/android-a-platform/README.md b/tests/android-a-platform/README.md
+index a45600f..22d15af 100644
+--- a/tests/android-a-platform/README.md
++++ b/tests/android-a-platform/README.md
+@@ -1,10 +1,10 @@
+ # Android A B1+B2 isolated platform proof
+ 
+-This is an authorized test harness. Initial device results and failures are preserved separately; remaining cases and the updated candidate are pending device execution. It does not register workflow artifacts or replace the product verifier/writer.
++This is an authorized test harness. Archived runs and failures are listed in the [Zenfone 10 results](https://github.com/mattlin715/life-os/blob/11cf43bbf6b0b44b0fba7f779ff979f84b681fbb/docs/validation/android-a-b1b2-zenfone10-20261218/INDEX.md). Do not rerun archived controllers. It does not register workflow artifacts or replace the product verifier/writer.
+ 
+ ## Guarded continuation on the Zenfone 10
+ 
+-Use only the controller and APK pair in the [guarded device handoff](../../docs/validation/android-a-b1b2-guarded-20261217/INDEX.md).
++The historical controller and APK pair are in the [guarded device handoff](https://github.com/mattlin715/life-os/blob/11cf43bbf6b0b44b0fba7f779ff979f84b681fbb/docs/validation/android-a-b1b2-guarded-20261217/INDEX.md).
+ The previous controller sections describe archived batches. The original r10
+ attempt to wrap Tauri invoke failed on a read-only property. Retain its
+ B1-01 result and the independently reconciled first source as protected data.

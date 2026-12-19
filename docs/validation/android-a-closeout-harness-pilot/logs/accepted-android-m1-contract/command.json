@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "node",
+    "--test",
+    "scripts/android-m1-contract.node-test.mjs"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T09:31:28.894075+00:00",
+  "exit": 0,
+  "start": "2026-12-19T09:31:28.749311+00:00"
+}

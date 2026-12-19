@@ -1,0 +1,719 @@
+[
+  {
+    "argv": [
+      "node",
+      "scripts/founder-dogfood-package.mjs",
+      "verify-source",
+      "--root",
+      "."
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:26:51.043528+00:00",
+    "exit": 1,
+    "start": "2026-12-19T09:26:50.996941+00:00",
+    "tag": "before-source"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "--test-name-pattern=real repository",
+      "scripts/founder-dogfood-package.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:26:51.210535+00:00",
+    "exit": 1,
+    "start": "2026-12-19T09:26:51.073346+00:00",
+    "tag": "before-test"
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/founder-dogfood-package.mjs",
+      "verify-source",
+      "--root",
+      "."
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:26:51.493724+00:00",
+    "exit": 1,
+    "start": "2026-12-19T09:26:51.451400+00:00",
+    "tag": "after-sync-source"
+  },
+  {
+    "argv": [
+      "powershell",
+      "-NoProfile",
+      "-File",
+      "/workspace/android-closeout-pilot-11cf43b/evidence/links.ps1"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:26:52.064247+00:00",
+    "exit": 1,
+    "start": "2026-12-19T09:26:51.524213+00:00",
+    "tag": "after-sync-links"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/founder-dogfood-package.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:26:53.557113+00:00",
+    "exit": 1,
+    "start": "2026-12-19T09:26:52.095258+00:00",
+    "tag": "after-sync-test"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/founder-dogfood-package.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:28:59.042220+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:28:56.992887+00:00",
+    "tag": "green-1"
+  },
+  {
+    "argv": [
+      "powershell",
+      "-NoProfile",
+      "-File",
+      "/workspace/android-closeout-pilot-11cf43b/evidence/links.ps1"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:28:59.458905+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:28:59.079761+00:00",
+    "tag": "green-links"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/founder-schema-v5-candidate-package.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:29:08.741097+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:29:08.635952+00:00",
+    "tag": "founder-schema-v5-candidate-package"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/ordinary-schema-v5-review-package.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:29:08.875966+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:29:08.775171+00:00",
+    "tag": "ordinary-schema-v5-review-package"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/android-m1-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:29:09.081246+00:00",
+    "exit": 1,
+    "start": "2026-12-19T09:29:08.910084+00:00",
+    "tag": "android-m1-contract"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/android-m2a-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:29:09.280479+00:00",
+    "exit": 1,
+    "start": "2026-12-19T09:29:09.116833+00:00",
+    "tag": "android-m2a-contract"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/android-m2b-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:29:09.417277+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:29:09.314959+00:00",
+    "tag": "android-m2b-contract"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/android-m2c-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:29:09.936837+00:00",
+    "exit": 1,
+    "start": "2026-12-19T09:29:09.446423+00:00",
+    "tag": "android-m2c-contract"
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/founder-dogfood-package.mjs",
+      "verify-source",
+      "--root",
+      "."
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:29:10.013075+00:00",
+    "exit": 1,
+    "start": "2026-12-19T09:29:09.968336+00:00",
+    "tag": "strict-after"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/android-m1-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:30:11.842575+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:30:11.641888+00:00",
+    "tag": "android-m1-contract-2"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/android-m2a-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:30:12.097366+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:30:11.875839+00:00",
+    "tag": "android-m2a-contract-2"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/android-m2c-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:30:12.707381+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:30:12.138768+00:00",
+    "tag": "android-m2c-contract-2"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/founder-dogfood-package.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:12.550441+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:12.523992+00:00",
+    "tag": "syntax-founder-dogfood-package.node-test.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/founder-schema-v5-candidate-package.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:12.580891+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:12.551319+00:00",
+    "tag": "syntax-founder-schema-v5-candidate-package.node-test.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/ordinary-schema-v5-review-package.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:12.609963+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:12.581197+00:00",
+    "tag": "syntax-ordinary-schema-v5-review-package.node-test.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/android-m1-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:12.642125+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:12.610263+00:00",
+    "tag": "syntax-android-m1-contract.node-test.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/android-m2a-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:12.662778+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:12.642430+00:00",
+    "tag": "syntax-android-m2a-contract.node-test.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/android-m2b-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:12.695141+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:12.663355+00:00",
+    "tag": "syntax-android-m2b-contract.node-test.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/android-m2c-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:12.719083+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:12.695658+00:00",
+    "tag": "syntax-android-m2c-contract.node-test.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/founder-dogfood-package.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:12.746445+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:12.719547+00:00",
+    "tag": "syntax-founder-dogfood-package.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/founder-dogfood-package.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:14.730700+00:00",
+    "exit": 1,
+    "start": "2026-12-19T09:31:12.746793+00:00",
+    "tag": "final-founder-dogfood-package"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/founder-dogfood-package.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:26.448940+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:26.423484+00:00",
+    "tag": "syntax2-founder-dogfood-package.node-test.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/founder-schema-v5-candidate-package.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:26.472510+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:26.449262+00:00",
+    "tag": "syntax2-founder-schema-v5-candidate-package.node-test.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/ordinary-schema-v5-review-package.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:26.498315+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:26.473086+00:00",
+    "tag": "syntax2-ordinary-schema-v5-review-package.node-test.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/android-m1-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:26.520025+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:26.498710+00:00",
+    "tag": "syntax2-android-m1-contract.node-test.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/android-m2a-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:26.544960+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:26.520311+00:00",
+    "tag": "syntax2-android-m2a-contract.node-test.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/android-m2b-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:26.565768+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:26.545245+00:00",
+    "tag": "syntax2-android-m2b-contract.node-test.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/android-m2c-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:26.589015+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:26.566368+00:00",
+    "tag": "syntax2-android-m2c-contract.node-test.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--check",
+      "scripts/founder-dogfood-package.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:26.610815+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:26.589744+00:00",
+    "tag": "syntax2-founder-dogfood-package.mjs"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/founder-dogfood-package.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:28.566425+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:26.611258+00:00",
+    "tag": "accepted-founder-dogfood-package"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/founder-schema-v5-candidate-package.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:28.659313+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:28.567159+00:00",
+    "tag": "accepted-founder-schema-v5-candidate-package"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/ordinary-schema-v5-review-package.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:28.748807+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:28.659780+00:00",
+    "tag": "accepted-ordinary-schema-v5-review-package"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/android-m1-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:28.894075+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:28.749311+00:00",
+    "tag": "accepted-android-m1-contract"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/android-m2a-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:29.062970+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:28.894461+00:00",
+    "tag": "accepted-android-m2a-contract"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/android-m2b-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:29.173134+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:29.063510+00:00",
+    "tag": "accepted-android-m2b-contract"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "scripts/android-m2c-contract.node-test.mjs"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:29.707110+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:29.174223+00:00",
+    "tag": "accepted-android-m2c-contract"
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/founder-dogfood-package.mjs",
+      "verify-source",
+      "--root",
+      "."
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:29.757818+00:00",
+    "exit": 1,
+    "start": "2026-12-19T09:31:29.707636+00:00",
+    "tag": "strict-final"
+  },
+  {
+    "argv": [
+      "powershell",
+      "-NoProfile",
+      "-File",
+      "/workspace/android-closeout-pilot-11cf43b/evidence/links.ps1"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:30.142340+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:29.758514+00:00",
+    "tag": "links-final"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:30.163770+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:30.142767+00:00",
+    "tag": "diff-final"
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/ai-workflow.mjs",
+      "validate"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:31:30.306912+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:31:30.164274+00:00",
+    "tag": "pre-record-validate"
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/ai-workflow.mjs",
+      "status"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:33:44.744911+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:33:44.706054+00:00",
+    "tag": "status23"
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/ai-workflow.mjs",
+      "record-artifact",
+      "--artifact",
+      "engineering_report",
+      "--status",
+      "completed_with_follow_up",
+      "--expected-sequence",
+      "23"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:33:44.964328+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:33:44.867709+00:00",
+    "tag": "operation24"
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/ai-workflow.mjs",
+      "status"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:33:45.098151+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:33:45.063056+00:00",
+    "tag": "status24"
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/ai-workflow.mjs",
+      "validate"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:33:45.167476+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:33:45.098433+00:00",
+    "tag": "validate24"
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/ai-workflow.mjs",
+      "transition",
+      "--to",
+      "validation",
+      "--reason",
+      "Android A scoped acceptance recorded. Windows canonical not run.",
+      "--expected-sequence",
+      "24"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:33:45.351808+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:33:45.261826+00:00",
+    "tag": "operation25"
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/ai-workflow.mjs",
+      "status"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:33:45.485915+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:33:45.454404+00:00",
+    "tag": "status25"
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/ai-workflow.mjs",
+      "validate"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:33:45.549323+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:33:45.486224+00:00",
+    "tag": "validate25"
+  },
+  {
+    "argv": [
+      "git",
+      "bundle",
+      "create",
+      "/workspace/android-closeout-pilot-11cf43b/transfer/base.bundle",
+      "refs/heads/codex/r3-gov-01-governance-candidate"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:34:07.211041+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:34:07.136384+00:00",
+    "tag": "windows-bundle"
+  },
+  {
+    "argv": [
+      "node",
+      "/workspace/android-closeout-pilot-11cf43b/evidence/windows/mirror.mjs",
+      "pack",
+      "/workspace/r3-governance-source",
+      "/workspace/android-closeout-pilot-11cf43b/transfer"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:34:32.411378+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:34:31.772809+00:00",
+    "tag": "windows-pack"
+  },
+  {
+    "argv": [
+      "node",
+      "/workspace/android-closeout-pilot-11cf43b/evidence/windows/mirror.mjs",
+      "create",
+      "/workspace/android-closeout-pilot-11cf43b/rehearsal",
+      "/workspace/android-closeout-pilot-11cf43b/transfer"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:34:33.098689+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:34:32.451472+00:00",
+    "tag": "windows-linux-rehearsal"
+  },
+  {
+    "argv": [
+      "powershell",
+      "-NoProfile",
+      "-Command",
+      "$errors=$null; $null=[System.Management.Automation.Language.Parser]::ParseFile('/workspace/android-closeout-pilot-11cf43b/evidence/windows/Invoke-CanonicalOnce.ps1',[ref]$null,[ref]$errors);if($errors.Count){$errors;exit 1};'Parsed only'"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:34:57.728251+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:34:57.493013+00:00",
+    "tag": "windows-parser"
+  },
+  {
+    "argv": [
+      "node",
+      "/workspace/android-closeout-pilot-11cf43b/evidence/windows/mirror.mjs",
+      "check",
+      "/workspace/android-closeout-pilot-11cf43b/rehearsal",
+      "/workspace/android-closeout-pilot-11cf43b/transfer"
+    ],
+    "cwd": "/workspace/r3-governance-source",
+    "end": "2026-12-19T09:34:57.974189+00:00",
+    "exit": 0,
+    "start": "2026-12-19T09:34:57.761173+00:00",
+    "tag": "mirror-check"
+  }
+]

@@ -1,0 +1,19 @@
+✔ tracked and reviewable Android generated surface is an exact M2-A allowlist (6.354237ms)
+✔ accepted M2-A identity is preserved while the active M2-C successor has no Android runtime permission (7.306064ms)
+✔ backup and device-transfer rules exclude every supported app data domain (1.563069ms)
+✔ Android activity applies system-bar and display-cutout insets outside the scrolling WebView (1.463388ms)
+✔ isolated A dispatch and original Android dispatch both reject injected commands (12.695775ms)
+✔ Android Rust entry exposes only the bounded M2-A façade and no desktop plugin or provider (2.013959ms)
+✔ Android launcher and adaptive icons are exact derivatives of the canonical desktop icon (42.850332ms)
+✔ Android frontend entry uses the M2-A-only mode and honest three-operation adapter (1.482006ms)
+✔ direct fresh-v5 path uses canonical final DDL without migration history (1.819545ms)
+✔ native review restarts the exact final prepared AVD and proves pending names stay absent (1.010835ms)
+✔ M0 and Founder-accepted M1 evidence remain preserved (4.143132ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 140.657732

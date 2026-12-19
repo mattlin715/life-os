@@ -1,0 +1,326 @@
+{
+  "docs/dev/09_Windows_Founder_Dogfooding_Package_R1.md": {
+    "pilot": "d28aa707fa217632e3891571d9496a16f71980a6014e2da671b53e87a2d56366",
+    "previous": "f08043c0a657ede32f46c1c2925071b3fb28d9f8c6e6cba53e8d3d83872b392a"
+  },
+  "docs/dev/30_Android_A_Synthetic_Candidate.md": {
+    "pilot": "f74089bb259d5ca7cfacf4cc41af11a3d52ffca3d8d3df7e6764144c47de2f25",
+    "previous": "074bea56736854750400344981ca9562223158d46c991cbbbc5f2d8464adad77"
+  },
+  "scripts/android-m1-contract.node-test.mjs": {
+    "pilot": "b21bc9394adcfd7a873d71d59a69be24eef75fcc37223cc4ba3015b7969d2913",
+    "previous": "ee6f61cfb5ce6a81f55a389c14524e2a40788ccb9b1beb89d398ad7e28169af7"
+  },
+  "scripts/android-m2a-contract.node-test.mjs": {
+    "pilot": "0555933ad22e45ce2312ee44890064fbf24a6fed15eb4dc94fb1db555391c220",
+    "previous": "6f44840161cb5942e19bfdacd3dddee3e8f88943eb642a7ab5cd5258726f730c"
+  },
+  "scripts/android-m2c-contract.node-test.mjs": {
+    "pilot": "db5d90029c89a2d45453fad36a2aca1122a4831f8b717c545913d041270a69a3",
+    "previous": "f560cc971ab931ed70bcc84ca1f91e167e20c76e16399f6f273f6fac0e1d271c"
+  },
+  "scripts/founder-dogfood-package.mjs": {
+    "pilot": "faeb83e50d0be04f727fb3bc948a83e29492cd7355d56266ae2a3f3e9d9a6c22",
+    "previous": "dfcd0eb8323acfc7dd79ae19e4e5282f409b3753fe02dd014aa127ca9e0a447f"
+  },
+  "scripts/founder-dogfood-package.node-test.mjs": {
+    "pilot": "0331f19804b7cd09f06ccca8a6844b123ff3e5319c7e51c5e7ae349c1760c237",
+    "previous": "82f1fc01b5aef727cb08cefeb026fa1bef92eccd2ac9c2f88f35c45b650ec508"
+  },
+  "scripts/founder-repository-inputs.json": {
+    "pilot": "e2a73992361a93c973088f0eed1efa069a6ac2f4ecd2c4949ee72ebf8d39adce",
+    "previous": null
+  },
+  "scripts/prepare-android-a-gradle.py": {
+    "pilot": "2f9f902ef9afe7b1d79ee7655fe968a0cf12fbba90743527cb9f7d3cbd698005",
+    "previous": "49aef4fc525ccc1260f3fdcfe503ec3047bf43fb7374521afa6136019f0310aa"
+  },
+  "src-tauri/Cargo.toml": {
+    "pilot": "a8d773912f6d3dae4986f3e77ca886cd242d9f748a968d610d36a35b6a822a25",
+    "previous": "e6b2e8ca47654d8327ec3fc0ccba429b2e96cd687194ddd3fa597af04d3b4e72"
+  },
+  "src-tauri/android-a/MainActivity.kt": {
+    "pilot": "0f19ae564f719eb432aa31eeb8c3a8d03cb9f2b17270d9469eda5d2bfc42613f",
+    "previous": null
+  },
+  "src-tauri/src/a_f1_android_alias.rs": {
+    "pilot": "a9093b06c380b4aa91a9664109b0fca1ae720f409657ea2c57b287375c5ca5d3",
+    "previous": null
+  },
+  "src-tauri/src/a_f1_android_fixture_worker.rs": {
+    "pilot": "5e5811b7d4792b2a604618069efed845d30cf458b6882b4ff2fe627e5cd20823",
+    "previous": null
+  },
+  "src-tauri/src/a_f1_android_proof.rs": {
+    "pilot": "fcc5ecae317386fb97f90cef6fb3842de0b318c0b0907ba2fe769f4b42dd769b",
+    "previous": null
+  },
+  "src-tauri/src/a_f1_android_publish.rs": {
+    "pilot": "78e3e2e7a23d61d403f9a06b7fe7498759c057ff349160a2cf163e9c019d0a10",
+    "previous": null
+  },
+  "src-tauri/src/a_f1_api_tests.rs": {
+    "pilot": "bfb22aba38ddbaf3301c03dd5e6a98b8ca84042c2c83c960337fe7c2ee8ec79c",
+    "previous": "04bab06cf60371d68aac77b2b394197a31d8465d5e6604b7f5edb289975e13ca"
+  },
+  "src-tauri/src/a_f1_file_lock.rs": {
+    "pilot": "15317f1c6fa804c34d60184488f810fdf269ca6c4fe91196641ad7ac6cb890de",
+    "previous": null
+  },
+  "src-tauri/src/a_f1_fresh_entry.rs": {
+    "pilot": "193cf9827c7fccfafaf77dc4084e98914aa21702ba2eed603ee5b3b1ea53e004",
+    "previous": null
+  },
+  "src-tauri/src/a_f1_fresh_entry_tests.rs": {
+    "pilot": "72c6dcd40a316b193917a588f565d229b0ad5f1e75b7c3dd24aaa925158514e0",
+    "previous": null
+  },
+  "src-tauri/src/a_f1_host.rs": {
+    "pilot": "ae5eadc2928ea334607078b456d11ae543d48f1b8ba567259bdaaebe7a0beb5d",
+    "previous": "3510feebbadc4c2a6b3df073a24599dbf68c1d3b9f165c743e1e6bc767ec61fb"
+  },
+  "src-tauri/src/a_f1_host_tests.rs": {
+    "pilot": "61207b06138d4078ee5ebcf3326017831560f99c9ecc547b5d7ab9497255c07c",
+    "previous": "3150a81792528dc7646e26bde9b8926721ee2d5ef46bee94f595198930c8a57e"
+  },
+  "src-tauri/src/a_f1_initialization_repair.rs": {
+    "pilot": "089e515ca789bc97feb70aa04682ad2a84c593f650873e218d006fde4eed3c0c",
+    "previous": null
+  },
+  "src-tauri/src/a_f1_initialization_repair_tests.rs": {
+    "pilot": "3d9ae96817d59cd46e254477f183287862e3d9037fb47d6d6125fe5f701af36f",
+    "previous": null
+  },
+  "src-tauri/src/a_f1_io_probe.rs": {
+    "pilot": "695c8eefae64c153bb4300748d89aeca47103439c8d6d54af660b6340ab27808",
+    "previous": null
+  },
+  "src-tauri/src/a_f1_io_probe_tests.rs": {
+    "pilot": "d9ed646a5408f9d1a20452bf766f0e57db5419f2cc50da15a66178a31add591b",
+    "previous": null
+  },
+  "src-tauri/src/a_f1_pending_finish.rs": {
+    "pilot": "fe23f389375476aebf1ed68f33829644f67b71990f8c638c04ad141e4f8ffc54",
+    "previous": null
+  },
+  "src-tauri/src/a_f1_pending_finish_tests.rs": {
+    "pilot": "72b30f96f506e92377efaf95e83e3cb50811f33b0717d7b4a1979b8c0c7de1a5",
+    "previous": null
+  },
+  "src-tauri/src/a_f1_root_path.rs": {
+    "pilot": "eb10f363851fde7fc34b2f734746431b76bdeaa86f3a6e74501badca46314a51",
+    "previous": null
+  },
+  "src-tauri/src/a_f1_transactions.rs": {
+    "pilot": "758728e434aaa9416a576bbbf4c1e8de7d38aa0fa27a527a1803fa101113795e",
+    "previous": "0f535ab7274f9ee393dea64be8c09d46a9aa3b41b1c1309fc6568884ca7d2534"
+  },
+  "src-tauri/src/android_v15_a.rs": {
+    "pilot": "e03bfd87038c4bb7e2c119c5e1aa85d1fa7c25cd5f3d9427532bc280008757bd",
+    "previous": "18e600f80c5e4eb5d66b9bbfd1ca44cebe8fc0bc2bf78c00732d85093ac66238"
+  },
+  "src-tauri/src/lib.rs": {
+    "pilot": "4a18f6db68f3572640bca8d87d69e53e6ddeb4fee2272f052a8fae08104814c3",
+    "previous": "9626852e1fe157b6b371ce125792565c3bab7210a44294fdb071999dfbffdfaa"
+  },
+  "src-tauri/tauri.android-a.conf.json": {
+    "pilot": "0ee471e45d6bc5fbbe85359bc300fbe61860232bb4e79c7a73c1f466e5c1c69e",
+    "previous": "89ce91d23ec53f995827bc23d7dd80d51f391ac58ad22e6f0f67432a8e0cedc6"
+  },
+  "src/android-v15-a/AndroidAApp.tsx": {
+    "pilot": "94be9d7d8fa0e5145941dea4f6092af71266784fa2039ee3b063d2dae68b1d03",
+    "previous": "7db44f12c2399febcc3b769c3279510041929ae71f99a6ec602e43dac05d4bc5"
+  },
+  "src/android-v15-a/client.ts": {
+    "pilot": "be08bfb94ec4b5cf113a9fa0ab606b5d7fba20f2eb7908aa49f0df213c60be3c",
+    "previous": "afbd8fc61af27fa01c79aa79c80f58d47c33fb541784b308152437c88c9aeae6"
+  },
+  "src/android-v15-a/navigation.ts": {
+    "pilot": "4adc7f130ffbb71aa615683f64eacf7a716b849b608c1bdb43eb14ad066c27cc",
+    "previous": null
+  },
+  "src/android-v15-a/view.test.ts": {
+    "pilot": "f6f26c71fc18229126b39ce3c89d20772098224afff4637cfb8c92bb736798ca",
+    "previous": "a23bbca4d77cf83de76f65e4f6ebabcfd7936767ef99aa615219d91b6e58489c"
+  },
+  "src/android-v15-a/view.ts": {
+    "pilot": "f783f10630ca39ddeb91bdd151a854b0957d36735175f7841171599db5c87fac",
+    "previous": "9a89b37ff4712f69b8c34a322aa36a6b2594ccd6c5f1f3847e428380e6bafefa"
+  },
+  "tests/android-a-platform/README.md": {
+    "pilot": "79426e8f0bd5d842fc344d1b8c37f0539eeac1b3b6972aed09219cadcbd1e2fc",
+    "previous": null
+  },
+  "tests/android-a-platform/analyze_preservation.py": {
+    "pilot": "ab3fb43333705a43cc92a266f12cc1546eb5fc2fa95d2d7bcfc1350df72a07a4",
+    "previous": null
+  },
+  "tests/android-a-platform/browser_guard.py": {
+    "pilot": "1ddd45e777f7b276fbe77dc69d8268bf86f1346bdb1bc94c396835e985066905",
+    "previous": null
+  },
+  "tests/android-a-platform/build_apks.py": {
+    "pilot": "c45a8c8e921e499be553bf30584071bd45a7762325365384aa3ded364d4bb2bf",
+    "previous": null
+  },
+  "tests/android-a-platform/build_native.py": {
+    "pilot": "2c804d239b3ba3999d127f25ab7a1a2f10a7a6d50bd5218e70cfb41831716a88",
+    "previous": null
+  },
+  "tests/android-a-platform/diagnostic.ts": {
+    "pilot": "5dac091f8c490c517877d236825e9658e329a5b05c86230cecf544a6892dd0e5",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/NativeBridge.java": {
+    "pilot": "cb850ad80ec03d8250761efe2e2446b1df208d62ed27409584117785358510dc",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/ProofActivity.java": {
+    "pilot": "083efbac4391fc6c4c37babbe6e41bcf52dfaac6d03ea5c0acf898f73af102bb",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService.java": {
+    "pilot": "e6e3a9d82c0b10e2a45e16023bfebc76da77a4b35531dda27424749f5e8cb7c7",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService10.java": {
+    "pilot": "88fc1478ae14634ecffa8ef6153918ea9c9c8a0c53883047b89991b5c723e63a",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService11.java": {
+    "pilot": "3840a22543e5572f1c1ed822074907a85de3eaeba02ac812ee88a6e72d8b0b4c",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService12.java": {
+    "pilot": "c6f4b3d5d0d7b9ac87dc917be75b946219daee907897a0100b5cfc6f776fb5e5",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService2.java": {
+    "pilot": "8d660a308e28a7361ac2699ca262ef9ef0d89e972bec98d18f60b40832bc8700",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService3.java": {
+    "pilot": "27859c0a694ad3074d90f02d2edea847bace497634d6411a19ddb791ef7e77cd",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService4.java": {
+    "pilot": "88423e506aef2f7dbe12dc21ca44177b538f7f26c0cf4aa941721353b25543b0",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService5.java": {
+    "pilot": "897b5f01e0f3acdedfcd76ed902ca878a4e280cef19ad8b105c18fea9f6ffbec",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService6.java": {
+    "pilot": "2c40013473176c75699d6ef13549b45747210d92ce2249b8f5db22a8f72c1f59",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService7.java": {
+    "pilot": "79d07293e72ae0285d3bdd3c2c3e26965222973839349ff3c03c964f7a079a0c",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService8.java": {
+    "pilot": "5301afc6f43cb68bfe59d4b3836d94e46159acb14dec28bf0d331103191cc2bd",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService9.java": {
+    "pilot": "1d51c07e3cbe39acce7bb28f57781831054bd0a408280700f93affa2c910ea55",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/runner/PlatformProbe.java": {
+    "pilot": "87318bfa55daf7d1006d35db11a09c292e17bb116146eba9e309b3a98c85f7c2",
+    "previous": null
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/runner/ProductionProbe.java": {
+    "pilot": "f2f17f8de67af96982fa2ca6576b0fb717b74fdf607abe041b6d94d20349f15d",
+    "previous": null
+  },
+  "tests/android-a-platform/native/proof_jni.c": {
+    "pilot": "9fb97035a3f1d003df1d2d37dc6e17fb2ad514b4dd7342bb1edbed4c5b9ab67d",
+    "previous": null
+  },
+  "tests/android-a-platform/prepare_ui.py": {
+    "pilot": "16878c3cfcc94e36f03767bf96fe52967a12205681c02e170c2355f350ec3cd8",
+    "previous": null
+  },
+  "tests/android-a-platform/proof-manifest.xml": {
+    "pilot": "92c103e8f0dff257c7b0a983bba47abcb8bd7d0e253302adf52345b2fd9f9ea3",
+    "previous": null
+  },
+  "tests/android-a-platform/runner-manifest.xml": {
+    "pilot": "9ff01afc72b30b7ccf0540bd845a64af5fd3ff5fa11b065df2739f19ca939063",
+    "previous": null
+  },
+  "tests/android-a-platform/test_controller.py": {
+    "pilot": "df9f80366b8bf2c192becf7c73381790f31978901d86083179b47617362cff4f",
+    "previous": null
+  },
+  "tests/android-a-platform/test_diagnostic.mjs": {
+    "pilot": "829a1d4445736580e52d8864ff1657e672249fc62d3999d5c1173a81b7841eb7",
+    "previous": null
+  },
+  "tests/android-a-platform/test_effect_delta.py": {
+    "pilot": "b0e0d99006b7ed73b82dbc355f1ffa6131a974f3f10232a65354ee4492903b0d",
+    "previous": null
+  },
+  "tests/android-a-platform/test_guarded_resume.py": {
+    "pilot": "9723173914c4d9e06aa2e8ee1a7717c6f77934553320510569821c1acf36adf9",
+    "previous": null
+  },
+  "tests/android-a-platform/test_install_normal.py": {
+    "pilot": "a9e655e10f895a1e88ca8fd19a7a5de4cd712be220eac7c0871e5e1d8ce232cd",
+    "previous": null
+  },
+  "tests/android-a-platform/test_postmortem.py": {
+    "pilot": "906633ee3b20678a8c98a146da691a644f2f82d32865f15ad693834f9cc794d9",
+    "previous": null
+  },
+  "tests/android-a-platform/test_resume.py": {
+    "pilot": "667afb3146a3301fe8fad71ac3ff996dc328582724d17c8651783f9a8a7a6757",
+    "previous": null
+  },
+  "tests/android-a-platform/test_ui_resume.py": {
+    "pilot": "b341ddf9d4b9e12a8a87124680d28bdd047f054e70f9dc9ed24bec48ad1610df",
+    "previous": null
+  },
+  "tests/android-a-platform/windows/Collect-Postmortem.ps1": {
+    "pilot": "ea20bd031597588bfc881fbbf7757bfe563bd59cd31aa5b8e97ece3fae516b34",
+    "previous": null
+  },
+  "tests/android-a-platform/windows/Install-Normal.ps1": {
+    "pilot": "3e3bbc785100f59ddda294e167f85da91949df9f51f82aa38989818988f91848",
+    "previous": null
+  },
+  "tests/android-a-platform/windows/Resume-B1B2.ps1": {
+    "pilot": "3852ac34f6f67d38af5d5541f41cecb58185449bd1739ae5c8ea9b695c123f14",
+    "previous": null
+  },
+  "tests/android-a-platform/windows/Resume-Guarded.ps1": {
+    "pilot": "0373d7eb279c5482714db45b4c5ce21b99b97af56cb990f57689bfed0eb82d72",
+    "previous": null
+  },
+  "tests/android-a-platform/windows/Resume-Ui.ps1": {
+    "pilot": "347e5df762f20d8daff1d5b62f6733208c3337549a2c74eff88ef47bec4cb503",
+    "previous": null
+  },
+  "tests/android-a-platform/windows/Run-B1B2.ps1": {
+    "pilot": "a66d21b8984dc7f180b4c0de214ee906de69b69f48aea853d2f2f42af5eb9060",
+    "previous": null
+  },
+  "tests/android-a-platform/windows/Test-Argv.ps1": {
+    "pilot": "cf2f99d794206a7e30466e4b60dc9482dd2b70febc0ba13a98198081b9d8148a",
+    "previous": null
+  },
+  "tests/android-a/browser_back.py": {
+    "pilot": "f865f0d7051c048cd81b836ec9f1ba1f1620b5c68fe2a239dc8fbec7876126ef",
+    "previous": null
+  },
+  "tests/android-a/browser_startup.py": {
+    "pilot": "625383eb1ec93b4b5d7bfc1fc925a451b51a8b164f5546fd965b2b07c7119a94",
+    "previous": null
+  },
+  "tests/android-a/test_packaging.py": {
+    "pilot": "11602cbe5c7c771b55f2a9bec9e6cabee8fe58e15c31648f84006d4d7ca43c06",
+    "previous": null
+  }
+}

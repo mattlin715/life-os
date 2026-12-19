@@ -1,0 +1,18 @@
+{
+  "branch": "codex/r3-gov-01-governance-candidate",
+  "digest": "a26cc26c04bbb894f2194e2aea4590608a36b17fce85373be2fb09900a10889d",
+  "files": 1246,
+  "governance_pending": false,
+  "hashes": {
+    "ENGINEERING_REPORT.md": "ca6c340bc163d2e7b3b6e9c0104ba2994249e87c38d74e15cd67f88823c2843b",
+    "EVENTS.jsonl": "a0d268fe8bb2d43621e5359352cfcf4e0b89e9a547f37d49ca7cfb3bd35fd18d",
+    "WORKFLOW_STATE.json": "1a33ca7dd6229c949e9654dca6cb4cce0cf548136d5d1988b232bae6de57428a"
+  },
+  "head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "index": "d2ceef7b81c0ba078a450407125cfd575afa01e71e73c4de2bf4bf9ae69e08c7",
+  "last_hash": "4c49f75e25d442f91fe73cf70672176de5b110579609808b21c6a26c4a7e4db2",
+  "phase": "validation",
+  "preparing": false,
+  "seq": 25,
+  "visible_other_writers": []
+}

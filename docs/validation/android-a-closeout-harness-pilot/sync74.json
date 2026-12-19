@@ -1,0 +1,446 @@
+{
+  "docs/dev/30_Android_A_Synthetic_Candidate.md": {
+    "accepted": "2df5e212b4760ef3ba5bd5ed39dfc99ca956349e9cfb6e79d4417238bc64a0cf",
+    "before": "074bea56736854750400344981ca9562223158d46c991cbbbc5f2d8464adad77",
+    "mode": "0o600",
+    "operation": "replace"
+  },
+  "scripts/prepare-android-a-gradle.py": {
+    "accepted": "2f9f902ef9afe7b1d79ee7655fe968a0cf12fbba90743527cb9f7d3cbd698005",
+    "before": "49aef4fc525ccc1260f3fdcfe503ec3047bf43fb7374521afa6136019f0310aa",
+    "mode": "0o600",
+    "operation": "replace"
+  },
+  "src-tauri/Cargo.toml": {
+    "accepted": "a8d773912f6d3dae4986f3e77ca886cd242d9f748a968d610d36a35b6a822a25",
+    "before": "e6b2e8ca47654d8327ec3fc0ccba429b2e96cd687194ddd3fa597af04d3b4e72",
+    "mode": "0o600",
+    "operation": "replace"
+  },
+  "src-tauri/android-a/MainActivity.kt": {
+    "accepted": "0f19ae564f719eb432aa31eeb8c3a8d03cb9f2b17270d9469eda5d2bfc42613f",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src-tauri/src/a_f1_android_alias.rs": {
+    "accepted": "a9093b06c380b4aa91a9664109b0fca1ae720f409657ea2c57b287375c5ca5d3",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src-tauri/src/a_f1_android_fixture_worker.rs": {
+    "accepted": "5e5811b7d4792b2a604618069efed845d30cf458b6882b4ff2fe627e5cd20823",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src-tauri/src/a_f1_android_proof.rs": {
+    "accepted": "fcc5ecae317386fb97f90cef6fb3842de0b318c0b0907ba2fe769f4b42dd769b",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src-tauri/src/a_f1_android_publish.rs": {
+    "accepted": "78e3e2e7a23d61d403f9a06b7fe7498759c057ff349160a2cf163e9c019d0a10",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src-tauri/src/a_f1_api_tests.rs": {
+    "accepted": "bfb22aba38ddbaf3301c03dd5e6a98b8ca84042c2c83c960337fe7c2ee8ec79c",
+    "before": "04bab06cf60371d68aac77b2b394197a31d8465d5e6604b7f5edb289975e13ca",
+    "mode": "0o600",
+    "operation": "replace"
+  },
+  "src-tauri/src/a_f1_file_lock.rs": {
+    "accepted": "15317f1c6fa804c34d60184488f810fdf269ca6c4fe91196641ad7ac6cb890de",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src-tauri/src/a_f1_fresh_entry.rs": {
+    "accepted": "193cf9827c7fccfafaf77dc4084e98914aa21702ba2eed603ee5b3b1ea53e004",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src-tauri/src/a_f1_fresh_entry_tests.rs": {
+    "accepted": "72c6dcd40a316b193917a588f565d229b0ad5f1e75b7c3dd24aaa925158514e0",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src-tauri/src/a_f1_host.rs": {
+    "accepted": "ae5eadc2928ea334607078b456d11ae543d48f1b8ba567259bdaaebe7a0beb5d",
+    "before": "3510feebbadc4c2a6b3df073a24599dbf68c1d3b9f165c743e1e6bc767ec61fb",
+    "mode": "0o600",
+    "operation": "replace"
+  },
+  "src-tauri/src/a_f1_host_tests.rs": {
+    "accepted": "61207b06138d4078ee5ebcf3326017831560f99c9ecc547b5d7ab9497255c07c",
+    "before": "3150a81792528dc7646e26bde9b8926721ee2d5ef46bee94f595198930c8a57e",
+    "mode": "0o600",
+    "operation": "replace"
+  },
+  "src-tauri/src/a_f1_initialization_repair.rs": {
+    "accepted": "089e515ca789bc97feb70aa04682ad2a84c593f650873e218d006fde4eed3c0c",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src-tauri/src/a_f1_initialization_repair_tests.rs": {
+    "accepted": "3d9ae96817d59cd46e254477f183287862e3d9037fb47d6d6125fe5f701af36f",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src-tauri/src/a_f1_io_probe.rs": {
+    "accepted": "695c8eefae64c153bb4300748d89aeca47103439c8d6d54af660b6340ab27808",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src-tauri/src/a_f1_io_probe_tests.rs": {
+    "accepted": "d9ed646a5408f9d1a20452bf766f0e57db5419f2cc50da15a66178a31add591b",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src-tauri/src/a_f1_pending_finish.rs": {
+    "accepted": "fe23f389375476aebf1ed68f33829644f67b71990f8c638c04ad141e4f8ffc54",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src-tauri/src/a_f1_pending_finish_tests.rs": {
+    "accepted": "72b30f96f506e92377efaf95e83e3cb50811f33b0717d7b4a1979b8c0c7de1a5",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src-tauri/src/a_f1_root_path.rs": {
+    "accepted": "eb10f363851fde7fc34b2f734746431b76bdeaa86f3a6e74501badca46314a51",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src-tauri/src/a_f1_transactions.rs": {
+    "accepted": "758728e434aaa9416a576bbbf4c1e8de7d38aa0fa27a527a1803fa101113795e",
+    "before": "0f535ab7274f9ee393dea64be8c09d46a9aa3b41b1c1309fc6568884ca7d2534",
+    "mode": "0o600",
+    "operation": "replace"
+  },
+  "src-tauri/src/android_v15_a.rs": {
+    "accepted": "e03bfd87038c4bb7e2c119c5e1aa85d1fa7c25cd5f3d9427532bc280008757bd",
+    "before": "18e600f80c5e4eb5d66b9bbfd1ca44cebe8fc0bc2bf78c00732d85093ac66238",
+    "mode": "0o600",
+    "operation": "replace"
+  },
+  "src-tauri/src/lib.rs": {
+    "accepted": "4a18f6db68f3572640bca8d87d69e53e6ddeb4fee2272f052a8fae08104814c3",
+    "before": "9626852e1fe157b6b371ce125792565c3bab7210a44294fdb071999dfbffdfaa",
+    "mode": "0o600",
+    "operation": "replace"
+  },
+  "src-tauri/tauri.android-a.conf.json": {
+    "accepted": "0ee471e45d6bc5fbbe85359bc300fbe61860232bb4e79c7a73c1f466e5c1c69e",
+    "before": "89ce91d23ec53f995827bc23d7dd80d51f391ac58ad22e6f0f67432a8e0cedc6",
+    "mode": "0o600",
+    "operation": "replace"
+  },
+  "src/android-v15-a/AndroidAApp.tsx": {
+    "accepted": "94be9d7d8fa0e5145941dea4f6092af71266784fa2039ee3b063d2dae68b1d03",
+    "before": "7db44f12c2399febcc3b769c3279510041929ae71f99a6ec602e43dac05d4bc5",
+    "mode": "0o600",
+    "operation": "replace"
+  },
+  "src/android-v15-a/client.ts": {
+    "accepted": "be08bfb94ec4b5cf113a9fa0ab606b5d7fba20f2eb7908aa49f0df213c60be3c",
+    "before": "afbd8fc61af27fa01c79aa79c80f58d47c33fb541784b308152437c88c9aeae6",
+    "mode": "0o600",
+    "operation": "replace"
+  },
+  "src/android-v15-a/navigation.ts": {
+    "accepted": "4adc7f130ffbb71aa615683f64eacf7a716b849b608c1bdb43eb14ad066c27cc",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "src/android-v15-a/view.test.ts": {
+    "accepted": "f6f26c71fc18229126b39ce3c89d20772098224afff4637cfb8c92bb736798ca",
+    "before": "a23bbca4d77cf83de76f65e4f6ebabcfd7936767ef99aa615219d91b6e58489c",
+    "mode": "0o600",
+    "operation": "replace"
+  },
+  "src/android-v15-a/view.ts": {
+    "accepted": "f783f10630ca39ddeb91bdd151a854b0957d36735175f7841171599db5c87fac",
+    "before": "9a89b37ff4712f69b8c34a322aa36a6b2594ccd6c5f1f3847e428380e6bafefa",
+    "mode": "0o600",
+    "operation": "replace"
+  },
+  "tests/android-a-platform/README.md": {
+    "accepted": "7d3e00eb68da40fa429fe582deab16161ef8f2458089ec6c10bb178b1138ccd7",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/analyze_preservation.py": {
+    "accepted": "ab3fb43333705a43cc92a266f12cc1546eb5fc2fa95d2d7bcfc1350df72a07a4",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/browser_guard.py": {
+    "accepted": "1ddd45e777f7b276fbe77dc69d8268bf86f1346bdb1bc94c396835e985066905",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/build_apks.py": {
+    "accepted": "c45a8c8e921e499be553bf30584071bd45a7762325365384aa3ded364d4bb2bf",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/build_native.py": {
+    "accepted": "2c804d239b3ba3999d127f25ab7a1a2f10a7a6d50bd5218e70cfb41831716a88",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/diagnostic.ts": {
+    "accepted": "5dac091f8c490c517877d236825e9658e329a5b05c86230cecf544a6892dd0e5",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/NativeBridge.java": {
+    "accepted": "cb850ad80ec03d8250761efe2e2446b1df208d62ed27409584117785358510dc",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/ProofActivity.java": {
+    "accepted": "083efbac4391fc6c4c37babbe6e41bcf52dfaac6d03ea5c0acf898f73af102bb",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService.java": {
+    "accepted": "e6e3a9d82c0b10e2a45e16023bfebc76da77a4b35531dda27424749f5e8cb7c7",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService10.java": {
+    "accepted": "88fc1478ae14634ecffa8ef6153918ea9c9c8a0c53883047b89991b5c723e63a",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService11.java": {
+    "accepted": "3840a22543e5572f1c1ed822074907a85de3eaeba02ac812ee88a6e72d8b0b4c",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService12.java": {
+    "accepted": "c6f4b3d5d0d7b9ac87dc917be75b946219daee907897a0100b5cfc6f776fb5e5",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService2.java": {
+    "accepted": "8d660a308e28a7361ac2699ca262ef9ef0d89e972bec98d18f60b40832bc8700",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService3.java": {
+    "accepted": "27859c0a694ad3074d90f02d2edea847bace497634d6411a19ddb791ef7e77cd",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService4.java": {
+    "accepted": "88423e506aef2f7dbe12dc21ca44177b538f7f26c0cf4aa941721353b25543b0",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService5.java": {
+    "accepted": "897b5f01e0f3acdedfcd76ed902ca878a4e280cef19ad8b105c18fea9f6ffbec",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService6.java": {
+    "accepted": "2c40013473176c75699d6ef13549b45747210d92ce2249b8f5db22a8f72c1f59",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService7.java": {
+    "accepted": "79d07293e72ae0285d3bdd3c2c3e26965222973839349ff3c03c964f7a079a0c",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService8.java": {
+    "accepted": "5301afc6f43cb68bfe59d4b3836d94e46159acb14dec28bf0d331103191cc2bd",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/WorkerService9.java": {
+    "accepted": "1d51c07e3cbe39acce7bb28f57781831054bd0a408280700f93affa2c910ea55",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/runner/PlatformProbe.java": {
+    "accepted": "87318bfa55daf7d1006d35db11a09c292e17bb116146eba9e309b3a98c85f7c2",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/java/com/lifeos/review/v15/a/b1b2/runner/ProductionProbe.java": {
+    "accepted": "f2f17f8de67af96982fa2ca6576b0fb717b74fdf607abe041b6d94d20349f15d",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/native/proof_jni.c": {
+    "accepted": "9fb97035a3f1d003df1d2d37dc6e17fb2ad514b4dd7342bb1edbed4c5b9ab67d",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/prepare_ui.py": {
+    "accepted": "16878c3cfcc94e36f03767bf96fe52967a12205681c02e170c2355f350ec3cd8",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/proof-manifest.xml": {
+    "accepted": "92c103e8f0dff257c7b0a983bba47abcb8bd7d0e253302adf52345b2fd9f9ea3",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/runner-manifest.xml": {
+    "accepted": "9ff01afc72b30b7ccf0540bd845a64af5fd3ff5fa11b065df2739f19ca939063",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/test_controller.py": {
+    "accepted": "df9f80366b8bf2c192becf7c73381790f31978901d86083179b47617362cff4f",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/test_diagnostic.mjs": {
+    "accepted": "829a1d4445736580e52d8864ff1657e672249fc62d3999d5c1173a81b7841eb7",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/test_effect_delta.py": {
+    "accepted": "b0e0d99006b7ed73b82dbc355f1ffa6131a974f3f10232a65354ee4492903b0d",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/test_guarded_resume.py": {
+    "accepted": "9723173914c4d9e06aa2e8ee1a7717c6f77934553320510569821c1acf36adf9",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/test_install_normal.py": {
+    "accepted": "a9e655e10f895a1e88ca8fd19a7a5de4cd712be220eac7c0871e5e1d8ce232cd",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/test_postmortem.py": {
+    "accepted": "906633ee3b20678a8c98a146da691a644f2f82d32865f15ad693834f9cc794d9",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/test_resume.py": {
+    "accepted": "667afb3146a3301fe8fad71ac3ff996dc328582724d17c8651783f9a8a7a6757",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/test_ui_resume.py": {
+    "accepted": "b341ddf9d4b9e12a8a87124680d28bdd047f054e70f9dc9ed24bec48ad1610df",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/windows/Collect-Postmortem.ps1": {
+    "accepted": "ea20bd031597588bfc881fbbf7757bfe563bd59cd31aa5b8e97ece3fae516b34",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/windows/Install-Normal.ps1": {
+    "accepted": "3e3bbc785100f59ddda294e167f85da91949df9f51f82aa38989818988f91848",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/windows/Resume-B1B2.ps1": {
+    "accepted": "3852ac34f6f67d38af5d5541f41cecb58185449bd1739ae5c8ea9b695c123f14",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/windows/Resume-Guarded.ps1": {
+    "accepted": "0373d7eb279c5482714db45b4c5ce21b99b97af56cb990f57689bfed0eb82d72",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/windows/Resume-Ui.ps1": {
+    "accepted": "347e5df762f20d8daff1d5b62f6733208c3337549a2c74eff88ef47bec4cb503",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/windows/Run-B1B2.ps1": {
+    "accepted": "a66d21b8984dc7f180b4c0de214ee906de69b69f48aea853d2f2f42af5eb9060",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a-platform/windows/Test-Argv.ps1": {
+    "accepted": "cf2f99d794206a7e30466e4b60dc9482dd2b70febc0ba13a98198081b9d8148a",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a/browser_back.py": {
+    "accepted": "f865f0d7051c048cd81b836ec9f1ba1f1620b5c68fe2a239dc8fbec7876126ef",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a/browser_startup.py": {
+    "accepted": "625383eb1ec93b4b5d7bfc1fc925a451b51a8b164f5546fd965b2b07c7119a94",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  },
+  "tests/android-a/test_packaging.py": {
+    "accepted": "11602cbe5c7c771b55f2a9bec9e6cabee8fe58e15c31648f84006d4d7ca43c06",
+    "before": null,
+    "mode": "0o600",
+    "operation": "add"
+  }
+}

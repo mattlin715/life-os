@@ -188,7 +188,11 @@ test("Android activity applies system-bar and display-cutout insets outside the 
 test("accepted M1 Rust entry is preserved and current Android delegates only to bounded M2-A", async () => {
   const lib = await read("src-tauri/src/lib.rs");
   const cargo = await read("src-tauri/Cargo.toml");
-  const androidRun = lib.match(/#\[cfg\(target_os = "android"\)\][\s\S]*$/)?.[0] ?? "";
+  // Check the entire legacy dispatch, including the separate opt-in vault.
+  const guard = '#[cfg(all(target_os = "android", not(feature = "android-v15-understanding-a")))]';
+  const branches = lib.split(guard);
+  assert.equal(branches.length, 2, "expected exactly one non-A Android entry");
+  const androidRun = branches[1];
   const acceptedLib = execFileSync(
     "git",
     ["show", "d0e38640a53361c281d65b4befb6208b33f84346:src-tauri/src/lib.rs"],

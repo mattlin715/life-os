@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { link, mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -11,6 +11,7 @@ import {
   readWindowsSubsystem,
   validateManifest,
   validateFounderBinary,
+  validateRepositorySourceContract,
   validateSourceContract,
   validateWindowsGuiBinary,
 } from "./founder-dogfood-package.mjs";
@@ -332,9 +333,105 @@ test("allows only the exact Android M2-B workflow archive prefix", () => {
   assert.equal(isFounderPackageChangedPathAllowed(`${prefix}2/WORKFLOW_STATE.json`), false);
 });
 
+async function repositoryFixture(t) {
+  const root = await fixtureRoot();
+  t.after(() => rm(root, { recursive: true, force: true }));
+  function git(...args) {
+    const r = spawnSync("git", args, { cwd: root, encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr);
+  }
+  git("init", "-q");
+  git("add", "--", ".");
+  git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+    "-c", "commit.gpgsign=false", "commit", "-qm", "synthetic package baseline");
+  const put = async (item, bytes) => {
+    const target = path.join(root, item);
+    await mkdir(path.dirname(target), { recursive: true });
+    await writeFile(target, bytes ?? await readFile(new URL("../" + item, import.meta.url)));
+    return target;
+  };
+  await put("scripts/founder-repository-inputs.json");
+  return { root, put, git };
+}
+
+test("strict package and repository checks agree on clean, forbidden tracked and deleted paths", async (t) => {
+  const { root, git, put } = await repositoryFixture(t);
+  // Commit only in this synthetic repository. A clean checkout has no exception to apply.
+  git("add", "--", "scripts/founder-repository-inputs.json");
+  git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+    "-c", "commit.gpgsign=false", "commit", "-qm", "fixture inventory");
+  assert.deepEqual(await validateSourceContract(root), await validateRepositorySourceContract(root));
+  const file = await put("scripts/founder-repository-inputs.json", "{}");
+  for (const check of [validateSourceContract, validateRepositorySourceContract]) {
+    await assert.rejects(check(root), /outside the Founder package allowlist/);
+  }
+  await rm(file);
+  for (const check of [validateSourceContract, validateRepositorySourceContract]) {
+    await assert.rejects(check(root), /outside the Founder package allowlist/);
+  }
+});
+
+test("repository accepts exact synthetic Android inputs but the package CLI remains strict", async (t) => {
+  const { root, put } = await repositoryFixture(t);
+  for (const item of ["src-tauri/schema/schema_a_f1.sql", "src/android-v15-a/navigation.ts",
+    "tests/android-a-platform/runner-manifest.xml"]) await put(item);
+  assert.equal((await validateRepositorySourceContract(root)).schemaVersion, 4);
+  await assert.rejects(validateSourceContract(root), /outside the Founder package allowlist/);
+  const cli = spawnSync(process.execPath, [path.join(import.meta.dirname, "founder-dogfood-package.mjs"),
+    "verify-source", "--root", root], { encoding: "utf8" });
+  assert.equal(cli.status, 1);
+  assert.match(cli.stderr, /schema_a_f1\.sql/);
+});
+
+test("repository refuses unregistered neighbors, unrelated files and staged scope expansion", async (t) => {
+  const { root, put, git } = await repositoryFixture(t);
+  for (const item of ["tests/android-a-platform/extra.ts", "src/android-v15-a/other.ts",
+    "src-tauri/src/a_f1_host_extra.rs", ".ai/workflow/HISTORY/android-pilot-byo-gemini-r1/extra.json",
+    ".ai/workflow/.governance-receipts/new/operation.json",
+    "docs/validation/r3-disposition-20261128/other.json", "unrelated.txt"]) {
+    const file = await put(item, "outside");
+    await assert.rejects(validateRepositorySourceContract(root), /outside the Founder package allowlist/);
+    await rm(file);
+  }
+  await put("src/android-v15-a/navigation.ts");
+  git("add", "--", "src/android-v15-a/navigation.ts");
+  await assert.rejects(validateRepositorySourceContract(root), /outside the Founder package allowlist/);
+});
+
+test("repository fails closed on pin, input and link drift", async (t) => {
+  const { root, put } = await repositoryFixture(t);
+  const item = "src/android-v15-a/navigation.ts";
+  await put(item, "changed");
+  await assert.rejects(validateRepositorySourceContract(root), /input content changed/);
+  const file = await put(item);
+  const alias = path.join(root, ".artifacts", "alias");
+  await mkdir(path.dirname(alias), { recursive: true });
+  await link(file, alias);
+  await assert.rejects(validateRepositorySourceContract(root), /private regular file/);
+  await rm(alias);
+  await put("scripts/founder-repository-inputs.json", "{}");
+  await assert.rejects(validateRepositorySourceContract(root), /inventory changed/);
+});
+
+test("accepted successor files never override Founder identity, install mode or schema", async (t) => {
+  const { root, put } = await repositoryFixture(t);
+  await put("src/android-v15-a/navigation.ts");
+  const conf = "src-tauri/tauri.founder-dogfood.conf.json";
+  const original = JSON.parse(await readFile(path.join(root, conf)));
+  await put(conf, JSON.stringify({ ...original, identifier: "com.lifeos.app" }));
+  await assert.rejects(validateRepositorySourceContract(root), /Founder identifier/);
+  const altered = structuredClone(original);
+  altered.bundle.windows.nsis.installMode = "perMachine";
+  await put(conf, JSON.stringify(altered));
+  await assert.rejects(validateRepositorySourceContract(root), /current-user only/);
+  await put(conf, JSON.stringify(original));
+  await put("src-tauri/src/sqlite.rs", "const SCHEMA_VERSION: i64 = 5;");
+  await assert.rejects(validateRepositorySourceContract(root), /must remain 4/);
+});
+
 test("the real repository satisfies the package source contract", async () => {
-  const repositoryRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(.:)/, "$1")), "..");
-  const result = await validateSourceContract(repositoryRoot);
+  const repositoryRoot = path.resolve(import.meta.dirname, "..");
+  const result = await validateRepositorySourceContract(repositoryRoot);
   assert.equal(result.developmentIdentifier, "com.lifeos.app");
   assert.equal(result.founderIdentifier, FOUNDER_IDENTIFIER);
 });

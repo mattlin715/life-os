@@ -1,0 +1,39 @@
+✔ Reflection generation correction admits only precise product and diagnostic files (1.209585ms)
+✔ desktop Reflection payload admits only the exact captured synthetic fixture (0.133451ms)
+✔ M2-C delegates only the exact guarded frontend prefix and named adapters (0.153121ms)
+✔ validates the isolated schema-v4 Founder package source contract (9.915631ms)
+✔ rejects an identity collision, schema drift, and forbidden override surface (6.84637ms)
+✔ rejects a direct final-binary compile that omits the Founder config (3.24072ms)
+✔ creates and verifies an exact content-free manifest (4.503775ms)
+✔ accepts only a well-formed Windows GUI application subsystem (2.001159ms)
+✔ requires the Founder identifier and private title in the GUI binary (1.723991ms)
+✔ rejects manifest path leakage, extra fields, size drift, and digest drift (1.84267ms)
+✔ allows only the exact R2B workflow archive prefix (0.214564ms)
+✔ allows only the exact R3 workflow archive prefix (0.081723ms)
+✔ allows only the exact Android M0 workflow archive prefix (0.053491ms)
+✔ allows only the exact Android M1 workflow archive prefix (0.047622ms)
+✔ delegates only the bounded Android M0 trees to their exact contract (0.045348ms)
+✔ delegates only the bounded Android M1 frontend tree to its exact contract (0.040321ms)
+✔ delegates only the bounded Android M2-A frontend tree to its exact contract (0.03965ms)
+✔ allows only the exact Android M2-B workflow archive prefix (0.053741ms)
+✔ strict package and repository checks agree on clean, forbidden tracked and deleted paths (88.656393ms)
+✔ repository accepts exact synthetic Android inputs but the package CLI remains strict (90.122926ms)
+✔ repository refuses unregistered neighbors, unrelated files and staged scope expansion (103.021256ms)
+✔ repository fails closed on pin, input and link drift (50.805504ms)
+✔ accepted successor files never override Founder identity, install mode or schema (22.847352ms)
+✔ the real repository satisfies the package source contract (43.451018ms)
+✔ allows only the exact M2-C rejection native safeguard path (0.266993ms)
+✔ allows only the exact Android M2-C workflow archive prefix (0.135725ms)
+✔ allows only the exact Founder-accepted response-correction R1 archive prefix (0.091659ms)
+✔ canonical Markdown links: existing absolute Markdown target (319.909034ms)
+✔ canonical Markdown links: missing absolute Markdown target (421.117034ms)
+✔ canonical Markdown links: existing relative Markdown target (328.841801ms)
+✔ canonical Markdown links: missing relative Markdown target (369.779729ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1924.290753

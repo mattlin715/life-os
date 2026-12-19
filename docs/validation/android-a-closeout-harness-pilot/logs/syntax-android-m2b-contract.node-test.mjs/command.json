@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "node",
+    "--check",
+    "scripts/android-m2b-contract.node-test.mjs"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T09:31:12.695141+00:00",
+  "exit": 0,
+  "start": "2026-12-19T09:31:12.663355+00:00"
+}

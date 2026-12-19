@@ -1,0 +1,37 @@
+✔ tracked and reviewable Android generated surface is an exact M2-A allowlist (7.289825ms)
+✔ accepted M2-A identity is preserved while the active M2-C successor has no Android runtime permission (8.120173ms)
+✔ backup and device-transfer rules exclude every supported app data domain (1.507925ms)
+✔ Android activity applies system-bar and display-cutout insets outside the scrolling WebView (1.052364ms)
+✖ Android Rust entry exposes only the bounded M2-A façade and no desktop plugin or provider (1.916763ms)
+✔ Android launcher and adaptive icons are exact derivatives of the canonical desktop icon (45.741452ms)
+✔ Android frontend entry uses the M2-A-only mode and honest three-operation adapter (1.365789ms)
+✔ direct fresh-v5 path uses canonical final DDL without migration history (2.18428ms)
+✔ native review restarts the exact final prepared AVD and proves pending names stay absent (0.838791ms)
+✔ M0 and Founder-accepted M1 evidence remain preserved (5.303565ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.024944
+
+✖ failing tests:
+
+test at scripts/android-m2a-contract.node-test.mjs:184:1
+✖ Android Rust entry exposes only the bounded M2-A façade and no desktop plugin or provider (1.916763ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /#\[cfg_attr\(mobile, tauri::mobile_entry_point\)\]\s*pub fn run\(\)/. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (file:///workspace/r3-governance-source/scripts/android-m2a-contract.node-test.mjs:189:10)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /#\[cfg_attr\(mobile, tauri::mobile_entry_point\)\]\s*pub fn run\(\)/,
+    operator: 'match',
+    diff: 'simple'
+  }

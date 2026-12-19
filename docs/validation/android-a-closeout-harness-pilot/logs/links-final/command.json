@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "powershell",
+    "-NoProfile",
+    "-File",
+    "/workspace/android-closeout-pilot-11cf43b/evidence/links.ps1"
+  ],
+  "cwd": "/workspace/r3-governance-source",
+  "end": "2026-12-19T09:31:30.142340+00:00",
+  "exit": 0,
+  "start": "2026-12-19T09:31:29.758514+00:00"
+}

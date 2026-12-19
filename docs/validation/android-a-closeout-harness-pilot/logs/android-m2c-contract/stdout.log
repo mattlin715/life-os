@@ -1,0 +1,76 @@
+✔ exact M2-C frontend and fixed isolated identity (5.38526ms)
+✔ mobile entry precedes desktop and never imports provider transport (0.995148ms)
+✔ canonical transaction routing and explicit direct-origin verification (1.381243ms)
+✔ first/append uses a frozen batch through the Android-only locked canonical path (0.470934ms)
+✖ canonical R2 source-linkage policy stays pinned outside the isolated M3 dispatch (1.328603ms)
+✔ truthful quote presentation and shared version/provenance safeguards (0.735805ms)
+✔ accepted APKs preserved and packaging stays debug/process-local (0.285513ms)
+✔ native harness binds a new disposable target and preserves other devices/failures (0.38309ms)
+✔ Founder UI correction keeps source/policy exact and technical probes outside ordinary layout (0.549753ms)
+✔ UX001 and authorized R2 rendered mutation and input handlers (341.352653ms)
+✖ UX001 preserves accepted behavior-bearing blocks and protected contracts (2.174053ms)
+✔ SYNC001 retains every native assertion and fails closed until exact source ready (28.305095ms)
+✔ Founder003 groups only rejected Evidence and preserves exact action/policy boundaries (10.877861ms)
+✔ pilot is opt-in, fail-closed and does not turn on historical debug hooks (0.497123ms)
+✔ connected Founder Pilot is an explicit isolated HTTPS variant with local-only Save (0.64669ms)
+✔ R2 keeps synthetic consent and the source-only exception bounded to the connected Pilot (0.900965ms)
+✔ R3 presentation removes connected demo and focus without altering native persistence (0.262868ms)
+✔ R3 credential retention is explicit, native-only and outside ordinary app storage (0.513768ms)
+✔ R3 forget commits disabled state before wrapping-key destruction and never manufactures a recovered key (0.27037ms)
+✔ R3 connected native build refuses missing or stale credential Java staging (0.176287ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 18
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 460.459944
+
+✖ failing tests:
+
+test at scripts/android-m2c-contract.node-test.mjs:46:1
+✖ canonical R2 source-linkage policy stays pinned outside the isolated M3 dispatch (1.328603ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '632a2e6d58ba8754f8f52c4356c6e99aa6b755609395f814f578cc898e4b67ff'
+  - 'a91999686be17067cad6aef35e1308e4fb2005266644ab39a7ffda2ca3708409'
+  
+      at TestContext.<anonymous> (file:///workspace/r3-governance-source/scripts/android-m2c-contract.node-test.mjs:67:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '632a2e6d58ba8754f8f52c4356c6e99aa6b755609395f814f578cc898e4b67ff',
+    expected: 'a91999686be17067cad6aef35e1308e4fb2005266644ab39a7ffda2ca3708409',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/android-m2c-contract.node-test.mjs:112:1
+✖ UX001 preserves accepted behavior-bearing blocks and protected contracts (2.174053ms)
+  AssertionError [ERR_ASSERTION]: src-tauri/src/schema_v5_evidence_write.rs
+  + actual - expected
+  
+  + 'dd96a5690f43a77c20412b69e22592cfe04ed0f256834b9e72212eabbc912a3c'
+  - '67b8f93164069b46ee63fdbda72c48efc61991242fa9e2199e112ef08edd6593'
+  
+      at TestContext.<anonymous> (file:///workspace/r3-governance-source/scripts/android-m2c-contract.node-test.mjs:117:1209)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'dd96a5690f43a77c20412b69e22592cfe04ed0f256834b9e72212eabbc912a3c',
+    expected: '67b8f93164069b46ee63fdbda72c48efc61991242fa9e2199e112ef08edd6593',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

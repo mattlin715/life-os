@@ -1,8 +1,20 @@
 # Android A synthetic candidate
 
-Status: engineering candidate; Android device acceptance pending.
+The Founder accepted the offline synthetic Android A milestone on Zenfone 10
+(API 35, ARM64). See the [device evidence](https://github.com/mattlin715/life-os/blob/11cf43bbf6b0b44b0fba7f779ff979f84b681fbb/docs/validation/android-a-b1b2-zenfone10-20261218/INDEX.md)
+and the [operator confirmation](https://github.com/mattlin715/life-os/blob/11cf43bbf6b0b44b0fba7f779ff979f84b681fbb/docs/validation/android-a-b1b2-normal-ui-confirmation/INDEX.md).
+The normal APK is **0.3.15 / vc16**, SHA-256
+`659673fb891b8971168f5311dc4df0981bb71893834d120a479f1a3eaf466e83`.
+The isolated packaging mirror used source `9404e2e10849efa43314109b9b4255dad3beab5a`
+and overrode the checked-in 0.3.11 / vc12 version fields. Preserve that distinction
+for future builds. Do not install a lower version or repeat past device procedures.
+The diagnostic and normal builds have separate evidence. The diagnostic runner
+exited 255 after the last case and its last PNG is missing. The normal build
+excludes diagnostic assets. Windows canonical and Pixel 7 remain separate checks.
 
-Current APK **0.3.9 / vc10** reconnects the original fresh initializer only for a
+## Initialization history
+
+Historical APK **0.3.9 / vc10** reconnects the original fresh initializer only for a
 genuinely blank fixed native `v15-a` root. The native AppHandle/package/OS alias
 binding is unchanged. An absent root is created once with mode0700; a present
 root must actually be empty and private, with owner/group/device bound to its
@@ -29,10 +41,11 @@ the normal full verifier. Admission errors remain latched within each process.
 
 Linux regressions cover the native publication primitive, 13 real process-abort
 points and separate-process reopen without inherited receipt/identity capability.
-Actual Android **fresh-install** admission remains not_run until a separately
-specified disposable ARM64 environment is available. The accepted existing-data
-Zenfone10 journey and cold-start evidence are retained, not rerun. The user's
-current installation must not be uninstalled or cleared to test this candidate.
+The [vc10 device record](https://github.com/mattlin715/life-os/blob/11cf43bbf6b0b44b0fba7f779ff979f84b681fbb/docs/validation/android-a-fresh-device-20261215/INDEX.md)
+covers initialization of an empty app root after an authorized update and
+app-data clear, synthetic saves and new-process readback. The paired saved
+snapshot immediately before the manual stop is missing. No device operations
+are authorized by this document.
 
 Historical APK **0.3.8 / vc9** completes only the separately authorized existing
 stopped pending publication. It does not initialize a new profile or replay any
@@ -54,9 +67,9 @@ conflicts and incomplete operation evidence stop and preserve material, without
 automatic retry. Only a fully consistent completed record allows ordinary reopen;
 the current business DB may subsequently change through normal authorized work.
 These records are operation evidence, not authenticated provenance or general
-backup/recovery. Current native entry accepts this exact pending case or an
-already complete profile; fresh/sole-lock initialization is intentionally paused.
-Actual Android publication, P0 and the user journey remain pending observation.
+backup/recovery. The vc9 entry accepted this exact pending case or an
+already complete profile; fresh/sole-lock initialization was paused.
+Device publication and reopening are documented in the later records.
 
 Historical APK 0.3.7 / vc8 was a **temporary read-only diagnostic candidate** after
 the device reported `a_io_preserved` on vc7. Storage stays paused intentionally,
@@ -179,7 +192,7 @@ compile-time assertion rejects Tauri's mobile dev-server proxy. A debug APK can
 still serve embedded offline assets; Cargo's debug profile does not imply that
 the Tauri `dev` configuration is appropriate for this candidate. Do not work
 around a page-load failure by enabling network access or a development server.
-The A config sets versionCode 10 / versionName 0.3.9 using
+The historical A config set versionCode 10 / versionName 0.3.9 using
 the same application ID and signer. VersionCode 2 repaired offline asset loading;
 its first device run then exposed an unclassified storage-startup failure.
 VersionCode 3 displays only a bounded native error code and disables navigation
@@ -216,10 +229,7 @@ The historical startup failures above are retained verbatim as history. The
 subsequent vc9 Zenfone10 manual journey and native cold-start evidence are in
 `docs/validation/android-a-zenfone10-manual-20261206/` and
 `docs/validation/android-a-native-restart-20261207/`. They cover existing data;
-vc10 fresh installation is a distinct, still unobserved device path. A new APK
-is bound to vc10 native code and unchanged offline assets, with the same signer
-and package. Its publication does not request another update/restart test on the
-current Zenfone10 or establish full P0/R1/platform acceptance.
+vc10 empty-root initialization has its own evidence linked above.
 
 Use Rust/Cargo 1.96.1 with `aarch64-linux-android`, Node 24.18.0, pnpm 11.10.0,
 full JDK 21, SDK 36, build-tools 36.0.0, NDK 30.0.16248370, Gradle 8.14.3,
@@ -291,9 +301,6 @@ an explicitly injected test-only loopback bridge to a fresh real Rust/SQLite
 fixture. It is not Tauri IPC or Android execution. Each attempt retains its own
 raw logs, DOM and screenshots; native admission/restart has separate process tests.
 
-Android Activity/background/back integration, real process death/force-stop,
-normal APK reopening, private-root/SELinux/VFS behavior, Android WebView IPC,
-accessibility/font scaling and device layouts remain not_run until observed on a
-specified device. Windows canonical remains independently not_run. Neither result
-can be inferred from the Linux or ARM64 build. See the candidate evidence index
-for actual commands, exits, counts, raw failures and per-stage limits.
+For Activity recreation, Back, background, process changes, IPC and storage,
+use the specific device and case records above. They do not establish full
+accessibility, font scaling, all device layouts or power-loss durability.

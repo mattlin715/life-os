@@ -1,0 +1,7 @@
+Exception: /workspace/android-closeout-pilot-11cf43b/evidence/links.ps1:20
+Line |
+  20 |  … nt -gt 0) { throw "Broken local Markdown links: $($linkFailures -join …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Broken local Markdown links:
+     | /workspace/r3-governance-source/tests/android-a-platform/README.md:
+     | ../../docs/validation/android-a-b1b2-guarded-20261217/INDEX.md

@@ -1,0 +1,18 @@
+--- before
++++ after
+@@ -290,13 +290,14 @@
+ 
+   const failure = "Changed paths outside the Founder package allowlist: ";
+   assert(repositoryCheck, failure + outside.join(", "));
++  // Reject tracked inventory changes (including deletion) before reading it.
++  for (const item of outside) assert(!tracked.has(item), failure + item);
+   const base = await realpath(root);
+   const data = await readSingleFile(base, inventory);
+   assert(createHash("sha256").update(data).digest("hex") === inventoryDigest,
+     "Repository input inventory changed.");
+   const pins = JSON.parse(data).sha256;
+   for (const item of outside) {
+-    assert(!tracked.has(item), failure + item);
+     if (item === inventory) continue;
+     assert(Object.hasOwn(pins, item), failure + item);
+     const bytes = await readSingleFile(base, item);

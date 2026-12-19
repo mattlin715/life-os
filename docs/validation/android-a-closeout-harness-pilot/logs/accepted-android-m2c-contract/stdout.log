@@ -1,0 +1,29 @@
+✔ exact M2-C frontend and fixed isolated identity (10.103484ms)
+✔ mobile entry precedes desktop and never imports provider transport (1.139029ms)
+✔ canonical transaction routing and explicit direct-origin verification (1.843772ms)
+✔ first/append uses a frozen batch through the Android-only locked canonical path (0.82795ms)
+✔ legacy projection checks reject wider visibility and preserve body drift (16.241645ms)
+✔ canonical R2 source-linkage policy stays pinned outside the isolated M3 dispatch (3.184244ms)
+✔ truthful quote presentation and shared version/provenance safeguards (0.598022ms)
+✔ accepted APKs preserved and packaging stays debug/process-local (0.197147ms)
+✔ native harness binds a new disposable target and preserves other devices/failures (0.36493ms)
+✔ Founder UI correction keeps source/policy exact and technical probes outside ordinary layout (0.435127ms)
+✔ UX001 and authorized R2 rendered mutation and input handlers (301.630546ms)
+✔ UX001 preserves accepted behavior-bearing blocks and protected contracts (2.416916ms)
+✔ SYNC001 retains every native assertion and fails closed until exact source ready (49.487807ms)
+✔ Founder003 groups only rejected Evidence and preserves exact action/policy boundaries (14.827542ms)
+✔ pilot is opt-in, fail-closed and does not turn on historical debug hooks (1.188393ms)
+✔ connected Founder Pilot is an explicit isolated HTTPS variant with local-only Save (1.162795ms)
+✔ R2 keeps synthetic consent and the source-only exception bounded to the connected Pilot (2.207631ms)
+✔ R3 presentation removes connected demo and focus without altering native persistence (0.399773ms)
+✔ R3 credential retention is explicit, native-only and outside ordinary app storage (0.96168ms)
+✔ R3 forget commits disabled state before wrapping-key destruction and never manufactures a recovered key (0.497872ms)
+✔ R3 connected native build refuses missing or stale credential Java staging (0.24522ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 496.270965

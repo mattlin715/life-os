@@ -1,0 +1,10 @@
+{
+  "action": "create",
+  "bundle": "f61b58090862ff28ca4aeade3bfebcdbfeaeacaae8c40bebe2d4f3477dc2afef",
+  "working": "be308f494cbc923c432fc885285e9c5e3390e292cb102b2631f2efac3294b631",
+  "files": 1246,
+  "sequence": 25,
+  "head": "0e8e464c2a6057ec557f315571f3e9e0c80f550f",
+  "branch": "codex/r3-gov-01-governance-candidate",
+  "working_tree_digest": "a26cc26c04bbb894f2194e2aea4590608a36b17fce85373be2fb09900a10889d"
+}

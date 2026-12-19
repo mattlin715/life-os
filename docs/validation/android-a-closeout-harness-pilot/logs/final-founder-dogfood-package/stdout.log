@@ -1,0 +1,66 @@
+✔ Reflection generation correction admits only precise product and diagnostic files (1.525648ms)
+✔ desktop Reflection payload admits only the exact captured synthetic fixture (0.197858ms)
+✔ M2-C delegates only the exact guarded frontend prefix and named adapters (0.163536ms)
+✔ validates the isolated schema-v4 Founder package source contract (9.684298ms)
+✔ rejects an identity collision, schema drift, and forbidden override surface (10.447838ms)
+✔ rejects a direct final-binary compile that omits the Founder config (5.04486ms)
+✔ creates and verifies an exact content-free manifest (4.828474ms)
+✔ accepts only a well-formed Windows GUI application subsystem (3.893756ms)
+✔ requires the Founder identifier and private title in the GUI binary (1.813082ms)
+✔ rejects manifest path leakage, extra fields, size drift, and digest drift (2.513456ms)
+✔ allows only the exact R2B workflow archive prefix (0.224088ms)
+✔ allows only the exact R3 workflow archive prefix (0.122093ms)
+✔ allows only the exact Android M0 workflow archive prefix (0.104658ms)
+✔ allows only the exact Android M1 workflow archive prefix (0.169786ms)
+✔ delegates only the bounded Android M0 trees to their exact contract (0.109956ms)
+✔ delegates only the bounded Android M1 frontend tree to its exact contract (0.100041ms)
+✔ delegates only the bounded Android M2-A frontend tree to its exact contract (0.096546ms)
+✔ allows only the exact Android M2-B workflow archive prefix (0.112569ms)
+✖ strict package and repository checks agree on clean, forbidden tracked and deleted paths (71.456877ms)
+✔ repository accepts exact synthetic Android inputs but the package CLI remains strict (113.865265ms)
+✔ repository refuses unregistered neighbors, unrelated files and staged scope expansion (104.266816ms)
+✔ repository fails closed on pin, input and link drift (44.004859ms)
+✔ accepted successor files never override Founder identity, install mode or schema (29.614191ms)
+✔ the real repository satisfies the package source contract (49.017399ms)
+✔ allows only the exact M2-C rejection native safeguard path (0.299942ms)
+✔ allows only the exact Android M2-C workflow archive prefix (0.140582ms)
+✔ allows only the exact Founder-accepted response-correction R1 archive prefix (0.280953ms)
+✔ canonical Markdown links: existing absolute Markdown target (338.544199ms)
+✔ canonical Markdown links: missing absolute Markdown target (426.400165ms)
+✔ canonical Markdown links: existing relative Markdown target (313.870115ms)
+✔ canonical Markdown links: missing relative Markdown target (359.875393ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 30
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1950.570438
+
+✖ failing tests:
+
+test at scripts/founder-dogfood-package.node-test.mjs:357:1
+✖ strict package and repository checks agree on clean, forbidden tracked and deleted paths (71.456877ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /outside the Founder package allowlist/. Input:
+  
+  'Error: Repository input inventory changed.'
+  
+      at async TestContext.<anonymous> (file:///workspace/r3-governance-source/scripts/founder-dogfood-package.node-test.mjs:366:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Repository input inventory changed.
+        at assert (file:///workspace/r3-governance-source/scripts/founder-dogfood-package.mjs:213:25)
+        at checkChangedPaths (file:///workspace/r3-governance-source/scripts/founder-dogfood-package.mjs:295:3)
+        at async validateContract (file:///workspace/r3-governance-source/scripts/founder-dogfood-package.mjs:387:5)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///workspace/r3-governance-source/scripts/founder-dogfood-package.node-test.mjs:366:5)
+        at async Test.run (node:internal/test_runner/test:1332:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:911:7),
+    expected: /outside the Founder package allowlist/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

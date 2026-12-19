@@ -181,10 +181,41 @@ test("Android activity applies system-bar and display-cutout insets outside the 
   assert.doesNotMatch(css, /env\(safe-area-inset-/);
 });
 
+// The isolated branch is pinned separately. Never exempt a provider or plugin
+// by slicing away a second Android entry without checking that entry too.
+function checkAndroidDispatch(input) {
+  const lib = input.replaceAll("\r\n", "\n");
+  const start = '#[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]';
+  const legacy = '#[cfg(all(target_os = "android", not(feature = "android-v15-understanding-a")))]';
+  const parts = lib.split(legacy);
+  assert.equal(parts.length, 2);
+  const offset = parts[0].indexOf(start);
+  assert.ok(offset >= 0);
+  assert.equal(createHash("sha256").update(parts[0].slice(offset)).digest("hex"),
+    "1fabd5e32502d19bdc1de753c0189268faf86575f43f28831526164c541281f0", "isolated A entry drift");
+  const original = execFileSync("git", ["show", "0e8e464c2a6057ec557f315571f3e9e0c80f550f:src-tauri/src/lib.rs"],
+    { cwd: root, encoding: "utf8", windowsHide: true }).replaceAll("\r\n", "\n");
+  const previous = original.split('#[cfg(target_os = "android")]');
+  assert.equal(previous.length, 2);
+  assert.equal(parts[1], previous[1], "non-A Android entry drift");
+}
+
+test("isolated A dispatch and original Android dispatch both reject injected commands", async () => {
+  const lib = await read("src-tauri/src/lib.rs");
+  checkAndroidDispatch(lib);
+  assert.throws(() => checkAndroidDispatch(lib.replace("v15_a_submit,", "v15_a_submit, extra,")), /isolated A entry drift/);
+  assert.throws(() => checkAndroidDispatch(lib.replace("android_m2a::m2a_list_experiences,",
+    "android_m2a::m2a_list_experiences, extra,")), /non-A Android entry drift/);
+});
+
 test("Android Rust entry exposes only the bounded M2-A façade and no desktop plugin or provider", async () => {
   const lib = await read("src-tauri/src/lib.rs");
   const cargo = await read("src-tauri/Cargo.toml");
-  const androidRun = lib.match(/#\[cfg\(target_os = "android"\)\][\s\S]*$/)?.[0] ?? "";
+  // Check the entire legacy dispatch, including the separate opt-in vault.
+  const guard = '#[cfg(all(target_os = "android", not(feature = "android-v15-understanding-a")))]';
+  const branches = lib.split(guard);
+  assert.equal(branches.length, 2, "expected exactly one non-A Android entry");
+  const androidRun = branches[1];
 
   assert.match(androidRun, /#\[cfg_attr\(mobile, tauri::mobile_entry_point\)\]\s*pub fn run\(\)/);
   assert.match(androidRun, /tauri::Builder::default\(\)/);

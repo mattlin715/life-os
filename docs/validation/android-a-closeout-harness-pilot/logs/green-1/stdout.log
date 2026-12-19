@@ -1,0 +1,38 @@
+✔ Reflection generation correction admits only precise product and diagnostic files (1.55873ms)
+✔ desktop Reflection payload admits only the exact captured synthetic fixture (0.156787ms)
+✔ M2-C delegates only the exact guarded frontend prefix and named adapters (0.180634ms)
+✔ validates the isolated schema-v4 Founder package source contract (15.689906ms)
+✔ rejects an identity collision, schema drift, and forbidden override surface (15.697793ms)
+✔ rejects a direct final-binary compile that omits the Founder config (5.067812ms)
+✔ creates and verifies an exact content-free manifest (7.015761ms)
+✔ accepts only a well-formed Windows GUI application subsystem (2.303327ms)
+✔ requires the Founder identifier and private title in the GUI binary (1.785483ms)
+✔ rejects manifest path leakage, extra fields, size drift, and digest drift (1.78385ms)
+✔ allows only the exact R2B workflow archive prefix (0.143047ms)
+✔ allows only the exact R3 workflow archive prefix (0.07917ms)
+✔ allows only the exact Android M0 workflow archive prefix (0.05284ms)
+✔ allows only the exact Android M1 workflow archive prefix (0.051568ms)
+✔ delegates only the bounded Android M0 trees to their exact contract (0.082425ms)
+✔ delegates only the bounded Android M1 frontend tree to its exact contract (0.049314ms)
+✔ delegates only the bounded Android M2-A frontend tree to its exact contract (0.041042ms)
+✔ allows only the exact Android M2-B workflow archive prefix (0.05295ms)
+✔ repository accepts exact synthetic Android inputs but the package CLI remains strict (119.491317ms)
+✔ repository refuses unregistered neighbors, unrelated files and staged scope expansion (101.606649ms)
+✔ repository fails closed on pin, input and link drift (41.72412ms)
+✔ accepted successor files never override Founder identity, install mode or schema (23.58361ms)
+✔ the real repository satisfies the package source contract (47.405291ms)
+✔ allows only the exact M2-C rejection native safeguard path (0.272032ms)
+✔ allows only the exact Android M2-C workflow archive prefix (0.114593ms)
+✔ allows only the exact Founder-accepted response-correction R1 archive prefix (0.084148ms)
+✔ canonical Markdown links: existing absolute Markdown target (342.019538ms)
+✔ canonical Markdown links: missing absolute Markdown target (438.150538ms)
+✔ canonical Markdown links: existing relative Markdown target (321.808734ms)
+✔ canonical Markdown links: missing relative Markdown target (411.354968ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2000.080774

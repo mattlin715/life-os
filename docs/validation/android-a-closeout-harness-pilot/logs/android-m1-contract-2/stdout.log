@@ -1,0 +1,17 @@
+✔ tracked and reviewable Android generated surface is an exact M1 allowlist (6.800792ms)
+✔ accepted M1 identity is preserved while the current generated surface delegates to M2-C (8.111503ms)
+✔ backup and device-transfer rules exclude every supported app data domain (1.990238ms)
+✔ Android activity applies system-bar and display-cutout insets outside the scrolling WebView (1.249019ms)
+✔ accepted M1 Rust entry is preserved and current Android delegates only to bounded M2-A (4.987069ms)
+✔ Android launcher and adaptive icons are exact derivatives of the canonical desktop icon (60.47498ms)
+✔ Android frontend entry uses the M1-only mode and honest three-operation adapter (1.610976ms)
+✔ fresh-v5 Android path reuses the canonical base and fails closed without delete or desktop paths (1.333556ms)
+✔ M0 package and accepted evidence remain separate and untouched (1.016677ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.173704

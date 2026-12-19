@@ -1,0 +1,12 @@
+{
+  "accepted": "11cf43bbf6b0b44b0fba7f779ff979f84b681fbb",
+  "apk_bytes": 34732766,
+  "apk_sha256": "659673fb891b8971168f5311dc4df0981bb71893834d120a479f1a3eaf466e83",
+  "config_overlay": "0.3.11/12 -> 0.3.15/16",
+  "formal_direct_matches": 238,
+  "generated_dist": 5,
+  "inputs": "f8557fe593526c6adf5e6c10c48b5450ccde5b94deb330579bcf16c69a28347f",
+  "matches": 244,
+  "rebuilt": false,
+  "source": "9404e2e10849efa43314109b9b4255dad3beab5a"
+}
