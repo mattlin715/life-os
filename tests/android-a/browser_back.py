@@ -31,7 +31,7 @@ case 'v15_a_operation_list':return [];
 default:throw new Error('Unexpected command in read-only Back test: '+command);
 }}};""")
         page.goto(url)
-        expect(page.get_by_role('button',name='記下片刻',exact=True)).to_be_enabled()
+        expect(page.get_by_role('button',name='寫下片刻',exact=True)).to_be_enabled()
         assert page.evaluate("history.state.__lifeosADepth")==0,'Root entry lacks an explicit navigation depth'
         activity=Path(a.activity).read_text()
         match=re.search(r'private val A_BACK_SCRIPT = """(.*?)"""',activity,re.S)
@@ -40,17 +40,17 @@ default:throw new Error('Unexpected command in read-only Back test: '+command);
         (out/'actual-native-back.js').write_text(script+'\n')
         assert page.evaluate(script)=='root'
         results.append({'case':'root','status':'PASS','scope':'JS root signal only; native background API is device-pending'})
-        page.get_by_role('button',name='記下片刻',exact=True).click()
+        page.get_by_role('button',name='寫下片刻',exact=True).click()
         page.locator('#a-body').fill('synthetic-back-unsubmitted')
         assert page.evaluate("history.state.__lifeosADepth")==1
         assert page.evaluate(script)=='handled'
-        expect(page.get_by_role('button',name='繼續未保存的草稿',exact=True)).to_be_visible()
+        expect(page.get_by_role('button',name='synthetic-back-unsubmitted')).to_be_visible()
         assert page.evaluate("history.state.__lifeosADepth")==0
-        page.get_by_role('button',name='繼續未保存的草稿',exact=True).click()
+        page.get_by_role('button',name='synthetic-back-unsubmitted').click()
         expect(page.locator('#a-body')).to_have_value('synthetic-back-unsubmitted')
         assert page.evaluate("history.state.__lifeosADepth")==1
         results.append({'case':'draft-back-resume','status':'PASS','actual_page_controls':True})
-        page.get_by_role('button',name='先放著，回到今天',exact=True).click()
+        page.get_by_role('button',name='先到這裡',exact=True).click()
         assert page.evaluate("history.state.__lifeosADepth")==2
         assert page.evaluate(script)=='handled'
         expect(page.locator('#a-body')).to_have_value('synthetic-back-unsubmitted')

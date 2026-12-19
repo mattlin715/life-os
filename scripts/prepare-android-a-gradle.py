@@ -73,6 +73,9 @@ for name in ['AndroidManifest.xml', 'res/xml/backup_rules.xml', 'res/xml/data_ex
 props = project / 'gradle.properties'
 props.write_text(props.read_text() + '\nandroid.builder.sdkDownload=false\n')
 manifest = (project / 'app/src/main/AndroidManifest.xml').read_text()
+manifest = manifest.replace('android:launchMode="singleTask"', 'android:launchMode="singleTask"\n            android:windowSoftInputMode="adjustResize"')
+(project / 'app/src/main/AndroidManifest.xml').write_text(manifest)
+assert 'android:windowSoftInputMode="adjustResize"' in manifest
 assert 'INTERNET' not in manifest and 'FileProvider' not in manifest
 assert 'android:allowBackup="false"' in manifest
 result = {'application_id': APP, 'original': str(backup),

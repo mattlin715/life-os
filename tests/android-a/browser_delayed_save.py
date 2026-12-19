@@ -161,16 +161,16 @@ def execute_case(page, label, expected, outcome='success'):
     before_count = len(value('v15_a_operation_list'))
     before_submit = sum(r['command'] == 'v15_a_submit' for r in requests)
     Gate.arm('v15_a_begin_edit' if outcome == 'refused' else 'v15_a_submit', drop=outcome == 'unknown')
-    page.get_by_role('button', name='保存', exact=True).click()
+    page.locator('.actions button').click()
     assert Gate.received.wait(15), 'native response gate not reached'
-    expect(page.get_by_text('保存中；離開畫面不代表取消。', exact=True)).to_be_visible()
+    expect(page.get_by_text('保存中，離開畫面不代表取消。', exact=True)).to_be_visible()
     pending = form(page)
     attempts = {'body': edit_attempt(page.locator('#a-body'), 'fill', before['body'] + '【保存期間新寫但未存】')}
     if page.locator('#a-title').count():
         attempts['title'] = edit_attempt(page.locator('#a-title'), 'fill', '【保存期間新標題】')
         attempts['radio'] = edit_attempt(page.locator('main input[type=radio]').last, 'click')
-        attempts['reorder'] = edit_attempt(page.get_by_role('button', name='下移第1條出處', exact=True), 'click')
-        attempts['source'] = edit_attempt(page.locator('main input[type=checkbox]').first, 'click')
+        attempts['reorder'] = edit_attempt(page.get_by_role('button', name='下移第 1 筆', exact=True), 'click')
+        attempts['source'] = edit_attempt(page.get_by_role('button',name='選取其他片刻'), 'click')
     attempts['unlink'] = edit_attempt(page.get_by_role('button', name='改為單獨保存片刻', exact=True), 'click')
     after = form(page)
     snapshot(page, label + '-reply-held')
@@ -193,15 +193,16 @@ def execute_case(page, label, expected, outcome='success'):
             observed = value('v15_a_moment_get', {'id': saved['result_id'], 'revision': saved['revision']})
             assert observed['content'] == expected['content']
         snapshot(page, label + '-readback')
-        page.get_by_role('button', name='今天', exact=True).click()
-        expect(page.get_by_role('button', name='繼續未保存的草稿', exact=True)).to_have_count(0)
+        page.get_by_role('button', name='Life OS', exact=True).click()
+        expect(page.get_by_text('從上次繼續',exact=True)).to_have_count(0)
         draft_cleared = True
         assert len(value('v15_a_operation_list')) == before_count + 1
     elif outcome == 'refused':
         assert Gate.response['ok'] is False, Gate.response
-        expect(page.get_by_text('保存中；離開畫面不代表取消。', exact=True)).to_have_count(0)
+        expect(page.get_by_text('保存中，離開畫面不代表取消。', exact=True)).to_have_count(0)
         expect(page.locator('#a-body')).to_be_enabled()
-        expect(page.get_by_role('button', name='保存', exact=True)).to_be_enabled()
+        expect(page.get_by_text('原來的內容已改變',exact=False)).to_be_visible()
+        expect(page.locator('.actions button')).to_be_disabled()
         assert page.locator('#a-body').input_value() == after['body']
         assert len(value('v15_a_operation_list')) == before_count
         snapshot(page, label + '-failure-draft-retained')
@@ -210,7 +211,7 @@ def execute_case(page, label, expected, outcome='success'):
         assert Gate.response['ok'], Gate.response
         expect(page.get_by_text('保存結果待確認。請核對已存內容，不要重送這份草稿。', exact=False)).to_be_visible()
         expect(page.locator('#a-body')).to_be_enabled()
-        expect(page.get_by_role('button', name='保存', exact=True)).to_be_disabled()
+        expect(page.locator('.actions button')).to_be_disabled()
         assert page.locator('#a-body').input_value() == after['body']
         assert len(value('v15_a_operation_list')) == before_count + 1
         snapshot(page, label + '-unknown-draft-retained')
@@ -250,10 +251,11 @@ try:
     page.set_default_timeout(15000)
     page.add_init_script('''window.__TAURI_INTERNALS__={invoke:async(command,args)=>{const r=await fetch("http://127.0.0.1:%d/rpc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({command,args})});const d=await r.json();if(!d.ok)throw new Error(d.code);return d.value;}};''' % a.rpc_port)
     page.goto(a.base_url, wait_until='networkidle')
-    page.get_by_role('button', name='記下片刻', exact=True).click()
+    page.get_by_role('button', name='寫下片刻', exact=True).click()
     page.locator('#a-body').fill('合成：新片刻待保存')
     execute_case(page, '01-moment-create', {'kind': 'moment_create', 'content': '合成：新片刻待保存'})
     open_moment(page, '合成：測試來源1')
+    page.get_by_text('管理這個片刻').click()
     page.get_by_role('button', name='更正片刻', exact=True).click()
     page.locator('#a-body').fill('合成：更正片刻待保存')
     execute_case(page, '02-moment-correct', {'kind': 'moment_correct', 'id': moments[0]['result_id'], 'expected': moments[0]['revision'], 'content': '合成：更正片刻待保存'})
@@ -261,26 +263,32 @@ try:
     page.get_by_role('button', name='寫下我的理解', exact=True).click()
     page.locator('#a-title').fill('合成：新理解待保存')
     page.locator('#a-body').fill('合成：新理解正文待保存')
-    page.get_by_label('合成：測試來源3', exact=True).check()
+    page.get_by_role('button',name='選取其他片刻').click()
+    page.get_by_label('選取 合成：測試來源3', exact=True).check()
+    page.locator('.actions button').click()
     execute_case(page, '03-understanding-create', {'kind': 'u_create', 'title': '合成：新理解待保存', 'body': '合成：新理解正文待保存', 'sources': [dict(refs[1], role='start'), {'action': 'add', 'source': moments[2]['result_id'], 'revision': moments[2]['revision'], 'role': 'later'}]})
     open_understanding(page, '合成：既有理解')
-    page.get_by_role('button', name='修訂我的理解', exact=True).click()
+    page.get_by_role('button', name='調整這份理解', exact=True).click()
     page.locator('#a-title').fill('合成：理解修訂待保存')
     page.locator('#a-body').fill('合成：理解修訂正文待保存')
-    page.get_by_label('合成：測試來源3', exact=True).check()
+    page.get_by_role('button',name='選取其他片刻').click()
+    page.get_by_label('選取 合成：測試來源3', exact=True).check()
+    page.locator('.actions button').click()
     revised = execute_case(page, '04-understanding-revise', {'kind': 'u_revise', 'id': u['result_id'], 'expected': u['revision'], 'title': '合成：理解修訂待保存', 'body': '合成：理解修訂正文待保存', 'sources': [{'action': 'keep', 'ordinal': 1}, {'action': 'keep', 'ordinal': 2}, {'action': 'add', 'source': moments[2]['result_id'], 'revision': moments[2]['revision'], 'role': 'later'}]})
     open_understanding(page, '合成：理解修訂待保存')
-    page.get_by_role('button', name='新增後來的片刻', exact=True).click()
+    page.get_by_role('button', name='記下後來發生的事', exact=True).click()
     page.locator('#a-body').fill('合成：後來片刻待保存')
     execute_case(page, '05-linked-moment', {'kind': 'moment_create_linked', 'content': '合成：後來片刻待保存', 'understanding': revised['result_id'], 'expected': revised['revision']})
     open_moment(page, '合成：測試來源4')
+    page.get_by_text('管理這個片刻').click()
     page.get_by_role('button', name='更正片刻', exact=True).click()
     page.locator('#a-body').fill('合成：舊版本保存應拒絕')
     newer = save({'kind': 'moment_correct', 'id': moments[3]['result_id'], 'expected': moments[3]['revision'], 'content': '合成：測試安排的並行更正'})
     execute_case(page, '06-known-begin-refusal', {'kind': 'moment_correct', 'id': moments[3]['result_id'], 'expected': moments[3]['revision'], 'content': '合成：舊版本保存應拒絕'}, 'refused')
     assert value('v15_a_moment_get', {'id': newer['result_id']})['content'] == '合成：測試安排的並行更正'
-    page.get_by_role('button', name='放下這份草稿', exact=True).click()
-    page.get_by_role('button', name='記下片刻', exact=True).click()
+    page.get_by_role('button',name='放棄這份草稿').click()
+    page.get_by_role('button',name='確認放棄').click()
+    page.get_by_role('button', name='寫下片刻', exact=True).click()
     page.locator('#a-body').fill('合成：提交後遺失回覆')
     execute_case(page, '07-unknown-committed-reply-lost', {'kind': 'moment_create', 'content': '合成：提交後遺失回覆'}, 'unknown')
     assert page.evaluate('localStorage.length') == 0

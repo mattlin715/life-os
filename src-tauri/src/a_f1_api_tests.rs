@@ -6,9 +6,53 @@ fn input(value: Value) -> Input { serde_json::from_value(value).unwrap() }
 #[test]
 #[ignore = "Fresh synthetic stdin fixture for browser tests; not Android IPC or a standalone acceptance case"]
 fn p3_browser_native_fixture() {
+    browser_fixture(false);
+}
+
+#[test]
+#[ignore = "Month-scale synthetic browser fixture, fresh temporary root only"]
+fn v15_month_browser_fixture() {
+    browser_fixture(true);
+}
+
+async fn seed_month(owner: &Owner) {
+    // Deliberately span local midnight in Taipei. No clock or fixture capability in IPC.
+    for n in 1..=25 {
+        let at = format!("2026-11-{:02}T{}:30:00.000Z", (n+1)/2, if n%2==0 {16} else {15});
+        let content = match n {
+            1 => "散步時想起了 ＡＢＣ 茶店。".into(),
+            2 => "清除後不該找到的字串".into(),
+            23 => "我已經說了，對方仍然沒回應。".into(),
+            24 => "線索還不夠，先不下結論。".into(),
+            25 => "希望被理解，當時卻沒說出口。".into(),
+            _ => format!("散步日記 {n:02}，今天繞了另一條路。"),
+        };
+        let m = submit(owner,Request::Moment{content},&at).await;
+        if n<=12 {
+            let id=m.result_id.unwrap();
+            let revision=m.revision.unwrap();
+            let u=submit(owner,Request::Create {
+                title: if n==1 {None} else {Some(format!("散步時的想法 {n:02}"))},
+                body:format!("第 {n:02} 次，我想多留意不同的情境。"),
+                sources:vec![SourceChoice::Add{source:id.clone(),revision:revision.clone(),role:"start".into()}],
+            },&at).await;
+            if n==2 {
+                submit(owner,Request::DeleteMoment{id,expected:revision},LATER).await;
+            } else if n==1 {
+                submit(owner,Request::CorrectMoment{id,expected:revision,content:"散步時想起了 ＮＥＷ 茶店。".into()},NEXT).await;
+                submit(owner,Request::Revise{id:u.result_id.unwrap(),expected:u.revision.unwrap(),
+                    title:None,body:"原來在不同的地方，我會有不同的想法。".into(),
+                    sources:vec![SourceChoice::Keep(1)]},NEXT).await;
+            }
+        }
+    }
+}
+
+fn browser_fixture(month:bool) {
     use std::io::{BufRead, Write};
     let runtime=tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
     let (_temp,_profile,owner)=runtime.block_on(fixture());
+    if month { runtime.block_on(seed_month(&owner)); }
     snapshot(&_profile,"P3-browser-initial");
     let api=Api::new(owner);
     let stdin=std::io::stdin();
@@ -73,6 +117,17 @@ async fn p2_fixed_api_journey_exact_sources_revisions_and_followup() {
     let current=api.understanding(u["result_id"].as_str().unwrap(),None).await.unwrap();
     assert_eq!(current["seq"],2);assert_eq!(current["refs"].as_array().unwrap().len(),1);
     assert_eq!(current["refs"][0]["revision"],m["revision"]);
+    assert_eq!(current["predecessor"], u["revision"]);
+    let first=api.understanding(u["result_id"].as_str().unwrap(),current["predecessor"].as_str()).await.unwrap();
+    assert!(first["predecessor"].is_null());
+    assert!(first["created_at"].is_string());
+    assert_eq!(first["created_at"],current["created_at"]);
+    assert_eq!(first["saved_at"],first["created_at"]);
+    assert!(current["saved_at"].as_str().unwrap() >= first["saved_at"].as_str().unwrap());
+    let entries = api.moments(10,None).await.unwrap();
+    let linked = entries["items"].as_array().unwrap().iter().find(|e| e["id"]==follow["result_id"]).unwrap();
+    assert_eq!(linked["links"],detail["links"]);
+    assert!(api.understanding(u["result_id"].as_str().unwrap(),m["revision"].as_str()).await.is_err());
     assert_eq!(api.understanding(u["result_id"].as_str().unwrap(),u["revision"].as_str()).await.unwrap()["body"],"my synthetic understanding");
     let a=api.moments(1,None).await.unwrap();
     let b=api.moments(1,a["cursor"].as_str()).await.unwrap();

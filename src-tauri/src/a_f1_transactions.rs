@@ -110,6 +110,9 @@ pub(super) struct Understanding {
     pub(super) id: String,
     pub(super) revision: String,
     pub(super) seq: i64,
+    pub(super) created_at: String,
+    pub(super) saved_at: String,
+    pub(super) predecessor: Option<String>,
     pub(super) title: Option<String>,
     pub(super) body: String,
     pub(super) refs: Vec<Ref>,
@@ -734,7 +737,7 @@ async fn get(
     id: &str,
     revision: Option<&str>,
 ) -> Result<Understanding, MigrationError> {
-    let row=sqlx::query("SELECT r.id,r.seq,c.title,c.body FROM a_understanding_heads h JOIN a_understanding_revisions r ON r.understanding_id=h.id JOIN a_understanding_revision_content c ON c.revision_id=r.id WHERE h.id=? AND r.id=COALESCE(?,h.current_revision_id)")
+    let row=sqlx::query("SELECT r.id,r.seq,c.title,c.body,h.created_at,r.created_at,r.predecessor_id FROM a_understanding_heads h JOIN a_understanding_revisions r ON r.understanding_id=h.id JOIN a_understanding_revision_content c ON c.revision_id=r.id WHERE h.id=? AND r.id=COALESCE(?,h.current_revision_id)")
         .bind(id).bind(revision).fetch_optional(&mut *c).await.map_err(sql_fail)?.ok_or_else(||fail("a_understanding_not_found"))?;
     let revision: String = row.get(0);
     let refs = refs(c, &revision).await?;
@@ -742,6 +745,9 @@ async fn get(
         id: id.into(),
         revision,
         seq: row.get(1),
+        created_at: row.get(4),
+        saved_at: row.get(5),
+        predecessor: row.get(6),
         title: row.get(2),
         body: row.get(3),
         refs,

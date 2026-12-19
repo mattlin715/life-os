@@ -41,6 +41,7 @@ class AndroidAPackaging(unittest.TestCase):
                              f'tauri.android.versionCode={config["bundle"]["android"]["versionCode"]}\n'
                              f'tauri.android.versionName={config["version"]}\n')
             manifest = (project / "app/src/main/AndroidManifest.xml").read_text()
+            self.assertIn('android:windowSoftInputMode="adjustResize"', manifest)
             self.assertNotIn("INTERNET", manifest)
             self.assertIn('android:usesCleartextTraffic="false"', manifest)
             self.assertIn('android:allowBackup="false"', manifest)

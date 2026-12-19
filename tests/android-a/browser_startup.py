@@ -35,7 +35,7 @@ window.__TAURI_INTERNALS__={invoke:async(command)=>{
             expect(page.get_by_role("status")).to_contain_text("代碼：" + code)
             for label in ["Life OS", "今天", "回看", "我的理解"]:
                 expect(page.get_by_role("button", name=label, exact=True)).to_be_disabled()
-            expect(page.get_by_role("button", name="記下片刻", exact=True)).to_have_count(0)
+            expect(page.get_by_role("button", name="寫下片刻", exact=True)).to_have_count(0)
             assert failure not in page.locator("body").inner_text() if name != "native-code" else True
             calls = page.evaluate("window.startupCalls")
             assert calls == ["v15_a_storage_status"], calls
@@ -59,7 +59,7 @@ window.__TAURI_INTERNALS__={invoke:async(command)=>{
             expect(page.get_by_role("button", name=label, exact=True)).to_be_disabled()
         expect(page.get_by_text("正在核對儲存…", exact=True)).to_be_visible()
         page.evaluate("window.releaseStartup()")
-        expect(page.get_by_role("heading", name="今天，想記下什麼？", exact=True)).to_be_visible()
+        expect(page.get_by_role("heading", name="有什麼片刻， 你想留下來？", exact=True)).to_be_visible()
         for label in ["Life OS", "今天", "回看", "我的理解"]:
             expect(page.get_by_role("button", name=label, exact=True)).to_be_enabled()
         page.get_by_role("button", name="回看", exact=True).click()

@@ -101,7 +101,9 @@ impl Api {
     pub(super) async fn understanding(&self, id: &str, revision: Option<&str>) -> Result<Value, MigrationError> {
         let u = self.owner.get(id, revision).await?;
         let refs: Vec<_> = u.refs.into_iter().map(|r| json!({"ordinal":r.ordinal,"role":r.role,"state":r.state,"source":r.source,"revision":r.revision})).collect();
-        Ok(json!({"id":u.id,"revision":u.revision,"seq":u.seq,"title":u.title,"body":u.body,"refs":refs}))
+        Ok(json!({"id":u.id,"revision":u.revision,"seq":u.seq,
+            "created_at":u.created_at, "saved_at":u.saved_at, "predecessor":u.predecessor,
+            "title":u.title,"body":u.body,"refs":refs}))
     }
     pub(super) async fn understandings(&self, limit: usize, token: Option<&str>) -> Result<Value, MigrationError> {
         let cursor = match token {
@@ -130,10 +132,13 @@ impl Api {
         }
         let (time,id) = cursor.as_ref().map(|c| (c.saved.as_str(),c.id.as_str())).unwrap_or(("9999","~"));
         let mut c = self.owner.read_connection().await?;
-        let rows = sqlx::query("SELECT e.id,h.current_revision_id,e.content,e.created_at,e.updated_at FROM experience_entries e JOIN source_heads h ON h.id=e.id WHERE h.lifecycle_state='active' AND (e.created_at<? OR (e.created_at=? AND e.id<?)) ORDER BY e.created_at DESC,e.id DESC LIMIT ?")
+        let rows = sqlx::query("SELECT e.id,h.current_revision_id,e.content,e.created_at,e.updated_at,l.understanding_id,l.target_revision_id FROM experience_entries e JOIN source_heads h ON h.id=e.id LEFT JOIN a_understanding_followup_links l ON l.moment_id=e.id WHERE h.lifecycle_state='active' AND (e.created_at<? OR (e.created_at=? AND e.id<?)) ORDER BY e.created_at DESC,e.id DESC LIMIT ?")
             .bind(time).bind(time).bind(id).bind(limit as i64).fetch_all(&mut *c).await.map_err(sql_fail)?;
         c.close().await.map_err(sql_fail)?;
-        let items: Vec<_> = rows.iter().map(|r| json!({"id":r.get::<String,_>(0),"revision":r.get::<String,_>(1),"content":r.get::<String,_>(2),"created_at":r.get::<String,_>(3),"updated_at":r.get::<String,_>(4)})).collect();
+        let items: Vec<_> = rows.iter().map(|r| json!({"id":r.get::<String,_>(0),"revision":r.get::<String,_>(1),"content":r.get::<String,_>(2),"created_at":r.get::<String,_>(3),"updated_at":r.get::<String,_>(4),
+            "links":r.get::<Option<String>,_>(5).map(|id|
+                vec![json!({"understanding":id, "revision":r.get::<String,_>(6)})]
+            ).unwrap_or_default()})).collect();
         let next = if let Some(row)=rows.last() {
             let t=random_id("page_")?;
             self.cursors.lock().await.insert(t.clone(),Cursor { profile:self.owner.profile.receipt.profile_id.clone(), scope:"all-moments".into(), saved:row.get(3),id:row.get(0) });

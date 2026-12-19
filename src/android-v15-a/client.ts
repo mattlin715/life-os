@@ -10,7 +10,7 @@ export type Request =
   | { kind: "u_delete"; id: string; expected: string }
   | { kind: "moment_create_linked"; content: string; understanding: string; expected: string };
 export type Ref = { ordinal: number; role: "start" | "later"; state: "bound" | "removed"; source: string | null; revision: string | null };
-export type Understanding = { id: string; revision: string; seq: number; title: string | null; body: string; refs: Ref[] };
+export type Understanding = { id: string; revision: string; seq: number; created_at?: string; saved_at?: string; predecessor?: string | null; title: string | null; body: string; refs: Ref[] };
 export type Moment = { id: string; revision: string; content: string; created_at: string; updated_at: string; current_revision?: string; links?: { understanding: string; revision: string }[] };
 export type Receipt = { op_id: string; state: "in_progress" | "unknown" | "not_applied" | "committed_current" | "committed_superseded" | "committed_not_current" | "committed_result_removed" | "committed_deleted" | "not_found"; result_id: string | null; revision: string | null };
 export type Operation = { view: Receipt; kind: Request["kind"]; prepared_at: string; settled_at: string | null };
