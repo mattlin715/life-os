@@ -1,4 +1,4 @@
-"""Build one disposable validation/25 tree exclusively from public Git objects."""
+"""Build one disposable validation/34 tree exclusively from public Git objects."""
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
@@ -78,23 +78,30 @@ def load_inputs():
     counts = Counter(origins.values())
     require(counts == dict(android=1212, r3=17, pilot=9, stage=5, validation25=3), 'source counts')
     print(json.dumps(dict(counts=counts, full_manifest=sha256(manifest).hexdigest(), history_base=BASE)))
-    revision = '31a81aecf1df770a037eb8ee777ea3b961242889'
-    git(PUBLIC, 'merge-base', '--is-ancestor', PILOT, revision)
-    revised = git(PUBLIC, 'show', revision + ':windows-cloud/validation30.json')
-    require(sha256(revised).hexdigest() == '812af33010bbd7f9f5bd9ecf6c781ab2fc807bfecaef74c7aa9836d27dba0e58', 'revision manifest')
-    pins = json.loads(revised)
-    test = 'scripts/ai-workflow.node-test.mjs'
-    delta = {test: test}
-    for name in ['ENGINEERING_REPORT.md', 'WORKFLOW_STATE.json', 'EVENTS.jsonl']:
-        delta['.ai/workflow/' + name] = 'docs/validation/windows-canonical-cloud/formal/30/' + name
-    require(set(pins) == set(hashes) and {k for k in pins if pins[k] != hashes[k]} == set(delta), 'unexpected revision')
-    for name, source in delta.items():
-        content = git(PUBLIC, 'show', revision + ':' + source)
-        require(sha256(content).hexdigest() == pins[name], name)
-        if name.endswith('EVENTS.jsonl'):
-            require(content.startswith(inputs[name]) and len(content.splitlines()) == 30, 'event prefix')
-        inputs[name] = content
-    print(json.dumps(dict(revision=revision, delta=delta, manifest=sha256(revised).hexdigest())))
+    # Each bounded revision must preserve every byte outside its four-file delta.
+    previous = PILOT
+    for seq, revision, expected, path in [
+        (30, '31a81aecf1df770a037eb8ee777ea3b961242889',
+         '812af33010bbd7f9f5bd9ecf6c781ab2fc807bfecaef74c7aa9836d27dba0e58', 'scripts/ai-workflow.node-test.mjs'),
+        (34, '1fefb9d16b35f58cb885c2d9c854b1dea672d349',
+         '1cc0fb318a46bb6ffdad13a615e77e32a6aa5fa16f97a74e35aaafb30757c7e5', 'src-tauri/gen/schemas/capabilities.json'),
+    ]:
+        git(PUBLIC, 'merge-base', '--is-ancestor', previous, revision)
+        revised = git(PUBLIC, 'show', f'{revision}:windows-cloud/validation{seq}.json')
+        require(sha256(revised).hexdigest() == expected, 'revision manifest')
+        pins = json.loads(revised)
+        delta = {path: path}
+        for name in ['ENGINEERING_REPORT.md', 'WORKFLOW_STATE.json', 'EVENTS.jsonl']:
+            delta['.ai/workflow/' + name] = f'docs/validation/windows-canonical-cloud/formal/{seq}/' + name
+        require(set(pins) == set(hashes) and {k for k in pins if pins[k] != hashes[k]} == set(delta), 'unexpected revision')
+        for name, source in delta.items():
+            content = git(PUBLIC, 'show', revision + ':' + source)
+            require(sha256(content).hexdigest() == pins[name], name)
+            if name.endswith('EVENTS.jsonl'):
+                require(content.startswith(inputs[name]) and len(content.splitlines()) == seq, 'event prefix')
+            inputs[name] = content
+        previous, hashes = revision, pins
+        print(json.dumps(dict(revision=revision, delta=delta, manifest=expected)))
     return inputs
 
 

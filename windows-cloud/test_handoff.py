@@ -50,7 +50,7 @@ class Tests(unittest.TestCase):
                 print(msg, 'exit', done.returncode)
                 if ok:
                     self.assertEqual(done.returncode,0,done.stderr)
-                    self.assertEqual(json.loads(done.stdout)['sequence'],30)
+                    self.assertEqual(json.loads(done.stdout)['sequence'],34)
                 else:
                     self.assertNotEqual(done.returncode,0)
             check(True,'exact mirror')
