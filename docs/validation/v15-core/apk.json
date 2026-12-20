@@ -1,0 +1,49 @@
+{
+  "version": "0.3.16",
+  "versionCode": 17,
+  "package": "com.lifeos.review.v15.a",
+  "min": 24,
+  "target": 36,
+  "bytes": 34374326,
+  "sha256": "bd1213b45fe9273a0854172c7a768915d337ff52bdd7fcad0da11341ebc89b3d",
+  "debug": true,
+  "v2": true,
+  "signer_sha256": "e7e995b7c0b8e4c13238172e37d07b7ef4875e27c4f1da2c9a45c204c9a5858e",
+  "permissions": [
+    "package: com.lifeos.review.v15.a",
+    "permission: com.lifeos.review.v15.a.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "uses-permission: name='com.lifeos.review.v15.a.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+  ],
+  "provider": "androidx.startup.InitializationProvider (non-exported)",
+  "libraries": [
+    "lib/arm64-v8a/liblife_os_lib.so"
+  ],
+  "library_sha256": "5e42c0cccbbde6696ae52438faa9314229d478fd48bcd79be3d77b4e8e390bf4",
+  "assets": {
+    "index.html": {
+      "sha256": "bbcaf5a3a923f001282ed3f2f800985e0c0b78088e3efff9ef839a1e98f89174",
+      "brotli_sha256": "aa5ea8acbbc244f57d16666760315e9c9b794170699833279204c4ce942825ed",
+      "bytes": 392
+    },
+    "assets/AndroidAApp-BBBQ23FP.js": {
+      "sha256": "9ba6e49fda5379fc01f3572519de795213230194a8ec755edf20a2f8dcc3be06",
+      "brotli_sha256": "0cd4a1d49e22f15550de0b994c7cabb4b521982f6391fe6fd3331d8b8b669ce2",
+      "bytes": 39491
+    },
+    "assets/AndroidAApp-DufsI7Tz.css": {
+      "sha256": "e72a8acd2d0a2097946531d6f8c44743e3a1c391126214f1e3f7877c4df33a10",
+      "brotli_sha256": "392ce9b7fe4abf29a21db40f1ee7f6ca8682a511778b18d35ab5dc4a317abf5e",
+      "bytes": 6626
+    },
+    "assets/index-Brxa9VYH.js": {
+      "sha256": "b3cb4a2864dc042b202a4f7c164968db5fd7e9d4fb676966ad5be46763fb8938",
+      "brotli_sha256": "cf5f582e484d138b6af90327a72952f88e1abc61095e3c7a66b6143f76ed5104",
+      "bytes": 143925
+    },
+    "assets/index-OGaSFFbq.css": {
+      "sha256": "541c263308b4ea2eb377ce16e99900623fc54a618c7d0981a1439e0342a22fee",
+      "brotli_sha256": "9aeee43b01fa1f22c78effd2c57040720491d9f789fe940b5036ceef0ace66e0",
+      "bytes": 20727
+    }
+  }
+}
