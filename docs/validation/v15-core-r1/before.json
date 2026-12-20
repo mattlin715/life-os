@@ -1,0 +1,78 @@
+[
+  {
+    "case": "F1-correct",
+    "status": "fail",
+    "reason": "unknown called unsaved",
+    "submits": [
+      "moment_correct"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F1-revise",
+    "status": "fail",
+    "reason": "unknown called unsaved",
+    "submits": [
+      "u_revise"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F1-sources",
+    "status": "fail",
+    "reason": "submitted source removable",
+    "submits": [
+      "u_revise"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F1-link",
+    "status": "fail",
+    "reason": "submitted link mutable",
+    "submits": [
+      "moment_create_linked"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F1-create",
+    "status": "pass",
+    "submits": [
+      "moment_create"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F1-understanding",
+    "status": "fail",
+    "reason": "assertion",
+    "submits": [
+      "u_create"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F2-home",
+    "status": "fail",
+    "reason": "repeated entry discarded without confirmation",
+    "submits": [],
+    "acks": 0
+  },
+  {
+    "case": "F2-edit",
+    "status": "fail",
+    "reason": "obsolete confirmation retained after edit",
+    "submits": [],
+    "acks": 0
+  },
+  {
+    "case": "F3-keep",
+    "status": "fail",
+    "reason": "keep available without reviewing drift",
+    "submits": [
+      "moment_correct"
+    ],
+    "acks": 0
+  }
+]

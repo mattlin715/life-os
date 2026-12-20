@@ -1,0 +1,251 @@
+{
+  "product": "6fc57e41281085cf963bebb74cb249d7012aee12",
+  "fixture_sha256": "9e8920b9bf77ef61e8dbf745853d97001a8bea6ce9798ec87c011e3531f5aaab",
+  "runs": {
+    "before.py": {
+      "exit": 1
+    },
+    "vitest android-v15-a": {
+      "exit": 0,
+      "files": 5,
+      "tests": 33
+    },
+    "tsc --noEmit": {
+      "exit": 0
+    },
+    "build:android:a:web": {
+      "exit": 0
+    },
+    "test:run": {
+      "exit": 0,
+      "files": 65,
+      "tests": 620
+    },
+    "test_packaging.py": {
+      "exit": 0
+    },
+    "a_f1_host": {
+      "exit": 0,
+      "passed": [
+        "schema_v5_migration::a_f1_host::android_alias::tests::directory_identity_change_between_proofs_is_preserved",
+        "schema_v5_migration::a_f1_host::android_alias::tests::arbitrary_private_alias_and_private_child_link_stay_rejected",
+        "schema_v5_migration::a_f1_host::android_alias::tests::mismatched_inode_device_uid_or_app_symlink_refuse",
+        "schema_v5_migration::a_f1_host::android_alias::tests::namespace_change_between_checks_is_preserved",
+        "schema_v5_migration::a_f1_host::android_alias::tests::qualified_os_alias_keeps_exact_same_directory_identity",
+        "schema_v5_migration::a_f1_host::android_alias::tests::normal_strict_path_needs_no_alias_reads",
+        "schema_v5_migration::a_f1_host::android_alias::tests::unknown_namespace_and_non_parent_rejection_never_normalize",
+        "schema_v5_migration::a_f1_host::android_alias::tests::unreadable_metadata_or_target_path_rejection_remain_fail_closed",
+        "schema_v5_migration::a_f1_host::android_alias::tests::wrong_link_target_owner_or_system_permissions_refuse",
+        "schema_v5_migration::a_f1_host::file_lock::tests::contention_remains_busy",
+        "schema_v5_migration::a_f1_host::file_lock::tests::io_failure_is_not_contention",
+        "schema_v5_migration::a_f1_host::file_lock::tests::separate_open_blocks_until_last_owner_clone_closes",
+        "schema_v5_migration::a_f1_host::file_lock::tests::native_and_std_locks_interoperate_both_directions",
+        "schema_v5_migration::a_f1_host::init_repair::tests::init_repair_owner_and_identity_metadata_are_required",
+        "schema_v5_migration::a_f1_host::file_lock::tests::unsupported_is_not_contention",
+        "schema_v5_migration::a_f1_host::io_probe::tests::probe_codes_never_include_path_or_arbitrary_os_message",
+        "schema_v5_migration::a_f1_host::root_path::tests::denied_ancestor_is_preserved_and_stops_at_the_same_probe",
+        "schema_v5_migration::a_f1_host::root_path::tests::relative_path_never_probes_filesystem",
+        "schema_v5_migration::a_f1_host::root_path::tests::same_acceptance_and_rejection_as_original_predicate",
+        "schema_v5_migration::a_f1_host::root_path::tests::diagnostics_never_include_path_or_os_error_message",
+        "schema_v5_migration::a_f1_host::tests::application::p2_fixed_api_journey_exact_sources_revisions_and_followup",
+        "schema_v5_migration::a_f1_host::tests::application::p2_input_rejects_paths_sql_faults_op_id_and_unknown_fields",
+        "schema_v5_migration::a_f1_host::tests::application::p2_delete_preview_uses_bound_snapshot_and_removed_sources_do_not_leak",
+        "schema_v5_migration::a_f1_host::tests::application::p4_owned_worker_keeps_owner_after_ipc_waiter_abort_until_job_finishes",
+        "schema_v5_migration::a_f1_host::tests::application::p2_terminal_closure_lost_response_does_not_replay_or_forbid_new_handle",
+        "schema_v5_migration::a_f1_host::tests::application::p4_terminal_receipt_delete_not_committed_on_sqlite_busy_preserves_business",
+        "schema_v5_migration::a_f1_host::tests::ax01_two_revisions_nullable_title_exact_refs_reopen_and_deleted_source_still_editable",
+        "schema_v5_migration::a_f1_host::tests::ax04_concurrent_same_handle_shares_once_other_inputs_old_handles_and_op_ids_rejected",
+        "schema_v5_migration::a_f1_host::tests::ax05_pending_unknown_requires_proof_before_not_applied_terminal_ack_and_not_found",
+        "schema_v5_migration::a_f1_host::tests::ax03_all_seven_kinds_process_termination_preserves_graph_or_refuses_unknown_journal",
+        "schema_v5_migration::a_f1_host::tests::ax07_multi_source_removed_start_not_promoted_and_changed_refs_require_fresh_confirmation",
+        "schema_v5_migration::a_f1_host::tests::ax08_delete_preview_drift_complete_purge_and_source_preservation",
+        "schema_v5_migration::a_f1_host::tests::ax09_10_drafts_do_not_write_utf8_limits_cursor_and_cross_head_revision_reject",
+        "schema_v5_migration::a_f1_host::tests::ax06_receipt_capacity_64_no_ttl_and_explicit_terminal_release",
+        "schema_v5_migration::a_f1_host::tests::ax10_source_count_create_32_exact_readback_and_0_33_refusal",
+        "schema_v5_migration::a_f1_host::tests::f1_pending_settlement_changes_refuse_before_any_sqlite_open",
+        "schema_v5_migration::a_f1_host::tests::f1_pending_to_effect_changes_refuse_before_any_further_sqlite_open",
+        "schema_v5_migration::a_f1_host::tests::f2_ack_loss_exact_readback_clears_unknown_once_without_replay",
+        "schema_v5_migration::a_f1_host::tests::f2_unknown_commit_requires_exact_effect_and_preserves_unknown_without_replay",
+        "schema_v5_migration::a_f1_host::tests::f3_first_revision_zero_start_rejected_by_writer_and_graph_gate",
+        "schema_v5_migration::a_f1_host::tests::f3_later_no_start_and_all_removed_remain_revisable",
+        "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_directory_replacement_and_new_history_races_preserve_material",
+        "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_native_root_initializes_then_preserves_saved_reopen",
+        "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_root_with_previous_operation_history_is_not_new",
+        "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_no_replace_publication_preserves_target_conflicts",
+        "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_private_root_base_permissions_and_symlinks_refuse",
+        "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_real_process_interruptions_preserve_partial_and_reopen_only_complete_or_blank",
+        "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_router_preserves_the_previously_authorized_pending_completion_only",
+        "schema_v5_migration::a_f1_host::tests::ax10_source_count_revise_32_including_removed_and_0_33_refusal",
+        "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_unavailable_platform_and_bad_clock_have_zero_filesystem_effects",
+        "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_unknown_partial_and_sole_lock_preserved_without_initialization",
+        "schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_separate_process_seed_then_native_reopen_has_no_inherited_profile_capability",
+        "schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_busy_and_existing_evidence_preserved",
+        "schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_evidence_publication_conflict_never_overwrites_or_opens_database",
+        "schema_v5_migration::a_f1_host::tests::initialization_each_process_interruption_preserves_mixed_or_published_bytes_without_reinitialization",
+        "schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_identity_and_inventory_races_stop_before_database",
+        "schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_failure_is_not_retried_and_original_lock_stays_owned",
+        "schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_root_replacement_never_redirects_initialization",
+        "schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_unknown_contents_and_bad_shapes_zero_database_writes",
+        "schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_valid_lock_only_reuses_inode_and_reopens",
+        "schema_v5_migration::a_f1_host::tests::io_probe::io_probe_all_record_stages_and_pending_files_are_observation_only",
+        "schema_v5_migration::a_f1_host::tests::io_probe::io_probe_busy_owner_does_not_write_or_bypass_lock",
+        "schema_v5_migration::a_f1_host::tests::io_probe::io_probe_complete_profile_remains_blocked_and_unknown_journal_is_not_recovered",
+        "schema_v5_migration::a_f1_host::tests::io_probe::io_probe_lock_only_does_not_start_or_retry_initialization",
+        "schema_v5_migration::a_f1_host::tests::io_probe::io_probe_original_error_loses_operation_and_errno",
+        "schema_v5_migration::a_f1_host::tests::io_probe::io_probe_real_prepared_files_and_stopped_io_are_not_finished_or_replayed",
+        "schema_v5_migration::a_f1_host::tests::io_probe::io_probe_unknown_entries_links_and_oversize_evidence_preserved",
+        "schema_v5_migration::a_f1_host::tests::p0_android_os_alias_never_authorizes_private_profile_symlink",
+        "schema_v5_migration::a_f1_host::tests::p0_lock_only_failed_initialization_preserved_without_open_or_retry",
+        "schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim",
+        "schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_real_process_interruption_blocks_retry_or_reopens_complete_profile",
+        "schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability",
+        "schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite",
+        "schema_v5_migration::a_f1_host::tests::p0_new_process_pending_reconciles_metadata_without_business_replay",
+        "schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write",
+        "schema_v5_migration::a_f1_host::tests::p0_new_process_real_journal_uses_limited_r1_or_preserves_unknown_original",
+        "schema_v5_migration::a_f1_host::tests::pending_finish::finish_completed_evidence_contradictions_and_preimage_tampering_block_entry",
+        "schema_v5_migration::a_f1_host::tests::pending_finish::finish_existing_pending_pair_keeps_bytes_old_record_and_lock_then_reopens",
+        "schema_v5_migration::a_f1_host::tests::pending_finish::finish_callback_failures_keep_lock_bytes_preimages_and_stop_reentry",
+        "schema_v5_migration::a_f1_host::tests::pending_finish::finish_full_s3_and_empty_graph_failures_preserve_all_originals",
+        "schema_v5_migration::a_f1_host::tests::pending_finish::finish_pending_identity_or_unknown_file_races_do_not_publish",
+        "schema_v5_migration::a_f1_host::tests::pending_finish::finish_target_conflict_is_never_overwritten",
+        "schema_v5_migration::a_f1_host::tests::pending_finish::finish_unknown_attempt_folder_is_preserved_and_never_reentered",
+        "schema_v5_migration::a_f1_host::tests::pending_finish::finish_real_process_termination_never_retries_mixed_or_unfinished_publication",
+        "schema_v5_migration::a_f1_host::tests::pending_finish::finish_unsupported_and_busy_do_not_touch_material",
+        "schema_v5_migration::a_f1_host::tests::pending_finish::native_atomic_platform_probe_rejects_collision_and_preserves_source_inode",
+        "schema_v5_migration::a_f1_host::tests::platform_r07_producer_reaches_pager_while_reader_holds_cooperative_lock",
+        "schema_v5_migration::a_f1_host::tests::platform_remaining_selection_preserves_exact_unfinished_cases",
+        "schema_v5_migration::a_f1_host::tests::pending_finish::finish_unknown_material_record_or_identity_rejected_before_s3",
+        "schema_v5_migration::a_f1_host::tests::r01_real_tx_crash_r0_preserves_r1_engine_rolls_back_and_ack_crash_reads_once",
+        "schema_v5_migration::a_f1_host::tests::r02_external_mismatch_and_r04_unknown_sidecars_never_open_sqlite",
+        "schema_v5_migration::a_f1_host::tests::r05_real_cross_process_os_lock_and_sqlite_lock_contention_preserve",
+        "schema_v5_migration::a_f1_host::tests::r07_mixed_and_read_only_rollback_race_never_fall_back_to_writable",
+        "schema_v5_migration::a_f1_host::tests::read_snapshot_holds_normal_sqlite_lock_until_closed_without_persistent_writes",
+        "schema_v5_migration::a_f1_host::tests::receipt_committed_null_result_must_be_rejected_by_exact_ddl",
+        "schema_v5_migration::a_f1_host::tests::receipt_null_kind_with_valid_result_ids_must_be_rejected",
+        "schema_v5_migration::a_f1_host::tests::r03_internal_contract_and_r06_projection_reject_after_engine_attempt_preserving_recovered_bytes",
+        "schema_v5_migration::a_f1_host::tests::w02_delete_scrub_failure_rolls_back_refs_links_core_and_receipt_ids",
+        "schema_v5_migration::a_f1_host::tests::w01_link_failure_rolls_back_core_and_ax02_link_does_not_change_understanding",
+        "schema_v5_migration::a_f1_host::tests::w04_a_and_v5_cross_reject_without_relaxing_original_gates",
+        "schema_v5_migration::a_f1_host::tests::w03_precommit_rollback_and_durable_ack_loss_are_not_replayed",
+        "schema_v5_migration::a_f1_host::tests::w04_same_core_story_matches_direct_fresh_and_migration_manifests"
+      ],
+      "summary": "test result: ok. 102 passed; 0 failed; 5 ignored; 0 measured; 171 filtered out; finished in 56.76s"
+    },
+    "interim corrections under load": {
+      "exit": 1
+    },
+    "interim month": {
+      "exit": 1
+    },
+    "month after focus fix": {
+      "exit": 0
+    },
+    "browser_corrections.py": {
+      "exit": 0
+    },
+    "contrast.py": {
+      "exit": 0,
+      "checks": [
+        "stale passed, one correction, zero acknowledgements",
+        "lost passed, one correction, zero acknowledgements"
+      ]
+    },
+    "boundaries.py": {
+      "exit": 0,
+      "screens": [
+        "empty",
+        "long-320",
+        "long-360",
+        "long-412",
+        "long-430",
+        "new-preview",
+        "old-preview",
+        "refused",
+        "settings",
+        "write"
+      ]
+    },
+    "boundaries.py --month": {
+      "exit": 0,
+      "screens": [
+        "more",
+        "three"
+      ]
+    },
+    "web / Android A / assembleDebug / inspect.mjs": {
+      "exit": 0,
+      "gradle": "58 actionable tasks: 58 executed"
+    },
+    "browser_back.py": {
+      "exit": 0,
+      "cases": [
+        "root",
+        "draft-back-resume",
+        "home-with-prior-entry",
+        "unknown-history-preserved"
+      ]
+    },
+    "browser_startup.py": {
+      "exit": 0,
+      "cases": [
+        "native-code",
+        "private-message-redacted",
+        "pending-then-ready-navigation"
+      ]
+    },
+    "browser_delayed_save.py": {
+      "exit": 0,
+      "cases": [
+        "01-moment-create",
+        "02-moment-correct",
+        "03-understanding-create",
+        "04-understanding-revise",
+        "05-linked-moment",
+        "06-known-begin-refusal",
+        "07-unknown-committed-reply-lost"
+      ]
+    },
+    "browser_native.py": {
+      "exit": 0,
+      "cases": [
+        "01-moment-saved",
+        "02-understanding-saved",
+        "03-revision-saved",
+        "04-followup-exact-target",
+        "05-renderer-reload-native-readback",
+        "06-delete-impact",
+        "07-source-removed-own-view-retained",
+        "08-all-removed-revision",
+        "09-explicit-terminal-close",
+        "10-committed-delete-lost-closure-reply",
+        "11-draft-ram-only",
+        "12-capacity-blocks-new-intent",
+        "13-terminal-close-releases-capacity"
+      ]
+    },
+    "browser_month.py": {
+      "exit": 0,
+      "steps": [
+        "today",
+        "dates",
+        "together",
+        "resume",
+        "understanding",
+        "later",
+        "revise",
+        "open-ending",
+        "invitation",
+        "then",
+        "now",
+        "removed",
+        "night",
+        "write-320",
+        "write-360",
+        "write-412",
+        "write-430"
+      ]
+    }
+  },
+  "apk_sha256": "22d0e957a7082f26ae8d87bb1a80340f12781ad4a496015256e869cc300f02e9"
+}
