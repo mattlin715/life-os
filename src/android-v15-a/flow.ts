@@ -10,8 +10,8 @@ function stable(value: unknown): string {
   if (value && typeof value === "object") return `{${Object.entries(value).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([k, v]) => `${JSON.stringify(k)}:${stable(v)}`).join(",")}}`;
   return JSON.stringify(value);
 }
-function snapshot(request: Request): Request {
-  const copy = JSON.parse(JSON.stringify(request)) as Request;
+export function snapshot<T>(request: T): T {
+  const copy = JSON.parse(JSON.stringify(request)) as T;
   function freeze(value: unknown) { if (value && typeof value === "object") { Object.values(value).forEach(freeze); Object.freeze(value); } }
   freeze(copy); return copy;
 }

@@ -290,20 +290,6 @@ body {
 .a-shell .actions button {
   margin: 0;
 }
-.a-shell .confirm {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 1rem;
-  z-index: 4;
-  max-width: min(92vw, 34rem);
-  box-shadow: 0 4px 30px #243d4c30;
-  padding: 1rem;
-}
-.a-shell .confirm {
-  max-height: 80dvh;
-  overflow: auto;
-}
 .a-shell .steps {
   display: flex;
   flex-wrap: wrap;

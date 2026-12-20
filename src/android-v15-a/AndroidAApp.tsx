@@ -7,10 +7,13 @@ import {
   type Request,
   type Understanding,
 } from "./client";
-import { AFlow, type Prepared } from "./flow";
-import { type Draft, request } from "./draft";
+import { atStart, changes } from "./sourceChanges";
+import { AFlow, snapshot, type Prepared } from "./flow";
+import { type Draft, request, valid } from "./draft";
 import {
   clean,
+  current,
+  unchanged,
   excerpt,
   library,
   matches,
@@ -76,7 +79,15 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
   const [paused, setPaused] = useState<string[]>([]);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [unknown, setUnknown] = useState(false);
-  const [discarding, setDiscarding] = useState("");
+  const [discarding, setDiscarding] = useState<{
+    item: Work;
+    page: number;
+  } | null>(null);
+  const pendingDiscard = useRef<typeof discarding>(null);
+  function cancelDiscard() {
+    pendingDiscard.current = null;
+    setDiscarding(null);
+  }
   const [expanded, expand] = useState(false);
   const work =
     route.page === "edit" ? drafts.find((w) => w.id === route.id) : undefined;
@@ -110,7 +121,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
     };
   }, [store]);
   useEffect(() => {
-    setDiscarding("");
+    cancelDiscard();
     if (preview && route.page !== "delete" && !locked.current) {
       setPreview(null);
       void flow
@@ -145,6 +156,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
   }
   async function act(task: () => Promise<void>) {
     if (locked.current) return;
+    cancelDiscard();
     locked.current = true;
     setBusy(true);
     say("");
@@ -163,27 +175,101 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
     flow.beginNewIntent();
     const id = String(++next.current);
     setDrafts((prev) => [
-      { id, draft, picking, filter: { ...clean, visibility: "active" } },
+      {
+        id,
+        draft,
+        picking,
+        reviewed: atStart(draft, data),
+        filter: { ...clean, visibility: "active" },
+      },
       ...prev,
     ]);
     go({ page: "edit", id });
   }
   function update(w: Work) {
-    if (locked.current) return;
-    setDrafts((prev) => [w, ...prev.filter((d) => d.id !== w.id)]);
+    if (
+      locked.current ||
+      !work ||
+      w.id !== work.id ||
+      w.uncertain ||
+      work.uncertain ||
+      active.current.key !== key
+    )
+      return;
+    cancelDiscard();
+    setDrafts((prev) =>
+      prev.includes(work) ? [w, ...prev.filter((d) => d.id !== w.id)] : prev,
+    );
   }
   function forget(id: string) {
     setDrafts((prev) => prev.filter((w) => w.id !== id));
   }
-  function discard(id: string) {
-    if (discarding !== id) {
-      setDiscarding(id);
+  function askDiscard(item: Work) {
+    if (locked.current || active.current.key !== key || !drafts.includes(item))
       return;
-    }
-    forget(id);
-    setDiscarding("");
+    // Work is replaced on every edit. The original entry can only ask, never confirm.
+    const question = { item, page: key };
+    pendingDiscard.current = question;
+    setDiscarding(question);
+  }
+  function confirmDiscard(question: NonNullable<typeof discarding>) {
+    if (
+      locked.current ||
+      pendingDiscard.current !== question ||
+      active.current.key !== question.page
+    )
+      return;
+    cancelDiscard();
+    const item = question.item;
+    if (!drafts.includes(item)) return;
+    setDrafts((prev) => prev.filter((w) => w !== item));
     if (route.page === "edit") home();
-    say("已放棄草稿，已存內容不受影響。");
+    say(
+      item.uncertain
+        ? "已移除核對副本，原操作結果不變。"
+        : "已放棄草稿，已存內容不受影響。",
+    );
+  }
+  function saveDraft(item: Work) {
+    const d = item.draft;
+    if (
+      !canWrite ||
+      active.current.key !== key ||
+      item !== work ||
+      item.uncertain ||
+      item.picking ||
+      !valid(d) ||
+      unchanged(d) ||
+      !current(d, data) ||
+      changes(d, data, item.reviewed).length
+    )
+      return;
+    void act(async () => {
+      const r = request(d);
+      if (r.kind !== "u_revise") return commit(r);
+      // Bind the native preview BEFORE the final read. Tx E still rejects anything
+      // changing after this handle was made. Never submit an unreviewed snapshot.
+      let edit: Prepared;
+      try {
+        edit = await flow.prepare(r);
+      } catch {
+        await reload();
+        say("未能開始修訂，請核對理解與出處。");
+        return;
+      }
+      let proceed = false;
+      try {
+        const fresh = await library(store);
+        setData(fresh);
+        proceed =
+          active.current.key === key &&
+          current(d, fresh) &&
+          changes(d, fresh, item.reviewed).length === 0;
+      } finally {
+        if (!proceed) await flow.cancel(edit);
+      }
+      if (proceed) await commit(r, edit);
+    });
   }
   function deletion(r: Request & { id: string }) {
     if (drafts.some((w) => depends(w.draft, r.id))) {
@@ -202,6 +288,22 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
   }
   async function commit(r: Request, edit?: Prepared) {
     const deleting = r.kind === "moment_delete" || r.kind === "u_delete";
+    // Capture the submitted, normalized values together with the exact original
+    // targets and source ordinals. Unknown copies cannot become new intents.
+    const copy =
+      work &&
+      snapshot({
+        ...work,
+        uncertain: true,
+        draft:
+          work.draft.kind === "understanding" && "title" in r
+            ? { ...work.draft, title: r.title ?? "" }
+            : work.draft,
+      });
+    function retainCopy() {
+      if (copy)
+        setDrafts((prev) => prev.map((w) => (w.id === copy.id ? copy : w)));
+    }
     let result;
     try {
       result = edit ? await flow.confirm(edit) : await flow.save(r);
@@ -209,10 +311,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
       const stale = String(error).includes("stale");
       if (flow.business.state === "unknown") {
         setUnknown(true);
-        if (work)
-          setDrafts((prev) =>
-            prev.map((w) => (w.id === work.id ? { ...w, uncertain: true } : w)),
-          );
+        retainCopy();
       }
       await reload();
       say(
@@ -226,7 +325,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
         go({ page: "operations" }, true);
       return;
     } finally {
-      if (edit) setPreview(null);
+      if (deleting) setPreview(null);
     }
     if (result.state === "not_applied") {
       say("這次沒有保存。請先核對內容，若仍要刪除，請重新查看影響範圍並確認。");
@@ -244,10 +343,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
     const committed = result.state.startsWith("committed_");
     if (work) {
       if (committed) forget(work.id);
-      else
-        setDrafts((prev) =>
-          prev.map((w) => (w.id === work.id ? { ...w, uncertain: true } : w)),
-        );
+      else retainCopy();
     }
     if (!committed) setUnknown(true);
     if (deleting) {
@@ -412,6 +508,36 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
       </>
     );
   }
+  // Render directly after the requesting control. A second tap at the
+  // same coordinates must never land on a newly overlaid confirmation.
+  const confirmation = (item: Work) =>
+    discarding &&
+    discarding.page === key &&
+    item === discarding.item &&
+    !busy && (
+      <section className="panel confirm" role="alert">
+        {discarding.item.uncertain
+          ? "移除這份核對副本？不會取消、重送或結案。"
+          : "放棄這份未保存的草稿？已存內容不會刪除。"}
+        <small>
+          {description(discarding.item)} ·{" "}
+          {excerpt(
+            discarding.item.draft.kind === "moment"
+              ? discarding.item.draft.content
+              : discarding.item.draft.body,
+            32,
+          )}
+        </small>
+        <button onClick={cancelDiscard}>先保留</button>
+        <button
+          disabled={busy}
+          className="danger"
+          onClick={() => confirmDiscard(discarding)}
+        >
+          {discarding.item.uncertain ? "確認移除副本" : "確認放棄"}
+        </button>
+      </section>
+    );
   const range = recent(prefs.days);
   const invitation =
     prefs.invite &&
@@ -535,40 +661,52 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
               <section>
                 <h2>從上次繼續</h2>
                 {drafts.slice(0, expanded ? drafts.length : 2).map((w) => (
-                  <div key={w.id} className="entry">
-                    <button
-                      className="row"
-                      disabled={busy}
-                      onClick={() => go({ page: "edit", id: w.id })}
-                    >
-                      <span>
-                        <strong>
-                          {w.uncertain ? "結果待確認 · " : ""}
-                          {description(w)}
-                        </strong>
-                        <small>
-                          {excerpt(
-                            w.draft.kind === "moment"
-                              ? w.draft.content
-                              : w.draft.body,
-                            32,
-                          ) || "未保存的草稿"}
-                        </small>
-                      </span>
-                      <b>›</b>
-                    </button>
-                    <button
-                      className="link"
-                      disabled={busy}
-                      aria-label={"放棄草稿 " + description(w)}
-                      onClick={() => discard(w.id)}
-                    >
-                      ×
-                    </button>
-                  </div>
+                  <React.Fragment key={w.id}>
+                    <div className="entry">
+                      <button
+                        className="row"
+                        disabled={busy}
+                        onClick={() => go({ page: "edit", id: w.id })}
+                      >
+                        <span>
+                          <strong>
+                            {w.uncertain ? "結果待確認 · " : ""}
+                            {description(w)}
+                          </strong>
+                          <small>
+                            {excerpt(
+                              w.draft.kind === "moment"
+                                ? w.draft.content
+                                : w.draft.body,
+                              32,
+                            ) || "未保存的草稿"}
+                          </small>
+                        </span>
+                        <b>›</b>
+                      </button>
+                      <button
+                        className="link"
+                        disabled={busy}
+                        aria-label={
+                          (w.uncertain ? "移除核對副本 " : "放棄草稿 ") +
+                          description(w)
+                        }
+                        onClick={() => askDiscard(w)}
+                      >
+                        ×
+                      </button>
+                    </div>
+                    {confirmation(w)}
+                  </React.Fragment>
                 ))}
                 {drafts.length > 2 && (
-                  <button className="link" onClick={() => expand(!expanded)}>
+                  <button
+                    className="link"
+                    onClick={() => {
+                      cancelDiscard();
+                      expand(!expanded);
+                    }}
+                  >
                     {expanded
                       ? "收起草稿"
                       : "全部草稿（" + drafts.length + "）"}
@@ -670,9 +808,20 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
         )}
         {ready && work && (
           <Editor
-            {...{ work, data, update, canWrite, busy, paused, open: read }}
-            save={() => void act(() => commit(request(work.draft)))}
-            discard={() => discard(work.id)}
+            {...{
+              work,
+              store,
+              inspect: go,
+              data,
+              update,
+              canWrite,
+              busy,
+              paused,
+              open: read,
+            }}
+            save={() => saveDraft(work)}
+            discard={() => askDiscard(work)}
+            confirmation={confirmation(work)}
           />
         )}
         {ready && route.page === "delete" && preview && (
@@ -689,19 +838,6 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
             (route.page === "delete" && !preview)) && (
             <button onClick={home}>這次操作已結束，回到今天</button>
           )}
-        {discarding && (
-          <section className="panel confirm" role="alert">
-            放棄這份未保存的草稿？已存內容不會刪除。
-            <button onClick={() => setDiscarding("")}>先保留</button>
-            <button
-              disabled={busy}
-              className="danger"
-              onClick={() => discard(discarding)}
-            >
-              確認放棄
-            </button>
-          </section>
-        )}
         {ready && route.page === "operations" && (
           <Results
             {...{ flow, busy, operations: ops }}
