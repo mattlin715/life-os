@@ -33,7 +33,9 @@ jobs:
           git init -q
           git config core.autocrlf false
           git config core.longpaths true
-          git fetch -q --no-tags https://github.com/mattlin715/life-os.git $env:GITHUB_SHA
+          git fetch -q --no-tags https://github.com/mattlin715/life-os.git $env:GITHUB_SHA 6fc57e41281085cf963bebb74cb249d7012aee12
           git merge-base --is-ancestor c13bcecc63c9cad0e617d7241debc0bdd82a6e0a $env:GITHUB_SHA
+          git merge-base --is-ancestor c13bcecc63c9cad0e617d7241debc0bdd82a6e0a 6fc57e41281085cf963bebb74cb249d7012aee12
           git checkout -q $env:GITHUB_SHA -- windows-cloud
-          & .\windows-cloud\run.ps1
+          Copy-Item windows-cloud/run.ps1,windows-cloud/execute.py -Destination windows-cloud/r1/
+          & .\windows-cloud\r1\run.ps1
