@@ -1,34 +1,36 @@
 {
   "schema_version": "1.1",
-  "state_revision": 22,
-  "last_event_id": "v15-android-core-experience:0022",
-  "last_event_hash": "6a6ed0c94e7326e05891d5b7e7491a3a451eb3e69912d5d635695f94260fda41",
+  "state_revision": 25,
+  "last_event_id": "v15-android-core-experience:0025",
+  "last_event_hash": "a81aca14beebb94e813012d51be59098c95db4aa1233e1d2e0e9e4069df4411a",
   "sprint_id": "v15-android-core-experience",
   "mission_title": "Life OS v15 Android — Core Experience",
-  "status": "implementation",
-  "current_phase": "implementation",
-  "current_role": "senior_product_engineer",
+  "status": "human_decision_required",
+  "current_phase": "human_decision_required",
+  "current_role": "orchestrator",
   "review_cycle": 2,
   "max_review_cycles": 3,
-  "human_approval_required": false,
-  "blocking_reason": null,
-  "blocked_phase": null,
-  "resume_phase": null,
-  "active_decision_ids": [],
+  "human_approval_required": true,
+  "blocking_reason": "V15-FULL-01 requires explicit independent contract and policy authority before guarded implementation. Keep 13A and later 11B closed.",
+  "blocked_phase": "implementation",
+  "resume_phase": "implementation",
+  "active_decision_ids": [
+    "V15-FULL-01"
+  ],
   "decision_resolution": null,
-  "last_completed_phase": "engineering_planning",
-  "next_action": null,
+  "last_completed_phase": "implementation",
+  "next_action": "Obtain the scoped Founder decision in DECISION_REQUIRED.md. Resume implementation only within the recorded scope.",
   "base_branch": "develop",
   "working_branch": "codex/v15-android-full-experience",
-  "repository_head": "6fc57e41281085cf963bebb74cb249d7012aee12",
+  "repository_head": "c3efab736e03bf90b08c3aade58e519ed2cf8d44",
   "working_tree_digest": "26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e",
   "artifacts": {
     "current_mission": "ready",
     "product_review": "approved_with_conditions",
     "engineering_plan": "approved",
-    "engineering_report": "completed_with_follow_up",
+    "engineering_report": "in_progress",
     "theory_alignment_review": "pending",
-    "decision_required": "not_required",
+    "decision_required": "open",
     "sprint_report": "pending"
   },
   "verification": {
@@ -48,5 +50,5 @@
     }
   },
   "created_at": "2026-12-19T21:16:04.784Z",
-  "updated_at": "2026-12-21T15:30:43.314Z"
+  "updated_at": "2026-12-21T16:10:26.155Z"
 }
