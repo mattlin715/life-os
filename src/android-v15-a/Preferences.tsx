@@ -8,7 +8,14 @@ export const tones = [
   "霧灰",
 ];
 export const fonts = ["清朗黑體", "柔和圓體", "書頁襯線"];
-export const defaults = { tone: 0, font: 0, days: 30, invite: true };
+export const defaults = {
+  tone: 0,
+  font: 0,
+  days: 30,
+  invite: true,
+  frequency: "week" as "week" | "twoWeeks" | "month" | "off",
+  locale: "zh-TW",
+};
 export type Prefs = typeof defaults;
 export function Preferences({
   value,

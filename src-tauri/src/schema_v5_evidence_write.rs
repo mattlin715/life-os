@@ -3264,4 +3264,36 @@ mod tests {
         assert_eq!(TARGET_SCHEMA_VERSION, 5);
         assert_eq!(SOURCE_SCHEMA_VERSION, 4);
     }
+
+    #[cfg(target_os = "linux")]
+    #[tokio::test]
+    async fn full_portability_rejection_exports_decision_without_body() {
+        let (_directory, path) = exact_v5_fixture().await;
+        let created = create(&path, "evidence-reject", "ai").await;
+        execute_disposable(
+            &path,
+            EvidenceWriteCommand::RejectPending {
+                source_id: SOURCE_ID.into(),
+                artifact_id: "evidence-reject".into(),
+                expected_source_revision_id: source_revision(&path).await,
+                expected_artifact_revision_id: created.revision_id.clone(),
+            },
+            context(
+                "2026-07-30T06:03:00.000Z",
+                "guard-evidence-reject-000000000000001",
+                EvidenceWriteFailurePoint::None,
+            ),
+        )
+        .await
+        .unwrap();
+        let mut conn = connect(&path, true).await.unwrap();
+        let doc = crate::schema_v5_migration::a_f1_host::portability::fixture_graph(&mut conn).await.unwrap();
+        let rejected = doc["artifactRevisions"].as_array().unwrap().iter()
+            .find(|r| r["artifact_id"]=="evidence-reject").unwrap();
+        assert_eq!(rejected["contentState"], "purged");
+        assert_eq!(rejected["purge_reason"], "rejected_content_purged");
+        assert!(rejected.get("payload").is_none());
+        assert!(doc["reviewEvents"].as_array().unwrap().iter().any(|r|
+            r["subject_revision_id"]==rejected["id"] && r["decision"]=="rejected"));
+    }
 }

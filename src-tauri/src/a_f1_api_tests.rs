@@ -67,6 +67,7 @@ fn browser_fixture(month:bool) {
         let result=runtime.block_on(async {
             match command {
                 "v15_a_storage_status"=>api.ready().await,
+                "fixture_full_export" if a["confirmed"]==true=>api.export_fixture().await,
                 "v15_a_moment_list"=>api.moments(a["limit"].as_u64().unwrap_or(10) as usize,optional("cursor")).await,
                 "v15_a_moment_get"=>api.moment(text("id"),optional("revision")).await,
                 "v15_a_understanding_list"=>api.understandings(a["limit"].as_u64().unwrap_or(10) as usize,optional("cursor")).await,
@@ -240,4 +241,42 @@ async fn p4_owned_worker_keeps_owner_after_ipc_waiter_abort_until_job_finishes()
     let mut c=owner.read_connection().await.unwrap();
     assert_eq!(count(&mut c,"SELECT COUNT(*) FROM experience_entries").await.unwrap(),1);
     c.close().await.unwrap();
+}
+
+#[tokio::test]
+async fn full_portability_pins_revisions_across_reopen_and_excludes_retired_content() {
+    let (_temp, profile, owner) = fixture().await;
+    let m = moment(&owner).await;
+    let u = submit(&owner, new_u(&m), LATER).await;
+    let corrected = submit(&owner, Request::CorrectMoment {
+        id: m.result_id.clone().unwrap(),
+        expected: m.revision.clone().unwrap(),
+        content: "已更正的測試句子".into(),
+    }, LATER).await;
+    let bundle = portability::bundle(&owner,NEXT).await.unwrap();
+    assert_eq!(bundle["sourceRevisions"].as_array().unwrap().len(),2);
+    assert_eq!(bundle["understandingSources"][0]["source_revision_id"],m.revision.clone().unwrap());
+    assert_eq!(bundle["sources"][0]["current_revision_id"],corrected.revision.clone().unwrap());
+    assert_eq!(bundle["manifest"]["omittedByPolicy"]["receipt"],3);
+    assert!(!bundle.to_string().contains(&m.op_id));
+    drop(owner);
+    let owner = admit(&profile,Recovery::Preserve).await.unwrap();
+    assert_eq!(bundle,portability::bundle(&owner,NEXT).await.unwrap());
+    let export = tempfile::tempdir().unwrap();
+    let file = portability::publish(export.path(),&bundle).unwrap();
+    assert_eq!(serde_json::from_slice::<Value>(&fs::read(&file).unwrap()).unwrap(),bundle);
+    let mut bad = bundle.clone();
+    bad["sourceRevisions"][0]["authorship"]=json!("ai");
+    assert!(portability::publish(export.path(),&bad).is_err());
+    assert_eq!(fs::read_dir(export.path()).unwrap().count(),1);
+    submit(&owner,Request::DeleteMoment{id:m.result_id.unwrap(), expected:corrected.revision.unwrap()},NEXT).await;
+    let scrubbed = portability::bundle(&owner,NEXT).await.unwrap();
+    let text = scrubbed.to_string();
+    assert!(!text.contains("synthetic source") && !text.contains("已更正的測試句子"));
+    assert_eq!(scrubbed["understandingSources"][0]["state"],"removed");
+    assert_eq!(scrubbed["understandingRevisions"][0]["body"],"本人自寫的合成理解");
+    submit(&owner, Request::DeleteUnderstanding{id:u.result_id.unwrap(),expected:u.revision.unwrap()},NEXT).await;
+    assert!(!portability::bundle(&owner,NEXT).await.unwrap().to_string().contains("本人自寫的合成理解"));
+    // Deletion cannot revoke a file previously exported by its owner.
+    assert_eq!(serde_json::from_slice::<Value>(&fs::read(file).unwrap()).unwrap(),bundle);
 }

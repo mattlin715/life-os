@@ -1,95 +1,95 @@
 # Product Review
 
-Status: approved
+Status: approved_with_conditions
 
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: chief_product_theorist
-- Repository HEAD reviewed: 8d67079439fcb5ba8fb7e4739142b8a38395ec13
+- Repository HEAD reviewed: 6fc57e41281085cf963bebb74cb249d7012aee12
 - Working-tree digest reviewed: 26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e
 - Created at: 2026-12-19T21:19:56.480925+00:00
-- Updated at: 2026-12-19T21:19:56.480925+00:00
+- Updated at: 2026-12-21T15:30:12.621403+00:00
 
 ## Mission Interpretation
 
-Deliver the Founder-authorized offline core loop. The independent receipt feda1adb… at cbc5e2c covers understanding only. Source a9433c4 HTML SHA-256 91eb8d73442bffd109037f526344802876eff66f871e9641f8e190553547ac96.
+Full Experience supersedes the old A-only product objective. Replayed the original HTML and all 21 states including multi-selection, disagreement, drafting, undo, optional retention and explicit revision. Stories and canned replies are examples only.
 
 ## Problem Statement
 
-A month of records is difficult to navigate. Users need to distinguish what they wrote then from what they think now.
+An account of a lived event needs a question, an opportunity to correct a possible explanation, and a way back to the person's own changing view.
 
 ## User Value
 
-Revisit situations, see counterexamples, keep ambiguity or revise in one's own words. Saying something and being ignored is possible.
+A person can say that they spoke and were ignored. The product must accommodate this evidence, support an alternative and let them keep uncertainty.
 
 ## Relevant Primary Definitions
 
-Constitution and Book Zero via 00_Index. 03 Principles and 06 Memory for evidence, Reflection for revisability, 05 Identity for uncertainty, 09 AI and 10 Privacy for agency.
+Constitution §§ Mirrors, Human, Reflection, Evidence, Privacy. 00_Index routes Principles, Identity, Memory, Reflection, 09_AI, 10_Privacy and Harness.
 
 ## Relevant ADRs
 
-0007, 0009–0012 remain in force. 0013 Proposed. Preserve R3 gate and M2-D/036 STOP.
+0005, 0007, 0009, 0010, 0011, 0012. No ADR-0013 acceptance or reinterpretation of 3B eligibility.
 
 ## Current Implementation Context
 
-Accepted A has transaction, receipt and exact reference support, but lacks the complete directory, history and continuing journey. Sandboxed Chromium 156 mobile-width W1–W11 exercise found fixed narratives, synthetic dates, six palettes including omitted apricot, fallback fonts and mock AI controls.
+A has fixed revisions, local source links and guarded effects. Pilot credentials and two Gemini tasks belong to another package. Phase 3 has private writers but incomplete Android ownership and disclosure surfaces.
 
 ## In Scope
 
-Today, local lists/search, manual selection, process drafts, reader/history, authored interpretation, linked event and explicit optional revision. Visible session-only setting, pause and reminder trials.
+Approve independent work now under the new authorization. Implement existing-boundary local controls, selection, provenance, export, retrieval and user-side controls, non-transmitting disclosure and validation, synthetic checks and exact design. All other Full outcomes remain mandatory for a single eventual delivery.
 
 ## Out Of Scope
 
-No AI answers, export, cross-understanding evidence, hidden persistence, system notifications, historical context requests, real user content or production access.
+Exclude real personal content, production, sync, migration, account creation, billing, access to existing app profiles, promotion and release.
 
 ## Product Constraints
 
-Record without labels or forced reflection. Stop is always valid. One primary action, contextual secondary actions, keyboard and accessible labels.
+Do not implement a reserved contract before separate review. Do not activate Phase 4 before all 13A checks including human verification. A partial iteration may never be shipped as Full.
 
 ## Evidence And Provenance Constraints
 
-One start initially, exact revisions and ordered 1–32 including removed. Author stays user. Later navigation is not source membership. Separate unknown save, readback and closure.
+Preserve A identity, deleted content handling, history, original versus assisted authorship, receipt and CAS. Keep user views separate from event evidence and model interpretations.
 
 ## Historical Context Constraints
 
-Read only selected historical detail. Index current text only. User text survives deletion of its source.
+Manually enumerated one-level sources. Two qualified events allow tension only. Recurrence needs three independent events, two time points and relevant confirmed evidence or saved answers on at least two. Repetition is not independence.
 
 ## Consent Constraints
 
-Manual selection for reading grants no transmission or ongoing consent.
+Exactly one purpose and destination per frozen preview, explicit consent per attempt, cancellation on exit, mutation or background. No silent retry. Selection, acceptance and retention never grant transmission.
 
 ## AI-Role Constraints
 
-Story a offers a counterexample, b admits external conditions after objection, c avoids a conclusion. None establishes model performance. No imitation of model output.
+Single event starts with a question. B2 binds the actual six segments. AI can withdraw or narrow its interpretation. No diagnosis, profiling, prescription or assignment of blame.
 
 ## Privacy Constraints
 
-Synthetic app-private profile only. Purge dependent views and drafts on deletion. Never retain reminder in search, receipt or provider.
+Local processing by default. Typed bounded queries, explicit export, no private bodies, packets or credentials in logs. Synthetic only.
 
 ## User-Agency Constraints
 
-Pause, discard, return and revise explicitly. No automatic acknowledgement, replay or interpretation.
+Self-writing, counterexamples, refusal, alternative, later revision or no conclusion. Preserve paused drafts only in process. Retain no unreviewed inference.
 
 ## Acceptance Criteria
 
-UX-01–09 per Founder §§10,16. Include month-scale retrieval, back position, change over time, later event, independent stories, deletion and stale handling. Separate host/browser evidence from device acceptance.
+All V01–V15, W1–W11, 21 states, actual provider S1–S3 and variants, 13A and 14B, source-bound builds, Windows and explicit device limitations. No intermediate Founder product acceptance.
 
 ## Risks
 
-Prototype dates, prewritten prompts and checked AI retention are demonstration only. Mobile IME, Back, cold start and signer require independent evidence.
+Conflict between requested viewpoint transmission and the accepted record whitelist. Confirm exact new storage and inference policy before activation. Old credentials may not be read.
 
 ## Open Questions
 
-Durable naming, pause, reminders and preferences excluded pending lifecycle decisions. No A Q&A adapter in scope.
+Which reviewed AI outputs may survive independently, how to treat mixed authorship and how to extend the source list are decisions for the reserved scope only.
 
 ## Human Decision Required
 
-false for bounded implementation. No authority to extend persistence.
+The independent boundary above is authorized. Escalate exact schema, policy and Phase 4 eligibility in one package before dependent implementation. No activation authority is granted by this review.
 
 ## Recommendation
 
-Proceed on the verified idle baseline under Founder §§7–18. Stop at evidence for independent review.
+Keep the complete destination and prepare a reviewable delta with concrete evidence while preserving the old APK and history.
 
 ## Review Status
 
-approved
+approved_with_conditions for independent work only. Full product acceptance and reserved decisions are open.

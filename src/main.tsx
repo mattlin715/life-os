@@ -5,7 +5,7 @@ import "./styles.css";
 const root = ReactDOM.createRoot(document.getElementById("root") as HTMLElement);
 
 async function mountRoot() {
-  if (import.meta.env.VITE_LIFE_OS_ANDROID_A === "1") {
+  if (import.meta.env.VITE_LIFE_OS_ANDROID_A === "1" || import.meta.env.VITE_LIFE_OS_FULL === "1") {
     const { AndroidAApp } = await import("./android-v15-a/AndroidAApp");
     root.render(<React.StrictMode><AndroidAApp /></React.StrictMode>);
     return;

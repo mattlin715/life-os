@@ -29,6 +29,20 @@ import { defaults, Preferences, Reminder } from "./Preferences";
 import { Results, Removal, labels } from "./Results";
 import "./android-a.css";
 
+import {
+  Review,
+  startSelection,
+  type Session,
+} from "../android-v15-full/Review";
+import { Settings } from "../android-v15-full/Settings";
+import {
+  due,
+  exact,
+  withdraw,
+  identity,
+  type Item,
+} from "../android-v15-full/selection";
+const full = import.meta.env.VITE_LIFE_OS_FULL === "1";
 const nav = [
   ["home", "今天"],
   ["moments", "回看"],
@@ -78,6 +92,23 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
   const [prefs, setPrefs] = useState(defaults);
   const [paused, setPaused] = useState<string[]>([]);
   const [notes, setNotes] = useState<Record<string, string>>({});
+  const [session, selectSession] = useState<Session>(() => startSelection());
+  const [removedDraft, restoreDraft] = useState<Work | null>(null);
+  const [removedNote, restoreNote] = useState<{
+    id: string;
+    text: string;
+  } | null>(null);
+  const [lastReview, markReview] = useState<Date | null>(null);
+  function review(root?: Item, linked?: Understanding) {
+    markReview(new Date());
+    if (!session.picks.length) {
+      const selection = startSelection(root);
+      if (linked)
+        selection.picks.push({ ref: identity(linked), owners: ["manual"] });
+      selectSession(selection);
+    } else if (root) say("先接續剛才的選擇，沒有自動加入其他內容。");
+    go({ page: "comparison" });
+  }
   const [unknown, setUnknown] = useState(false);
   const [discarding, setDiscarding] = useState<{
     item: Work;
@@ -130,6 +161,8 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
     }
   }, [key, preview, route.page, flow]);
   async function reload() {
+    restoreDraft(null);
+    restoreNote(null);
     // Drop every old projection before reading again. A failed read must not expose stale text.
     setData(empty);
     setOps([]);
@@ -222,6 +255,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
     cancelDiscard();
     const item = question.item;
     if (!drafts.includes(item)) return;
+    if (full) restoreDraft(item.uncertain ? null : item);
     setDrafts((prev) => prev.filter((w) => w !== item));
     if (route.page === "edit") home();
     say(
@@ -375,11 +409,20 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
     const off = paused.includes(id);
     return (
       <button
-        onClick={() =>
+        onClick={() => {
           setPaused((prev) =>
             off ? prev.filter((v) => v !== id) : [...prev, id],
-          )
-        }
+          );
+          if (!off && full)
+            selectSession((prev) => ({
+              ...prev,
+              reading: false,
+              picks: withdraw(
+                prev.picks,
+                prev.picks.filter((p) => p.ref.id === id).map((p) => p.ref),
+              ),
+            }));
+        }}
       >
         {off ? "恢復列入回看" : u ? "先放一放" : "回看時先略過"}
       </button>
@@ -393,6 +436,14 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
             <small>後來發生的事 · 連到</small>
             <h2>{displayTitle(linked)}</h2>
             <p>原來的理解與出處沒有改動。</p>
+            {full && (
+              <button
+                disabled={paused.includes(m.id) || paused.includes(linked.id)}
+                onClick={() => review(m, linked)}
+              >
+                接著這份理解，一起看看
+              </button>
+            )}
             <button className="primary" onClick={() => think(linked)}>
               回到原理解
             </button>
@@ -464,6 +515,25 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
   function thoughtActions(u: Understanding) {
     return (
       <>
+        {full && (
+          <button
+            className="wide"
+            disabled={paused.includes(u.id)}
+            onClick={() => review(u)}
+          >
+            帶著這份理解回看
+          </button>
+        )}
+        {full && !notes[u.id] && removedNote?.id === u.id && (
+          <button
+            onClick={() => {
+              setNotes({ ...notes, [u.id]: removedNote.text });
+              restoreNote(null);
+            }}
+          >
+            復原小提醒
+          </button>
+        )}
         {notes[u.id] && (
           <section className="panel">
             <small>我的小提醒 · 本次開啟</small>
@@ -541,6 +611,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
   const range = recent(prefs.days);
   const invitation =
     prefs.invite &&
+    (!full || due(prefs.frequency, lastReview)) &&
     data.moments.some((m) => matches(m, range, paused.includes(m.id)));
   const index = nav.some(([page]) => page === route.page);
   const waiting =
@@ -640,6 +711,65 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
         </>
       )}
       <main key={key} tabIndex={-1}>
+        {ready && full && removedDraft && canWrite && (
+          <button
+            className="link"
+            onClick={() => {
+              if (locked.current || active.current.key !== key) return;
+              cancelDiscard();
+              setDrafts((prev) =>
+                prev.some((w) => w.id === removedDraft.id)
+                  ? prev
+                  : [removedDraft, ...prev],
+              );
+              restoreDraft(null);
+              say("已復原剛才放棄的草稿。");
+            }}
+          >
+            復原放棄草稿
+          </button>
+        )}
+        {ready && full && route.page === "comparison" && (
+          <Review
+            canWrite={canWrite}
+            data={data}
+            paused={paused}
+            session={session}
+            update={selectSession}
+            close={home}
+            open={(r) => ("body" in r ? think(r) : read(r))}
+            write={(moments, target) => {
+              if (
+                locked.current ||
+                active.current.key !== key ||
+                !canWrite ||
+                moments.some((r) => !exact(data, r))
+              )
+                return;
+              const d = writing(target);
+              for (const m of moments) {
+                const old = target?.refs.find((r) => r.source === m.id);
+                if (old && old.revision !== m.revision) {
+                  say("原理解引用較早的版本，請先在原理解核對出處。");
+                  return;
+                }
+                if (!old)
+                  d.sources.push({
+                    action: "add",
+                    source: m.id,
+                    revision: m.revision,
+                    role: target || d.sources.length ? "later" : "start",
+                  });
+              }
+              if (d.sources.length > 32) {
+                say("含原有出處超過 32 筆，請調整選擇。");
+                return;
+              }
+              start(d);
+            }}
+          />
+        )}
+
         {ready && route.page === "home" && (
           <>
             <div className="hero">
@@ -657,6 +787,17 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
                 寫下片刻
               </button>
             </div>
+            {full && session.picks.length > 0 && (
+              <section className="panel">
+                <button onClick={() => review()}>接續上次選好的內容</button>
+                <button
+                  className="link"
+                  onClick={() => selectSession(startSelection())}
+                >
+                  清除選擇
+                </button>
+              </section>
+            )}
             {!!drafts.length && (
               <section>
                 <h2>從上次繼續</h2>
@@ -719,11 +860,23 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
               <section className="panel">
                 <h2>要回看這段時間嗎？</h2>
                 <small>
-                  最近 {prefs.days} 天 · {range.from} 至 {range.to}
+                  最近 {prefs.days} 天 ·{" "}
+                  {full
+                    ? new Intl.DateTimeFormat(prefs.locale, {
+                        dateStyle: "medium",
+                      }).format(new Date(range.from + "T12:00:00"))
+                    : range.from}{" "}
+                  至{" "}
+                  {full
+                    ? new Intl.DateTimeFormat(prefs.locale, {
+                        dateStyle: "medium",
+                      }).format(new Date(range.to + "T12:00:00"))
+                    : range.to}
                 </small>
                 <button
                   className="wide"
                   onClick={() => {
+                    if (full) markReview(new Date());
                     setMf(range);
                     go({ page: "moments" });
                   }}
@@ -755,17 +908,24 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
                 查看全部片刻 →
               </button>
             </section>
-            <button className="link secondary" onClick={receipts}>
-              確認保存結果{ops.length ? "（" + ops.length + "）" : ""}
-            </button>
+            {(!full || writeBlocked || unknown || ops.length >= 64) && (
+              <button className="link secondary" onClick={receipts}>
+                確認保存結果{ops.length ? "（" + ops.length + "）" : ""}
+              </button>
+            )}
           </>
         )}
         {ready && route.page === "moments" && (
           <>
             <h1>回看片刻</h1>
+            {full && (
+              <button className="primary" onClick={() => review()}>
+                選片刻與理解，一起回看
+              </button>
+            )}
             {data.moments.length > 0 && (
               <button
-                className="primary"
+                className={full ? "link" : "primary"}
                 disabled={!canWrite}
                 onClick={() => start(writing(), true)}
               >
@@ -857,7 +1017,25 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
             }
           />
         )}
-        {ready && route.page === "settings" && (
+        {ready &&
+          full &&
+          (route.page === "settings" ||
+            route.page === "appearance" ||
+            route.page === "schedule" ||
+            route.page === "language") && (
+            <Settings
+              page={route.page}
+              value={prefs}
+              apply={(p) => {
+                setPrefs(p);
+                back();
+              }}
+              open={(page) => go({ page })}
+              back={back}
+              receipts={receipts}
+            />
+          )}
+        {ready && !full && route.page === "settings" && (
           <Preferences
             value={prefs}
             apply={(p) => {
@@ -875,6 +1053,12 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
               value={notes[route.id]}
               back={back}
               commit={(s) => {
+                if (full)
+                  restoreNote(
+                    !s && notes[route.id]
+                      ? { id: route.id, text: notes[route.id] }
+                      : null,
+                  );
                 setNotes({ ...notes, [route.id]: s });
                 back();
               }}

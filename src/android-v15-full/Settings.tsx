@@ -1,0 +1,175 @@
+import React, { useState } from "react";
+import { tones, fonts, type Prefs } from "../android-v15-a/Preferences";
+type Page = "appearance" | "schedule" | "language";
+export function Settings({
+  value,
+  apply,
+  open,
+  page,
+  back,
+  receipts,
+}: {
+  value: Prefs;
+  apply: (value: Prefs) => void;
+  open: (p: Page) => void;
+  page: Page | "settings";
+  back: () => void;
+  receipts: () => void;
+}) {
+  const [p, set] = useState(value);
+  const [mode, change] = useState(
+    [7, 14, 30].includes(value.days) ? String(value.days) : "custom",
+  );
+  const [days, input] = useState(String(value.days));
+  const range = mode === "custom" ? days : mode;
+  const valid = /^[1-9][0-9]{0,2}$/.test(range) && Number(range) <= 365;
+  if (page === "settings")
+    return (
+      <>
+        <small>設定</small>
+        <h1>讓這裡適合你</h1>
+        <button className="wide" onClick={() => open("appearance")}>
+          色調與字體 · {tones[value.tone]}
+        </button>
+        <button className="wide" onClick={() => open("schedule")}>
+          回看與提醒
+        </button>
+        <button className="wide" onClick={() => open("language")}>
+          語言與日期
+        </button>
+        <section className="panel">
+          <h2>本機資料</h2>
+          <p>
+            僅限合成資料。設定、暫放與提醒目前只在本次開啟期間有效。沒有背景通知。
+          </p>
+          <button onClick={receipts}>確認保存結果</button>
+        </section>
+      </>
+    );
+  return (
+    <>
+      {page === "appearance" && (
+        <>
+          <h1>色調與字體</h1>
+          <div className="swatches">
+            {tones.map((name, tone) => (
+              <button
+                key={name}
+                data-tone={tone}
+                aria-pressed={tone === p.tone}
+                onClick={() => set({ ...p, tone })}
+              >
+                {tone === p.tone ? "✓ " : ""}
+                {name}
+              </button>
+            ))}
+          </div>
+          <label>
+            字體
+            <select
+              value={p.font}
+              onChange={(e) => set({ ...p, font: +e.target.value })}
+            >
+              {fonts.map((f, i) => (
+                <option key={f} value={i}>
+                  {f}
+                </option>
+              ))}
+            </select>
+          </label>
+          <section
+            className="panel preview"
+            data-tone={p.tone}
+            data-font={p.font}
+          >
+            <small>預覽 · {tones[p.tone]}</small>
+            <h2>不必急著想清楚。</h2>
+            <p>從今天的一個片刻開始。</p>
+            <p lang="en">One moment at a time.</p>
+            <p lang="ja">今日のひとこまから。</p>
+          </section>
+        </>
+      )}
+      {page === "schedule" && (
+        <>
+          <small>回看設定</small>
+          <h1>用適合自己的節奏</h1>
+          <label>
+            多久邀請我回看一次？
+            <select
+              value={p.frequency}
+              onChange={(e) =>
+                set({
+                  ...p,
+                  frequency: e.target.value as Prefs["frequency"],
+                  invite: e.target.value !== "off",
+                })
+              }
+            >
+              <option value="week">每週</option>
+              <option value="twoWeeks">每兩週</option>
+              <option value="month">每月</option>
+              <option value="off">先不要提醒</option>
+            </select>
+          </label>
+          <label>
+            每次預先整理多久的片刻？
+            <select value={mode} onChange={(e) => change(e.target.value)}>
+              {[7, 14, 30].map((n) => (
+                <option key={n} value={n}>
+                  最近 {n} 天
+                </option>
+              ))}
+              <option value="custom">自訂天數</option>
+            </select>
+          </label>
+          {mode === "custom" && (
+            <label>
+              天數
+              <input
+                inputMode="numeric"
+                maxLength={3}
+                value={days}
+                onChange={(e) => input(e.target.value)}
+              />
+            </label>
+          )}
+          {!valid && <p role="alert">請填入 1–365 的整數天數。</p>}
+          <p>關閉邀請後，仍然可以自己回看。</p>
+        </>
+      )}
+      {page === "language" && (
+        <>
+          <h1>語言與日期</h1>
+          <label>
+            本機日期顯示
+            <select
+              value={p.locale}
+              onChange={(e) => set({ ...p, locale: e.target.value })}
+            >
+              <option value="zh-TW">繁體中文</option>
+              <option value="en">English</option>
+              <option value="ja">日本語</option>
+            </select>
+          </label>
+          <p>
+            {new Intl.DateTimeFormat(p.locale, { dateStyle: "long" }).format(
+              new Date(),
+            )}
+          </p>
+          <small>保留原文，介面主要使用繁體中文。</small>
+        </>
+      )}
+      <button
+        className="primary"
+        disabled={!valid}
+        onClick={() => apply({ ...p, days: Number(range) })}
+      >
+        留下這個設定
+      </button>
+      <button className="wide" onClick={back}>
+        先不改
+      </button>
+    </>
+  );
+}

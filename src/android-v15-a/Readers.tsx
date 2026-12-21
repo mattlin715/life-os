@@ -92,6 +92,16 @@ function Citation({
   );
   return m ? (
     <div className="citation">
+      {import.meta.env.VITE_LIFE_OS_FULL === "1" && (
+        <small>
+          本人記錄 ·{" "}
+          {m.current_revision === revision
+            ? "目前版本"
+            : m.current_revision
+              ? "已更正，顯示當時版本"
+              : "當時版本"}
+        </small>
+      )}
       <details>
         <summary>
           {date(m.created_at)}

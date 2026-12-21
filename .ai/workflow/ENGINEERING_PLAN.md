@@ -5,87 +5,87 @@ Status: approved
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: senior_product_engineer
-- Repository HEAD reviewed: 8d67079439fcb5ba8fb7e4739142b8a38395ec13
+- Repository HEAD reviewed: 6fc57e41281085cf963bebb74cb249d7012aee12
 - Working-tree digest reviewed: 26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e
 - Created at: 2026-12-19T21:20:22.523982+00:00
-- Updated at: 2026-12-19T21:20:22.523982+00:00
+- Updated at: 2026-12-21T15:30:42.976706+00:00
 
 ## Approved Product Boundary
 
-Approved Product Review. Limit to user-written, offline synthetic experience. W1–11 guide UX only.
+Independent engineering in the Full objective, per fresh Product Review. Existing-boundary local controls, manual selection, retrieval, export, provenance inspection, non-transmitting validation, synthetic tests and exact proposals only. Enforce every Product Review constraint. No Phase 4 activation until all five 13A items including human verification. No reserved writes, historical transmission or partial delivery.
 
 ## Existing Implementation Understanding
 
-AFlow freezes submissions and distinguishes status/closure. Api offers fixed moment and understanding cursors, by-moment and point reads. Understanding projection lacks dates, history and reverse follow-up. Android Back consumes __lifeosADepth.
+6fc57e4 has A native owner, schema 15001, core React readers, controls, exact links and correction tests. Other schema-v5 writers are scope-specific. Android Pilot is isolated and cannot serve as this app's identity or key source.
 
 ## Affected Modules
 
-A-only UI, DTO, native fixed read projections, tests, A config and isolated packaging. No new handler.
+Full-specific web components, source and lifecycle readers, Android A regression fixtures, tests, design and traceability documentation. Keep the existing production, A and Pilot modes separate.
 
 ## Proposed Design
 
-Page through active lists to exhaustion with opaque native tokens. Filter current projections in memory with NFKC, local calendar dates and explicit visibility. Lazy-load historical details with typed owner checks. Store only route identifiers in history. Separate drafts by intent and isolate selection from directory. Clear invalid views on mutation.
+First execute and map original routes. Add executable local functionality and test native read projections against synthetic roots. Specify isolated fresh layout, lifecycle and byte-level sharing. Seek one decision for reserved implementation. Then bind approved writers to one owner, complete native UI, provider and retention, pass independent prerequisites and only then activate qualified cross-experience and produce one complete candidate.
 
 ## Alternatives Considered
 
-Reject prototype wrapping, model placeholders and sidecar text. Avoid schema duplication and generalized database IPC.
+Reject HTML wrapping, shadow storage, a fork of accepted schema definitions, implicit model memory and reusing credentials. Keep the existing A contract immutable.
 
 ## Data Lifecycle Impact
 
-A4 RAM drafts only, no silent overwrite. For this trial keep reminders, paused IDs, invitation and appearance in process, purge linked state on deletion. Future durable option requires separate owner-bound metadata in the same native store, typed CAS, explicit clearing and deletion cascade. Optional moment name would need revision-bound semantics. No durable change here.
+Preserve rejection and revision history. Prevent deleted or invalid inputs from retrieval. Session only drafts. Explicit deletion review, stale check, no replay.
 
 ## SQLite Or Migration Impact
 
-Keep 15001, owner, lock, S3 and constrained R1 unchanged. No migration.
+No migration. Prepare separate fresh identity and exact additive proposal, no profile opening or R1 expansion before authority.
 
 ## Provenance Impact
 
-Keep ordered precise refs and effective limits, preserve removed. A linked moment uses one existing atomic request. Require explicit source addition, no revision on keep.
+Original versus assisted authorship, precise revisions, provenance, dependency and removal markers are distinct. No rebind.
 
 ## Historical Context Impact
 
-Historical revisions are read-only and excluded from search. Only current active rows support new sources.
+No 3B consent reuse, no automatic history. Enumerate direct selected items only. Tension and recurrence thresholds remain distinct.
 
 ## Consent Impact
 
-No change. Search and selection do not confer permission.
+Separate local selection, one-time disclosure, transmission attempt, saving, optional retention and hypothesis acceptance. Preview changes invalidate authorization.
 
 ## Provider Transmission Impact
 
-No network, provider, prompt or key. B needs a separate reviewed single-moment adapter before real model use.
+No network side effects in independent validation. Later use restricted Gemini BYOK, native-only verification, single destination, late-result rejection and manual response review on synthetic fixtures.
 
 ## Import And Export Impact
 
-None. No history package or external data source in the app.
+Provide read-only, explicit, inspectable local provenance. Exclude credentials, pending drafts and removed bodies. No restore claim or import.
 
 ## Test Strategy
 
-Focused typed and browser tests, real synthetic SQLite fixture where available, deletion, stale, delayed reply, source bounds, dates, long content, small and large views, UX-01–09. Inspect actual APK.
+Synthetic isolated SQLite, UI and unit tests. Run existing CORE-F1–F3. Check drift, filtering, cancellation, negative data, tampering, lifecycle and candidate DDL. Preserve real S1–S3 and provider parity as outstanding until real runs.
 
 ## Repository Verification Strategy
 
-Use unchanged powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1 on dedicated free public Windows runner pinned to exact source. Check exit, hash stability and evidence before registration.
+Run unmodified Windows canonical on a frozen complete source at validation. No old PASS transfer or claims from Linux.
 
 ## Manual UI Verification
 
-Separate Zenfone and Pixel. No update unless exact signer, version and authorized device match. No removal or reset. Founder and independent review outstanding.
+Founder verification remains distinct. Preserve Zenfone 10. Check all entry states, widths 320–430, text scaling, keyboard, background, Back, cold reopen on an authorized device.
 
 ## Rollback Or Recovery Strategy
 
-Keep baseline and prior APK. Refuse unknown roots. Never replay or downgrade. On ambiguity expose current operations and query separately.
+Existing product and evidence branches preserved. No downgrade, no destructive recovery. Revoke transport on any ambiguity. Retain all old exact hashes.
 
 ## Documentation Impact
 
-Record handoff, visual walkthrough, test boundaries, build recipe, UX gaps and source IDs.
+Document actual paths, traceability, checks, evidence gaps, exact proposals and owner action together.
 
 ## ADR Impact
 
-No ADR change. Defer any durable expansion for review.
+Draft new ADR for reserved schema, authorship, retention and viewpoint eligibility. No acceptance or status change to existing ADRs, R3 or M2-D/036.
 
 ## Risk Level
 
-Elevated around privacy, result ambiguity and Android integration. Preserve original failure cases and deny wider authority.
+High for mixed authorship, deletion, historical use and provider custody. No real data or billing. No APK sent until full gates pass.
 
 ## Escalation Decision
 
-No new gate for bounded work. Unavailable signer blocks in-place installation only. No acceptance of this new mission.
+Proceed on the approved independent work. Block dependent schema, model policy and cross-experience implementation for a consolidated explicit decision. No placeholder for a delivery.

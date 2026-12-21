@@ -1904,4 +1904,40 @@ mod tests {
         let mut connection = connect(&unchanged_path, true).await.unwrap();
         assert_eq!(operation_manifest(&mut connection).await.unwrap(), before);
     }
+
+    #[cfg(target_os = "linux")]
+    #[tokio::test]
+    async fn full_portability_preserves_lineage_and_purges_dependent_packets() {
+        use crate::schema_v5_migration::a_f1_host::portability::fixture_graph;
+        for remove in [false, true] {
+            let (_dir, path) = exact_v5_fixture(true, true).await;
+            let (source, old) = exact_revisions(&path).await;
+            let mut conn = connect(&path, true).await.unwrap();
+            let before = fixture_graph(&mut conn).await.unwrap();
+            assert!(before["historicalPackets"].as_array().unwrap().iter().any(|r| r["id"]=="fixture-v4-question"));
+            assert!(!before["dependencies"].as_array().unwrap().is_empty());
+            assert!(!before["provenance"].as_array().unwrap().is_empty());
+            conn.close().await.unwrap();
+            let (command, at) = if remove {
+                (delete(source, old.clone()), DELETED_AT)
+            } else {
+                (correct(source, old.clone()), CORRECTED_AT)
+            };
+            execute_disposable(&path, command, context(at, EvidenceLifecycleFailurePoint::None)).await.unwrap();
+            let mut conn = connect(&path, true).await.unwrap();
+            let after = fixture_graph(&mut conn).await.unwrap();
+            assert!(!after["historicalPackets"].as_array().unwrap().iter().any(|r| r["id"]=="fixture-v4-question"));
+            let revisions = after["artifactRevisions"].as_array().unwrap();
+            let previous = revisions.iter().find(|r| r["id"]==old).unwrap();
+            assert_eq!(previous["is_current"], false);
+            if remove {
+                assert!(previous.get("payload").is_none());
+                assert_eq!(previous["purge_reason"],"user_deleted_artifact");
+                assert_eq!(previous["purged_at"],DELETED_AT);
+            } else {
+                assert_eq!(previous["contentState"],"present");
+                assert!(revisions.iter().any(|r| r["predecessor_revision_id"]==old && r["is_current"]==true && r["authorship"]=="user"));
+            }
+        }
+    }
 }

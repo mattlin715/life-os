@@ -20,6 +20,12 @@ use std::{
 mod tests;
 #[path = "a_f1_transactions.rs"]
 mod transactions;
+#[cfg(test)]
+#[path = "full_portability.rs"]
+pub(super) mod portability;
+#[cfg(test)]
+#[path = "full_disclosure.rs"]
+mod full_disclosure;
 #[path = "a_f1_api.rs"]
 mod api;
 // The same owned blocking-job boundary used by Android dispatch and its caller regression.

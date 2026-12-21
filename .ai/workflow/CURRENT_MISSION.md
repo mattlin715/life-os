@@ -3,20 +3,20 @@
 Status: ready
 
 - Sprint ID: v15-android-core-experience
-- Mission title: Life OS v15 Android — Core Experience
+- Mission title: Life OS v15 Android — Full Experience (Founder scope revision within the active sprint)
 - Origin: founder_request
-- Base branch: codex/v15-android-core-baseline (develop is inherited workflow metadata)
-- Starting commit: 8d67079439fcb5ba8fb7e4739142b8a38395ec13
-- Background: Founder Mission Authorization §§7–23 after official A archive. Reviewer receipt cbc5e2c establishes understanding only.
-- Problem: The accepted engineering shell cannot carry a month of reflection through later lived experience.
-- Intended outcome: A person can leave a moment, revisit exact sources, write a tentative understanding, then keep or revise it after a later event.
-- Initial scope: Offline synthetic Android, settings, process drafts, bounded review and search, history, safety and follow-up. UX-01 through UX-09.
-- Explicit non-scope: No real data, provider, production, new durable schema, cross-understanding sources, migration, ADR change, final acceptance, merge or release.
-- Relevant Book Zero definitions: Constitution, 03 Principles, 05 Identity, 06 Memory, Reflection, 09 AI and 10 Privacy via 00_Index.
-- Relevant ADRs: 0007, 0009–0012. ADR-0013 remains Proposed.
-- Relevant architecture documents: Local Evidence Store, architecture 24, v15-cloud-20261126 decision ledger and Exact02 00–05.
-- Relevant code areas: src/android-v15-a, a_f1_api and transactions, android_v15_a, packaging and tests.
-- Constraints: Follow AGENTS.md and .ai/workflow/WORKFLOW.md.
+- Base branch: codex/v15-android-core-experience
+- Starting commit: 6fc57e41281085cf963bebb74cb249d7012aee12
+- Background: Founder Full Experience authorization §§0–14, UTF-8 attachment SHA-256 9ffe9d11378ee1dc2062d3c8731dac7a2979011d810eb9e34386f17e9d3830ed. Existing sprint identity preserved. Prior evidence 09811c8252ca55bfa82fbdcd01fd80756aadd7ec formal/15 includes the old validation only. Founder reports seven independent synthetic corrections passing. No product acceptance.
+- Problem: The offline candidate cannot ask, respond to counterexamples or revisit earlier perspectives with a real model.
+- Intended outcome: One coexisting Life OS Core synthetic Android candidate fulfilling the 21 original states, V01–V15, W1–W11 and real S1–S3 plus original variants. No interim acceptance build.
+- Initial scope: Exact HTML at a9433c4e3a979110e5d159d60e2bfea6a536a1f2 as experiential baseline. Independent names, local settings, reminders, reflection and revision, precise sharing, deliberate BYOK AI, optional reviewed retention, assisted drafts, structured retrieval, complete provenance and export, all five Decision 13A prerequisites. Use distinct com.lifeos.review.v15.core. Phase-specific authority is mandatory.
+- Explicit non-scope: Old app data and credentials, real personal data, invitations to testers, production, migration, background processing, new billing, protected branches, merge, release, archive, ADR acceptance, repeal of R3 or M2-D/036 STOP.
+- Relevant Book Zero definitions: Constitution, Principles, Identity, Memory, Reflection, AI and Privacy via 00_Index.
+- Relevant ADRs: 0005, 0007, 0009–0012. ADR-0013 remains Proposed.
+- Relevant architecture documents: 01, 09–13, 16, 21–24, v15-cloud-20261126 decisions, Design Review 02 and Exact Design 02.
+- Relevant code areas: React Android journeys, native A transactions, schema-v5 lifecycle, provider abstraction, Android credentials, Tauri packaging and tests.
+- Constraints: Single formal checkout. Re-review new scope. No auto-send, assumed consent, diagnosis, profiling or mixing inference and evidence. Enforce separately reserved checkpoints. Continue independent work. Do not deliver a partial APK.
 - Current owner: orchestrator
-- Current phase: intake
+- Current phase: scope revision for product review
 - Created at: 2026-12-19T21:16:04.784Z

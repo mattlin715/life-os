@@ -157,3 +157,10 @@ impl Api {
         Ok(result)
     }
 }
+
+#[cfg(test)]
+impl Api {
+    pub(super) async fn export_fixture(&self) -> Result<Value,MigrationError> {
+        portability::bundle(&self.owner,&clock()?).await
+    }
+}

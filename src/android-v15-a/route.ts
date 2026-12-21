@@ -9,6 +9,10 @@ export type Route =
         | "home"
         | "moments"
         | "understandings"
+        | "comparison"
+        | "appearance"
+        | "schedule"
+        | "language"
         | "operations"
         | "settings"
         | "delete";
