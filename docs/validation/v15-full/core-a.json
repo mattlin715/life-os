@@ -1,0 +1,113 @@
+[
+  {
+    "case": "F1-correct",
+    "status": "pass",
+    "submits": [
+      "moment_correct"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F1-revise",
+    "status": "pass",
+    "submits": [
+      "u_revise"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F1-sources",
+    "status": "pass",
+    "submits": [
+      "u_revise"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F1-link",
+    "status": "pass",
+    "submits": [
+      "moment_create_linked"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F1-create",
+    "status": "pass",
+    "submits": [
+      "moment_create"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F1-understanding",
+    "status": "pass",
+    "submits": [
+      "u_create"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F2-home",
+    "status": "pass",
+    "submits": [],
+    "acks": 0
+  },
+  {
+    "case": "F2-edit",
+    "status": "pass",
+    "submits": [],
+    "acks": 0
+  },
+  {
+    "case": "F3-keep",
+    "status": "pass",
+    "submits": [
+      "moment_correct",
+      "moment_correct",
+      "u_revise"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F1-typed-unknown",
+    "status": "pass",
+    "submits": [
+      "u_create"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F1-not-applied",
+    "status": "pass",
+    "submits": [
+      "moment_correct"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F2-saving",
+    "status": "pass",
+    "submits": [
+      "moment_create"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F3-removed",
+    "status": "pass",
+    "submits": [
+      "u_revise",
+      "u_revise"
+    ],
+    "acks": 0
+  },
+  {
+    "case": "F3-already-historical",
+    "status": "pass",
+    "submits": [
+      "u_revise"
+    ],
+    "acks": 0
+  }
+]

@@ -1,0 +1,14 @@
+        Info Using installed NDK: <android-sdk>/ndk/30.0.16248370
+Generating Android Studio project...
+        Info "<isolated>/src-tauri" relative to "<isolated>/src-tauri/gen/android/life_os" is "../../../"
+victory: Project generated successfully!
+    Make cool apps! 🌻 🐕 🎉
+    namespace = "com.lifeos.review.v15.core"
+        applicationId = "com.lifeos.review.v15.core"
+    <string name="app_name">"Life OS Core"</string>
+    <string name="main_activity_title">"Life OS Core"</string>
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false">
+        if (!"com.lifeos.review.v15.core".equals(context.getPackageName())) throw new SecurityException("credential_unavailable");
+    private static final String ALIAS = "lifeos-v15-core-api-wrap-v1";
+CREDENTIAL_LIFECYCLE_HOST_CHECKS=26; PASS (injected backend, not Android Keystore)

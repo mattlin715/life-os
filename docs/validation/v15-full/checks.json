@@ -1,0 +1,42 @@
+{
+  "engineering": "06a508ba9f95105fd39d7ae93a908a6a2b706bc9",
+  "platform": "Linux x86_64, isolated synthetic",
+  "head_before": "6fc57e41281085cf963bebb74cb249d7012aee12",
+  "exits": {
+    "types": 0,
+    "vitest": 0,
+    "native-final": 0,
+    "packages": 0,
+    "ui-back": 0,
+    "ui-startup": 0,
+    "ui-delayed_save": 0,
+    "ui-core": 0,
+    "ui-journey": 0,
+    "inspect-final": 0,
+    "trace": 0
+  },
+  "vitest": {
+    "passed": 630,
+    "files": 67
+  },
+  "native": {
+    "passed": 280,
+    "failed": 0,
+    "ignored": 5,
+    "binary": "905332e61e3f33de9f0cbdce426c0962ed5ab86e51ffcaa6e0075210228e56fb",
+    "lock": "e6145add05f98275418855333189b9501387a8ed842295cde24822031892e880"
+  },
+  "a_schema": "053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58",
+  "prototype": "91eb8d73442bffd109037f526344802876eff66f871e9641f8e190553547ac96",
+  "web": {
+    "index.html": "bcf6a4f4ba9b410f1fbc4d3961fa772748b601ca694b608a6fe0faf10b4da435",
+    "assets/AndroidAApp-BKI7c0Vu.css": "195936eddbd7eab25942381a6097893b77a1ab439859531fd3111d1fdb8ece0c",
+    "assets/index-OGaSFFbq.css": "541c263308b4ea2eb377ce16e99900623fc54a618c7d0981a1439e0342a22fee",
+    "assets/AndroidAApp-Dw2hyB2s.js": "fbdde030f7c0d1581fe4c359ba36e185f978e1b2f0b6d622e9b7ea6c090b8a62",
+    "assets/index-CYjOkBZ_.js": "6a1eb6a0a95deffafdef549d5340680c5531b4232e39ec05e67a1b54cc09472a"
+  },
+  "real_model_requests": 0,
+  "android_device_runs": 0,
+  "windows_canonical": null,
+  "apk": null
+}
