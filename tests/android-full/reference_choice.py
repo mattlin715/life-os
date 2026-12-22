@@ -2,6 +2,17 @@
 from playwright.sync_api import expect
 
 def exercise(page, click):
+    # Exercise the real, transactional display preference before forbidding
+    # writes in the isolated AI UI. It must survive a fresh page load.
+    click('設定')
+    pref=page.get_by_role('checkbox',name='寫理解時展開保留選項')
+    expect(pref).to_be_checked()
+    pref.click()
+    expect(pref).not_to_be_checked(timeout=20000)
+    page.reload()
+    click('設定')
+    expect(pref).not_to_be_checked()
+    click('Life OS')
     page.evaluate("""() => {
       const bridge=window.__TAURI_INTERNALS__
       const invoke=bridge.invoke
@@ -19,11 +30,6 @@ def exercise(page, click):
         return invoke(c,a)
       }
     }""")
-    click('設定')
-    pref=page.get_by_role('checkbox',name='寫理解時展開保留選項')
-    pref.click()
-    expect(pref).not_to_be_checked(timeout=20000)
-    click('Life OS')
     page.locator('button.row').filter(has_text='合成會議標題').click()
     click('看看另一個角度')
     assert page.evaluate('window.uiOnly')==[]

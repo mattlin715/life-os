@@ -1,0 +1,33 @@
+computing gzip size...
+../full/phase3/web7/index.html                         0.39 kB │ gzip:  0.26 kB
+../full/phase3/web7/assets/AndroidAApp-D-PO2her.css    6.46 kB │ gzip:  2.14 kB
+../full/phase3/web7/assets/index-OGaSFFbq.css         20.73 kB │ gzip:  5.20 kB
+../full/phase3/web7/assets/AndroidAApp-CNhal9st.js    80.84 kB │ gzip: 31.44 kB
+../full/phase3/web7/assets/index-oWmQ-uNN.js         143.93 kB │ gzip: 46.39 kB
+✓ built in 5.54s
+warning: `life-os` (lib) generated 122 warnings
+    Finished `dev` profile [unoptimized] target(s) in 1m 23s
+BUILD SUCCESSFUL in 1m 52s
+58 actionable tasks: 6 executed, 52 up-to-date
+3fb2ecbaf74f9c23cf8eeca63cc864f1ea8750509a801f2cbd3eeb557eeac21e  /workspace/full/phase3/project/app/build/outputs/apk/debug/app-debug.apk
+44446512
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Number of signers: 1
+Signer #1 certificate SHA-256 digest: e7e995b7c0b8e4c13238172e37d07b7ef4875e27c4f1da2c9a45c204c9a5858e
+package: name='com.lifeos.review.v15.core' versionCode='20' versionName='0.4.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='com.lifeos.review.v15.core.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Life OS Core'
+native-code: 'arm64-v8a'
+Core 0.4.1 vc20 merged debug manifest, app permissions, backup and local WebView ACL verified
+b6dd21999423b4a998dedd8c9830c0262f499948ed96ecd3a3a2cc2cd30dd151  /dev/shm/v15-packaged.so
+b6dd21999423b4a998dedd8c9830c0262f499948ed96ecd3a3a2cc2cd30dd151  /dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so
+index.html d57125f4bb3ef453a4930723a7810372911b4c02bdd8cb634efb8ed0d1e3be3c
+assets/AndroidAApp-CNhal9st.js 669b38f006ca4112d32c5358abd2cf9611e9ec730f9c762d25e7cf2add6b6a5d
+assets/AndroidAApp-D-PO2her.css 5b7d81465d3e87777db6c71a92d601a322d40fdbfc027608e6a8bcbd82ff19f8
+assets/index-OGaSFFbq.css 541c263308b4ea2eb377ce16e99900623fc54a618c7d0981a1439e0342a22fee
+assets/index-oWmQ-uNN.js 4affb872df30308c9e0b35cec0322e00e08b65e61d0a4fffda9531a614b4e9ac

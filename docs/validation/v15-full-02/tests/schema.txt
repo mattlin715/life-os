@@ -1,0 +1,5 @@
+proposal sha256 739b4f34735483db0bc58a6bac5967be12bda826a7efa22e00d3326163b63845 11 additive tables, 12 constraint refusals, sqlite 3.53.1
+Fresh 15002 matches approved recipe byte for byte
+15003 proposal SHA-256 5208f09b4c813ac835196d4507a193b80afe1bb0afc346e6b8b194cf979ef28b
+25 constraint refusals, guarded insert, core_ack and physical parent cascade verified in memory only
+Fresh 15003 matches V15-FULL-02 A byte for byte, original 15002 preserved

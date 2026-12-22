@@ -85,7 +85,11 @@ try:
         assert history.count('ai_cancel')==2,history
         if '--ui-only' in sys.argv:
             from reference_choice import exercise
+            start=len(history)
             exercise(page,click)
+            writes=history[start:]
+            assert writes.count('submit')==1 and writes.index('submit')<writes.index('ai_preview')
+            assert not {'ai_retain','ai_save','ai_decision','credential'} & set(writes)
             print('offline retention UI only: collapsed, unchecked, cleared on close, self-authored draft only')
         assert not errors and not external,(errors,external)
         doc=invoke('inspect')

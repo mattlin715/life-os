@@ -1,0 +1,1 @@
+7 SQL refusals; expiry independent of review events; logical parent delete isolated

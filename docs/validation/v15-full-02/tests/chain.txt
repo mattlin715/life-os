@@ -1,0 +1,1 @@
+Single synthetic session passed. Correct, reject, skip, exit, four facets with date, purge, remove, parent delete, 3 in-memory exports. No Founder verification.

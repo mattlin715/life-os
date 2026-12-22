@@ -1,0 +1,15 @@
+vite v5.4.21 building for android-v15-understanding-a...
+
+(!) outDir /workspace/full/phase3/compat8 is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+transforming...
+✓ 124 modules transformed.
+rendering chunks...
+computing gzip size...
+../full/phase3/compat8/index.html                         0.39 kB │ gzip:  0.26 kB
+../full/phase3/compat8/assets/AndroidAApp-D-PO2her.css    6.46 kB │ gzip:  2.14 kB
+../full/phase3/compat8/assets/index-OGaSFFbq.css         20.73 kB │ gzip:  5.20 kB
+../full/phase3/compat8/assets/AndroidAApp-C2-KnPKb.js    42.17 kB │ gzip: 16.36 kB
+../full/phase3/compat8/assets/index-DHF1OoZV.js         143.93 kB │ gzip: 46.39 kB
+✓ built in 2.12s
