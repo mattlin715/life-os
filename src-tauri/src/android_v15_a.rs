@@ -40,7 +40,30 @@ async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -
         let api=host(&app,&state).await?;
         let result=match call {
             #[cfg(feature="android-v15-full")]
-            Call::Core(super::full_ipc::Command::Credential{action})=>return crate::full_mobile::credential(&app,action),
+            Call::Core(super::full_ipc::Command::Credential{action})=>{
+                api.reflection.cancel(None).await;
+                return crate::full_mobile::credential(&app,action)
+            }
+            #[cfg(feature="android-v15-full")]
+            Call::Core(super::full_ipc::Command::AiPreview{target,intent})=>{
+                let epoch=crate::full_mobile::epoch(&app)?;
+                api.reflection.preview(&api.owner,target,intent,epoch).await
+            }
+            #[cfg(feature="android-v15-full")]
+            Call::Core(super::full_ipc::Command::AiSend{token,confirmed:true})=>api.reflection.send(&api.owner,&app,&token).await,
+            #[cfg(feature="android-v15-full")]
+            Call::Core(super::full_ipc::Command::AiAdopt{token,selected})=>{
+                api.reflection.adopt(&token,&crate::full_mobile::epoch(&app)?,selected).await
+            }
+            #[cfg(feature="android-v15-full")]
+            Call::Core(super::full_ipc::Command::AiRetain{token,title,body,category,confirmed:true})=>{
+                api.reflection.retain(&api.owner,&token,&crate::full_mobile::epoch(&app)?,title,body,&category).await
+            }
+            #[cfg(feature="android-v15-full")]
+            Call::Core(super::full_ipc::Command::AiSave{token,answer,confirmed:true})=>{
+                let epoch=crate::full_mobile::epoch(&app)?;
+                api.reflection.save(&api.owner,&token,&epoch,answer).await
+            }
             #[cfg(feature="android-v15-full")]
             Call::Core(super::full_ipc::Command::Export{at,digest,confirmed:true})=>{
                 let doc=api.snapshot(Some((&at,&digest))).await.map_err(public_error)?;

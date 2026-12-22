@@ -135,3 +135,96 @@ async fn core_named_revision_reminder_and_skip_scrub() {
         .to_string()
         .contains("標題"));
 }
+
+#[tokio::test]
+async fn core_offline_reflection_consumption_and_scrub() {
+    let (_temp, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = save(
+        &api,
+        json!({"kind":"moment_create","content":"散步時我停下來。"}),
+    )
+    .await;
+    let id = m["result_id"].as_str().unwrap();
+    let rev = m["revision"].as_str().unwrap();
+    reflection::examples::exercise(&api.owner, id.to_owned(), rev.to_owned()).await;
+    drop(api);
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    let doc = api.snapshot(None).await.unwrap();
+    assert_eq!(doc["manifest"]["counts"]["records"], 2);
+    assert_eq!(doc["manifest"]["counts"]["attempts"], 2);
+    let corrected = save(
+        &api,
+        json!({"kind":"moment_correct","id":id,"expected":rev,"content":"我在家裡。"}),
+    )
+    .await;
+    let doc = api.snapshot(None).await.unwrap().to_string();
+    assert!(!doc.contains("你最在意哪一段"));
+    assert!(doc.contains("合成回答有說出口"));
+    save(
+        &api,
+        json!({"kind":"moment_delete","id":id,"expected":corrected["revision"]}),
+    )
+    .await;
+    let doc = api.snapshot(None).await.unwrap();
+    assert!(!doc.to_string().contains("合成回答"));
+    assert_eq!(doc["manifest"]["counts"]["records"], 0);
+}
+
+#[tokio::test]
+async fn core_offline_adoption_undo_retention_and_delete() {
+    let (_temp, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = save(
+        &api,
+        json!({"kind":"moment_create","content":"合成散步片刻"}),
+    )
+    .await;
+    let id = m["result_id"].as_str().unwrap();
+    let rev = m["revision"].as_str().unwrap();
+    reflection::review::exercise(&api.owner, id.into(), rev.into()).await;
+    drop(api);
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    let doc = api.snapshot(None).await.unwrap();
+    assert_eq!(doc["manifest"]["counts"]["assistance"], 2);
+    assert_eq!(doc["manifest"]["counts"]["viewLinks"], 1);
+    assert_eq!(doc["manifest"]["counts"]["records"], 1);
+    for (text, author) in [
+        ("原草稿", "adopted_ai"),
+        ("已經自行改寫", "assisted"),
+        ("自己寫的理解", "user"),
+    ] {
+        let item = doc["understandingRevisions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|x| x["body"] == text)
+            .unwrap();
+        assert_eq!(item["author"], author);
+        let uid = item["understanding_id"].as_str().unwrap();
+        assert_eq!(
+            api.understanding(uid, None).await.unwrap()["author"],
+            author
+        );
+        let pinned = api.understanding(uid, None).await.unwrap();
+        if author == "user" {
+            assert_eq!(pinned["references"][0]["reference"]["text"], "其他角度");
+        } else {
+            assert_eq!(pinned["references"], json!([]));
+        }
+        let deleted = save(
+            &api,
+            json!({"kind":"u_delete","id":uid,"expected":item["id"]}),
+        )
+        .await;
+        assert_eq!(deleted["state"], "committed_deleted");
+    }
+    let doc = api.snapshot(None).await.unwrap();
+    assert_eq!(doc["manifest"]["counts"]["assistance"], 0);
+    assert_eq!(doc["manifest"]["counts"]["records"], 0);
+    assert!(!doc.to_string().contains("其他角度"));
+    assert_eq!(
+        api.moment(id, None).await.unwrap()["content"],
+        "合成散步片刻"
+    );
+}

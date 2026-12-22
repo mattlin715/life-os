@@ -52,3 +52,29 @@ pub(crate) fn credential(app: &tauri::AppHandle, action: Action) -> Result<Value
 pub(crate) fn document(app: &tauri::AppHandle, doc: Value) -> Result<Value, String> {
     call(app, "document", json!({"document":doc.to_string()}))
 }
+
+// Never returned from a renderer invoke. Native-only plugin has no ACL grant.
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct NativeLease {
+    epoch: String,
+    key: Option<String>,
+}
+fn lease(app: &tauri::AppHandle, include: bool) -> Result<NativeLease, &'static str> {
+    app.state::<Bridge>()
+        .0
+        .run_mobile_plugin::<NativeLease>("nativeLease", json!({"include":include}))
+        .map_err(|_| "core_inactive")
+}
+pub(crate) fn epoch(app: &tauri::AppHandle) -> Result<String, &'static str> {
+    Ok(lease(app, false)?.epoch)
+}
+pub(crate) fn authorization(
+    app: &tauri::AppHandle,
+) -> Result<(String, reqwest::header::HeaderValue), &'static str> {
+    let l = lease(app, true)?;
+    let mut key = reqwest::header::HeaderValue::from_str(&l.key.ok_or("core_no_credential")?)
+        .map_err(|_| "core_invalid_credential")?;
+    key.set_sensitive(true);
+    Ok((l.epoch, key))
+}

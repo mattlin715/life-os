@@ -28,6 +28,30 @@ public final class CorePlugin extends Plugin {
     private final CredentialStore store;
     private final AtomicBoolean busy = new AtomicBoolean();
     private byte[] pending;
+    private volatile boolean foreground;
+    private volatile String epoch = java.util.UUID.randomUUID().toString();
+
+    @Override public void onPause() {
+        foreground = false;
+        epoch = java.util.UUID.randomUUID().toString();
+    }
+    @Override public void onResume() { foreground = true; }
+
+    // No WebView invocation permission. Returned only to the Rust HTTPS client.
+    @Command public void nativeLease(Invoke call) {
+        try {
+            if (busy.get() || !foreground || host.isFinishing() || host.isDestroyed()) throw new SecurityException();
+            JSObject data = new JSObject();
+            String stamp = epoch;
+            data.put("epoch", stamp);
+            if (call.getArgs().getBoolean("include")) {
+                String key = store.load();
+                if (key != null) data.put("key", key);
+            }
+            if (!stamp.equals(epoch) || !foreground || busy.get()) throw new SecurityException();
+            call.resolve(data);
+        } catch (Exception ignored) { call.reject("core_inactive"); }
+    }
 
     public CorePlugin(Activity activity) {
         super(activity);
@@ -60,6 +84,7 @@ public final class CorePlugin extends Plugin {
                     end(call, store.load() == null ? "empty" : "stored");
                     return;
                 }
+                epoch = java.util.UUID.randomUUID().toString();
                 boolean clear = "clear".equals(action);
                 if (!clear && !"enter".equals(action)) throw new SecurityException();
                 EditText input = new EditText(host);

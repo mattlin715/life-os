@@ -20,6 +20,8 @@ pub(super) enum Request {
     #[cfg(feature="android-v15-full")]
     Local(local::Change),
     #[cfg(feature="android-v15-full")]
+    Reflection(reflection::Write),
+    #[cfg(feature="android-v15-full")]
     Named { title: Option<String>, base: Box<Request> },
     Create {
         title: Option<String>,
@@ -58,6 +60,8 @@ pub(super) enum Request {
 impl Request {
     fn binding(&self) -> (String, String, String) {
         let (kind, id, expected) = match self {
+            #[cfg(feature="android-v15-full")]
+            Self::Reflection(change)=>return change.binding(),
             #[cfg(feature="android-v15-full")]
             Self::Local(change)=>return change.binding(),
             #[cfg(feature="android-v15-full")]
@@ -121,6 +125,10 @@ pub(super) struct Understanding {
     pub(super) id: String,
     pub(super) revision: String,
     pub(super) seq: i64,
+    #[cfg(feature="android-v15-full")]
+    pub(super) author:String,
+    #[cfg(feature="android-v15-full")]
+    pub(super) references:Vec<Value>,
     pub(super) created_at: String,
     pub(super) saved_at: String,
     pub(super) predecessor: Option<String>,
@@ -220,8 +228,14 @@ async fn preview_with_impact(c: &mut SqliteConnection, request: &Request) -> Res
         serde_json::from_str::<Vec<serde_json::Value>>(&values[index])
             .map(|v| v.len()).map_err(|_| fail("a_preview_encode"))
     };
+    #[cfg(feature="android-v15-full")]
+    let additional=if let Request::DeleteMoment{id,..}=request{
+        sqlx::query_scalar::<_,i64>("SELECT count(DISTINCT r.record) FROM core_revisions r JOIN core_inputs m ON m.revision=r.id JOIN source_revisions s ON s.id=m.source_revision WHERE s.source_id=?").bind(id).fetch_one(&mut *c).await.map_err(sql_fail)? as usize
+    }else{0};
+    #[cfg(not(feature="android-v15-full"))]
+    let additional=0;
     let impact = match request {
-        Request::DeleteMoment { .. } => Some(DeleteImpact { revisions: 0, source_references: len(0)?, followups: len(1)?, receipts: len(2)?, artifacts: len(3)?, historical_dependencies: len(4)? }),
+        Request::DeleteMoment { .. } => Some(DeleteImpact { revisions: 0, source_references: len(0)?, followups: len(1)?, receipts: len(2)?, artifacts: len(3)?+additional, historical_dependencies: len(4)? }),
         Request::DeleteUnderstanding { .. } => Some(DeleteImpact { revisions: len(0)?, source_references: len(1)?, followups: len(2)?, receipts: len(3)?, artifacts: 0, historical_dependencies: 0 }),
         _ => None,
     };
@@ -709,6 +723,7 @@ impl Owner {
 async fn check_target(c: &mut SqliteConnection, request: &Request) -> Result<(), MigrationError> {
     #[cfg(feature="android-v15-full")]
     let request = match request {
+        Request::Reflection(change)=>return change.check(c).await,
         Request::Local(change)=>return change.check(c).await,
         Request::Named{title,base}=>{
             let body=match base.as_ref(){
@@ -765,14 +780,31 @@ async fn get(
     id: &str,
     revision: Option<&str>,
 ) -> Result<Understanding, MigrationError> {
-    let row=sqlx::query("SELECT r.id,r.seq,c.title,c.body,h.created_at,r.created_at,r.predecessor_id FROM a_understanding_heads h JOIN a_understanding_revisions r ON r.understanding_id=h.id JOIN a_understanding_revision_content c ON c.revision_id=r.id WHERE h.id=? AND r.id=COALESCE(?,h.current_revision_id)")
+    let row=sqlx::query("SELECT r.id,r.seq,c.title,c.body,h.created_at,r.created_at,r.predecessor_id,r.author FROM a_understanding_heads h JOIN a_understanding_revisions r ON r.understanding_id=h.id JOIN a_understanding_revision_content c ON c.revision_id=r.id WHERE h.id=? AND r.id=COALESCE(?,h.current_revision_id)")
         .bind(id).bind(revision).fetch_optional(&mut *c).await.map_err(sql_fail)?.ok_or_else(||fail("a_understanding_not_found"))?;
     let revision: String = row.get(0);
     let refs = refs(c, &revision).await?;
+    #[cfg(feature="android-v15-full")]
+    let references={
+        let rows=sqlx::query("SELECT v.state,v.record_revision,t.text,a.purpose,a.provider,a.model,a.consumed_at FROM core_view_links v LEFT JOIN core_revisions r ON v.record_revision=r.id LEFT JOIN core_record_text t ON t.revision=r.id LEFT JOIN core_attempts a ON a.id=r.attempt WHERE v.kind='record' AND v.revision=? ORDER BY v.ordinal")
+            .bind(&revision).fetch_all(&mut *c).await.map_err(sql_fail)?;
+        let mut items=Vec::new();
+        for row in rows{
+            if row.get::<String,_>(0)=="removed"{items.push(json!({"state":"removed"}));continue}
+            let text=row.try_get::<String,_>(2).map_err(sql_fail)?;
+            items.push(json!({"state":"bound","revision":row.get::<String,_>(1),"reference":reflection::reviewed_text(&text)?,
+                "purpose":row.get::<String,_>(3),"provider":row.get::<String,_>(4),"model":row.get::<String,_>(5),"at":row.get::<i64,_>(6)}));
+        }
+        items
+    };
     Ok(Understanding {
+        #[cfg(feature="android-v15-full")]
+        references,
         id: id.into(),
         revision,
         seq: row.get(1),
+        #[cfg(feature="android-v15-full")]
+        author:row.get(7),
         created_at: row.get(4),
         saved_at: row.get(5),
         predecessor: row.get(6),
@@ -861,6 +893,10 @@ async fn apply(
 ) -> Result<(String, Option<String>, Option<String>), MigrationError> {
     #[cfg(feature="android-v15-full")]
     let (request, title) = match request {
+        Request::Reflection(change)=>{
+            change.write(tx.connection_for_a(),context.occurred_at).await?;
+            return Ok(("core_ack".into(),None,None))
+        }
         Request::Local(change)=>{
             change.write(tx.connection_for_a()).await?;
             return Ok(("core_ack".into(),None,None))
@@ -870,7 +906,7 @@ async fn apply(
     };
     let outcome = match request {
         #[cfg(feature="android-v15-full")]
-        Request::Local(_)|Request::Named{..}=>Err(fail("core_nested_change")),
+        Request::Reflection(_)|Request::Local(_)|Request::Named{..}=>Err(fail("core_nested_change")),
         Request::Moment { content } | Request::LinkedMoment { content, .. } => {
             let id = random_id("a-moment-")?;
             let input = ExperienceWriteInput {
@@ -907,6 +943,8 @@ async fn apply(
             expected,
             content,
         } => {
+            #[cfg(feature="android-v15-full")]
+            reflection::scrub(tx.connection_for_a(),id,false).await?;
             let result = experience_write::apply_update_core(
                 tx,
                 id,
@@ -927,6 +965,8 @@ async fn apply(
         }
         Request::DeleteMoment { id, expected } => {
             let c = tx.connection_for_a();
+            #[cfg(feature="android-v15-full")]
+            reflection::scrub(c,id,true).await?;
             #[cfg(feature="android-v15-full")]
             for q in ["DELETE FROM core_titles WHERE revision IN (SELECT id FROM source_revisions WHERE source_id=?)","DELETE FROM core_moment_flags WHERE source=?"] {
                 sqlx::query(q).bind(id).execute(&mut *c).await.map_err(sql_fail)?;
@@ -963,10 +1003,9 @@ async fn apply(
                 return Err(fail("a_injected_after_scrub"));
             }
             sqlx::query("DELETE FROM a_understanding_heads WHERE id=?")
-                .bind(id)
-                .execute(c)
-                .await
-                .map_err(sql_fail)?;
+                .bind(id).execute(&mut *c).await.map_err(sql_fail)?;
+            #[cfg(feature="android-v15-full")]
+            reflection::review::after_view_delete(c).await?;
             Ok(("deletion_ack".into(), None, None))
         }
         Request::Create {
@@ -1145,7 +1184,7 @@ pub(super) async fn verify_graph(c: &mut SqliteConnection) -> Result<(), Migrati
             if !id_ok(rid, "ur_")
                 || *seq != (n + 1) as i64
                 || predecessor != &previous
-                || author != "user"
+                || !(author=="user" || (cfg!(feature="android-v15-full") && matches!(author.as_str(),"assisted"|"adopted_ai")))
                 || !time_ok(at)
                 || (n == 0 && at != &created)
             {

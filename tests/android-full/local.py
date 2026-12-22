@@ -172,6 +172,10 @@ try:
         p.get_by_label('名稱或正文').fill('小小的決定')
         expect(p.get_by_text('找到 1 個版本')).to_be_visible()
         expect(p.get_by_text('合成提醒',exact=True)).to_have_count(0)
+        p.locator('details summary').filter(has_text='小小的決定').click()
+        for locale,warning in [('en','Provenance describes origin'),('ja','出典は由来'),('zh-TW','出處只說明')]:
+            p.get_by_label('出處說明語言').select_option(locale)
+            expect(p.get_by_text(warning,exact=False)).to_be_visible()
         snap('inspect')
         doc=invoke('v15_core',dict(request=dict(op='inspect')))
         validate(doc,full=True)

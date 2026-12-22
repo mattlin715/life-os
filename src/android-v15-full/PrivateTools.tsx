@@ -1,8 +1,13 @@
 import React, { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 
-type Row = Record<string, string | null | number | boolean>;
-interface Snapshot {
+import { Lineage, nameOf, prose } from "./Lineage";
+export type Row = Record<string, string | null | number | boolean>;
+export interface Snapshot {
+  application: { schemaVersion: number; version: string };
+  assistance: Row[];
+  viewLinks: Row[];
+  records: Row[];
   exportedAt: string;
   manifest: { counts: Record<string, number>; bundleDigest: string };
   momentTitles: Row[];
@@ -25,6 +30,8 @@ const statusText = {
 };
 type Status = { state: keyof typeof statusText };
 export function PrivateTools() {
+  const [lang, language] = useState<"zh-TW" | "en" | "ja">("zh-TW");
+  const [category, selectCategory] = useState("all");
   const [doc, set] = useState<Snapshot | null>(null);
   const [message, say] = useState("");
   const [busy, lock] = useState(false);
@@ -57,14 +64,8 @@ export function PrivateTools() {
   }
   const title = (id: Row[string]) =>
     String(doc?.momentTitles.find((t) => t.revision === id)?.title ?? "");
-  const sources = (id: Row[string]) =>
-    doc?.understandingSources
-      .filter((s) => s.understanding_revision_id === id)
-      .sort((a, b) => Number(a.ordinal) - Number(b.ordinal)) ?? [];
-  const source = (id: Row[string]) =>
-    doc?.sourceRevisions.find((m) => m.id === id);
   const label = (row: Row) => String(row.title ?? "") || title(row.id);
-  const text = (row: Row) => String(row.body ?? row.content ?? row.text ?? "");
+  const text = prose;
   const rows = doc
     ? [
         ...doc.sourceRevisions.map((row) => ({ row, type: "片刻" })),
@@ -74,6 +75,10 @@ export function PrivateTools() {
         .filter(
           ({ row, type }) =>
             (kind === "all" || kind === type) &&
+            (category === "all" ||
+              doc.records.some(
+                (r) => r.id === row.record && r.kind === category,
+              )) &&
             (authority === "all" ||
               authority === (row.author ?? row.authorship)) &&
             (history === "any" ||
@@ -169,91 +174,47 @@ export function PrivateTools() {
               名稱或正文
               <input value={query} onChange={(e) => find(e.target.value)} />
             </label>
+            <label>
+              問答或參考類別
+              <select
+                value={category}
+                onChange={(e) => selectCategory(e.target.value)}
+              >
+                <option value="all">全部類別</option>
+                {[
+                  "question",
+                  "answer",
+                  "observation",
+                  "response",
+                  "supplement",
+                ].map((k) => (
+                  <option value={k} key={k}>
+                    {nameOf(k, lang)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              出處說明語言
+              <select
+                value={lang}
+                onChange={(e) => language(e.target.value as typeof lang)}
+              >
+                <option value="zh-TW">繁體中文</option>
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+              </select>
+            </label>
             <p>找到 {rows.length} 個版本</p>
             {rows.map(({ row: r, type }) => {
-              const dependencies = doc.understandingSources.filter(
-                (s) => s.source_revision_id === r.id,
-              );
-              const attempt = doc.attempts.find((a) => a.id === r.attempt);
               return (
                 <details key={String(r.id)}>
                   <summary>
                     {type} · {label(r) || text(r).slice(0, 36) || "正文已清除"}{" "}
                     · {r.is_current ? "目前" : "歷史"}
                   </summary>
-                  <small>
-                    {String(r.created_at ?? r.reviewed_at)} ·{" "}
-                    {String(r.author ?? r.authorship)} ·{" "}
-                    {r.seq ?? r.revision_number ?? "已審"}
-                  </small>
-                  <p className="a-prose">{text(r) || "已清除"}</p>
-                  {sources(r.id).map((s) => {
-                    const then = source(s.source_revision_id);
-                    const now =
-                      then &&
-                      doc.sourceRevisions.find(
-                        (m) => m.source_id === then.source_id && m.is_current,
-                      );
-                    return (
-                      <div key={String(s.id)}>
-                        <h3>
-                          {s.ordinal} · {s.role === "start" ? "起點" : "出處"}
-                        </h3>
-                        {!then ? (
-                          "片刻已移除"
-                        ) : (
-                          <>
-                            <p>
-                              當時第 {then.revision_number} 版 · {label(then)}{" "}
-                              {text(then)}
-                            </p>
-                            {then.is_current ? (
-                              "仍為目前版本"
-                            ) : now ? (
-                              <p>
-                                目前第 {now.revision_number} 版 · {label(now)}{" "}
-                                {text(now)}
-                              </p>
-                            ) : (
-                              "目前已移除"
-                            )}
-                          </>
-                        )}
-                      </div>
-                    );
-                  })}
-                  {type === "片刻" && (
-                    <>
-                      <p>這一版被 {dependencies.length} 個理解版本引用。</p>
-                      {dependencies.map((d) => {
-                        const v = doc.understandingRevisions.find(
-                          (u) => u.id === d.understanding_revision_id,
-                        );
-                        return (
-                          v && (
-                            <p key={String(d.id)}>
-                              {label(v) || text(v).slice(0, 32)} · 第 {v.seq} 版
-                            </p>
-                          )
-                        );
-                      })}
-                    </>
-                  )}
-                  {attempt && (
-                    <p>
-                      {attempt.provider} · {attempt.model} · {attempt.purpose} ·{" "}
-                      {attempt.outcome}
-                    </p>
-                  )}
-                  {doc.recordInputs
-                    .filter((i) => i.revision === r.id)
-                    .map((i) => (
-                      <p key={String(i.id)}>
-                        {i.role} · {i.state} ·{" "}
-                        {i.source_revision ?? i.parent_revision}
-                      </p>
-                    ))}
-                  <small>版本識別碼 {r.id}</small>
+                  <p className="a-prose">{text(r) || nameOf("purged", lang)}</p>
+                  <Lineage doc={doc} row={r} lang={lang} />
                 </details>
               );
             })}
@@ -265,7 +226,8 @@ export function PrivateTools() {
                 0 && <p>尚無紀錄。</p>}
               {doc.attempts.map((a) => (
                 <p key={String(a.id)}>
-                  {a.provider} · {a.model} · {a.purpose} · {a.outcome} ·{" "}
+                  {a.provider} · {a.model} · {nameOf(a.purpose, lang)} ·{" "}
+                  {nameOf(a.outcome, lang)} ·{" "}
                   {new Date(Number(a.consumed_at) * 1000).toLocaleString(
                     "zh-TW",
                   )}

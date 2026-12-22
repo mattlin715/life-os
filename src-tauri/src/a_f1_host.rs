@@ -24,6 +24,9 @@ mod transactions;
 #[path="full_local.rs"]
 mod local;
 #[cfg(feature="android-v15-full")]
+#[path="full_reflection.rs"]
+mod reflection;
+#[cfg(feature="android-v15-full")]
 #[path="full_ipc.rs"]
 mod full_ipc;
 #[cfg(any(test,feature="android-v15-full"))]

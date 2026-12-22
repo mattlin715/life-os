@@ -45,6 +45,24 @@ export type Ref = {
   revision: string | null;
 };
 export type Understanding = {
+  references?: (
+    | { state: "removed" }
+    | {
+        state: "bound";
+        revision: string;
+        model: string;
+        provider: string;
+        purpose: string;
+        at: number;
+        reference: {
+          text: string;
+          interpretation?: string;
+          uncertainty: string;
+          citations: { field: string; quote: string }[];
+        };
+      }
+  )[];
+  author?: "user" | "adopted_ai" | "assisted";
   id: string;
   revision: string;
   seq: number;
@@ -82,7 +100,13 @@ export type Receipt = {
 };
 export type Operation = {
   view: Receipt;
-  kind: Request["kind"] | LocalChange["kind"];
+  kind:
+    | Request["kind"]
+    | LocalChange["kind"]
+    | "ai_consume"
+    | "ai_settle"
+    | "ai_cleanup"
+    | "record_save";
   prepared_at: string;
   settled_at: string | null;
 };

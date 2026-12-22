@@ -35,6 +35,7 @@ import {
   startSelection,
   type Session,
 } from "../android-v15-full/Review";
+import { Companion } from "../android-v15-full/Companion";
 import { Settings } from "../android-v15-full/Settings";
 import {
   due,
@@ -580,6 +581,33 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
               先維持原樣
             </button>
           </section>
+        )}
+        {full && (
+          <Companion
+            key={m.revision}
+            moment={m}
+            enabled={canWrite}
+            refresh={async () => setOps(await store.operations())}
+            retained={async () => {
+              await reload();
+              say("已留下理解，可在我的理解查看。");
+            }}
+            ownDraft={(title, body) =>
+              start({
+                kind: "understanding",
+                title,
+                body,
+                sources: [
+                  {
+                    action: "add",
+                    source: m.id,
+                    revision: m.revision,
+                    role: "start",
+                  },
+                ],
+              })
+            }
+          />
         )}
         <button
           className={linked ? "wide" : "primary"}

@@ -16,6 +16,10 @@ export const labels: Record<Receipt["state"], string> = {
 };
 const kinds: Record<Operation["kind"], string> = {
   local: "本機資料",
+  ai_consume: "登記一次送出意圖",
+  ai_settle: "記錄服務結果",
+  ai_cleanup: "清理到期紀錄",
+  record_save: "留下問答、理解或已審參考",
   set_preferences: "更新設定",
   set_moment_flags: "更新回看狀態",
   set_view_flags: "更新理解暫放與提醒",

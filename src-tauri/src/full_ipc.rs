@@ -9,6 +9,41 @@ pub(crate) enum Command {
     StorageStatus {},
     Local {},
     Inspect {},
+    Answers {
+        target: reflection::Target,
+    },
+    AiCancel {
+        token: String,
+    },
+    #[cfg(any(test, target_os = "android"))]
+    AiPreview {
+        target: reflection::Target,
+        intent: reflection::Intent,
+    },
+    #[cfg(target_os = "android")]
+    AiSend {
+        token: String,
+        confirmed: bool,
+    },
+    #[cfg(target_os = "android")]
+    AiAdopt {
+        token: String,
+        selected: bool,
+    },
+    #[cfg(target_os = "android")]
+    AiRetain {
+        token: String,
+        title: Option<String>,
+        body: String,
+        category: String,
+        confirmed: bool,
+    },
+    #[cfg(target_os = "android")]
+    AiSave {
+        token: String,
+        answer: String,
+        confirmed: bool,
+    },
     #[cfg(target_os = "android")]
     Export {
         at: String,
@@ -68,6 +103,17 @@ impl Command {
     pub(super) async fn run(self, api: &Api) -> Result<Value, MigrationError> {
         match self {
             Self::StorageStatus {} => api.ready().await,
+            #[cfg(all(test, not(target_os = "android")))]
+            Self::AiPreview { target, intent } => {
+                api.reflection
+                    .preview(&api.owner, target, intent, "offline-lease".into())
+                    .await
+            }
+            Self::Answers { target } => reflection::answers(&api.owner, target).await,
+            Self::AiCancel { token } => {
+                api.reflection.cancel(Some(&token)).await;
+                Ok(Value::Null)
+            }
             Self::Inspect {} => api.snapshot(None).await,
             Self::Local {} => api.local().await,
             Self::MomentList { limit, cursor } => api.moments(limit, cursor.as_deref()).await,
@@ -81,7 +127,10 @@ impl Command {
             Self::UnderstandingByMoment { id } => api.by_moment(&id).await,
             Self::BeginEdit { request } => api.begin(request).await,
             Self::AbandonEdit { handle } => api.abandon(&handle).await.map(|_| Value::Null),
-            Self::Submit { handle, request } => api.submit(&handle, request).await,
+            Self::Submit { handle, request } => {
+                api.reflection.cancel(None).await;
+                api.submit(&handle, request).await
+            }
             Self::OperationStatus { op_id } => api.status(&op_id).await,
             Self::OperationList {} => api.operations().await,
             Self::ResolvePending {

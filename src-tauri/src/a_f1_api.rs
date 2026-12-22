@@ -80,13 +80,15 @@ pub(super) fn clock() -> Result<String, MigrationError> {
     time::OffsetDateTime::now_utc().format(&format).map_err(|_| fail("a_clock"))
 }
 pub(super) struct Api {
-    owner: Arc<Owner>,
+    pub(super) owner: Arc<Owner>,
+    #[cfg(feature="android-v15-full")]
+    pub(super) reflection:reflection::Session,
     handles: Mutex<HashMap<String, Handle>>,
     cursors: Mutex<HashMap<String, Cursor>>,
 }
 impl Api {
     pub(super) fn new(owner: Owner) -> Self {
-        Self { owner: Arc::new(owner), handles: Mutex::new(HashMap::new()), cursors: Mutex::new(HashMap::new()) }
+        Self { owner: Arc::new(owner), #[cfg(feature="android-v15-full")] reflection:Default::default(), handles: Mutex::new(HashMap::new()), cursors: Mutex::new(HashMap::new()) }
     }
     #[cfg(feature="android-v15-full")]
     pub(super) async fn snapshot(&self, proof:Option<(&str,&str)>)->Result<Value,MigrationError>{
@@ -149,9 +151,12 @@ impl Api {
     pub(super) async fn understanding(&self, id: &str, revision: Option<&str>) -> Result<Value, MigrationError> {
         let u = self.owner.get(id, revision).await?;
         let refs: Vec<_> = u.refs.into_iter().map(|r| json!({"ordinal":r.ordinal,"role":r.role,"state":r.state,"source":r.source,"revision":r.revision})).collect();
-        Ok(json!({"id":u.id,"revision":u.revision,"seq":u.seq,
+        let out=json!({"id":u.id,"revision":u.revision,"seq":u.seq,
             "created_at":u.created_at, "saved_at":u.saved_at, "predecessor":u.predecessor,
-            "title":u.title,"body":u.body,"refs":refs}))
+            "title":u.title,"body":u.body,"refs":refs});
+        #[cfg(feature="android-v15-full")]
+        let out={let mut out=out;out["author"]=json!(u.author);out["references"]=json!(u.references);out};
+        Ok(out)
     }
     pub(super) async fn understandings(&self, limit: usize, token: Option<&str>) -> Result<Value, MigrationError> {
         let cursor = match token {

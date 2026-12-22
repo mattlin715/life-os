@@ -39,7 +39,8 @@ def check():
                  for l in run.stdout.splitlines() if 'A_BRIDGE_REPLY ' in l]
     assert [r['ok'] for r in responses] == [False, False, True]
     doc = responses[-1]['value']
-    validate(doc)
+    full = sys.argv[2:] == ["--full"]
+    validate(doc,full=full)
     assert '清除後不該找到的字串' not in json.dumps(doc, ensure_ascii=False)
     assert len(doc['sources']) == 25 and len(doc['understandings']) == 12
     deleted, = [r for r in doc['sources'] if r['lifecycle_state']=='deleted']
@@ -68,7 +69,7 @@ def check():
         else:
             edges.append('current')
     assert [edges.count(k) for k in ('removed', 'historical', 'current')] == [1, 2, 10]
-    print('19 sections and all row digests verified. 24 live moments, 1 deleted source, 12 views.')
+    print(len(doc['manifest']['counts']),'sections and all row digests verified. 24 live moments, 1 deleted source, 12 views.')
     print('13 citations across revisions: 10 current, 2 historical, 1 removed. 2 unconfirmed requests refused.')
 
 

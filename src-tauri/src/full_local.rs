@@ -149,6 +149,7 @@ pub(super) async fn read(c: &mut SqliteConnection) -> Result<Value, MigrationErr
 }
 
 pub(super) async fn verify(c: &mut SqliteConnection) -> Result<(), MigrationError> {
+    reflection::verify(c).await?;
     for q in [
         "SELECT count(*) FROM core_titles t LEFT JOIN source_revision_content c ON t.revision=c.revision_id WHERE c.revision_id IS NULL OR trim(t.title)='' OR trim(t.title)<>t.title",
         "SELECT count(*) FROM core_moment_flags f JOIN source_heads h ON h.id=f.source WHERE h.lifecycle_state<>'active'",

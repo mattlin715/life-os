@@ -106,7 +106,7 @@ function Citation({
         <summary>
           {date(m.created_at)}
           <br />
-          {m.name??excerpt(m.content, 36)}
+          {m.name ?? excerpt(m.content, 36)}
         </summary>
         <p className="prose">{m.content}</p>
       </details>
@@ -149,8 +149,38 @@ export function ThoughtReader({
       <small>
         {revision ? "當時的理解" : "我目前的理解"} · 第 {u.seq} 版
       </small>
+      {u.author === "assisted" && <small>本人修改 AI 起草內容</small>}
+      {u.author === "adopted_ai" && <small>採用 AI 起草原文</small>}
       {u.title && <h1>{u.title}</h1>}
       <p className="a-prose prose lead">{u.body}</p>
+      {u.references?.map((item, i) =>
+        item.state === "removed" ? (
+          <p key={i}>當時的 AI 參考已失效或移除。</p>
+        ) : (
+          <details key={item.revision}>
+            <summary>這一版保留的 AI 參考</summary>
+            <small>
+              {item.provider} · {item.model} ·{" "}
+              {new Date(item.at * 1000).toLocaleString("zh-TW")}
+            </small>
+            <p className="a-prose">{item.reference.text}</p>
+            {item.reference.interpretation && (
+              <p>暫時的解釋 · {item.reference.interpretation}</p>
+            )}
+            <p>仍然未知 · {item.reference.uncertainty}</p>
+            {item.reference.citations.map((c, n) => (
+              <blockquote key={n}>
+                {c.field === "moment"
+                  ? "片刻"
+                  : c.field === "supplement"
+                    ? "補充"
+                    : "本人回答"}
+                「{c.quote}」
+              </blockquote>
+            ))}
+          </details>
+        ),
+      )}
       <small>
         由你撰寫 · {u.seq === 1 ? "建立" : "修訂"} {date(u.saved_at)}
       </small>
@@ -249,7 +279,7 @@ export function MomentReader({
     <>
       <small>{date(m.created_at)}</small>
       <h1>{revision ? "當時引用的片刻" : "記下的片刻"}</h1>
-      {m.name&&<h1>{m.name}</h1>}
+      {m.name && <h1>{m.name}</h1>}
       <p className="a-prose prose lead">{m.content}</p>
       {revision ? (
         <>
