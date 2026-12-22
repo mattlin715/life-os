@@ -1,33 +1,28 @@
 {
   "schema_version": "1.1",
-  "state_revision": 27,
-  "last_event_id": "v15-android-core-experience:0027",
-  "last_event_hash": "dd3b76dc88cadc5f1cdc0749c65071732ec5e0fdc484e3ed41fcaf2eb2a8e96b",
+  "state_revision": 30,
+  "last_event_id": "v15-android-core-experience:0030",
+  "last_event_hash": "9a5ec5985bbbc22af24a294fec1b9a7a08cb7f8381458900c76af52e7a17029f",
   "sprint_id": "v15-android-core-experience",
   "mission_title": "Life OS v15 Android — Core Experience",
-  "status": "implementation",
-  "current_phase": "implementation",
-  "current_role": "senior_product_engineer",
+  "status": "human_decision_required",
+  "current_phase": "human_decision_required",
+  "current_role": "orchestrator",
   "review_cycle": 2,
   "max_review_cycles": 3,
-  "human_approval_required": false,
-  "blocking_reason": null,
-  "blocked_phase": null,
-  "resume_phase": null,
-  "active_decision_ids": [],
-  "decision_resolution": {
-    "status": "resolved",
-    "exact_founder_response": "核定 V15-FULL-01 A，同意上述 3B 與 6A 限定方向。保留 13A、11B 與 14B 門檻。授權繼續執行 Full Experience Mission。",
-    "selected_option": "A",
-    "authorized_scope": "V15-FULL-01 A at 672815a, fresh com.lifeos.review.v15.core synthetic 15002 (739b4f34735483db0bc58a6bac5967be12bda826a7efa22e00d3326163b63845), scoped R1, local data, export, single-experience BYOK and reviewed retention. Limited 3B and 6A direction only. Preserve 13A, 11B and 14B, old STOPs and separate explicit consent.",
-    "decided_at": "2026-12-21T16:24:32.166Z",
-    "evidence_reference": "Direct Founder chat V15-FULL-01 following 672815a3d47787d1e2e61120ae0e7517c83b7e1f"
-  },
-  "last_completed_phase": "human_decision_required",
-  "next_action": "Integrate fresh Core local storage, single-experience capabilities and Phase 3 verification.",
+  "human_approval_required": true,
+  "blocking_reason": "Approved 15002 has request digests only. Exact Phase 3 review events and explicit sensitive retrieval need a scoped Founder decision. Keep 13A, 11B and 14B.",
+  "blocked_phase": "implementation",
+  "resume_phase": "implementation",
+  "active_decision_ids": [
+    "V15-FULL-02"
+  ],
+  "decision_resolution": null,
+  "last_completed_phase": "implementation",
+  "next_action": "Resolve V15-FULL-02 against a95f1fa70d26c5d8e9e37fc493f5790f0e64684c before new storage or taxonomy work. Resume implementation within approved scope.",
   "base_branch": "develop",
   "working_branch": "codex/v15-android-full-experience",
-  "repository_head": "672815a3d47787d1e2e61120ae0e7517c83b7e1f",
+  "repository_head": "e7e86d72f93c2489ae9e3a105bf6a3b774ec2333",
   "working_tree_digest": "26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e",
   "artifacts": {
     "current_mission": "ready",
@@ -35,7 +30,7 @@
     "engineering_plan": "approved",
     "engineering_report": "in_progress",
     "theory_alignment_review": "pending",
-    "decision_required": "resolved",
+    "decision_required": "open",
     "sprint_report": "pending"
   },
   "verification": {
@@ -55,5 +50,5 @@
     }
   },
   "created_at": "2026-12-19T21:16:04.784Z",
-  "updated_at": "2026-12-21T16:24:32.410Z"
+  "updated_at": "2026-12-22T09:56:18.067Z"
 }

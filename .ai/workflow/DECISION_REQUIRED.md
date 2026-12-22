@@ -1,15 +1,15 @@
 # Decision Required
 
-Status: resolved
+Status: open
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
-- Created at: 2026-12-21T16:10:25.776416+00:00
-- Updated at: 2026-12-21T16:10:25.776058+00:00
+- Created at: 2026-12-22T09:56:12.612975+00:00
+- Updated at: 2026-12-22T09:56:12.612975+00:00
 
 ## Decision ID
 
-V15-FULL-01
+V15-FULL-02
 
 ## Sprint ID
 
@@ -17,77 +17,75 @@ v15-android-core-experience
 
 ## Decision Summary
 
-請核定 docs/adr/ADR-0014-proposed-v15-isolated-review.md 的獨立合成身分、精確本機資料、匯出、單片刻 AI 及已審保存規則，並確認未來觀點白名單與逐項批選方向。見 c3efab736e03bf90b08c3aade58e519ed2cf8d44 的 docs/validation/v15-full/README.md。
+核定 a95f1fa70d26c5d8e9e37fc493f5790f0e64684c 的 docs/validation/v15-full-a/DECISION.md 所列 Phase 3 本人決策歷史與本機敏感檢索方案。原核定保存於同一目錄的 V15-FULL-01.md。
 
 ## Why Automation Stopped
 
-15001 固定舊身分、七種收據、純本人作者且不含完整匯出。舊 R1 限 A。3B 沒有包含一般本人理解。原授權要求保留上述決策與 13A、11B 的順序。
+15002 無法把本人拒絕精確綁定到某版生成回覆。請求摘要和技術錯誤各有不同語意與期限。架構 16 E6 要求敏感分類獨立核定，單靠文字搜尋不能完成 13A。
 
 ## Relevant Constitution Clauses
 
-docs/00_Constitution.md 的本人決定、鏡子原則、證據與推論分離、最小揭露及隱私。
+docs/00_Constitution.md 的本人決定、鏡子原則、最小揭露、證據與推論分離及隱私。
 
 ## Relevant Primary Definitions
 
-docs/06_Memory.md、Reflection.md、09_AI.md、10_Privacy.md，架構 11、12、16，Design Review 02 與 Exact 02。
+docs/06_Memory.md、Reflection.md、09_AI.md、10_Privacy.md，以及架構 11 第 78–93 行、12 第 37、60、87、242 行、16 E6。
 
 ## Relevant ADRs
 
-ADR-0005、0007、0009、0010 第 84–92 行、0011 第 70 行與 0012。0013 保持 Proposed。0014 待核。
+ADR-0007、0009、0010、0011 第 57 行、0012 及既核定的 0014 限定工程。ADR-0013 狀態不變。
 
 ## Available Options
 
-A 採 ADR-0014 所列 15002 與新身分限定 R1。B 採相同契約但 R0，可能熱日誌即封鎖開庫。C 保留現狀。A、B 可同時核定 3B 限純本人現行自寫理解作觀點及 6A 列明逐項可排除的明確批選方向，不含 Phase 4 核定。
+A 核定獨立全新合成 15003 SQL 5208f09b4c813ac835196d4507a193b80afe1bb0afc346e6b8b194cf979ef28b、同等限定 R1、精確事件、本人選填標籤、顯示偏好及提案內的實作與測試。B 保留 15002，禁止新增敏感分類與決策持久化，13A 仍未滿足。
 
 ## Benefits
 
-單一 owner、明確作者、一次一用途、獨立 AI 保存決定及精確依賴。避免任何舊 App 資料、簽章或憑證共用。
+A 能在不保存拒絕正文下核對決策，明示可解釋的篩選條件。B 少收資料，不變動准入。
 
 ## Risks
 
-R1 在外部准入之後，可能於內部契約最終可讀前由 SQLite 原地復原，仍可能遭 S3 拒絕。R0 可能使合成庫於意外中斷後不可用。外部處理不可保證撤回。
+新標籤含敏感意義，摘要可能被比對。本人明示匯出後副本不可撤回。R1 在完整核對前可能處置配對日誌。
 
 ## Reversibility
 
-可關閉服務及停止新寫入，查回和清理須保留。無遷移、降版、覆蓋、清資料或卸載。已消耗的網路請求不自動重試。
+可停用建立與新增，維持讀取、查回、清除與必要匯出。不降版，不移動既有 profile。
 
 ## Data And Privacy Impact
 
-僅 com.lifeos.review.v15.core 合成資料。核定後仍限本人原生安全入口及明示當次送出，拒絕內容不持久化。無憑證、費用或舊裝置授權擴張。
+拒絕立即清原文，事件與精確摘要只留到父項刪除。標籤由本人選填，本機檢索及明示完整匯出，不進模型、診斷、一般清單或證據。
 
 ## Orchestrator Recommendation
 
-A，限定於 06a508ba9f95105fd39d7ae93a908a6a2b706bc9 中 proposal.py 與 local.sql 生成的 739b4f34735483db0bc58a6bac5967be12bda826a7efa22e00d3326163b63845。先完成 Phase 3 及單片刻，再依 13A 人工查證結果另提 11B 精確核定。
+建議 A，保留 13A 本人五項人工驗證，之後才可送 11B，保留 14B，無額外費用或舊資料遷移。
 
 ## Default Safe Action
 
-等待明示決定，維持保護邊界。不得開始受限 writer、外送、簽發中間 APK 或推定核定。
+尚未明示時保全 15002，不建新產品 schema，不實作敏感分類或跨經驗，不送出或分發中間包。
 
 ## Blocked Files Or Phases
 
-Full 專用原生開庫、持久化、匯出 IPC、單片刻 AI 服務與已審保存。Phase 4 仍受 13A、11B、14B 等保留門檻限制。無完整交付或驗收。
+新身分下的 Phase 3 事件、敏感檢索、匯出增量、受影響的開庫與清除。13A、Phase 4、Windows 正式驗證和完整產品交付均未成立。
 
 ## Exact Founder Response Needed
 
-請回覆「核定 V15-FULL-01 A，同意上述 3B 與 6A 限定方向。保留 13A、11B 與 14B 門檻」，或明確指定 B、C 或不同限制。請勿在聊天提供金鑰。
+請回覆「核定 V15-FULL-02 A，依提案限定範圍繼續」或明確指定 B 或其他限制。不得在聊天提供金鑰。
 
 ## Resolution Status
 
-resolved
+open
 
 ## Exact Founder Response
 
-核定 V15-FULL-01 A，同意上述 3B 與 6A 限定方向。保留 13A、11B 與 14B 門檻。授權繼續執行 Full Experience Mission。
+Required after resolution.
 
 ## Selected Option And Authorized Scope
 
-- Selected option: A
-- Authorized scope: V15-FULL-01 A at 672815a, fresh com.lifeos.review.v15.core synthetic 15002 (739b4f34735483db0bc58a6bac5967be12bda826a7efa22e00d3326163b63845), scoped R1, local data, export, single-experience BYOK and reviewed retention. Limited 3B and 6A direction only. Preserve 13A, 11B and 14B, old STOPs and separate explicit consent.
+Required after resolution.
 
 ## Decided At And Evidence Reference
 
-- Decided at: 2026-12-21T16:24:32.166Z
-- Evidence reference: Direct Founder chat V15-FULL-01 following 672815a3d47787d1e2e61120ae0e7517c83b7e1f
+Required after resolution.
 
 ## Resume Phase
 
