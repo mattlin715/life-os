@@ -10,15 +10,18 @@ def digest(obj):
     return sha256(encoded).hexdigest()
 
 
-def validate(doc):
+def validate(doc, full=False):
     assert doc['format'] == 'life-os-export' and doc['formatVersion'] == 2
-    assert doc['application']['schemaVersion'] == 15001
+    assert doc['application']['schemaVersion'] == (15002 if full else 15001)
+    if full:
+        assert doc['application']['identity'] == 'com.lifeos.review.v15.core'
+        assert all('reminder' not in r for r in doc['viewFlags'])
     manifest = doc['manifest']
     assert manifest['contentDigestAlgorithm'] == 'sha256'
     assert manifest['bundleDigest'] == digest(dict(doc, manifest={
         k: v for k, v in manifest.items() if k != 'bundleDigest'
     }))
-    assert len(manifest['counts']) == 19
+    assert len(manifest['counts']) == (29 if full else 19)
     for section, count in manifest['counts'].items():
         rows = doc[section]
         assert len(rows) == count == len({r['id'] for r in rows})

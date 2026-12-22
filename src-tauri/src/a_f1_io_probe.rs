@@ -49,7 +49,7 @@ fn record(bytes:&[u8])->&'static str {
     if !(1..=2).contains(&lines.len()) || !text.ends_with('\n'){return "invalid";}
     let Ok(first)=serde_json::from_str::<Value>(lines[0]) else{return "invalid"};
     if first["stage"]!="intent" || first["format"]!="life-os/a-lock-only-completion-20261205/1"
-        || first["application_id"]!=APP || first["root_leaf"]!="v15-a" {return "unknown";}
+        || first["application_id"]!=APP || first["root_leaf"]!=LEAF {return "unknown";}
     if lines.len()==1{return "intent";}
     let Ok(last)=serde_json::from_str::<Value>(lines[1]) else{return "invalid"};
     match last["stage"].as_str(){Some("published")=>"published",
@@ -66,7 +66,7 @@ fn read_header(path:&Path,expected:&Stamp,uid:u32,stage:&str)->Result<bool,Strin
     let f=OpenOptions::new().read(true).custom_flags(0o400000|0o4000).open(path).map_err(|e|error(stage,e))?;
     if &stamp(&f.metadata().map_err(|e|error(stage,e))?)!=expected{return Err("a_diag_preserved:changed".into());}
     let mut bytes=Vec::new();(&f).take(100).read_to_end(&mut bytes).map_err(|e|error(stage,e))?;
-    Ok(bytes.len()==100 && &bytes[..16]==b"SQLite format 3\0" && u32::from_be_bytes(bytes[60..64].try_into().unwrap())==15001)
+    Ok(bytes.len()==100 && &bytes[..16]==b"SQLite format 3\0" && u32::from_be_bytes(bytes[60..64].try_into().unwrap())==VERSION as u32)
 }
 #[cfg(any(target_os="android",target_os="linux"))]
 fn read_receipt(path:&Path,uid:u32,stage:&str)->Result<bool,String> {
@@ -74,7 +74,7 @@ fn read_receipt(path:&Path,uid:u32,stage:&str)->Result<bool,String> {
         return Err(format!("a_diag_preserved:{stage}:owner"));
     }
     let (bytes,_)=read_file(path,16384,stage)?;
-    Ok(serde_json::from_slice::<FreshReceipt>(&bytes).map(|r|r.application_id==APP && r.contract_id==CONTRACT && r.schema_version==15001).unwrap_or(false))
+    Ok(serde_json::from_slice::<FreshReceipt>(&bytes).map(|r|r.application_id==APP && r.contract_id==CONTRACT && r.schema_version==VERSION).unwrap_or(false))
 }
 
 #[cfg(any(target_os="android",target_os="linux"))]

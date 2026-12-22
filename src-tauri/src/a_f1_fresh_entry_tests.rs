@@ -3,7 +3,7 @@ use super::*;
 fn native_context() -> (TempDir, ControlledSyntheticRoot) {
     let base = tempfile::tempdir().unwrap();
     fs::set_permissions(base.path(), fs::Permissions::from_mode(0o700)).unwrap();
-    let control = ControlledSyntheticRoot::fixture_native_context(&base.path().join("v15-a"));
+    let control = ControlledSyntheticRoot::fixture_native_context(&base.path().join(LEAF));
     (base, control)
 }
 
@@ -18,7 +18,7 @@ async fn fresh_missing_or_empty_native_root_initializes_then_preserves_saved_reo
         let profile = super::super::fresh_entry::entry_with_hook(&control, AT, |_| Ok(()))
             .await
             .expect("a genuinely blank native root must initialize");
-        assert_eq!(profile.receipt.schema_version, 15001);
+        assert_eq!(profile.receipt.schema_version, VERSION);
         let owner = admit(&profile, Recovery::Preserve).await.unwrap();
         let mut connection = owner.read_connection().await.unwrap();
         let mut empty_rows = BTreeMap::new();
@@ -211,7 +211,7 @@ async fn fresh_private_root_base_permissions_and_symlinks_refuse() {
             "base-link" => {
                 let link = base.path().join("alias");
                 symlink(target.path(), &link).unwrap();
-                c = ControlledSyntheticRoot::fixture_native_context(&link.join("v15-a"));
+                c = ControlledSyntheticRoot::fixture_native_context(&link.join(LEAF));
             }
             _ => {
                 c = ControlledSyntheticRoot::fixture_native_context(&base.path().join("not-v15-a"))

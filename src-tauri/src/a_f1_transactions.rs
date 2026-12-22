@@ -17,6 +17,10 @@ pub(super) enum SourceChoice {
 }
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(super) enum Request {
+    #[cfg(feature="android-v15-full")]
+    Local(local::Change),
+    #[cfg(feature="android-v15-full")]
+    Named { title: Option<String>, base: Box<Request> },
     Create {
         title: Option<String>,
         body: String,
@@ -54,6 +58,13 @@ pub(super) enum Request {
 impl Request {
     fn binding(&self) -> (String, String, String) {
         let (kind, id, expected) = match self {
+            #[cfg(feature="android-v15-full")]
+            Self::Local(change)=>return change.binding(),
+            #[cfg(feature="android-v15-full")]
+            Self::Named{title,base}=>{
+                let (kind,id,expected)=base.binding();
+                return (kind,id,sha256_hex(serde_json::to_string(&(expected,title)).unwrap().as_bytes()))
+            }
             Self::Create { .. } => ("u_create", "", ""),
             Self::Revise { id, expected, .. } => ("u_revise", id.as_str(), expected.as_str()),
             Self::DeleteUnderstanding { id, expected } => {
@@ -199,6 +210,10 @@ async fn preview_with_impact(c: &mut SqliteConnection, request: &Request) -> Res
             ] {values.push(sqlx::query_scalar::<_,String>(query).bind(id).fetch_one(&mut *c).await.map_err(sql_fail)?)}
         }
         _=>{}
+    }
+    #[cfg(feature="android-v15-full")]
+    if matches!(request, Request::DeleteMoment{..}|Request::DeleteUnderstanding{..}) {
+        values.push(local::manifest(c).await?);
     }
     // Only in RAM; never written to a receipt/log. Counts and identifiers bind the confirmed deletion scope.
     let len = |index: usize| -> Result<usize, MigrationError> {
@@ -692,6 +707,19 @@ impl Owner {
 }
 
 async fn check_target(c: &mut SqliteConnection, request: &Request) -> Result<(), MigrationError> {
+    #[cfg(feature="android-v15-full")]
+    let request = match request {
+        Request::Local(change)=>return change.check(c).await,
+        Request::Named{title,base}=>{
+            let body=match base.as_ref(){
+                Request::Moment{content}|Request::CorrectMoment{content,..}|Request::LinkedMoment{content,..}=>content,
+                _=>return Err(fail("core_invalid_named")),
+            };
+            check_text(title,body)?;
+            base.as_ref()
+        }
+        _=>request,
+    };
     let (_, id, expected) = request.binding();
     match request {
         Request::Revise { .. }
@@ -831,7 +859,18 @@ async fn apply(
     context: &ExperienceWriteContext<'_>,
     fault: Fault,
 ) -> Result<(String, Option<String>, Option<String>), MigrationError> {
-    match request {
+    #[cfg(feature="android-v15-full")]
+    let (request, title) = match request {
+        Request::Local(change)=>{
+            change.write(tx.connection_for_a()).await?;
+            return Ok(("core_ack".into(),None,None))
+        }
+        Request::Named{base,title}=>(base.as_ref(),title.as_deref()),
+        _=>(request,None),
+    };
+    let outcome = match request {
+        #[cfg(feature="android-v15-full")]
+        Request::Local(_)|Request::Named{..}=>Err(fail("core_nested_change")),
         Request::Moment { content } | Request::LinkedMoment { content, .. } => {
             let id = random_id("a-moment-")?;
             let input = ExperienceWriteInput {
@@ -888,6 +927,10 @@ async fn apply(
         }
         Request::DeleteMoment { id, expected } => {
             let c = tx.connection_for_a();
+            #[cfg(feature="android-v15-full")]
+            for q in ["DELETE FROM core_titles WHERE revision IN (SELECT id FROM source_revisions WHERE source_id=?)","DELETE FROM core_moment_flags WHERE source=?"] {
+                sqlx::query(q).bind(id).execute(&mut *c).await.map_err(sql_fail)?;
+            }
             sqlx::query("UPDATE a_understanding_revision_sources SET state='removed',source_id=NULL,source_revision_id=NULL WHERE source_id=?").bind(id).execute(&mut *c).await.map_err(sql_fail)?;
             sqlx::query("DELETE FROM a_understanding_followup_links WHERE moment_id=?")
                 .bind(id)
@@ -1005,7 +1048,13 @@ async fn apply(
             }
             Ok(("understanding_revision".into(), Some(id), Some(revision)))
         }
+    }?;
+    #[cfg(feature="android-v15-full")]
+    if let Some(name)=title{
+        let rev=outcome.2.as_ref().ok_or_else(||fail("core_missing_revision"))?;
+        sqlx::query("INSERT INTO core_titles VALUES(?,?)").bind(rev).bind(name).execute(tx.connection_for_a()).await.map_err(sql_fail)?;
     }
+    Ok(outcome)
 }
 
 async fn effect_manifest(c: &mut SqliteConnection) -> Result<String, MigrationError> {
@@ -1015,6 +1064,8 @@ async fn effect_manifest(c: &mut SqliteConnection) -> Result<String, MigrationEr
         "life-os/a-f1-effect-v1".to_owned(),
         experience_write::operation_manifest(c).await?,
     ];
+    #[cfg(feature="android-v15-full")]
+    parts.push(local::manifest(c).await?);
     for query in [
         "SELECT json_group_array(json_array(id,current_revision_id,created_at,last_saved_at)) FROM (SELECT * FROM a_understanding_heads ORDER BY id)",
         "SELECT json_group_array(json_array(id,understanding_id,seq,predecessor_id,author,created_at)) FROM (SELECT * FROM a_understanding_revisions ORDER BY id)",
@@ -1048,6 +1099,8 @@ async fn read_receipt(c: &mut SqliteConnection, op: &str) -> Result<ReceiptView,
         "pending" => "unknown".into(),
         "not_applied" => "not_applied".into(),
         _ if removed == 1 => "committed_result_removed".into(),
+        #[cfg(feature="android-v15-full")]
+        _ if kind.as_deref()==Some("core_ack")=>"committed_current".into(),
         _ if kind.as_deref() == Some("deletion_ack") => "committed_deleted".into(),
         _ => {
             let query = if kind.as_deref() == Some("source_revision") {
@@ -1190,6 +1243,9 @@ pub(super) async fn verify_graph(c: &mut SqliteConnection) -> Result<(), Migrati
                     && match removed {
                         1 => no_result && !deleting,
                         0 => match kind.as_deref() {
+                            #[cfg(feature="android-v15-full")]
+                            Some("core_ack")=>result.is_none() && revision.is_none() && matches!(operation.as_str(),
+                                "set_preferences"|"set_moment_flags"|"set_view_flags"|"record_save"|"record_correct"|"record_delete"|"record_skip"|"ai_consume"|"ai_settle"|"ai_cleanup"),
                             Some("deletion_ack") => {
                                 deleting && result.is_none() && revision.is_none()
                             }

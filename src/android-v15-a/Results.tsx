@@ -14,7 +14,11 @@ export const labels: Record<Receipt["state"], string> = {
   committed_deleted: "已完成刪除",
   not_found: "查無此操作紀錄，不能據此判定未保存",
 };
-const kinds: Record<Request["kind"], string> = {
+const kinds: Record<Operation["kind"], string> = {
+  local: "本機資料",
+  set_preferences: "更新設定",
+  set_moment_flags: "更新回看狀態",
+  set_view_flags: "更新理解暫放與提醒",
   u_create: "留下理解",
   u_revise: "修訂理解",
   u_delete: "刪除理解",

@@ -36,7 +36,7 @@ export function startSelection(root?: Item): Session {
   };
 }
 const title = (r: Item) =>
-  "body" in r ? displayTitle(r) : excerpt(r.content, 42);
+  "body" in r ? displayTitle(r) : (r.name ?? excerpt(r.content, 42));
 const heading = (r: Item) =>
   "body" in r ? "我的理解 · 第 " + r.seq + " 版" : "片刻";
 const labels = {

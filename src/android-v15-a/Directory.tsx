@@ -17,6 +17,7 @@ export function Row({
   return (
     <button className={"row" + (paused ? " muted" : "")} onClick={open}>
       <span>
+        {!thought&&item.name&&<strong>{item.name}</strong>}
         {thought && <strong>{displayTitle(item)}</strong>}
         {thought ? (
           item.title && <span>{excerpt(item.body)}</span>

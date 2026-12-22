@@ -1,28 +1,33 @@
 {
   "schema_version": "1.1",
-  "state_revision": 25,
-  "last_event_id": "v15-android-core-experience:0025",
-  "last_event_hash": "a81aca14beebb94e813012d51be59098c95db4aa1233e1d2e0e9e4069df4411a",
+  "state_revision": 27,
+  "last_event_id": "v15-android-core-experience:0027",
+  "last_event_hash": "dd3b76dc88cadc5f1cdc0749c65071732ec5e0fdc484e3ed41fcaf2eb2a8e96b",
   "sprint_id": "v15-android-core-experience",
   "mission_title": "Life OS v15 Android — Core Experience",
-  "status": "human_decision_required",
-  "current_phase": "human_decision_required",
-  "current_role": "orchestrator",
+  "status": "implementation",
+  "current_phase": "implementation",
+  "current_role": "senior_product_engineer",
   "review_cycle": 2,
   "max_review_cycles": 3,
-  "human_approval_required": true,
-  "blocking_reason": "V15-FULL-01 requires explicit independent contract and policy authority before guarded implementation. Keep 13A and later 11B closed.",
-  "blocked_phase": "implementation",
-  "resume_phase": "implementation",
-  "active_decision_ids": [
-    "V15-FULL-01"
-  ],
-  "decision_resolution": null,
-  "last_completed_phase": "implementation",
-  "next_action": "Obtain the scoped Founder decision in DECISION_REQUIRED.md. Resume implementation only within the recorded scope.",
+  "human_approval_required": false,
+  "blocking_reason": null,
+  "blocked_phase": null,
+  "resume_phase": null,
+  "active_decision_ids": [],
+  "decision_resolution": {
+    "status": "resolved",
+    "exact_founder_response": "核定 V15-FULL-01 A，同意上述 3B 與 6A 限定方向。保留 13A、11B 與 14B 門檻。授權繼續執行 Full Experience Mission。",
+    "selected_option": "A",
+    "authorized_scope": "V15-FULL-01 A at 672815a, fresh com.lifeos.review.v15.core synthetic 15002 (739b4f34735483db0bc58a6bac5967be12bda826a7efa22e00d3326163b63845), scoped R1, local data, export, single-experience BYOK and reviewed retention. Limited 3B and 6A direction only. Preserve 13A, 11B and 14B, old STOPs and separate explicit consent.",
+    "decided_at": "2026-12-21T16:24:32.166Z",
+    "evidence_reference": "Direct Founder chat V15-FULL-01 following 672815a3d47787d1e2e61120ae0e7517c83b7e1f"
+  },
+  "last_completed_phase": "human_decision_required",
+  "next_action": "Integrate fresh Core local storage, single-experience capabilities and Phase 3 verification.",
   "base_branch": "develop",
   "working_branch": "codex/v15-android-full-experience",
-  "repository_head": "c3efab736e03bf90b08c3aade58e519ed2cf8d44",
+  "repository_head": "672815a3d47787d1e2e61120ae0e7517c83b7e1f",
   "working_tree_digest": "26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e",
   "artifacts": {
     "current_mission": "ready",
@@ -30,7 +35,7 @@
     "engineering_plan": "approved",
     "engineering_report": "in_progress",
     "theory_alignment_review": "pending",
-    "decision_required": "open",
+    "decision_required": "resolved",
     "sprint_report": "pending"
   },
   "verification": {
@@ -50,5 +55,5 @@
     }
   },
   "created_at": "2026-12-19T21:16:04.784Z",
-  "updated_at": "2026-12-21T16:10:26.155Z"
+  "updated_at": "2026-12-21T16:24:32.410Z"
 }

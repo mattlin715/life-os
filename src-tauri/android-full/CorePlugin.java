@@ -1,0 +1,122 @@
+package com.lifeos.review.v15.core.credentials;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.text.InputType;
+import android.view.View;
+import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
+import android.widget.EditText;
+import androidx.activity.result.ActivityResult;
+import app.tauri.annotation.ActivityCallback;
+import app.tauri.annotation.Command;
+import app.tauri.annotation.TauriPlugin;
+import app.tauri.plugin.Invoke;
+import app.tauri.plugin.JSObject;
+import app.tauri.plugin.Plugin;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/** Only called by the native bridge. No WebView plugin permission, secret getter or path API. */
+@TauriPlugin
+public final class CorePlugin extends Plugin {
+    private final Activity host;
+    private final CredentialStore store;
+    private final AtomicBoolean busy = new AtomicBoolean();
+    private byte[] pending;
+
+    public CorePlugin(Activity activity) {
+        super(activity);
+        if (!"com.lifeos.review.v15.core".equals(activity.getPackageName())) throw new SecurityException();
+        host = activity;
+        store = new CredentialStore(new AndroidCredentialBackend(activity));
+    }
+
+    private boolean acquire(Invoke call) {
+        if (busy.compareAndSet(false, true)) return true;
+        call.reject("core_busy");
+        return false;
+    }
+
+    private void end(Invoke call, String state) {
+        pending = null;
+        busy.set(false);
+        if (state == null) { call.reject("core_unavailable"); return; }
+        JSObject result = new JSObject();
+        result.put("state", state);
+        call.resolve(result);
+    }
+
+    @Command public void credential(Invoke call) {
+        if (!acquire(call)) return;
+        host.runOnUiThread(() -> {
+            try {
+                String action = call.getArgs().getString("action");
+                if ("status".equals(action)) {
+                    end(call, store.load() == null ? "empty" : "stored");
+                    return;
+                }
+                boolean clear = "clear".equals(action);
+                if (!clear && !"enter".equals(action)) throw new SecurityException();
+                EditText input = new EditText(host);
+                input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+                input.setSingleLine(true);
+                input.setSaveEnabled(false);
+                if (Build.VERSION.SDK_INT >= 26) {
+                    input.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
+                    input.setImeOptions(EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+                }
+                AlertDialog.Builder builder = new AlertDialog.Builder(host)
+                    .setTitle(clear ? "清除這個 App 的 Gemini 金鑰？" : "輸入或更新 Gemini 金鑰")
+                    .setMessage(clear ? "不會撤銷服務端的金鑰。" : "只在本機加密保管，會取代原金鑰。這一步不會連線。")
+                    .setOnCancelListener(d -> { input.getText().clear(); end(call,"cancelled"); })
+                    .setNegativeButton("取消", (d,i) -> { input.getText().clear(); end(call,"cancelled"); })
+                    .setPositiveButton(clear ? "確認清除" : "儲存在本機", (d,i) -> {
+                        try {
+                            store.replace(clear ? null : input.getText().toString());
+                            end(call, clear ? "empty" : "stored");
+                        } catch (Exception ignored) { end(call,null); }
+                        finally { input.getText().clear(); }
+                    });
+                if (!clear) builder.setView(input);
+                AlertDialog dialog = builder.create();
+                dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                dialog.show();
+            } catch (Exception ignored) { end(call,null); }
+        });
+    }
+
+    @Command public void document(Invoke call) {
+        if (!acquire(call)) return;
+        host.runOnUiThread(() -> {
+            try {
+                pending = call.getArgs().getString("document").getBytes(StandardCharsets.UTF_8);
+                Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType("application/json")
+                    .putExtra(Intent.EXTRA_LOCAL_ONLY, true)
+                    .putExtra(Intent.EXTRA_TITLE, "Life-OS-Core.json");
+                startActivityForResult(call, intent, "created");
+            } catch (Exception ignored) { end(call,null); }
+        });
+    }
+
+    @ActivityCallback public void created(Invoke call, ActivityResult result) {
+        if (result.getResultCode() != Activity.RESULT_OK) { end(call, "cancelled"); return; }
+        byte[] bytes = pending;
+        new Thread(() -> {
+            try {
+                Uri uri = result.getData().getData();
+                if (bytes == null || !"content".equals(uri.getScheme())) throw new SecurityException();
+                try (OutputStream out = host.getContentResolver().openOutputStream(uri, "wt")) {
+                    out.write(bytes);
+                    out.flush();
+                }
+                end(call,"written");
+            } catch (Exception ignored) { end(call,null); }
+        }).start();
+    }
+}

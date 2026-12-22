@@ -1,0 +1,137 @@
+use super::*;
+
+fn prefs(gen: i64) -> Value {
+    json!({"kind":"local","change":{"kind":"set_preferences","generation":gen,"tone":5,"font":1,"locale":"ja","frequency":"month","days":365,"last_review_day":"2026-11-30"}})
+}
+
+#[tokio::test]
+async fn core_real_database_identity_generation_cas_and_reopen() {
+    let (_temp, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let ready = api.ready().await.unwrap();
+    assert_eq!(ready["schema_version"], 15002);
+    assert_eq!(ready["application_id"], "com.lifeos.review.v15.core");
+    assert!(!native_identity_matches(
+        APP,
+        Path::new("/data/user/0/com.lifeos.review.v15.a")
+    ));
+    assert!(!native_identity_matches(
+        "com.lifeos.review.v15.a",
+        Path::new("/data/user/0/com.lifeos.review.v15.core")
+    ));
+    let handle = api.begin(input(prefs(0))).await.unwrap();
+    let mut bad = prefs(0);
+    bad["change"]["days"] = json!(2);
+    assert!(api
+        .submit(handle["handle"].as_str().unwrap(), input(bad))
+        .await
+        .is_err());
+    let receipt = save(&api, prefs(0)).await;
+    assert_eq!(receipt["state"], "committed_current");
+    assert!(receipt["result_id"].is_null());
+    assert!(api.begin(input(prefs(0))).await.is_err());
+    let stale = api
+        .submit(handle["handle"].as_str().unwrap(), input(prefs(0)))
+        .await
+        .unwrap_err();
+    assert_eq!(stale.code, "core_stale_settings");
+    let operations = api.operations().await.unwrap();
+    assert!(operations
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|o| o["view"]["state"] == "not_applied" && o["kind"] == "set_preferences"));
+    let mut wrong = prefs(1);
+    wrong["change"]["days"] = json!(366);
+    assert!(api.begin(input(wrong)).await.is_err());
+    drop(api);
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    let stored = api.local().await.unwrap();
+    assert_eq!(stored["preferences"]["generation"], 1);
+    assert_eq!(stored["preferences"]["days"], 365);
+    assert_eq!(stored["preferences"]["last_review_day"], "2026-11-30");
+    assert_eq!(stored["preferences"]["locale"], "ja");
+}
+
+#[tokio::test]
+async fn core_named_revision_reminder_and_skip_scrub() {
+    let (_temp, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m=save(&api,json!({"kind":"named","title":"舊標題","moment":{"kind":"moment_create","content":"合成野餐"}})).await;
+    let id = m["result_id"].as_str().unwrap();
+    let rev = m["revision"].as_str().unwrap();
+    let v=save(&api,json!({"kind":"u_create","body":"本人觀點","sources":[{"action":"add","source":id,"revision":rev,"role":"start"}]})).await;
+    let uid = v["result_id"].as_str().unwrap();
+    let urev = v["revision"].as_str().unwrap();
+    let note = json!({"kind":"local","change":{"kind":"set_view_flags","id":uid,"expected":urev,"generation":0,"paused":true,"reminder":"記得帶水"}});
+    let skip = json!({"kind":"local","change":{"kind":"set_moment_flags","id":id,"expected":rev,"generation":0,"skipped":true}});
+    for r in [note.clone(), skip.clone()] {
+        assert_eq!(save(&api, r.clone()).await["state"], "committed_current");
+        assert!(api.begin(input(r)).await.is_err());
+    }
+    let corrected=save(&api,json!({"kind":"named","title":"新標題","moment":{"kind":"moment_correct","id":id,"expected":rev,"content":"合成野餐"}})).await;
+    assert_eq!(corrected["state"], "committed_current");
+    drop(api);
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    let flags = api.local().await.unwrap();
+    assert_eq!(flags["views"][uid]["reminder"], "記得帶水");
+    assert_eq!(flags["moments"][id]["skipped"], true);
+    assert_eq!(api.moment(id, Some(rev)).await.unwrap()["name"], "舊標題");
+    assert_eq!(
+        api.moments(10, None).await.unwrap()["items"][0]["name"],
+        "新標題"
+    );
+    let doc = api.snapshot(None).await.unwrap();
+    assert_eq!(doc["manifest"]["counts"]["momentTitles"], 2);
+    assert_eq!(doc["manifest"]["omittedByPolicy"]["privateReminders"], 1);
+    assert!(!doc.to_string().contains("記得帶水"));
+    assert!(doc["momentTitles"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|v| v["revision"] == rev && v["title"] == "舊標題"));
+    let proof = Some((
+        doc["exportedAt"].as_str().unwrap(),
+        doc["manifest"]["bundleDigest"].as_str().unwrap(),
+    ));
+    assert_eq!(api.snapshot(proof).await.unwrap(), doc);
+    assert!(api
+        .snapshot(Some(("2000-01-01T00:00:00Z", "")))
+        .await
+        .is_err());
+    let mut old = skip;
+    old["change"]["generation"] = json!(1);
+    assert!(api.begin(input(old)).await.is_err());
+    assert!(!api
+        .export_fixture()
+        .await
+        .unwrap()
+        .to_string()
+        .contains("記得帶水"));
+    let deleted = save(
+        &api,
+        json!({"kind":"moment_delete","id":id,"expected":corrected["revision"]}),
+    )
+    .await;
+    assert_eq!(
+        api.snapshot(proof).await.unwrap_err().code,
+        "core_export_changed"
+    );
+    assert_eq!(deleted["state"], "committed_deleted");
+    assert!(api.local().await.unwrap()["moments"][id].is_null());
+    assert_eq!(
+        api.understanding(uid, None).await.unwrap()["refs"][0]["state"],
+        "removed"
+    );
+    assert_eq!(
+        save(&api, json!({"kind":"u_delete","id":uid,"expected":urev})).await["state"],
+        "committed_deleted"
+    );
+    assert!(api.local().await.unwrap()["views"][uid].is_null());
+    assert!(!api
+        .export_fixture()
+        .await
+        .unwrap()
+        .to_string()
+        .contains("標題"));
+}

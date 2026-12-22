@@ -104,7 +104,7 @@ fn metadata(path: &Path, stage: &str) -> Result<Meta, MigrationError> {
 }
 fn dir(root: &Path) -> Result<Meta, MigrationError> {
     root_path::check(root, root_path::Stage::Preflight).map_err(|s| fail(&s))?;
-    if root.file_name() != Some(std::ffi::OsStr::new("v15-a")) {
+    if root.file_name() != Some(std::ffi::OsStr::new(LEAF)) {
         return Err(stop("root_identity"));
     }
     let m = metadata(root, "root_meta")?;
@@ -254,7 +254,7 @@ fn qualify(control: &ControlledSyntheticRoot, b: &Before) -> Result<FreshReceipt
     if first.format != "life-os/a-lock-only-completion-20261205/1"
         || first.stage != "intent"
         || first.application_id != APP
-        || first.root_leaf != "v15-a"
+        || first.root_leaf != LEAF
         || !time_ok(&first.at)
         || first.lock != b.lock.meta
         || first.before.lock != first.lock
@@ -280,7 +280,7 @@ fn qualify(control: &ControlledSyntheticRoot, b: &Before) -> Result<FreshReceipt
     if receipt.format != FORMAT
         || receipt.contract_id != CONTRACT
         || receipt.application_id != APP
-        || receipt.schema_version != 15001
+        || receipt.schema_version != VERSION
         || !id_ok(&receipt.profile_id, "")
         || receipt.initialized_at != first.at
         || receipt.ddl_digest != DDL_HASH
@@ -298,7 +298,7 @@ fn qualify(control: &ControlledSyntheticRoot, b: &Before) -> Result<FreshReceipt
         || !matches!(page, 1 | 512 | 1024 | 2048 | 4096 | 8192 | 16384 | 32768)
         || header[18] != 1
         || header[19] != 1
-        || u32::from_be_bytes(header[60..64].try_into().unwrap()) != 15001
+        || u32::from_be_bytes(header[60..64].try_into().unwrap()) != VERSION as u32
     {
         return Err(stop("header"));
     }

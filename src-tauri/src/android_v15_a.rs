@@ -19,6 +19,8 @@ async fn host(app: &tauri::AppHandle, state: &AndroidState) -> Result<Arc<Api>, 
     init.as_ref().unwrap().clone()
 }
 enum Call {
+    #[cfg(feature="android-v15-full")]
+    Core(super::full_ipc::Command),
     Storage,
     Moments(usize,Option<String>), Moment(String,Option<String>),
     Understandings(usize,Option<String>), Understanding(String,Option<String>), ByMoment(String),
@@ -37,6 +39,15 @@ async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -
     owned_job(move || tauri::async_runtime::block_on(async move {
         let api=host(&app,&state).await?;
         let result=match call {
+            #[cfg(feature="android-v15-full")]
+            Call::Core(super::full_ipc::Command::Credential{action})=>return crate::full_mobile::credential(&app,action),
+            #[cfg(feature="android-v15-full")]
+            Call::Core(super::full_ipc::Command::Export{at,digest,confirmed:true})=>{
+                let doc=api.snapshot(Some((&at,&digest))).await.map_err(public_error)?;
+                return crate::full_mobile::document(&app,doc);
+            }
+            #[cfg(feature="android-v15-full")]
+            Call::Core(r)=>r.run(&api).await,
             Call::Storage=>api.ready().await,
             Call::Moments(n,c)=>api.moments(n,c.as_deref()).await,
             Call::Moment(id,r)=>api.moment(&id,r.as_deref()).await,
@@ -54,55 +65,74 @@ async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -
         result.map_err(public_error)
     })).await?
 }
+#[cfg(feature="android-v15-full")]
+#[tauri::command]
+pub(crate) async fn v15_core(window: WebviewWindow,state:State<'_,Arc<AndroidState>>, request:super::full_ipc::Command)->Result<Value,String>{
+    dispatch(window,state.inner().clone(),Call::Core(request)).await
+}
+
+#[cfg(feature="android-v15-understanding-a")]
 #[tauri::command]
 pub(crate) async fn v15_a_storage_status(window: WebviewWindow, state: State<'_,Arc<AndroidState>>) -> Result<Value,String> {
     dispatch(window,state.inner().clone(),Call::Storage).await
 }
+#[cfg(feature="android-v15-understanding-a")]
 #[tauri::command]
 pub(crate) async fn v15_a_moment_list(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, limit: Option<usize>, cursor: Option<String>) -> Result<Value,String> {
     dispatch(window,state.inner().clone(),Call::Moments(limit.unwrap_or(10),cursor)).await
 }
+#[cfg(feature="android-v15-understanding-a")]
 #[tauri::command]
 pub(crate) async fn v15_a_moment_get(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, id: String, revision: Option<String>) -> Result<Value,String> {
     dispatch(window,state.inner().clone(),Call::Moment(id,revision)).await
 }
+#[cfg(feature="android-v15-understanding-a")]
 #[tauri::command]
 pub(crate) async fn v15_a_understanding_list(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, limit: Option<usize>, cursor: Option<String>) -> Result<Value,String> {
     dispatch(window,state.inner().clone(),Call::Understandings(limit.unwrap_or(10),cursor)).await
 }
+#[cfg(feature="android-v15-understanding-a")]
 #[tauri::command]
 pub(crate) async fn v15_a_understanding_get(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, id: String, revision: Option<String>) -> Result<Value,String> {
     dispatch(window,state.inner().clone(),Call::Understanding(id,revision)).await
 }
+#[cfg(feature="android-v15-understanding-a")]
 #[tauri::command]
 pub(crate) async fn v15_a_understanding_by_moment(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, id: String) -> Result<Value,String> {
     dispatch(window,state.inner().clone(),Call::ByMoment(id)).await
 }
+#[cfg(feature="android-v15-understanding-a")]
 #[tauri::command]
 pub(crate) async fn v15_a_begin_edit(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, request: Input) -> Result<Value,String> {
     dispatch(window,state.inner().clone(),Call::Begin(request)).await
 }
+#[cfg(feature="android-v15-understanding-a")]
 #[tauri::command]
 pub(crate) async fn v15_a_abandon_edit(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, handle: String) -> Result<Value,String> {
     dispatch(window,state.inner().clone(),Call::Abandon(handle)).await
 }
+#[cfg(feature="android-v15-understanding-a")]
 #[tauri::command]
 pub(crate) async fn v15_a_submit(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, handle: String, request: Input) -> Result<Value,String> {
     dispatch(window,state.inner().clone(),Call::Submit(handle,request)).await
 }
+#[cfg(feature="android-v15-understanding-a")]
 #[tauri::command]
 pub(crate) async fn v15_a_operation_status(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, op_id: String) -> Result<Value,String> {
     dispatch(window,state.inner().clone(),Call::Status(op_id)).await
 }
+#[cfg(feature="android-v15-understanding-a")]
 #[tauri::command]
 pub(crate) async fn v15_a_operation_list(window: WebviewWindow, state: State<'_,Arc<AndroidState>>) -> Result<Value,String> {
     dispatch(window,state.inner().clone(),Call::Operations).await
 }
+#[cfg(feature="android-v15-understanding-a")]
 #[tauri::command]
 pub(crate) async fn v15_a_resolve_pending(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, op_id: String, confirmed: bool) -> Result<Value,String> {
     if !confirmed { return Err("a_confirmation_required".into()); }
     dispatch(window,state.inner().clone(),Call::Resolve(op_id)).await
 }
+#[cfg(feature="android-v15-understanding-a")]
 #[tauri::command]
 pub(crate) async fn v15_a_acknowledge_operation(window: WebviewWindow, state: State<'_,Arc<AndroidState>>, op_id: String, confirmed: bool) -> Result<Value,String> {
     dispatch(window,state.inner().clone(),Call::Acknowledge(op_id,confirmed)).await

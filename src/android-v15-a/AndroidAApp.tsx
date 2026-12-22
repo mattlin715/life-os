@@ -11,6 +11,7 @@ import { atStart, changes } from "./sourceChanges";
 import { AFlow, snapshot, type Prepared } from "./flow";
 import { type Draft, request, valid } from "./draft";
 import {
+  day,
   clean,
   current,
   unchanged,
@@ -42,6 +43,12 @@ import {
   identity,
   type Item,
 } from "../android-v15-full/selection";
+import {
+  emptyLocal,
+  toSettings,
+  type LocalChange,
+  type LocalState,
+} from "../android-v15-full/local";
 const full = import.meta.env.VITE_LIFE_OS_FULL === "1";
 const nav = [
   ["home", "今天"],
@@ -99,8 +106,83 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
     text: string;
   } | null>(null);
   const [lastReview, markReview] = useState<Date | null>(null);
+  const [savedLocal, setLocal] = useState(emptyLocal);
+  function showLocal(v: LocalState) {
+    setLocal(v);
+    const p = v.preferences;
+    setPrefs(p ? { ...p, invite: p.frequency !== "off" } : defaults);
+    markReview(
+      p?.last_review_day ? new Date(p.last_review_day + "T12:00:00") : null,
+    );
+    setPaused([
+      ...Object.keys(v.moments).filter((k) => v.moments[k].skipped),
+      ...Object.keys(v.views).filter((k) => v.views[k].paused),
+    ]);
+    setNotes(
+      Object.fromEntries(
+        Object.entries(v.views).flatMap(([k, r]) =>
+          r.reminder ? [[k, r.reminder]] : [],
+        ),
+      ),
+    );
+  }
+  function changeLocal(change: LocalChange, done?: () => void) {
+    if (!canWrite || active.current.key !== key || locked.current) return;
+    void act(async () => {
+      flow.beginNewIntent();
+      let ok = false;
+      try {
+        const r = await flow.save({ kind: "local", change });
+        ok = r.state === "committed_current";
+        if (!ok && r.state !== "not_applied") setUnknown(true);
+      } catch {
+        if (flow.business.state === "unknown") setUnknown(true);
+      }
+      try {
+        const local = await store.local!();
+        const operations = await store.operations();
+        showLocal(local);
+        setOps(operations);
+        restoreNote(null);
+        if (ok) {
+          if (active.current.key === key) done?.();
+        } else {
+          say(
+            flow.business.state === "idle"
+              ? "資料已變更，請核對後再操作。"
+              : "結果待核對，請到設定查看保存結果。",
+          );
+          if (active.current.key === key) receipts();
+        }
+      } catch {
+        setReady(false);
+        setFailure(storageFailureCode("core_read_failed"));
+      }
+    });
+  }
+  function updateView(
+    id: string,
+    paused: boolean,
+    reminder: string | null,
+    done?: () => void,
+  ) {
+    const target = data.thoughts.find((t) => t.id === id);
+    if (target)
+      changeLocal(
+        {
+          kind: "set_view_flags",
+          id,
+          expected: target.revision,
+          generation: savedLocal.views[id]?.generation ?? 0,
+          paused,
+          reminder,
+        },
+        done,
+      );
+  }
   function review(root?: Item, linked?: Understanding) {
-    markReview(new Date());
+    if (canWrite && savedLocal.preferences?.last_review_day !== day(new Date()))
+      changeLocal(toSettings(prefs, savedLocal.preferences, day(new Date())));
     if (!session.picks.length) {
       const selection = startSelection(root);
       if (linked)
@@ -135,7 +217,22 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
     document.documentElement.lang = "zh-Hant";
     let live = true;
     (async () => {
-      await store.ready();
+      const readyState = await store.ready();
+      if (full) {
+        const expected = readyState as typeof readyState & {
+          schema_version?: number;
+          application_id?: string;
+        };
+        if (
+          expected.application_id !== "com.lifeos.review.v15.core" ||
+          expected.schema_version !== 15002 ||
+          expected.synthetic_only !== true ||
+          !store.local
+        )
+          throw Error("core_identity");
+        const initial = await store.local();
+        if (live) showLocal(initial);
+      }
       if (!live) return;
       const operations = await store.operations(),
         entries = await library(store);
@@ -172,6 +269,10 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
       const entries = await library(store);
       setOps(operations);
       setData(entries);
+      if (full) {
+        showLocal(await store.local!());
+        return;
+      }
       const liveIds = new Set(
         [...entries.moments, ...entries.thoughts].map((x) => x.id),
       );
@@ -410,18 +511,38 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
     return (
       <button
         onClick={() => {
+          if (full) {
+            const remove = () => {
+              if (!off)
+                selectSession((prev) => ({
+                  ...prev,
+                  reading: false,
+                  picks: withdraw(
+                    prev.picks,
+                    prev.picks.filter((p) => p.ref.id === id).map((p) => p.ref),
+                  ),
+                }));
+            };
+            if (u) updateView(id, !off, notes[id] ?? null, remove);
+            else {
+              const item = data.moments.find((m) => m.id === id);
+              if (item)
+                changeLocal(
+                  {
+                    kind: "set_moment_flags",
+                    id,
+                    expected: item.revision,
+                    generation: savedLocal.moments[id]?.generation ?? 0,
+                    skipped: !off,
+                  },
+                  remove,
+                );
+            }
+            return;
+          }
           setPaused((prev) =>
             off ? prev.filter((v) => v !== id) : [...prev, id],
           );
-          if (!off && full)
-            selectSession((prev) => ({
-              ...prev,
-              reading: false,
-              picks: withdraw(
-                prev.picks,
-                prev.picks.filter((p) => p.ref.id === id).map((p) => p.ref),
-              ),
-            }));
         }}
       >
         {off ? "恢復列入回看" : u ? "先放一放" : "回看時先略過"}
@@ -489,7 +610,12 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
           <button
             disabled={!canWrite}
             onClick={() =>
-              start({ kind: "moment", target: m, content: m.content })
+              start({
+                kind: "moment",
+                target: m,
+                content: m.content,
+                name: m.name ?? undefined,
+              })
             }
           >
             更正片刻
@@ -527,8 +653,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
         {full && !notes[u.id] && removedNote?.id === u.id && (
           <button
             onClick={() => {
-              setNotes({ ...notes, [u.id]: removedNote.text });
-              restoreNote(null);
+              updateView(u.id, paused.includes(u.id), removedNote.text);
             }}
           >
             復原小提醒
@@ -536,7 +661,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
         )}
         {notes[u.id] && (
           <section className="panel">
-            <small>我的小提醒 · 本次開啟</small>
+            <small>我的小提醒{!full && " · 本次開啟"}</small>
             <p className="prose">{notes[u.id]}</p>
           </section>
         )}
@@ -876,7 +1001,14 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
                 <button
                   className="wide"
                   onClick={() => {
-                    if (full) markReview(new Date());
+                    if (full && canWrite)
+                      changeLocal(
+                        toSettings(
+                          prefs,
+                          savedLocal.preferences,
+                          day(new Date()),
+                        ),
+                      );
                     setMf(range);
                     go({ page: "moments" });
                   }}
@@ -1026,10 +1158,9 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
             <Settings
               page={route.page}
               value={prefs}
-              apply={(p) => {
-                setPrefs(p);
-                back();
-              }}
+              apply={(p) =>
+                changeLocal(toSettings(p, savedLocal.preferences), back)
+              }
               open={(page) => go({ page })}
               back={back}
               receipts={receipts}
@@ -1053,12 +1184,19 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
               value={notes[route.id]}
               back={back}
               commit={(s) => {
-                if (full)
-                  restoreNote(
-                    !s && notes[route.id]
-                      ? { id: route.id, text: notes[route.id] }
-                      : null,
+                if (full) {
+                  updateView(
+                    route.id,
+                    paused.includes(route.id),
+                    s || null,
+                    () => {
+                      if (!s && notes[route.id])
+                        restoreNote({ id: route.id, text: notes[route.id] });
+                      back();
+                    },
                   );
+                  return;
+                }
                 setNotes({ ...notes, [route.id]: s });
                 back();
               }}

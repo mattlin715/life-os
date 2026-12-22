@@ -1,11 +1,12 @@
 """Local Chromium only, using the project's fresh synthetic month fixture."""
 import json
+from inspect_export import validate
 from pathlib import Path
 import subprocess
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-url = 'http://127.0.0.1:4221'
+url = 'http://127.0.0.1:4221' if len(sys.argv)==3 else 'http://127.0.0.1:4217'
 out = Path(sys.argv[2])
 out.mkdir()
 external, errors, steps = [], [], []
@@ -14,7 +15,7 @@ proc = subprocess.Popen([sys.argv[1], 'v15_month_browser_fixture', '--ignored', 
 
 
 def invoke(command, args):
-    assert command.startswith('v15_a_')
+    assert command == 'v15_core'
     proc.stdin.write(json.dumps(dict(command=command, args=args))+'\n')
     proc.stdin.flush()
     for line in proc.stdout:
@@ -31,6 +32,8 @@ def btn(name):
 
 def tap(name):
     btn(name).click()
+    if name in {'留下這個設定','留下小提醒','移除小提醒','復原小提醒','選片刻與理解，一起回看','回看時先略過'}:
+        expect(btn('Life OS')).to_be_enabled(timeout=20000)
 
 
 def snap(name):
@@ -41,6 +44,7 @@ def snap(name):
 
 
 try:
+    invoke("v15_core", {"request": {"op": "storage_status"}})  # finish seeding before UI timings
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path='/usr/bin/chromium', chromium_sandbox=True)
         p = b.new_page(viewport=dict(width=390, height=844), timezone_id='Asia/Taipei')
@@ -139,6 +143,41 @@ try:
         btn('寫下片刻').wait_for(timeout=45000)
         expect(btn('接續上次選好的內容')).to_have_count(0)
         expect(p.get_by_role('button', name='放棄草稿')).to_have_count(0)
+        tap('設定')
+        tap('回看與提醒')
+        expect(p.locator('main input')).to_have_value('365')
+        expect(p.locator('select').first).to_have_value('off')
+        tap('Life OS')
+        tap('我的理解')
+        p.locator('button.row').filter(has_text='散步時的想法 12').click()
+        expect(p.get_by_text('合成提醒',exact=True)).to_be_visible()
+        tap('Life OS')
+        tap('寫下片刻')
+        p.locator('#moment-name').fill('小小的決定')
+        p.locator('#a-body').fill('今天試了一件沒試過的事。')
+        p.locator('.actions button').click()
+        expect(p.get_by_role('heading', name='小小的決定', exact=True)).to_be_visible(timeout=20000)
+        snap('named')
+        p.get_by_text('管理這個片刻',exact=False).click()
+        tap('回看時先略過')
+        expect(btn('恢復列入回看')).to_be_visible(timeout=20000)
+        p.reload()
+        btn('寫下片刻').wait_for(timeout=45000)
+        p.locator('button.row').filter(has_text='小小的決定').click()
+        p.get_by_text('管理這個片刻',exact=False).click()
+        expect(btn('恢復列入回看')).to_be_visible()
+        tap('設定')
+        tap('查看版本與匯出')
+        p.get_by_label('哪類記錄').select_option(label='片刻')
+        p.get_by_label('名稱或正文').fill('小小的決定')
+        expect(p.get_by_text('找到 1 個版本')).to_be_visible()
+        expect(p.get_by_text('合成提醒',exact=True)).to_have_count(0)
+        snap('inspect')
+        doc=invoke('v15_core',dict(request=dict(op='inspect')))
+        validate(doc,full=True)
+        assert '合成提醒' not in json.dumps(doc,ensure_ascii=False)
+        assert '清除後不該找到的字串' not in json.dumps(doc,ensure_ascii=False)
+        assert len(doc['momentTitles'])==1
         assert not errors and not external, (errors, external)
         (out/'checks.json').write_text(json.dumps(dict(browser=b.version, steps=steps, errors=errors,
                                                        external=external), ensure_ascii=False, indent=2)+'\n')

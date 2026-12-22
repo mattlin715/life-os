@@ -106,7 +106,7 @@ function Citation({
         <summary>
           {date(m.created_at)}
           <br />
-          {excerpt(m.content, 36)}
+          {m.name??excerpt(m.content, 36)}
         </summary>
         <p className="prose">{m.content}</p>
       </details>
@@ -249,6 +249,7 @@ export function MomentReader({
     <>
       <small>{date(m.created_at)}</small>
       <h1>{revision ? "當時引用的片刻" : "記下的片刻"}</h1>
+      {m.name&&<h1>{m.name}</h1>}
       <p className="a-prose prose lead">{m.content}</p>
       {revision ? (
         <>

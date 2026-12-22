@@ -1,3 +1,4 @@
+import { PrivateTools } from "./PrivateTools";
 import React, { useState } from "react";
 import { tones, fonts, type Prefs } from "../android-v15-a/Preferences";
 type Page = "appearance" | "schedule" | "language";
@@ -39,11 +40,10 @@ export function Settings({
         </button>
         <section className="panel">
           <h2>本機資料</h2>
-          <p>
-            僅限合成資料。設定、暫放與提醒目前只在本次開啟期間有效。沒有背景通知。
-          </p>
+          <p>僅限合成資料。設定、暫放與提醒只留在這部裝置。沒有背景通知。</p>
           <button onClick={receipts}>確認保存結果</button>
         </section>
+        <PrivateTools />
       </>
     );
   return (

@@ -41,7 +41,7 @@ fn shape(before: &Before) -> Result<(), MigrationError> {
 }
 fn inspect(control: &ControlledSyntheticRoot) -> Result<Before, MigrationError> {
     let root=&control.root;
-    if root.file_name()!=Some(std::ffi::OsStr::new("v15-a")) {
+    if root.file_name()!=Some(std::ffi::OsStr::new(LEAF)) {
         return Err(fail("a_init_repair_shape_preserved"));
     }
     root_path::check(root,root_path::Stage::Initialize).map_err(|s|fail(&s))?;
@@ -102,7 +102,7 @@ pub(super) async fn complete_with_hook(
     // Preserve intent + original zero bytes/hash/metadata before any DB write.
     let mut record=fresh_file(&evidence)?;
     append(&mut record,json!({"format":"life-os/a-lock-only-completion-20261205/1",
-        "stage":"intent","at":at,"application_id":APP,"root_leaf":"v15-a",
+        "stage":"intent","at":at,"application_id":APP,"root_leaf":LEAF,
         "before":before,"lock":before.lock,"lock_content_hex":"",
         "lock_sha256":sha256_hex(&bytes),"authority":"Founder in-session 2026-12-05; fixed candidate evidence",
         "scope":"complete only the original empty-lock initialization; no DB or receipt recovery"}))?;
@@ -145,7 +145,7 @@ mod tests {
     fn init_repair_owner_and_identity_metadata_are_required() {
         let base=tempfile::tempdir().unwrap();
         fs::set_permissions(base.path(),fs::Permissions::from_mode(0o700)).unwrap();
-        let root=base.path().join("v15-a");
+        let root=base.path().join(LEAF);
         fs::create_dir(&root).unwrap();fs::set_permissions(&root,fs::Permissions::from_mode(0o700)).unwrap();
         drop(fresh_file(&root.join(LOCK)).unwrap());
         let before=inspect(&ControlledSyntheticRoot::fixture_native_context(&root)).unwrap();

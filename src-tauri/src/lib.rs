@@ -88,7 +88,28 @@ pub fn run() {
         .expect("error while running the isolated synthetic Android A candidate");
 }
 
-#[cfg(all(target_os = "android", not(feature = "android-v15-understanding-a")))]
+#[cfg(all(feature="android-v15-full",any(feature="android-v15-understanding-a",feature="android-pilot",feature="desktop-schema-v5",feature="founder-schema-v5")))]
+compile_error!("Full must use a separate target without older activation features.");
+
+#[cfg(all(target_os="android",feature="android-v15-full"))]
+mod full_mobile;
+#[cfg(all(target_os="android",feature="android-v15-full"))]
+const _: () = assert!(!tauri::is_dev(), "Core requires its own embedded assets.");
+
+#[cfg(all(target_os="android",feature="android-v15-full"))]
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    tauri::Builder::default()
+        .plugin(full_mobile::init())
+        .manage(std::sync::Arc::new(schema_v5_migration::a_f1_host::android::AndroidState::default()))
+        .invoke_handler(tauri::generate_handler![
+            schema_v5_migration::a_f1_host::android::v15_core,
+        ])
+        .run(tauri::generate_context!())
+        .expect("isolated Core startup failed");
+}
+
+#[cfg(all(target_os = "android", not(any(feature = "android-v15-understanding-a", feature="android-v15-full"))))]
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let builder = tauri::Builder::default();

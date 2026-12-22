@@ -32,10 +32,10 @@ async fn p0_restart_entry(root: &Path) -> Result<Owner, AdmissionFailure> {
 
 #[test]
 fn p0_native_package_binding_uses_os_data_dir_not_receipt_claim() {
-    assert!(native_identity_matches(APP, Path::new("/data/user/0/com.lifeos.review.v15.a")));
-    assert!(native_identity_matches(APP, Path::new("/data/user/10/com.lifeos.review.v15.a")));
+    assert!(native_identity_matches(APP, &Path::new("/data/user/0").join(APP)));
+    assert!(native_identity_matches(APP, &Path::new("/data/user/10").join(APP)));
     assert!(!native_identity_matches(APP, Path::new("/data/user/0/com.lifeos.review.m2c")));
-    assert!(!native_identity_matches("com.lifeos.review.m2c", Path::new("/data/user/0/com.lifeos.review.v15.a")));
+    assert!(!native_identity_matches("com.lifeos.review.m2c", &Path::new("/data/user/0").join(APP)));
 }
 
 #[tokio::test]

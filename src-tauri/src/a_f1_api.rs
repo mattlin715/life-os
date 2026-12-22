@@ -14,6 +14,12 @@ pub(crate) enum SourceInput {
 #[derive(Clone, Debug, Deserialize)]
 #[serde(tag = "kind", deny_unknown_fields)]
 pub(crate) enum Input {
+    #[cfg(feature="android-v15-full")]
+    #[serde(rename="local")]
+    Local { change:local::Change },
+    #[cfg(feature="android-v15-full")]
+    #[serde(rename="named")]
+    Named {title:Option<String>,moment:MomentInput},
     #[serde(rename = "moment_create")]
     Moment { content: String },
     #[serde(rename = "moment_correct")]
@@ -29,6 +35,17 @@ pub(crate) enum Input {
     #[serde(rename = "moment_create_linked")]
     LinkedMoment { content: String, understanding: String, expected: String },
 }
+#[cfg(feature="android-v15-full")]
+#[derive(Clone, Debug, Deserialize)]
+#[serde(tag="kind",deny_unknown_fields)]
+pub(crate) enum MomentInput {
+    #[serde(rename="moment_create")]
+    New{content:String},
+    #[serde(rename="moment_correct")]
+    Edit{id:String,expected:String,content:String},
+    #[serde(rename="moment_create_linked")]
+    Linked{understanding:String,expected:String,content:String},
+}
 impl Input {
     fn request(self) -> Request {
         let choices = |sources: Vec<SourceInput>| sources.into_iter().map(|s| match s {
@@ -36,6 +53,14 @@ impl Input {
             SourceInput::Keep { ordinal } => SourceChoice::Keep(ordinal),
         }).collect();
         match self {
+            #[cfg(feature="android-v15-full")]
+            Self::Local{change}=>Request::Local(change),
+            #[cfg(feature="android-v15-full")]
+            Self::Named{title,moment}=>Request::Named{title,base:Box::new(match moment{
+                MomentInput::New{content}=>Request::Moment{content},
+                MomentInput::Edit{id,expected,content}=>Request::CorrectMoment{id,expected,content},
+                MomentInput::Linked{understanding,expected,content}=>Request::LinkedMoment{understanding,expected,content}
+            })},
             Self::Moment { content } => Request::Moment { content },
             Self::CorrectMoment { id, expected, content } => Request::CorrectMoment { id, expected, content },
             Self::DeleteMoment { id, expected } => Request::DeleteMoment { id, expected },
@@ -63,9 +88,32 @@ impl Api {
     pub(super) fn new(owner: Owner) -> Self {
         Self { owner: Arc::new(owner), handles: Mutex::new(HashMap::new()), cursors: Mutex::new(HashMap::new()) }
     }
+    #[cfg(feature="android-v15-full")]
+    pub(super) async fn snapshot(&self, proof:Option<(&str,&str)>)->Result<Value,MigrationError>{
+        let now=clock()?;
+        let mut at=now.as_str();
+        if let Some((stamp,_))=proof {
+            let t=time::OffsetDateTime::parse(stamp,&time::format_description::well_known::Rfc3339).map_err(|_|fail("core_export_time"))?;
+            let age=time::OffsetDateTime::now_utc()-t;
+            if age.is_negative() || age>time::Duration::minutes(10){return Err(fail("core_export_expired"))}
+            at=stamp;
+        }
+        let doc=portability::bundle(&self.owner,at).await?;
+        if let Some((_,hash))=proof {
+            if doc["manifest"]["bundleDigest"]!=hash{return Err(fail("core_export_changed"))}
+        }
+        Ok(doc)
+    }
+    #[cfg(feature="android-v15-full")]
+    pub(super) async fn local(&self)->Result<Value,MigrationError>{
+        let mut c=self.owner.read_connection().await?;
+        let data=local::read(&mut c).await?;
+        c.close().await.map_err(sql_fail)?;
+        Ok(data)
+    }
     pub(super) async fn ready(&self) -> Result<Value, MigrationError> {
         let c = self.owner.read_connection().await?; c.close().await.map_err(sql_fail)?;
-        Ok(json!({"state":"ready","contract_id":CONTRACT,"schema_version":15001,"application_id":APP,"synthetic_only":true,"capability":"v15-understanding-a"}))
+        Ok(json!({"state":"ready","contract_id":CONTRACT,"schema_version":VERSION,"application_id":APP,"synthetic_only":true,"capability":if VERSION==15002 {"v15-core"} else {"v15-understanding-a"}}))
     }
     pub(super) async fn begin(&self, input: Input) -> Result<Value, MigrationError> {
         let (h, impact) = self.owner.begin_with_impact(&input.request()).await?;
@@ -134,11 +182,19 @@ impl Api {
         let mut c = self.owner.read_connection().await?;
         let rows = sqlx::query("SELECT e.id,h.current_revision_id,e.content,e.created_at,e.updated_at,l.understanding_id,l.target_revision_id FROM experience_entries e JOIN source_heads h ON h.id=e.id LEFT JOIN a_understanding_followup_links l ON l.moment_id=e.id WHERE h.lifecycle_state='active' AND (e.created_at<? OR (e.created_at=? AND e.id<?)) ORDER BY e.created_at DESC,e.id DESC LIMIT ?")
             .bind(time).bind(time).bind(id).bind(limit as i64).fetch_all(&mut *c).await.map_err(sql_fail)?;
-        c.close().await.map_err(sql_fail)?;
         let items: Vec<_> = rows.iter().map(|r| json!({"id":r.get::<String,_>(0),"revision":r.get::<String,_>(1),"content":r.get::<String,_>(2),"created_at":r.get::<String,_>(3),"updated_at":r.get::<String,_>(4),
             "links":r.get::<Option<String>,_>(5).map(|id|
                 vec![json!({"understanding":id, "revision":r.get::<String,_>(6)})]
             ).unwrap_or_default()})).collect();
+        #[cfg(feature="android-v15-full")]
+        let items = {
+            let mut list=items;
+            for (row,item) in rows.iter().zip(list.iter_mut()){
+                item["name"]=json!(local::title(&mut c,row.get(1)).await?);
+            }
+            list
+        };
+        c.close().await.map_err(sql_fail)?;
         let next = if let Some(row)=rows.last() {
             let t=random_id("page_")?;
             self.cursors.lock().await.insert(t.clone(),Cursor { profile:self.owner.profile.receipt.profile_id.clone(), scope:"all-moments".into(), saved:row.get(3),id:row.get(0) });
@@ -153,6 +209,12 @@ impl Api {
         let links=sqlx::query("SELECT understanding_id,target_revision_id FROM a_understanding_followup_links WHERE moment_id=?").bind(id).fetch_all(&mut *c).await.map_err(sql_fail)?;
         let links:Vec<_>=links.into_iter().map(|r|json!({"understanding":r.get::<String,_>(0),"revision":r.get::<String,_>(1)})).collect();
         let result=json!({"id":id,"revision":row.get::<String,_>(0),"content":row.get::<String,_>(1),"created_at":row.get::<String,_>(2),"updated_at":row.get::<String,_>(3),"current_revision":row.get::<String,_>(4),"links":links});
+        #[cfg(feature="android-v15-full")]
+        let result = {
+            let mut item=result;
+            item["name"]=json!(local::title(&mut c,row.get(0)).await?);
+            item
+        };
         c.close().await.map_err(sql_fail)?;
         Ok(result)
     }

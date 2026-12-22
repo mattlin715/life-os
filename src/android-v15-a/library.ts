@@ -65,7 +65,7 @@ export function matches(
   const term = normalized(f.query.trim());
   return (
     !term ||
-    ("body" in row ? [displayTitle(row), row.body] : [row.content]).some((s) =>
+    ("body" in row ? [displayTitle(row), row.body] : [row.name??"", row.content]).some((s) =>
       normalized(s).includes(term),
     )
   );
@@ -124,7 +124,7 @@ export function remove(d: Writing, i: number): Writing {
   return { ...d, sources };
 }
 export function unchanged(d: Draft) {
-  if (d.kind === "moment") return d.target?.content === d.content;
+  if (d.kind === "moment") return d.target?.content === d.content && (d.name??"").trim()===(d.target?.name??"");
   return (
     d.target &&
     d.target.body === d.body &&

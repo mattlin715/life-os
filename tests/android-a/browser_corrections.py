@@ -10,6 +10,7 @@ from playwright.sync_api import sync_playwright, expect
 parser = argparse.ArgumentParser()
 parser.add_argument('--binary', required=True)
 parser.add_argument('--evidence-dir', type=Path, required=True)
+parser.add_argument('--full', action='store_true')
 args = parser.parse_args()
 out = args.evidence_dir
 out.mkdir()
@@ -18,7 +19,9 @@ cases = []
 
 
 def call(command, **params):
-    proc.stdin.write(json.dumps(dict(command='v15_a_'+command, args=params))+'\n')
+    wire = (dict(command='v15_core', args=dict(request=dict(op=command,**params)))
+            if args.full else dict(command='v15_a_'+command,args=params))
+    proc.stdin.write(json.dumps(wire)+'\n')
     proc.stdin.flush()
     for line in proc.stdout:
         if 'A_BRIDGE_REPLY ' in line:
@@ -35,10 +38,16 @@ def seed(**request):
 
 
 def bridge(command, params):
-    name = command.removeprefix('v15_a_')
+    if args.full:
+        assert command=='v15_core'
+        params = dict(params['request'])
+        name = params.pop('op')
+    else:
+        name = command.removeprefix('v15_a_')
     trace.append(name)
     if name == 'submit':
-        sent.append(params['request'])
+        submitted=params['request']
+        sent.append(submitted.get('moment',submitted))
     if name=='submit' and mode=='not_applied':
         # Transport-only terminal control. No real write or synthetic native receipt.
         call('abandon_edit',handle=params['handle'])
@@ -290,7 +299,7 @@ def during_save():
     click('× 放棄這份草稿')
     page.evaluate("""() => {
       const invoke=window.__TAURI_INTERNALS__.invoke;
-      window.__TAURI_INTERNALS__.invoke=(cmd,args)=>cmd==='v15_a_submit'
+      window.__TAURI_INTERNALS__.invoke=(cmd,args)=>cmd==='v15_a_submit'||(cmd==='v15_core'&&args.request.op==='submit')
         ?new Promise(resolve=>{window.releaseSubmit=()=>resolve(invoke(cmd,args))})
         :invoke(cmd,args);
       document.querySelector('.actions button').click()

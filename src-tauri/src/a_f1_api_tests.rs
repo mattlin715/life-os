@@ -67,6 +67,11 @@ fn browser_fixture(month:bool) {
         let result=runtime.block_on(async {
             match command {
                 "v15_a_storage_status"=>api.ready().await,
+                #[cfg(feature="android-v15-full")]
+                "v15_core"=>match serde_json::from_value::<super::super::full_ipc::Command>(a["request"].clone()){
+                    Ok(cmd)=>cmd.run(&api).await,
+                    Err(_)=>Err(fail("core_invalid_command")),
+                },
                 "fixture_full_export" if a["confirmed"]==true=>api.export_fixture().await,
                 "v15_a_moment_list"=>api.moments(a["limit"].as_u64().unwrap_or(10) as usize,optional("cursor")).await,
                 "v15_a_moment_get"=>api.moment(text("id"),optional("revision")).await,
@@ -107,7 +112,7 @@ fn p2_input_rejects_paths_sql_faults_op_id_and_unknown_fields() {
 async fn p2_fixed_api_journey_exact_sources_revisions_and_followup() {
     let (_t,_p,o)=fixture().await;
     let api=Api::new(o);
-    assert_eq!(api.ready().await.unwrap()["schema_version"],15001);
+    assert_eq!(api.ready().await.unwrap()["schema_version"],VERSION);
     let m=save(&api,json!({"kind":"moment_create","content":"synthetic first moment"})).await;
     let sources=json!([{"action":"add","source":m["result_id"],"revision":m["revision"],"role":"start"}]);
     let u=save(&api,json!({"kind":"u_create","title":null,"body":"my synthetic understanding","sources":sources})).await;
@@ -280,3 +285,7 @@ async fn full_portability_pins_revisions_across_reopen_and_excludes_retired_cont
     // Deletion cannot revoke a file previously exported by its owner.
     assert_eq!(serde_json::from_slice::<Value>(&fs::read(file).unwrap()).unwrap(),bundle);
 }
+
+#[cfg(feature="android-v15-full")]
+#[path="full_local_tests.rs"]
+mod full_local_tests;

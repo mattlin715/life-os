@@ -25,6 +25,26 @@ const SECTIONS: &[(&str, &str)] = &[
     ("understandingRevisions", "SELECT r.id,r.understanding_id,r.seq,r.predecessor_id,r.author,r.created_at,c.title,c.body,h.current_revision_id=r.id AS is_current FROM a_understanding_revisions r JOIN a_understanding_heads h ON h.id=r.understanding_id JOIN a_understanding_revision_content c ON c.revision_id=r.id"),
     ("understandingSources", "SELECT understanding_revision_id,ordinal,role,state,source_id,source_revision_id FROM a_understanding_revision_sources"),
     ("followups", "SELECT id,moment_id,understanding_id,target_revision_id,created_at FROM a_understanding_followup_links"),
+    #[cfg(feature="android-v15-full")]
+    ("preferences","SELECT singleton,generation,tone,font,locale,frequency,days,last_review_day FROM core_preferences"),
+    #[cfg(feature="android-v15-full")]
+    ("momentTitles","SELECT revision,title FROM core_titles"),
+    #[cfg(feature="android-v15-full")]
+    ("momentFlags","SELECT source,generation,skipped FROM core_moment_flags"),
+    #[cfg(feature="android-v15-full")]
+    ("viewFlags","SELECT view,generation,paused FROM core_view_flags"),
+    #[cfg(feature="android-v15-full")]
+    ("attempts","SELECT id,purpose,provider,model,prompt_version,packet_version,packet_digest,consumed_at,outcome,expiry FROM core_attempts"),
+    #[cfg(feature="android-v15-full")]
+    ("records","SELECT id,kind,head FROM core_records"),
+    #[cfg(feature="android-v15-full")]
+    ("recordRevisions","SELECT r.id,r.record,r.previous,r.author,r.attempt,r.reviewed_at,r.state,c.text,h.head=r.id AS is_current FROM core_revisions r JOIN core_records h ON h.id=r.record LEFT JOIN core_record_text c ON c.revision=r.id"),
+    #[cfg(feature="android-v15-full")]
+    ("recordInputs","SELECT revision,ordinal,role,source_revision,parent_revision,state FROM core_inputs"),
+    #[cfg(feature="android-v15-full")]
+    ("viewLinks","SELECT revision,ordinal,kind,peer_revision,record_revision,state FROM core_view_links"),
+    #[cfg(feature="android-v15-full")]
+    ("assistance","SELECT revision,attempt,adopted_at FROM core_assistance"),
 ];
 
 fn canonical(value: &Value) -> Result<Vec<u8>, MigrationError> {
@@ -64,6 +84,7 @@ async fn section(
             };
         }
         let body = match name {
+            "recordRevisions" => Some("text"),
             "sourceRevisions" => Some("content"),
             "artifactRevisions" => Some("payload"),
             "understandingRevisions" => Some("body"),
@@ -84,6 +105,11 @@ async fn section(
         if item["id"].is_null() {
             // These are immutable edge identities, never new database IDs.
             let key = match name {
+                "preferences" => json!([name, item["singleton"]]),
+                "momentTitles" | "assistance" => json!([name, item["revision"]]),
+                "momentFlags" => json!([name, item["source"]]),
+                "viewFlags" => json!([name, item["view"]]),
+                "recordInputs" | "viewLinks" => json!([name, item["revision"], item["ordinal"]]),
                 "understandingSources" => {
                     json!([name, item["understanding_revision_id"], item["ordinal"]])
                 }
@@ -111,6 +137,7 @@ async fn section(
 
 // Exercise the same Phase 3 projections on the existing disposable v5
 // lifecycle fixtures, without introducing an A profile or a migration.
+#[cfg(test)]
 pub(in super::super) async fn fixture_graph(
     c: &mut SqliteConnection,
 ) -> Result<Value, MigrationError> {
@@ -127,8 +154,19 @@ pub(in super::super) async fn fixture_graph(
 pub(super) async fn bundle(owner: &Owner, at: &str) -> Result<Value, MigrationError> {
     let mut c = owner.read_connection().await?;
     let mut doc = json!({"format":"life-os-export","formatVersion":2,"exportedAt":at,
-        "application":{"version":env!("CARGO_PKG_VERSION"),"schemaVersion":15001,"identity":APP},
+        "application":{"version":env!("CARGO_PKG_VERSION"),"schemaVersion":VERSION,"identity":APP},
         "manifest":{"counts":{},"omittedByPolicy":{},"contentDigestAlgorithm":"sha256"}});
+    #[cfg(feature = "android-v15-full")]
+    {
+        doc["application"]["version"] = json!("0.4.0");
+        doc["manifest"]["omittedByPolicy"]["privateReminders"] =
+            json!(sqlx::query_scalar::<_, i64>(
+                "SELECT count(*) FROM core_view_flags WHERE reminder IS NOT NULL"
+            )
+            .fetch_one(&mut *c)
+            .await
+            .map_err(sql_fail)?);
+    }
     for &(name, sql) in SECTIONS {
         let rows = section(&mut c, name, sql).await?;
         doc["manifest"]["counts"][name] = json!(rows.len());
@@ -158,6 +196,7 @@ pub(super) async fn bundle(owner: &Owner, at: &str) -> Result<Value, MigrationEr
 
 // The caller owns the private destination directory. No caller-provided name.
 // This is an explicit export and cannot be used to restore or mutate records.
+#[cfg(test)]
 pub(super) fn publish(dir: &Path, doc: &Value) -> Result<PathBuf, MigrationError> {
     let mut body = doc.clone();
     let hash = body["manifest"]["bundleDigest"].take();

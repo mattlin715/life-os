@@ -244,7 +244,9 @@ export function Editor({
             <>
               保存後，你可以維持原樣或再調整理解。
               <button
-                onClick={() => set({ kind: "moment", content: d.content })}
+                onClick={() =>
+                  set({ kind: "moment", content: d.content, name: d.name })
+                }
               >
                 改為單獨保存片刻
               </button>
@@ -280,6 +282,18 @@ export function Editor({
                 autoComplete="off"
                 value={d.title}
                 onChange={(e) => set({ ...d, title: e.target.value })}
+              />
+            </label>
+          )}
+          {!writing && import.meta.env.VITE_LIFE_OS_FULL === "1" && (
+            <label>
+              片刻名稱（可留白）
+              <input
+                readOnly={work.uncertain}
+                id="moment-name"
+                autoComplete="off"
+                value={d.name ?? ""}
+                onChange={(e) => set({ ...d, name: e.target.value })}
               />
             </label>
           )}

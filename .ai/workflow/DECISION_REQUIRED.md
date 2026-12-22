@@ -1,7 +1,6 @@
 # Decision Required
 
-Status: open
-
+Status: resolved
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
@@ -74,19 +73,21 @@ Full 專用原生開庫、持久化、匯出 IPC、單片刻 AI 服務與已審�
 
 ## Resolution Status
 
-open
+resolved
 
 ## Exact Founder Response
 
-Required after resolution.
+核定 V15-FULL-01 A，同意上述 3B 與 6A 限定方向。保留 13A、11B 與 14B 門檻。授權繼續執行 Full Experience Mission。
 
 ## Selected Option And Authorized Scope
 
-Required after resolution.
+- Selected option: A
+- Authorized scope: V15-FULL-01 A at 672815a, fresh com.lifeos.review.v15.core synthetic 15002 (739b4f34735483db0bc58a6bac5967be12bda826a7efa22e00d3326163b63845), scoped R1, local data, export, single-experience BYOK and reviewed retention. Limited 3B and 6A direction only. Preserve 13A, 11B and 14B, old STOPs and separate explicit consent.
 
 ## Decided At And Evidence Reference
 
-Required after resolution.
+- Decided at: 2026-12-21T16:24:32.166Z
+- Evidence reference: Direct Founder chat V15-FULL-01 following 672815a3d47787d1e2e61120ae0e7517c83b7e1f
 
 ## Resume Phase
 

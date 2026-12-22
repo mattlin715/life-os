@@ -20,7 +20,13 @@ use std::{
 mod tests;
 #[path = "a_f1_transactions.rs"]
 mod transactions;
-#[cfg(test)]
+#[cfg(feature="android-v15-full")]
+#[path="full_local.rs"]
+mod local;
+#[cfg(feature="android-v15-full")]
+#[path="full_ipc.rs"]
+mod full_ipc;
+#[cfg(any(test,feature="android-v15-full"))]
 #[path = "full_portability.rs"]
 pub(super) mod portability;
 #[cfg(test)]
@@ -40,19 +46,43 @@ mod platform_fixture_worker;
 #[cfg(all(target_os = "android", feature = "android-a-platform-proof"))]
 #[path = "a_f1_android_proof.rs"]
 mod platform_proof;
-#[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
+#[cfg(all(target_os = "android", any(feature = "android-v15-understanding-a",feature="android-v15-full")))]
 #[path = "android_v15_a.rs"]
 pub(crate) mod android;
 
-const DDL: &str = include_str!("../schema/schema_a_f1.sql");
-const DDL_HASH: &str = "053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58";
-const OBJECT_HASH: &str = "a8d383bfd708933a0f980a2bc6351feb80228e6d5180cd2680b027965151ae20";
-const CONTRACT: &str = "life-os/android-v15-a/schema-1";
-const APP: &str = "com.lifeos.review.v15.a";
-const FORMAT: &str = "life-os/android-v15-a/direct-fresh-1";
-const DB: &str = "v15-a-synthetic.db";
-const RECEIPT: &str = "v15-a-fresh.receipt.json";
-const LOCK: &str = ".v15-a.lock";
+#[cfg(not(feature="android-v15-full"))]
+mod identity {
+pub(super) const DDL: &str = include_str!("../schema/schema_a_f1.sql");
+pub(super) const DDL_HASH: &str = "053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58";
+pub(super) const OBJECT_HASH: &str = "a8d383bfd708933a0f980a2bc6351feb80228e6d5180cd2680b027965151ae20";
+pub(super) const CONTRACT: &str = "life-os/android-v15-a/schema-1";
+pub(super) const APP: &str = "com.lifeos.review.v15.a";
+pub(super) const FORMAT: &str = "life-os/android-v15-a/direct-fresh-1";
+pub(super) const DB: &str = "v15-a-synthetic.db";
+pub(super) const RECEIPT: &str = "v15-a-fresh.receipt.json";
+pub(super) const LOCK: &str = ".v15-a.lock";
+pub(super) const VERSION:i64=15001;
+pub(super) const LEAF:&str="v15-a";
+pub(super) const EXPORT:&str="disabled";
+pub(super) const EXTRA_TABLES:&[&str]=&[];
+}
+#[cfg(feature="android-v15-full")]
+mod identity {
+pub(super) const DDL: &str = include_str!("../schema/schema_core_15002.sql");
+pub(super) const DDL_HASH: &str = "739b4f34735483db0bc58a6bac5967be12bda826a7efa22e00d3326163b63845";
+pub(super) const OBJECT_HASH: &str = "21f2632a2573b5d7c2a25b60b088187aa264ba08fc8901883537aec38bb62e00";
+pub(super) const CONTRACT: &str = "life-os/android-v15-core/schema-1";
+pub(super) const APP: &str = "com.lifeos.review.v15.core";
+pub(super) const FORMAT: &str = "life-os/android-v15-core/direct-fresh-1";
+pub(super) const DB: &str = "v15-core-synthetic.db";
+pub(super) const RECEIPT: &str = "v15-core-fresh.receipt.json";
+pub(super) const LOCK: &str = ".v15-core.lock";
+pub(super) const VERSION:i64=15002;
+pub(super) const LEAF:&str="v15-core";
+pub(super) const EXPORT:&str="enabled";
+pub(super) const EXTRA_TABLES:&[&str]=&["core_preferences", "core_titles", "core_moment_flags", "core_view_flags", "core_attempts", "core_records", "core_revisions", "core_record_text", "core_inputs", "core_view_links", "core_assistance"];
+}
+use identity::*;
 #[path = "a_f1_root_path.rs"]
 mod root_path;
 #[path = "a_f1_file_lock.rs"]
@@ -67,7 +97,7 @@ mod android_publish;
 mod pending_finish;
 #[path = "a_f1_fresh_entry.rs"]
 mod fresh_entry;
-#[cfg(all(unix, any(test, all(target_os = "android", feature = "android-v15-understanding-a"))))]
+#[cfg(all(unix, any(test, all(target_os = "android", any(feature = "android-v15-understanding-a",feature="android-v15-full")))))]
 #[path = "a_f1_android_alias.rs"]
 mod android_alias;
 
@@ -183,7 +213,7 @@ impl ControlledSyntheticRoot {
         Self { root: root.into() }
     }
 
-    #[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
+    #[cfg(all(target_os = "android", any(feature = "android-v15-understanding-a",feature="android-v15-full")))]
     fn from_app(app: &tauri::AppHandle) -> Result<Self, MigrationError> {
         use std::os::unix::fs::DirBuilderExt;
         let controlled = Self::from_app_read_only(app)?;
@@ -197,7 +227,7 @@ impl ControlledSyntheticRoot {
         Ok(controlled)
     }
 
-    #[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
+    #[cfg(all(target_os = "android", any(feature = "android-v15-understanding-a",feature="android-v15-full")))]
     fn from_app_read_only(app: &tauri::AppHandle) -> Result<Self, MigrationError> {
         use tauri::Manager;
         if app.config().identifier != APP {
@@ -210,12 +240,12 @@ impl ControlledSyntheticRoot {
         // One OS-owned user-0 alias may name the exact same native directory.
         // Prove identity/namespace twice; never canonicalize arbitrary links.
         let base = android_alias::native_base(&base).map_err(|code| fail(&code))?;
-        let root = base.join("v15-a");
+        let root = base.join(LEAF);
         Ok(Self { root })
     }
 }
 
-#[cfg(all(target_os = "android", feature = "android-v15-understanding-a"))]
+#[cfg(all(target_os = "android", any(feature = "android-v15-understanding-a",feature="android-v15-full")))]
 async fn android_owner(app: &tauri::AppHandle) -> Result<Owner, MigrationError> {
     let root=ControlledSyntheticRoot::from_app_read_only(app)?;
     let profile=fresh_entry::entry_with_hook(&root,&api::clock()?,|_|Ok(())).await?;
@@ -273,7 +303,7 @@ fn reopen_controlled_profile(
     let receipt: FreshReceipt = serde_json::from_slice(&bytes)
         .map_err(|_| fail("a_receipt_shape_preserved"))?;
     if receipt.format != FORMAT || receipt.contract_id != CONTRACT
-        || receipt.application_id != APP || receipt.schema_version != 15001
+        || receipt.application_id != APP || receipt.schema_version != VERSION
         || !id_ok(&receipt.profile_id, "") || !time_ok(&receipt.initialized_at)
         || receipt.ddl_digest != DDL_HASH || receipt.object_manifest_digest != OBJECT_HASH
         || receipt.empty_data_manifest_digest != empty_digest()
@@ -305,6 +335,7 @@ fn empty_digest() -> String {
     let tables: BTreeSet<&str> = A_TABLES
         .iter()
         .copied()
+        .chain(EXTRA_TABLES.iter().copied())
         .chain(SOURCE_TABLE_MANIFESTS.iter().map(|s| s.name))
         .chain(TARGET_TABLE_MANIFESTS.iter().map(|s| s.name))
         .collect();
@@ -550,10 +581,10 @@ async fn initialize_held_using(
         .execute(&mut *c)
         .await
         .map_err(sql_fail)?;
-    sqlx::query("INSERT INTO database_contract VALUES (1,15001,?,?,?,'direct_fresh',1,?,'enabled','enabled','disabled')")
-        .bind(CONTRACT).bind(APP).bind(&profile_id).bind(at).execute(&mut *c).await.map_err(sql_fail)?;
+    sqlx::query("INSERT INTO database_contract VALUES (1,?,?,?,?, 'direct_fresh',1,?,'enabled','enabled',?)")
+        .bind(VERSION).bind(CONTRACT).bind(APP).bind(&profile_id).bind(at).bind(EXPORT).execute(&mut *c).await.map_err(sql_fail)?;
     hook("after_contract")?;
-    raw_sql("DELETE FROM v5_compatibility_write_guard; PRAGMA user_version=15001;")
+    raw_sql(&format!("DELETE FROM v5_compatibility_write_guard; PRAGMA user_version={VERSION};"))
         .execute(&mut *c)
         .await
         .map_err(sql_fail)?;
@@ -562,7 +593,7 @@ async fn initialize_held_using(
         contract_id: CONTRACT.into(),
         application_id: APP.into(),
         profile_id,
-        schema_version: 15001,
+        schema_version: VERSION,
         initialized_at: at.into(),
         ddl_digest: DDL_HASH.into(),
         object_manifest_digest: OBJECT_HASH.into(),
@@ -573,6 +604,7 @@ async fn initialize_held_using(
     for table in A_TABLES
         .iter()
         .copied()
+        .chain(EXTRA_TABLES.iter().copied())
         .chain(SOURCE_TABLE_MANIFESTS.iter().map(|s| s.name))
         .chain(TARGET_TABLE_MANIFESTS.iter().map(|s| s.name))
     {
@@ -711,7 +743,7 @@ fn preflight(profile: &SyntheticProfile) -> Result<bool, MigrationError> {
         )
         || header[18] != 1
         || header[19] != 1
-        || u32::from_be_bytes(header[60..64].try_into().unwrap()) != 15001
+        || u32::from_be_bytes(header[60..64].try_into().unwrap()) != VERSION as u32
     {
         return Err(fail("a_header_preserved"));
     }
@@ -838,7 +870,7 @@ async fn core<'a>(
     ))
 }
 async fn verify_all(c: &mut SqliteConnection, r: &FreshReceipt) -> Result<(), MigrationError> {
-    if user_version(c).await? != 15001
+    if user_version(c).await? != VERSION
         || schema_object_manifest(c).await? != OBJECT_HASH
         || sha256_hex(DDL.as_bytes()) != DDL_HASH
     {
@@ -864,7 +896,7 @@ async fn verify_all(c: &mut SqliteConnection, r: &FreshReceipt) -> Result<(), Mi
         .fetch_all(&mut *c).await.map_err(sql_fail)?;
     if rows
         != vec![(
-            15001,
+            VERSION,
             CONTRACT.into(),
             APP.into(),
             r.profile_id.clone(),
@@ -873,10 +905,10 @@ async fn verify_all(c: &mut SqliteConnection, r: &FreshReceipt) -> Result<(), Mi
             r.initialized_at.clone(),
             "enabled".into(),
             "enabled".into(),
-            "disabled".into(),
+            EXPORT.into(),
         )]
         || r.format != FORMAT
-        || r.schema_version != 15001
+        || r.schema_version != VERSION
         || !id_ok(&r.profile_id, "")
         || !time_ok(&r.initialized_at)
         || count(c, "SELECT COUNT(*) FROM schema_migration_receipts").await? != 0
@@ -904,6 +936,8 @@ async fn verify_all(c: &mut SqliteConnection, r: &FreshReceipt) -> Result<(), Mi
     }
     verify_source_lineage(c).await?;
     verify_provenance(c).await?;
+    #[cfg(feature="android-v15-full")]
+    local::verify(c).await?;
     transactions::verify_graph(c).await
 }
 async fn verify_provenance(c: &mut SqliteConnection) -> Result<(), MigrationError> {

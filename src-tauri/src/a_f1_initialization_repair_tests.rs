@@ -3,7 +3,7 @@ use super::*;
 fn lock_only() -> (TempDir, ControlledSyntheticRoot) {
     let base=tempfile::tempdir().unwrap();
     fs::set_permissions(base.path(),fs::Permissions::from_mode(0o700)).unwrap();
-    let root=base.path().join("v15-a");
+    let root=base.path().join(LEAF);
     fs::create_dir(&root).unwrap();
     fs::set_permissions(&root,fs::Permissions::from_mode(0o700)).unwrap();
     drop(fresh_file(&root.join(LOCK)).unwrap());

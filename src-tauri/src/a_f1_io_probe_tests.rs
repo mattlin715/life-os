@@ -2,7 +2,7 @@ use super::*;
 
 fn control(lock:bool)->(TempDir,ControlledSyntheticRoot) {
     let base=tempfile::tempdir().unwrap();fs::set_permissions(base.path(),fs::Permissions::from_mode(0o700)).unwrap();
-    let root=base.path().join("v15-a");fs::create_dir(&root).unwrap();fs::set_permissions(&root,fs::Permissions::from_mode(0o700)).unwrap();
+    let root=base.path().join(LEAF);fs::create_dir(&root).unwrap();fs::set_permissions(&root,fs::Permissions::from_mode(0o700)).unwrap();
     if lock {drop(fresh_file(&root.join(LOCK)).unwrap());}
     (base,ControlledSyntheticRoot::fixture_native_context(&root))
 }
@@ -19,7 +19,7 @@ fn snapshot(base:&Path,label:&str)->BTreeMap<String,String> {
     if let Some(d)=std::env::var_os("AF1_EVIDENCE_DIR"){fs::write(PathBuf::from(d).join(format!("{label}.json")),serde_json::to_vec_pretty(&out).unwrap()).unwrap();}
     out
 }
-fn intent()->Value {json!({"format":"life-os/a-lock-only-completion-20261205/1","stage":"intent","application_id":APP,"root_leaf":"v15-a"})}
+fn intent()->Value {json!({"format":"life-os/a-lock-only-completion-20261205/1","stage":"intent","application_id":APP,"root_leaf":LEAF})}
 fn write_record(base:&Path,bytes:&[u8]) {
     let mut f=fresh_file(&base.join(init_repair::RECORD)).unwrap();f.write_all(bytes).unwrap();
 }
@@ -65,7 +65,7 @@ async fn io_probe_complete_profile_remains_blocked_and_unknown_journal_is_not_re
     assert_eq!(super::super::io_probe::code(&c),"a_diag_preserved:f39:z1:e_absent:h1:p0:c1:q0");
     assert_eq!(before,snapshot(base.path(),"IO-journal-after"));
     // No Owner/admit/recovery is invoked in this probe, even for h1/c1.
-    assert_eq!(p.receipt.schema_version,15001);
+    assert_eq!(p.receipt.schema_version,VERSION);
 }
 #[test]
 fn io_probe_unknown_entries_links_and_oversize_evidence_preserved() {

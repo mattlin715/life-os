@@ -48,7 +48,7 @@ async fn entry_using(
         .root
         .parent()
         .ok_or_else(|| fail("a_fresh_root_preserved"))?;
-    if control.root.file_name() != Some(std::ffi::OsStr::new("v15-a")) {
+    if control.root.file_name() != Some(std::ffi::OsStr::new(LEAF)) {
         return Err(fail("a_fresh_root_preserved"));
     }
     root_path::check(base, root_path::Stage::Base).map_err(|code| fail(&code))?;

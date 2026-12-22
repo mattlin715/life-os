@@ -79,7 +79,7 @@ export function find(rows: Item[], f: Filter, paused: string[], limit = 10) {
       continue;
     const fields = [
       content(item),
-      ("title" in item ? item.title : null) ?? "",
+      ("body" in item ? item.title : item.name) ?? "",
     ].map(normalize);
     if (!terms.every(([, s]) => fields.some((v) => v.includes(normalize(s)))))
       continue;

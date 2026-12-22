@@ -24,6 +24,8 @@ sha2="0.10"
 sqlx={version="0.8.6",features=["runtime-tokio","sqlite"]}
 time={version="0.3",features=["formatting","macros","parsing"]}
 tempfile="3"
+[features]
+android-v15-full=[]
 MANIFEST
 cat >src/lib.rs <<'ENTRY'
 #![allow(dead_code,unexpected_cfgs)]
@@ -39,4 +41,4 @@ mod schema_v5_migration;
 ENTRY
 cargo metadata --offline --format-version 1 --filter-platform x86_64-unknown-linux-gnu >/dev/null
 echo 'e6145add05f98275418855333189b9501387a8ed842295cde24822031892e880  Cargo.lock' | sha256sum -c -
-cargo test --offline --locked --lib -- --test-threads=2
+cargo test --offline --locked --lib --features android-v15-full -- --test-threads=2
