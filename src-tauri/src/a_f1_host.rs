@@ -21,6 +21,9 @@ mod tests;
 #[path = "a_f1_transactions.rs"]
 mod transactions;
 #[cfg(feature="android-v15-full")]
+#[path="full_filters.rs"]
+mod filters;
+#[cfg(feature="android-v15-full")]
 #[path="full_local.rs"]
 mod local;
 #[cfg(feature="android-v15-full")]
@@ -74,19 +77,19 @@ pub(super) const EXTRA_TABLES:&[&str]=&[];
 }
 #[cfg(feature="android-v15-full")]
 mod identity {
-pub(super) const DDL: &str = include_str!("../schema/schema_core_15002.sql");
-pub(super) const DDL_HASH: &str = "739b4f34735483db0bc58a6bac5967be12bda826a7efa22e00d3326163b63845";
-pub(super) const OBJECT_HASH: &str = "21f2632a2573b5d7c2a25b60b088187aa264ba08fc8901883537aec38bb62e00";
-pub(super) const CONTRACT: &str = "life-os/android-v15-core/schema-1";
+pub(super) const DDL: &str = include_str!("../schema/schema_core_15003.sql");
+pub(super) const DDL_HASH: &str = "5208f09b4c813ac835196d4507a193b80afe1bb0afc346e6b8b194cf979ef28b";
+pub(super) const OBJECT_HASH: &str = "4c5f1c0b6e3f1d5b45c59877e3c68416cd2b336f4775a5b4c463db9685baebd8";
+pub(super) const CONTRACT: &str = "life-os/android-v15-core/schema-2";
 pub(super) const APP: &str = "com.lifeos.review.v15.core";
 pub(super) const FORMAT: &str = "life-os/android-v15-core/direct-fresh-1";
-pub(super) const DB: &str = "v15-core-synthetic.db";
-pub(super) const RECEIPT: &str = "v15-core-fresh.receipt.json";
-pub(super) const LOCK: &str = ".v15-core.lock";
-pub(super) const VERSION:i64=15002;
+pub(super) const DB: &str = "v15-core-15003-synthetic.db";
+pub(super) const RECEIPT: &str = "v15-core-15003-fresh.receipt.json";
+pub(super) const LOCK: &str = ".v15-core-15003.lock";
+pub(super) const VERSION:i64=15003;
 pub(super) const LEAF:&str="v15-core";
 pub(super) const EXPORT:&str="enabled";
-pub(super) const EXTRA_TABLES:&[&str]=&["core_preferences", "core_titles", "core_moment_flags", "core_view_flags", "core_attempts", "core_records", "core_revisions", "core_record_text", "core_inputs", "core_view_links", "core_assistance"];
+pub(super) const EXTRA_TABLES:&[&str]=&["core_preferences", "core_titles", "core_moment_flags", "core_view_flags", "core_attempts", "core_records", "core_revisions", "core_record_text", "core_inputs", "core_view_links", "core_assistance","core_review_events","core_filter_sets","core_filter_terms"];
 }
 use identity::*;
 #[path = "a_f1_root_path.rs"]

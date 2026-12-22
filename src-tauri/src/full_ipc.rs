@@ -9,6 +9,13 @@ pub(crate) enum Command {
     StorageStatus {},
     Local {},
     Inspect {},
+    FilterTerms {
+        id: String,
+        revision: String,
+    },
+    MatchTerms {
+        terms: Vec<filters::Term>,
+    },
     Answers {
         target: reflection::Target,
     },
@@ -114,6 +121,8 @@ impl Command {
                 api.reflection.cancel(Some(&token)).await;
                 Ok(Value::Null)
             }
+            Self::FilterTerms { id, revision } => filters::read(&api.owner, &id, &revision).await,
+            Self::MatchTerms { terms } => filters::matching(&api.owner, &terms).await,
             Self::Inspect {} => api.snapshot(None).await,
             Self::Local {} => api.local().await,
             Self::MomentList { limit, cursor } => api.moments(limit, cursor.as_deref()).await,

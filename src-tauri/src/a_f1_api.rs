@@ -115,7 +115,7 @@ impl Api {
     }
     pub(super) async fn ready(&self) -> Result<Value, MigrationError> {
         let c = self.owner.read_connection().await?; c.close().await.map_err(sql_fail)?;
-        Ok(json!({"state":"ready","contract_id":CONTRACT,"schema_version":VERSION,"application_id":APP,"synthetic_only":true,"capability":if VERSION==15002 {"v15-core"} else {"v15-understanding-a"}}))
+        Ok(json!({"state":"ready","contract_id":CONTRACT,"schema_version":VERSION,"application_id":APP,"synthetic_only":true,"capability":if VERSION==15003 {"v15-core"} else {"v15-understanding-a"}}))
     }
     pub(super) async fn begin(&self, input: Input) -> Result<Value, MigrationError> {
         let (h, impact) = self.owner.begin_with_impact(&input.request()).await?;

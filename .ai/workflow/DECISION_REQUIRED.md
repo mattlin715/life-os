@@ -1,6 +1,6 @@
 # Decision Required
 
-Status: open
+Status: resolved
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
@@ -73,19 +73,21 @@ A 能在不保存拒絕正文下核對決策，明示可解釋的篩選條件。
 
 ## Resolution Status
 
-open
+resolved
 
 ## Exact Founder Response
 
-Required after resolution.
+我核定V15-FULL-02 A，依提案限定範圍繼續
 
 ## Selected Option And Authorized Scope
 
-Required after resolution.
+- Selected option: A
+- Authorized scope: V15-FULL-02 A only per a95f1fa70d26c5d8e9e37fc493f5790f0e64684c. Fresh isolated synthetic 15003 SHA-256 5208f09b4c813ac835196d4507a193b80afe1bb0afc346e6b8b194cf979ef28b, bounded R1, explicit review lifecycle, local user-entered filters, display preference and explicit export. No migration, fees, or Phase 4. Preserve 13A, 11B and 14B.
 
 ## Decided At And Evidence Reference
 
-Required after resolution.
+- Decided at: 2026-12-22T10:23:12.528Z
+- Evidence reference: Direct Founder chat approving V15-FULL-02 A following a95f1fa70d26c5d8e9e37fc493f5790f0e64684c
 
 ## Resume Phase
 

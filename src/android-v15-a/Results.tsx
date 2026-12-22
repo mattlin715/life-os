@@ -22,6 +22,7 @@ const kinds: Record<Operation["kind"], string> = {
   record_correct: "更正本人回答",
   record_delete: "移除問答",
   record_save: "留下問答、理解或已審參考",
+  set_filter_terms: "更新片刻查找條件",
   set_preferences: "更新設定",
   set_moment_flags: "更新回看狀態",
   set_view_flags: "更新理解暫放與提醒",

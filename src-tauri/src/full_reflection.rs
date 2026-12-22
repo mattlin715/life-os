@@ -290,6 +290,7 @@ pub(super) async fn scrub(
     id: &str,
     deleted: bool,
 ) -> Result<(), MigrationError> {
+    sqlx::query("DELETE FROM core_filter_sets WHERE source_revision IN (SELECT id FROM source_revisions WHERE source_id=?)").bind(id).execute(&mut *c).await.map_err(sql_fail)?;
     // All records, including answers, carry their own exact first input.
     let rows:Vec<(String,String,String)>=sqlx::query_as("SELECT r.id,r.record,r.author FROM core_revisions r JOIN core_inputs m ON m.revision=r.id JOIN source_revisions s ON s.id=m.source_revision WHERE s.source_id=?").bind(id).fetch_all(&mut *c).await.map_err(sql_fail)?;
     for (rev, _, author) in &rows {

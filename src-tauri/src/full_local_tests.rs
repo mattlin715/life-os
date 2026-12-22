@@ -1,7 +1,7 @@
 use super::*;
 
 fn prefs(gen: i64) -> Value {
-    json!({"kind":"local","change":{"kind":"set_preferences","generation":gen,"tone":5,"font":1,"locale":"ja","frequency":"month","days":365,"last_review_day":"2026-11-30"}})
+    json!({"kind":"local","change":{"kind":"set_preferences","generation":gen,"expand_references":false,"tone":5,"font":1,"locale":"ja","frequency":"month","days":365,"last_review_day":"2026-11-30"}})
 }
 
 #[tokio::test]
@@ -9,7 +9,7 @@ async fn core_real_database_identity_generation_cas_and_reopen() {
     let (_temp, profile, owner) = fixture().await;
     let api = Api::new(owner);
     let ready = api.ready().await.unwrap();
-    assert_eq!(ready["schema_version"], 15002);
+    assert_eq!(ready["schema_version"], 15003);
     assert_eq!(ready["application_id"], "com.lifeos.review.v15.core");
     assert!(!native_identity_matches(
         APP,
@@ -48,6 +48,7 @@ async fn core_real_database_identity_generation_cas_and_reopen() {
     let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
     let stored = api.local().await.unwrap();
     assert_eq!(stored["preferences"]["generation"], 1);
+    assert_eq!(stored["preferences"]["expand_references"], false);
     assert_eq!(stored["preferences"]["days"], 365);
     assert_eq!(stored["preferences"]["last_review_day"], "2026-11-30");
     assert_eq!(stored["preferences"]["locale"], "ja");
@@ -328,4 +329,91 @@ async fn core_refuses_detached_cycles_wrong_model_and_extra_inputs() {
         assert!(reflection::verify(&mut c).await.is_err(), "accepted {change}");
         raw_sql("ROLLBACK").execute(&mut *c).await.unwrap();
     }
+}
+
+#[tokio::test]
+async fn core_rejects_mixed_15002_files_without_mutation() {
+    let (_temp, profile, owner) = fixture().await;
+    drop(owner);
+    for name in [
+        "v15-core-synthetic.db",
+        "v15-core-fresh.receipt.json",
+        ".v15-core.lock",
+    ] {
+        let path = profile.root.join(name);
+        std::fs::write(&path, b"older synthetic sentinel").unwrap();
+        let before = std::fs::read(profile.root.join(DB)).unwrap();
+        assert!(admit(&profile, Recovery::Preserve).await.is_err());
+        assert_eq!(std::fs::read(&path).unwrap(), b"older synthetic sentinel");
+        assert_eq!(std::fs::read(profile.root.join(DB)).unwrap(), before);
+        std::fs::remove_file(path).unwrap();
+    }
+}
+
+#[tokio::test]
+async fn core_local_filters_intersect_reverse_cas_clear_and_purge() {
+    let (_temp, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = save(
+        &api,
+        json!({"kind":"moment_create","content":"合成散步片刻"}),
+    )
+    .await;
+    let id = &m["result_id"];
+    let rev = &m["revision"];
+    let term = |f: &str, a: &str, b: &str| json!({"facet":f,"term":a,"counterpart":b});
+    let pair = term("value_conflict", "安定", "冒險");
+    let reversed = term("value_conflict", "冒險", "安定");
+    let feeling = term("emotion", "合成感受", "");
+    let action = |generation: i64, terms: Value| json!({"kind":"local","change":{"kind":"set_filter_terms","id":id,"expected":rev,"generation":generation,"terms":terms}});
+    for bad in [
+        json!([pair, reversed]),
+        json!([term("relationship", "家人", "其他")]),
+        json!([term("identity", "X", "")]),
+        json!([term("value_conflict", "a", "")]),
+    ] {
+        assert!(api.begin(input(action(0, bad))).await.is_err());
+    }
+    let put = action(0, json!([pair, feeling, term("theme", "公園", "")]));
+    save(&api, put.clone()).await;
+    assert!(api.begin(input(put.clone())).await.is_err());
+    drop(api);
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    let find = |terms: Value| {
+        serde_json::from_value::<super::super::super::full_ipc::Command>(
+            json!({"op":"match_terms","terms":terms}),
+        )
+        .unwrap()
+    };
+    assert_eq!(
+        find(json!([feeling, reversed])).run(&api).await.unwrap(),
+        json!([rev])
+    );
+    assert_eq!(
+        find(json!([pair, term("theme", "散步", "")]))
+            .run(&api)
+            .await
+            .unwrap(),
+        json!([])
+    );
+    assert!(!api.local().await.unwrap().to_string().contains("合成感受"));
+    assert_eq!(
+        api.snapshot(None).await.unwrap()["filterTerms"]
+            .as_array()
+            .unwrap()
+            .len(),
+        3
+    );
+    save(&api, action(1, json!([]))).await;
+    assert_eq!(find(json!([feeling])).run(&api).await.unwrap(), json!([]));
+    assert!(api.begin(input(put)).await.is_err());
+    save(&api, action(2, json!([feeling]))).await;
+    save(
+        &api,
+        json!({"kind":"moment_correct","id":id,"expected":rev,"content":"合成更正"}),
+    )
+    .await;
+    let doc = api.snapshot(None).await.unwrap();
+    assert_eq!(doc["filterSets"], json!([]));
+    assert!(!doc.to_string().contains("合成感受"));
 }

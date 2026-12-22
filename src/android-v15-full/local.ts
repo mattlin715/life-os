@@ -1,6 +1,7 @@
 import type { Prefs } from "../android-v15-a/Preferences";
 export type StoredPrefs = Omit<Prefs, "invite"> & {
   generation: number;
+  expand_references: boolean;
   last_review_day: string | null;
 };
 type Target = { id: string; expected: string; generation: number };
@@ -11,6 +12,10 @@ export type AnswerChange = {
   edit: { action: "correct"; body: string } | { action: "delete" };
 };
 export type LocalChange =
+  | ({
+      kind: "set_filter_terms";
+      terms: import("./LocalTerms").Term[];
+    } & Target)
   | AnswerChange
   | ({ kind: "set_preferences" } & StoredPrefs)
   | ({ kind: "set_moment_flags"; skipped: boolean } & Target)
@@ -36,6 +41,7 @@ export function toSettings(
   p: Prefs,
   prev: StoredPrefs | null,
   last = prev?.last_review_day ?? null,
+  expand = prev?.expand_references ?? true,
 ): LocalChange {
   const { tone, font, locale, frequency, days } = p;
   return {
@@ -46,6 +52,7 @@ export function toSettings(
     frequency,
     days,
     generation: prev?.generation ?? 0,
+    expand_references: expand,
     last_review_day: last,
   };
 }

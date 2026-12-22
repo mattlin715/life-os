@@ -26,7 +26,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("understandingSources", "SELECT understanding_revision_id,ordinal,role,state,source_id,source_revision_id FROM a_understanding_revision_sources"),
     ("followups", "SELECT id,moment_id,understanding_id,target_revision_id,created_at FROM a_understanding_followup_links"),
     #[cfg(feature="android-v15-full")]
-    ("preferences","SELECT singleton,generation,tone,font,locale,frequency,days,last_review_day FROM core_preferences"),
+    ("preferences","SELECT singleton,generation,tone,font,locale,frequency,days,expand_references,last_review_day FROM core_preferences"),
     #[cfg(feature="android-v15-full")]
     ("momentTitles","SELECT revision,title FROM core_titles"),
     #[cfg(feature="android-v15-full")]
@@ -43,6 +43,12 @@ const SECTIONS: &[(&str, &str)] = &[
     ("recordInputs","SELECT revision,ordinal,role,source_revision,parent_revision,state FROM core_inputs"),
     #[cfg(feature="android-v15-full")]
     ("viewLinks","SELECT revision,ordinal,kind,peer_revision,record_revision,state FROM core_view_links"),
+    #[cfg(feature="android-v15-full")]
+    ("coreDecisions","SELECT event_id AS id,seq,source_revision,subject,revision_id,digest,action,actor,occurred_at FROM core_review_events"),
+    #[cfg(feature="android-v15-full")]
+    ("filterSets","SELECT source_revision AS id,generation FROM core_filter_sets"),
+    #[cfg(feature="android-v15-full")]
+    ("filterTerms","SELECT source_revision,facet,ordinal,term,counterpart FROM core_filter_terms"),
     #[cfg(feature="android-v15-full")]
     ("assistance","SELECT revision,attempt,adopted_at FROM core_assistance"),
 ];
@@ -105,6 +111,7 @@ async fn section(
         if item["id"].is_null() {
             // These are immutable edge identities, never new database IDs.
             let key = match name {
+                "filterTerms" => json!([name,item["source_revision"],item["facet"],item["ordinal"]]),
                 "preferences" => json!([name, item["singleton"]]),
                 "momentTitles" | "assistance" => json!([name, item["revision"]]),
                 "momentFlags" => json!([name, item["source"]]),
@@ -158,6 +165,7 @@ pub(super) async fn bundle(owner: &Owner, at: &str) -> Result<Value, MigrationEr
         "manifest":{"counts":{},"omittedByPolicy":{},"contentDigestAlgorithm":"sha256"}});
     #[cfg(feature = "android-v15-full")]
     {
+        doc["formatVersion"] = json!(3);
         doc["application"]["version"] = json!("0.4.0");
         doc["manifest"]["omittedByPolicy"]["privateReminders"] =
             json!(sqlx::query_scalar::<_, i64>(

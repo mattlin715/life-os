@@ -1284,7 +1284,7 @@ pub(super) async fn verify_graph(c: &mut SqliteConnection) -> Result<(), Migrati
                         0 => match kind.as_deref() {
                             #[cfg(feature="android-v15-full")]
                             Some("core_ack")=>result.is_none() && revision.is_none() && matches!(operation.as_str(),
-                                "set_preferences"|"set_moment_flags"|"set_view_flags"|"record_save"|"record_correct"|"record_delete"|"record_skip"|"ai_consume"|"ai_settle"|"ai_cleanup"),
+                                "set_preferences"|"set_moment_flags"|"set_view_flags"|"record_save"|"record_correct"|"record_delete"|"record_skip"|"record_reject"|"revision_purge"|"set_filter_terms"|"ai_consume"|"ai_settle"|"ai_cleanup"),
                             Some("deletion_ack") => {
                                 deleting && result.is_none() && revision.is_none()
                             }

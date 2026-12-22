@@ -8,6 +8,7 @@ export function Settings({
   open,
   page,
   back,
+  enabled,
   expandReferences,
   setExpandReferences,
   receipts,
@@ -17,6 +18,7 @@ export function Settings({
   open: (p: Page) => void;
   page: Page | "settings";
   back: () => void;
+  enabled: boolean;
   expandReferences: boolean;
   setExpandReferences: (open: boolean) => void;
   receipts: () => void;
@@ -52,14 +54,14 @@ export function Settings({
           <label>
             <input
               type="checkbox"
+              disabled={!enabled}
               checked={expandReferences}
               onChange={(e) => setExpandReferences(e.currentTarget.checked)}
             />
             寫理解時展開保留選項
           </label>
           <small>
-            只影響這次開啟 App
-            時的顯示。每一則都要由你勾選，不會自動保存或分享。
+            這項顯示偏好會存在這部裝置。每一則都要由你勾選，不會自動保存或分享。
           </small>
         </section>
         <PrivateTools />

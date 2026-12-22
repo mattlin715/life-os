@@ -20,7 +20,9 @@ def exercise(page, click):
       }
     }""")
     click('設定')
-    page.get_by_role('checkbox',name='寫理解時展開保留選項').uncheck()
+    pref=page.get_by_role('checkbox',name='寫理解時展開保留選項')
+    pref.click()
+    expect(pref).not_to_be_checked(timeout=20000)
     click('Life OS')
     page.locator('button.row').filter(has_text='合成會議標題').click()
     click('看看另一個角度')

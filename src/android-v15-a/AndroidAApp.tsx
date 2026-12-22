@@ -35,6 +35,7 @@ import {
   startSelection,
   type Session,
 } from "../android-v15-full/Review";
+import { TermEditor } from "../android-v15-full/LocalTerms";
 import { Companion } from "../android-v15-full/Companion";
 import { Settings } from "../android-v15-full/Settings";
 import {
@@ -97,7 +98,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
   const next = useRef(0);
   const [mf, setMf] = useState(clean),
     [uf, setUf] = useState(clean);
-  const [expandReferences, setExpandReferences] = useState(true);
+
   const [prefs, setPrefs] = useState(defaults);
   const [paused, setPaused] = useState<string[]>([]);
   const [notes, setNotes] = useState<Record<string, string>>({});
@@ -109,6 +110,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
   } | null>(null);
   const [lastReview, markReview] = useState<Date | null>(null);
   const [savedLocal, setLocal] = useState(emptyLocal);
+  const expandReferences = savedLocal.preferences?.expand_references ?? true;
   function showLocal(v: LocalState) {
     setLocal(v);
     const p = v.preferences;
@@ -227,7 +229,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
         };
         if (
           expected.application_id !== "com.lifeos.review.v15.core" ||
-          expected.schema_version !== 15002 ||
+          expected.schema_version !== 15003 ||
           expected.synthetic_only !== true ||
           !store.local
         )
@@ -584,32 +586,41 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
           </section>
         )}
         {full && (
-          <Companion
-            expandReferences={expandReferences}
-            key={m.revision}
-            moment={m}
-            enabled={canWrite}
-            refresh={async () => setOps(await store.operations())}
-            retained={async () => {
-              await reload();
-              say("已留下理解，可在我的理解查看。");
-            }}
-            ownDraft={(title, body) =>
-              start({
-                kind: "understanding",
-                title,
-                body,
-                sources: [
-                  {
-                    action: "add",
-                    source: m.id,
-                    revision: m.revision,
-                    role: "start",
-                  },
-                ],
-              })
-            }
-          />
+          <>
+            <TermEditor
+              key={"terms-" + m.revision}
+              id={m.id}
+              revision={m.revision}
+              enabled={canWrite}
+              save={changeLocal}
+            />
+            <Companion
+              expandReferences={expandReferences}
+              key={m.revision}
+              moment={m}
+              enabled={canWrite}
+              refresh={async () => setOps(await store.operations())}
+              retained={async () => {
+                await reload();
+                say("已留下理解，可在我的理解查看。");
+              }}
+              ownDraft={(title, body) =>
+                start({
+                  kind: "understanding",
+                  title,
+                  body,
+                  sources: [
+                    {
+                      action: "add",
+                      source: m.id,
+                      revision: m.revision,
+                      role: "start",
+                    },
+                  ],
+                })
+              }
+            />
+          </>
         )}
         <button
           className={linked ? "wide" : "primary"}
@@ -1187,7 +1198,12 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
             route.page === "language") && (
             <Settings
               expandReferences={expandReferences}
-              setExpandReferences={setExpandReferences}
+              enabled={canWrite}
+              setExpandReferences={(value) =>
+                changeLocal(
+                  toSettings(prefs, savedLocal.preferences, undefined, value),
+                )
+              }
               page={route.page}
               value={prefs}
               apply={(p) =>

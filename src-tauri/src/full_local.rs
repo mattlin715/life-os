@@ -1,8 +1,14 @@
-//! 15002-only local projections. No caller SQL, root or profile identifiers.
+//! 15003-only local projections. No caller SQL, root or profile identifiers.
 use super::*;
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub(crate) enum Change {
+    SetFilterTerms {
+        id: String,
+        expected: String,
+        generation: i64,
+        terms: Vec<filters::Term>,
+    },
     ReviewAnswer {
         id: String,
         proof: String,
@@ -15,6 +21,7 @@ pub(crate) enum Change {
         locale: String,
         frequency: String,
         days: i64,
+        expand_references: bool,
         last_review_day: Option<String>,
     },
     SetMomentFlags {
@@ -35,6 +42,7 @@ pub(crate) enum Change {
 impl Change {
     pub(super) fn binding(&self) -> (String, String, String) {
         let (kind, id) = match self {
+            Self::SetFilterTerms { id, .. } => ("set_filter_terms", id.as_str()),
             Self::ReviewAnswer { id, edit, .. } => (edit.kind(), id.as_str()),
             Self::SetPreferences { .. } => ("set_preferences", ""),
             Self::SetMomentFlags { id, .. } => ("set_moment_flags", id.as_str()),
@@ -49,6 +57,15 @@ impl Change {
     pub(super) async fn check(&self, c: &mut SqliteConnection) -> Result<(), MigrationError> {
         let stale = || fail("core_stale_settings");
         let (generation, actual) = match self {
+            Self::SetFilterTerms {
+                id,
+                expected,
+                generation,
+                terms,
+            } => (
+                *generation,
+                filters::generation(c, id, expected, terms).await?,
+            ),
             Self::ReviewAnswer { id, proof, edit } => return edit.check(c, id, proof).await,
             Self::SetPreferences {
                 generation,
@@ -57,6 +74,7 @@ impl Change {
                 locale,
                 frequency,
                 days,
+                expand_references: _,
                 last_review_day,
             } => {
                 if !(0..=5).contains(tone)
@@ -116,9 +134,10 @@ impl Change {
     ) -> Result<(), MigrationError> {
         self.check(c).await?;
         let result=match self {
+            Self::SetFilterTerms{expected,generation,terms,..}=>return filters::write(c,expected,*generation,terms).await,
             Self::ReviewAnswer{id,proof,edit}=>return edit.write(c,id,proof,at).await,
-            Self::SetPreferences{generation,tone,font,locale,frequency,days,last_review_day}=>sqlx::query("INSERT INTO core_preferences VALUES(1,?,?,?,?,?,?,?) ON CONFLICT(singleton) DO UPDATE SET generation=excluded.generation,tone=excluded.tone,font=excluded.font,locale=excluded.locale,frequency=excluded.frequency,days=excluded.days,last_review_day=excluded.last_review_day WHERE core_preferences.generation=?")
-                .bind(generation+1).bind(tone).bind(font).bind(locale).bind(frequency).bind(days).bind(last_review_day).bind(generation).execute(c).await,
+            Self::SetPreferences{generation,tone,font,locale,frequency,days,expand_references,last_review_day}=>sqlx::query("INSERT INTO core_preferences VALUES(1,?,?,?,?,?,?,?,?) ON CONFLICT(singleton) DO UPDATE SET generation=excluded.generation,tone=excluded.tone,font=excluded.font,locale=excluded.locale,frequency=excluded.frequency,days=excluded.days,expand_references=excluded.expand_references,last_review_day=excluded.last_review_day WHERE core_preferences.generation=?")
+                .bind(generation+1).bind(tone).bind(font).bind(locale).bind(frequency).bind(days).bind(expand_references).bind(last_review_day).bind(generation).execute(c).await,
             Self::SetMomentFlags{id,generation,skipped,..}=>sqlx::query("INSERT INTO core_moment_flags VALUES(?,?,?) ON CONFLICT(source) DO UPDATE SET generation=excluded.generation,skipped=excluded.skipped WHERE core_moment_flags.generation=?")
                 .bind(id).bind(generation+1).bind(skipped).bind(generation).execute(c).await,
             Self::SetViewFlags{id,generation,paused,reminder,..}=>sqlx::query("INSERT INTO core_view_flags VALUES(?,?,?,?) ON CONFLICT(view) DO UPDATE SET generation=excluded.generation,paused=excluded.paused,reminder=excluded.reminder WHERE core_view_flags.generation=?")
@@ -133,14 +152,14 @@ impl Change {
 
 pub(super) async fn read(c: &mut SqliteConnection) -> Result<Value, MigrationError> {
     let pref = sqlx::query(
-        "SELECT generation,tone,font,locale,frequency,days,last_review_day FROM core_preferences",
+        "SELECT generation,tone,font,locale,frequency,days,last_review_day,expand_references FROM core_preferences",
     )
     .fetch_optional(&mut *c)
     .await
     .map_err(sql_fail)?;
     let mut result = json!({"preferences":null,"moments":{},"views":{}});
     if let Some(p) = pref {
-        result["preferences"] = json!({"generation":p.get::<i64,_>(0),"tone":p.get::<i64,_>(1),"font":p.get::<i64,_>(2),"locale":p.get::<String,_>(3),"frequency":p.get::<String,_>(4),"days":p.get::<i64,_>(5),"last_review_day":p.get::<Option<String>,_>(6)});
+        result["preferences"] = json!({"expand_references":p.get::<bool,_>(7),"generation":p.get::<i64,_>(0),"tone":p.get::<i64,_>(1),"font":p.get::<i64,_>(2),"locale":p.get::<String,_>(3),"frequency":p.get::<String,_>(4),"days":p.get::<i64,_>(5),"last_review_day":p.get::<Option<String>,_>(6)});
     }
     for row in sqlx::query("SELECT source,generation,skipped FROM core_moment_flags")
         .fetch_all(&mut *c)
@@ -161,6 +180,7 @@ pub(super) async fn read(c: &mut SqliteConnection) -> Result<Value, MigrationErr
 }
 
 pub(super) async fn verify(c: &mut SqliteConnection) -> Result<(), MigrationError> {
+    filters::verify(c).await?;
     reflection::verify(c).await?;
     for q in [
         "SELECT count(*) FROM core_titles t LEFT JOIN source_revision_content c ON t.revision=c.revision_id WHERE c.revision_id IS NULL OR trim(t.title)='' OR trim(t.title)<>t.title",

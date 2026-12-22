@@ -1,3 +1,4 @@
+import { TermSearch } from "./LocalTerms";
 import React, { useState } from "react";
 import type { Library } from "../android-v15-a/library";
 import { date, excerpt } from "../android-v15-a/library";
@@ -70,6 +71,10 @@ export function Review({
   write: (moments: Identity[], target?: Understanding) => void;
 }) {
   const [input, set] = useState(s.filter);
+  const [matching, match] = useState<{
+    ids: string[];
+    reasons: string[];
+  } | null>(null);
   const [problem, warn] = useState("");
   const [target, choose] = useState("");
   const chosen = new Map(s.picks.map((p) => [key(p.ref), p]));
@@ -92,7 +97,12 @@ export function Review({
   }
   const filterError = validate(input);
   function directory(rows: Item[], i: 0 | 1) {
-    const page = find(rows, s.filter, paused, s.limits[i]);
+    const page = find(
+      matching ? rows.filter((r) => matching.ids.includes(r.revision)) : rows,
+      s.filter,
+      paused,
+      s.limits[i],
+    );
     const count = s.picks.filter(
       (p) => p.ref.kind === (i ? "view" : "moment"),
     ).length;
@@ -257,8 +267,15 @@ export function Review({
               清除查找條件
             </button>
           </details>
+          <TermSearch apply={match} />
+          {matching && (
+            <p role="status">
+              只列出符合全部條件的片刻 · {matching.reasons.join("、")}
+              。已選內容維持原樣。
+            </p>
+          )}
           {directory(data.moments, 0)}
-          {directory(data.thoughts, 1)}
+          {!matching && directory(data.thoughts, 1)}
           <button
             className="primary"
             disabled={stale || !s.picks.length}
