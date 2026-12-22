@@ -8,6 +8,8 @@ export function Settings({
   open,
   page,
   back,
+  expandReferences,
+  setExpandReferences,
   receipts,
 }: {
   value: Prefs;
@@ -15,6 +17,8 @@ export function Settings({
   open: (p: Page) => void;
   page: Page | "settings";
   back: () => void;
+  expandReferences: boolean;
+  setExpandReferences: (open: boolean) => void;
   receipts: () => void;
 }) {
   const [p, set] = useState(value);
@@ -42,6 +46,21 @@ export function Settings({
           <h2>本機資料</h2>
           <p>僅限合成資料。設定、暫放與提醒只留在這部裝置。沒有背景通知。</p>
           <button onClick={receipts}>確認保存結果</button>
+        </section>
+        <section className="panel">
+          <h2>AI 參考</h2>
+          <label>
+            <input
+              type="checkbox"
+              checked={expandReferences}
+              onChange={(e) => setExpandReferences(e.currentTarget.checked)}
+            />
+            寫理解時展開保留選項
+          </label>
+          <small>
+            只影響這次開啟 App
+            時的顯示。每一則都要由你勾選，不會自動保存或分享。
+          </small>
         </section>
         <PrivateTools />
       </>

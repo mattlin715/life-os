@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright, expect
 
 out=Path(sys.argv[2])
 out.mkdir()
-url='http://127.0.0.1:4217'
+url='http://127.0.0.1:4223' if '--ui-only' in sys.argv else 'http://127.0.0.1:4217'
 proc=subprocess.Popen([sys.argv[1],'p3_browser_native_fixture','--ignored','--nocapture'],
                       text=True,stdin=subprocess.PIPE,stdout=subprocess.PIPE)
 history=[]
@@ -83,11 +83,15 @@ try:
         click('Life OS')
         page.wait_for_function('document.querySelector("main h1")!==null')
         assert history.count('ai_cancel')==2,history
+        if '--ui-only' in sys.argv:
+            from reference_choice import exercise
+            exercise(page,click)
+            print('offline retention UI only: collapsed, unchecked, cleared on close, self-authored draft only')
         assert not errors and not external,(errors,external)
         doc=invoke('inspect')
         assert doc['attempts']==doc['records']==[]
         print(json.dumps(dict(browser=browser.version,purposes=[v['purpose'] for v in previews],
-            cancelled=2,attempts=0,records=0,external=external,errors=errors)))
+            cancelled=history.count("ai_cancel"),attempts=0,records=0,external=external,errors=errors)))
         browser.close()
 finally:
     proc.stdin.close()

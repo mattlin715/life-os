@@ -97,6 +97,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
   const next = useRef(0);
   const [mf, setMf] = useState(clean),
     [uf, setUf] = useState(clean);
+  const [expandReferences, setExpandReferences] = useState(true);
   const [prefs, setPrefs] = useState(defaults);
   const [paused, setPaused] = useState<string[]>([]);
   const [notes, setNotes] = useState<Record<string, string>>({});
@@ -584,6 +585,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
         )}
         {full && (
           <Companion
+            expandReferences={expandReferences}
             key={m.revision}
             moment={m}
             enabled={canWrite}
@@ -1184,6 +1186,8 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
             route.page === "schedule" ||
             route.page === "language") && (
             <Settings
+              expandReferences={expandReferences}
+              setExpandReferences={setExpandReferences}
               page={route.page}
               value={prefs}
               apply={(p) =>

@@ -81,12 +81,14 @@ export function Companion({
   enabled,
   refresh,
   retained,
+  expandReferences,
   ownDraft,
 }: {
   moment: Moment;
   enabled: boolean;
   refresh: () => Promise<void>;
   retained: () => Promise<void>;
+  expandReferences: boolean;
   ownDraft: (title: string, body: string) => void;
 }) {
   const target = { id: moment.id, revision: moment.revision };
@@ -107,6 +109,7 @@ export function Companion({
     token = useRef(""),
     working = useRef(false);
   const [compose, edit] = useState(false);
+  const [options, reveal] = useState(expandReferences);
   const [selected, choose] = useState(false);
   const [title, name] = useState("");
   const [body, update] = useState("");
@@ -196,6 +199,7 @@ export function Companion({
       }
       token.current = p.token;
       set(p);
+      reveal(expandReferences);
       edit(false);
       choose(false);
       name("");
@@ -570,16 +574,34 @@ export function Companion({
                 </>
               ) : (
                 <>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={selected}
-                      disabled={disabled}
-                      onChange={(e) => choose(e.target.checked)}
-                    />
-                    我已查看上方的 AI 原文與出處，一併保留這一則參考
-                  </label>
-                  <p>只供日後閱讀，不代表接受解釋或同意再次分享。</p>
+                  <button
+                    aria-expanded={options}
+                    disabled={disabled}
+                    onClick={() => {
+                      if (options) choose(false);
+                      reveal(!options);
+                    }}
+                  >
+                    {options
+                      ? selected
+                        ? "收起並取消保留"
+                        : "收起保留選項"
+                      : "展開 AI 參考保留選項"}
+                  </button>
+                  {options && (
+                    <>
+                      <label>
+                        <input
+                          type="checkbox"
+                          checked={selected}
+                          disabled={disabled}
+                          onChange={(e) => choose(e.target.checked)}
+                        />
+                        我已查看上方的 AI 原文與出處，一併保留這一則參考
+                      </label>
+                      <p>只供日後閱讀，不代表接受解釋或同意再次分享。</p>
+                    </>
+                  )}
                 </>
               )}
               <button

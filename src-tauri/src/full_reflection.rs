@@ -326,6 +326,60 @@ pub(super) async fn scrub(
     Ok(())
 }
 pub(super) async fn verify(c: &mut SqliteConnection) -> Result<(), MigrationError> {
+    // A foreign key cannot distinguish a valid lineage from a detached cycle,
+    // nor can it bind a valid attempt to the purpose that produced this record.
+    let invalid_attempts: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM core_attempts WHERE model<>? OR prompt_version<>?
+         OR consumed_at<=0 OR length(id)<>35 OR substr(id,1,3)<>'ai_'
+         OR substr(id,4) GLOB '*[^0-9a-f]*'",
+    )
+    .bind(MODEL)
+    .bind(PROMPT)
+    .fetch_one(&mut *c)
+    .await
+    .map_err(sql_fail)?;
+    if invalid_attempts != 0 {
+        return Err(fail("core_reflection_graph"));
+    }
+    for query in [
+        // Walk backwards from heads. UNION bounds the inspection even on hostile cycles.
+        "WITH RECURSIVE chain(id) AS (
+           SELECT head FROM core_records UNION
+           SELECT r.previous FROM core_revisions r JOIN chain x ON r.id=x.id WHERE r.previous IS NOT NULL)
+         SELECT count(*) FROM core_revisions r WHERE r.id NOT IN (SELECT id FROM chain)",
+        "SELECT count(*) FROM core_records h WHERE
+           (SELECT count(*) FROM core_revisions r WHERE r.record=h.id AND r.previous IS NULL)<>1
+           OR (h.kind<>'answer' AND EXISTS (SELECT 1 FROM core_revisions r WHERE r.record=h.id AND r.previous IS NOT NULL))",
+        "SELECT count(*) FROM core_revisions r JOIN core_inputs i ON r.id=i.revision
+          JOIN core_inputs p ON p.revision=r.previous AND i.ordinal=p.ordinal
+          WHERE i.parent_revision IS NOT p.parent_revision OR i.source_revision IS NOT p.source_revision",
+        "SELECT count(*) FROM (SELECT attempt FROM (SELECT attempt FROM core_revisions WHERE attempt IS NOT NULL
+            UNION ALL SELECT attempt FROM core_assistance) GROUP BY attempt HAVING count(*)>1)",
+        "SELECT count(*) FROM core_revisions r JOIN core_records h ON h.id=r.record
+          LEFT JOIN core_attempts t ON t.id=r.attempt WHERE
+          (h.kind='question' AND t.purpose IS NOT 'question') OR
+          (h.kind='observation' AND t.purpose NOT IN ('feedback','alternate')) OR
+          (h.kind='response' AND t.purpose IS NOT 'counterexample') OR
+          h.kind='supplement' OR
+          (SELECT count(*) FROM core_inputs x WHERE x.revision=r.id)<>
+            CASE WHEN h.kind='answer' THEN 2 WHEN t.purpose='feedback' THEN 3
+                 WHEN t.purpose='counterexample' THEN 6 ELSE 1 END",
+        // Cardinality alone would permit positions 1, 5, 6 for a three-part feedback record.
+        "SELECT count(*) FROM (SELECT revision FROM core_inputs GROUP BY revision HAVING max(ordinal)<>count(*))",
+        "SELECT count(*) FROM core_inputs i JOIN core_inputs m ON m.revision=i.revision AND m.ordinal=1
+          LEFT JOIN core_revisions p ON p.id=i.parent_revision LEFT JOIN core_records h ON h.id=p.record
+          LEFT JOIN core_inputs origin ON origin.revision=p.id AND origin.ordinal=1
+          LEFT JOIN core_revisions child ON child.id=i.revision
+          WHERE i.role<>CASE i.ordinal WHEN 1 THEN 'moment' WHEN 2 THEN 'question' WHEN 3 THEN 'answer'
+             WHEN 4 THEN 'observation' WHEN 5 THEN 'interpretation' WHEN 6 THEN 'supplement' END
+          OR i.state<>CASE WHEN i.ordinal<=3 THEN 'bound' ELSE 'session_only' END
+          OR (i.ordinal IN (2,3) AND (h.kind IS NOT i.role OR origin.source_revision IS NOT m.source_revision))
+          OR (i.ordinal=3 AND ((SELECT parent_revision FROM core_inputs WHERE revision=p.id AND ordinal=2)
+             IS NOT (SELECT parent_revision FROM core_inputs WHERE revision=i.revision AND ordinal=2)
+             OR (child.state='reviewed' AND (p.state<>'reviewed' OR p.id<>h.head))))",
+    ] {
+        if count(c,query).await? != 0 {return Err(fail("core_reflection_graph"))}
+    }
     for q in [
  "SELECT count(*) FROM a_understanding_revisions r LEFT JOIN core_assistance d ON d.revision=r.id LEFT JOIN core_attempts t ON t.id=d.attempt WHERE (r.author='user')<>(d.revision IS NULL) OR (d.revision IS NOT NULL AND t.purpose IS NOT 'draft')",
  "SELECT count(*) FROM core_view_links l JOIN core_revisions r ON l.record_revision=r.id WHERE r.state<>'reviewed' OR NOT EXISTS(SELECT 1 FROM core_inputs i JOIN a_understanding_revision_sources s ON s.source_revision_id=i.source_revision WHERE i.revision=r.id AND s.understanding_revision_id=l.revision)",

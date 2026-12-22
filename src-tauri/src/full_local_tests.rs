@@ -286,3 +286,46 @@ async fn core_reviewed_answer_revision_preview_drift_and_purge() {
     }
     assert!(doc.contains("合成散步片刻"));
 }
+
+#[tokio::test]
+async fn core_refuses_detached_cycles_wrong_model_and_extra_inputs() {
+    let (_temp, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = save(
+        &api,
+        json!({"kind":"moment_create","content":"合成散步片刻"}),
+    )
+    .await;
+    reflection::examples::exercise(
+        &api.owner,
+        m["result_id"].as_str().unwrap().into(),
+        m["revision"].as_str().unwrap().into(),
+    )
+    .await;
+    drop(api);
+    let mut c = open(&profile.root.join(DB), false).await.unwrap();
+    for change in [
+        "UPDATE core_attempts SET model='other'",
+        "UPDATE core_attempts SET prompt_version='other'",
+        "UPDATE core_attempts SET purpose='alternate' WHERE purpose='question'",
+        "UPDATE core_revisions SET previous=id WHERE author='user'",
+        "INSERT INTO core_inputs SELECT id,6,'supplement',NULL,NULL,'session_only' FROM core_revisions WHERE author='user'",
+        "UPDATE core_attempts SET expiry=NULL WHERE purpose='feedback';
+         INSERT INTO core_records VALUES('fake','observation','missing_parents');
+         INSERT INTO core_revisions SELECT 'missing_parents','fake',NULL,'ai',id,'t','reviewed'
+           FROM core_attempts WHERE purpose='feedback';
+         INSERT INTO core_record_text VALUES('missing_parents','合成');
+         INSERT INTO core_inputs SELECT 'missing_parents',1,'moment',source_revision,NULL,'bound'
+           FROM core_inputs WHERE ordinal=1 LIMIT 1;
+         INSERT INTO core_inputs VALUES ('missing_parents',5,'interpretation',NULL,NULL,'session_only'),
+                                       ('missing_parents',6,'supplement',NULL,NULL,'session_only')",
+        "INSERT INTO core_revisions SELECT 'detached',record,'detached',author,attempt,reviewed_at,state FROM core_revisions WHERE author='user' LIMIT 1; INSERT INTO core_inputs SELECT 'detached',ordinal,role,source_revision,parent_revision,state FROM core_inputs WHERE revision IN (SELECT head FROM core_records WHERE kind='answer') LIMIT 2; INSERT INTO core_record_text VALUES('detached','合成孤立版本')",
+    ] {
+        reflection::verify(&mut c).await.unwrap();
+        raw_sql("BEGIN; INSERT INTO v5_compatibility_write_guard VALUES('fixture','fixture')").execute(&mut *c).await.unwrap();
+        raw_sql(change).execute(&mut *c).await.unwrap();
+        raw_sql("DELETE FROM v5_compatibility_write_guard").execute(&mut *c).await.unwrap();
+        assert!(reflection::verify(&mut c).await.is_err(), "accepted {change}");
+        raw_sql("ROLLBACK").execute(&mut *c).await.unwrap();
+    }
+}
