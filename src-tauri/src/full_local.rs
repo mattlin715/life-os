@@ -3,6 +3,11 @@ use super::*;
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub(crate) enum Change {
+    ReviewAnswer {
+        id: String,
+        proof: String,
+        edit: answers::Edit,
+    },
     SetPreferences {
         generation: i64,
         tone: i64,
@@ -30,6 +35,7 @@ pub(crate) enum Change {
 impl Change {
     pub(super) fn binding(&self) -> (String, String, String) {
         let (kind, id) = match self {
+            Self::ReviewAnswer { id, edit, .. } => (edit.kind(), id.as_str()),
             Self::SetPreferences { .. } => ("set_preferences", ""),
             Self::SetMomentFlags { id, .. } => ("set_moment_flags", id.as_str()),
             Self::SetViewFlags { id, .. } => ("set_view_flags", id.as_str()),
@@ -43,6 +49,7 @@ impl Change {
     pub(super) async fn check(&self, c: &mut SqliteConnection) -> Result<(), MigrationError> {
         let stale = || fail("core_stale_settings");
         let (generation, actual) = match self {
+            Self::ReviewAnswer { id, proof, edit } => return edit.check(c, id, proof).await,
             Self::SetPreferences {
                 generation,
                 tone,
@@ -102,9 +109,14 @@ impl Change {
         }
         Ok(())
     }
-    pub(super) async fn write(&self, c: &mut SqliteConnection) -> Result<(), MigrationError> {
+    pub(super) async fn write(
+        &self,
+        c: &mut SqliteConnection,
+        at: &str,
+    ) -> Result<(), MigrationError> {
         self.check(c).await?;
         let result=match self {
+            Self::ReviewAnswer{id,proof,edit}=>return edit.write(c,id,proof,at).await,
             Self::SetPreferences{generation,tone,font,locale,frequency,days,last_review_day}=>sqlx::query("INSERT INTO core_preferences VALUES(1,?,?,?,?,?,?,?) ON CONFLICT(singleton) DO UPDATE SET generation=excluded.generation,tone=excluded.tone,font=excluded.font,locale=excluded.locale,frequency=excluded.frequency,days=excluded.days,last_review_day=excluded.last_review_day WHERE core_preferences.generation=?")
                 .bind(generation+1).bind(tone).bind(font).bind(locale).bind(frequency).bind(days).bind(last_review_day).bind(generation).execute(c).await,
             Self::SetMomentFlags{id,generation,skipped,..}=>sqlx::query("INSERT INTO core_moment_flags VALUES(?,?,?) ON CONFLICT(source) DO UPDATE SET generation=excluded.generation,skipped=excluded.skipped WHERE core_moment_flags.generation=?")

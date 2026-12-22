@@ -4,7 +4,14 @@ export type StoredPrefs = Omit<Prefs, "invite"> & {
   last_review_day: string | null;
 };
 type Target = { id: string; expected: string; generation: number };
+export type AnswerChange = {
+  kind: "review_answer";
+  id: string;
+  proof: string;
+  edit: { action: "correct"; body: string } | { action: "delete" };
+};
 export type LocalChange =
+  | AnswerChange
   | ({ kind: "set_preferences" } & StoredPrefs)
   | ({ kind: "set_moment_flags"; skipped: boolean } & Target)
   | ({

@@ -27,6 +27,9 @@ mod local;
 #[path="full_reflection.rs"]
 mod reflection;
 #[cfg(feature="android-v15-full")]
+#[path="full_answers.rs"]
+mod answers;
+#[cfg(feature="android-v15-full")]
 #[path="full_ipc.rs"]
 mod full_ipc;
 #[cfg(any(test,feature="android-v15-full"))]

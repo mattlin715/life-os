@@ -6,13 +6,13 @@ fn input(value: Value) -> Input { serde_json::from_value(value).unwrap() }
 #[test]
 #[ignore = "Fresh synthetic stdin fixture for browser tests; not Android IPC or a standalone acceptance case"]
 fn p3_browser_native_fixture() {
-    browser_fixture(false);
+    browser_fixture(false,false);
 }
 
 #[test]
 #[ignore = "Month-scale synthetic browser fixture, fresh temporary root only"]
 fn v15_month_browser_fixture() {
-    browser_fixture(true);
+    browser_fixture(true,false);
 }
 
 async fn seed_month(owner: &Owner) {
@@ -48,11 +48,24 @@ async fn seed_month(owner: &Owner) {
     }
 }
 
-fn browser_fixture(month:bool) {
+#[cfg(feature="android-v15-full")]
+#[test]
+#[ignore = "Local synthetic reviewed answer UI fixture only"]
+fn v15_answer_browser_fixture() {
+    browser_fixture(false,true)
+}
+fn browser_fixture(month:bool,_answer:bool) {
     use std::io::{BufRead, Write};
     let runtime=tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
     let (_temp,_profile,owner)=runtime.block_on(fixture());
     if month { runtime.block_on(seed_month(&owner)); }
+    #[cfg(feature="android-v15-full")]
+    if _answer {
+        runtime.block_on(async {
+            let m=submit(&owner,Request::Moment{content:"合成散步片刻".into()},"2026-11-08T12:00:00.000Z").await;
+            reflection::examples::exercise(&owner,m.result_id.unwrap(),m.revision.unwrap()).await;
+        });
+    }
     snapshot(&_profile,"P3-browser-initial");
     let api=Api::new(owner);
     let stdin=std::io::stdin();

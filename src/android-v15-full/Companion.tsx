@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import type { Moment } from "../android-v15-a/client";
+import { client, type Moment } from "../android-v15-a/client";
 
 const purposes = {
   question: "陪我想一想",
@@ -28,6 +28,12 @@ type Pair = {
   id: string;
   revision: string;
   question: string | null;
+  impact: {
+    proof: string;
+    versions: number;
+    references: number;
+    links: number;
+  };
   answer: string;
   current: boolean;
   at: string;
@@ -84,6 +90,11 @@ export function Companion({
   ownDraft: (title: string, body: string) => void;
 }) {
   const target = { id: moment.id, revision: moment.revision };
+  const [editing, selectEdit] = useState<{
+    row: Pair;
+    body: string | null;
+    review: boolean;
+  } | null>(null);
   const [pairs, list] = useState<Pair[]>([]);
   const [pending, set] = useState<Preview | null>(null);
   const [result, receive] = useState<Result | null>(null);
@@ -104,6 +115,7 @@ export function Companion({
     version.current++;
     if (token.current) cancel(token.current);
     token.current = "";
+    write("");
     set(null);
     edit(false);
     choose(false);
@@ -201,6 +213,33 @@ export function Companion({
       if (n === version.current && !document.hidden) receive(reply);
     }, true);
   }
+  function changeAnswer(row: Pair, body: string | null) {
+    void job(async (n) => {
+      const edit = {
+        kind: "local" as const,
+        change: {
+          kind: "review_answer" as const,
+          id: row.id,
+          proof: row.impact.proof,
+          edit:
+            body === null
+              ? { action: "delete" as const }
+              : { action: "correct" as const, body },
+        },
+      };
+      const { handle } = await client.begin(edit);
+      const r = await client.submit(handle, edit);
+      if (r.state !== "committed_current") throw new Error("unconfirmed");
+      const rows = await call<Pair[]>("answers", { target });
+      if (n === version.current) {
+        list(rows);
+        selectEdit(null);
+        say(
+          body === null ? "已移除問答，片刻仍保留。" : "已保留更正前的版本。",
+        );
+      }
+    }, true);
+  }
   function save(p: Preview) {
     void job(async (n) => {
       await call("ai_save", { token: p.token, answer, confirmed: true });
@@ -245,7 +284,62 @@ export function Companion({
   return (
     <section className="panel">
       <small>這一次的片刻 · 合成測試</small>
-      {!pending && (
+      {editing && (
+        <>
+          <h2>{editing.body === null ? "移除這組問答？" : "更正我的回答"}</h2>
+          <p>{editing.row.question ?? "原問題已失效"}</p>
+          <p className="a-prose">{editing.row.answer}</p>
+          {editing.body !== null && (
+            <label>
+              更正後的回答
+              <textarea
+                disabled={disabled || editing.review}
+                value={editing.body}
+                onChange={(e) =>
+                  selectEdit({ ...editing, body: e.target.value })
+                }
+              />
+            </label>
+          )}
+          <p>
+            {editing.body === null
+              ? "將清除問題及全部 " +
+                editing.row.impact.versions +
+                " 版回答的原文。"
+              : "會保留舊版。"}
+            將使 {editing.row.impact.references} 份相關 AI
+            參考失效並清除原文。涉及 {editing.row.impact.links}{" "}
+            處理解連結。片刻和理解仍保留。
+          </p>
+          {editing.review ? (
+            <button
+              disabled={disabled}
+              onClick={() => changeAnswer(editing.row, editing.body)}
+            >
+              {editing.body === null
+                ? "確認移除問題與所有回答版本"
+                : "確認保存更正"}
+            </button>
+          ) : (
+            <button
+              disabled={
+                disabled ||
+                editing.body === editing.row.answer ||
+                (editing.body !== null &&
+                  (!editing.body.trim() ||
+                    new TextEncoder().encode(editing.body).length > 8192))
+              }
+              onClick={() => selectEdit({ ...editing, review: true })}
+            >
+              核對這次更正
+            </button>
+          )}
+          <button disabled={busy} onClick={() => selectEdit(null)}>
+            {uncertain ? "離開核對" : "取消"}
+          </button>
+        </>
+      )}
+      {!editing && !pending && (
         <>
           <button
             className="primary"
@@ -271,6 +365,24 @@ export function Companion({
                   </small>
                   <h3>{row.question ?? "舊依據已失效，AI 原文已清除"}</h3>
                   <p className="a-prose">{row.answer}</p>
+                  {row.current && (
+                    <button
+                      disabled={disabled}
+                      onClick={() =>
+                        selectEdit({ row, body: row.answer, review: false })
+                      }
+                    >
+                      更正我的回答
+                    </button>
+                  )}
+                  <button
+                    disabled={disabled}
+                    onClick={() =>
+                      selectEdit({ row, body: null, review: true })
+                    }
+                  >
+                    移除這組問答
+                  </button>
                   {row.current && row.question && (
                     <button
                       disabled={disabled}

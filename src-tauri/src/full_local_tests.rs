@@ -228,3 +228,61 @@ async fn core_offline_adoption_undo_retention_and_delete() {
         "合成散步片刻"
     );
 }
+
+#[tokio::test]
+async fn core_reviewed_answer_revision_preview_drift_and_purge() {
+    let (_temp, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = save(
+        &api,
+        json!({"kind":"moment_create","content":"合成散步片刻"}),
+    )
+    .await;
+    let id = m["result_id"].as_str().unwrap();
+    let rev = m["revision"].as_str().unwrap();
+    reflection::examples::exercise(&api.owner, id.into(), rev.into()).await;
+    let cmd = json!({"op":"answers","target":{"id":id,"revision":rev}});
+    let get =
+        || serde_json::from_value::<super::super::super::full_ipc::Command>(cmd.clone()).unwrap();
+    let rows = get().run(&api).await.unwrap();
+    assert_eq!(rows[0]["impact"]["versions"], 1);
+    let edit = |row: &Value, change: Value| json!({"kind":"local","change":{"kind":"review_answer","id":row["id"],"proof":row["impact"]["proof"],"edit":change}});
+    let delete = edit(&rows[0], json!({"action":"delete"}));
+    let stale = api.begin(input(delete.clone())).await.unwrap();
+    let mut bad = delete.clone();
+    bad["change"]["proof"] = json!("stale");
+    assert!(api.begin(input(bad)).await.is_err());
+    assert_eq!(
+        save(
+            &api,
+            edit(
+                &rows[0],
+                json!({"action":"correct","body":"本人更正後的文字"})
+            )
+        )
+        .await["state"],
+        "committed_current"
+    );
+    assert!(api
+        .submit(stale["handle"].as_str().unwrap(), input(delete))
+        .await
+        .is_err());
+    drop(api);
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    let rows = get().run(&api).await.unwrap();
+    assert_eq!(rows[0]["impact"]["versions"], 2);
+    assert_eq!(rows[0]["answer"], "本人更正後的文字");
+    let history = api.snapshot(None).await.unwrap();
+    assert!(history.to_string().contains("合成回答有說出口"));
+    let remove = edit(&rows[0], json!({"action":"delete"}));
+    save(&api, remove.clone()).await;
+    assert!(api.begin(input(remove)).await.is_err());
+    drop(api);
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    assert_eq!(get().run(&api).await.unwrap(), json!([]));
+    let doc = api.snapshot(None).await.unwrap().to_string();
+    for item in ["本人更正後的文字", "合成回答有說出口", "你最在意哪一段"] {
+        assert!(!doc.contains(item))
+    }
+    assert!(doc.contains("合成散步片刻"));
+}

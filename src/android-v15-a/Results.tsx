@@ -19,6 +19,8 @@ const kinds: Record<Operation["kind"], string> = {
   ai_consume: "登記一次送出意圖",
   ai_settle: "記錄服務結果",
   ai_cleanup: "清理到期紀錄",
+  record_correct: "更正本人回答",
+  record_delete: "移除問答",
   record_save: "留下問答、理解或已審參考",
   set_preferences: "更新設定",
   set_moment_flags: "更新回看狀態",

@@ -898,7 +898,7 @@ async fn apply(
             return Ok(("core_ack".into(),None,None))
         }
         Request::Local(change)=>{
-            change.write(tx.connection_for_a()).await?;
+            change.write(tx.connection_for_a(),context.occurred_at).await?;
             return Ok(("core_ack".into(),None,None))
         }
         Request::Named{base,title}=>(base.as_ref(),title.as_deref()),

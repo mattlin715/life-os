@@ -102,7 +102,9 @@ export type Operation = {
   view: Receipt;
   kind:
     | Request["kind"]
-    | LocalChange["kind"]
+    | Exclude<LocalChange["kind"], "review_answer">
+    | "record_correct"
+    | "record_delete"
     | "ai_consume"
     | "ai_settle"
     | "ai_cleanup"

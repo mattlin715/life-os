@@ -1,0 +1,150 @@
+//! Exact answer head and displayed dependency impact must survive both preview and Tx E.
+use super::*;
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
+pub(crate) enum Edit {
+    Correct { body: String },
+    Delete {},
+}
+#[derive(Serialize)]
+struct Scope {
+    record: String,
+    head: String,
+    question: String,
+    source: String,
+    current: String,
+    versions: Vec<String>,
+    derived: Vec<String>,
+    links: Vec<(String, i64)>,
+}
+impl Scope {
+    fn digest(&self) -> Result<String, MigrationError> {
+        Ok(sha256_hex(
+            &serde_json::to_vec(self).map_err(|_| fail("core_answer_scope"))?,
+        ))
+    }
+}
+fn stale() -> MigrationError {
+    fail("core_stale_answer")
+}
+async fn scope(c: &mut SqliteConnection, id: &str) -> Result<Scope, MigrationError> {
+    let (record,question,source,current):(String,String,String,String)=sqlx::query_as("SELECT a.id,q.parent_revision,m.source_revision,h.current_revision_id FROM core_records a JOIN core_revisions r ON r.id=a.head JOIN core_inputs m ON m.revision=r.id AND m.role='moment' JOIN source_revisions s ON s.id=m.source_revision JOIN source_heads h ON h.id=s.source_id JOIN core_inputs q ON q.revision=r.id AND q.role='question' WHERE a.kind='answer' AND a.head=? AND r.state='reviewed'").bind(id).fetch_optional(&mut *c).await.map_err(sql_fail)?.ok_or_else(stale)?;
+    let versions = sqlx::query_scalar("SELECT id FROM core_revisions WHERE record=? ORDER BY id")
+        .bind(&record)
+        .fetch_all(&mut *c)
+        .await
+        .map_err(sql_fail)?;
+    let derived:Vec<String>=sqlx::query_scalar("SELECT DISTINCT x.id FROM core_revisions x JOIN core_inputs i ON i.revision=x.id JOIN core_revisions parent ON parent.id=i.parent_revision WHERE parent.record=? AND x.state='reviewed' AND x.author='ai' ORDER BY x.id").bind(&record).fetch_all(&mut *c).await.map_err(sql_fail)?;
+    let links=sqlx::query_as("SELECT revision,ordinal FROM core_view_links WHERE record_revision=? OR record_revision IN (SELECT id FROM core_revisions WHERE record=?) OR record_revision IN (SELECT revision FROM core_inputs WHERE parent_revision IN (SELECT id FROM core_revisions WHERE record=?)) ORDER BY revision,ordinal").bind(&question).bind(&record).bind(&record).fetch_all(c).await.map_err(sql_fail)?;
+    Ok(Scope {
+        record,
+        head: id.into(),
+        question,
+        source,
+        current,
+        versions,
+        derived,
+        links,
+    })
+}
+pub(super) async fn impact(c: &mut SqliteConnection, id: &str) -> Result<Value, MigrationError> {
+    let s = scope(c, id).await?;
+    Ok(
+        json!({"proof":s.digest()?,"versions":s.versions.len(),"references":s.derived.len(),"links":s.links.len()}),
+    )
+}
+impl Edit {
+    pub(super) fn kind(&self) -> &'static str {
+        match self {
+            Self::Correct { .. } => "record_correct",
+            Self::Delete {} => "record_delete",
+        }
+    }
+    pub(super) async fn check(
+        &self,
+        c: &mut SqliteConnection,
+        id: &str,
+        proof: &str,
+    ) -> Result<(), MigrationError> {
+        let s = scope(c, id).await?;
+        if s.digest()? != proof {
+            return Err(stale());
+        }
+        if let Self::Correct { body } = self {
+            if s.source != s.current || !text_ok(body, 8192) {
+                return Err(stale());
+            }
+            let original: String =
+                sqlx::query_scalar("SELECT text FROM core_record_text WHERE revision=?")
+                    .bind(id)
+                    .fetch_one(c)
+                    .await
+                    .map_err(sql_fail)?;
+            if body == &original {
+                return Err(fail("core_unchanged_answer"));
+            }
+        }
+        Ok(())
+    }
+    pub(super) async fn write(
+        &self,
+        c: &mut SqliteConnection,
+        id: &str,
+        proof: &str,
+        at: &str,
+    ) -> Result<(), MigrationError> {
+        self.check(c, id, proof).await?;
+        let s = scope(c, id).await?;
+        let mut purge = s.derived;
+        match self {
+            Self::Delete {} => {
+                purge.extend(s.versions);
+                purge.push(s.question);
+            }
+            Self::Correct { body } => {
+                let next = random_id("ar_")?;
+                sqlx::query("INSERT INTO core_revisions VALUES(?,?,?,'user',NULL,?,'reviewed')")
+                    .bind(&next)
+                    .bind(&s.record)
+                    .bind(id)
+                    .bind(at)
+                    .execute(&mut *c)
+                    .await
+                    .map_err(sql_fail)?;
+                sqlx::query("INSERT INTO core_record_text VALUES(?,?)")
+                    .bind(&next)
+                    .bind(body)
+                    .execute(&mut *c)
+                    .await
+                    .map_err(sql_fail)?;
+                sqlx::query("INSERT INTO core_inputs SELECT ?,ordinal,role,source_revision,parent_revision,state FROM core_inputs WHERE revision=?").bind(&next).bind(id).execute(&mut *c).await.map_err(sql_fail)?;
+                if sqlx::query("UPDATE core_records SET head=? WHERE id=? AND head=?")
+                    .bind(&next)
+                    .bind(&s.record)
+                    .bind(id)
+                    .execute(&mut *c)
+                    .await
+                    .map_err(sql_fail)?
+                    .rows_affected()
+                    != 1
+                {
+                    return Err(stale());
+                }
+            }
+        }
+        for rev in purge {
+            sqlx::query("UPDATE core_view_links SET state='removed',record_revision=NULL WHERE record_revision=?").bind(&rev).execute(&mut *c).await.map_err(sql_fail)?;
+            sqlx::query("DELETE FROM core_record_text WHERE revision=?")
+                .bind(&rev)
+                .execute(&mut *c)
+                .await
+                .map_err(sql_fail)?;
+            sqlx::query("UPDATE core_revisions SET state='invalidated' WHERE id=?")
+                .bind(&rev)
+                .execute(&mut *c)
+                .await
+                .map_err(sql_fail)?;
+        }
+        Ok(())
+    }
+}

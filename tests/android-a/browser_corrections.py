@@ -115,6 +115,19 @@ def unknown(kind, subject):
     if kind.startswith('u_'):
         page.locator('#a-title').fill('核對名稱')
     body.fill('送出的完整文字')
+    if kind == 'moment_correct' and args.full:
+        # The previous edit button can leave the pointer on the new save button's
+        # bottom edge. Capture the natural pointer without moving or forcing it.
+        positions = page.locator('.actions button').evaluate("""async el => {
+            const positions = []
+            for (let i=0;i<12;i++) {
+                await new Promise(requestAnimationFrame)
+                positions.push([el.getBoundingClientRect().top,el.matches(':hover')])
+            }
+            return positions
+        }""")
+        (out/'save-position.json').write_text(json.dumps(positions)+'\n')
+        assert len(set(y for y,_ in positions[2:])) == 1, positions
     mode = 'lost'
     finish()
     expect(page.get_by_text('這是已送出的草稿', exact=False)).to_be_visible()
