@@ -1,0 +1,2 @@
+proposal sha256 739b4f34735483db0bc58a6bac5967be12bda826a7efa22e00d3326163b63845 11 additive tables, 12 constraint refusals, sqlite 3.53.1
+Fresh 15002 matches approved recipe byte for byte

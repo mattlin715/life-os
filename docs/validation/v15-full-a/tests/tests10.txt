@@ -1,0 +1,21 @@
+Compiling life-os v0.3.0 (/workspace/full/approved/host)
+    Finished `test` profile [unoptimized] target(s) in 1m 11s
+     Running unittests src/lib.rs (/dev/shm/corehost-target/debug/deps/life_os-eda51ba2c16b161c)
+
+running 14 tests
+test schema_v5_migration::a_f1_host::full_disclosure::checks::only_disclosed_six_fields_leave_the_local_projection ... ok
+test schema_v5_migration::a_f1_host::full_disclosure::checks::only_exact_authored_quotes_and_closed_response_shape ... ok
+test schema_v5_migration::a_f1_host::full_disclosure::checks::refuse_mismatched_parents_destination_and_oversize_before_consent ... ok
+test schema_v5_migration::a_f1_host::full_disclosure::checks::preview_rejection_and_late_results_are_terminal ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_named_revision_reminder_and_skip_scrub ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_offline_adoption_undo_retention_and_delete ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_offline_reflection_consumption_and_scrub ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_real_database_identity_generation_cas_and_reopen ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_refuses_detached_cycles_wrong_model_and_extra_inputs ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_reviewed_answer_revision_preview_drift_and_purge ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_portability_pins_revisions_across_reopen_and_excludes_retired_content ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_full_s3_and_empty_graph_failures_preserve_all_originals ... ok
+test schema_v5_migration::evidence_lifecycle::tests::full_portability_preserves_lineage_and_purges_dependent_packets ... ok
+test schema_v5_migration::evidence_write::tests::full_portability_rejection_exports_decision_without_body ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 279 filtered out; finished in 21.48s

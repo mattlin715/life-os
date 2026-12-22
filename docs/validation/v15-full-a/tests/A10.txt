@@ -1,0 +1,15 @@
+vite v5.4.21 building for android-v15-understanding-a...
+
+(!) outDir /workspace/full/approved/A10 is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+transforming...
+✓ 123 modules transformed.
+rendering chunks...
+computing gzip size...
+../full/approved/A10/index.html                         0.39 kB │ gzip:  0.26 kB
+../full/approved/A10/assets/AndroidAApp-D-PO2her.css    6.46 kB │ gzip:  2.14 kB
+../full/approved/A10/assets/index-OGaSFFbq.css         20.73 kB │ gzip:  5.20 kB
+../full/approved/A10/assets/AndroidAApp-WZkrR1d1.js    41.84 kB │ gzip: 16.10 kB
+../full/approved/A10/assets/index-BjWm1yaG.js         143.93 kB │ gzip: 46.39 kB
+✓ built in 6.21s

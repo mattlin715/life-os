@@ -1,0 +1,420 @@
+running 293 tests
+test filesystem_safety::tests::activity_and_sidecar_changes_after_claim_refuse_before_vacuum ... ok
+test filesystem_safety::tests::backup_collision_after_claim_is_preserved_without_invoking_sqlite ... ok
+test filesystem_safety::tests::cleanup_is_limited_to_exact_owned_staging ... ok
+test filesystem_safety::tests::activity_change_and_post_commit_verification_fail_without_automatic_repair ... ok
+test filesystem_safety::tests::durability_refusal_and_failure_distinguish_precommit_from_ambiguous_commit ... ok
+test filesystem_safety::tests::failed_backup_creation_cleans_only_exact_owned_output_and_preserves_ambiguity ... ok
+test filesystem_safety::tests::generated_ownership_and_system_adapters_are_bounded_to_the_disposable_root ... ok
+test filesystem_safety::tests::hard_link_alias_is_refused_without_touching_either_name ... ok
+test filesystem_safety::tests::owned_backup_handoff_keeps_the_claimed_path_absent_until_one_verified_vacuum ... ok
+test filesystem_safety::tests::owned_paths_refuse_traversal_aliases_cross_volume_and_collisions ... ok
+test filesystem_safety::tests::persistent_wal_source_backup_is_immutable_and_sidecar_free ... ok
+test filesystem_safety::tests::every_candidate_evidence_mismatch_fails_before_replacement ... ok
+test filesystem_safety::tests::post_close_backup_verification_failure_preserves_output_for_recovery ... ok
+test filesystem_safety::tests::quiescence_and_sidecars_fail_closed_without_modification ... ok
+test filesystem_safety::tests::readiness_observes_valid_owned_operation_without_mutating_it ... ok
+test filesystem_safety::tests::restart_inspection_is_read_only_and_fails_closed_on_corrupt_or_contradictory_state ... ok
+test filesystem_safety::tests::replacement_outcomes_preserve_known_failure_and_flag_unknown_state ... ok
+test filesystem_safety::tests::source_identity_change_before_vacuum_fails_without_invoking_sqlite ... ok
+test filesystem_safety::tests::symlink_and_reparse_flags_are_both_fail_closed ... ok
+test filesystem_safety::tests::successful_disposable_replacement_validates_exact_evidence_and_restart_state ... ok
+test filesystem_safety::tests::verifier_detects_manifest_fk_integrity_and_record_mismatch ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::arbitrary_private_alias_and_private_child_link_stay_rejected ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::directory_identity_change_between_proofs_is_preserved ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::mismatched_inode_device_uid_or_app_symlink_refuse ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::namespace_change_between_checks_is_preserved ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::normal_strict_path_needs_no_alias_reads ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::qualified_os_alias_keeps_exact_same_directory_identity ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::unknown_namespace_and_non_parent_rejection_never_normalize ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::unreadable_metadata_or_target_path_rejection_remain_fail_closed ... ok
+test schema_v5_migration::a_f1_host::android_alias::tests::wrong_link_target_owner_or_system_permissions_refuse ... ok
+test schema_v5_migration::a_f1_host::file_lock::tests::contention_remains_busy ... ok
+test schema_v5_migration::a_f1_host::file_lock::tests::io_failure_is_not_contention ... ok
+test schema_v5_migration::a_f1_host::file_lock::tests::native_and_std_locks_interoperate_both_directions ... ok
+test schema_v5_migration::a_f1_host::file_lock::tests::separate_open_blocks_until_last_owner_clone_closes ... ok
+test schema_v5_migration::a_f1_host::file_lock::tests::unsupported_is_not_contention ... ok
+test schema_v5_migration::a_f1_host::full_disclosure::checks::only_disclosed_six_fields_leave_the_local_projection ... ok
+test schema_v5_migration::a_f1_host::full_disclosure::checks::only_exact_authored_quotes_and_closed_response_shape ... ok
+test schema_v5_migration::a_f1_host::full_disclosure::checks::preview_rejection_and_late_results_are_terminal ... ok
+test schema_v5_migration::a_f1_host::full_disclosure::checks::refuse_mismatched_parents_destination_and_oversize_before_consent ... ok
+test schema_v5_migration::a_f1_host::init_repair::tests::init_repair_owner_and_identity_metadata_are_required ... ok
+test schema_v5_migration::a_f1_host::io_probe::tests::probe_codes_never_include_path_or_arbitrary_os_message ... ok
+test filesystem_safety::tests::volume_change_at_final_preflight_refuses_before_vacuum ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::provider_contract_refuses_unverified_model_and_shape ... ok
+test schema_v5_migration::a_f1_host::root_path::tests::denied_ancestor_is_preserved_and_stops_at_the_same_probe ... ok
+test schema_v5_migration::a_f1_host::root_path::tests::diagnostics_never_include_path_or_os_error_message ... ok
+test schema_v5_migration::a_f1_host::root_path::tests::relative_path_never_probes_filesystem ... ok
+test schema_v5_migration::a_f1_host::root_path::tests::same_acceptance_and_rejection_as_original_predicate ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_named_revision_reminder_and_skip_scrub ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_offline_adoption_undo_retention_and_delete ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_offline_reflection_consumption_and_scrub ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_real_database_identity_generation_cas_and_reopen ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_refuses_detached_cycles_wrong_model_and_extra_inputs ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_reviewed_answer_revision_preview_drift_and_purge ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_portability_pins_revisions_across_reopen_and_excludes_retired_content ... ok
+test schema_v5_migration::a_f1_host::tests::application::p2_delete_preview_uses_bound_snapshot_and_removed_sources_do_not_leak ... ok
+test schema_v5_migration::a_f1_host::tests::application::p2_input_rejects_paths_sql_faults_op_id_and_unknown_fields ... ok
+test schema_v5_migration::a_f1_host::tests::application::p2_fixed_api_journey_exact_sources_revisions_and_followup ... ok
+test schema_v5_migration::a_f1_host::tests::application::p3_browser_native_fixture ... ignored, Fresh synthetic stdin fixture for browser tests; not Android IPC or a standalone acceptance case
+test schema_v5_migration::a_f1_host::tests::application::p4_owned_worker_keeps_owner_after_ipc_waiter_abort_until_job_finishes ... ok
+test schema_v5_migration::a_f1_host::tests::application::p2_terminal_closure_lost_response_does_not_replay_or_forbid_new_handle ... ok
+test schema_v5_migration::a_f1_host::tests::application::v15_answer_browser_fixture ... ignored, Local synthetic reviewed answer UI fixture only
+test schema_v5_migration::a_f1_host::tests::application::v15_month_browser_fixture ... ignored, Month-scale synthetic browser fixture, fresh temporary root only
+test schema_v5_migration::a_f1_host::tests::application::p4_terminal_receipt_delete_not_committed_on_sqlite_busy_preserves_business ... ok
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::ax01_two_revisions_nullable_title_exact_refs_reopen_and_deleted_source_still_editable ... ok
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::ax04_concurrent_same_handle_shares_once_other_inputs_old_handles_and_op_ids_rejected ... ok
+test schema_v5_migration::a_f1_host::tests::ax05_pending_unknown_requires_proof_before_not_applied_terminal_ack_and_not_found ... ok
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::ax03_all_seven_kinds_process_termination_preserves_graph_or_refuses_unknown_journal ... ok
+test schema_v5_migration::a_f1_host::tests::ax07_multi_source_removed_start_not_promoted_and_changed_refs_require_fresh_confirmation ... ok
+test schema_v5_migration::a_f1_host::tests::ax08_delete_preview_drift_complete_purge_and_source_preservation ... ok
+test schema_v5_migration::a_f1_host::tests::ax09_10_drafts_do_not_write_utf8_limits_cursor_and_cross_head_revision_reject ... ok
+test schema_v5_migration::a_f1_host::tests::ax06_receipt_capacity_64_no_ttl_and_explicit_terminal_release ... ok
+test schema_v5_migration::a_f1_host::tests::ax10_source_count_create_32_exact_readback_and_0_33_refusal ... ok
+test schema_v5_migration::a_f1_host::tests::f1_pending_settlement_changes_refuse_before_any_sqlite_open ... ok
+test schema_v5_migration::a_f1_host::tests::f1_pending_to_effect_changes_refuse_before_any_further_sqlite_open ... ok
+test schema_v5_migration::a_f1_host::tests::f2_ack_loss_exact_readback_clears_unknown_once_without_replay ... ok
+test schema_v5_migration::a_f1_host::tests::ax10_source_count_revise_32_including_removed_and_0_33_refusal ... ok
+test schema_v5_migration::a_f1_host::tests::f2_unknown_commit_requires_exact_effect_and_preserves_unknown_without_replay ... ok
+test schema_v5_migration::a_f1_host::tests::f3_first_revision_zero_start_rejected_by_writer_and_graph_gate ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_directory_replacement_and_new_history_races_preserve_material ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_native_root_initializes_then_preserves_saved_reopen ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_missing_or_empty_root_with_previous_operation_history_is_not_new ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_no_replace_publication_preserves_target_conflicts ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_private_root_base_permissions_and_symlinks_refuse ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_process_fixture ... ignored, fresh native-context subprocess; not an independent acceptance case
+test schema_v5_migration::a_f1_host::tests::f3_later_no_start_and_all_removed_remain_revisable ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_router_preserves_the_previously_authorized_pending_completion_only ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_separate_process_seed_then_native_reopen_has_no_inherited_profile_capability ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_unavailable_platform_and_bad_clock_have_zero_filesystem_effects ... ok
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_unknown_partial_and_sole_lock_preserved_without_initialization ... ok
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::fresh_initialization::fresh_real_process_interruptions_preserve_partial_and_reopen_only_complete_or_blank ... ok
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_busy_and_existing_evidence_preserved ... ok
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_evidence_publication_conflict_never_overwrites_or_opens_database ... ok
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::initialization_each_process_interruption_preserves_mixed_or_published_bytes_without_reinitialization ... ok
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_identity_and_inventory_races_stop_before_database ... ok
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_failure_is_not_retried_and_original_lock_stays_owned ... ok
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_root_replacement_never_redirects_initialization ... ok
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_unknown_contents_and_bad_shapes_zero_database_writes ... ok
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_valid_lock_only_reuses_inode_and_reopens ... ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_all_record_stages_and_pending_files_are_observation_only ... ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_busy_owner_does_not_write_or_bypass_lock ... ok
+
+running 1 test
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_complete_profile_remains_blocked_and_unknown_journal_is_not_recovered ... ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_lock_only_does_not_start_or_retry_initialization ... ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_original_error_loses_operation_and_errno ... ok
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_real_prepared_files_and_stopped_io_are_not_finished_or_replayed ... ok
+test schema_v5_migration::a_f1_host::tests::io_probe::io_probe_unknown_entries_links_and_oversize_evidence_preserved ... ok
+test schema_v5_migration::a_f1_host::tests::p0_android_os_alias_never_authorizes_private_profile_symlink ... ok
+test schema_v5_migration::a_f1_host::tests::p0_lock_only_failed_initialization_preserved_without_open_or_retry ... ok
+test schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim ... ok
+test schema_v5_migration::a_f1_host::tests::initialization_repair::init_repair_real_process_interruption_blocks_retry_or_reopens_complete_profile ... ok
+test schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability ... ok
+test schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite ... ok
+test schema_v5_migration::a_f1_host::tests::p0_new_process_pending_reconciles_metadata_without_business_replay ... ok
+test schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write ... ok
+test schema_v5_migration::a_f1_host::tests::p0_restart_child ... ignored, P0 separate-process helper, not a standalone acceptance case
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_new_process_real_journal_uses_limited_r1_or_preserves_unknown_original ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_completed_evidence_contradictions_and_preimage_tampering_block_entry ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_existing_pending_pair_keeps_bytes_old_record_and_lock_then_reopens ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_callback_failures_keep_lock_bytes_preimages_and_stop_reentry ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_full_s3_and_empty_graph_failures_preserve_all_originals ... ok
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_pending_identity_or_unknown_file_races_do_not_publish ... ok
+
+running 1 test
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_target_conflict_is_never_overwritten ... ok
+
+running 1 test
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_unknown_attempt_folder_is_preserved_and_never_reentered ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_real_process_termination_never_retries_mixed_or_unfinished_publication ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_unsupported_and_busy_do_not_touch_material ... ok
+test schema_v5_migration::a_f1_host::tests::pending_finish::native_atomic_platform_probe_rejects_collision_and_preserves_source_inode ... ok
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::platform_r07_producer_reaches_pager_while_reader_holds_cooperative_lock ... ok
+test schema_v5_migration::a_f1_host::tests::platform_remaining_selection_preserves_exact_unfinished_cases ... ok
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::pending_finish::finish_unknown_material_record_or_identity_rejected_before_s3 ... ok
+
+running 1 test
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::r02_external_mismatch_and_r04_unknown_sidecars_never_open_sqlite ... ok
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::r01_real_tx_crash_r0_preserves_r1_engine_rolls_back_and_ack_crash_reads_once ... ok
+
+running 1 test
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::r05_real_cross_process_os_lock_and_sqlite_lock_contention_preserve ... ok
+
+running 1 test
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::r07_mixed_and_read_only_rollback_race_never_fall_back_to_writable ... ok
+
+running 1 test
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::read_snapshot_holds_normal_sqlite_lock_until_closed_without_persistent_writes ... ok
+test schema_v5_migration::a_f1_host::tests::receipt_committed_null_result_must_be_rejected_by_exact_ddl ... ok
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::receipt_null_kind_with_valid_result_ids_must_be_rejected ... ok
+test schema_v5_migration::a_f1_host::tests::subprocess_fixture ... ignored, subprocess fault/locking helper; not an independent acceptance case
+test schema_v5_migration::a_f1_host::tests::r03_internal_contract_and_r06_projection_reject_after_engine_attempt_preserving_recovered_bytes ... ok
+test schema_v5_migration::a_f1_host::tests::w01_link_failure_rolls_back_core_and_ax02_link_does_not_change_understanding ... ok
+test schema_v5_migration::a_f1_host::tests::w02_delete_scrub_failure_rolls_back_refs_links_core_and_receipt_ids ... ok
+test schema_v5_migration::a_f1_host::tests::w04_a_and_v5_cross_reject_without_relaxing_original_gates ... ok
+test schema_v5_migration::a_f1_host::tests::w03_precommit_rollback_and_durable_ack_loss_are_not_replayed ... ok
+test schema_v5_migration::context_recovery_write::tests::ai_and_local_mock_suggestions_are_exact_and_historically_excluded ... ok
+test schema_v5_migration::a_f1_host::tests::w04_same_core_story_matches_direct_fresh_and_migration_manifests ... ok
+test schema_v5_migration::context_recovery_write::tests::commit_outcomes_use_read_only_exact_manifests_without_retry ... ok
+test schema_v5_migration::context_recovery_write::tests::answer_and_skip_failure_boundaries_roll_back ... ok
+test schema_v5_migration::context_recovery_write::tests::deterministic_ids_and_manifests_repeat_across_disposable_fixtures ... ok
+test schema_v5_migration::context_recovery_write::tests::deleted_source_or_invalidated_turn_fails_closed_without_writer_mutation ... ok
+test schema_v5_migration::context_recovery_write::tests::explicit_skip_is_terminal_without_response_or_new_revision ... ok
+test schema_v5_migration::context_recovery_write::tests::first_response_appends_user_provenance_and_exact_prompt_lineage ... ok
+test schema_v5_migration::context_recovery_write::tests::every_create_boundary_rolls_back_to_exact_logical_prestate ... ok
+test schema_v5_migration::context_recovery_write::tests::malformed_blank_duplicate_cross_source_and_stale_inputs_fail_closed ... ok
+test schema_v5_migration::context_recovery_write::tests::malformed_durable_source_arrays_and_historical_dependencies_fail_verification ... ok
+test schema_v5_migration::context_recovery_write::tests::migrated_legacy_context_recovery_answer_appends_user_successor_and_stays_historically_ineligible ... ok
+test schema_v5_migration::context_recovery_write::tests::migrated_legacy_context_recovery_skip_is_terminal_without_response_revision ... ok
+test schema_v5_migration::context_recovery_write::tests::migrated_legacy_context_recovery_unknown_shape_and_stale_source_fail_closed ... ok
+test schema_v5_migration::context_recovery_write::tests::migrated_legacy_recovery_answer_commit_classifies_pre_post_and_third_state ... ok
+test schema_v5_migration::context_recovery_write::tests::terminal_or_stale_head_cannot_be_answered_or_skipped_again ... ok
+test schema_v5_migration::context_recovery_write::tests::unexpected_inbound_dependency_fails_closed_without_rebinding ... ok
+test schema_v5_migration::context_recovery_write::tests::only_one_open_turn_exists_but_terminal_turns_allow_later_opportunities ... ok
+test schema_v5_migration::direct_init::tests::commit_outcome_unknown_accepts_only_exact_durable_direct_v5 ... ok
+test schema_v5_migration::direct_init::tests::direct_origin_does_not_weaken_historical_migration_verifier ... ok
+test schema_v5_migration::evidence_lifecycle::tests::confirmed_correction_returns_pending_without_rebinding_or_history_loss ... ok
+test schema_v5_migration::evidence_lifecycle::tests::ambiguous_commit_is_classified_from_exact_read_only_manifests_without_retry ... ok
+test schema_v5_migration::evidence_lifecycle::tests::every_correction_boundary_rolls_back_to_the_exact_logical_prestate ... ok
+test schema_v5_migration::evidence_lifecycle::tests::explicit_deletion_purges_evidence_content_and_retains_only_content_free_tombstone ... ok
+test schema_v5_migration::evidence_lifecycle::tests::every_deletion_boundary_rolls_back_to_the_exact_logical_prestate ... ok
+test schema_v5_migration::evidence_lifecycle::tests::mixed_dependents_are_invalidated_or_cascade_deleted_in_one_correction ... ok
+test schema_v5_migration::evidence_lifecycle::tests::full_portability_preserves_lineage_and_purges_dependent_packets ... ok
+test schema_v5_migration::evidence_lifecycle::tests::stale_source_or_evidence_and_incomplete_historical_parity_fail_without_mutation ... ok
+test schema_v5_migration::evidence_write::tests::ai_and_local_mock_creation_preserve_authorship_provenance_and_source_revision ... ok
+test schema_v5_migration::evidence_write::tests::ambiguous_commit_classifies_exact_post_or_pre_state_without_retry ... ok
+test schema_v5_migration::evidence_write::tests::confirmation_targets_exact_revision_without_rewriting_content_or_provenance ... ok
+test schema_v5_migration::evidence_write::tests::duplicate_conflicting_and_stale_reviews_fail_closed ... ok
+test schema_v5_migration::evidence_write::tests::full_portability_rejection_exports_decision_without_body ... ok
+test schema_v5_migration::evidence_write::tests::malformed_unsupported_and_inbound_dependency_states_fail_closed ... ok
+test schema_v5_migration::evidence_write::tests::migrated_legacy_candidate_confirmation_preserves_raw_history_and_unknown_provenance ... ok
+test schema_v5_migration::evidence_write::tests::migrated_legacy_candidate_correction_appends_canonical_user_revision_and_requires_reconfirmation ... ok
+test schema_v5_migration::evidence_write::tests::injected_create_failures_roll_back_authority_projection_and_guard ... ok
+test schema_v5_migration::evidence_write::tests::migrated_legacy_candidate_rejection_purges_content_and_projection ... ok
+test schema_v5_migration::evidence_write::tests::migrated_legacy_correction_ambiguous_commit_classifies_pre_post_and_third_state ... ok
+test schema_v5_migration::evidence_write::tests::migrated_legacy_review_ambiguous_commit_classifies_exact_pre_and_post_state ... ok
+test schema_v5_migration::evidence_write::tests::migrated_legacy_candidate_correction_rolls_back_every_successor_write_boundary ... ok
+test schema_v5_migration::evidence_write::tests::migration_receipt_and_production_schema_boundary_remain_unchanged ... ok
+test schema_v5_migration::evidence_write::tests::pending_correction_appends_user_revision_and_preserves_generated_history ... ok
+test schema_v5_migration::evidence_write::tests::rejection_purges_content_but_retains_content_free_history ... ok
+test schema_v5_migration::evidence_write::tests::migrated_legacy_review_rejects_unknown_shape_and_rolls_back_every_boundary ... ok
+test schema_v5_migration::experience_write::tests::all_create_failure_points_roll_back_authority_projection_and_guard ... ok
+test schema_v5_migration::experience_write::tests::create_writes_one_v5_revision_and_matching_v4_projection ... ok
+test schema_v5_migration::experience_write::tests::ambiguous_commit_classifies_exact_post_or_pre_state_without_retry ... ok
+test schema_v5_migration::experience_write::tests::deterministic_fixture_inputs_repeat_revision_and_manifest ... ok
+test schema_v5_migration::experience_write::tests::historical_representation_mismatch_fails_closed_before_source_mutation ... ok
+test schema_v5_migration::experience_write::tests::import_failure_rolls_back_the_entire_new_batch ... ok
+test schema_v5_migration::experience_write::tests::import_is_atomic_duplicate_skipping_and_honest ... ok
+test schema_v5_migration::experience_write::tests::direct_update_delete_uncertain_commit_classifies_exact_pre_and_post_without_retry ... ok
+test schema_v5_migration::experience_write::tests::later_source_correction_preserves_already_invalidated_artifacts_without_duplicate_events ... ok
+test schema_v5_migration::experience_write::tests::malformed_v4_inconsistent_v5_and_newer_database_fail_closed ... ok
+test schema_v5_migration::experience_write::tests::migration_receipt_manifests_remain_immutable_after_current_write ... ok
+test schema_v5_migration::experience_write::tests::ordinary_consequence_failure_rolls_back_every_artifact_and_source_fact ... ok
+test schema_v5_migration::experience_write::tests::ordinary_consequence_commit_ambiguity_accepts_only_exact_post_or_pre_state ... ok
+test schema_v5_migration::experience_write::tests::parent_delete_exhaustively_purges_every_ordinary_state_fixture ... ok
+test schema_v5_migration::experience_write::tests::stale_delete_and_missing_source_return_explicit_unchanged_outcomes ... ok
+test schema_v5_migration::experience_write::tests::parent_delete_purges_content_and_parent_scoped_records ... ok
+test schema_v5_migration::experience_write::tests::stale_update_rolls_back_without_revision_or_projection_change ... ok
+test schema_v5_migration::experience_write::tests::update_appends_correction_and_preserves_prior_revision ... ok
+test schema_v5_migration::experience_write::tests::update_and_delete_cascade_failures_roll_back_exactly ... ok
+test schema_v5_migration::experience_write::tests::update_invalidates_every_supported_active_ordinary_state_and_cascades_history ... ok
+test schema_v5_migration::experience_write::tests::update_invalidates_ordinary_artifact_without_rewriting_or_rebinding ... ok
+test schema_v5_migration::experience_write::tests::update_preserves_adr_0009_cascade_without_rebinding ... ok
+test schema_v5_migration::historical_question_write::tests::ambiguous_commit_is_classified_from_exact_read_only_state ... ok
+test schema_v5_migration::historical_question_write::tests::consent_scope_source_and_reflection_dependency_drift_fail_closed ... ok
+test schema_v5_migration::historical_question_write::tests::created_shape_is_reached_by_existing_guarded_adr0009_cascade ... ok
+test schema_v5_migration::historical_question_write::tests::no_question_and_unsuccessful_transport_create_no_actual_use_artifact ... ok
+test schema_v5_migration::historical_question_write::tests::source_cap_unsupported_kind_and_missing_historical_citation_are_refused ... ok
+test schema_v5_migration::historical_question_write::tests::stale_malformed_duplicate_and_output_contract_inputs_fail_closed ... ok
+test schema_v5_migration::historical_question_write::tests::successful_creation_is_exact_and_duplicate_is_idempotent ... ok
+test schema_v5_migration::pattern_write::tests::ai_and_local_mock_creation_preserve_exact_dependencies_and_provenance ... ok
+test schema_v5_migration::historical_question_write::tests::every_meaningful_write_boundary_rolls_back ... ok
+test schema_v5_migration::pattern_write::tests::ambiguous_commit_classifies_exact_post_or_pre_state_once ... ok
+test schema_v5_migration::pattern_write::tests::confirmation_is_useful_for_reflection_without_content_or_provenance_rewrite ... ok
+test schema_v5_migration::pattern_write::tests::durable_array_reconciliation_rejects_duplicate_or_malformed_ids ... ok
+test schema_v5_migration::pattern_write::tests::confirmed_correction_appends_user_revision_and_preserves_exact_sources ... ok
+test schema_v5_migration::pattern_write::tests::explicit_deletion_purges_all_pattern_content_and_keeps_content_free_facts ... ok
+test schema_v5_migration::pattern_write::tests::injected_create_failures_roll_back_authority_projection_and_guard ... ok
+test schema_v5_migration::pattern_write::tests::legacy_pattern_provenance_preserves_incomplete_sources_but_rejects_drift ... ok
+test schema_v5_migration::pattern_write::tests::lifecycle_ambiguous_commit_classifies_exact_pre_post_and_third_state ... ok
+test schema_v5_migration::pattern_write::tests::injected_review_and_purge_failures_roll_back_exact_pending_state ... ok
+test schema_v5_migration::pattern_write::tests::lifecycle_refuses_noop_duplicate_drift_and_historical_pattern_inbound_edges ... ok
+test schema_v5_migration::pattern_write::tests::lifecycle_refuses_normalized_inbound_to_any_retained_pattern_revision ... ok
+test schema_v5_migration::pattern_write::tests::malformed_duplicate_orphaned_ineligible_cross_source_and_conflicting_inputs_fail_closed ... ok
+test schema_v5_migration::pattern_write::tests::migrated_legacy_pattern_accepts_incomplete_matching_historical_provenance ... ok
+test schema_v5_migration::pattern_write::tests::migrated_legacy_pattern_confirmation_preserves_history_dependencies_and_hypothesis_semantics ... ok
+test schema_v5_migration::pattern_write::tests::migrated_legacy_pattern_rejection_purges_content_and_projection ... ok
+test schema_v5_migration::pattern_write::tests::migrated_legacy_pattern_review_rejects_unknown_shape_and_rolls_back_boundaries ... ok
+test schema_v5_migration::pattern_write::tests::lifecycle_failure_points_roll_back_exactly ... ok
+test schema_v5_migration::pattern_write::tests::migrated_legacy_pattern_with_incomplete_provenance_rejects_dependency_drift ... ok
+test schema_v5_migration::pattern_write::tests::migration_receipt_and_production_schema_boundary_remain_unchanged ... ok
+test schema_v5_migration::pattern_write::tests::migrated_legacy_review_ambiguous_commit_classifies_exact_pre_post_and_third_state ... ok
+test schema_v5_migration::pattern_write::tests::provenance_mismatch_duplicate_and_context_recovery_sources_fail_closed ... ok
+test schema_v5_migration::pattern_write::tests::rejection_purges_content_and_projection_but_retains_content_free_facts ... ok
+test schema_v5_migration::pattern_write::tests::rejected_and_deleted_dependency_states_fail_closed_without_rebinding ... ok
+test schema_v5_migration::pattern_write::tests::stale_ineligible_cross_source_and_inbound_dependent_states_fail_closed ... ok
+test schema_v5_migration::reflection_write::tests::ai_and_local_mock_suggestions_preserve_exact_authorship_and_dependencies ... ok
+test schema_v5_migration::reflection_write::tests::answer_and_correction_append_mixed_revisions_with_split_provenance ... ok
+test schema_v5_migration::reflection_write::tests::answer_and_skip_are_mutually_exclusive_and_stale_heads_do_not_advance ... ok
+test schema_v5_migration::reflection_write::tests::answered_deletion_refuses_suggested_skipped_stale_and_duplicate_states ... ok
+test schema_v5_migration::reflection_write::tests::dependent_aware_correction_invalidates_patterns_and_cascades_history ... ok
+test schema_v5_migration::reflection_write::tests::commit_outcomes_are_classified_from_read_only_exact_manifests_without_retry ... ok
+test schema_v5_migration::reflection_write::tests::deterministic_identifiers_and_manifests_repeat_across_disposable_fixtures ... ok
+test schema_v5_migration::reflection_write::tests::every_create_write_boundary_rolls_back_to_exact_logical_prestate ... ok
+test schema_v5_migration::reflection_write::tests::every_answered_deletion_boundary_rolls_back_to_exact_logical_prestate ... ok
+test schema_v5_migration::reflection_write::tests::explicit_answered_deletion_purges_all_reflection_content_and_exact_dependents ... ok
+test schema_v5_migration::reflection_write::tests::explicit_skip_keeps_prompt_revision_and_creates_no_response_provenance ... ok
+test schema_v5_migration::reflection_write::tests::injected_skip_review_failure_rolls_back_review_head_and_projection ... ok
+test schema_v5_migration::reflection_write::tests::migrated_legacy_answered_reflection_correction_preserves_prompt_and_appends_user_response ... ok
+test schema_v5_migration::reflection_write::tests::migrated_legacy_reflection_answer_commit_classifies_pre_post_and_third_state ... ok
+test schema_v5_migration::reflection_write::tests::every_dependent_correction_boundary_rolls_back_to_exact_logical_prestate ... ok
+test schema_v5_migration::reflection_write::tests::migrated_legacy_reflection_unknown_shape_and_stale_source_fail_closed_without_mutation ... ok
+test schema_v5_migration::reflection_write::tests::migrated_legacy_suggested_reflection_answer_appends_canonical_mixed_successor ... ok
+test schema_v5_migration::reflection_write::tests::migrated_legacy_suggested_reflection_skip_preserves_prompt_revision_and_adds_no_response ... ok
+test schema_v5_migration::reflection_write::tests::stale_cross_source_ineligible_duplicate_and_blank_inputs_fail_closed ... ok
+test schema_v5_migration::reflection_write::tests::unsupported_historical_relationship_fails_closed_without_rebinding ... ok
+test schema_v5_migration::reflection_write::tests::stale_rejected_deleted_and_cross_source_evidence_fail_closed ... ok
+test schema_v5_migration::runtime::tests::desktop_reflection_frontend_first_save_returns_committed ... ok
+test schema_v5_migration::runtime::tests::desktop_reflection_frontend_correction_returns_committed ... ok
+test schema_v5_migration::runtime::tests::desktop_reflection_null_shapes_reopen_lineage_and_source_delete ... ok
+test schema_v5_migration::runtime::tests::typed_context_recovery_route_creates_and_answers_through_real_facade ... ok
+test schema_v5_migration::runtime::tests::typed_context_recovery_route_rejects_contradictory_user_provenance_without_write ... ok
+test schema_v5_migration::runtime::tests::typed_evidence_batch_and_review_route_is_atomic_and_stale_safe ... ok
+test schema_v5_migration::runtime::tests::typed_experience_route_preserves_v5_authority_and_projection ... ok
+test schema_v5_migration::runtime::tests::desktop_reflection_invalid_requests_never_mutate ... ok
+test schema_v5_migration::tests::actual_post_commit_schema_drift_is_blocked_without_automatic_action ... ok
+test schema_v5_migration::tests::altered_or_missing_verified_backup_blocks_restart_without_touching_live ... ok
+test schema_v5_migration::tests::ambiguous_commit_with_valid_durable_v5_is_classified_from_read_only_evidence ... ok
+test schema_v5_migration::tests::ambiguous_commit_with_durable_v4_fails_closed_without_retry_or_rollback ... ok
+test schema_v5_migration::tests::definite_noncommit_and_rollback_failure_preserve_durable_v4_backup ... ok
+test schema_v5_migration::tests::deterministic_ids_and_manifests_repeat_across_independent_fixtures ... ok
+test schema_v5_migration::tests::exact_v4_candidate_verifier_binds_the_source_schema_representation ... ok
+test schema_v5_migration::tests::exact_v4_migrates_all_baselines_without_changing_raw_or_adr_0009_bytes ... ok
+test schema_v5_migration::tests::incomplete_or_mismatched_durable_receipt_evidence_is_recovery_required ... ok
+test schema_v5_migration::tests::malformed_old_existing_and_newer_versions_refuse_without_mutation ... ok
+test schema_v5_migration::tests::missing_malformed_contradictory_and_multiple_operation_evidence_fail_closed ... ok
+test schema_v5_migration::tests::post_commit_verification_failure_is_recovery_required_without_repair ... ok
+test schema_v5_migration::tests::postcommit_block_preserves_verified_backup_without_automatic_restore ... ok
+test schema_v5_migration::tests::precommit_interruption_with_rollback_failure_reopens_as_exact_v4 ... ok
+test schema_v5_migration::tests::receipt_is_immutable_and_lifecycle_export_remain_disabled ... ok
+test schema_v5_migration::tests::receipt_version_accepts_promoted_candidate_and_current_app_only ... ok
+test schema_v5_migration::tests::rejected_or_stale_dependency_fails_closed_with_v4_unchanged ... ok
+test schema_v5_migration::tests::restart_after_commit_before_state_update_recovers_valid_v5_without_writes ... ok
+test schema_v5_migration::tests::restart_classifies_prepared_and_backup_verified_without_mutation ... ok
+test schema_v5_migration::tests::shared_ddl_matches_the_fixed_contract_and_orders_guards_last ... ok
+test schema_v5_migration::tests::source_payload_or_timestamp_change_after_manifest_capture_is_refused ... ok
+test schema_v5_migration::tests::valid_v5_with_receipt_contract_or_schema_drift_is_restore_available_only ... ok
+test schema_v5_migration::tests::every_ddl_and_transaction_boundary_rolls_back_to_logical_exact_v4 ... ok
+
+test result: ok. 287 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 231.76s
