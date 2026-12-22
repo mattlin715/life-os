@@ -1,15 +1,15 @@
 # Decision Required
 
-Status: resolved
+Status: open
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
-- Created at: 2026-12-22T09:56:12.612975+00:00
-- Updated at: 2026-12-22T09:56:12.612975+00:00
+- Created at: 2026-12-22T15:31:05.169647+00:00
+- Updated at: 2026-12-22T15:31:05.169647+00:00
 
 ## Decision ID
 
-V15-FULL-02
+V15-FULL-13A
 
 ## Sprint ID
 
@@ -17,77 +17,75 @@ v15-android-core-experience
 
 ## Decision Summary
 
-核定 a95f1fa70d26c5d8e9e37fc493f5790f0e64684c 的 docs/validation/v15-full-a/DECISION.md 所列 Phase 3 本人決策歷史與本機敏感檢索方案。原核定保存於同一目錄的 V15-FULL-01.md。
+請本人對 d36f3edd52af0091938d22d2d601312c582730b1 進行一次隔離合成工程查核。五項順序與結果核對見 069fcc67a37485e76da8bc0fe1968b1d3477547a 的 docs/validation/v15-full-02/MANUAL.md 與 README.md。先前核定保留在同目錄 V15-FULL-02.md。
 
 ## Why Automation Stopped
 
-15002 無法把本人拒絕精確綁定到某版生成回覆。請求摘要和技術錯誤各有不同語意與期限。架構 16 E6 要求敏感分類獨立核定，單靠文字搜尋不能完成 13A。
+架構 12 第 37 行規定五項前置均需實作、自動驗證和 Founder 本人查核。V15-FULL-02 A 保留此門檻。工程測試、啟動視窗、要求繼續及沉默均不能代表本人驗證結果。
 
 ## Relevant Constitution Clauses
 
-docs/00_Constitution.md 的本人決定、鏡子原則、最小揭露、證據與推論分離及隱私。
+docs/00_Constitution.md 的本人自主、隱私、最小揭露、證據與推論區分。
 
 ## Relevant Primary Definitions
 
-docs/06_Memory.md、Reflection.md、09_AI.md、10_Privacy.md，以及架構 11 第 78–93 行、12 第 37、60、87、242 行、16 E6。
+docs/06_Memory.md、Reflection.md、09_AI.md、10_Privacy.md，架構 11 第 78–93 行、12 第 37 及 267–280 行、16 E6。
 
 ## Relevant ADRs
 
-ADR-0007、0009、0010、0011 第 57 行、0012 及既核定的 0014 限定工程。ADR-0013 狀態不變。
+ADR-0010 的 13A 和 11B、ADR-0011 與既核定的 0014 限定工程。ADR-0013 仍為 Proposed。
 
 ## Available Options
 
-A 核定獨立全新合成 15003 SQL 5208f09b4c813ac835196d4507a193b80afe1bb0afc346e6b8b194cf979ef28b、同等限定 R1、精確事件、本人選填標籤、顯示偏好及提案內的實作與測試。B 保留 15002，禁止新增敏感分類與決策持久化，13A 仍未滿足。
+在原對話要求「開啟 13A 查核」。本人操作後可逐項回報通過、發現問題或尚未操作。若有問題則先修正，未操作項目保持待查。可暫緩且不解鎖後續。
 
 ## Benefits
 
-A 能在不保存拒絕正文下核對決策，明示可解釋的篩選條件。B 少收資料，不變動准入。
+一次檢查五項資料行為。使用暫時的隔離合成資料，不需安裝中間版本或提供金鑰。
 
 ## Risks
 
-新標籤含敏感意義，摘要可能被比對。本人明示匯出後副本不可撤回。R1 在完整核對前可能處置配對日誌。
+合成離線問題不能核驗真實模型。記憶體匯出不能核驗 Android 選檔、檔案保存或系統安全。自動化不能代判三語可理解性。
 
 ## Reversibility
 
-可停用建立與新增，維持讀取、查回、清除與必要匯出。不降版，不移動既有 profile。
+可關閉視窗結束隔離工作階段並重建全新合成資料。查核中刪除只影響本次合成內容。無舊資料遷移或覆寫。
 
 ## Data And Privacy Impact
 
-拒絕立即清原文，事件與精確摘要只留到父項刪除。標籤由本人選填，本機檢索及明示完整匯出，不進模型、診斷、一般清單或證據。
+只用合成例子。拒絕正文不留存。測試封鎖外部請求及憑證。不得提供私人內容、金鑰或匯出檔。
 
 ## Orchestrator Recommendation
 
-建議 A，保留 13A 本人五項人工驗證，之後才可送 11B，保留 14B，無額外費用或舊資料遷移。
+建議一次完成本人五項檢查並逐項回報。有落差先修正，確認滿足後才可提出 11B 精確方案，保留 14B。
 
 ## Default Safe Action
 
-尚未明示時保全 15002，不建新產品 schema，不實作敏感分類或跨經驗，不送出或分發中間包。
+未收到本人實際查核結果時保留所有未驗項目。不自動放行或交付半成品。
 
 ## Blocked Files Or Phases
 
-新身分下的 Phase 3 事件、敏感檢索、匯出增量、受影響的開庫與清除。13A、Phase 4、Windows 正式驗證和完整產品交付均未成立。
+13A 未滿足時維持 11B 後續精確提案及 Phase 4 阻擋。保留 14B，未授權正式遷移、真實模型費用或發布。
 
 ## Exact Founder Response Needed
 
-請回覆「核定 V15-FULL-02 A，依提案限定範圍繼續」或明確指定 B 或其他限制。不得在聊天提供金鑰。
+「開啟 13A 查核」僅為啟動請求。查核後請依 MANUAL.md 回報版本與拒絕、結構化查找、出處與依賴、更正與清除、完整匯出五項的實際結果，註明核對過的語言及遇到的問題。不需提供資料或金鑰。
 
 ## Resolution Status
 
-resolved
+open
 
 ## Exact Founder Response
 
-我核定V15-FULL-02 A，依提案限定範圍繼續
+Required after resolution.
 
 ## Selected Option And Authorized Scope
 
-- Selected option: A
-- Authorized scope: V15-FULL-02 A only per a95f1fa70d26c5d8e9e37fc493f5790f0e64684c. Fresh isolated synthetic 15003 SHA-256 5208f09b4c813ac835196d4507a193b80afe1bb0afc346e6b8b194cf979ef28b, bounded R1, explicit review lifecycle, local user-entered filters, display preference and explicit export. No migration, fees, or Phase 4. Preserve 13A, 11B and 14B.
+Required after resolution.
 
 ## Decided At And Evidence Reference
 
-- Decided at: 2026-12-22T10:23:12.528Z
-- Evidence reference: Direct Founder chat approving V15-FULL-02 A following a95f1fa70d26c5d8e9e37fc493f5790f0e64684c
+Required after resolution.
 
 ## Resume Phase
 

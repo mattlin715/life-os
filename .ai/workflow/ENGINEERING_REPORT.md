@@ -5,99 +5,99 @@ Status: in_progress
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: senior_product_engineer
-- Repository HEAD implemented: e7e86d72f93c2489ae9e3a105bf6a3b774ec2333
+- Repository HEAD implemented: 069fcc67a37485e76da8bc0fe1968b1d3477547a
 - Working-tree digest implemented: 26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e
 - Created at: 2026-12-19T21:39:32.179177+00:00
-- Updated at: 2026-12-22T09:56:04.620481+00:00
+- Updated at: 2026-12-22T15:30:42.070071+00:00
 
 ## Implementation Summary
 
-在 V15-FULL-01 A 明示授權內推進 Full。產品來源 40487ddd7799210dae64d77fb6a027bcfc605fbd，V15-FULL-02 提案 a95f1fa70d26c5d8e9e37fc493f5790f0e64684c。本批是工程檢查點，完整候選尚未成立。
+執行 V15-FULL-02 A。工程產品 d36f3edd52af0091938d22d2d601312c582730b1，驗證證據 069fcc67a37485e76da8bc0fe1968b1d3477547a。僅推進全新隔離合成的 Phase 3 工程，完整產品尚未成立。
 
 ## Existing System Areas Inspected
 
-重核原型 91eb8d73442bffd109037f526344802876eff66f871e9641f8e190553547ac96、原走讀 166 筆、Exact02、架構 11／12／16、ADR-0009 至 0014、原生准入、交易、匯出及既有 Gemini 技術。
+沿用 V15-FULL-01 A、3B 及 6A 限定方向。核對架構 11／12／16、ADR-0010／0011、Exact02、15002 與核定 15003、准入、偏好、交易、決策、問答及匯出。
 
 ## Files Added
 
-Full 獨立設定與入口、schema_core_15002.sql、full_local、full_portability、full_mobile、full_reflection、full_review、full_answers、F/Settings、PrivateTools、Lineage、Companion、Android Java 橋接與隔離測試。
+schema_core_15003.sql、full_filters.rs、full_ledger.rs、LocalTerms.tsx 與測試、phase3.py、phase3_contract.py、review_station.py 和 docs/validation/v15-full-02。
 
 ## Files Modified
 
-A host、transactions、API、AndroidAApp、client、Results、CSS、Gradle 前置、ARM64 身分與資產檢查，詳見 git diff 672815a..40487dd。
+原生 host、API、transactions、Full 檢閱與問答、匯出、Android 設定、編輯與查回、Companion、Lineage、Review、偏好與相關測試。完整差異見 878f98a..069fcc6。
 
 ## Files Deleted
 
-本批未刪除產品檔案，舊證據與正式事件鏈保留。
+未刪除產品檔案或舊證據。保留原工作流鏈與舊候選。
 
 ## Behavior Changed
 
-獨立包名、名稱與設定、邀請、暫放、略過、小提醒、問答保存更正及刪除、理解及 AI 作者區分、審閱後保留與匯出。取消時清除選擇。觸控區域不再因 hover 移動。
+明確拒絕或跳過精確版本，可讀歷史、更正、清除單一舊回答、移除問答。顯示偏好只決定是否展開。新選項不預勾。可用四種本人填寫的條件搭配日期。
 
 ## Data Model Impact
 
-僅全新 15002。SQL 739b4f34735483db0bc58a6bac5967be12bda826a7efa22e00d3326163b63845。限定 R1、Tx P、唯一 Tx E 與 core_ack。15003 提案只在記憶體內試算，未接入產品。
+嚴限新合成 15003，SHA-256 5208f09b4c813ac835196d4507a193b80afe1bb0afc346e6b8b194cf979ef28b。限定 R1，Tx P、唯一業務 Tx E、core_ack 和 CAS。資料身分不符或混合時保全。
 
 ## Migration Impact
 
-不升級、不搬移、不探查其他身分。舊 15001、R3、M2-D／036 與 ADR-0013 狀態保持原樣。
+15001 和 15002 SQL 保留，禁止升降級及原地覆蓋。R3、M2-D／036 STOP 與 ADR-0013 不變。
 
 ## Provenance Impact
 
-片刻、問答、理解與 AI 參考各自綁定版本及作者。檢查 model、purpose、輸入順序、循環、修改前後依賴及內容清除。拒絕歷史及敏感分類需 V15-FULL-02。
+原生隨機版本綁定精確來源和內容摘要。按當事人動作分離技術結果與本人處置。拒絕不落原文，父項刪除同交易清除摘要與條件。完整匯出格式 3。
 
 ## Historical Context Impact
 
-只允許讀取明選項。沒有歷史傳輸、跨經驗推論、假設接受或將理解當事件。保留 3B、6A 的限定方向。
+事件不作模型資料。本人填寫的條件限本機精確匹配，沒有推定欄位、背景建檔、跨經驗或自動重綁。舊版不作新脈絡。
 
 ## Consent Impact
 
-逐次揭露目的、目的地、作者、版本、實際請求及處理說明。保留偏好僅展開選擇。取消、未知、逾期、背景與錯誤情境不得推定同意。
+關閉、取消及無動作不視為拒絕、跳過或同意。留存、清除和完整匯出需明確操作。未知只供查回。
 
 ## Provider Transmission Impact
 
-原生 BYOK 只限設定。技術基準 Gemini gemini-3.1-flash-lite／core.single.zh-Hant.1。未使用真實憑證、沒有正式外送，資格、費用、版本、裝置與品質仍待驗。
+本批無真實 Gemini、金鑰或費用。離線問題僅供測試。三份合成請求均不含條件標籤。真實 BYOK 只可日後於獲准裝置設定使用。
 
 ## Tests Added
 
-新增完整性拒絕、舊回答修正與清除、重開、授權及取消、選擇收合、位置穩定、出處與匯出重算、APK 內嵌 Brotli 檢查。
+新增混合身分、事件與內容竄改、條件交集與 CAS、失聯查回、單版清除、請求到期、父項隔離及瀏覽器連續操作。
 
 ## Tests Executed
 
-見 docs/validation/v15-full-a/README.md、tests/exits.json 和逐筆證據。前端、隔離 Rust、Chromium、Java 注入後端與 Android ARM64 debug。
+見 docs/validation/v15-full-02/README.md 與 tests/exits.json。TypeScript、Vitest、兩模式 Vite、Linux Rust、SQL、Chromium、Java、Android ARM64 debug。
 
 ## Verification Results
 
-前端 67 檔 630 項，原生 287 通過、6 個輔助入口略過，瀏覽器 CORE 14 項、匯出 29 區段、Java 26 個檢查。錯誤重現與修正前後結果另列。未登記 Windows 或實機 PASS。
+最終 18 組 exit 0。前端 68 檔 634 通過。原生 292 通過、6 個輔助入口略過。CORE 14 例，匯出 32 區段，Java 注入 26 項，19 個畫面。五次測試假設或定位錯誤已修正及重測。
 
 ## Manual Verification Required
 
-保留 13A 五項 Founder 本人手動操作。需獲准 Android 環境驗證輸入法、系統返回、Keystore、SAF 與真實 S1–S3、新案例及 14B。不得安裝中間包要求產品驗收。
+架構 12 第 37 行與核定 A 要求 13A 五項本人查核。請見 docs/validation/v15-full-02/MANUAL.md。後續實機鍵盤、返回、SAF、Keystore、真實 S1–S3 和 14B 尚待驗。
 
 ## Documentation Updates
 
-docs/validation/v15-full-a 的對照、已核定記錄、實作、錯誤、證據與 V15-FULL-02。保留原 v15-full 走讀。
+在 docs/validation/v15-full-02 固定 V15-FULL-02 核定、合成查核說明、工程結果及 48 個檔案摘要。前次對照與所有 65 個舊摘要重驗。
 
 ## ADR Impact
 
-未自行改動任何 ADR 狀態。依已核定範圍執行 ADR-0014 描述的本機與單片刻工程，新增精確資料決策待核。
+未更動 ADR 或治理工具。保留 11B 於 13A 真正通過後才可提案，14B 保留。
 
 ## Deviations From Plan
 
-工程來源與證據分開提交。因主機缺 WebKitGTK 以鎖定的測試抽取執行 Linux 測試，另建真正 ARM64 lib。增量壓縮包有多餘空間，已用新輸出重包及重驗。
+主機缺 WebKitGTK，以 Linux 測試抽取和真 Android ARM64 建置分別驗證。內部工程包因全新契約遞增為 0.4.1 vc20，保留簽章，沒有分發。
 
 ## Known Limitations
 
-13A 仍有缺口。未完成 AI 全流程、所有畫面、完整一層關聯、跨時比較、真實模型、實機及新 Windows canonical。沒有 Founder 交付。
+實機與真實模型未驗，未完成原型全流程、一層關聯及跨時比較。無本批 Windows canonical。未進 Phase 4。
 
 ## Remaining Risks
 
-資料標籤可能敏感，摘要仍有比對風險。R1 在最終准入前可能進行 pager 寫入。外部副本無法撤回。保留 11B 與 14B。
+摘要有比對風險。匯出副本無法收回。R1 仍有完整准入前 pager 寫入的既有限制。實際翻譯、可理解性及模型品質不能靠自動化決定。
 
 ## Git State
 
-只用 codex/v15-android-full-experience。舊 Windows bd58c627524b31d335f64c6166c695018a1f98a3 只綁 6fc57e41281085cf963bebb74cb249d7012aee12。完整交接 09811c8252ca55bfa82fbdcd01fd80756aadd7ec。
+專用 codex/v15-android-full-experience。舊 Windows bd58c627524b31d335f64c6166c695018a1f98a3 僅對 6fc57e41281085cf963bebb74cb249d7012aee12 有效。
 
 ## Engineer Completion Status
 
-工程進行中。下一個決策是 V15-FULL-02。未進 validation，未宣告 Founder 接受、Theory Alignment Review、completed、archive、merge 或 release。
+工程進行中，V15-FULL-13A 待本人操作。未送整體 validation、未宣告 Founder 接受、Theory Alignment Review、completed、archive、merge 或 release。
