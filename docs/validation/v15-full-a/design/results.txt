@@ -1,0 +1,2 @@
+15003 proposal SHA-256 5208f09b4c813ac835196d4507a193b80afe1bb0afc346e6b8b194cf979ef28b
+25 constraint refusals, guarded insert, core_ack and physical parent cascade verified in memory only
