@@ -9,7 +9,10 @@ export type AnswerChange = {
   kind: "review_answer";
   id: string;
   proof: string;
-  edit: { action: "correct"; body: string } | { action: "delete" };
+  edit:
+    | { action: "correct"; body: string }
+    | { action: "delete" }
+    | { action: "purge"; revision: string };
 };
 export type LocalChange =
   | ({

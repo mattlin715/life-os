@@ -104,6 +104,7 @@ export type Operation = {
     | Request["kind"]
     | Exclude<LocalChange["kind"], "review_answer">
     | "record_correct"
+    | "record_skip" | "record_reject" | "revision_purge"
     | "record_delete"
     | "ai_consume"
     | "ai_settle"

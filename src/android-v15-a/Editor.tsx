@@ -237,6 +237,7 @@ export function Editor({
         ))}
       </ol>
       <h1>{heading}</h1>
+      {store.local && d.kind === "moment" && d.target && !work.uncertain && (<p>更正會保留舊版與本人回答，清除舊版查找條件及失效的 AI 參考原文。既有理解仍指向當時的版本。</p>)}
       {!writing && d.linked && (
         <p className="panel">
           連到「{displayTitle(d.linked)}」第 {d.linked.seq} 版。

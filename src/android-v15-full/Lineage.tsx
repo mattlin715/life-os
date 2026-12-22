@@ -3,6 +3,28 @@ import type { Snapshot, Row } from "./PrivateTools";
 
 type Language = "zh-TW" | "en" | "ja";
 const words = {
+  history: [
+    "本人決定與清除紀錄",
+    "Decisions and removals",
+    "本人の選択と消去履歴",
+  ],
+  decisionNote: [
+    "留下供閱讀不表示認同推論。拒絕與跳過只留決定和摘要，不會用來生成或查找。",
+    "Saving for reading does not imply agreement. Rejected and skipped content is cleared. Decisions and digests are excluded from retrieval and generation.",
+    "閲覧用の保存は推論への同意を意味しません。拒否・スキップした本文は消去され、決定と要約値は検索にも生成にも使いません。",
+  ],
+  confirmed: ["審閱後保存", "Reviewed and saved", "確認して保存"],
+  userRejected: ["本人拒絕", "Rejected by you", "本人が拒否"],
+  skipped: ["本人跳過", "Skipped by you", "本人がスキップ"],
+  corrected: ["本人更正", "Corrected by you", "本人が訂正"],
+  superseded: ["已有新版", "Superseded", "旧版"],
+  invalidated: [
+    "依據變動，已失效",
+    "Invalidated after an input changed",
+    "出典の変更により無効",
+  ],
+  deleted: ["本人刪除", "Deleted by you", "本人が削除"],
+  system: ["系統", "System", "システム"],
   user: ["本人", "You", "本人"],
   ai: ["AI 參考", "AI reference", "AI の参考情報"],
   assisted: [
@@ -107,6 +129,54 @@ export function prose(row: Row) {
     }
   }
   return plain;
+}
+export function DecisionHistory({
+  doc,
+  lang,
+}: {
+  doc: Snapshot;
+  lang: Language;
+}) {
+  const t = (v: unknown) => nameOf(v, lang);
+  return (
+    <details lang={lang}>
+      <summary>
+        {t("history")} · {doc.coreDecisions.length}
+      </summary>
+      <p>{t("decisionNote")}</p>
+      {[...doc.coreDecisions]
+        .sort((a, b) => Number(b.seq) - Number(a.seq))
+        .map((e) => {
+          const source = doc.sourceRevisions.find(
+            (r) => r.id === e.source_revision,
+          );
+          return (
+            <article key={String(e.id)}>
+              <h3>
+                {t(e.subject)} ·{" "}
+                {t(e.action === "rejected" ? "userRejected" : e.action)}
+              </h3>
+              <p>
+                {t(e.actor)} ·{" "}
+                {new Date(Number(e.occurred_at) * 1000).toLocaleString(lang)}
+              </p>
+              {source && (
+                <p>
+                  {t("moment")} · {source.revision_number} ·{" "}
+                  {prose(source).slice(0, 64)}
+                </p>
+              )}
+              <details>
+                <summary>{t("technical")}</summary>
+                <p className="a-prose">
+                  {e.source_revision} · {e.revision_id} · {e.digest}
+                </p>
+              </details>
+            </article>
+          );
+        })}
+    </details>
+  );
 }
 export function Lineage({
   doc,

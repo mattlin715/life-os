@@ -80,6 +80,19 @@ try:
         expect(page.get_by_text('將清除問題及全部 2 版回答', exact=False)).to_be_visible()
         tap('取消')
         assert submitted == ['correct']
+        page.locator('summary').filter(has_text='更正前的回答').click()
+        tap('清除這版舊回答')
+        tap('取消')
+        assert submitted == ['correct']
+        page.locator('summary').filter(has_text='更正前的回答').click()
+        tap('清除這版舊回答')
+        page.screenshot(path=target/'purge.png', full_page=True)
+        tap('確認清除這一版')
+        expect(page.get_by_text('已清除選取的舊版，現有回答仍保留。')).to_be_visible()
+        middle = inspect()
+        assert '合成回答有說出口' not in json.dumps(middle, ensure_ascii=False)
+        assert '這是合成的第二個版本' in json.dumps(middle, ensure_ascii=False)
+        assert {'confirmed','corrected','superseded','purged'} <= {e['action'] for e in middle['coreDecisions']}
         tap('移除這組問答')
         page.screenshot(path=target/'remove.png', full_page=True)
         tap('確認移除問題與所有回答版本')
@@ -92,8 +105,8 @@ try:
         assert all(s not in json.dumps(after, ensure_ascii=False)
                    for s in ['這是合成的第二個版本','合成回答有說出口','你最在意哪一段'])
         assert after['sourceRevisions'] == initial['sourceRevisions']
-        assert submitted == ['correct','delete'] and not errors and not external
-        print(json.dumps(dict(browser=browser.version, submissions=submitted, cancelled=2,
+        assert submitted == ['correct','purge','delete'] and not errors and not external
+        print(json.dumps(dict(browser=browser.version, submissions=submitted, cancelled=3,
                               versionsPurged=3, unchangedAttempts=True, external=external, errors=errors)))
         browser.close()
 finally:

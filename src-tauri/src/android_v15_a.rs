@@ -52,6 +52,10 @@ async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -
             #[cfg(feature="android-v15-full")]
             Call::Core(super::full_ipc::Command::AiSend{token,confirmed:true})=>api.reflection.send(&api.owner,&app,&token).await,
             #[cfg(feature="android-v15-full")]
+            Call::Core(super::full_ipc::Command::AiDecision{token,skip,confirmed:true})=>{
+                api.reflection.decide(&api.owner,&token,&crate::full_mobile::epoch(&app)?,skip).await
+            }
+            #[cfg(feature="android-v15-full")]
             Call::Core(super::full_ipc::Command::AiAdopt{token,selected})=>{
                 api.reflection.adopt(&token,&crate::full_mobile::epoch(&app)?,selected).await
             }

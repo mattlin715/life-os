@@ -111,7 +111,8 @@ pub(super) struct Write {
 enum Action {
     Consume(Packet),
     Settle(String),
-    Save(Packet, String, String),
+    Save(Packet, String, String, String),
+    Decide(Packet, ledger::Revision, bool),
     Retain(review::Review),
     Cleanup,
 }
@@ -122,6 +123,8 @@ impl Write {
     pub(super) fn binding(&self) -> (String, String, String) {
         (
             match &self.action {
+                Action::Decide(_, _, true) => "record_skip",
+                Action::Decide(_, _, false) => "record_reject",
                 Action::Consume(_) => "ai_consume",
                 Action::Settle(_) => "ai_settle",
                 Action::Save(..) | Action::Retain(_) => "record_save",
@@ -158,7 +161,28 @@ impl Write {
             {
                 Ok(())
             }
-            Action::Save(p, q, a)
+            Action::Decide(p, _, _)
+                if prior
+                    == Some((
+                        "sent".into(),
+                        p.purpose.clone(),
+                        sha256_hex(p.body.as_bytes()),
+                    )) =>
+            {
+                let valid: i64 = sqlx::query_scalar(
+                    "SELECT count(*) FROM core_attempts WHERE id=? AND expiry>?",
+                )
+                .bind(&self.token)
+                .bind(now())
+                .fetch_one(&mut *c)
+                .await
+                .map_err(sql_fail)?;
+                if valid != 1 {
+                    return Err(invalid());
+                }
+                p.check(c).await
+            }
+            Action::Save(p, q, a, _)
                 if prior
                     == Some((
                         "sent".into(),
@@ -219,12 +243,17 @@ impl Write {
                     .await
                     .map_err(sql_fail)?;
             }
-            Action::Save(p, q, a) => {
-                let question = random_id("qr_")?;
+            Action::Decide(_, item, skip) => {
+                item.append(c, if *skip { "skipped" } else { "rejected" }, "user")
+                    .await?
+            }
+            Action::Save(p, q, a, key) => {
+                let question = format!("qr_{key}");
                 for (kind, author, rev, content, attempt) in [
                     ("question", "ai", question.clone(), q, Some(&self.token)),
                     ("answer", "user", random_id("ar_")?, a, None),
                 ] {
+                    ledger::confirm(c, &p.target.revision, kind, &rev, content).await?;
                     let id = random_id("cr_")?;
                     sqlx::query("INSERT INTO core_records VALUES(?,?,?)")
                         .bind(&id)
@@ -302,6 +331,7 @@ pub(super) async fn scrub(
                 .await
                 .map_err(sql_fail)?;
         } else if author == "ai" {
+            ledger::mark(c, rev, "invalidated").await?;
             sqlx::query("DELETE FROM core_record_text WHERE revision=?")
                 .bind(rev)
                 .execute(&mut *c)
@@ -455,6 +485,7 @@ struct Ticket {
     packet: Packet,
     opened: Instant,
     epoch: String,
+    candidate_id: Option<String>,
     result: Option<Candidate>,
     adopted: Option<String>,
     consumed: bool,
@@ -556,6 +587,7 @@ impl Session {
             },
             opened: Instant::now(),
             consumed: false,
+            candidate_id: None,
             result: None,
             adopted: None,
         });
@@ -629,8 +661,51 @@ impl Session {
             .as_mut()
             .filter(|t| t.current(id, epoch) && t.result.is_none())
             .ok_or_else(invalid)?;
+        ticket.candidate_id = Some(random_id("")?);
         ticket.result = Some(reply.clone());
         Ok(json!(reply))
+    }
+    pub(super) async fn decide(
+        &self,
+        owner: &Owner,
+        id: &str,
+        epoch: &str,
+        skip: bool,
+    ) -> Result<Value, MigrationError> {
+        let mut state = self.0.lock().await;
+        let ticket = state
+            .as_ref()
+            .filter(|t| {
+                t.current(id, epoch)
+                    && t.result.is_some()
+                    && t.adopted.is_none()
+                    && (!skip || t.packet.purpose == "question")
+            })
+            .ok_or_else(invalid)?;
+        let subject = match ticket.packet.purpose.as_str() {
+            "question" => "question",
+            "draft" => "draft",
+            "alternate" | "feedback" => "observation",
+            "counterexample" => "response",
+            _ => return Err(invalid()),
+        };
+        let candidate = ticket.result.as_ref().ok_or_else(invalid)?;
+        let text = if subject == "question" {
+            candidate.text.clone()
+        } else {
+            serde_json::to_string(candidate).map_err(|_| invalid())?
+        };
+        let item = ledger::Revision::from_text(
+            &ticket.packet.target.revision,
+            subject,
+            ticket.candidate_id.as_deref().ok_or_else(invalid)?,
+            &text,
+        )?;
+        drop(text);
+        let packet = state.take().ok_or_else(invalid)?.packet;
+        drop(state);
+        commit(owner, id, Action::Decide(packet, item, skip)).await?;
+        Ok(json!({"decision":if skip{"skipped"}else{"rejected"}}))
     }
     pub(super) async fn save(
         &self,
@@ -656,6 +731,7 @@ impl Session {
                 ticket.packet,
                 ticket.result.ok_or_else(invalid)?.text,
                 answer,
+                ticket.candidate_id.ok_or_else(invalid)?,
             ),
         )
         .await?;
@@ -693,6 +769,78 @@ pub(super) mod examples {
         }
         v["candidates"][0]["content"]["parts"][0]["text"] = json!("a".repeat(32769));
         assert!(extract(v.to_string().as_bytes()).is_err());
+    }
+    // Test-only local stdin adapter. This path has no provider or Android IPC.
+    #[cfg(not(target_os = "android"))]
+    pub(in super::super) async fn offline_question(
+        api: &api::Api,
+        id: &str,
+    ) -> Result<Value, MigrationError> {
+        let packet = api
+            .reflection
+            .consume(&api.owner, id, "offline-lease")
+            .await?;
+        if packet.purpose != "question" {
+            return Err(invalid());
+        }
+        let quote = packet.fields()?[0]["text"]
+            .as_str()
+            .ok_or_else(invalid)?
+            .chars()
+            .take(8)
+            .collect::<String>();
+        let reply = json!({"text":"離線測試問題，哪一段值得再看？","uncertainty":"合成測試，未接模型","citations":[{"field":"moment","quote":quote}]});
+        api.reflection
+            .finish(
+                &api.owner,
+                id,
+                "offline-lease",
+                &packet,
+                reply.to_string().as_bytes(),
+            )
+            .await
+    }
+    pub(in super::super) async fn decisions(owner: &Owner, id: String, revision: String) {
+        let s = Session::default();
+        let target = Target { id, revision };
+        for mode in ["reject", "skip", "close"] {
+            let preview = s
+                .preview(owner, target.clone(), Intent::Question {}, "one".into())
+                .await
+                .unwrap();
+            let token = preview["token"].as_str().unwrap();
+            assert!(s.decide(owner, token, "one", false).await.is_err());
+            let packet = s.consume(owner, token, "one").await.unwrap();
+            let candidate = json!({"text":"不應留存的合成問題？","uncertainty":"不確定","citations":[{"field":"moment","quote":"散步"}]});
+            s.finish(
+                owner,
+                token,
+                "one",
+                &packet,
+                candidate.to_string().as_bytes(),
+            )
+            .await
+            .unwrap();
+            assert!(s.decide(owner, token, "other", false).await.is_err());
+            if mode == "close" {
+                s.cancel(Some(token)).await
+            } else {
+                let result = s.decide(owner, token, "one", mode == "skip").await.unwrap();
+                assert_eq!(
+                    result["decision"],
+                    if mode == "skip" {
+                        "skipped"
+                    } else {
+                        "rejected"
+                    }
+                );
+            }
+            assert!(s.decide(owner, token, "one", false).await.is_err());
+            assert!(s
+                .save(owner, token, "one", "不可再存".into())
+                .await
+                .is_err());
+        }
     }
     pub(in super::super) async fn exercise(owner: &Owner, id: String, revision: String) {
         let s = Session::default();

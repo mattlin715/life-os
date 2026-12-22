@@ -166,7 +166,7 @@ pub(super) async fn bundle(owner: &Owner, at: &str) -> Result<Value, MigrationEr
     #[cfg(feature = "android-v15-full")]
     {
         doc["formatVersion"] = json!(3);
-        doc["application"]["version"] = json!("0.4.0");
+        doc["application"]["version"] = json!("0.4.1");
         doc["manifest"]["omittedByPolicy"]["privateReminders"] =
             json!(sqlx::query_scalar::<_, i64>(
                 "SELECT count(*) FROM core_view_flags WHERE reminder IS NOT NULL"

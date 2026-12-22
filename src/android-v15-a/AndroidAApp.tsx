@@ -1159,6 +1159,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
         )}
         {ready && route.page === "delete" && preview && (
           <Removal
+            full={full}
             edit={preview}
             busy={busy}
             confirm={() => void act(() => commit(preview.request, preview))}

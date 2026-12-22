@@ -994,6 +994,8 @@ async fn apply(
             if result.status != ExperienceWriteStatus::Committed {
                 return Err(fail("a_stale_source"));
             }
+            #[cfg(feature="android-v15-full")]
+            sqlx::query("DELETE FROM core_review_events WHERE source_revision IN (SELECT id FROM source_revisions WHERE source_id=?)").bind(id).execute(tx.connection_for_a()).await.map_err(sql_fail)?;
             Ok(("deletion_ack".into(), None, None))
         }
         Request::DeleteUnderstanding { id, .. } => {

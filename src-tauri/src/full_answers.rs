@@ -5,6 +5,7 @@ use super::*;
 pub(crate) enum Edit {
     Correct { body: String },
     Delete {},
+    Purge { revision: String },
 }
 #[derive(Serialize)]
 struct Scope {
@@ -14,6 +15,7 @@ struct Scope {
     source: String,
     current: String,
     versions: Vec<String>,
+    older: Vec<Value>,
     derived: Vec<String>,
     links: Vec<(String, i64)>,
 }
@@ -34,6 +36,7 @@ async fn scope(c: &mut SqliteConnection, id: &str) -> Result<Scope, MigrationErr
         .fetch_all(&mut *c)
         .await
         .map_err(sql_fail)?;
+    let older=sqlx::query_as::<_,(String,String,String)>("SELECT r.id,r.reviewed_at,t.text FROM core_revisions r JOIN core_record_text t ON t.revision=r.id WHERE r.record=? AND r.id<>? AND r.state='reviewed' ORDER BY r.reviewed_at DESC,r.rowid DESC").bind(&record).bind(id).fetch_all(&mut *c).await.map_err(sql_fail)?.into_iter().map(|(id,at,text)|json!({"id":id,"at":at,"text":text})).collect();
     let derived:Vec<String>=sqlx::query_scalar("SELECT DISTINCT x.id FROM core_revisions x JOIN core_inputs i ON i.revision=x.id JOIN core_revisions parent ON parent.id=i.parent_revision WHERE parent.record=? AND x.state='reviewed' AND x.author='ai' ORDER BY x.id").bind(&record).fetch_all(&mut *c).await.map_err(sql_fail)?;
     let links=sqlx::query_as("SELECT revision,ordinal FROM core_view_links WHERE record_revision=? OR record_revision IN (SELECT id FROM core_revisions WHERE record=?) OR record_revision IN (SELECT revision FROM core_inputs WHERE parent_revision IN (SELECT id FROM core_revisions WHERE record=?)) ORDER BY revision,ordinal").bind(&question).bind(&record).bind(&record).fetch_all(c).await.map_err(sql_fail)?;
     Ok(Scope {
@@ -43,6 +46,7 @@ async fn scope(c: &mut SqliteConnection, id: &str) -> Result<Scope, MigrationErr
         source,
         current,
         versions,
+        older,
         derived,
         links,
     })
@@ -50,7 +54,7 @@ async fn scope(c: &mut SqliteConnection, id: &str) -> Result<Scope, MigrationErr
 pub(super) async fn impact(c: &mut SqliteConnection, id: &str) -> Result<Value, MigrationError> {
     let s = scope(c, id).await?;
     Ok(
-        json!({"proof":s.digest()?,"versions":s.versions.len(),"references":s.derived.len(),"links":s.links.len()}),
+        json!({"older":s.older,"proof":s.digest()?,"versions":s.versions.len(),"references":s.derived.len(),"links":s.links.len()}),
     )
 }
 impl Edit {
@@ -58,6 +62,7 @@ impl Edit {
         match self {
             Self::Correct { .. } => "record_correct",
             Self::Delete {} => "record_delete",
+            Self::Purge { .. } => "revision_purge",
         }
     }
     pub(super) async fn check(
@@ -69,6 +74,15 @@ impl Edit {
         let s = scope(c, id).await?;
         if s.digest()? != proof {
             return Err(stale());
+        }
+        if let Self::Purge { revision } = self {
+            if !s.older.iter().any(|row| row["id"] == revision.as_str()) {
+                return Err(stale());
+            }
+            let n:i64=sqlx::query_scalar("SELECT (SELECT count(*) FROM core_view_links WHERE record_revision=?)+(SELECT count(*) FROM core_inputs i JOIN core_revisions r ON r.id=i.revision WHERE i.parent_revision=? AND r.state='reviewed')").bind(revision).bind(revision).fetch_one(&mut *c).await.map_err(sql_fail)?;
+            if n != 0 {
+                return Err(stale());
+            }
         }
         if let Self::Correct { body } = self {
             if s.source != s.current || !text_ok(body, 8192) {
@@ -97,12 +111,16 @@ impl Edit {
         let s = scope(c, id).await?;
         let mut purge = s.derived;
         match self {
+            Self::Purge { revision } => purge = vec![revision.clone()],
             Self::Delete {} => {
                 purge.extend(s.versions);
                 purge.push(s.question);
             }
             Self::Correct { body } => {
                 let next = random_id("ar_")?;
+                ledger::mark(c, id, "superseded").await?;
+                ledger::confirm(c, &s.source, "answer", &next, body).await?;
+                ledger::mark(c, &next, "corrected").await?;
                 sqlx::query("INSERT INTO core_revisions VALUES(?,?,?,'user',NULL,?,'reviewed')")
                     .bind(&next)
                     .bind(&s.record)
@@ -133,6 +151,18 @@ impl Edit {
             }
         }
         for rev in purge {
+            ledger::mark(
+                c,
+                &rev,
+                if matches!(self, Self::Purge { .. }) {
+                    "purged"
+                } else if matches!(self, Self::Delete {}) {
+                    "deleted"
+                } else {
+                    "invalidated"
+                },
+            )
+            .await?;
             sqlx::query("UPDATE core_view_links SET state='removed',record_revision=NULL WHERE record_revision=?").bind(&rev).execute(&mut *c).await.map_err(sql_fail)?;
             sqlx::query("DELETE FROM core_record_text WHERE revision=?")
                 .bind(&rev)

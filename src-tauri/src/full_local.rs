@@ -180,6 +180,7 @@ pub(super) async fn read(c: &mut SqliteConnection) -> Result<Value, MigrationErr
 }
 
 pub(super) async fn verify(c: &mut SqliteConnection) -> Result<(), MigrationError> {
+    ledger::verify(c).await?;
     filters::verify(c).await?;
     reflection::verify(c).await?;
     for q in [

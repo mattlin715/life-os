@@ -7,6 +7,7 @@ pub(super) struct Review {
     title: Option<String>,
     body: String,
     adopted: Option<String>,
+    key: String,
     candidate: Candidate,
 }
 impl Review {
@@ -37,7 +38,11 @@ impl Review {
     ) -> Result<(), MigrationError> {
         let target = &self.packet.target;
         let u = random_id("u_")?;
-        let r = random_id("ur_")?;
+        let r = if self.adopted.is_some() {
+            format!("ur_{}", self.key)
+        } else {
+            random_id("ur_")?
+        };
         let author = match &self.adopted {
             None => "user",
             Some(_) if self.body == self.candidate.text => "adopted_ai",
@@ -74,6 +79,14 @@ impl Review {
             .await
             .map_err(sql_fail)?;
         if let Some(adopted) = &self.adopted {
+            ledger::confirm(
+                c,
+                &target.revision,
+                "draft",
+                &r,
+                &serde_json::to_string(&self.candidate).map_err(|_| invalid())?,
+            )
+            .await?;
             sqlx::query("INSERT INTO core_assistance VALUES(?,?,?)")
                 .bind(&r)
                 .bind(id)
@@ -83,13 +96,14 @@ impl Review {
                 .map_err(sql_fail)?;
         } else {
             let record = random_id("cr_")?;
-            let rev = random_id("rr_")?;
+            let rev = format!("rr_{}", self.key);
             let kind = if self.packet.purpose == "counterexample" {
                 "response"
             } else {
                 "observation"
             };
             let text = serde_json::to_string(&self.candidate).map_err(|_| invalid())?;
+            ledger::confirm(c, &target.revision, kind, &rev, &text).await?;
             sqlx::query("INSERT INTO core_records VALUES(?,?,?)")
                 .bind(&record)
                 .bind(kind)
@@ -167,6 +181,7 @@ pub(in super::super) async fn after_view_delete(
     c: &mut SqliteConnection,
 ) -> Result<(), MigrationError> {
     sqlx::query("DELETE FROM core_records WHERE kind IN ('observation','response') AND NOT EXISTS(SELECT 1 FROM core_view_links v WHERE v.record_revision=core_records.head) AND NOT EXISTS(SELECT 1 FROM core_inputs i WHERE i.parent_revision=core_records.head)").execute(&mut *c).await.map_err(sql_fail)?;
+    ledger::removed_views(c).await?;
     sqlx::query("UPDATE core_attempts SET expiry=consumed_at+2592000 WHERE expiry IS NULL AND NOT EXISTS(SELECT 1 FROM core_revisions r WHERE r.attempt=core_attempts.id) AND NOT EXISTS(SELECT 1 FROM core_assistance a WHERE a.attempt=core_attempts.id)").execute(c).await.map_err(sql_fail)?;
     Ok(())
 }
@@ -220,6 +235,7 @@ impl Session {
             title,
             body,
             adopted: t.adopted,
+            key: t.candidate_id.ok_or_else(invalid)?,
             candidate: t.result.ok_or_else(invalid)?,
         };
         commit(owner, id, Action::Retain(review)).await?;

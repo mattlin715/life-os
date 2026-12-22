@@ -19,6 +19,9 @@ const kinds: Record<Operation["kind"], string> = {
   ai_consume: "登記一次送出意圖",
   ai_settle: "記錄服務結果",
   ai_cleanup: "清理到期紀錄",
+  record_reject: "拒絕這版 AI 內容",
+  record_skip: "跳過這版問題",
+  revision_purge: "清除一版舊回答",
   record_correct: "更正本人回答",
   record_delete: "移除問答",
   record_save: "留下問答、理解或已審參考",
@@ -97,11 +100,13 @@ export function Results({
   );
 }
 export function Removal({
+  full=false,
   edit,
   confirm,
   back,
   busy,
 }: {
+  full?:boolean;
   edit: Prepared;
   confirm: () => void;
   back: () => void;
@@ -117,6 +122,7 @@ export function Removal({
           ? "所有版本與小提醒都會移除，原來的片刻仍會保留。"
           : "所有版本都會移除。你寫的理解與自行摘錄的文字仍會保留，出處會標記為已移除。"}
       </p>
+      {full&&!u&&<p>同時清除這個片刻的查找條件、問答、AI 參考與決策摘要。已匯出的副本不會跟著移除。</p>}
       {i && (
         <section className="panel">
           <h2>會影響的內容</h2>

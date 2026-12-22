@@ -27,6 +27,12 @@ pub(crate) enum Command {
         target: reflection::Target,
         intent: reflection::Intent,
     },
+    #[cfg(any(test, target_os = "android"))]
+    AiDecision {
+        token: String,
+        skip: bool,
+        confirmed: bool,
+    },
     #[cfg(target_os = "android")]
     AiSend {
         token: String,
@@ -114,6 +120,16 @@ impl Command {
             Self::AiPreview { target, intent } => {
                 api.reflection
                     .preview(&api.owner, target, intent, "offline-lease".into())
+                    .await
+            }
+            #[cfg(all(test, not(target_os = "android")))]
+            Self::AiDecision {
+                token,
+                skip,
+                confirmed: true,
+            } => {
+                api.reflection
+                    .decide(&api.owner, &token, "offline-lease", skip)
                     .await
             }
             Self::Answers { target } => reflection::answers(&api.owner, target).await,

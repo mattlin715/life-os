@@ -31,6 +31,7 @@ type Pair = {
   impact: {
     proof: string;
     versions: number;
+    older: { id: string; text: string; at: string }[];
     references: number;
     links: number;
   };
@@ -94,6 +95,7 @@ export function Companion({
   const target = { id: moment.id, revision: moment.revision };
   const [editing, selectEdit] = useState<{
     row: Pair;
+    purge?: { id: string; text: string; at: string };
     body: string | null;
     review: boolean;
   } | null>(null);
@@ -217,7 +219,29 @@ export function Companion({
       if (n === version.current && !document.hidden) receive(reply);
     }, true);
   }
-  function changeAnswer(row: Pair, body: string | null) {
+  function decide(p: Preview, skip: boolean) {
+    void job(async (n) => {
+      // Remove the rejected candidate from the UI before waiting for Tx E.
+      receive(null);
+      set(null);
+      token.current = "";
+      try {
+        await call("ai_decision", { token: p.token, skip, confirmed: true });
+      } catch (e) {
+        cancel(p.token);
+        throw e;
+      }
+      if (n === version.current) {
+        clear();
+        say(
+          skip
+            ? "已記下跳過，沒有保留問題原文。"
+            : "已記下拒絕，沒有保留這版 AI 原文。",
+        );
+      }
+    }, true);
+  }
+  function changeAnswer(row: Pair, body: string | null, purge?: string) {
     void job(async (n) => {
       const edit = {
         kind: "local" as const,
@@ -225,8 +249,9 @@ export function Companion({
           kind: "review_answer" as const,
           id: row.id,
           proof: row.impact.proof,
-          edit:
-            body === null
+          edit: purge
+            ? { action: "purge" as const, revision: purge }
+            : body === null
               ? { action: "delete" as const }
               : { action: "correct" as const, body },
         },
@@ -239,7 +264,11 @@ export function Companion({
         list(rows);
         selectEdit(null);
         say(
-          body === null ? "已移除問答，片刻仍保留。" : "已保留更正前的版本。",
+          purge
+            ? "已清除選取的舊版，現有回答仍保留。"
+            : body === null
+              ? "已移除問答，片刻仍保留。"
+              : "已保留更正前的版本。",
         );
       }
     }, true);
@@ -290,53 +319,78 @@ export function Companion({
       <small>這一次的片刻 · 合成測試</small>
       {editing && (
         <>
-          <h2>{editing.body === null ? "移除這組問答？" : "更正我的回答"}</h2>
-          <p>{editing.row.question ?? "原問題已失效"}</p>
-          <p className="a-prose">{editing.row.answer}</p>
-          {editing.body !== null && (
-            <label>
-              更正後的回答
-              <textarea
-                disabled={disabled || editing.review}
-                value={editing.body}
-                onChange={(e) =>
-                  selectEdit({ ...editing, body: e.target.value })
+          {editing.purge ? (
+            <>
+              <h2>只清除這版舊回答？</h2>
+              <small>
+                {new Date(editing.purge.at).toLocaleString("zh-TW")}
+              </small>
+              <p className="a-prose">{editing.purge.text}</p>
+              <p>
+                清除後無法復原。保留版本、摘要與清除紀錄。原題和目前回答不變。
+              </p>
+              <button
+                disabled={disabled}
+                onClick={() =>
+                  changeAnswer(editing.row, null, editing.purge?.id)
                 }
-              />
-            </label>
-          )}
-          <p>
-            {editing.body === null
-              ? "將清除問題及全部 " +
-                editing.row.impact.versions +
-                " 版回答的原文。"
-              : "會保留舊版。"}
-            將使 {editing.row.impact.references} 份相關 AI
-            參考失效並清除原文。涉及 {editing.row.impact.links}{" "}
-            處理解連結。片刻和理解仍保留。
-          </p>
-          {editing.review ? (
-            <button
-              disabled={disabled}
-              onClick={() => changeAnswer(editing.row, editing.body)}
-            >
-              {editing.body === null
-                ? "確認移除問題與所有回答版本"
-                : "確認保存更正"}
-            </button>
+              >
+                確認清除這一版
+              </button>
+            </>
           ) : (
-            <button
-              disabled={
-                disabled ||
-                editing.body === editing.row.answer ||
-                (editing.body !== null &&
-                  (!editing.body.trim() ||
-                    new TextEncoder().encode(editing.body).length > 8192))
-              }
-              onClick={() => selectEdit({ ...editing, review: true })}
-            >
-              核對這次更正
-            </button>
+            <>
+              <h2>
+                {editing.body === null ? "移除這組問答？" : "更正我的回答"}
+              </h2>
+              <p>{editing.row.question ?? "原問題已失效"}</p>
+              <p className="a-prose">{editing.row.answer}</p>
+              {editing.body !== null && (
+                <label>
+                  更正後的回答
+                  <textarea
+                    disabled={disabled || editing.review}
+                    value={editing.body}
+                    onChange={(e) =>
+                      selectEdit({ ...editing, body: e.target.value })
+                    }
+                  />
+                </label>
+              )}
+              <p>
+                {editing.body === null
+                  ? "將清除問題及全部 " +
+                    editing.row.impact.versions +
+                    " 版回答的原文。"
+                  : "會保留舊版。"}
+                將使 {editing.row.impact.references} 份相關 AI
+                參考失效並清除原文。涉及 {editing.row.impact.links}{" "}
+                處理解連結。片刻和理解仍保留。
+              </p>
+              {editing.review ? (
+                <button
+                  disabled={disabled}
+                  onClick={() => changeAnswer(editing.row, editing.body)}
+                >
+                  {editing.body === null
+                    ? "確認移除問題與所有回答版本"
+                    : "確認保存更正"}
+                </button>
+              ) : (
+                <button
+                  disabled={
+                    disabled ||
+                    editing.body === editing.row.answer ||
+                    (editing.body !== null &&
+                      (!editing.body.trim() ||
+                        new TextEncoder().encode(editing.body).length > 8192))
+                  }
+                  onClick={() => selectEdit({ ...editing, review: true })}
+                >
+                  核對這次更正
+                </button>
+              )}
+            </>
           )}
           <button disabled={busy} onClick={() => selectEdit(null)}>
             {uncertain ? "離開核對" : "取消"}
@@ -369,6 +423,34 @@ export function Companion({
                   </small>
                   <h3>{row.question ?? "舊依據已失效，AI 原文已清除"}</h3>
                   <p className="a-prose">{row.answer}</p>
+                  {row.impact.older.length > 0 && (
+                    <details>
+                      <summary>
+                        更正前的回答 · {row.impact.older.length}
+                      </summary>
+                      {row.impact.older.map((old) => (
+                        <div key={old.id}>
+                          <small>
+                            {new Date(old.at).toLocaleString("zh-TW")}
+                          </small>
+                          <p className="a-prose">{old.text}</p>
+                          <button
+                            disabled={disabled}
+                            onClick={() =>
+                              selectEdit({
+                                row,
+                                body: null,
+                                purge: old,
+                                review: true,
+                              })
+                            }
+                          >
+                            清除這版舊回答
+                          </button>
+                        </div>
+                      ))}
+                    </details>
+                  )}
                   {row.current && (
                     <button
                       disabled={disabled}
@@ -455,6 +537,20 @@ export function Companion({
               {fields[c.field]}「{c.quote}」
             </blockquote>
           ))}
+          {!compose && !answer && !supplement && (
+            <>
+              <p>
+                跳過或拒絕會清除這版 AI
+                原文，只保留決定與摘要到片刻刪除。離開不會記為拒絕。
+              </p>
+              <button
+                disabled={disabled}
+                onClick={() => decide(pending, false)}
+              >
+                拒絕並清除這版 AI 內容
+              </button>
+            </>
+          )}
           {pending.purpose === "question" && (
             <>
               <label>
@@ -473,7 +569,14 @@ export function Companion({
               >
                 保存原問題和我的回答
               </button>
-              {!answer && <button onClick={clear}>跳過這個問題</button>}
+              {!answer && (
+                <button
+                  disabled={disabled}
+                  onClick={() => decide(pending, true)}
+                >
+                  跳過這個問題
+                </button>
+              )}
             </>
           )}
           {pending.purpose === "feedback" && !compose && (

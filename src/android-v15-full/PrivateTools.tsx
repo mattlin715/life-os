@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 
-import { Lineage, nameOf, prose } from "./Lineage";
+import { DecisionHistory, Lineage, nameOf, prose } from "./Lineage";
 export type Row = Record<string, string | null | number | boolean>;
 export interface Snapshot {
   application: { schemaVersion: number; version: string };
@@ -17,6 +17,7 @@ export interface Snapshot {
   attempts: Row[];
   recordRevisions: Row[];
   recordInputs: Row[];
+  coreDecisions: Row[];
   reviewEvents: Row[];
   lifecycleEvents: Row[];
 }
@@ -240,6 +241,7 @@ export function PrivateTools() {
                 </p>
               ))}
             </details>
+            <DecisionHistory doc={doc} lang={lang} />
             <h3>匯出全部記錄</h3>
             <p>
               包含未篩選的歷史、作者、出處、本人決策與傳送紀錄，也會包含選填的私人查找條件。不含小提醒、金鑰或未存草稿。外部副本無法撤回，請選擇私密的本機位置。此

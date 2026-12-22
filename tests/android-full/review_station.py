@@ -1,0 +1,145 @@
+"""Founder 13A engineering walkthrough. Local Playwright page with no listening server.
+
+Pass the extracted Full test binary and Vite android-v15-full dist. Default is a
+headless engineering check. Only --interactive opens a screen for the Founder.
+No device, external requests, keys, persistent profile or remote API.
+"""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+from time import monotonic
+from playwright.sync_api import expect, sync_playwright
+from inspect_export import validate
+
+parser = argparse.ArgumentParser()
+parser.add_argument('binary', type=Path)
+parser.add_argument('dist', type=Path)
+parser.add_argument('--interactive', action='store_true')
+args = parser.parse_args()
+origin = 'http://127.0.0.1:4255/'
+files = {'': (args.dist/'index.html').read_bytes()}
+for resource in (args.dist/'assets').iterdir():
+    if resource.suffix in {'.js', '.css'} and not resource.is_symlink():
+        files['assets/'+resource.name] = resource.read_bytes()
+assert len(files) == 5
+worker = subprocess.Popen([str(args.binary.resolve()), 'v15_answer_browser_fixture', '--ignored', '--nocapture'],
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+last, opened = None, 0
+denied = []
+
+
+def native(command, payload):
+    worker.stdin.write(json.dumps({'command':command, 'args':payload})+'\n')
+    worker.stdin.flush()
+    for line in worker.stdout:
+        if 'A_BRIDGE_REPLY ' in line:
+            reply=json.loads(line.partition('A_BRIDGE_REPLY ')[2])
+            if not reply['ok']:
+                raise ValueError('Command refused')
+            return reply['value']
+    raise RuntimeError('Fixture ended')
+
+
+def bridge(command, args):
+    global last, opened
+    if command != 'v15_core':
+        raise ValueError('Closed fixture')
+    request = args['request']
+    op = request['op']
+    if op == 'credential':
+        raise ValueError('No credentials in the engineering walkthrough')
+    if op == 'ai_send':
+        if request.get('confirmed') is not True:
+            raise ValueError('Missing confirmation')
+        return native('fixture_question', request)
+    if op == 'export':
+        if (not last or monotonic()-opened>600 or request.get('confirmed') is not True
+                or last['manifest']['bundleDigest'] != request.get('digest')
+                or last['exportedAt'] != request.get('at')):
+            raise ValueError('Stale document')
+        current = native('v15_core', {'request':{'op':'inspect'}})
+        validate(current, full=True)
+        if any(current[k]!=last[k] for k in current if k not in {'manifest','exportedAt'}):
+            raise ValueError('Source changed')
+        return {'document': last}
+    value = native(command, args)
+    if op == 'inspect':
+        validate(value, full=True)
+        last, opened = value, monotonic()
+    if op in ('submit','ai_decision'):
+        last = None
+    return value
+
+
+def serve(route):
+    url = route.request.url
+    file = url[len(origin):] if url.startswith(origin) else None
+    if file not in files:
+        denied.append('refused')
+        route.abort()
+        return
+    mime = 'text/html' if not file else 'text/javascript' if file.endswith('.js') else 'text/css'
+    route.fulfill(body=files[file], content_type=mime+';charset=utf-8',
+                  headers={'Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"})
+
+
+try:
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path='/usr/bin/chromium',chromium_sandbox=True,
+                                     headless=not args.interactive, args=['--window-size=540,900'])
+        context = browser.new_context(viewport={'width':410,'height':760}, service_workers='block',
+                                      accept_downloads=False,timezone_id='Asia/Taipei')
+        context.route('**/*', serve)
+        page = context.new_page()
+        page.expose_function('localFixture',bridge)
+        page.add_init_script("""window.__TAURI_INTERNALS__={invoke:async(c,a)=>{
+          const result=await window.localFixture(c,a);
+          if(a.request.op!=='export')return result;
+          const node=document.createElement('dialog');
+          const title=document.createElement('h2');title.textContent='合成匯出核對 · 未寫入檔案';
+          const close=document.createElement('button');close.textContent='關閉核對文件';
+          close.onclick=()=>node.close();node.onclose=()=>node.remove();
+          const text=document.createElement('pre');text.style='white-space:pre-wrap;overflow-wrap:anywhere';
+          text.textContent=JSON.stringify(result.document,null,2);
+          node.append(title,close,text);document.body.append(node);node.showModal();
+          return {state:'cancelled'};
+        }};
+        document.addEventListener('DOMContentLoaded',()=>{
+          const note=document.createElement('aside');
+          note.textContent='13A 工程查核 · 僅限合成 · 問題為離線示例 · 無外送或檔案寫入';
+          note.style='background:#184656;color:white;padding:8px;text-align:center;font-size:13px';
+          document.body.prepend(note);
+        });""")
+        page.goto(origin)
+        expect(page.get_by_text('寫下片刻',exact=True).first).to_be_visible()
+        if args.interactive:
+            print('13A isolated station ready. No acceptance is recorded.',flush=True)
+            while browser.is_connected() and not page.is_closed():
+                try:
+                    page.wait_for_timeout(1000)
+                except Exception:
+                    if not page.is_closed():
+                        raise
+                    break
+        else:
+            def tap(label):
+                page.get_by_role('button',name=label,exact=True).click()
+            page.locator('button.row').filter(has_text='合成散步片刻').first.click()
+            tap('陪我想一想')
+            tap('確認合成內容與已授權額度，同意這次送出')
+            tap('拒絕並清除這版 AI 內容')
+            expect(page.get_by_text('已記下拒絕',exact=False)).to_be_visible()
+            tap('設定')
+            tap('查看版本與匯出')
+            tap('確認匯出全部記錄，選擇位置')
+            expect(page.get_by_role('dialog')).to_contain_text('"coreDecisions"')
+            expect(page.get_by_role('dialog')).not_to_contain_text('離線測試問題')
+            tap('關閉核對文件')
+            assert not denied
+            print('Offline review harness smoke passed. No manual verification or Android file write.')
+        if browser.is_connected():
+            browser.close()
+finally:
+    worker.stdin.close()
+    assert worker.wait(timeout=20)==0

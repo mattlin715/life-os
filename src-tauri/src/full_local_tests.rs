@@ -275,6 +275,34 @@ async fn core_reviewed_answer_revision_preview_drift_and_purge() {
     assert_eq!(rows[0]["answer"], "本人更正後的文字");
     let history = api.snapshot(None).await.unwrap();
     assert!(history.to_string().contains("合成回答有說出口"));
+    let old = &rows[0]["impact"]["older"][0];
+    let purge = edit(&rows[0], json!({"action":"purge","revision":old["id"]}));
+    assert!(api
+        .begin(input(edit(
+            &rows[0],
+            json!({"action":"purge","revision":rows[0]["id"]})
+        )))
+        .await
+        .is_err());
+    assert_eq!(
+        save(&api, purge.clone()).await["state"],
+        "committed_current"
+    );
+    assert!(api.begin(input(purge)).await.is_err());
+    let doc = api.snapshot(None).await.unwrap();
+    assert!(!doc.to_string().contains("合成回答有說出口"));
+    assert!(doc.to_string().contains("本人更正後的文字"));
+    let actions: Vec<_> = doc["coreDecisions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| r["action"].as_str().unwrap())
+        .collect();
+    for action in ["confirmed", "corrected", "superseded", "purged"] {
+        assert!(actions.contains(&action))
+    }
+    let rows = get().run(&api).await.unwrap();
+    assert_eq!(rows[0]["impact"]["older"], json!([]));
     let remove = edit(&rows[0], json!({"action":"delete"}));
     save(&api, remove.clone()).await;
     assert!(api.begin(input(remove)).await.is_err());
@@ -416,4 +444,125 @@ async fn core_local_filters_intersect_reverse_cas_clear_and_purge() {
     let doc = api.snapshot(None).await.unwrap();
     assert_eq!(doc["filterSets"], json!([]));
     assert!(!doc.to_string().contains("合成感受"));
+}
+
+#[tokio::test]
+async fn core_decisions_distinguish_explicit_actions_and_scrub_on_parent_delete() {
+    let (_temp, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = save(&api, json!({"kind":"moment_create","content":"合成散步"})).await;
+    let id = m["result_id"].as_str().unwrap();
+    let rev = m["revision"].as_str().unwrap();
+    reflection::examples::decisions(&api.owner, id.into(), rev.into()).await;
+    drop(api);
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    let doc = api.snapshot(None).await.unwrap();
+    assert!(!doc.to_string().contains("不應留存的合成問題"));
+    let rows = doc["coreDecisions"].as_array().unwrap();
+    assert_eq!(rows.len(), 2);
+    assert!(rows.iter().any(|r| r["action"] == "rejected"));
+    assert!(rows.iter().any(|r| r["action"] == "skipped"));
+    assert_ne!(rows[0]["revision_id"], rows[1]["revision_id"]);
+    assert_ne!(rows[0]["digest"], rows[1]["digest"]);
+    for a in doc["attempts"].as_array().unwrap() {
+        assert_eq!(a["outcome"], "sent");
+        assert!(a["expiry"].is_i64());
+        assert!(rows.iter().all(|r| a["packet_digest"] != r["digest"]));
+    }
+    let corrected = save(
+        &api,
+        json!({"kind":"moment_correct","id":id,"expected":rev,"content":"合成更正"}),
+    )
+    .await;
+    assert_eq!(
+        api.snapshot(None).await.unwrap()["coreDecisions"],
+        doc["coreDecisions"]
+    );
+    save(
+        &api,
+        json!({"kind":"moment_delete","id":id,"expected":corrected["revision"]}),
+    )
+    .await;
+    drop(api);
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    let scrubbed = api.snapshot(None).await.unwrap();
+    assert_eq!(scrubbed["coreDecisions"], json!([]));
+    for r in rows {
+        assert!(!scrubbed.to_string().contains(r["digest"].as_str().unwrap()))
+    }
+}
+
+#[tokio::test]
+async fn core_local_filter_unknown_ack_reconciles_without_replay_and_delete_removes_terms() {
+    let (_tmp, profile, owner) = fixture().await;
+    let m = moment(&owner).await;
+    let id = m.result_id.unwrap();
+    let rev = m.revision.unwrap();
+    let json = json!({"kind":"set_filter_terms","generation":0,"id":id,"expected":rev,
+      "terms":[{"facet":"emotion","term":"同時不安","counterpart":""},{"facet":"emotion","term":"同時期待","counterpart":""}]});
+    let req = Request::Local(serde_json::from_value(json).unwrap());
+    let handle = owner.begin(&req).await.unwrap();
+    assert!(owner
+        .submit(&handle, req.clone(), LATER, Fault::AfterCommitAck)
+        .await
+        .unwrap_err()
+        .code
+        .contains("unknown"));
+    let before = snapshot(&profile, "filter-ack-before");
+    let op = owner
+        .operations()
+        .await
+        .unwrap()
+        .into_iter()
+        .find(|o| o.kind == "set_filter_terms")
+        .unwrap()
+        .view
+        .op_id;
+    assert_eq!(owner.status(&op).await.unwrap().state, "committed_current");
+    assert!(owner
+        .submit(&handle, req.clone(), NEXT, Fault::None)
+        .await
+        .is_err());
+    assert!(owner.begin(&req).await.is_err());
+    assert_eq!(before, snapshot(&profile, "filter-ack-after"));
+    let doc = portability::bundle(&owner, NEXT).await.unwrap();
+    assert_eq!(doc["filterTerms"].as_array().unwrap().len(), 2);
+    submit(&owner, Request::DeleteMoment { id, expected: rev }, NEXT).await;
+    drop(owner);
+    let owner = admit(&profile, Recovery::Preserve).await.unwrap();
+    let doc = portability::bundle(&owner, NEXT).await.unwrap();
+    assert_eq!(doc["filterTerms"], json!([]));
+    assert_eq!(doc["filterSets"], json!([]));
+}
+
+#[tokio::test]
+async fn core_malformed_event_history_and_changed_content_fail_closed() {
+    let (_temp, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = save(
+        &api,
+        json!({"kind":"moment_create","content":"合成散步記事"}),
+    )
+    .await;
+    reflection::examples::exercise(
+        &api.owner,
+        m["result_id"].as_str().unwrap().into(),
+        m["revision"].as_str().unwrap().into(),
+    )
+    .await;
+    drop(api);
+    let mut c = open(&profile.root.join(DB), false).await.unwrap();
+    for change in [
+        "INSERT INTO core_review_events SELECT NULL,'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',source_revision,subject,revision_id,digest,'invalidated','user',occurred_at FROM core_review_events WHERE subject='question'",
+        "INSERT INTO core_review_events SELECT NULL,'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',source_revision,subject,revision_id,digest,'deleted','user',occurred_at FROM core_review_events WHERE subject='answer'",
+        "DELETE FROM core_record_text WHERE revision IN (SELECT head FROM core_records WHERE kind='answer'); INSERT INTO core_record_text SELECT head,'與原文不同' FROM core_records WHERE kind='answer'",
+        "INSERT INTO core_review_events SELECT NULL,'cccccccccccccccccccccccccccccccc',source_revision,subject,revision_id,digest,'purged','system',occurred_at FROM core_review_events WHERE subject='question'",
+    ] {
+        ledger::verify(&mut c).await.unwrap();
+        raw_sql("BEGIN; INSERT INTO v5_compatibility_write_guard VALUES('fixture','fixture')").execute(&mut *c).await.unwrap();
+        raw_sql(change).execute(&mut *c).await.unwrap();
+        raw_sql("DELETE FROM v5_compatibility_write_guard").execute(&mut *c).await.unwrap();
+        assert!(ledger::verify(&mut c).await.is_err());
+        raw_sql("ROLLBACK").execute(&mut *c).await.unwrap();
+    }
 }
