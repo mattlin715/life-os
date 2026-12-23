@@ -5,38 +5,38 @@ Status: in_progress
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: senior_product_engineer
-- Repository HEAD implemented: 708f1005a2f741a4694a26f436b23c23a415ab59
+- Repository HEAD implemented: e29a19180175d0498b78367be77d7fa1c3fb6abd
 - Working-tree digest implemented: 26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e
 - Created at: 2026-12-19T21:39:32.179177+00:00
-- Updated at: 2026-12-23T15:59:00.316197+00:00
+- Updated at: 2026-12-23T17:24:20.714194+00:00
 
 ## Implementation Summary
 
-依 V15-FULL-13A-R1 六項回報修正 Full。產品 1ac2dbc7a05d5b1118073427f22fd3098cbc3e74，證據 708f1005a2f741a4694a26f436b23c23a415ab59。仍待本人查核。
+依 V15-FULL-13A-R2 回報修正單一片刻問答、二次回應與思考紀錄。產品 04ba736006e8794ab9c6f5fa686aca72d56ab21d，證據 e29a19180175d0498b78367be77d7fa1c3fb6abd。尚待本人查核。
 
 ## Existing System Areas Inspected
 
-前版 4c6d22c、v15 原件與上輪證據、手機回看、原生版本、同意與出處、Exact02、已核定 V15-FULL-01 A 與 V15-FULL-02 A 的限定範圍。
+前版 1ac2dbc、原型、v15 手機問答及閱讀、Full 確認、版本依賴、刪除、測試橋接。沿用 V15-FULL-01 A 與 V15-FULL-02 A 限定範圍。
 
 ## Files Added
 
-SharingDetails.tsx、tests/android-full/phone_feedback.py、docs/validation/v15-repair 的文件、截圖與結果。
+tests/android-full/phone_thoughts.py、docs/validation/v15-thought 文件、畫面與結果。
 
 ## Files Modified
 
-src/android-v15-full 的 Companion.tsx、v15/activity.mjs、native.css、panels.jsx、phone.mjs，以及 tests/android-full/review_station.py、phone_native.py。未改治理工具。
+Full 手機 activity、conversation、records、phone、client 型別、Full 專屬理解唯讀投影、Linux 測試適配與 review_station。未改治理工具或正式模型服務。
 
 ## Files Deleted
 
-未刪除產品、歷史證據或使用者資料。
+保留既有產品、歷史查核、合成檔案和證據。
 
 ## Behavior Changed
 
-分享說明可收合，片刻附首句，日期生效顯示筆數。選完先核對全文，再自行新寫或修改選定理解。出處可在編輯中調整，一般更新直接送出一次，發生漂移仍需本人核對。
+確認單一片刻回答後，離線查核亦能走再看與補充。未取回回應時明示回答已存且未自動重送。問答依精確版本合併顯示。純寫理解保留於相關理解，無空白思考列。
 
 ## Data Model Impact
 
-未變更 15003 或原生交易。一起選的理解僅於本次開啟期間以版本 ID 關聯，不新增持久化。
+維持 15003、原生准入、Tx P、Tx E、CAS、receipt 及既有寫入。Full 已保留 AI 參考的唯讀回傳增加 answer_revision。無新資料表或持久化關係。
 
 ## Migration Impact
 
@@ -44,60 +44,60 @@ src/android-v15-full 的 Companion.tsx、v15/activity.mjs、native.css、panels.
 
 ## Provenance Impact
 
-保留原始片刻版本。按保存版本顯示一起選的理解，從當時版本讀文字。改寫不重綁，刪除僅留移除提示。重整後不推定關係。
+保留的參考依原生 core_inputs 查回精確問答。直接寫理解的連結只在本次開啟期間有效。只用當時版本，不依時間或相似文字推斷。換出處、更正與移除不重綁。
 
 ## Historical Context Impact
 
-不擴張跨經驗使用。未取用未選項目建立 AI 封包。
+單一片刻的多輪與跨經驗分析分開。多份內容的 AI 分析仍未開放。
 
 ## Consent Impact
 
-收合保留完整說明。單一片刻可核對內容，未經確認不傳送。取消保留選取。
+確認後才執行。保留回應須另行勾選。取消保留原答，拒絕不保留該版 AI 正文，不更改原回答。
 
 ## Provider Transmission Impact
 
-多份或含理解只可本機閱讀及編輯，沒有跨經驗傳輸。測試使用離線問題，無真實模型、金鑰或費用。
+僅在非 Android 的測試程式支援離線示例。本次未連模型、未使用私人資料或金鑰，無新增費用。Android 正式傳輸與憑證邊界不變。
 
 ## Tests Added
 
-新增 --feedback 合成操作驗證，擴充原生走讀。涵蓋日曆 change、範圍錯誤與清除、核對返回、切換草稿、出處調整取消、引用修訂與刪除、單一片刻拒絕。
+--thoughts 覆蓋本人所述二次回應、直接寫理解、重想、不同輪次、保留與不保留、重整、補充、拒絕、失聯、修訂及換出處。
 
 ## Tests Executed
 
-TypeScript、Vitest、Vite Full 兩次建置、Chromium 加原生隔離測試、HTML 直接比對、Android ARM64 嵌入檔案核對。
+TypeScript、Vitest、Full Vite、鎖定 Linux Rust 合成測試、Chromium 回報回歸及原生走讀、原件直接比對、ARM64 dev 嵌入核對。
 
 ## Verification Results
 
-前版重現八個失敗。修正版最終各項 exit 0。68 檔 634 測試、18 項回報檢查、19 頁走讀、32 區段匯出、5 次回覆遺失、10 對寫片刻畫面相同、17 個嵌入檔案通過。中途失敗見 docs/validation/v15-repair/README.md 和 exits.txt。
+前版 13 項失敗。修正版最終各項 exit 0。新操作 37 項、上一輪 18 項、原生走讀 19 頁、32 區段匯出、Linux Rust 292 通過及 6 個輔助入口忽略，前端 68 檔 634 項、10 對寫片刻圖片和 17 項嵌入檔案通過。兩次並行逾時均以原時限單獨重跑通過，詳見 docs/validation/v15-thought/README.md。
 
 ## Manual Verification Required
 
-依 docs/validation/v15-repair/MANUAL.md 查核修正與既有五項。13A 本人結果尚未收到。
+docs/validation/v15-thought/MANUAL.md。待本人確認本輪修正與 13A 五項。實機與真實模型品質另驗。
 
 ## Documentation Updates
 
-保留 R1 本人回報。補操作、限制、原始輸出摘要、六張畫面及檔案摘要。
+固定 R2 回報、操作、原始結果、限制與查核程式摘要。
 
 ## ADR Impact
 
-未改 ADR 或調降 13A、11B、14B。維持 ADR-0013、R3、M2-D／036 狀態。
+未修改 ADR 或解除 13A、11B、14B。維持 ADR-0013、R3、M2-D／036 狀態。
 
 ## Deviations From Plan
 
-依本人回報調整 v15 原型的首句、回看核對、分享收合與出處操作。保留額度、撤回限制及當次同意。
+依本人回報取消沒有內容的佔位句和重複計數。測試示例均標明離線，不作分析品質證據。
 
 ## Known Limitations
 
-尚未開放跨經驗 AI。重開後只保留片刻出處，以前沒有記錄的理解關係不能回填。沒有新版 Windows canonical 或 APK。
+直接寫理解與未保留參考的版本在重整後需到片刻查閱原問答。舊無關聯的資料無法回填。跨經驗 AI 仍待門檻。無新 Windows canonical 或 APK。
 
 ## Remaining Risks
 
-Android ARM64 dev 有 122 則警告。合成走讀無法確認實機鍵盤、原生選日器、Keystore、系統選檔或模型品質。既有匯出副本風險仍在。
+Android ARM64 dev 122 則警告。隔離環境無法確認裝置鍵盤、Keystore、系統選檔或模型品質。匯出副本風險及 R1 限制仍在。
 
 ## Git State
 
-僅 codex/v15-android-full-experience，42daa11..708f100。舊 Windows PASS 僅屬原來源。
+僅 codex/v15-android-full-experience。固定產品與證據，無主線變動。舊 Windows PASS 僅屬原來源。
 
 ## Engineer Completion Status
 
-工程進行中。V15-FULL-13A-R2 待本人查核。未進 11B 或 Phase 4，未宣告產品驗收、整體 validation、結案、封存、合併或發布。
+工程進行中。V15-FULL-13A-R3 待本人查核。未進 11B 或 Phase 4，未宣告驗收、結案、封存、合併或發布。
