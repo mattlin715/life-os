@@ -50,6 +50,7 @@ export type Understanding = {
     | {
         state: "bound";
         revision: string;
+        answer_revision?: string | null;
         model: string;
         provider: string;
         purpose: string;

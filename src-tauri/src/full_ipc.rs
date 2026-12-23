@@ -43,7 +43,7 @@ pub(crate) enum Command {
         token: String,
         selected: bool,
     },
-    #[cfg(target_os = "android")]
+    #[cfg(any(test, target_os = "android"))]
     AiRetain {
         token: String,
         title: Option<String>,
@@ -137,6 +137,10 @@ impl Command {
             #[cfg(all(test, not(target_os = "android")))]
             Self::AiSave { token, answer, confirmed: true } => {
                 api.reflection.save(&api.owner, &token, "offline-lease", answer).await
+            }
+            #[cfg(all(test, not(target_os = "android")))]
+            Self::AiRetain { token, title, body, category, confirmed: true } if category == "reference" => {
+                api.reflection.retain(&api.owner, &token, "offline-lease", title, body, &category).await
             }
             Self::Answers { target } => reflection::answers(&api.owner, target).await,
             Self::AiCancel { token } => {

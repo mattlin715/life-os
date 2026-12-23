@@ -57,7 +57,9 @@ function ideaRow(u: Understanding) {
 }
 // Resolve the exact historical text, never the current text by ID alone.
 // Query only the user-facing library. The complete export is never a UI cache.
-export async function readRecords() {
+export async function readRecords(
+  sessionAnswers: ReadonlyMap<string, string> = new Map(),
+) {
   const data = await library(client),
     local = await client.local!();
   const moments = data.moments.map((m) => momentRow(m, local));
@@ -70,6 +72,29 @@ export async function readRecords() {
     const item = momentRow(m, local);
     byRevision.set(revision, item);
     return item;
+  }
+  // Only resolve an exact answer from this source revision. A correction,
+  // removal or missing edge must never pick up the latest answer by proximity.
+  const pairs = new Map<string, Answer[]>();
+  async function answerFor(u: Understanding) {
+    const bound = u.references?.find(
+      (r) => r.state === "bound" && r.answer_revision,
+    );
+    const id =
+      bound?.state === "bound"
+        ? bound.answer_revision
+        : sessionAnswers.get(u.revision);
+    if (!id || u.refs.length !== 1) return {};
+    const ref = u.refs[0];
+    const m = data.moments.find((row) => row.id === ref.source);
+    if (!m || ref.state !== "bound") return {};
+    if (!pairs.has(m.id)) pairs.set(m.id, await answers(m));
+    const pair = pairs
+      .get(m.id)
+      ?.find((row) => row.id === id && row.revision === ref.revision);
+    return pair
+      ? { answerId: pair.id, question: pair.question, answer: pair.answer }
+      : {};
   }
   async function origin(u: Understanding) {
     const sources = [];
@@ -95,6 +120,7 @@ export async function readRecords() {
       order: Date.parse(u.saved_at!),
       sources,
       bases: [],
+      ...(await answerFor(u)),
       keepAi: !!references.length,
       response: references.join("\n"),
       understanding: u.body,

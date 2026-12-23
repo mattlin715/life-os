@@ -16,11 +16,12 @@ parser = argparse.ArgumentParser()
 parser.add_argument('binary', type=Path)
 parser.add_argument('dist', type=Path)
 parser.add_argument('--interactive', action='store_true')
+parser.add_argument('--thoughts', type=Path, help='single-moment answer and followup regressions')
 parser.add_argument('--feedback', type=Path, help='13A feedback regressions and screenshots')
 parser.add_argument('--direct', type=Path, help='compare built app and HTML without replay')
 parser.add_argument('--verify', type=Path, help='additional headless native UI assertions')
 args = parser.parse_args()
-if sum(bool(v) for v in (args.verify,args.direct,args.interactive,args.feedback))>1:
+if sum(bool(v) for v in (args.verify,args.direct,args.interactive,args.feedback,args.thoughts))>1:
     parser.error('Headless assertions cannot run during a Founder walkthrough.')
 origin = 'http://127.0.0.1:4255/'
 files = {'': (args.dist/'index.html').read_bytes()}
@@ -73,7 +74,7 @@ def bridge(command, args):
     if op == 'inspect':
         validate(value, full=True)
         last, opened = value, monotonic()
-    if op in ('submit','ai_decision'):
+    if op in ('submit','ai_decision','ai_save','ai_retain'):
         last = None
     return value
 
@@ -113,7 +114,7 @@ try:
         }};
         document.addEventListener('DOMContentLoaded',()=>{
           const note=document.createElement('aside');
-          note.textContent='13A 工程查核 · 僅限合成 · 問題為離線示例 · 無外送或檔案寫入';
+          note.textContent='13A 工程查核 · 僅限合成 · 問題與回應為離線示例 · 無外送或檔案寫入';
           note.style='background:#184656;color:white;padding:8px;text-align:center;font-size:13px';
           document.body.prepend(note);
         });""")
@@ -131,6 +132,10 @@ try:
                     if not page.is_closed():
                         raise
                     break
+        elif args.thoughts:
+            from phone_thoughts import thoughts
+            thoughts(page,args.thoughts)
+            assert not errors and not denied,(errors,denied)
         elif args.feedback:
             from phone_feedback import feedback
             feedback(page,args.feedback)

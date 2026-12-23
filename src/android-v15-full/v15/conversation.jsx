@@ -47,6 +47,7 @@ export function conversation(root, phone, records) {
         e.question = "";
         e.answer = "";
         e.answerId = null;
+        e.answerSource = null;
         e.keepAi = false;
         if (["question", "answer-saved", "response"].includes(e.step))
           e.closed = true;
@@ -192,10 +193,13 @@ export function conversation(root, phone, records) {
           (x) =>
             x.current &&
             x.answer === answer &&
+            x.question === e.question &&
+            x.revision === target.revision &&
             !before.some((old) => old.id === x.id),
         );
         if (fresh.length !== 1) throw Error("unknown");
         e.answerId = fresh[0].id;
+        e.answerSource = target;
         e.answer = answer;
         api.nav("answer-saved");
       } catch {

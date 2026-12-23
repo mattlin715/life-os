@@ -772,7 +772,7 @@ pub(super) mod examples {
     }
     // Test-only local stdin adapter. This path has no provider or Android IPC.
     #[cfg(not(target_os = "android"))]
-    pub(in super::super) async fn offline_question(
+    pub(in super::super) async fn offline_reply(
         api: &api::Api,
         id: &str,
     ) -> Result<Value, MigrationError> {
@@ -780,16 +780,32 @@ pub(super) mod examples {
             .reflection
             .consume(&api.owner, id, "offline-lease")
             .await?;
-        if packet.purpose != "question" {
-            return Err(invalid());
+        // Use the reviewed field of this exact packet. Never return a synthetic
+        // answer on a production path, and never accept a candidate from JS.
+        let field = match packet.purpose.as_str() {
+            "question" => "moment",
+            "feedback" => "answer",
+            "counterexample" => "supplement",
+            _ => return Err(invalid()),
+        };
+        let fields = packet.fields()?;
+        let quote = fields.as_array().ok_or_else(invalid)?.iter()
+            .find(|row| row["field"] == field)
+            .and_then(|row| row["text"].as_str()).ok_or_else(invalid)?
+            .trim().chars().take(12).collect::<String>();
+        let mut reply = json!({"uncertainty":"合成測試，未接模型",
+            "citations":[{"field":field,"quote":quote}]});
+        match field {
+            "moment" => reply["text"] = json!("離線測試問題，哪一段值得再看？"),
+            "answer" => {
+                reply["text"] = json!(format!("離線測試觀察：你的回答提到「{quote}」。"));
+                reply["interpretation"] = json!("這段話的意思仍需要你自己確認。");
+            }
+            _ => {
+                reply["text"] = json!(format!("離線測試回應：你補充了「{quote}」。"));
+                reply["decision"] = json!("unknown");
+            }
         }
-        let quote = packet.fields()?[0]["text"]
-            .as_str()
-            .ok_or_else(invalid)?
-            .chars()
-            .take(8)
-            .collect::<String>();
-        let reply = json!({"text":"離線測試問題，哪一段值得再看？","uncertainty":"合成測試，未接模型","citations":[{"field":"moment","quote":quote}]});
         api.reflection
             .finish(
                 &api.owner,

@@ -1,0 +1,215 @@
+"""13A R2 reports. Real native answer writes, no provider or user credentials."""
+from playwright.sync_api import expect
+
+
+def thoughts(page, out):
+    out.mkdir(exist_ok=True, parents=True)
+    screen = page.locator('#v15-screen')
+    dialog = page.locator('dialog')
+    records = screen.locator('[data-thought-records] [data-record]')
+    origins = screen.locator('.origin-overview')
+    failure = []
+    consent = '確認合成內容與已授權額度，同意這次送出'
+    placeholder = '當時沒有保留 AI 的觀察與回應。'
+    question = '離線測試問題'
+    reply = '離線測試觀察'
+
+    def check(ok, label):
+        print('PASS' if ok else 'FAIL', label, flush=True)
+        if not ok:
+            failure.append(label)
+
+    def ready():
+        page.locator('.phone:not([inert])').wait_for()
+
+    def shown(name):
+        expect(screen).to_have_attribute('data-page', name)
+        ready()
+
+    def tap(act):
+        page.locator(f'[data-act="{act}"]:visible').first.click()
+
+    def press(text):
+        page.get_by_role('button', name=text, exact=True).last.click()
+
+    def field(key, value):
+        page.locator('#v15-'+key).fill(value)
+
+    def snap(name):
+        page.locator('.phone').screenshot(path=out/(name+'.png'))
+
+    def new(title):
+        tap('new-moment')
+        shown('compose')
+        field('moment-title', title)
+        field('moment-text','我在公園散步。')
+        tap('save-moment')
+        shown('recorded')
+        tap('daily-question')
+
+    def answer(text):
+        press(consent)
+        shown('question')
+        field('answer',text)
+        tap('save-answer')
+        shown('answer-saved')
+        expect(screen).to_contain_text(text)
+
+    def follow(text):
+        tap('followup')
+        expect(dialog).to_contain_text(text)
+        press(consent)
+        ready()
+        return screen.get_attribute('data-page')=='response'
+
+    def save(title,keep=False):
+        tap('write-understanding')
+        shown('meaning')
+        field('meaning-title',title)
+        field('meaning-text','我想先說自己的想法。')
+        if keep:
+            expect(page.locator('#v15-keep-ai')).not_to_be_checked()
+            page.locator('#v15-keep-ai').check()
+        tap('save-understanding')
+        shown('insight')
+        origins.locator('summary').first.click()
+
+    def open_moment(title):
+        tap('nav-library')
+        shown('library')
+        screen.locator('[data-act=open-moment]').filter(has_text=title).first.click()
+        shown('entry')
+
+    def verify_story(text,name,n):
+        check(text in origins.text_content() and question in origins.text_content(), name+' exact Q&A in origin')
+        check(placeholder not in screen.text_content(), name+' no false AI placeholder')
+        tap('back')
+        shown('entry')
+        check(records.count()==n, name+' one row per conversation')
+        check(text in records.inner_text() if records.count()==1 else text in screen.inner_text(),name+' saved answer visible')
+
+    new('第一次')
+    answer('我先開口了')
+    tap('followup')
+    press('先不分享')
+    shown('answer-saved')
+    check('我先開口了' in screen.inner_text(),'cancel keeps answer')
+    ok=follow('我先開口了')
+    check(ok,'confirmed followup displays response')
+    snap('followup')
+    save('散步想法')
+    check(reply not in origins.text_content(),'no default retention')
+    snap('origin')
+    verify_story('我先開口了','after followup',1)
+    snap('entry')
+    tap('nav-home')
+    new('第二次')
+    answer('我先聽對方說')
+    save('直接寫的理解')
+    verify_story('我先聽對方說','direct',1)
+    tap('single-start')
+    answer('這次換我先說')
+    save('重想的理解')
+    check('我先聽對方說' not in origins.text_content(),'separate answers on same moment')
+    verify_story('這次換我先說','think again',2)
+    assert not failure,failure
+
+    def open_idea(title):
+        tap('nav-insights')
+        shown('insights')
+        screen.locator('[data-act=open-insight]').filter(has_text=title).first.click()
+        shown('insight')
+        origins.locator('summary').first.click()
+
+    tap('nav-home')
+    new('保留參考')
+    answer('公園裡的風很舒服')
+    assert follow('公園裡的風很舒服')
+    expect(screen).to_contain_text('離線測試觀察')
+    save('附上回應',keep=True)
+    check(reply in origins.text_content(),'explicit retention displays response')
+    verify_story('公園裡的風很舒服','retained',1)
+    page.reload()
+    shown('home')
+    open_idea('附上回應')
+    check(reply in origins.text_content() and question in origins.text_content() and
+          '公園裡的風很舒服' in origins.text_content(),'native reference reopens with answer')
+    open_moment('保留參考')
+    check(records.count()==1,'retained one conversation after reload')
+    screen.locator('summary').filter(has_text='管理這個片刻').first.click()
+    tap('answers')
+    summary=dialog.locator('summary').filter(has_text='已留的問答').first
+    if not summary.evaluate('n=>n.parentElement.open'):
+        summary.click()
+    press('更正我的回答')
+    page.get_by_label('更正後的回答').fill('修訂後的回答')
+    press('核對這次更正')
+    press('確認保存更正')
+    expect(dialog).to_contain_text('已保留更正前的版本。')
+    press('上一頁')
+    ready()
+    open_idea('附上回應')
+    check(reply not in origins.text_content() and '公園裡的風很舒服' not in origins.text_content()
+          and '修訂後的回答' not in origins.text_content(),'correction invalidates old reference without rebinding')
+    open_moment('保留參考')
+    tap('toggle-record')
+    check(records.count()==1 and '修訂後的回答' in screen.inner_text(),'corrected answer remains accessible')
+    open_moment('第二次')
+    check(records.count()==2,'two distinct answers after reload')
+    open_idea('直接寫的理解')
+    check('這次換我先說' not in origins.text_content() and placeholder not in origins.text_content(),
+          'no guessing on reload')
+
+    tap('nav-home')
+    new('更正補充')
+    answer('先聽一分鐘')
+    assert follow('先聽一分鐘')
+    tap('supplement')
+    dialog.locator('textarea').fill('當時其實沒有聽清楚')
+    press('查看這次補充會分享的內容')
+    expect(dialog).to_contain_text('當時其實沒有聽清楚')
+    press(consent)
+    shown('response')
+    check('離線測試回應' in screen.inner_text(), 'supplement uses its own consent and response')
+    tap('reject')
+    shown('entry')
+    check(records.count()==1 and '離線測試回應' not in screen.text_content(),
+          'reject clears reply and keeps saved question and answer')
+
+    tap('nav-home')
+    new('更換出處')
+    answer('只屬於原片刻的回答')
+    tap('write-understanding')
+    shown('meaning')
+    field('meaning-text','這是我自己寫的理解')
+    screen.locator('summary').filter(has_text='查看與調整片刻出處').click()
+    tap('sources')
+    press('移除這筆出處')
+    press('第一次')
+    press('套用出處，繼續編輯')
+    shown('meaning')
+    tap('save-understanding')
+    shown('insight')
+    check('只屬於原片刻的回答' not in origins.text_content() and '第一次' in origins.text_content(),
+          'changing moment does not transfer answer')
+    open_moment('更換出處')
+    tap('toggle-record')
+    check(records.count()==1 and '只屬於原片刻的回答' in screen.inner_text(),'answer stays with original moment')
+    tap('nav-home')
+    new('模擬失聯')
+    answer('我的回答還在')
+    page.evaluate("""() => {
+        const api=window.__TAURI_INTERNALS__,invoke=api.invoke;
+        window.attempts=0;
+        api.invoke=async(c,a)=>{
+          if(a.request.op==='ai_send'){window.attempts++;throw Error('unavailable')}
+          return invoke(c,a)
+        }
+    }""")
+    check(not follow('我的回答還在'),'failed followup stays on answer')
+    shown('answer-saved')
+    check(page.evaluate('window.attempts')==1 and '你的回答已留下' in page.locator('#v15-notice').inner_text(),
+          'failure distinguishes saved answer, no retry')
+    save('失聯後仍可寫')
+    verify_story('我的回答還在','failed followup',1)
+    assert not failure,failure

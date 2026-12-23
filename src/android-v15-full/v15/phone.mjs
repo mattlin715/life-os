@@ -1201,12 +1201,8 @@ export function mountPhone(root, state, preferences, host) {
             .map((i) => referenceView(i, o.key || o.explorationId))
             .join("");
         const thoughts =
-          (o.keepAi
-            ? o.observation
-              ? D("AI 的觀察", Q(o.observation))
-              : ""
-            : '<p class="muted">當時沒有保留 AI 的觀察與回應。</p>') +
-          (o.keepAi && o.question ? D("AI 問的問題", Q(o.question)) : "") +
+          (o.keepAi && o.observation ? D("AI 的觀察", Q(o.observation)) : "") +
+          (o.question ? D("AI 問的問題", Q(o.question)) : "") +
           (o.answer ? D("我的回答", Q(o.answer)) : "") +
           (o.keepAi && o.response ? D("AI 後來的回應", Q(o.response)) : "");
         const body = `<div class="origin-content" data-origin="${escape(o.key || o.explorationId)}"><h3>當時一起看的內容</h3>${inputs || '<p class="muted">沒有另外選取內容。</p>'}${thoughts ? "<h3>當時怎麼想的</h3>" + thoughts : ""}</div>`;
@@ -1220,7 +1216,15 @@ export function mountPhone(root, state, preferences, host) {
   function entryReadings(moment) {
     const saved = S().insights.flatMap((i) =>
       i.origins
-        .filter((o) => o.sources.some((m) => m.id === moment.id))
+        .filter(
+          (o) =>
+            o.sources.some((m) => m.id === moment.id) &&
+            (o.answer ||
+              o.question ||
+              o.keepAi ||
+              o.bases?.length ||
+              o.sources.length > 1),
+        )
         .map((o) => ({
           key: o.key || o.explorationId,
           origin: o,
@@ -1244,7 +1248,15 @@ export function mountPhone(root, state, preferences, host) {
         order: e.touched,
         pending: e,
       }));
-    return [...saved, ...pending, ...(moment.answers || [])].sort(
+    // The same saved Q&A can already belong to a draft or a completed
+    // understanding. Pure writing is available under related understandings.
+    const represented = new Set(
+      [...saved, ...pending].map((row) => row.origin.answerId).filter(Boolean),
+    );
+    const standalone = (moment.answers || []).filter(
+      (row) => !represented.has(row.key),
+    );
+    return [...saved, ...pending, ...standalone].sort(
       (a, b) => b.order - a.order,
     );
   }
@@ -1262,13 +1274,10 @@ export function mountPhone(root, state, preferences, host) {
     );
     const oldMoment = o.sources.find((m) => m.id === momentId),
       changed = oldMoment && M(momentId) && oldMoment.text !== M(momentId).text;
-    const observation = o.keepAi
-      ? o.observation
-        ? "<h4>AI 的觀察</h4>" + Q(o.observation)
-        : ""
-      : '<p class="muted">當時沒有保留 AI 的觀察與回應。</p>';
+    const observation =
+      o.keepAi && o.observation ? "<h4>AI 的觀察</h4>" + Q(o.observation) : "";
     const answer =
-      (o.keepAi && o.question ? `<h4>當時的問題</h4>${Q(o.question)}` : "") +
+      (o.question ? `<h4>當時的問題</h4>${Q(o.question)}` : "") +
       (o.answer ? `<h4>我的回答</h4>${Q(o.answer)}` : "") +
       (o.keepAi && o.response ? D("當時 AI 怎麼回應", Q(o.response)) : "");
     const jump =

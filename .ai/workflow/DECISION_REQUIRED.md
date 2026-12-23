@@ -1,6 +1,6 @@
 # Decision Required
 
-Status: open
+Status: resolved
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
@@ -73,19 +73,31 @@ ADR-0010 的 13A 和 11B、ADR-0011 與既核定的 0014 限定工程。ADR-0013
 
 ## Resolution Status
 
-open
+resolved
 
 ## Exact Founder Response
 
-Required after resolution.
+回答AI問題一次之後，帶著回答再一起看看按了>確認合成內容...按了之後出現: 這次無法完成。請核對內容與保存結果，沒有自動重送。
+
+承接上面，直接寫下理解之後，這個片刻的思考紀錄多出現一個"當時沒有保留AI的觀察與回應。"的思考過程
+
+承接上面，嘗試新增一個片刻，只回答AI一次，接著接理解，回去看這個片刻，思考記錄還是有兩個，其中一個是帶有"當時沒有保留AI的觀察與回應。"
+
+這依nㄊ然沒有改變，帶著這份理解看和其他片刻跟理解一起看的時候，沒辦法走第二階段的AI分析，只能直接寫理解。照理說，多份理解或片刻一起看的時候應該也要可以一起交給AI分析才對
+
+對某個片刻按再想想片刻的時候，明明有回答AI問題，才寫下的新理解。但去看這份理解是怎麼來的，片刻的紀錄卻是"當時沒有保留AI的觀察回應"
+
+"當時沒有保留AI的觀察與回應。"的問題是不是因為沒有接上真的API的緣故，所以其實AI回答都失敗才沒有留下AI的觀察?
 
 ## Selected Option And Authorized Scope
 
-Required after resolution.
+- Selected option: 發現問題，先修正
+- Authorized scope: 依現有 Full Mission 處理單一片刻的離線回應、問答來源與重複紀錄。多份 AI 期待列為未滿足，未通過 13A，不解鎖 11B、Phase 4 或 14B。
 
 ## Decided At And Evidence Reference
 
-Required after resolution.
+- Decided at: 2026-12-23T17:10:46.074Z
+- Evidence reference: V15-FULL-13A-R2
 
 ## Resume Phase
 

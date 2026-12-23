@@ -786,13 +786,16 @@ async fn get(
     let refs = refs(c, &revision).await?;
     #[cfg(feature="android-v15-full")]
     let references={
-        let rows=sqlx::query("SELECT v.state,v.record_revision,t.text,a.purpose,a.provider,a.model,a.consumed_at FROM core_view_links v LEFT JOIN core_revisions r ON v.record_revision=r.id LEFT JOIN core_record_text t ON t.revision=r.id LEFT JOIN core_attempts a ON a.id=r.attempt WHERE v.kind='record' AND v.revision=? ORDER BY v.ordinal")
+        let rows=sqlx::query("SELECT v.state,v.record_revision,t.text,a.purpose,a.provider,a.model,a.consumed_at,
+            (SELECT i.parent_revision FROM core_inputs i WHERE i.revision=v.record_revision AND i.role='answer' AND i.state='bound')
+            FROM core_view_links v LEFT JOIN core_revisions r ON v.record_revision=r.id LEFT JOIN core_record_text t ON t.revision=r.id LEFT JOIN core_attempts a ON a.id=r.attempt WHERE v.kind='record' AND v.revision=? ORDER BY v.ordinal")
             .bind(&revision).fetch_all(&mut *c).await.map_err(sql_fail)?;
         let mut items=Vec::new();
         for row in rows{
             if row.get::<String,_>(0)=="removed"{items.push(json!({"state":"removed"}));continue}
             let text=row.try_get::<String,_>(2).map_err(sql_fail)?;
             items.push(json!({"state":"bound","revision":row.get::<String,_>(1),"reference":reflection::reviewed_text(&text)?,
+                "answer_revision":row.get::<Option<String>,_>(7),
                 "purpose":row.get::<String,_>(3),"provider":row.get::<String,_>(4),"model":row.get::<String,_>(5),"at":row.get::<i64,_>(6)}));
         }
         items

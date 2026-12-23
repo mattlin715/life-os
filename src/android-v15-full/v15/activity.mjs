@@ -76,7 +76,10 @@ function revisionDraft(u, selected) {
 export async function start(root) {
   const flow = new AFlow(client);
   await client.ready();
-  let records = await readRecords();
+  // Direct writing has no durable answer link. Remember only the exact IDs
+  // for this session, never infer a relationship from timestamps or text.
+  const sessionAnswers = new Map();
+  let records = await readRecords(sessionAnswers);
   const prefs = preferences(records.local);
   const st = {
     page: "home",
@@ -146,7 +149,14 @@ export async function start(root) {
   const target = () => nativeMoment(st.entryId);
   const locked = () => !!unknown || !!records.pending;
   async function reload() {
-    const updated = await readRecords();
+    const updated = await readRecords(sessionAnswers);
+    const liveAnswers = new Set(
+      updated.insights.flatMap((i) =>
+        i.origins.filter((o) => o.answerId).map((o) => o.key),
+      ),
+    );
+    for (const key of sessionAnswers.keys())
+      if (!liveAnswers.has(key)) sessionAnswers.delete(key);
     const ops = await client.operations();
     updated.pending = ops.some((o) =>
       ["in_progress", "unknown"].includes(o.view.state),
@@ -528,6 +538,24 @@ export async function start(root) {
       block(req);
       return;
     }
+    if (e.type === "single" && e.answerId && e.answer) {
+      const origin = records.insights.find((i) => i.id === id)?.origins.at(-1);
+      if (
+        origin &&
+        !origin.keepAi &&
+        origin.key === saved.revision &&
+        origin.sources.length === 1 &&
+        origin.sources[0].id === e.answerSource?.id &&
+        origin.sources[0].revision === e.answerSource?.revision
+      ) {
+        sessionAnswers.set(saved.revision, e.answerId);
+        Object.assign(origin, {
+          answerId: e.answerId,
+          question: e.question,
+          answer: e.answer,
+        });
+      }
+    }
     if (e.type === "review" && e.bases.length) {
       reviewInputs.set(
         saved.revision,
@@ -865,6 +893,24 @@ export async function start(root) {
         const selected = plannedSources(e, i);
         const next = await panels.sources(root, st, { sources: selected }, !!i);
         if (next) {
+          if (
+            e.answerId &&
+            (next.length !== 1 ||
+              next[0].id !== e.answerSource.id ||
+              next[0].revision !== e.answerSource.revision)
+          ) {
+            // An answer belongs to the original moment, even if the author
+            // chooses a different source for this understanding.
+            Object.assign(e, {
+              answerId: null,
+              answerSource: null,
+              question: "",
+              answer: "",
+              answerDraft: "",
+              response: "",
+              keepAi: false,
+            });
+          }
           e.sources = next;
           e.customSources = true;
           api.render();
@@ -933,7 +979,16 @@ export async function start(root) {
       case "reject":
       case "end-ai":
       case "supplement":
-        return ai.act(act, e, block);
+        await ai.act(act, e, block);
+        if (
+          st.page === "entry" &&
+          e?.answerId &&
+          ["reject", "end-ai"].includes(act)
+        ) {
+          await readings();
+          api.render();
+        }
+        return;
       default:
         api.dispatch(b);
         if (
@@ -966,9 +1021,11 @@ export async function start(root) {
       notice(
         msg.includes("core_no_credential")
           ? "請先到設定輸入合成測試專用的 Gemini 金鑰。這次沒有送出。"
-          : msg.includes("stale")
-            ? "原來的內容已改變，請重新查看。"
-            : "這次無法完成。請核對內容與保存結果，沒有自動重送。",
+          : button.dataset.act === "followup" && st.page === "answer-saved"
+            ? "你的回答已留下。這次沒有取得 AI 回應，沒有自動重送。你可以直接寫下理解。"
+            : msg.includes("stale")
+              ? "原來的內容已改變，請重新查看。"
+              : "這次無法完成。請核對內容與保存結果，沒有自動重送。",
       );
     } finally {
       working = false;
