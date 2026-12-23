@@ -28,7 +28,7 @@ const copy = {
   settings: "管理 Gemini 服務與 API Key。",
   language: "繁體中文 · 語言與日期",
   ai: "AI 服務：Google Gemini，確認後才會送出。",
-  selection: "只閱讀勾選的文字，同一項只列出一次。",
+  selection: "下一步先核對選好的內容，不會自動送出。",
   share: "查看這次選好的內容。",
   deleteMoment:
     "已留下的理解會保留。這個片刻的問答、AI 參考、查找條件及決策摘要會清除。",
@@ -104,6 +104,32 @@ export async function start(root) {
     () => api,
     () => records,
   );
+  // This schema stores exact moment revisions only. During a live review keep
+  // the IDs of chosen understanding revisions, never a second copy of their text.
+  const reviewInputs = new Map();
+  function hydrateInputs() {
+    const versions = new Map();
+    for (const idea of records.insights)
+      for (const origin of idea.origins)
+        versions.set(origin.key, { idea, origin });
+    for (const [key, inputs] of reviewInputs) {
+      const target = versions.get(key);
+      if (!target) {
+        reviewInputs.delete(key);
+        continue;
+      }
+      target.origin.bases = inputs.map(({ id, revision }) => {
+        const row = versions.get(revision);
+        if (!row || row.idea.id !== id) return { id, deleted: true };
+        return {
+          id,
+          revision,
+          title: row.origin.understandingTitle,
+          text: row.origin.understanding,
+        };
+      });
+    }
+  }
   const nativeMoment = (id) => records.data.moments.find((m) => m.id === id);
   const nativeIdea = (id) => records.data.thoughts.find((i) => i.id === id);
   const expand = () => records.local.preferences?.expand_references ?? true;
@@ -115,6 +141,7 @@ export async function start(root) {
   const notice = (text) => {
     st.notice = text;
     api.renderNotice();
+    root.querySelector("#v15-notice")?.scrollIntoView({ block: "nearest" });
   };
   const target = () => nativeMoment(st.entryId);
   const locked = () => !!unknown || !!records.pending;
@@ -125,6 +152,7 @@ export async function start(root) {
       ["in_progress", "unknown"].includes(o.view.state),
     );
     records = updated;
+    hydrateInputs();
     Object.assign(st, { moments: records.moments, insights: records.insights });
     Object.assign(prefs, preferences(records.local));
     st.match = null;
@@ -223,6 +251,22 @@ export async function start(root) {
     const u = nativeIdea(i.id);
     return atStart(revisionDraft(u), records.data);
   }
+  function plannedSources(e, u) {
+    if (!u || e.customSources) return e.sources;
+    const prior = st.insights
+      .find((row) => row.id === u.id)
+      .origins.at(-1)
+      .sources.map((m, n) => ({
+        ...m,
+        ordinal: u.refs[n].ordinal,
+        role: u.refs[n].role,
+      }));
+    // Never replace an earlier citation with a later revision of the same moment.
+    const additions = e.sources
+      .filter((m) => !prior.some((p) => p.id === m.id))
+      .map((m) => ({ ...m, role: "later" }));
+    return [...prior, ...additions];
+  }
   function decorate(s, screen) {
     const e = s.explorations.find((x) => x.id === s.explorationId);
     if (s.page === "settings-hub") {
@@ -246,30 +290,72 @@ export async function start(root) {
       button(manage, "other", "看看另一個角度");
     }
     if (s.page === "review-select") {
+      for (const card of screen.querySelectorAll("[data-choice-moment]")) {
+        const text = api.M(card.dataset.choiceMoment)?.text.trim();
+        if (!text) continue;
+        const sentence =
+          text.match(/^[^。！？!?\r\n]*[。！？!?]?/u)[0].trim() || text;
+        const chars = Array.from(sentence);
+        const preview = document.createElement("span");
+        preview.className = "moment-preview";
+        preview.textContent =
+          " · " + chars.slice(0, 32).join("") + (chars.length > 32 ? "…" : "");
+        card.querySelector(".choice-body summary").append(preview);
+      }
       const fold = screen.querySelector('[data-fold="find-moments"] .stack');
       if (fold) button(fold, "find-terms", "按我填過的條件找片刻");
       if (s.match) {
         note(fold || screen, s.match.reasons.join("、"));
         button(fold || screen, "clear-terms", "清除已填條件篩選");
       }
-      screen.querySelector(".sharing summary").textContent =
-        "查看這次選好的內容";
-      const labels = screen.querySelectorAll(".sharing p");
-      if (labels.length)
-        labels[1].textContent = "這次只在本機閱讀，不會送出內容。";
+      // The next action now opens the complete preview, not the editor.
+      screen.querySelector(".sharing").remove();
       screen.querySelector('[data-act="observe-selected"]').disabled =
         !s.selected.length && !s.selectedInsights.length;
     }
     if (s.page === "meaning" && e) {
       if (!ai.active(e)) {
-        const menu = document.createElement("details"),
-          head = document.createElement("summary");
-        head.textContent = "當時一起看的內容";
+        const u = nativeIdea(e.targetId),
+          sources = plannedSources(e, u);
+        const menu = document.createElement("details");
+        const head = document.createElement("summary");
+        head.textContent = "查看與調整片刻出處（" + sources.length + "）";
         menu.append(head);
-        screen.append(menu);
-        if (e.type === "review")
-          menu.insertAdjacentHTML("beforeend", api.currentPacket(e));
-        button(menu, "sources", "查看與調整出處");
+        menu.insertAdjacentHTML(
+          "beforeend",
+          api.currentPacket({ sources, bases: [] }),
+        );
+        button(menu, "sources", "調整片刻出處");
+        const save = screen.querySelector('[data-act="save-understanding"]');
+        if (e.type === "review") {
+          if (u) {
+            if (!e.modeDrafts.new?.sources.length)
+              screen
+                .querySelector('#v15-save-mode option[value="new"]')
+                ?.remove();
+            const additions = sources.filter(
+              (m) => m.ordinal === undefined,
+            ).length;
+            const detail = e.customSources
+              ? "這次會使用你調整的 " + sources.length + " 個片刻出處。"
+              : additions
+                ? "保留原出處，另加入這次選的 " + additions + " 個新片刻。"
+                : "保留這份理解原來的片刻出處。";
+            save.before(note(screen, detail));
+          }
+          if (e.bases.length) {
+            const bases = document.createElement("details"),
+              title = document.createElement("summary");
+            title.textContent = "一起看的理解（" + e.bases.length + "）";
+            bases.append(title);
+            bases.insertAdjacentHTML(
+              "beforeend",
+              api.currentPacket({ sources: [], bases: e.bases }),
+            );
+            save.before(bases);
+          }
+        }
+        save.before(menu);
       }
       if (
         e.type === "review" ||
@@ -371,32 +457,10 @@ export async function start(root) {
     if (!e?.meaningDraft.trim() || e.savedInsight) return;
     const u = nativeIdea(e.targetId);
     if (e.targetId && (!u || u.revision !== e.targetRevision)) stale();
+    // The editor already shows the plan and offers explicit edits. Saving
+    // accepts that visible plan; only actual drift requires another decision.
+    const draft = u ? revisionDraft(u, plannedSources(e, u)) : null;
     if (u) {
-      // A chosen revision keeps its exact prior references. Ask the author
-      // to review additions before attaching any local selection.
-      if (e.type === "review" && !e.customSources) {
-        const prior = st.insights
-          .find((row) => row.id === u.id)
-          .origins.at(-1)
-          .sources.map((m, n) => ({
-            ...m,
-            ordinal: u.refs[n].ordinal,
-            role: u.refs[n].role,
-          }));
-        const additions = e.sources
-          .filter((m) => !prior.some((p) => p.id === m.id))
-          .map((m) => ({ ...m, role: "later" }));
-        const next = await panels.sources(
-          root,
-          st,
-          { sources: [...prior, ...additions] },
-          true,
-        );
-        if (!next) return;
-        e.sources = next;
-        e.customSources = true;
-      }
-      const draft = revisionDraft(u, e.customSources ? e.sources : null);
       const drift = changes(draft, records.data, e.baseline);
       for (const ch of drift) {
         if (!(await panels.review(root, ch))) return;
@@ -406,7 +470,7 @@ export async function start(root) {
     const body = e.meaningDraft,
       title = api.finalTitle(e);
     const sources = u
-      ? revisionDraft(u, e.customSources ? e.sources : null).sources
+      ? draft.sources
       : e.sources.map((m, index) => ({
           action: "add",
           source: m.id,
@@ -463,6 +527,13 @@ export async function start(root) {
     if (!saved) {
       block(req);
       return;
+    }
+    if (e.type === "review" && e.bases.length) {
+      reviewInputs.set(
+        saved.revision,
+        e.bases.map(({ id, revision }) => ({ id, revision })),
+      );
+      hydrateInputs();
     }
     e.savedInsight = id;
     e.targetId = id;
@@ -791,17 +862,7 @@ export async function start(root) {
       }
       case "sources": {
         const i = nativeIdea(e.targetId);
-        const selected =
-          i && !e.customSources
-            ? st.insights
-                .find((row) => row.id === i.id)
-                .origins.at(-1)
-                .sources.map((m, n) => ({
-                  ...m,
-                  ordinal: i.refs[n].ordinal,
-                  role: i.refs[n].role,
-                }))
-            : e.sources;
+        const selected = plannedSources(e, i);
         const next = await panels.sources(root, st, { sources: selected }, !!i);
         if (next) {
           e.sources = next;
@@ -822,6 +883,30 @@ export async function start(root) {
         const ids = st.selected,
           ideas = st.insights.filter((i) => st.selectedInsights.includes(i.id));
         if (!ids.length && !ideas.length) return;
+        const moments = ids.map(api.M);
+        if (moments.some((m) => !m)) stale();
+        const choice = await panels.previewReview(root, moments, ideas);
+        if (!choice) return;
+        if (choice.question) {
+          if (moments.length !== 1 || ideas.length) return;
+          const prior = st.explorationId;
+          const backToSelection = api.routeSnapshot();
+          const x = api.makeExploration("single", ids);
+          try {
+            await ai.act("daily-question", x, block);
+          } finally {
+            if (st.page !== "question") {
+              st.explorations = st.explorations.filter((item) => item !== x);
+              st.explorationId = prior;
+            } else {
+              st.entryId = ids[0];
+              st.entryOriginKey = null;
+              st.entryReturn = backToSelection;
+              st.reviewPending = false;
+            }
+          }
+          return;
+        }
         const x = api.makeExploration("review", ids);
         x.bases = ideas.map(({ id, title, text, revision, assisted }) => ({
           id,
@@ -833,6 +918,7 @@ export async function start(root) {
         x.baselines = Object.fromEntries(ideas.map((i) => [i.id, baseline(i)]));
         st.reviewPending = false;
         api.nav("meaning");
+        if (choice.target) api.changeSaveMode(choice.target);
         return;
       }
       case "single-start":

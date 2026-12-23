@@ -1,6 +1,6 @@
 # Decision Required
 
-Status: open
+Status: resolved
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
@@ -73,19 +73,33 @@ ADR-0010 的 13A 和 11B、ADR-0011 與既核定的 0014 限定工程。ADR-0013
 
 ## Resolution Status
 
-open
+resolved
 
 ## Exact Founder Response
 
-Required after resolution.
+查看這次與 AI分享的內容的內文的只可以用以核准額度等等，然後送出後無法撤回，片刻版本等等。這一段文字可以用收納的方式把它收起來，不然整個畫面太冗長
+
+這次想把哪些放在一起？ 一起回看的時候 可以讀這個片刻的收納 按鈕我覺得後面可以稍微顯示比如說第一句的內容，不然的話假設片刻一多，不看內容會很難知道是不是適合一起看的片刻
+
+靠用日期範圍的那個按鈕好像按了沒有效果。
+
+杰德多，结合多份理解或多份片刻一起回看的時候， 選完要一起看的片刻或理解。但是卻沒有送給 AI看的頁面，而是直接跳到寫一份新理解的那一個畫面
+
+每個理解的詳細畫面裡面的畫面中的這份理解是怎麼來的的地方？只有顯示片刻而已，沒有顯示當初是一起選了哪些理解
+
+選更新這份理解的按鈕按下去沒反應。 有時候按下去還會出現當時一起看的內容。有點文不對題的狀態。此時要更改理解內容也不行不知道要做甚麼。 試了幾次才知道要按保留選取。不知道那時候為什麼要出現當時一起看的內容，然後要選擇取消或是移除。不曉得原因，使用者體驗上會不知所措。
+
+先修正以上這些
 
 ## Selected Option And Authorized Scope
 
-Required after resolution.
+- Selected option: 發現問題，先修正
+- Authorized scope: Repair presentation, local joint-reading preview, exact session attribution, dates and update path within existing scope. No manual pass, new storage contract, transmission or Phase 4. Preserve 13A, 11B and 14B.
 
 ## Decided At And Evidence Reference
 
-Required after resolution.
+- Decided at: 2026-12-23T15:47:38.087Z
+- Evidence reference: Direct Founder 13A-R1 walkthrough feedback on 4c6d22c, six requested corrections. No 13A pass.
 
 ## Resume Phase
 

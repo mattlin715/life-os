@@ -40,3 +40,25 @@
   color: inherit;
   text-align: inherit;
 }
+
+#life-os-v15 .moment-preview {
+  font-size: 14px;
+  color: var(--muted-ink);
+  overflow-wrap: anywhere;
+}
+#life-os-v15 .choice-body details[open] .moment-preview {
+  display: none;
+}
+#life-os-v15 .date-applied {
+  color: var(--ink);
+  background: var(--soft);
+  padding: 8px 10px;
+  border-radius: 8px;
+  scroll-margin-block: 12px;
+}
+#life-os-v15 .sharing-details {
+  overflow-wrap: anywhere;
+}
+#life-os-v15 dialog article.review-item {
+  gap: 2px;
+}

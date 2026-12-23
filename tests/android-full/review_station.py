@@ -16,10 +16,11 @@ parser = argparse.ArgumentParser()
 parser.add_argument('binary', type=Path)
 parser.add_argument('dist', type=Path)
 parser.add_argument('--interactive', action='store_true')
+parser.add_argument('--feedback', type=Path, help='13A feedback regressions and screenshots')
 parser.add_argument('--direct', type=Path, help='compare built app and HTML without replay')
 parser.add_argument('--verify', type=Path, help='additional headless native UI assertions')
 args = parser.parse_args()
-if sum(bool(v) for v in (args.verify,args.direct,args.interactive))>1:
+if sum(bool(v) for v in (args.verify,args.direct,args.interactive,args.feedback))>1:
     parser.error('Headless assertions cannot run during a Founder walkthrough.')
 origin = 'http://127.0.0.1:4255/'
 files = {'': (args.dist/'index.html').read_bytes()}
@@ -130,6 +131,10 @@ try:
                     if not page.is_closed():
                         raise
                     break
+        elif args.feedback:
+            from phone_feedback import feedback
+            feedback(page,args.feedback)
+            assert not errors and not denied,(errors,denied)
         elif args.direct:
             from phone_direct import direct
             direct(browser,page,args.direct)

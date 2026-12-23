@@ -1,3 +1,4 @@
+import { SharingDetails } from "../SharingDetails";
 // Native-only confirmations and disclosures. Keep these out of the page flow.
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -85,13 +86,7 @@ export function authorize(root, p) {
           }{" "}
           · {p.provider} · {p.model}
         </p>
-        <p>
-          只可使用已核准額度與合成內容。資料將傳給
-          Google，免費服務可能用於改善產品及人工審閱。請依帳戶條款核對費用與處理方式。送出後無法撤回。
-        </p>
-        <small>
-          片刻版本 {p.revision} · {p.prompt}
-        </small>
+        <SharingDetails revision={p.revision} prompt={p.prompt} />
         {p.sections.map((s) => (
           <article key={s.field}>
             <h3>
@@ -251,7 +246,10 @@ function ChooseSources({ rows, initial, prior, done }) {
   }
   return (
     <>
-      <h2>當時一起看的內容</h2>
+      <h2>調整這份理解的片刻出處</h2>
+      <p className="setting-note">
+        只是調整草稿。回到編輯頁保存後，才會變更這份理解。
+      </p>
       {list.map((m, i) => (
         <section key={m.id}>
           <h3>
@@ -297,8 +295,75 @@ function ChooseSources({ rows, initial, prior, done }) {
         disabled={!list.length || list.length > 32}
         onClick={() => done(list)}
       >
-        保留選取
+        套用出處，繼續編輯
       </button>
     </>
+  );
+}
+
+export function previewReview(root, moments, ideas) {
+  const single = moments.length === 1 && ideas.length === 0;
+  return panel(
+    root,
+    (done) => (
+      <>
+        <h2>這次一起看的內容</h2>
+        <p className="setting-note">
+          {single
+            ? "只選了這個片刻。你可以自己寫，或先查看與 AI 分享的內容。"
+            : "這次只在本機回看，沒有送給 AI。目前只能與 AI 分享單一片刻。"}
+        </p>
+        {moments.length > 0 && (
+          <section>
+            <h3>片刻 · {moments.length}</h3>
+            {moments.map((m) => (
+              <article key={m.id} className="review-item">
+                <div>
+                  <strong>{m.title}</strong> <small>· {m.date}</small>
+                </div>
+                <p>{m.text}</p>
+              </article>
+            ))}
+          </section>
+        )}
+        {ideas.length > 0 && (
+          <section>
+            <h3>我的理解 · {ideas.length}</h3>
+            {ideas.map((i) => (
+              <article key={i.id} className="review-item">
+                <strong>{i.title}</strong>
+                <p>{i.text}</p>
+              </article>
+            ))}
+            <small>
+              一起看的理解只在本次開啟期間列為參考，重新開啟後只保留片刻出處。
+            </small>
+          </section>
+        )}
+        {single && (
+          <button className="primary" onClick={() => done({ question: true })}>
+            查看這次與 AI 分享的內容
+          </button>
+        )}
+        {moments.length > 0 ? (
+          <button
+            className={single ? "" : "primary"}
+            onClick={() => done({ target: null })}
+          >
+            自己寫一份理解
+          </button>
+        ) : (
+          <p className="setting-note">
+            可以選一份理解來修改。要另寫一份，請先選一個片刻。
+          </p>
+        )}
+        {ideas.map((i) => (
+          <button key={i.id} onClick={() => done({ target: i.id })}>
+            修改「{i.title}」
+          </button>
+        ))}
+      </>
+    ),
+    "返回選取",
   );
 }

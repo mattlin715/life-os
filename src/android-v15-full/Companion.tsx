@@ -1,3 +1,4 @@
+import { SharingDetails } from "./SharingDetails";
 import React, { useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { client, type Moment } from "../android-v15-a/client";
@@ -489,13 +490,7 @@ export function Companion({
           <p>
             {purposes[pending.purpose]} · {pending.provider} · {pending.model}
           </p>
-          <p>
-            只可使用已核准額度與合成內容。資料將傳給
-            Google，免費服務可能用於改善產品及人工審閱。請依帳戶條款核對費用與處理方式。送出後無法撤回。
-          </p>
-          <small>
-            片刻版本 {pending.revision} · {pending.prompt}
-          </small>
+          <SharingDetails revision={pending.revision} prompt={pending.prompt} />
           {pending.sections.map((s) => (
             <article key={s.field}>
               <h3>

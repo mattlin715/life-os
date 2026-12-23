@@ -1766,19 +1766,7 @@ export function mountPhone(root, state, preferences, host) {
       if (!event.isComposing) rerenderSelection("list-" + kind + "-query");
       return;
     }
-    if (event.target.dataset.listDate) {
-      const kind = event.target.dataset.listDate,
-        f = listFilter(kind);
-      f[event.target.dataset.dateSide] = value;
-      root.querySelector("#v15-" + kind + "-error").textContent =
-        validListRange(f)
-          ? ""
-          : "請選擇有效日期，起日不晚於迄日，且不超過今天。";
-      root.querySelector(
-        '[data-act="list-apply"][data-kind="' + kind + '"]',
-      ).disabled = !validListRange(f);
-      return;
-    }
+    if (event.target.type === "date") return syncDate(event);
     const map = {
       "v15-answer": "answerDraft",
       "v15-meaning-title": "titleDraft",
@@ -1797,17 +1785,6 @@ export function mountPhone(root, state, preferences, host) {
       root.querySelector('[data-act="save-settings"]').disabled =
         !validSettings();
     }
-    if (key === "v15-range-from" || key === "v15-range-to") {
-      st.rangeDraft[key.endsWith("from") ? "from" : "to"] = value;
-      root.querySelector("#v15-range-error").textContent = validRange(
-        st.rangeDraft,
-      )
-        ? ""
-        : "請選擇有效日期，起日不晚於迄日，且不超過今天。";
-      root.querySelector('[data-act="apply-range"]').disabled = !validRange(
-        st.rangeDraft,
-      );
-    }
     if (map[key] && e) e[map[key]] = value;
     if (["v15-meaning-title", "v15-meaning-text"].includes(key) && e) {
       const hint = root.querySelector("#v15-title-hint");
@@ -1825,7 +1802,47 @@ export function mountPhone(root, state, preferences, host) {
       if (b) b.disabled = !v;
     });
   });
+  function syncDate(event) {
+    const { id: key, value } = event.target,
+      st = S();
+    screen.querySelector(".date-applied")?.remove();
+    if (event.target.dataset.listDate) {
+      const kind = event.target.dataset.listDate,
+        f = listFilter(kind);
+      f[event.target.dataset.dateSide] = value;
+      root.querySelector("#v15-" + kind + "-error").textContent =
+        validListRange(f)
+          ? ""
+          : "請選擇有效日期，起日不晚於迄日，且不超過今天。";
+      root.querySelector(
+        '[data-act="list-apply"][data-kind="' + kind + '"]',
+      ).disabled = !validListRange(f);
+      return;
+    }
+    if (key === "v15-range-from" || key === "v15-range-to") {
+      st.rangeDraft[key.endsWith("from") ? "from" : "to"] = value;
+      root.querySelector("#v15-range-error").textContent = validRange(
+        st.rangeDraft,
+      )
+        ? ""
+        : "請選擇有效日期，起日不晚於迄日，且不超過今天。";
+      root.querySelector('[data-act="apply-range"]').disabled = !validRange(
+        st.rangeDraft,
+      );
+    }
+  }
+  function showApplied(action, range, count, noun) {
+    const apply = screen.querySelector('[data-act="' + action + '"]');
+    const status = document.createElement("p");
+    status.className = "date-applied setting-note";
+    status.setAttribute("role", "status");
+    status.textContent =
+      "已套用「" + range + "」，找到 " + count + " " + noun + "。";
+    apply.after(status);
+    status.scrollIntoView({ block: "nearest" });
+  }
   root.addEventListener("change", (event) => {
+    if (event.target.type === "date") return syncDate(event);
     if (event.target.dataset.listBasis) {
       const kind = event.target.dataset.listBasis;
       listFilter(kind).basis = event.target.value;
@@ -1941,12 +1958,25 @@ export function mountPhone(root, state, preferences, host) {
     }
     switch (act) {
       case "list-apply": {
-        const f = listFilter(b.dataset.kind);
+        const kind = b.dataset.kind,
+          f = listFilter(kind);
+        f.draftFrom = screen.querySelector("#v15-" + kind + "-from").value;
+        f.draftTo = screen.querySelector("#v15-" + kind + "-to").value;
         if (!validListRange(f)) return;
         f.from = f.draftFrom;
         f.to = f.draftTo;
         f.limit = 10;
         rerenderSelection();
+        const range =
+          f.from || f.to
+            ? (f.from || "不限起日") + " — " + (f.to || "不限迄日")
+            : "不限日期";
+        showApplied(
+          "list-apply",
+          range,
+          listMatches(kind).length,
+          kind === "moments" ? "個片刻" : "份理解",
+        );
         break;
       }
       case "list-clear": {
@@ -2018,10 +2048,20 @@ export function mountPhone(root, state, preferences, host) {
           ?.focus({ preventScroll: true });
         break;
       case "apply-range":
+        st.rangeDraft = {
+          from: screen.querySelector("#v15-range-from").value,
+          to: screen.querySelector("#v15-range-to").value,
+        };
         if (!validRange(st.rangeDraft)) return;
         st.reviewRange = clone(st.rangeDraft);
         st.momentLimit = 10;
         rerenderSelection();
+        showApplied(
+          "apply-range",
+          rangeLabel(st.reviewRange),
+          filteredMoments().length,
+          "個片刻",
+        );
         break;
       case "more-moments":
         st.momentLimit = (st.momentLimit || 10) + 10;
@@ -2261,6 +2301,7 @@ export function mountPhone(root, state, preferences, host) {
     settingsDays,
     validSettings,
     finalTitle,
+    changeSaveMode,
     dispatch,
     E,
     I,

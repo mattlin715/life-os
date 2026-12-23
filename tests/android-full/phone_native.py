@@ -140,6 +140,7 @@ def exercise(page,out,inspect):
     expect(page.get_by_text('其中 1 個片刻',exact=False)).to_be_visible()
     tap('clear-find')
     tap('observe-selected')
+    press('自己寫一份理解')
     shown('meaning')
     expect(page.locator('#v15-save-mode option')).to_have_count(2)
     field('meaning-text','另一種看法')
