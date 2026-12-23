@@ -1,0 +1,1753 @@
+[
+ {
+  "step": 1,
+  "page": "home",
+  "action": "開啟",
+  "nodes": 51,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "home",
+  "pixels": true,
+  "hashes": [
+   "0a175a27ea9fa193bc8bd8e77926b0f7e6254948e31ae15f6b00c104a01cd8e9",
+   "0a175a27ea9fa193bc8bd8e77926b0f7e6254948e31ae15f6b00c104a01cd8e9"
+  ]
+ },
+ {
+  "step": 2,
+  "page": "home",
+  "action": "c home",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 3,
+  "page": "compose",
+  "action": "new-moment · 寫下片刻",
+  "nodes": 44,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "compose",
+  "pixels": true,
+  "hashes": [
+   "b8a577c6c56bdf140ddedae77c1f233958ba68c7249af41dee30c4924ef06ddf",
+   "b8a577c6c56bdf140ddedae77c1f233958ba68c7249af41dee30c4924ef06ddf"
+  ]
+ },
+ {
+  "step": 4,
+  "page": "compose",
+  "action": "v15-moment-text · textarea → 今天我希望有人理解我，但沒有開口。",
+  "nodes": 44,
+  "same": true
+ },
+ {
+  "step": 5,
+  "page": "compose",
+  "action": "c compose",
+  "nodes": 44,
+  "same": true
+ },
+ {
+  "step": 6,
+  "page": "recorded",
+  "action": "save-moment · 留下這個片刻",
+  "nodes": 48,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "recorded",
+  "pixels": true,
+  "hashes": [
+   "a652e9b29e997670007b28e91a4d387046f5014ce1432c3ac7ec279563c0443b",
+   "a652e9b29e997670007b28e91a4d387046f5014ce1432c3ac7ec279563c0443b"
+  ]
+ },
+ {
+  "step": 7,
+  "page": "recorded",
+  "action": "c recorded",
+  "nodes": 48,
+  "same": true
+ },
+ {
+  "step": 8,
+  "page": "question",
+  "action": "daily-question · 陪我想一想",
+  "nodes": 50,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "question",
+  "pixels": true,
+  "hashes": [
+   "e122c7be948f101ddbe28651b970e96f5bb18705920859120ef4b26357fd9a09",
+   "e122c7be948f101ddbe28651b970e96f5bb18705920859120ef4b26357fd9a09"
+  ]
+ },
+ {
+  "step": 9,
+  "page": "question",
+  "action": "v15-answer · textarea → 我需要一點時間。",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 10,
+  "page": "question",
+  "action": "c W1q",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 11,
+  "page": "home",
+  "action": "pause · 先到這裡",
+  "nodes": 60,
+  "same": true
+ },
+ {
+  "step": 12,
+  "page": "home",
+  "action": "c W2",
+  "nodes": 60,
+  "same": true
+ },
+ {
+  "step": 13,
+  "page": "question",
+  "action": "resume · 今天我希望有人理解我，但沒有開口\n›\n回答到一半 · 繼續寫回答",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 14,
+  "page": "question",
+  "action": "SUMMARY · 還沒頭緒？看看幾個可能的想法",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 15,
+  "page": "answer-saved",
+  "action": "save-answer · 留下我的回答",
+  "nodes": 53,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "answer-saved",
+  "pixels": true,
+  "hashes": [
+   "581925224dfd181acb55e4992cb09b4e327cb3e3a5e85e0e5cc2943babf2400b",
+   "581925224dfd181acb55e4992cb09b4e327cb3e3a5e85e0e5cc2943babf2400b"
+  ]
+ },
+ {
+  "step": 16,
+  "page": "meaning",
+  "action": "write-understanding · 直接寫下我的理解",
+  "nodes": 53,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "meaning",
+  "pixels": true,
+  "hashes": [
+   "da80b61890be018d557cb1e15d4f3d9cc45ac9105029b302d8abd7cd7ccf30f9",
+   "da80b61890be018d557cb1e15d4f3d9cc45ac9105029b302d8abd7cd7ccf30f9"
+  ]
+ },
+ {
+  "step": 17,
+  "page": "meaning",
+  "action": "v15-meaning-text · textarea → 有時我還沒準備好。",
+  "nodes": 53,
+  "same": true
+ },
+ {
+  "step": 18,
+  "page": "meaning",
+  "action": "c W1",
+  "nodes": 53,
+  "same": true
+ },
+ {
+  "step": 19,
+  "page": "insight",
+  "action": "save-understanding · 留下這份理解",
+  "nodes": 58,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "insight",
+  "pixels": true,
+  "hashes": [
+   "e44a92b779ae2151137da5f51472d89c468cd8fda1194b0196b1ff6aa68d550f",
+   "e44a92b779ae2151137da5f51472d89c468cd8fda1194b0196b1ff6aa68d550f"
+  ]
+ },
+ {
+  "step": 20,
+  "page": "insight",
+  "action": "c W1done",
+  "nodes": 58,
+  "same": true
+ },
+ {
+  "step": 21,
+  "page": "insight",
+  "action": "SUMMARY · 這份理解是怎麼來的？\n來自 1 個片刻",
+  "nodes": 58,
+  "same": true
+ },
+ {
+  "step": 22,
+  "page": "insight",
+  "action": "c W6",
+  "nodes": 58,
+  "same": true
+ },
+ {
+  "step": 23,
+  "page": "insight",
+  "action": "SUMMARY · 我的回答",
+  "nodes": 58,
+  "same": true
+ },
+ {
+  "step": 24,
+  "page": "insight",
+  "action": "c W6record",
+  "nodes": 58,
+  "same": true
+ },
+ {
+  "step": 25,
+  "page": "entry",
+  "action": "open-source · →",
+  "nodes": 71,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "entry",
+  "pixels": true,
+  "hashes": [
+   "2a2b7fa291989e65125ded57d50ae08702044fa3d389a449ae903d292c0c7d78",
+   "2a2b7fa291989e65125ded57d50ae08702044fa3d389a449ae903d292c0c7d78"
+  ]
+ },
+ {
+  "step": 26,
+  "page": "entry",
+  "action": "c W6m",
+  "nodes": 71,
+  "same": true
+ },
+ {
+  "step": 27,
+  "page": "insight",
+  "action": "back · 回到這份理解",
+  "nodes": 58,
+  "same": true
+ },
+ {
+  "step": 28,
+  "page": "insight",
+  "action": "c W6back",
+  "nodes": 58,
+  "same": true
+ },
+ {
+  "step": 29,
+  "page": "compose",
+  "action": "later-moment · 記下後來發生的事\n新增一個片刻，連到這份理解",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 30,
+  "page": "compose",
+  "action": "c W7",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 31,
+  "page": "insight",
+  "action": "back · 上一頁",
+  "nodes": 58,
+  "same": true
+ },
+ {
+  "step": 32,
+  "page": "compose",
+  "action": "later-moment · 記下後來發生的事\n新增一個片刻，連到這份理解",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 33,
+  "page": "compose",
+  "action": "v15-moment-text · textarea → 後來我說了。",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 34,
+  "page": "review-select",
+  "action": "save-moment · 留下這個片刻",
+  "nodes": 176,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "review-select",
+  "pixels": true,
+  "hashes": [
+   "4958902c0cd1d073c594ce7a4fbe976a03ab8305bbb377cbc692e049817d9728",
+   "4958902c0cd1d073c594ce7a4fbe976a03ab8305bbb377cbc692e049817d9728"
+  ]
+ },
+ {
+  "step": 35,
+  "page": "review-select",
+  "action": "c W7save",
+  "nodes": 176,
+  "same": true
+ },
+ {
+  "step": 36,
+  "page": "review-select",
+  "action": "SUMMARY · 我的理解 · 目前的看法（已選 1 份）",
+  "nodes": 176,
+  "same": true
+ },
+ {
+  "step": 37,
+  "page": "review-select",
+  "action": "c W8",
+  "nodes": 176,
+  "same": true
+ },
+ {
+  "step": 38,
+  "page": "review-select",
+  "action": "INPUT · checkbox",
+  "nodes": 179,
+  "same": true
+ },
+ {
+  "step": 39,
+  "page": "review-select",
+  "action": "c W8group",
+  "nodes": 179,
+  "same": true,
+  "frame": "W8group",
+  "pixels": true,
+  "hashes": [
+   "5770e2bcbbce2b69fc0b7d80cae0165387deb9b2425b476f088ce5d215d38dc3",
+   "5770e2bcbbce2b69fc0b7d80cae0165387deb9b2425b476f088ce5d215d38dc3"
+  ]
+ },
+ {
+  "step": 40,
+  "page": "review-select",
+  "action": "INPUT · checkbox",
+  "nodes": 176,
+  "same": true
+ },
+ {
+  "step": 41,
+  "page": "review-select",
+  "action": "INPUT · checkbox",
+  "nodes": 179,
+  "same": true
+ },
+ {
+  "step": 42,
+  "page": "review-select",
+  "action": "SUMMARY · 找片刻 · 搜尋與日期",
+  "nodes": 179,
+  "same": true
+ },
+ {
+  "step": 43,
+  "page": "review-select",
+  "action": "c W8solo",
+  "nodes": 179,
+  "same": true
+ },
+ {
+  "step": 44,
+  "page": "home",
+  "action": "pause · 先到這裡",
+  "nodes": 52,
+  "same": true
+ },
+ {
+  "step": 45,
+  "page": "compose",
+  "action": "new-moment · 寫下片刻",
+  "nodes": 44,
+  "same": true
+ },
+ {
+  "step": 46,
+  "page": "compose",
+  "action": "v15-moment-text · textarea → 未存",
+  "nodes": 44,
+  "same": true
+ },
+ {
+  "step": 47,
+  "page": "home",
+  "action": "discard-composer · ×",
+  "nodes": 57,
+  "same": true
+ },
+ {
+  "step": 48,
+  "page": "home",
+  "action": "c W2x",
+  "nodes": 57,
+  "same": true,
+  "frame": "W2x",
+  "pixels": true,
+  "hashes": [
+   "06d124edf5ba081f8dcd4d2004e37575863b2cd590c171b5e240ed6a37cd9ded",
+   "06d124edf5ba081f8dcd4d2004e37575863b2cd590c171b5e240ed6a37cd9ded"
+  ]
+ },
+ {
+  "step": 49,
+  "page": "home",
+  "action": "r",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 50,
+  "page": "review-select",
+  "action": "start-review · 看看這些片刻",
+  "nodes": 146,
+  "same": true
+ },
+ {
+  "step": 51,
+  "page": "review-select",
+  "action": "INPUT · checkbox",
+  "nodes": 143,
+  "same": true
+ },
+ {
+  "step": 52,
+  "page": "review-select",
+  "action": "SUMMARY · 查看這次與 AI 分享的內容",
+  "nodes": 143,
+  "same": true
+ },
+ {
+  "step": 53,
+  "page": "review-select",
+  "action": "c W3share",
+  "nodes": 143,
+  "same": true
+ },
+ {
+  "step": 54,
+  "page": "observation",
+  "action": "observe-selected · 一起看看",
+  "nodes": 52,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "observation",
+  "pixels": true,
+  "hashes": [
+   "019b28f1e0222d79de6c2fc335c9cb0e0f58268683ba8c39e3ad8d50e72ec702",
+   "019b28f1e0222d79de6c2fc335c9cb0e0f58268683ba8c39e3ad8d50e72ec702"
+  ]
+ },
+ {
+  "step": 55,
+  "page": "observation",
+  "action": "c W3obs",
+  "nodes": 52,
+  "same": true
+ },
+ {
+  "step": 56,
+  "page": "home",
+  "action": "r",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 57,
+  "page": "review-select",
+  "action": "start-review · 看看這些片刻",
+  "nodes": 146,
+  "same": true
+ },
+ {
+  "step": 58,
+  "page": "review-select",
+  "action": "SUMMARY · 查看這次與 AI 分享的內容",
+  "nodes": 146,
+  "same": true
+ },
+ {
+  "step": 59,
+  "page": "review-select",
+  "action": "c W3all",
+  "nodes": 146,
+  "same": true
+ },
+ {
+  "step": 60,
+  "page": "observation",
+  "action": "observe-selected · 一起看看",
+  "nodes": 56,
+  "same": true
+ },
+ {
+  "step": 61,
+  "page": "observation",
+  "action": "c W3",
+  "nodes": 56,
+  "same": true
+ },
+ {
+  "step": 62,
+  "page": "question",
+  "action": "explore · 有點像，繼續想想",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 63,
+  "page": "question",
+  "action": "c W3deep",
+  "nodes": 50,
+  "same": true,
+  "frame": "W3deep",
+  "pixels": true,
+  "hashes": [
+   "7a096745ed5a1da8fd34aeb8bbcfb91738e8c8995ea19f31464e51f0b7e4ec7d",
+   "7a096745ed5a1da8fd34aeb8bbcfb91738e8c8995ea19f31464e51f0b7e4ec7d"
+  ]
+ },
+ {
+  "step": 64,
+  "page": "question",
+  "action": "v15-answer · textarea → 我擔心有後果。",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 65,
+  "page": "answer-saved",
+  "action": "save-answer · 留下我的回答",
+  "nodes": 64,
+  "same": true
+ },
+ {
+  "step": 66,
+  "page": "meaning",
+  "action": "write-understanding · 直接寫下我的理解",
+  "nodes": 53,
+  "same": true
+ },
+ {
+  "step": 67,
+  "page": "meaning",
+  "action": "v15-meaning-text · textarea → 面對主管時會擔心，和朋友相處不同。",
+  "nodes": 53,
+  "same": true
+ },
+ {
+  "step": 68,
+  "page": "insight",
+  "action": "save-understanding · 留下這份理解",
+  "nodes": 89,
+  "same": true
+ },
+ {
+  "step": 69,
+  "page": "insight",
+  "action": "c W3end",
+  "nodes": 89,
+  "same": true
+ },
+ {
+  "step": 70,
+  "page": "home",
+  "action": "s b",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 71,
+  "page": "review-select",
+  "action": "start-review · 看看這些片刻",
+  "nodes": 146,
+  "same": true
+ },
+ {
+  "step": 72,
+  "page": "observation",
+  "action": "observe-selected · 一起看看",
+  "nodes": 56,
+  "same": true
+ },
+ {
+  "step": 73,
+  "page": "observation",
+  "action": "c W4",
+  "nodes": 56,
+  "same": true
+ },
+ {
+  "step": 74,
+  "page": "question",
+  "action": "disagree · 不太像，我想補充",
+  "nodes": 41,
+  "same": true
+ },
+ {
+  "step": 75,
+  "page": "question",
+  "action": "v15-answer · textarea → 我已經說出來，對方仍然沒有回應。",
+  "nodes": 41,
+  "same": true
+ },
+ {
+  "step": 76,
+  "page": "answer-saved",
+  "action": "save-answer · 留下我的回答",
+  "nodes": 64,
+  "same": true
+ },
+ {
+  "step": 77,
+  "page": "answer-saved",
+  "action": "c W4answer",
+  "nodes": 64,
+  "same": true
+ },
+ {
+  "step": 78,
+  "page": "home",
+  "action": "s c",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 79,
+  "page": "review-select",
+  "action": "start-review · 看看這些片刻",
+  "nodes": 134,
+  "same": true
+ },
+ {
+  "step": 80,
+  "page": "observation",
+  "action": "observe-selected · 一起看看",
+  "nodes": 52,
+  "same": true
+ },
+ {
+  "step": 81,
+  "page": "observation",
+  "action": "c W5",
+  "nodes": 52,
+  "same": true
+ },
+ {
+  "step": 82,
+  "page": "home",
+  "action": "pause · 先到這裡",
+  "nodes": 60,
+  "same": true
+ },
+ {
+  "step": 83,
+  "page": "answer-saved",
+  "action": "s b",
+  "nodes": 64,
+  "same": true
+ },
+ {
+  "step": 84,
+  "page": "home",
+  "action": "r",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 85,
+  "page": "review-select",
+  "action": "start-review · 看看這些片刻",
+  "nodes": 146,
+  "same": true
+ },
+ {
+  "step": 86,
+  "page": "observation",
+  "action": "observe-selected · 一起看看",
+  "nodes": 56,
+  "same": true
+ },
+ {
+  "step": 87,
+  "page": "question",
+  "action": "disagree · 不太像，我想補充",
+  "nodes": 41,
+  "same": true
+ },
+ {
+  "step": 88,
+  "page": "question",
+  "action": "v15-answer · textarea → 我已經說出來，對方仍然沒有回應。",
+  "nodes": 41,
+  "same": true
+ },
+ {
+  "step": 89,
+  "page": "answer-saved",
+  "action": "save-answer · 留下我的回答",
+  "nodes": 64,
+  "same": true
+ },
+ {
+  "step": 90,
+  "page": "response",
+  "action": "followup · 帶著回答，再一起看看",
+  "nodes": 43,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "response",
+  "pixels": true,
+  "hashes": [
+   "f201881c939a5410fd7cf6827fffd6ff5b7edf8cce6bce8f5cf911c0636e3665",
+   "f201881c939a5410fd7cf6827fffd6ff5b7edf8cce6bce8f5cf911c0636e3665"
+  ]
+ },
+ {
+  "step": 91,
+  "page": "response",
+  "action": "c W4reply",
+  "nodes": 43,
+  "same": true
+ },
+ {
+  "step": 92,
+  "page": "home",
+  "action": "s e",
+  "nodes": 52,
+  "same": true
+ },
+ {
+  "step": 93,
+  "page": "home",
+  "action": "r",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 94,
+  "page": "settings-hub",
+  "action": "settings · ⚙",
+  "nodes": 32,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "settings-hub",
+  "pixels": true,
+  "hashes": [
+   "7c4ecf7a888d7f72f8b0106cfd0e8b467da7419431e2f5f5b0b867a90d63a989",
+   "7c4ecf7a888d7f72f8b0106cfd0e8b467da7419431e2f5f5b0b867a90d63a989"
+  ]
+ },
+ {
+  "step": 95,
+  "page": "settings",
+  "action": "review-settings · 回看與提醒\n›\n每週 · 預先整理最近 30 天",
+  "nodes": 39,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "settings",
+  "pixels": true,
+  "hashes": [
+   "c6414045bdb9eeb8bdcf13e1d17bbd8b1242e4a1e3df3a4a02d3f663f86c0cf0",
+   "c6414045bdb9eeb8bdcf13e1d17bbd8b1242e4a1e3df3a4a02d3f663f86c0cf0"
+  ]
+ },
+ {
+  "step": 96,
+  "page": "settings",
+  "action": "c W10pref",
+  "nodes": 39,
+  "same": true
+ },
+ {
+  "step": 97,
+  "page": "settings-hub",
+  "action": "cancel-settings · 先不改",
+  "nodes": 32,
+  "same": true
+ },
+ {
+  "step": 98,
+  "page": "appearance",
+  "action": "appearance · 色調與字體 · 奶油晴藍",
+  "nodes": 74,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "appearance",
+  "pixels": true,
+  "hashes": [
+   "7e4fd36f6a05ef5ac835c4b3a148f749b6cc2282effc44c8de783a22d21fedef",
+   "7e4fd36f6a05ef5ac835c4b3a148f749b6cc2282effc44c8de783a22d21fedef"
+  ]
+ },
+ {
+  "step": 99,
+  "page": "appearance",
+  "action": "c W10",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 100,
+  "page": "appearance",
+  "action": "INPUT · radio",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 101,
+  "page": "appearance",
+  "action": "c W10preview",
+  "nodes": 74,
+  "same": true,
+  "frame": "W10preview",
+  "pixels": true,
+  "hashes": [
+   "5facf2d719cb7af5530029d55d85bfd938e4ebce1d7492bdee34c9e00da70484",
+   "5facf2d719cb7af5530029d55d85bfd938e4ebce1d7492bdee34c9e00da70484"
+  ]
+ },
+ {
+  "step": 102,
+  "page": "settings-hub",
+  "action": "cancel-appearance · 先不改",
+  "nodes": 32,
+  "same": true
+ },
+ {
+  "step": 103,
+  "page": "appearance",
+  "action": "appearance · 色調與字體 · 奶油晴藍",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 104,
+  "page": "appearance",
+  "action": "INPUT · radio",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 105,
+  "page": "settings-hub",
+  "action": "save-appearance · 使用這個樣子",
+  "nodes": 32,
+  "same": true
+ },
+ {
+  "step": 106,
+  "page": "settings-hub",
+  "action": "c W10apply",
+  "nodes": 32,
+  "same": true
+ },
+ {
+  "step": 107,
+  "page": "home",
+  "action": "back · 上一頁",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 108,
+  "page": "home",
+  "action": "s e",
+  "nodes": 52,
+  "same": true
+ },
+ {
+  "step": 109,
+  "page": "home",
+  "action": "c W9home",
+  "nodes": 52,
+  "same": true
+ },
+ {
+  "step": 110,
+  "page": "library",
+  "action": "nav-library · 查看所有片刻",
+  "nodes": 114,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "library",
+  "pixels": true,
+  "hashes": [
+   "d65e1c857b91735dd294de6076fbd84a72640068ac61f1f31991142d274c70ef",
+   "d65e1c857b91735dd294de6076fbd84a72640068ac61f1f31991142d274c70ef"
+  ]
+ },
+ {
+  "step": 111,
+  "page": "library",
+  "action": "c W9",
+  "nodes": 114,
+  "same": true
+ },
+ {
+  "step": 112,
+  "page": "library",
+  "action": "list-more · 顯示更多（還有 14 個片刻）",
+  "nodes": 185,
+  "same": true
+ },
+ {
+  "step": 113,
+  "page": "library",
+  "action": "SUMMARY · 找片刻 · 搜尋與日期",
+  "nodes": 185,
+  "same": true
+ },
+ {
+  "step": 114,
+  "page": "library",
+  "action": "c W9more",
+  "nodes": 185,
+  "same": true
+ },
+ {
+  "step": 115,
+  "page": "library",
+  "action": "v15-moments-from · date → 2026-11-01",
+  "nodes": 185,
+  "same": true
+ },
+ {
+  "step": 116,
+  "page": "library",
+  "action": "list-apply · 套用日期範圍",
+  "nodes": 115,
+  "same": true
+ },
+ {
+  "step": 117,
+  "page": "library",
+  "action": "c W9from",
+  "nodes": 115,
+  "same": true
+ },
+ {
+  "step": 118,
+  "page": "library",
+  "action": "v15-moments-to · date → 2026-11-28",
+  "nodes": 115,
+  "same": true
+ },
+ {
+  "step": 119,
+  "page": "library",
+  "action": "list-apply · 套用日期範圍",
+  "nodes": 115,
+  "same": true
+ },
+ {
+  "step": 120,
+  "page": "library",
+  "action": "v15-moments-query · search → 天空",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 121,
+  "page": "library",
+  "action": "c W9date",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 122,
+  "page": "entry",
+  "action": "open-moment · 回家路上的天空\n回看時略過\n›\n晚霞很漂亮，暫時忘了工作的事情。\n11/17 19:36",
+  "nodes": 55,
+  "same": true
+ },
+ {
+  "step": 123,
+  "page": "entry",
+  "action": "c W9skip",
+  "nodes": 55,
+  "same": true,
+  "frame": "W9skip",
+  "pixels": true,
+  "hashes": [
+   "04f1d8c5d1ee0d5f38162b01fc67f9c0c617eb47b751f499ccdf62969ab173a2",
+   "04f1d8c5d1ee0d5f38162b01fc67f9c0c617eb47b751f499ccdf62969ab173a2"
+  ]
+ },
+ {
+  "step": 124,
+  "page": "entry",
+  "action": "SUMMARY · 管理這個片刻",
+  "nodes": 55,
+  "same": true
+ },
+ {
+  "step": 125,
+  "page": "entry",
+  "action": "c W9manage",
+  "nodes": 55,
+  "same": true
+ },
+ {
+  "step": 126,
+  "page": "entry",
+  "action": "toggle-moment-skip · 恢復列入回看",
+  "nodes": 54,
+  "same": true
+ },
+ {
+  "step": 127,
+  "page": "entry",
+  "action": "c W9restore",
+  "nodes": 54,
+  "same": true
+ },
+ {
+  "step": 128,
+  "page": "entry",
+  "action": "s e",
+  "nodes": 54,
+  "same": true
+ },
+ {
+  "step": 129,
+  "page": "home",
+  "action": "nav-home · 今天",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 130,
+  "page": "home",
+  "action": "c W9u",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 131,
+  "page": "insights",
+  "action": "nav-insights · 我的理解",
+  "nodes": 129,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "insights",
+  "pixels": true,
+  "hashes": [
+   "fe32e0626a8cea3a6aa26901ceda7dff6b48513fccc77cafbaac96f9bdf9c6bb",
+   "fe32e0626a8cea3a6aa26901ceda7dff6b48513fccc77cafbaac96f9bdf9c6bb"
+  ]
+ },
+ {
+  "step": 132,
+  "page": "insights",
+  "action": "c W9list",
+  "nodes": 129,
+  "same": true
+ },
+ {
+  "step": 133,
+  "page": "insights",
+  "action": "list-more · 顯示更多（還有 2 份理解）",
+  "nodes": 144,
+  "same": true
+ },
+ {
+  "step": 134,
+  "page": "insights",
+  "action": "SUMMARY · 找理解 · 搜尋與日期",
+  "nodes": 144,
+  "same": true
+ },
+ {
+  "step": 135,
+  "page": "insights",
+  "action": "c W9umore",
+  "nodes": 144,
+  "same": true
+ },
+ {
+  "step": 136,
+  "page": "insights",
+  "action": "v15-insights-query · search → 主管",
+  "nodes": 55,
+  "same": true
+ },
+ {
+  "step": 137,
+  "page": "insights",
+  "action": "v15-insights-to · date → 2026-11-28",
+  "nodes": 55,
+  "same": true
+ },
+ {
+  "step": 138,
+  "page": "insights",
+  "action": "list-apply · 套用日期範圍",
+  "nodes": 55,
+  "same": true
+ },
+ {
+  "step": 139,
+  "page": "insights",
+  "action": "c W9uto",
+  "nodes": 55,
+  "same": true
+ },
+ {
+  "step": 140,
+  "page": "insights",
+  "action": "v15-insights-from · date → 2026-10-01",
+  "nodes": 55,
+  "same": true
+ },
+ {
+  "step": 141,
+  "page": "insights",
+  "action": "list-apply · 套用日期範圍",
+  "nodes": 55,
+  "same": true
+ },
+ {
+  "step": 142,
+  "page": "insights",
+  "action": "c W9uboth",
+  "nodes": 55,
+  "same": true
+ },
+ {
+  "step": 143,
+  "page": "insight",
+  "action": "open-insight · 面對主管時，我不容易說出需求\n›\n我目前覺得，不說出口有一部分是在避免被否定。面對主管時比較明顯，但不一定適用於所有關係。\n建立 2026/11/15 · 更新 2026/11/28\n來自 4 個片刻",
+  "nodes": 125,
+  "same": true
+ },
+ {
+  "step": 144,
+  "page": "insight",
+  "action": "c W9ud",
+  "nodes": 125,
+  "same": true
+ },
+ {
+  "step": 145,
+  "page": "action-edit",
+  "action": "action-edit · 給自己留個小提醒",
+  "nodes": 45,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "action-edit",
+  "pixels": true,
+  "hashes": [
+   "ef5c8a1502df1fbe1f8ba2ee2f5f7cd9bf592f784206f328b55b7921d23df1c4",
+   "ef5c8a1502df1fbe1f8ba2ee2f5f7cd9bf592f784206f328b55b7921d23df1c4"
+  ]
+ },
+ {
+  "step": 146,
+  "page": "action-edit",
+  "action": "c W10r",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 147,
+  "page": "action-edit",
+  "action": "v15-action-text · textarea → 試著多休息",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 148,
+  "page": "insight",
+  "action": "save-action · 留下這個小提醒",
+  "nodes": 131,
+  "same": true
+ },
+ {
+  "step": 149,
+  "page": "insight",
+  "action": "c W10added",
+  "nodes": 131,
+  "same": true
+ },
+ {
+  "step": 150,
+  "page": "insight",
+  "action": "remove-action · ×",
+  "nodes": 126,
+  "same": true
+ },
+ {
+  "step": 151,
+  "page": "insight",
+  "action": "c W10removed",
+  "nodes": 126,
+  "same": true
+ },
+ {
+  "step": 152,
+  "page": "home",
+  "action": "r",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 153,
+  "page": "entry",
+  "action": "open-moment · 有點委屈\n›\n我又答應了額外工作，卻覺得沒有人理解我的難處。當時沒有說明工作量。\n11/23 21:06",
+  "nodes": 71,
+  "same": true
+ },
+ {
+  "step": 154,
+  "page": "entry",
+  "action": "SUMMARY · 管理這個片刻",
+  "nodes": 71,
+  "same": true
+ },
+ {
+  "step": 155,
+  "page": "entry",
+  "action": "c W11manage",
+  "nodes": 71,
+  "same": true
+ },
+ {
+  "step": 156,
+  "page": "delete-moment",
+  "action": "delete-moment · 刪除這個片刻",
+  "nodes": 31,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "delete-moment",
+  "pixels": true,
+  "hashes": [
+   "178befa319de27abf0c094aa0a7fd56bb630571a57b7fe458ef6835921e4c4fd",
+   "178befa319de27abf0c094aa0a7fd56bb630571a57b7fe458ef6835921e4c4fd"
+  ]
+ },
+ {
+  "step": 157,
+  "page": "delete-moment",
+  "action": "c W11m",
+  "nodes": 31,
+  "same": true
+ },
+ {
+  "step": 158,
+  "page": "delete-moment",
+  "action": "SUMMARY · 會保留的相關理解（1 份）",
+  "nodes": 31,
+  "same": true
+ },
+ {
+  "step": 159,
+  "page": "library",
+  "action": "confirm-delete-moment · 確認刪除這個片刻",
+  "nodes": 63,
+  "same": true
+ },
+ {
+  "step": 160,
+  "page": "library",
+  "action": "c W11after",
+  "nodes": 63,
+  "same": true,
+  "frame": "W11after",
+  "pixels": true,
+  "hashes": [
+   "925e2da9dde6b43424baddbebfdd376ca1aa04dd2ac9902cdf1aa4f9b9eefb0a",
+   "925e2da9dde6b43424baddbebfdd376ca1aa04dd2ac9902cdf1aa4f9b9eefb0a"
+  ]
+ },
+ {
+  "step": 161,
+  "page": "insights",
+  "action": "nav-insights · 我的理解",
+  "nodes": 62,
+  "same": true
+ },
+ {
+  "step": 162,
+  "page": "insight",
+  "action": "open-insight · 面對主管時，我不容易說出需求\n›\n我目前覺得，不說出口有一部分是在避免被否定。面對主管時比較明顯，但不一定適用於所有關係。\n建立 2026/11/15 · 更新 2026/11/28\n來自 4 個片刻",
+  "nodes": 117,
+  "same": true
+ },
+ {
+  "step": 163,
+  "page": "insight",
+  "action": "SUMMARY · 這份理解是怎麼來的？\n來自 4 個片刻與 1 份先前的理解",
+  "nodes": 117,
+  "same": true
+ },
+ {
+  "step": 164,
+  "page": "insight",
+  "action": "c W11retained",
+  "nodes": 117,
+  "same": true
+ },
+ {
+  "step": 165,
+  "page": "insight",
+  "action": "SUMMARY · 調整這份理解",
+  "nodes": 117,
+  "same": true
+ },
+ {
+  "step": 166,
+  "page": "insight",
+  "action": "c W11edit",
+  "nodes": 117,
+  "same": true
+ },
+ {
+  "step": 167,
+  "page": "insight",
+  "action": "toggle-insight · 先放一放",
+  "nodes": 117,
+  "same": true
+ },
+ {
+  "step": 168,
+  "page": "insight",
+  "action": "c W9paused",
+  "nodes": 117,
+  "same": true
+ },
+ {
+  "step": 169,
+  "page": "home",
+  "action": "r",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 170,
+  "page": "insights",
+  "action": "nav-insights · 我的理解",
+  "nodes": 62,
+  "same": true
+ },
+ {
+  "step": 171,
+  "page": "insight",
+  "action": "open-insight · 面對主管時，我不容易說出需求\n›\n我目前覺得，不說出口有一部分是在避免被否定。面對主管時比較明顯，但不一定適用於所有關係。\n建立 2026/11/15 · 更新 2026/11/28\n來自 4 個片刻",
+  "nodes": 125,
+  "same": true
+ },
+ {
+  "step": 172,
+  "page": "insight",
+  "action": "SUMMARY · 調整這份理解",
+  "nodes": 125,
+  "same": true
+ },
+ {
+  "step": 173,
+  "page": "delete-insight",
+  "action": "delete-insight · 刪除這份理解",
+  "nodes": 28,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "delete-insight",
+  "pixels": true,
+  "hashes": [
+   "9094b0e7b368b20482d5b2a6229430ab58f0ab8e9c38678bec5b284e1ab6b6da",
+   "9094b0e7b368b20482d5b2a6229430ab58f0ab8e9c38678bec5b284e1ab6b6da"
+  ]
+ },
+ {
+  "step": 174,
+  "page": "delete-insight",
+  "action": "c W11u",
+  "nodes": 28,
+  "same": true
+ },
+ {
+  "step": 175,
+  "page": "insights",
+  "action": "confirm-delete · 確認刪除這份理解",
+  "nodes": 54,
+  "same": true
+ },
+ {
+  "step": 176,
+  "page": "insights",
+  "action": "c W11done",
+  "nodes": 54,
+  "same": true
+ },
+ {
+  "step": 177,
+  "page": "entry",
+  "action": "open-moment",
+  "nodes": 71,
+  "same": true
+ },
+ {
+  "step": 178,
+  "page": "edit-moment",
+  "action": "edit-moment",
+  "nodes": 29,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "edit-moment",
+  "pixels": true,
+  "hashes": [
+   "951e185efef4a926c052cb88d4d3d755857aa67698d777f0cc490e15d4acea73",
+   "951e185efef4a926c052cb88d4d3d755857aa67698d777f0cc490e15d4acea73"
+  ]
+ },
+ {
+  "step": 179,
+  "page": "entry",
+  "action": "cancel-moment-edit",
+  "nodes": 71,
+  "same": true
+ },
+ {
+  "step": 180,
+  "page": "review-select",
+  "action": "start-review",
+  "nodes": 146,
+  "same": true
+ },
+ {
+  "step": 181,
+  "page": "observation",
+  "action": "observe-selected",
+  "nodes": 56,
+  "same": true
+ },
+ {
+  "step": 182,
+  "page": "question",
+  "action": "explore",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 183,
+  "page": "question",
+  "action": "fill-example",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 184,
+  "page": "answer-saved",
+  "action": "save-answer",
+  "nodes": 64,
+  "same": true
+ },
+ {
+  "step": 185,
+  "page": "response",
+  "action": "followup",
+  "nodes": 43,
+  "same": true
+ },
+ {
+  "step": 186,
+  "page": "meaning",
+  "action": "write-understanding",
+  "nodes": 53,
+  "same": true
+ },
+ {
+  "step": 187,
+  "page": "meaning",
+  "action": "fill-example",
+  "nodes": 53,
+  "same": true
+ },
+ {
+  "step": 188,
+  "page": "insight",
+  "action": "save-understanding",
+  "nodes": 93,
+  "same": true
+ },
+ {
+  "step": 189,
+  "page": "review-reading",
+  "action": "back",
+  "nodes": 81,
+  "same": true,
+  "widths": {
+   "320": true,
+   "360": true,
+   "412": true,
+   "430": true
+  },
+  "frame": "review-reading",
+  "pixels": true,
+  "hashes": [
+   "8cbf91d52940341f956b016c1f635f86946b5462235ac5328392452c71be466e",
+   "8cbf91d52940341f956b016c1f635f86946b5462235ac5328392452c71be466e"
+  ]
+ },
+ {
+  "step": 190,
+  "page": "settings-hub",
+  "action": "settings",
+  "nodes": 32,
+  "same": true
+ },
+ {
+  "step": 191,
+  "page": "appearance",
+  "action": "appearance",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 192,
+  "page": "appearance",
+  "action": "huninn · sky",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 193,
+  "page": "appearance",
+  "action": "huninn · dawn",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 194,
+  "page": "appearance",
+  "action": "huninn · peach",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 195,
+  "page": "appearance",
+  "action": "huninn · white",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 196,
+  "page": "appearance",
+  "action": "huninn · black",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 197,
+  "page": "appearance",
+  "action": "huninn · gray",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 198,
+  "page": "appearance",
+  "action": "noto · sky",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 199,
+  "page": "appearance",
+  "action": "noto · dawn",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 200,
+  "page": "appearance",
+  "action": "noto · peach",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 201,
+  "page": "appearance",
+  "action": "noto · white",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 202,
+  "page": "appearance",
+  "action": "noto · black",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 203,
+  "page": "appearance",
+  "action": "noto · gray",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 204,
+  "page": "appearance",
+  "action": "wenkai · sky",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 205,
+  "page": "appearance",
+  "action": "wenkai · dawn",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 206,
+  "page": "appearance",
+  "action": "wenkai · peach",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 207,
+  "page": "appearance",
+  "action": "wenkai · white",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 208,
+  "page": "appearance",
+  "action": "wenkai · black",
+  "nodes": 74,
+  "same": true
+ },
+ {
+  "step": 209,
+  "page": "appearance",
+  "action": "wenkai · gray",
+  "nodes": 74,
+  "same": true
+ }
+]

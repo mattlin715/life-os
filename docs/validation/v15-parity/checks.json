@@ -1,0 +1,58 @@
+{
+  "source": "4c6d22c5f1c7d9d5de9beda21158c9776b74f61b",
+  "reference_sha256": "91eb8d73442bffd109037f526344802876eff66f871e9641f8e190553547ac96",
+  "exit": {
+    "tsc": 0,
+    "vitest": 0,
+    "rust_host": 0,
+    "vite_full": 0,
+    "vite_core": 0,
+    "walk": 0,
+    "extended": 0,
+    "station_smoke": 0,
+    "station_native": 0,
+    "direct": 0,
+    "arm64_build_and_assets": 0
+  },
+  "vitest": {
+    "suites": 68,
+    "passed": 634
+  },
+  "linux_host": {
+    "passed": 292,
+    "failed": 0,
+    "ignored": 6
+  },
+  "static": {
+    "pages": 21,
+    "namedActions": 71,
+    "branchEntries": 930
+  },
+  "browser": {
+    "chromium": "156.0.8078.79",
+    "replay": [
+      209,
+      99
+    ],
+    "namedActionsHit": 68,
+    "measurements": 24870,
+    "alternateWidthChecks": 84,
+    "pngPairs": 27,
+    "directComposePairs": 10,
+    "nativePages": 19,
+    "nativeUnverified": [
+      "observation",
+      "response"
+    ],
+    "nativeLostReplies": 5,
+    "requestToExternalService": false
+  },
+  "arm64": {
+    "embedded": 17,
+    "warnings": 122,
+    "libSha256": "2fea4322064c3fa621e5808edb1bd45b00b0d3c03aaff496bb3bb56c9305309d"
+  },
+  "manual": "pending",
+  "windows": "not run for this source",
+  "apk": "not built"
+}

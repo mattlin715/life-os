@@ -1,0 +1,695 @@
+[
+ {
+  "step": 1,
+  "page": "compose",
+  "action": "new-moment",
+  "nodes": 44,
+  "same": true
+ },
+ {
+  "step": 2,
+  "page": "compose",
+  "action": "fill-example",
+  "nodes": 44,
+  "same": true
+ },
+ {
+  "step": 3,
+  "page": "home",
+  "action": "pause",
+  "nodes": 56,
+  "same": true
+ },
+ {
+  "step": 4,
+  "page": "home",
+  "action": "dismiss-notice",
+  "nodes": 56,
+  "same": true
+ },
+ {
+  "step": 5,
+  "page": "compose",
+  "action": "resume-composer",
+  "nodes": 44,
+  "same": true
+ },
+ {
+  "step": 6,
+  "page": "home",
+  "action": "discard-composer",
+  "nodes": 56,
+  "same": true
+ },
+ {
+  "step": 7,
+  "page": "home",
+  "action": "undo-discard",
+  "nodes": 56,
+  "same": true
+ },
+ {
+  "step": 8,
+  "page": "home",
+  "action": "discard-composer",
+  "nodes": 56,
+  "same": true
+ },
+ {
+  "step": 9,
+  "page": "home",
+  "action": "dismiss-discard",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 10,
+  "page": "entry",
+  "action": "open-moment",
+  "nodes": 71,
+  "same": true
+ },
+ {
+  "step": 11,
+  "page": "edit-moment",
+  "action": "edit-moment",
+  "nodes": 29,
+  "same": true
+ },
+ {
+  "step": 12,
+  "page": "entry",
+  "action": "save-moment-edit",
+  "nodes": 71,
+  "same": true
+ },
+ {
+  "step": 13,
+  "page": "entry",
+  "action": "SUMMARY · 管理這個片刻",
+  "nodes": 71,
+  "same": true
+ },
+ {
+  "step": 14,
+  "page": "delete-moment",
+  "action": "delete-moment",
+  "nodes": 31,
+  "same": true
+ },
+ {
+  "step": 15,
+  "page": "entry",
+  "action": "cancel-delete-item",
+  "nodes": 71,
+  "same": true
+ },
+ {
+  "step": 16,
+  "page": "entry",
+  "action": "open-moment",
+  "nodes": 71,
+  "same": true
+ },
+ {
+  "step": 17,
+  "page": "question",
+  "action": "single-start",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 18,
+  "page": "question",
+  "action": "SUMMARY · 還沒頭緒？看看幾個可能的想法",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 19,
+  "page": "question",
+  "action": "angle-0",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 20,
+  "page": "question",
+  "action": "SUMMARY · 還沒頭緒？看看幾個可能的想法",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 21,
+  "page": "question",
+  "action": "angle-1",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 22,
+  "page": "question",
+  "action": "SUMMARY · 還沒頭緒？看看幾個可能的想法",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 23,
+  "page": "question",
+  "action": "angle-2",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 24,
+  "page": "question",
+  "action": "SUMMARY · 還沒頭緒？看看幾個可能的想法",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 25,
+  "page": "question",
+  "action": "angle-3",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 26,
+  "page": "question",
+  "action": "SUMMARY · 還沒頭緒？看看幾個可能的想法",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 27,
+  "page": "question",
+  "action": "angle-4",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 28,
+  "page": "answer-saved",
+  "action": "save-answer",
+  "nodes": 53,
+  "same": true
+ },
+ {
+  "step": 29,
+  "page": "meaning",
+  "action": "write-understanding",
+  "nodes": 53,
+  "same": true
+ },
+ {
+  "step": 30,
+  "page": "meaning",
+  "action": "draft-example",
+  "nodes": 60,
+  "same": true
+ },
+ {
+  "step": 31,
+  "page": "meaning",
+  "action": "dismiss-draft",
+  "nodes": 53,
+  "same": true
+ },
+ {
+  "step": 32,
+  "page": "meaning",
+  "action": "draft-example",
+  "nodes": 60,
+  "same": true
+ },
+ {
+  "step": 33,
+  "page": "meaning",
+  "action": "apply-draft",
+  "nodes": 54,
+  "same": true
+ },
+ {
+  "step": 34,
+  "page": "meaning",
+  "action": "undo-draft",
+  "nodes": 53,
+  "same": true
+ },
+ {
+  "step": 35,
+  "page": "home",
+  "action": "discard-thought",
+  "nodes": 56,
+  "same": true
+ },
+ {
+  "step": 36,
+  "page": "entry",
+  "action": "open-moment",
+  "nodes": 71,
+  "same": true
+ },
+ {
+  "step": 37,
+  "page": "meaning",
+  "action": "entry-write",
+  "nodes": 48,
+  "same": true
+ },
+ {
+  "step": 38,
+  "page": "meaning",
+  "action": "fill-example",
+  "nodes": 48,
+  "same": true
+ },
+ {
+  "step": 39,
+  "page": "home",
+  "action": "pause",
+  "nodes": 60,
+  "same": true
+ },
+ {
+  "step": 40,
+  "page": "meaning",
+  "action": "resume",
+  "nodes": 48,
+  "same": true
+ },
+ {
+  "step": 41,
+  "page": "home",
+  "action": "discard-thought",
+  "nodes": 56,
+  "same": true
+ },
+ {
+  "step": 42,
+  "page": "home",
+  "action": "undo-discard",
+  "nodes": 60,
+  "same": true
+ },
+ {
+  "step": 43,
+  "page": "settings-hub",
+  "action": "settings",
+  "nodes": 32,
+  "same": true
+ },
+ {
+  "step": 44,
+  "page": "settings",
+  "action": "review-settings",
+  "nodes": 39,
+  "same": true
+ },
+ {
+  "step": 45,
+  "page": "settings-hub",
+  "action": "save-settings",
+  "nodes": 32,
+  "same": true
+ },
+ {
+  "step": 46,
+  "page": "entry",
+  "action": "open-moment",
+  "nodes": 71,
+  "same": true
+ },
+ {
+  "step": 47,
+  "page": "review-select",
+  "action": "link-insight",
+  "nodes": 137,
+  "same": true
+ },
+ {
+  "step": 48,
+  "page": "home",
+  "action": "pause",
+  "nodes": 52,
+  "same": true
+ },
+ {
+  "step": 49,
+  "page": "review-select",
+  "action": "resume-selection",
+  "nodes": 137,
+  "same": true
+ },
+ {
+  "step": 50,
+  "page": "review-select",
+  "action": "view-selected",
+  "nodes": 88,
+  "same": true
+ },
+ {
+  "step": 51,
+  "page": "review-select",
+  "action": "view-selected",
+  "nodes": 137,
+  "same": true
+ },
+ {
+  "step": 52,
+  "page": "insights",
+  "action": "nav-insights",
+  "nodes": 62,
+  "same": true
+ },
+ {
+  "step": 53,
+  "page": "insight",
+  "action": "open-insight",
+  "nodes": 125,
+  "same": true
+ },
+ {
+  "step": 54,
+  "page": "insight",
+  "action": "SUMMARY · 調整這份理解",
+  "nodes": 125,
+  "same": true
+ },
+ {
+  "step": 55,
+  "page": "meaning",
+  "action": "edit-understanding",
+  "nodes": 48,
+  "same": true
+ },
+ {
+  "step": 56,
+  "page": "insight",
+  "action": "cancel-edit",
+  "nodes": 125,
+  "same": true
+ },
+ {
+  "step": 57,
+  "page": "review-select",
+  "action": "review-insight",
+  "nodes": 162,
+  "same": true
+ },
+ {
+  "step": 58,
+  "page": "observation",
+  "action": "observe-selected",
+  "nodes": 60,
+  "same": true
+ },
+ {
+  "step": 59,
+  "page": "question",
+  "action": "explore",
+  "nodes": 50,
+  "same": true
+ },
+ {
+  "step": 60,
+  "page": "insights",
+  "action": "nav-insights",
+  "nodes": 62,
+  "same": true
+ },
+ {
+  "step": 61,
+  "page": "insight",
+  "action": "open-insight",
+  "nodes": 125,
+  "same": true
+ },
+ {
+  "step": 62,
+  "page": "action-edit",
+  "action": "action-edit",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 63,
+  "page": "action-edit",
+  "action": "SUMMARY · 看看幾個小嘗試",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 64,
+  "page": "action-edit",
+  "action": "try-0",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 65,
+  "page": "action-edit",
+  "action": "SUMMARY · 看看幾個小嘗試",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 66,
+  "page": "action-edit",
+  "action": "try-1",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 67,
+  "page": "action-edit",
+  "action": "SUMMARY · 看看幾個小嘗試",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 68,
+  "page": "action-edit",
+  "action": "try-2",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 69,
+  "page": "home",
+  "action": "pause",
+  "nodes": 52,
+  "same": true
+ },
+ {
+  "step": 70,
+  "page": "action-edit",
+  "action": "resume-action",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 71,
+  "page": "insight",
+  "action": "save-action",
+  "nodes": 131,
+  "same": true
+ },
+ {
+  "step": 72,
+  "page": "insight",
+  "action": "remove-action",
+  "nodes": 126,
+  "same": true
+ },
+ {
+  "step": 73,
+  "page": "insight",
+  "action": "undo-action",
+  "nodes": 131,
+  "same": true
+ },
+ {
+  "step": 74,
+  "page": "insights",
+  "action": "nav-insights",
+  "nodes": 62,
+  "same": true
+ },
+ {
+  "step": 75,
+  "page": "insight",
+  "action": "open-insight",
+  "nodes": 125,
+  "same": true
+ },
+ {
+  "step": 76,
+  "page": "compose",
+  "action": "later-moment",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 77,
+  "page": "compose",
+  "action": "fill-example",
+  "nodes": 45,
+  "same": true
+ },
+ {
+  "step": 78,
+  "page": "review-select",
+  "action": "save-moment",
+  "nodes": 162,
+  "same": true
+ },
+ {
+  "step": 79,
+  "page": "entry",
+  "action": "back",
+  "nodes": 67,
+  "same": true
+ },
+ {
+  "step": 80,
+  "page": "review-select",
+  "action": "continue-linked-review",
+  "nodes": 162,
+  "same": true
+ },
+ {
+  "step": 81,
+  "page": "entry",
+  "action": "open-moment",
+  "nodes": 71,
+  "same": true
+ },
+ {
+  "step": 82,
+  "page": "entry",
+  "action": "toggle-record",
+  "nodes": 131,
+  "same": true
+ },
+ {
+  "step": 83,
+  "page": "entry",
+  "action": "locate-insight",
+  "nodes": 131,
+  "same": true
+ },
+ {
+  "step": 84,
+  "page": "insights",
+  "action": "nav-insights",
+  "nodes": 62,
+  "same": true
+ },
+ {
+  "step": 85,
+  "page": "insight",
+  "action": "open-insight",
+  "nodes": 125,
+  "same": true
+ },
+ {
+  "step": 86,
+  "page": "insight",
+  "action": "SUMMARY · 這份理解是怎麼來的？\n來自 4 個片刻與 1 份先前的理解",
+  "nodes": 125,
+  "same": true
+ },
+ {
+  "step": 87,
+  "page": "insight",
+  "action": "SUMMARY · 11/28 · 示例 · 一起看了 4 個片刻、1 份先前的理解",
+  "nodes": 125,
+  "same": true
+ },
+ {
+  "step": 88,
+  "page": "insight",
+  "action": "open-reference",
+  "nodes": 55,
+  "same": true
+ },
+ {
+  "step": 89,
+  "page": "home",
+  "action": "story-e",
+  "nodes": 52,
+  "same": true
+ },
+ {
+  "step": 90,
+  "page": "library",
+  "action": "nav-library",
+  "nodes": 114,
+  "same": true
+ },
+ {
+  "step": 91,
+  "page": "library",
+  "action": "SUMMARY · list-find-moments",
+  "nodes": 114,
+  "same": true
+ },
+ {
+  "step": 92,
+  "page": "library",
+  "action": "list-search",
+  "nodes": 51,
+  "same": true
+ },
+ {
+  "step": 93,
+  "page": "library",
+  "action": "list-clear",
+  "nodes": 114,
+  "same": true
+ },
+ {
+  "step": 94,
+  "page": "review-select",
+  "action": "start-review",
+  "nodes": 327,
+  "same": true
+ },
+ {
+  "step": 95,
+  "page": "review-select",
+  "action": "more-moments",
+  "nodes": 417,
+  "same": true
+ },
+ {
+  "step": 96,
+  "page": "review-select",
+  "action": "SUMMARY · 找片刻 · 搜尋與日期",
+  "nodes": 417,
+  "same": true
+ },
+ {
+  "step": 97,
+  "page": "review-select",
+  "action": "apply-range",
+  "nodes": 327,
+  "same": true
+ },
+ {
+  "step": 98,
+  "page": "review-select",
+  "action": "search",
+  "nodes": 239,
+  "same": true
+ },
+ {
+  "step": 99,
+  "page": "review-select",
+  "action": "clear-find",
+  "nodes": 327,
+  "same": true
+ }
+]
