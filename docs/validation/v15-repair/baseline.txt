@@ -1,0 +1,10 @@
+FAIL collapsed disclosure
+FAIL calendar change-only
+FAIL date confirmation
+FAIL first sentence
+FAIL review range confirmation
+FAIL preview before writing
+FAIL direct author update
+PASS one submission
+FAIL joint understanding provenance
+PASS no transmission

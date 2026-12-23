@@ -1,0 +1,16 @@
+red 1
+green1 1
+try1 0
+green2 0
+extra2 1
+more2 0
+red2 1
+types2 0
+unit2 0
+build2 0
+repro 0
+verify2 0
+direct2 0
+smoke2 1
+solo2 0
+embed2 0
