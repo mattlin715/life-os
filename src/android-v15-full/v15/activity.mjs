@@ -1,0 +1,937 @@
+import { mountPhone } from "./phone.mjs";
+import { client } from "../../android-v15-a/client";
+import { AFlow, snapshot } from "../../android-v15-a/flow";
+import { atStart, changes } from "../../android-v15-a/sourceChanges";
+import { day } from "../../android-v15-a/library";
+import { defaults } from "../../android-v15-a/Preferences";
+import { due } from "../selection";
+import { toSettings } from "../local";
+import {
+  preferences,
+  readRecords,
+  stamp,
+  themes,
+  fonts,
+  answers,
+} from "./records";
+import * as panels from "./panels.jsx";
+import { conversation } from "./conversation.jsx";
+import "./native.css";
+import "./fonts.css";
+
+// Only assertions about the demonstration that would be false on a device differ.
+const copy = {
+  font: "字體保存在這部裝置，不傳送你寫下的文字。",
+  days: "天數（1–365 天，包含今天）",
+  schedule: "回看邀請只在首頁顯示，不建立排程或系統通知。",
+  invite: "邀請一次。",
+  settings: "管理 Gemini 服務與 API Key。",
+  language: "繁體中文 · 語言與日期",
+  ai: "AI 服務：Google Gemini，確認後才會送出。",
+  selection: "只閱讀勾選的文字，同一項只列出一次。",
+  share: "查看這次選好的內容。",
+  deleteMoment:
+    "已留下的理解會保留。這個片刻的問答、AI 參考、查找條件及決策摘要會清除。",
+  deleteNote: "已匯出的副本不會跟著移除。",
+  draft: "AI 起草的寫法",
+};
+const empty = () => ({ title: "", text: "", linked: null });
+
+const stale = () => {
+  throw Error("stale");
+};
+function button(parent, act, text, cls = "quiet") {
+  const el = document.createElement("button");
+  el.type = "button";
+  el.dataset.act = act;
+  el.textContent = text;
+  el.className = cls + " cursor-interaction";
+  parent.append(el);
+  return el;
+}
+function note(parent, text) {
+  const el = document.createElement("p");
+  el.className = "setting-note";
+  el.textContent = text;
+  parent.append(el);
+  return el;
+}
+function revisionDraft(u, selected) {
+  return {
+    kind: "understanding",
+    target: u,
+    sources:
+      selected?.map((m, index) =>
+        m.ordinal !== undefined
+          ? { action: "keep", ordinal: m.ordinal }
+          : {
+              action: "add",
+              source: m.id,
+              revision: m.revision,
+              role: m.role ?? (index === 0 ? "start" : "later"),
+            },
+      ) ?? u.refs.map((r) => ({ action: "keep", ordinal: r.ordinal })),
+  };
+}
+export async function start(root) {
+  const flow = new AFlow(client);
+  await client.ready();
+  let records = await readRecords();
+  const prefs = preferences(records.local);
+  const st = {
+    page: "home",
+    trail: [],
+    moments: records.moments,
+    insights: records.insights,
+    explorations: [],
+    composer: empty(),
+    entryReturn: { page: "library" },
+    insightReturn: { page: "insights" },
+    selected: [],
+    selectedInsights: [],
+    notice: "",
+    clock: Date.now(),
+    actionDraft: "",
+    relationPaths: {},
+  };
+  let prepared = null,
+    unknown = null,
+    working = false,
+    api,
+    historyKey = 0;
+  const ai = conversation(
+    root,
+    () => api,
+    () => records,
+  );
+  const nativeMoment = (id) => records.data.moments.find((m) => m.id === id);
+  const nativeIdea = (id) => records.data.thoughts.find((i) => i.id === id);
+  const expand = () => records.local.preferences?.expand_references ?? true;
+  const localPrefs = () => ({
+    ...defaults,
+    font: 1,
+    ...records.local.preferences,
+  });
+  const notice = (text) => {
+    st.notice = text;
+    api.renderNotice();
+  };
+  const target = () => nativeMoment(st.entryId);
+  const locked = () => !!unknown || !!records.pending;
+  async function reload() {
+    const updated = await readRecords();
+    const ops = await client.operations();
+    updated.pending = ops.some((o) =>
+      ["in_progress", "unknown"].includes(o.view.state),
+    );
+    records = updated;
+    Object.assign(st, { moments: records.moments, insights: records.insights });
+    Object.assign(prefs, preferences(records.local));
+    st.match = null;
+  }
+  async function readings() {
+    const m = target();
+    if (!m) return;
+    const rows = await answers(m);
+    const found = [];
+    for (const row of rows) {
+      const source = row.current ? m : await client.moment(m.id, row.revision);
+      if (source.revision !== row.revision || source.id !== m.id) stale();
+      const text = source.content;
+      found.push({
+        key: row.id,
+        order: Date.parse(row.at),
+        answered: true,
+        origin: {
+          key: row.id,
+          date: stamp(new Date(row.at)),
+          sources: [
+            {
+              id: m.id,
+              title: source.name || text.slice(0, 16),
+              text,
+              date: stamp(new Date(m.created_at)),
+            },
+          ],
+          bases: [],
+          keepAi: true,
+          answer: row.answer,
+          question: row.question,
+        },
+      });
+    }
+    api.M(m.id).answers = found;
+  }
+  async function results() {
+    const view = await panels.receipts(root, flow, unknown);
+    await reload();
+    if (!view) {
+      api.render();
+      return;
+    }
+    if (nativeMoment(view.result_id)) {
+      st.entryReturn = api.routeSnapshot();
+      st.entryId = view.result_id;
+      await readings();
+      api.nav("entry");
+    } else if (nativeIdea(view.result_id)) api.openInsight(view.result_id);
+    else api.nav("home");
+  }
+  function block(req) {
+    unknown = snapshot(req);
+    api.render();
+    notice("保存結果待確認。請核對已存內容，不要重送這份草稿。");
+  }
+  async function commit(req, edit = null) {
+    if (locked()) {
+      await results();
+      return null;
+    }
+    flow.beginNewIntent();
+    let r;
+    try {
+      r = edit ? await flow.confirm(edit) : await flow.save(req);
+    } catch (err) {
+      if (flow.business.state === "unknown") {
+        block(req);
+        return null;
+      }
+      throw err;
+    }
+    if (r.state === "not_applied") {
+      notice("這次沒有保存。請重新查看，再決定是否提交。");
+      return null;
+    }
+    if (r.state !== "committed_current" && r.state !== "committed_deleted") {
+      block(req);
+      return null;
+    }
+    try {
+      await reload();
+    } catch {
+      block(req);
+      return null;
+    }
+    return r;
+  }
+  const local = (change) => commit({ kind: "local", change });
+  async function savePrefs(values, last, expanded) {
+    const pref = { ...localPrefs(), ...values };
+    return local(toSettings(pref, records.local.preferences, last, expanded));
+  }
+  function baseline(i) {
+    const u = nativeIdea(i.id);
+    return atStart(revisionDraft(u), records.data);
+  }
+  function decorate(s, screen) {
+    const e = s.explorations.find((x) => x.id === s.explorationId);
+    if (s.page === "settings-hub") {
+      const [service, language] = screen.querySelectorAll(
+        ".settings-placeholder",
+      );
+      for (const [box, act] of [
+        [service, "private"],
+        [language, "language"],
+      ]) {
+        const link = button(box, act, box.querySelector("h2").textContent);
+        box.querySelector("h2").replaceChildren(link);
+      }
+    }
+    if (s.page === "entry") {
+      const manage = screen.querySelector(
+        'button[data-act="toggle-moment-skip"]',
+      ).parentElement;
+      button(manage, "terms", "我的查找條件（選填）");
+      button(manage, "answers", "已留的問答");
+      button(manage, "other", "看看另一個角度");
+    }
+    if (s.page === "review-select") {
+      const fold = screen.querySelector('[data-fold="find-moments"] .stack');
+      if (fold) button(fold, "find-terms", "按我填過的條件找片刻");
+      if (s.match) {
+        note(fold || screen, s.match.reasons.join("、"));
+        button(fold || screen, "clear-terms", "清除已填條件篩選");
+      }
+      screen.querySelector(".sharing summary").textContent =
+        "查看這次選好的內容";
+      const labels = screen.querySelectorAll(".sharing p");
+      if (labels.length)
+        labels[1].textContent = "這次只在本機閱讀，不會送出內容。";
+      screen.querySelector('[data-act="observe-selected"]').disabled =
+        !s.selected.length && !s.selectedInsights.length;
+    }
+    if (s.page === "meaning" && e) {
+      if (!ai.active(e)) {
+        const menu = document.createElement("details"),
+          head = document.createElement("summary");
+        head.textContent = "當時一起看的內容";
+        menu.append(head);
+        screen.append(menu);
+        if (e.type === "review")
+          menu.insertAdjacentHTML("beforeend", api.currentPacket(e));
+        button(menu, "sources", "查看與調整出處");
+      }
+      if (
+        e.type === "review" ||
+        e.adoption ||
+        e.targetId ||
+        e.sources.length !== 1
+      )
+        screen.querySelector('[data-act="draft-example"]')?.remove();
+      if (!expand()) {
+        const box = screen.querySelector("#v15-keep-ai")?.closest("label");
+        if (box) {
+          const detail = document.createElement("details");
+          const summary = document.createElement("summary");
+          summary.textContent = "展開 AI 參考保留選項";
+          detail.append(summary);
+          box.replaceWith(detail);
+          detail.append(box);
+          detail.ontoggle = () => {
+            if (!detail.open) {
+              e.keepAi = false;
+              box.querySelector("input").checked = false;
+            }
+          };
+        }
+      }
+    }
+    if (s.page === "edit-moment" || s.page === "compose") {
+      if (s.page === "compose" && s.composer.linked)
+        button(screen, "unlink", "改為單獨保存片刻");
+    }
+    if (s.page.startsWith("delete-") && prepared?.impact) {
+      const i = prepared.impact;
+      const el = note(
+        screen,
+        i.revisions +
+          " 個版本 · " +
+          i.source_references +
+          " 筆出處 · " +
+          i.followups +
+          " 個後來片刻連結 · " +
+          i.receipts +
+          " 筆保存結果 · " +
+          i.artifacts +
+          " 份相關產物 · " +
+          i.historical_dependencies +
+          " 筆歷史關聯",
+      );
+      screen.querySelector('[data-act="cancel-delete-item"]').before(el);
+    }
+    ai.decorate(s, screen, e);
+    if (locked()) {
+      for (const node of screen.querySelectorAll(
+        "textarea,input,select,[data-act^=save-],[data-act^=discard-],[data-act^=confirm-],[data-act^=delete-],[data-act^=toggle-],[data-act^=angle-],[data-act^=try-],[data-act=unlink],[data-act=sources],[data-act=undo-discard],[data-act=apply-draft],[data-act=undo-draft],[data-act=terms],[data-act=other]",
+      ))
+        node.disabled = true;
+      screen.prepend(button(screen, "receipts", "保存結果待確認"));
+    }
+  }
+  async function saveMoment(edit) {
+    const draft = edit ? st.momentEdit : st.composer;
+    if (!draft.text.trim()) return;
+    const link = draft.linked;
+    const req = {
+      kind: edit
+        ? "moment_correct"
+        : link
+          ? "moment_create_linked"
+          : "moment_create",
+      content: draft.text,
+      name: draft.title.trim() || null,
+    };
+    if (edit) Object.assign(req, { id: st.entryId, expected: draft.revision });
+    if (link)
+      Object.assign(req, { understanding: link, expected: draft.expected });
+    const result = await commit(req);
+    if (!result) return;
+    st.entryId = result.result_id;
+    st.entryOriginKey = null;
+    if (edit) {
+      st.momentEdit = null;
+      ai.invalidate(st.entryId);
+      await readings();
+      api.nav("entry", "修改已留下，仍是同一個片刻。");
+      return;
+    }
+    st.entryReturn = draft.returnTo || { page: "library" };
+    st.composer = empty();
+    st.trail = [];
+    st.page = "entry";
+    api.render();
+    if (link)
+      api.startReview([st.entryId], [link], "新片刻已留下 · 想繼續再一起看");
+    else {
+      api.makeExploration("single", [st.entryId]);
+      api.nav("recorded");
+    }
+  }
+  async function saveMeaning(e) {
+    if (!e?.meaningDraft.trim() || e.savedInsight) return;
+    const u = nativeIdea(e.targetId);
+    if (e.targetId && (!u || u.revision !== e.targetRevision)) stale();
+    if (u) {
+      // A chosen revision keeps its exact prior references. Ask the author
+      // to review additions before attaching any local selection.
+      if (e.type === "review" && !e.customSources) {
+        const prior = st.insights
+          .find((row) => row.id === u.id)
+          .origins.at(-1)
+          .sources.map((m, n) => ({
+            ...m,
+            ordinal: u.refs[n].ordinal,
+            role: u.refs[n].role,
+          }));
+        const additions = e.sources
+          .filter((m) => !prior.some((p) => p.id === m.id))
+          .map((m) => ({ ...m, role: "later" }));
+        const next = await panels.sources(
+          root,
+          st,
+          { sources: [...prior, ...additions] },
+          true,
+        );
+        if (!next) return;
+        e.sources = next;
+        e.customSources = true;
+      }
+      const draft = revisionDraft(u, e.customSources ? e.sources : null);
+      const drift = changes(draft, records.data, e.baseline);
+      for (const ch of drift) {
+        if (!(await panels.review(root, ch))) return;
+        e.baseline[ch.ref.ordinal] = ch.stamp;
+      }
+    }
+    const body = e.meaningDraft,
+      title = api.finalTitle(e);
+    const sources = u
+      ? revisionDraft(u, e.customSources ? e.sources : null).sources
+      : e.sources.map((m, index) => ({
+          action: "add",
+          source: m.id,
+          revision: m.revision,
+          role: m.role ?? (index === 0 ? "start" : "later"),
+        }));
+    if (sources.length > 32) {
+      notice("一次最多選 32 個片刻。");
+      return;
+    }
+    if (!sources.length) {
+      notice("請先選一個片刻。");
+      return;
+    }
+    const req = u
+      ? {
+          kind: "u_revise",
+          id: u.id,
+          expected: u.revision,
+          body,
+          title,
+          sources,
+        }
+      : { kind: "u_create", body, title, sources };
+    let id;
+    if (e.adoption || e.keepAi) {
+      if (u || sources.length !== 1 || !ai.active(e)) stale();
+      const before = new Set(records.insights.map((i) => i.id));
+      try {
+        await ai.retain(e, title, body);
+        await reload();
+      } catch {
+        block(req);
+        return;
+      }
+      const fresh = records.insights.filter(
+        (i) =>
+          !before.has(i.id) &&
+          i.text === body &&
+          i.origins[0].sources[0].id === sources[0].source,
+      );
+      if (fresh.length !== 1) {
+        block(req);
+        return;
+      }
+      id = fresh[0].id;
+    } else {
+      const r = await commit(req);
+      if (!r) return;
+      id = r.result_id;
+    }
+    ai.clear(e);
+    const saved = nativeIdea(id);
+    if (!saved) {
+      block(req);
+      return;
+    }
+    e.savedInsight = id;
+    e.targetId = id;
+    st.insightId = id;
+    st.originFocus = saved.revision;
+    if (e.type !== "edit") {
+      e.id = saved.revision;
+      st.explorationId = e.id;
+      if (e.type === "single" && e.sources.length === 1) {
+        st.entryId = e.sources[0].id;
+        st.entryOriginKey = e.id;
+        st.insightReturn = {
+          page: "entry",
+          entryId: st.entryId,
+          entryOriginKey: e.id,
+        };
+      } else st.insightReturn = { page: "review-reading", explorationId: e.id };
+    }
+    api.nav("insight", "這份理解已留下，也可以在「我的理解」找到。");
+    st.trail = [];
+  }
+  async function remove(act) {
+    const moment = act === "delete-moment",
+      item = moment ? api.M(st.entryId) : api.I();
+    const req = {
+      kind: moment ? "moment_delete" : "u_delete",
+      id: item.id,
+      expected: item.revision,
+    };
+    prepared = await flow.prepare(req);
+    st.deleteTarget = item.id;
+    st.deleteReturn = api.routeSnapshot();
+    api.nav(act);
+  }
+  async function cancelRemoval() {
+    const edit = prepared;
+    prepared = null;
+    if (edit) await flow.cancel(edit);
+    st.trail.pop();
+    api.restoreRoute(st.deleteReturn || { page: "library" });
+    st.deleteTarget = null;
+  }
+  async function finishRemoval() {
+    if (!prepared) return;
+    const edit = prepared;
+    prepared = null;
+    const { id, kind } = edit.request;
+    const m = kind === "moment_delete";
+    const uses = (e) =>
+      e.sources?.some((x) => x.id === id) ||
+      e.bases?.some((x) => x.id === id) ||
+      e.targetId === id ||
+      e.savedInsight === id;
+    let r;
+    try {
+      r = await commit(edit.request, edit);
+    } catch (error) {
+      api.nav("home");
+      st.trail = [];
+      throw error;
+    }
+    if (!r) {
+      if (!unknown) api.nav("home", "請重新查看刪除範圍。");
+      return;
+    }
+    ai.invalidate(id);
+    st.explorations = st.explorations.filter((x) => !uses(x));
+    if (
+      st.discarded &&
+      (uses(st.discarded.value) || st.discarded.value.linked === id)
+    )
+      st.discarded = null;
+    if (st.composer.linked === id) st.composer.returnTo = { page: "library" };
+    if (st.undoAction?.insightId === id) st.undoAction = null;
+    if (st.actionTargetId === id) {
+      st.actionTargetId = null;
+      st.actionDraft = "";
+    }
+    st.momentEdit = null;
+    api.clearSelectionItem(m ? "moment" : "insight", id);
+    Object.assign(st, {
+      entryId: null,
+      entryOriginKey: null,
+      explorationId: null,
+      insightId: null,
+      deleteTarget: null,
+      deleteReturn: null,
+      originFocus: null,
+      trail: [],
+      reviewSourceMomentId: null,
+      entryReturn: { page: "library" },
+      insightReturn: { page: "insights" },
+    });
+    api.nav(
+      m ? "library" : "insights",
+      m
+        ? "片刻與保存的原文已刪除。"
+        : "理解與專屬思考紀錄已刪除，原本的片刻仍在。",
+    );
+    st.trail = [];
+  }
+  async function discard(b) {
+    const composer = b.dataset.act === "discard-composer";
+    const selected = composer
+      ? st.composer
+      : st.explorations.find(
+          (e) => e.id === b.dataset.id && !e.savedInsight && !e.closed,
+        );
+    if (!selected || locked()) return;
+    const key = JSON.stringify(selected);
+    if (
+      !(await panels.ask(
+        root,
+        "放棄這份未保存的草稿？",
+        "已存內容不會刪除。",
+        "確認放棄",
+      )) ||
+      !b.isConnected ||
+      JSON.stringify(selected) !== key
+    )
+      return;
+    const index = st.explorations.indexOf(selected);
+    if (!composer && index < 0) return;
+    st.discarded = {
+      kind: composer ? "composer" : "thought",
+      value: structuredClone(selected),
+      index,
+    };
+    if (composer) st.composer = empty();
+    else {
+      ai.clear(selected);
+      st.explorations.splice(index, 1);
+      if (st.explorationId === selected.id) st.explorationId = null;
+      if (st.entryOriginKey === selected.id) st.entryOriginKey = null;
+    }
+    st.notice = "";
+    st.trail = [];
+    if (!["home", "entry"].includes(st.page)) {
+      api.nav("home");
+      st.trail = [];
+    } else api.render();
+  }
+  async function flags(act) {
+    const m = act === "toggle-moment-skip";
+    const item = m ? api.M(st.entryId) : api.I();
+    const before = (m ? records.local.moments : records.local.views)[item.id];
+    const base = {
+      id: item.id,
+      expected: item.revision,
+      generation: before?.generation ?? 0,
+    };
+    if (m) {
+      if (
+        !(await local({
+          ...base,
+          kind: "set_moment_flags",
+          skipped: !item.skipReview,
+        }))
+      )
+        return;
+      if (!item.skipReview) api.clearSelectionItem("moment", item.id);
+      st.notice = item.skipReview
+        ? "已恢復列入回看。"
+        : "已設定回看時先略過。過去的理解與思考紀錄不變。";
+      await readings();
+      api.render();
+      return;
+    }
+    const toggle = act === "toggle-insight",
+      save = act === "save-action",
+      undo = act === "undo-action";
+    if (
+      save &&
+      (st.actionRevision !== item.revision ||
+        st.actionTargetId !== item.id ||
+        !st.actionDraft.trim())
+    )
+      stale();
+    if (undo && (st.undoAction?.insightId !== item.id || item.action)) return;
+    const reminder = toggle
+      ? item.action
+      : save
+        ? st.actionDraft.trim()
+        : undo
+          ? st.undoAction.text
+          : null;
+    if (
+      !(await local({
+        ...base,
+        kind: "set_view_flags",
+        paused: toggle ? !item.paused : item.paused,
+        reminder: reminder || null,
+      }))
+    )
+      return;
+    if (save) {
+      st.actionTargetId = null;
+      st.undoAction = null;
+      api.nav("insight", "小提醒已留下，想做的時候再試試。");
+      return;
+    }
+    if (toggle) {
+      if (!item.paused) api.clearSelectionItem("insight", item.id);
+      st.notice = item.paused
+        ? "已重新拿出來，回看時可以選到了。"
+        : "已先放一放。理解仍在，平常回看時先隱藏。";
+    } else {
+      st.undoAction = undo ? null : { insightId: item.id, text: item.action };
+      st.notice = undo ? "小提醒已復原。" : "小提醒已拿掉，理解和片刻都還在。";
+    }
+    api.render();
+  }
+  async function settings(act) {
+    if (act === "private") {
+      const next = await panels.settings(root, localPrefs(), expand());
+      if (next === "receipts") return results();
+      if (next) await savePrefs({}, undefined, next.expand);
+      return;
+    }
+    if (act === "language") {
+      const p = await panels.language(root, localPrefs());
+      if (p) await savePrefs(p);
+      return;
+    }
+    const appearance = act === "save-appearance";
+    if (!appearance && !api.validSettings()) return;
+    const next = appearance
+      ? {
+          tone: themes.indexOf(st.appearanceDraft.theme),
+          font: fonts.indexOf(st.appearanceDraft.font),
+        }
+      : { frequency: st.settingsDraft.frequency, days: api.settingsDays() };
+    if (!(await savePrefs(next))) return;
+    st.appearanceDraft = null;
+    st.trail.pop();
+    st.page = "settings-hub";
+    st.notice = appearance ? "色調與字體已留下。" : "回看設定已留下。";
+    api.render();
+  }
+  async function handle(b) {
+    const act = b.dataset.act,
+      e = api.E();
+    if (
+      locked() &&
+      !/^(back|nav-.*|pause|open-.*|settings|private|receipts|toggle-record|resume.*|list-.*|dismiss-notice)$/.test(
+        act,
+      )
+    )
+      return results();
+    if (prepared)
+      return act === "confirm-delete" || act === "confirm-delete-moment"
+        ? finishRemoval()
+        : cancelRemoval();
+    switch (act) {
+      case "receipts":
+        return results();
+      case "private":
+      case "language":
+      case "save-appearance":
+      case "save-settings":
+        return settings(act);
+      case "discard-composer":
+      case "discard-thought":
+        return discard(b);
+      case "save-moment":
+        return saveMoment(false);
+      case "save-moment-edit":
+        return saveMoment(true);
+      case "unlink":
+        st.composer.linked = null;
+        delete st.composer.expected;
+        api.render();
+        return;
+      case "save-understanding":
+        return saveMeaning(e);
+      case "toggle-insight":
+      case "toggle-moment-skip":
+      case "save-action":
+      case "remove-action":
+      case "undo-action":
+        return flags(act);
+      case "delete-moment":
+      case "delete-insight":
+        return remove(act);
+      case "terms": {
+        const change = await panels.terms(root, target(), !locked());
+        if (change && (await local(change))) {
+          await readings();
+          api.render();
+          notice("已更新這一版的查找條件。");
+        }
+        return;
+      }
+      case "find-terms": {
+        const match = await panels.findTerms(root);
+        if (match) {
+          st.match = match;
+          st.momentLimit = 10;
+          api.rerenderSelection();
+        }
+        return;
+      }
+      case "clear-terms":
+        st.match = null;
+        api.rerenderSelection();
+        return;
+      case "other":
+      case "answers": {
+        ai.invalidate(st.entryId);
+        const work = await panels.manage(
+          root,
+          target(),
+          !locked(),
+          expand(),
+          reload,
+        );
+        await reload();
+        await readings();
+        if (work) {
+          const x = api.makeExploration("single", [st.entryId]);
+          x.meaningDraft = work.body;
+          x.titleDraft = work.title;
+          api.nav("meaning");
+        } else api.render();
+        return;
+      }
+      case "sources": {
+        const i = nativeIdea(e.targetId);
+        const selected =
+          i && !e.customSources
+            ? st.insights
+                .find((row) => row.id === i.id)
+                .origins.at(-1)
+                .sources.map((m, n) => ({
+                  ...m,
+                  ordinal: i.refs[n].ordinal,
+                  role: i.refs[n].role,
+                }))
+            : e.sources;
+        const next = await panels.sources(root, st, { sources: selected }, !!i);
+        if (next) {
+          e.sources = next;
+          e.customSources = true;
+          api.render();
+        }
+        return;
+      }
+      case "start-review":
+        if (
+          records.local.preferences?.last_review_day !== day(new Date()) &&
+          !(await savePrefs({}, day(new Date())))
+        )
+          return;
+        return api.startTimeReview();
+      case "observe-selected": {
+        // No multi-experience provider call before 13A/11B. Only local reading.
+        const ids = st.selected,
+          ideas = st.insights.filter((i) => st.selectedInsights.includes(i.id));
+        if (!ids.length && !ideas.length) return;
+        const x = api.makeExploration("review", ids);
+        x.bases = ideas.map(({ id, title, text, revision, assisted }) => ({
+          id,
+          title,
+          text,
+          revision,
+          assisted,
+        }));
+        x.baselines = Object.fromEntries(ideas.map((i) => [i.id, baseline(i)]));
+        st.reviewPending = false;
+        api.nav("meaning");
+        return;
+      }
+      case "single-start":
+      case "daily-question":
+      case "save-answer":
+      case "followup":
+      case "draft-example":
+      case "apply-draft":
+      case "undo-draft":
+      case "dismiss-draft":
+      case "skip":
+      case "reject":
+      case "end-ai":
+      case "supplement":
+        return ai.act(act, e, block);
+      default:
+        api.dispatch(b);
+        if (
+          st.page === "entry" &&
+          target() &&
+          ["open-source", "open-moment", "back"].includes(act)
+        ) {
+          await readings();
+          const route = api.routeSnapshot();
+          api.restoreRoute(route);
+        }
+    }
+  }
+  function route() {
+    if (st.page === "home") return;
+    if (!history.state?.__lifeosADepth)
+      history.pushState({ __lifeosADepth: 1 }, "");
+  }
+  async function activate(button) {
+    if (working) return;
+    working = true;
+    const phone = root.querySelector(".phone");
+    phone.inert = true;
+    phone.setAttribute("aria-busy", "true");
+    try {
+      await handle(button);
+      route();
+    } catch (error) {
+      const msg = String(error);
+      notice(
+        msg.includes("core_no_credential")
+          ? "請先到設定輸入合成測試專用的 Gemini 金鑰。這次沒有送出。"
+          : msg.includes("stale")
+            ? "原來的內容已改變，請重新查看。"
+            : "這次無法完成。請核對內容與保存結果，沒有自動重送。",
+      );
+    } finally {
+      working = false;
+      phone.inert = false;
+      phone.removeAttribute("aria-busy");
+    }
+  }
+  function back() {
+    const d = root.querySelector("dialog");
+    if (d) {
+      d.close();
+      return;
+    }
+    if (working) {
+      route();
+      return;
+    }
+    if (st.page !== "home") activate(root.querySelector("#v15-back"));
+  }
+  history.replaceState({ __lifeosADepth: 0 }, "");
+  window.addEventListener("popstate", back);
+  window.addEventListener(
+    "pagehide",
+    () => {
+      window.removeEventListener("popstate", back);
+      ai.destroy();
+    },
+    { once: true },
+  );
+  records.pending = (await client.operations()).some((o) =>
+    ["in_progress", "unknown"].includes(o.view.state),
+  );
+  api = mountPhone(root, st, prefs, {
+    get today() {
+      return day(new Date());
+    },
+    stamp,
+    copy,
+    activate,
+    decorate,
+    baseline,
+    route,
+    due: () =>
+      due(
+        prefs.frequency,
+        localPrefs().last_review_day
+          ? new Date(localPrefs().last_review_day + "T12:00:00")
+          : null,
+      ),
+    canRetain: ai.canRetain,
+  });
+}

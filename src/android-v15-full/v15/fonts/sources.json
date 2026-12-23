@@ -1,0 +1,41 @@
+{
+  "huninn": {
+    "name": "@fontsource/huninn",
+    "version": "5.3.2",
+    "license": "OFL-1.1",
+    "tarball": "https://registry.npmjs.org/@fontsource/huninn/-/huninn-5.3.2.tgz",
+    "integrity": "sha512-kC7XjE2sDfqI7CIMogwK/7FE0rfnji3zlluce3qBU5VQ+cYL09cgeux9ECCzeWFNKDyMB/+DXthNzHpPEdSEvQ==",
+    "assets": {
+      "huninn-chinese-traditional-400-normal.woff2": "40b40cc2bb11d26344335d3738ef67f6478b619801a781b432385cad5f8283cb",
+      "huninn-latin-400-normal.woff2": "04071cff7fd51304fc6ebf59d881e18b32a97aef8d9fbc5b89053864da725019"
+    }
+  },
+  "lxgw-wenkai-tc": {
+    "name": "@fontsource/lxgw-wenkai-tc",
+    "version": "5.3.2",
+    "license": "OFL-1.1",
+    "tarball": "https://registry.npmjs.org/@fontsource/lxgw-wenkai-tc/-/lxgw-wenkai-tc-5.3.2.tgz",
+    "integrity": "sha512-pw2+iCz07MZ2cTu3PCxu9JsQEePlSYbggf4VG7akZHfu/SW9ohWnym+mqFrVqHgfXxs5hxZ4OBOIRNtK4WLZjQ==",
+    "assets": {
+      "lxgw-wenkai-tc-chinese-traditional-400-normal.woff2": "9380a5bd144b7b19d87dd0f558f72f5aaa9213a63a9c585b0b61d556c4305bea",
+      "lxgw-wenkai-tc-latin-400-normal.woff2": "1819583a1c255ae6ba05444910220b8a60dc91b1ba45774f023c939c53001d67",
+      "lxgw-wenkai-tc-chinese-traditional-700-normal.woff2": "af1c04641b3fde4f7d3175dc77f983e40b64137aa2c9ac1962b2f129f34c8c21",
+      "lxgw-wenkai-tc-latin-700-normal.woff2": "d0f8730e09641d1515ee03298022b7ec56106c8275efab6e5a9cb800d5f58cac"
+    }
+  },
+  "noto-sans-tc": {
+    "name": "@fontsource/noto-sans-tc",
+    "version": "5.3.2",
+    "license": "OFL-1.1",
+    "tarball": "https://registry.npmjs.org/@fontsource/noto-sans-tc/-/noto-sans-tc-5.3.2.tgz",
+    "integrity": "sha512-72g+qYPu8cJwpz8jCm1Gv8OxKFh0HVLm+SMtGCW6IZwRbxLwqClCFhtQ9Fdm32m8ffNcq3bawvJqFXUrw/fEYQ==",
+    "assets": {
+      "noto-sans-tc-chinese-traditional-400-normal.woff2": "3d1d5e0fb09bee286abf60061b1f464cc52172704ee610fab9527af88bca5253",
+      "noto-sans-tc-latin-400-normal.woff2": "30c452b21b3d120ea5337960964ffede356e9bce27c5f7420f0872812d7399fd",
+      "noto-sans-tc-chinese-traditional-500-normal.woff2": "ce5d7285a2ab34f25880fc026fa7ce0b5a947581dc0249b3dc6c37be58bb9f38",
+      "noto-sans-tc-latin-500-normal.woff2": "c2fc2d7eed14f3b58743a8bbbe076566f5e8278e8b2ba339c79fd7c044ee9747",
+      "noto-sans-tc-chinese-traditional-600-normal.woff2": "5eff788e63cefaa02c0d21282e89e1a84952bdcf09ee31bbc82f195b612ba627",
+      "noto-sans-tc-latin-600-normal.woff2": "615abe412f563381eaa9c8f57eca4ca0f91a61b32219667fa33fdfa94de09c87"
+    }
+  }
+}

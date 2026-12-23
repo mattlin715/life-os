@@ -1,0 +1,42 @@
+#life-os-v15 dialog {
+  max-width: min(94vw, 420px);
+  max-height: 90dvh;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 20px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  overscroll-behavior: contain;
+}
+#life-os-v15 dialog::backdrop {
+  background: rgb(0 0 0 / 35%);
+}
+#life-os-v15 dialog pre,
+#life-os-v15 dialog p {
+  white-space: pre-wrap;
+}
+#life-os-v15 dialog :is(section, fieldset, article, .panel) {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+#life-os-v15 dialog input:not([type="checkbox"], [type="radio"]) {
+  max-width: 100%;
+}
+#life-os-v15 .native-extra {
+  margin-top: 8px;
+}
+#life-os-v15 .native-extra button {
+  overflow-wrap: anywhere;
+}
+#life-os-v15 [aria-busy="true"] {
+  cursor: progress;
+}
+#life-os-v15 .settings-placeholder h2 button {
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+}

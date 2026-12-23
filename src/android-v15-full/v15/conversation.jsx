@@ -1,0 +1,341 @@
+import React from "react";
+import { call, answers } from "./records";
+import { authorize, panel, ask } from "./panels.jsx";
+
+// Native owns a single volatile capability. Never place it in a route,
+// export, draft, DOM attribute, or retriable queue.
+export function conversation(root, phone, records) {
+  let current = null,
+    epoch = 0,
+    timer;
+  function active(e) {
+    return !!current && current.id === e?.id;
+  }
+  function clear(e) {
+    if (e && !active(e)) return;
+    epoch++;
+    clearTimeout(timer);
+    const previous = current;
+    current = null;
+    if (previous) {
+      const prior = phone().state.explorations.find(
+        (x) => x.id === previous.id,
+      );
+      if (prior) {
+        prior.keepAi = false;
+        prior.previewDraft = "";
+      }
+      void call("ai_cancel", { token: previous.token }).catch(() => {});
+    }
+  }
+  function leave() {
+    if (!document.hidden) return;
+    clear();
+    root.querySelector("dialog")?.close();
+    if (phone()) phone().render();
+  }
+  document.addEventListener("visibilitychange", leave);
+  function destroy() {
+    document.removeEventListener("visibilitychange", leave);
+    clear();
+  }
+  function invalidate(id) {
+    if (current?.source === id) clear();
+    for (const e of phone().state.explorations) {
+      if (e.sources?.some((m) => m.id === id)) {
+        e.response = "";
+        e.question = "";
+        e.answer = "";
+        e.answerId = null;
+        e.keepAi = false;
+        if (["question", "answer-saved", "response"].includes(e.step))
+          e.closed = true;
+      }
+    }
+  }
+  function check(e) {
+    const m = e?.sources?.[0];
+    if (
+      !m ||
+      e.sources.length !== 1 ||
+      !records().moments.some((x) => x.id === m.id && x.revision === m.revision)
+    )
+      throw Error("stale");
+    return { id: m.id, revision: m.revision };
+  }
+  async function send(e, purpose, extra = {}) {
+    const target = check(e),
+      n = ++epoch;
+    if (document.hidden) return;
+    const preview = await call("ai_preview", {
+      target,
+      intent: { purpose, ...extra },
+    });
+    clearTimeout(timer);
+    current = { id: e.id, token: preview.token, purpose, source: target.id };
+    try {
+      if (
+        document.hidden ||
+        n !== epoch ||
+        !(await authorize(root, preview)) ||
+        document.hidden ||
+        n !== epoch
+      ) {
+        clear();
+        return;
+      }
+      const result = await call("ai_send", {
+        token: preview.token,
+        confirmed: true,
+      });
+      if (n !== epoch || document.hidden) {
+        clear();
+        return;
+      }
+      current.result = result;
+      timer = setTimeout(() => {
+        clear();
+        phone().render();
+      }, 86400000);
+      return result;
+    } catch (err) {
+      clear();
+      throw err;
+    }
+  }
+  async function retain(e, title, body) {
+    check(e);
+    if (!active(e) || !!e.adoption !== (current.purpose === "draft"))
+      throw Error("stale");
+    const { token } = current;
+    current = null;
+    await call("ai_retain", {
+      token,
+      title,
+      body,
+      category: e.adoption ? "adoption" : "reference",
+      confirmed: true,
+    });
+  }
+  function decorate(st, screen, e) {
+    if (!active(e) || !current.result) return;
+    const { purpose, result } = current;
+    const question = st.page === "question" && purpose === "question";
+    const reply =
+      st.page === "response" &&
+      ["feedback", "counterexample"].includes(purpose);
+    if (!question && !reply && !(st.page === "meaning" && e.previewDraft))
+      return;
+    function option(act, text) {
+      const b = document.createElement("button");
+      b.className = "quiet cursor-interaction";
+      b.type = "button";
+      b.dataset.act = act;
+      b.textContent = text;
+      screen.append(b);
+    }
+    const d = document.createElement("details"),
+      h = document.createElement("summary");
+    h.textContent = "AI 的參考與出處";
+    d.append(h);
+    const parts = [
+      result.interpretation,
+      result.uncertainty,
+      ...result.citations.map((row) => row.quote),
+    ];
+    for (const text of parts.filter(Boolean)) {
+      const p = document.createElement("p");
+      p.textContent = text;
+      d.append(p);
+    }
+    screen.append(d);
+    if (reply && purpose === "feedback")
+      option("supplement", "不太像，我想補充");
+    if (question || reply) {
+      option("reject", "拒絕並清除這版 AI 內容");
+      if (question) option("skip", "跳過這個問題");
+      option("end-ai", "結束對話，清除未存內容");
+    }
+  }
+  async function act(act, e, block) {
+    const api = phone(),
+      s = api.state;
+    if (act === "daily-question" || act === "single-start") {
+      if (act === "single-start")
+        e = api.makeExploration("single", [s.entryId]);
+      const question = await send(e, "question").finally(() => {
+        if (act === "single-start" && !active(e)) e.closed = true;
+      });
+      if (!question) return;
+      e.question = question.text;
+      e.answerDraft = "";
+      api.nav("question");
+      return;
+    }
+    if (act === "save-answer") {
+      if (
+        !active(e) ||
+        current.purpose !== "question" ||
+        !e.answerDraft.trim() ||
+        e.answerId
+      )
+        throw Error("stale");
+      const target = check(e),
+        answer = e.answerDraft.trim(),
+        before = await answers(target);
+      if (!active(e) || document.hidden) return;
+      const { token } = current;
+      current = null;
+      try {
+        await call("ai_save", { token, answer, confirmed: true });
+        const fresh = (await answers(target)).filter(
+          (x) =>
+            x.current &&
+            x.answer === answer &&
+            !before.some((old) => old.id === x.id),
+        );
+        if (fresh.length !== 1) throw Error("unknown");
+        e.answerId = fresh[0].id;
+        e.answer = answer;
+        api.nav("answer-saved");
+      } catch {
+        block({ target, answer, question: e.question });
+      }
+      return;
+    }
+    if (act === "skip" || act === "reject" || act === "end-ai") {
+      if (!active(e)) return;
+      const { token, purpose } = current;
+      if (act === "end-ai") clear();
+      else current = null;
+      if (purpose === "question") {
+        e.question = "";
+        e.answerDraft = "";
+      }
+      e.response = "";
+      e.keepAi = false;
+      e.closed = true;
+      api.nav("entry");
+      s.trail = [];
+      if (act !== "end-ai") {
+        try {
+          await call("ai_decision", {
+            token,
+            skip: act === "skip",
+            confirmed: true,
+          });
+        } catch {
+          block({ action: act, source: e.sources[0].revision });
+          return;
+        }
+        s.notice =
+          act === "skip"
+            ? "已記下跳過，沒有保留問題原文。"
+            : "已記下拒絕，沒有保留這版 AI 原文。";
+        api.renderNotice();
+      }
+      return;
+    }
+    if (act === "followup" || act === "supplement") {
+      if (!e.answerId) return;
+      let reply;
+      if (act === "supplement") {
+        if (!active(e) || current.purpose !== "feedback") return;
+        const text = await panel(
+          root,
+          (done) => (
+            <form
+              onSubmit={(ev) => {
+                ev.preventDefault();
+                done(ev.currentTarget.elements.supplement.value);
+              }}
+            >
+              <label>
+                我的補充
+                <textarea name="supplement" required maxLength={2000} />
+              </label>
+              <button>查看這次補充會分享的內容</button>
+            </form>
+          ),
+          "取消",
+        );
+        if (!text?.trim() || !active(e)) return;
+        reply = await send(e, "counterexample", {
+          observation: current.token,
+          supplement: text,
+        });
+      } else reply = await send(e, "feedback", { answer: e.answerId });
+      if (reply) {
+        e.corrected = act === "supplement";
+        e.response = reply.text;
+        e.keepAi = false;
+        api.nav("response");
+      }
+      return;
+    }
+    if (act === "draft-example") {
+      if (e.adoption || e.targetId || e.type === "review") return;
+      if (
+        e.keepAi &&
+        !(await ask(
+          root,
+          "先不保留這次 AI 的觀察與回應？",
+          "起草會取代這次尚未保存的 AI 參考。",
+          "先不保留",
+        ))
+      )
+        return;
+      const draft = await send(e, "draft");
+      if (draft) {
+        e.keepAi = false;
+        e.previewDraft = draft.text;
+        api.render();
+        root
+          .querySelector(".draft-preview")
+          ?.scrollIntoView({ block: "nearest" });
+      }
+      return;
+    }
+    if (act === "dismiss-draft") {
+      clear(e);
+      e.previewDraft = "";
+      api.render();
+      return;
+    }
+    if (act === "apply-draft" || act === "undo-draft") {
+      const selected = act === "apply-draft";
+      if (
+        selected &&
+        (!e.previewDraft || !active(e) || current.purpose !== "draft")
+      )
+        return;
+      if (!selected && !e.beforeAiDraft) return;
+      if (active(e)) await call("ai_adopt", { token: current.token, selected });
+      if (selected) {
+        e.beforeAiDraft = { text: e.meaningDraft, assisted: e.assisted };
+        e.meaningDraft = e.previewDraft;
+        e.assisted = true;
+      } else {
+        e.meaningDraft = e.beforeAiDraft.text;
+        e.assisted = e.beforeAiDraft.assisted;
+        e.beforeAiDraft = null;
+        clear(e);
+      }
+      e.adoption = selected;
+      e.previewDraft = "";
+      api.render();
+      root.querySelector("#v15-meaning-text")?.focus();
+    }
+  }
+  return {
+    active,
+    act,
+    decorate,
+    clear,
+    destroy,
+    retain,
+    invalidate,
+    canRetain: (e) =>
+      active(e) && ["feedback", "counterexample"].includes(current.purpose),
+  };
+}

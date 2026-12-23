@@ -1,0 +1,304 @@
+// Native-only confirmations and disclosures. Keep these out of the page flow.
+import React, { useState } from "react";
+import { createRoot } from "react-dom/client";
+import { PrivateTools } from "../PrivateTools";
+import { Settings } from "../Settings";
+import { TermEditor, TermSearch } from "../LocalTerms";
+import { Results } from "../../android-v15-a/Results";
+import { Companion } from "../Companion";
+import { SourceReview } from "../../android-v15-a/SourceReview";
+import { client } from "../../android-v15-a/client";
+
+export function panel(root, content, cancel = "上一頁") {
+  return new Promise((resolve, reject) => {
+    const node = document.createElement("dialog");
+    root.append(node);
+    const react = createRoot(node);
+    let settled = false;
+    function finish(value) {
+      if (settled) return;
+      settled = true;
+      node.close();
+      react.unmount();
+      node.remove();
+      resolve(value);
+    }
+    node.oncancel = (event) => {
+      event.preventDefault();
+      finish(null);
+    };
+    node.onclose = () => finish(null);
+    try {
+      react.render(
+        <div className="stack">
+          {content(finish)}
+          <button onClick={() => finish(null)}>{cancel}</button>
+        </div>,
+      );
+      node.showModal();
+    } catch (error) {
+      react.unmount();
+      node.remove();
+      reject(error);
+    }
+  });
+}
+export function ask(root, title, description, label) {
+  return panel(
+    root,
+    (done) => (
+      <>
+        <h2>{title}</h2>
+        <p>{description}</p>
+        <button className="primary" onClick={() => done(true)}>
+          {label}
+        </button>
+      </>
+    ),
+    "取消",
+  );
+}
+export function review(root, change) {
+  return panel(
+    root,
+    (done) => (
+      <SourceReview change={change} store={client} accept={() => done(true)} />
+    ),
+    "取消",
+  );
+}
+export function authorize(root, p) {
+  return panel(
+    root,
+    (done) => (
+      <>
+        <h2>查看這次與 AI 分享的內容</h2>
+        <p>
+          {
+            {
+              question: "陪我想一想",
+              feedback: "帶著回答，再一起看看",
+              counterexample: "我想補充",
+              alternate: "看看另一個角度",
+              draft: "試試 AI 協助起草",
+            }[p.purpose]
+          }{" "}
+          · {p.provider} · {p.model}
+        </p>
+        <p>
+          只可使用已核准額度與合成內容。資料將傳給
+          Google，免費服務可能用於改善產品及人工審閱。請依帳戶條款核對費用與處理方式。送出後無法撤回。
+        </p>
+        <small>
+          片刻版本 {p.revision} · {p.prompt}
+        </small>
+        {p.sections.map((s) => (
+          <article key={s.field}>
+            <h3>
+              {s.author === "user" ? "本人" : "AI"} ·{" "}
+              {
+                {
+                  moment: "片刻",
+                  answer: "回答",
+                  question: "問題",
+                  observation: "原觀察",
+                  interpretation: "暫時解釋",
+                  supplement: "補充",
+                }[s.field]
+              }
+            </h3>
+            <p>{s.text}</p>
+          </article>
+        ))}
+        <details>
+          <summary>完整請求與目的地</summary>
+          <p>{p.endpoint}</p>
+          <p>{p.body}</p>
+        </details>
+        <button className="primary" onClick={() => done(true)}>
+          確認合成內容與已授權額度，同意這次送出
+        </button>
+      </>
+    ),
+    "先不分享",
+  );
+}
+function ReceiptList({ flow, records, done }) {
+  const [items, update] = useState(records),
+    [busy, wait] = useState(false),
+    [message, say] = useState("");
+  async function run(f) {
+    wait(true);
+    try {
+      await f();
+      update(await client.operations());
+    } catch {
+      say("結果待核對，沒有自動重送。");
+    } finally {
+      wait(false);
+    }
+  }
+  return (
+    <>
+      <Results
+        flow={flow}
+        operations={items}
+        busy={busy}
+        run={run}
+        open={(o) => done(o.view)}
+      />
+      {message && <p role="status">{message}</p>}
+    </>
+  );
+}
+export async function receipts(root, flow, unknown) {
+  const records = await client.operations();
+  return panel(root, (done) => (
+    <>
+      {unknown && (
+        <section>
+          <h2>保存結果待確認</h2>
+          <p>請核對已存內容，不要重送這份草稿。</p>
+          <pre>{JSON.stringify(unknown, null, 2)}</pre>
+        </section>
+      )}
+      <ReceiptList flow={flow} records={records} done={done} />
+    </>
+  ));
+}
+export function settings(root, prefs, expand) {
+  return panel(root, (done) => (
+    <>
+      <PrivateTools />
+      <button onClick={() => done("receipts")}>確認保存結果</button>
+      <label>
+        <input
+          type="checkbox"
+          checked={expand}
+          onChange={(ev) => done({ expand: ev.currentTarget.checked })}
+        />
+        寫理解時展開保留選項
+      </label>
+    </>
+  ));
+}
+export function language(root, value) {
+  return panel(root, (done) => (
+    <Settings
+      page="language"
+      value={value}
+      apply={(p) => done(p)}
+      back={() => done(null)}
+    />
+  ));
+}
+export function manage(root, moment, enabled, expand, refresh) {
+  return panel(root, (done) => (
+    <Companion
+      moment={moment}
+      enabled={enabled}
+      expandReferences={expand}
+      refresh={refresh}
+      retained={async () => {
+        await refresh();
+        done(null);
+      }}
+      ownDraft={(title, body) => done({ title, body })}
+    />
+  ));
+}
+export function terms(root, m, enabled) {
+  return panel(root, (done) => (
+    <TermEditor
+      id={m.id}
+      revision={m.revision}
+      enabled={enabled}
+      save={(change) => done(change)}
+    />
+  ));
+}
+export function findTerms(root) {
+  return panel(root, (done) => (
+    <TermSearch
+      apply={(match) => {
+        if (match) done(match);
+      }}
+    />
+  ));
+}
+export function sources(root, state, e, prior) {
+  return panel(
+    root,
+    (done) => (
+      <ChooseSources
+        rows={state.moments}
+        initial={e.sources}
+        prior={prior}
+        done={done}
+      />
+    ),
+    "取消",
+  );
+}
+function ChooseSources({ rows, initial, prior, done }) {
+  const [list, change] = useState(initial);
+  // An existing keep has a fixed role, independent of order.
+  const hasStart = list.some((m) => m.role === "start");
+  function move(i, to) {
+    const next = [...list];
+    next.splice(to, 0, ...next.splice(i, 1));
+    change(next);
+  }
+  return (
+    <>
+      <h2>當時一起看的內容</h2>
+      {list.map((m, i) => (
+        <section key={m.id}>
+          <h3>
+            {(prior ? m.role === "start" : i === 0) ? "起點" : "出處"} ·{" "}
+            {m.title}
+          </h3>
+          <p>{m.text}</p>
+          {prior && m.ordinal === undefined && !hasStart && (
+            <button
+              onClick={() =>
+                change(list.map((x) => (x === m ? { ...x, role: "start" } : x)))
+              }
+            >
+              設為起點
+            </button>
+          )}
+          {!prior && i > 0 && (
+            <button onClick={() => move(i, 0)}>設為起點</button>
+          )}
+          {i > 0 && <button onClick={() => move(i, i - 1)}>上移</button>}
+          {i < list.length - 1 && (
+            <button onClick={() => move(i, i + 1)}>下移</button>
+          )}
+          <button onClick={() => change(list.filter((x) => x !== m))}>
+            移除這筆出處
+          </button>
+        </section>
+      ))}
+      {rows
+        .filter((m) => !list.some((x) => x.id === m.id))
+        .map((m) => (
+          <button
+            key={m.id}
+            disabled={list.length >= 32}
+            onClick={() =>
+              change([...list, { ...m, role: prior ? "later" : undefined }])
+            }
+          >
+            {m.title}
+          </button>
+        ))}
+      <button
+        disabled={!list.length || list.length > 32}
+        onClick={() => done(list)}
+      >
+        保留選取
+      </button>
+    </>
+  );
+}

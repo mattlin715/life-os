@@ -16,13 +16,18 @@ parser = argparse.ArgumentParser()
 parser.add_argument('binary', type=Path)
 parser.add_argument('dist', type=Path)
 parser.add_argument('--interactive', action='store_true')
+parser.add_argument('--direct', type=Path, help='compare built app and HTML without replay')
+parser.add_argument('--verify', type=Path, help='additional headless native UI assertions')
 args = parser.parse_args()
+if sum(bool(v) for v in (args.verify,args.direct,args.interactive))>1:
+    parser.error('Headless assertions cannot run during a Founder walkthrough.')
 origin = 'http://127.0.0.1:4255/'
 files = {'': (args.dist/'index.html').read_bytes()}
 for resource in (args.dist/'assets').iterdir():
-    if resource.suffix in {'.js', '.css'} and not resource.is_symlink():
+    if resource.suffix in {'.js', '.css', '.woff2'} and not resource.is_symlink():
         files['assets/'+resource.name] = resource.read_bytes()
-assert len(files) == 5
+assert sum(not name.endswith('.woff2') for name in files) == 5
+assert sum(name.endswith('.woff2') for name in files) == 12
 worker = subprocess.Popen([str(args.binary.resolve()), 'v15_answer_browser_fixture', '--ignored', '--nocapture'],
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
 last, opened = None, 0
@@ -79,9 +84,9 @@ def serve(route):
         denied.append('refused')
         route.abort()
         return
-    mime = 'text/html' if not file else 'text/javascript' if file.endswith('.js') else 'text/css'
-    route.fulfill(body=files[file], content_type=mime+';charset=utf-8',
-                  headers={'Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"})
+    mime = 'text/html' if not file else 'text/javascript' if file.endswith('.js') else 'font/woff2' if file.endswith('.woff2') else 'text/css'
+    route.fulfill(body=files[file], content_type=mime if mime=='font/woff2' else mime+';charset=utf-8',
+                  headers={'Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"})
 
 
 try:
@@ -111,6 +116,9 @@ try:
           note.style='background:#184656;color:white;padding:8px;text-align:center;font-size:13px';
           document.body.prepend(note);
         });""")
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.set_default_timeout(10000)
         page.goto(origin)
         expect(page.get_by_text('寫下片刻',exact=True).first).to_be_visible()
         if args.interactive:
@@ -122,21 +130,34 @@ try:
                     if not page.is_closed():
                         raise
                     break
+        elif args.direct:
+            from phone_direct import direct
+            direct(browser,page,args.direct)
+            assert not errors and not denied,(errors,denied)
+        elif args.verify:
+            from phone_native import exercise
+            try:
+                exercise(page, args.verify, lambda: native('v15_core',{'request':{'op':'inspect'}}))
+                assert not errors and not denied,(errors,denied)
+            except Exception:
+                print(errors,page.locator('body').inner_text()[:500])
+                raise
         else:
             def tap(label):
                 page.get_by_role('button',name=label,exact=True).click()
-            page.locator('button.row').filter(has_text='合成散步片刻').first.click()
-            tap('陪我想一想')
+            page.locator('button[data-act=open-moment]').filter(has_text='合成散步片刻').first.click()
+            page.locator('[data-act=single-start]').click()
             tap('確認合成內容與已授權額度，同意這次送出')
             tap('拒絕並清除這版 AI 內容')
             expect(page.get_by_text('已記下拒絕',exact=False)).to_be_visible()
             tap('設定')
+            tap('AI 服務與金鑰')
             tap('查看版本與匯出')
             tap('確認匯出全部記錄，選擇位置')
-            expect(page.get_by_role('dialog')).to_contain_text('"coreDecisions"')
-            expect(page.get_by_role('dialog')).not_to_contain_text('離線測試問題')
+            expect(page.get_by_role('dialog').last).to_contain_text('"coreDecisions"')
+            expect(page.get_by_role('dialog').last).not_to_contain_text('離線測試問題')
             tap('關閉核對文件')
-            assert not denied
+            assert not denied and not errors,(errors,denied)
             print('Offline review harness smoke passed. No manual verification or Android file write.')
         if browser.is_connected():
             browser.close()

@@ -3,6 +3,10 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig(({ mode }) => ({
   plugins: [react()],
+  // The desktop global reset changes native control metrics and typography.
+  resolve: mode === "android-v15-full" ? {
+    alias: { "./styles.css": "./android-v15-full/v15/phone.css" },
+  } : undefined,
   define: {
     "import.meta.env.VITE_LIFE_OS_FULL": JSON.stringify(mode === "android-v15-full" ? "1" : "0"),
     "import.meta.env.VITE_LIFE_OS_ANDROID_A": JSON.stringify(mode === "android-v15-understanding-a" ? "1" : "0"),

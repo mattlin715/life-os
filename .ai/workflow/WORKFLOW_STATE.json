@@ -1,28 +1,33 @@
 {
   "schema_version": "1.1",
-  "state_revision": 35,
-  "last_event_id": "v15-android-core-experience:0035",
-  "last_event_hash": "94e24aed13632c0429a647154fdb390f5662af5dead3dce8c2b65824622242ff",
+  "state_revision": 37,
+  "last_event_id": "v15-android-core-experience:0037",
+  "last_event_hash": "b2e36562553fce909e5e65d18f335b3c60eaf5f855c3fbea66ccd36f433456e4",
   "sprint_id": "v15-android-core-experience",
   "mission_title": "Life OS v15 Android — Core Experience",
-  "status": "human_decision_required",
-  "current_phase": "human_decision_required",
-  "current_role": "orchestrator",
+  "status": "implementation",
+  "current_phase": "implementation",
+  "current_role": "senior_product_engineer",
   "review_cycle": 2,
   "max_review_cycles": 3,
-  "human_approval_required": true,
-  "blocking_reason": "Founder Decision 13A and the approved V15-FULL-02 A require direct manual verification of five Phase 3 gaps. No proxy acceptance.",
-  "blocked_phase": "implementation",
-  "resume_phase": "implementation",
-  "active_decision_ids": [
-    "V15-FULL-13A"
-  ],
-  "decision_resolution": null,
-  "last_completed_phase": "implementation",
-  "next_action": "On request open the isolated 13A walkthrough for d36f3ed. Obtain actual Founder results per 069fcc6 MANUAL.md. Retain 11B and 14B.",
+  "human_approval_required": false,
+  "blocking_reason": null,
+  "blocked_phase": null,
+  "resume_phase": null,
+  "active_decision_ids": [],
+  "decision_resolution": {
+    "status": "resolved",
+    "exact_founder_response": "對照原始 v15 HTML\n請每分每寸都照抄\n不要自己加料\n請自己列出所有的使用者use case，所有條件分歧\n一個步驟每個細節、文字、顏色、排版都仔細對照，完全模仿!",
+    "selected_option": "發現問題，先修正",
+    "authorized_scope": "Correct fidelity to the pinned v15 HTML, enumerate paths and test. All five manual outcomes still unverified. No acceptance, Phase 4, new consent, migration, cost or release.",
+    "decided_at": "2026-12-22T17:14:44.042Z",
+    "evidence_reference": "Direct Founder fidelity issue following V15-FULL-13A walkthrough of d36f3ed. Requested correction only, no manual pass."
+  },
+  "last_completed_phase": "human_decision_required",
+  "next_action": "Align Full to the fixed v15 phone views and interactions. Audit all cases and branches, reverify native safety, then reopen 13A with new evidence.",
   "base_branch": "develop",
   "working_branch": "codex/v15-android-full-experience",
-  "repository_head": "069fcc67a37485e76da8bc0fe1968b1d3477547a",
+  "repository_head": "d70698c48dff33c81f5490b3abc46436a8f23f7d",
   "working_tree_digest": "26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e",
   "artifacts": {
     "current_mission": "ready",
@@ -30,7 +35,7 @@
     "engineering_plan": "approved",
     "engineering_report": "in_progress",
     "theory_alignment_review": "pending",
-    "decision_required": "open",
+    "decision_required": "resolved",
     "sprint_report": "pending"
   },
   "verification": {
@@ -50,5 +55,5 @@
     }
   },
   "created_at": "2026-12-19T21:16:04.784Z",
-  "updated_at": "2026-12-22T15:31:05.380Z"
+  "updated_at": "2026-12-22T17:14:58.084Z"
 }

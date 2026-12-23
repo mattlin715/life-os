@@ -51,7 +51,7 @@ pub(crate) enum Command {
         category: String,
         confirmed: bool,
     },
-    #[cfg(target_os = "android")]
+    #[cfg(any(test, target_os = "android"))]
     AiSave {
         token: String,
         answer: String,
@@ -131,6 +131,12 @@ impl Command {
                 api.reflection
                     .decide(&api.owner, &token, "offline-lease", skip)
                     .await
+            }
+            // The browser fixture can retain only a confirmed question that
+            // was issued under its offline lease. Android checks its own epoch.
+            #[cfg(all(test, not(target_os = "android")))]
+            Self::AiSave { token, answer, confirmed: true } => {
+                api.reflection.save(&api.owner, &token, "offline-lease", answer).await
             }
             Self::Answers { target } => reflection::answers(&api.owner, target).await,
             Self::AiCancel { token } => {

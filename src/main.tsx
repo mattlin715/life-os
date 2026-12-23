@@ -5,7 +5,21 @@ import "./styles.css";
 const root = ReactDOM.createRoot(document.getElementById("root") as HTMLElement);
 
 async function mountRoot() {
-  if (import.meta.env.VITE_LIFE_OS_ANDROID_A === "1" || import.meta.env.VITE_LIFE_OS_FULL === "1") {
+  if (import.meta.env.VITE_LIFE_OS_FULL === "1") {
+    const { start } = await import("./android-v15-full/v15/activity.mjs");
+    const phone = document.createElement("div");
+    phone.id = "life-os-v15";
+    phone.className = "viz-dotted-background";
+    document.documentElement.lang = "zh-Hant";
+    document.getElementById("root")!.replaceChildren(phone);
+    try {
+      await start(phone);
+    } catch {
+      phone.textContent = "暫時無法安全開啟，請保留原有資料。";
+    }
+    return;
+  }
+  if (import.meta.env.VITE_LIFE_OS_ANDROID_A === "1") {
     const { AndroidAApp } = await import("./android-v15-a/AndroidAApp");
     root.render(<React.StrictMode><AndroidAApp /></React.StrictMode>);
     return;

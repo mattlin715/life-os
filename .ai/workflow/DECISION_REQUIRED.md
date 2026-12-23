@@ -1,6 +1,6 @@
 # Decision Required
 
-Status: open
+Status: resolved
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
@@ -73,19 +73,25 @@ ADR-0010 的 13A 和 11B、ADR-0011 與既核定的 0014 限定工程。ADR-0013
 
 ## Resolution Status
 
-open
+resolved
 
 ## Exact Founder Response
 
-Required after resolution.
+對照原始 v15 HTML
+請每分每寸都照抄
+不要自己加料
+請自己列出所有的使用者use case，所有條件分歧
+一個步驟每個細節、文字、顏色、排版都仔細對照，完全模仿!
 
 ## Selected Option And Authorized Scope
 
-Required after resolution.
+- Selected option: 發現問題，先修正
+- Authorized scope: Correct fidelity to the pinned v15 HTML, enumerate paths and test. All five manual outcomes still unverified. No acceptance, Phase 4, new consent, migration, cost or release.
 
 ## Decided At And Evidence Reference
 
-Required after resolution.
+- Decided at: 2026-12-22T17:14:44.042Z
+- Evidence reference: Direct Founder fidelity issue following V15-FULL-13A walkthrough of d36f3ed. Requested correction only, no manual pass.
 
 ## Resume Phase
 
