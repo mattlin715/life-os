@@ -1,15 +1,15 @@
 # Decision Required
 
-Status: resolved
+Status: open
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
-- Created at: 2026-12-22T15:31:05.169647+00:00
-- Updated at: 2026-12-22T15:31:05.169647+00:00
+- Created at: 2026-12-23T03:12:55.247699+00:00
+- Updated at: 2026-12-23T03:12:55.247699+00:00
 
 ## Decision ID
 
-V15-FULL-13A
+V15-FULL-13A-R1
 
 ## Sprint ID
 
@@ -17,7 +17,7 @@ v15-android-core-experience
 
 ## Decision Summary
 
-請本人對 d36f3edd52af0091938d22d2d601312c582730b1 進行一次隔離合成工程查核。五項順序與結果核對見 069fcc67a37485e76da8bc0fe1968b1d3477547a 的 docs/validation/v15-full-02/MANUAL.md 與 README.md。先前核定保留在同目錄 V15-FULL-02.md。
+依本人回報還原 v15 手機介面後，請本人就 4c6d22c5f1c7d9d5de9beda21158c9776b74f61b 做五項隔離合成查核。步驟與差異見 1c53fd18b15e5f469c477de96592e5d65b623f24 的 docs/validation/v15-parity/MANUAL.md、PAGES.md 及 README.md。上一輪回報保存在同目錄 V15-FULL-13A.md。
 
 ## Why Automation Stopped
 
@@ -45,7 +45,7 @@ ADR-0010 的 13A 和 11B、ADR-0011 與既核定的 0014 限定工程。ADR-0013
 
 ## Risks
 
-合成離線問題不能核驗真實模型。記憶體匯出不能核驗 Android 選檔、檔案保存或系統安全。自動化不能代判三語可理解性。
+畫面相符不表示整體產品或真實 AI 通過。本機問題、記憶體匯出和三語標示無法證明真實模型品質、實機儲存或本人理解。
 
 ## Reversibility
 
@@ -73,25 +73,19 @@ ADR-0010 的 13A 和 11B、ADR-0011 與既核定的 0014 限定工程。ADR-0013
 
 ## Resolution Status
 
-resolved
+open
 
 ## Exact Founder Response
 
-對照原始 v15 HTML
-請每分每寸都照抄
-不要自己加料
-請自己列出所有的使用者use case，所有條件分歧
-一個步驟每個細節、文字、顏色、排版都仔細對照，完全模仿!
+Required after resolution.
 
 ## Selected Option And Authorized Scope
 
-- Selected option: 發現問題，先修正
-- Authorized scope: Correct fidelity to the pinned v15 HTML, enumerate paths and test. All five manual outcomes still unverified. No acceptance, Phase 4, new consent, migration, cost or release.
+Required after resolution.
 
 ## Decided At And Evidence Reference
 
-- Decided at: 2026-12-22T17:14:44.042Z
-- Evidence reference: Direct Founder fidelity issue following V15-FULL-13A walkthrough of d36f3ed. Requested correction only, no manual pass.
+Required after resolution.
 
 ## Resume Phase
 
