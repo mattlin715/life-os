@@ -1,0 +1,72 @@
+home
+compose
+recorded
+recorded
+question
+question
+answer-saved
+meaning
+insight
+action-edit
+insight
+meaning
+entry
+Correction, cancellation and selective purge passed.
+edit-moment
+entry
+meaning
+insight
+review-select
+meaning
+insight
+review-reading
+home
+settings-hub
+appearance
+settings-hub
+settings
+settings-hub
+home
+entry
+delete-moment
+entry
+library
+insights
+delete-insight
+insights
+Native walk passed, all 32 export sections verified. No external requests.
+home
+home
+entry
+home
+entry
+home
+insight
+home
+insight
+home
+entry
+5 terminal reply losses and repeated discard passed.
+Seeded decisions Counter({'confirmed': 2})
+question
+entry
+question
+entry
+question
+entry
+home
+review-select
+Terms, decision boundaries and three languages passed.
+home
+compose
+recorded
+320px, 24px text, reduced viewport and 2,000 characters passed.
+home
+insight
+library
+entry
+library
+meaning
+insight
+insight
+Removed reference cancellation, confirmation and later revision passed.

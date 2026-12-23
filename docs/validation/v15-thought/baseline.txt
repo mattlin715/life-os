@@ -1,0 +1,16 @@
+PASS cancel keeps answer
+FAIL confirmed followup displays response
+PASS no default retention
+FAIL after followup exact Q&A in origin
+FAIL after followup no false AI placeholder
+FAIL after followup one row per conversation
+FAIL after followup saved answer visible
+FAIL direct exact Q&A in origin
+FAIL direct no false AI placeholder
+FAIL direct one row per conversation
+FAIL direct saved answer visible
+PASS separate answers on same moment
+FAIL think again exact Q&A in origin
+FAIL think again no false AI placeholder
+FAIL think again one row per conversation
+FAIL think again saved answer visible

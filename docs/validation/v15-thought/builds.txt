@@ -1,0 +1,8 @@
+ Test Files  68 passed (68)
+      Tests  634 passed (634)
+   Duration  80.47s (transform 6.16s, setup 0ms, collect 14.93s, tests 6.81s, environment 36ms, prepare 18.03s)
+test result: ok. 292 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 420.16s
+warning: `life-os` (lib) generated 122 warnings
+    Finished `dev` profile [unoptimized] target(s) in 1m 25s
+/dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, for Android 24, built by NDK r30 (16248370), not stripped
+21f7e78cc6a8b2ebb45f94f66506836c5d9c76d8fb773f445d36481156b1f81f  /dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so
