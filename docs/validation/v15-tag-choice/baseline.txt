@@ -1,0 +1,27 @@
+PASS library ['AA'] 1
+PASS library ['安心'] 1
+PASS library ['朋友'] 1
+PASS library ['自主 與 陪伴'] 1
+PASS library ['AAA'] 1
+FAIL library ['AA', 'AAA'] 0
+FAIL library ['安心', 'AAA'] 0
+PASS library ['AA', '安心', '朋友', '自主 與 陪伴'] 1
+PASS review ['AA'] 1
+PASS review ['安心'] 1
+PASS review ['朋友'] 1
+PASS review ['自主 與 陪伴'] 1
+PASS review ['AAA'] 1
+FAIL review ['AA', 'AAA'] 0
+FAIL review ['安心', 'AAA'] 0
+PASS review ['AA', '安心', '朋友', '自主 與 陪伴'] 1
+Outside date window: AA 0
+Outside date window: 安心 0
+Outside date window: 朋友 0
+Outside date window: 自主 與 陪伴 0
+Traceback (most recent call last):
+  File "/workspace/core/tests/android-full/review_station.py", line 139, in <module>
+    choice(page,args.choice)
+  File "/workspace/core/tests/android-full/phone_choice.py", line 112, in choice
+    assert not failures, failures
+           ^^^^^^^^^^^^
+AssertionError: [('library', ['AA', 'AAA'], 0), ('library', ['安心', 'AAA'], 0), ('review', ['AA', 'AAA'], 0), ('review', ['安心', 'AAA'], 0), ('unexplained date exclusion', 'AA'), ('unexplained date exclusion', '安心'), ('unexplained date exclusion', '朋友'), ('unexplained date exclusion', '自主 與 陪伴')]
