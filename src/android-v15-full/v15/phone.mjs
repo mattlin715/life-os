@@ -774,7 +774,7 @@ export function mountPhone(root, state, preferences, host) {
         : "依最近更新排列；先放一放的理解也在這裡。";
     const empty = all.length
       ? kind === "moments" && S().libraryMatch
-        ? "沒有符合的片刻。可以換個標籤，或清除標籤篩選。"
+        ? "目前的查找範圍內沒有符合的片刻。"
         : "沒有符合的內容。可以換個關鍵字，或清除日期條件。"
       : kind === "moments"
         ? "這裡還沒有片刻。想留下時，再慢慢寫。"
@@ -803,6 +803,52 @@ export function mountPhone(root, state, preferences, host) {
                 .includes(q)),
       ),
     );
+  }
+  // Count exclusions before pagination. Keep skipped moments opt-in.
+  function tagScope(review) {
+    const st = S();
+    const ids = new Set((review ? st.match : st.libraryMatch).ids);
+    const hits = st.moments.filter((m) => ids.has(m.revision));
+    const skipped =
+      review && !st.showSkipped ? hits.filter((m) => m.skipReview).length : 0;
+    const listed = review
+      ? filteredMoments().length
+      : listMatches("moments").length;
+    const filter = review ? st.reviewRange : listFilter("moments");
+    const outside = hits.filter(
+      (m) =>
+        !(review && !st.showSkipped && m.skipReview) &&
+        ((filter.from && m.iso < filter.from) ||
+          (filter.to && m.iso > filter.to)),
+    ).length;
+    return {
+      skipped,
+      outside,
+      unmatched: hits.length - skipped - listed - outside,
+    };
+  }
+  function expandTagScope() {
+    const st = S();
+    if (st.page === "library") {
+      Object.assign(listFilter("moments"), {
+        query: "",
+        from: "",
+        to: "",
+        draftFrom: "",
+        draftTo: "",
+        limit: 10,
+      });
+    } else {
+      const from = st.moments.reduce(
+        (day, m) => (m.iso && m.iso < day ? m.iso : day),
+        storyToday,
+      );
+      st.reviewRange = { from, to: storyToday };
+      st.rangeDraft = clone(st.reviewRange);
+      st.momentSearch = "";
+      st.momentLimit = 10;
+    }
+    rerenderSelection();
   }
   function selectionPage() {
     const st = S(),
@@ -2312,6 +2358,8 @@ export function mountPhone(root, state, preferences, host) {
     makeExploration,
     openInsight,
     rerenderSelection,
+    tagScope,
+    expandTagScope,
     defaultRange,
     startReview,
     startTimeReview,

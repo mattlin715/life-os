@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { facets, type Term, validTerms } from "./LocalTerms";
 import type { LocalChange } from "./local";
 import { call } from "./v15/records";
@@ -26,7 +26,9 @@ export function MomentTags(props: Props) {
   const [draft, edit] = useState<Term>(empty);
   const [message, say] = useState("");
   const [busy, lock] = useState(false);
+  const mounted = useRef(false);
   useEffect(() => {
+    mounted.current = true;
     let active = true;
     const selection =
       props.mode === "edit"
@@ -43,6 +45,7 @@ export function MomentTags(props: Props) {
         if (active) say("無法讀取標籤，請重新開啟。");
       });
     return () => {
+      mounted.current = false;
       active = false;
     };
   }, [props]);
@@ -99,9 +102,16 @@ export function MomentTags(props: Props) {
     }
     lock(true);
     try {
-      const ids = await call<string[]>("match_terms", { terms: chosen });
+      // The native API intersects conditions. Keep each exact facet/pair
+      // intact and publish the union only after every lookup has succeeded.
+      const revisions = new Set<string>();
+      for (const tag of chosen) {
+        const matches = await call<string[]>("match_terms", { terms: [tag] });
+        if (!mounted.current) return;
+        for (const id of matches) revisions.add(id);
+      }
       props.apply({
-        ids,
+        ids: [...revisions],
         terms: chosen,
         reasons: chosen.map((t) => facets[t.facet] + " · " + name(t)),
       });
@@ -173,7 +183,7 @@ export function MomentTags(props: Props) {
       ) : !all.length ? (
         <p>還沒有標籤。打開一個片刻，點「標籤」就可以新增。</p>
       ) : (
-        <small>選多個時，只列出同時有這些標籤的片刻。</small>
+        <small>符合任一個所選標籤，就會列出這個片刻。</small>
       )}
       {Object.entries(facets).map(([id, label]) => {
         const tags = all.filter((t) => t.facet === id);
@@ -200,6 +210,7 @@ export function MomentTags(props: Props) {
           )
         );
       })}
+      {busy && <p role="status">正在找片刻…</p>}
       {message && <p role="alert">{message}</p>}
       {(editing || !!all.length) && (
         <button

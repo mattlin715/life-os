@@ -301,7 +301,7 @@ def exercise(page,out,inspect):
     reload()
     tap('start-review')
     shown('review-select')
-    for value,count in [('感受甲',1),('感受乙',0)]:
+    for value,count in [('感受甲',1),('感受乙',2)]:
         tap('find-terms')
         if value=='感受乙':press('感受甲')
         else:press('價值甲 與 價值乙')
@@ -309,6 +309,11 @@ def exercise(page,out,inspect):
         press('查看片刻')
         ready()
         expect(page.locator('[data-choice-moment]')).to_have_count(count)
+    fold('找片刻')
+    field('moment-search','完全沒有這個片刻')
+    expect(page.locator('[data-choice-moment]')).to_have_count(0)
+    field('moment-search','')
+    expect(page.locator('[data-choice-moment]')).to_have_count(2)
     tap('clear-terms')
     expect(page.locator('[data-choice-moment]').first).to_be_visible()
     tap('settings')

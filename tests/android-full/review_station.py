@@ -16,13 +16,14 @@ parser = argparse.ArgumentParser()
 parser.add_argument('binary', type=Path)
 parser.add_argument('dist', type=Path)
 parser.add_argument('--interactive', action='store_true')
+parser.add_argument("--choice", type=Path, help="single facet, union and hidden tag matches")
 parser.add_argument("--tags", type=Path, help="tag selection, answer history and version details")
 parser.add_argument('--thoughts', type=Path, help='single-moment answer and followup regressions')
 parser.add_argument('--feedback', type=Path, help='13A feedback regressions and screenshots')
 parser.add_argument('--direct', type=Path, help='compare built app and HTML without replay')
 parser.add_argument('--verify', type=Path, help='additional headless native UI assertions')
 args = parser.parse_args()
-if sum(bool(v) for v in (args.verify,args.direct,args.interactive,args.feedback,args.thoughts,args.tags))>1:
+if sum(bool(v) for v in (args.verify,args.direct,args.interactive,args.feedback,args.thoughts,args.tags,args.choice))>1:
     parser.error('Headless assertions cannot run during a Founder walkthrough.')
 origin = 'http://127.0.0.1:4255/'
 files = {'': (args.dist/'index.html').read_bytes()}
@@ -107,11 +108,42 @@ try:
           const node=document.createElement('dialog');
           const title=document.createElement('h2');title.textContent='合成匯出核對 · 未寫入檔案';
           const close=document.createElement('button');close.textContent='關閉核對文件';
-          close.onclick=()=>node.close();node.onclose=()=>node.remove();
+          close.onclick=()=>node.close();
           const text=document.createElement('pre');text.style='white-space:pre-wrap;overflow-wrap:anywhere';
           text.textContent=JSON.stringify(result.document,null,2);
-          node.append(title,close,text);document.body.append(node);node.showModal();
-          return {state:'cancelled'};
+          // The station has no Android document picker. Render only the already
+          // confirmed, validated document. Keep the complete payload inspectable.
+          const doc=result.document;
+          const add=(tag,value)=>{
+            const el=document.createElement(tag);
+            el.textContent=value;
+            node.append(el);
+          };
+          node.style='width:min(90vw,420px);max-height:88dvh;box-sizing:border-box;overflow-wrap:anywhere;white-space:pre-wrap;border:1px solid #c7d7df;border-radius:20px;padding:20px;line-height:1.6';
+          close.style='min-height:44px;border:1px solid #c7d7df;border-radius:9px;background:white;color:#245465;padding:8px 14px;font:inherit';
+          node.append(title,close);
+          add('p','以下節錄目前的片刻和理解。完整檔案是 JSON，不能用來換機還原。');
+          const names=new Map(doc.momentTitles.map(t=>[t.revision,t.title]));
+          for(const [label,rows,field] of [
+            ['片刻',doc.sourceRevisions,'content'],
+            ['理解',doc.understandingRevisions,'body']
+          ]){
+            const current=rows.filter(r=>r.is_current && r.contentState==='present');
+            add('h3',label+' · '+current.length);
+            for(const row of current){
+              const name=row.title||names.get(row.id);
+              if(name && name!==row[field])add('strong',name);
+              add('p',row[field]);
+            }
+          }
+          const raw=document.createElement('details');
+          const label=document.createElement('summary');
+          label.textContent='查看完整 JSON';
+          raw.append(label,text);node.append(raw);
+          return new Promise(resolve=>{
+            node.onclose=()=>{node.remove();resolve({state:'cancelled'});};
+            document.body.append(node);node.showModal();
+          });
         }};
         document.addEventListener('DOMContentLoaded',()=>{
           const note=document.createElement('aside');
@@ -133,6 +165,10 @@ try:
                     if not page.is_closed():
                         raise
                     break
+        elif args.choice:
+            from phone_choice import choice
+            choice(page,args.choice)
+            assert not errors and not denied,(errors,denied)
         elif args.tags:
             from phone_tags import tags
             tags(page,args.tags,lambda: native("v15_core",{"request":{"op":"inspect"}}))
@@ -168,7 +204,12 @@ try:
             tap('設定')
             tap('查看版本與匯出')
             tap('確認匯出全部記錄，選擇位置')
-            expect(page.get_by_role('dialog').last).to_contain_text('"coreDecisions"')
+            preview=page.get_by_role('dialog').last
+            expect(preview.get_by_text('合成散步片刻',exact=True)).to_be_visible()
+            expect(preview.locator('pre')).not_to_be_visible()
+            preview.get_by_text('查看完整 JSON',exact=True).click()
+            expect(preview.locator('pre')).to_be_visible()
+            expect(preview).to_contain_text('"coreDecisions"')
             expect(page.get_by_role('dialog').last).not_to_contain_text('離線測試問題')
             tap('關閉核對文件')
             assert not denied and not errors,(errors,denied)

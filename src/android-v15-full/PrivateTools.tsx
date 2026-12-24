@@ -157,7 +157,7 @@ export function PrivateTools({
             <>
               <p>
                 這是 {new Date(doc.exportedAt).toLocaleString("zh-TW")}{" "}
-                的本機快照。
+                的本機快照。展開下方記錄就能讀原文、版本和出處。
               </p>
               <label>
                 哪類記錄
@@ -269,8 +269,16 @@ export function PrivateTools({
               <DecisionHistory doc={doc} lang={lang} />
               <h3>匯出全部記錄</h3>
               <p>
-                包含未篩選的歷史、作者、出處、本人決策與傳送紀錄，也會包含選填的私人標籤。不含小提醒、金鑰或未存草稿。外部副本無法撤回，請選擇私密的本機位置。此
-                JSON 無法用來還原。
+                這份 JSON 供程式核對記錄與出處。換手機時無法用它匯入或還原。
+              </p>
+              <p>
+                檔案包含 {doc.sourceRevisions.length} 個片刻版本、
+                {doc.understandingRevisions.length} 個理解版本及{" "}
+                {doc.recordRevisions.length}{" "}
+                個問答與參考版本，包含已清除的版本標記。
+              </p>
+              <p>
+                匯出不受上方篩選影響，包含歷史、作者、出處、本人決定、傳送紀錄與私人標籤。不含小提醒、金鑰、未存草稿或已清除的原文。外部副本無法撤回，請選擇私密的本機位置。
               </p>
               <button
                 disabled={busy}

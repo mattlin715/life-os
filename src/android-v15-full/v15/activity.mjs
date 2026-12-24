@@ -321,7 +321,32 @@ export async function start(root) {
         finder.after(area);
         button(area, "find-terms", "用標籤找片刻");
         if (filter) {
-          note(area, filter.reasons.join("、"));
+          note(area, filter.reasons.join(" 或 "));
+          const { outside, unmatched, skipped } = api.tagScope(review);
+          const hidden = [];
+          if (outside) hidden.push(outside + " 個在日期範圍外");
+          if (unmatched) hidden.push(unmatched + " 個不符合關鍵字");
+          if (skipped) hidden.push(skipped + " 個已設為略過");
+          if (hidden.length) {
+            const status = note(
+              area,
+              "符合標籤的片刻中，" + hidden.join("，") + "。",
+            );
+            status.setAttribute("role", "status");
+            if (outside || unmatched) {
+              const query = review
+                ? s.momentSearch
+                : s.listFilters.moments.query;
+              const range = review ? s.reviewRange : s.listFilters.moments;
+              const label = [
+                range.from || range.to ? "查看所有日期" : "",
+                query?.trim() ? "清除關鍵字" : "",
+              ]
+                .filter(Boolean)
+                .join("並");
+              button(area, "expand-tag-scope", label);
+            }
+          }
           button(area, "clear-terms", "清除標籤篩選");
         }
       }
@@ -878,6 +903,8 @@ export async function start(root) {
         }
         return;
       }
+      case "expand-tag-scope":
+        return api.expandTagScope();
       case "find-terms":
       case "clear-terms": {
         const library = st.page === "library";
