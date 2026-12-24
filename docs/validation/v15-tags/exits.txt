@@ -1,0 +1,37 @@
+red = pre-change R3, first four assertions
+intermediate tags4 (time field) 1
+all 0
+build4 0
+build5 0
+build6 0
+direct4 0
+direct5 0
+direct6 0
+embed5 0
+embed6 0
+feedback4 0
+feedback5 0
+feedback6 0
+host 0
+rebuild 0
+red 1
+resume 0
+smoke4 0
+smoke5 0
+smoke6 0
+tags4 (settings navigation) 1
+tags4b 1
+tags5 1
+tags6 1
+tags6b 1
+tags6c 0
+thoughts4 0
+thoughts5 0
+thoughts6 0
+types4 0
+types5 0
+unit4 0
+unit5 0
+verify4 0
+verify5 0
+verify6 0

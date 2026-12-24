@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/core/tests/android-full/review_station.py", line 138, in <module>
+    tags(page,args.tags,lambda: native("v15_core",{"request":{"op":"inspect"}}))
+  File "/workspace/core/tests/android-full/phone_tags.py", line 31, in tags
+    assert not defects,defects
+           ^^^^^^^^^^^
+AssertionError: [('management', ['toggle-moment-skip', 'delete-moment', 'terms', 'answers', 'other']), 'no direct tags', 'no library tag picker', 'no direct versions']

@@ -1,0 +1,3 @@
+03 · exact source, author, dependency, time, correction, provider, model, prompt, packet and use limits in three languages passed.
+04 · correction, selective purge and group removal, including cancel, passed.
+02 · empty, four facets, reuse, reverse pair, no typing, 2/1/0, cancel, dates, selection and stale tags passed.

@@ -1,0 +1,20 @@
+Full Rust filter (included in all)
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 279 filtered out; finished in 14.62s
+
+Full Rust suite
+test result: ok. 292 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 221.74s
+
+Full TypeScript exit 0 and Vitest
+ Test Files  68 passed (68)
+      Tests  634 passed (634)
+   Start at  03:13:51
+   Duration  77.79s (transform 4.92s, setup 0ms, collect 12.27s, tests 6.84s, environment 27ms, prepare 17.66s)
+
+Vite Full
+✓ built in 5.63s
+Android dev
+warning: `life-os` (lib) generated 122 warnings
+    Finished `dev` profile [unoptimized] target(s) in 1m 12s
+/dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, for Android 24, built by NDK r30 (16248370), not stripped
+663a9405b5d27f038c1ceadfd8b85c4a70670a145af52286160cf5f19d50e5b8  /dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so
+17 /workspace/full/tags/embed6.log
