@@ -8,6 +8,11 @@ def choice(page, out):
     dialog = page.locator('dialog')
 
     def tap(act):
+        if act in ('find-terms', 'clear-terms'):
+            fold = page.locator('[data-fold="list-find-moments"],[data-fold="find-moments"]')
+            fold.wait_for(state='visible')
+            if not fold.evaluate('n=>n.open'):
+                fold.locator('summary').first.click()
         page.locator(f'[data-act="{act}"]:visible').first.click()
 
     def press(label):

@@ -6,6 +6,11 @@ from inspect_export import validate
 def exercise(page,out,inspect):
     out.mkdir(parents=True,exist_ok=True)
     def tap(act):
+        if act in ('find-terms', 'clear-terms'):
+            fold = page.locator('[data-fold="list-find-moments"],[data-fold="find-moments"]')
+            fold.wait_for(state='visible')
+            if not fold.evaluate('n=>n.open'):
+                fold.locator('summary').first.click()
         page.locator(f'[data-act="{act}"]:visible').first.click()
     def press(name):
         page.get_by_role('button',name=name,exact=True).last.click()

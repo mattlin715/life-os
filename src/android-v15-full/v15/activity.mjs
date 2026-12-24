@@ -301,7 +301,12 @@ export async function start(root) {
       }
     }
     if (s.page === "entry") {
-      button(screen.querySelector("[data-reading-moment]"), "terms", "標籤");
+      const title = screen.querySelector("h1");
+      const heading = document.createElement("div");
+      heading.className = "moment-heading";
+      title.replaceWith(heading);
+      heading.append(title);
+      button(heading, "terms", "為片刻分類", "classify-moment");
       if (api.M(s.entryId)?.answers?.length)
         button(
           screen.querySelector("[data-thought-records]"),
@@ -316,18 +321,25 @@ export async function start(root) {
       );
       const filter = review ? s.match : s.libraryMatch;
       if (finder) {
-        const area = document.createElement("div");
-        area.className = "stack";
-        finder.after(area);
-        button(area, "find-terms", "用標籤找片刻");
+        const group = document.createElement("div");
+        group.className = "classify-search";
+        finder.querySelector(".search-row").after(group);
+        button(group, "find-terms", "按分類找片刻", "classify-moment");
         if (filter) {
-          note(area, filter.reasons.join(" 或 "));
+          finder
+            .querySelector("summary")
+            .append(" · 已選 " + filter.terms.length + " 個標籤");
+          note(group, filter.reasons.join(" 或 "));
+          button(group, "clear-terms", "清除標籤篩選");
           const { outside, unmatched, skipped } = api.tagScope(review);
           const hidden = [];
           if (outside) hidden.push(outside + " 個在日期範圍外");
           if (unmatched) hidden.push(unmatched + " 個不符合關鍵字");
           if (skipped) hidden.push(skipped + " 個已設為略過");
           if (hidden.length) {
+            const area = document.createElement("div");
+            area.className = "stack";
+            finder.after(area);
             const status = note(
               area,
               "符合標籤的片刻中，" + hidden.join("，") + "。",
@@ -347,7 +359,6 @@ export async function start(root) {
               button(area, "expand-tag-scope", label);
             }
           }
-          button(area, "clear-terms", "清除標籤篩選");
         }
       }
     }
@@ -918,6 +929,17 @@ export async function start(root) {
           if (library) st.listFilters.moments.limit = 10;
           else st.momentLimit = 10;
           api.rerenderSelection();
+          const finder = root.querySelector(
+            library
+              ? '[data-fold="list-find-moments"]'
+              : '[data-fold="find-moments"]',
+          );
+          if (finder) {
+            finder.open = false;
+            finder
+              .querySelector("summary")
+              .scrollIntoView({ block: "nearest" });
+          }
         }
         return;
       }

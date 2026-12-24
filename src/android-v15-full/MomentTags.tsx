@@ -63,6 +63,8 @@ export function MomentTags(props: Props) {
   const changed =
     next.length !== data.terms.length ||
     data.terms.some((t) => !keys.has(key(t)));
+  const savedKeys = new Set(data.terms.map(key));
+  const removing = editing && data.terms.some((t) => !keys.has(key(t)));
   const all = [
     ...new Map([...options, ...chosen].map((t) => [key(t), t])).values(),
   ];
@@ -79,7 +81,8 @@ export function MomentTags(props: Props) {
   }
   function add() {
     if (!writing || !valid) return;
-    list([...options, pending]);
+    // A new label exists only on this moment. Until saved it belongs to
+    // chosen, never the reusable list: removing it must leave no ghost chip.
     select(next);
     edit({ ...empty, facet: draft.facet });
     say("");
@@ -122,7 +125,7 @@ export function MomentTags(props: Props) {
   }
   return (
     <section className="moment-tags">
-      <h2>{editing ? "這個片刻的標籤" : "用標籤找片刻"}</h2>
+      <h2>{editing ? "為這個片刻分類" : "按分類找片刻"}</h2>
       {editing ? (
         <form
           className="stack"
@@ -131,6 +134,9 @@ export function MomentTags(props: Props) {
             add();
           }}
         >
+          <small>
+            用主題、情緒、關係或價值衝突來標記，以後回看時就能按分類找回這個片刻。
+          </small>
           <div className="tag-fields">
             <select
               aria-label="標籤類別"
@@ -181,7 +187,7 @@ export function MomentTags(props: Props) {
           )}
         </form>
       ) : !all.length ? (
-        <p>還沒有標籤。打開一個片刻，點「標籤」就可以新增。</p>
+        <p>還沒有標籤。打開一個片刻，點標題旁的「為片刻分類」就可以新增。</p>
       ) : (
         <small>符合任一個所選標籤，就會列出這個片刻。</small>
       )}
@@ -192,24 +198,48 @@ export function MomentTags(props: Props) {
             <div key={id}>
               <h3>{label}</h3>
               <div className="tag-chips">
-                {tags.map((t) => (
-                  <button
-                    key={key(t)}
-                    type="button"
-                    aria-pressed={keys.has(key(t))}
-                    aria-label={name(t)}
-                    disabled={busy}
-                    onClick={() => toggle(t)}
-                  >
-                    {keys.has(key(t)) ? "✓ " : ""}
-                    {name(t)}
-                  </button>
-                ))}
+                {tags.map((t) => {
+                  const selected = keys.has(key(t));
+                  const erase = editing && selected;
+                  const restore = editing && !selected && savedKeys.has(key(t));
+                  const action = erase ? "刪除" : restore ? "復原" : "";
+                  return (
+                    <button
+                      key={key(t)}
+                      type="button"
+                      className={restore ? "tag-restore" : undefined}
+                      aria-pressed={selected}
+                      aria-label={
+                        action
+                          ? action + label + "標籤「" + name(t) + "」"
+                          : name(t)
+                      }
+                      disabled={busy}
+                      onClick={() => toggle(t)}
+                    >
+                      {restore ? "復原 " : !editing && selected ? "✓ " : ""}
+                      {name(t)}
+                      {erase && (
+                        <span className="tag-delete" aria-hidden="true">
+                          {" "}
+                          ×
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )
         );
       })}
+      {editing && removing ? (
+        <small role="status">
+          保存後只從這個片刻刪除。其他片刻仍在使用的標籤會留在清單中。
+        </small>
+      ) : editing && chosen.length > 0 ? (
+        <small>點已選標籤上的 × 可以刪除。</small>
+      ) : null}
       {busy && <p role="status">正在找片刻…</p>}
       {message && <p role="alert">{message}</p>}
       {(editing || !!all.length) && (
@@ -225,7 +255,7 @@ export function MomentTags(props: Props) {
           {editing
             ? next.length
               ? "保存標籤"
-              : "確認清空標籤"
+              : "確認刪除這個片刻的全部標籤"
             : chosen.length
               ? "查看片刻"
               : "清除標籤篩選"}

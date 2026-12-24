@@ -755,7 +755,7 @@ export function mountPhone(root, state, preferences, host) {
         : "",
     ].filter(Boolean);
     const body = `<div class="search-row"><label for="v15-${kind}-query">搜尋名字或${kind === "moments" ? "內文" : "目前的理解內容"}</label><input id="v15-${kind}-query" type="search" data-list-query="${kind}" data-instance="list-${kind}-query" value="${escape(f.query)}" placeholder="輸入關鍵字"></div>${kind === "insights" ? `<div class="stack"><label for="v15-${kind}-basis">依哪個日期查找？</label><select id="v15-${kind}-basis" data-list-basis="${kind}" data-instance="list-${kind}-basis"><option value="created" ${f.basis === "created" ? "selected" : ""}>建立日期</option><option value="updated" ${f.basis === "updated" ? "selected" : ""}>最近更新日期</option></select></div>` : '<p class="setting-note">日期依片刻的記錄時間，修改文字不會改動記錄日期。</p>'}<div class="range-fields"><div class="stack"><label for="v15-${kind}-from">從哪一天（可留白）</label><input type="date" id="v15-${kind}-from" max="${storyToday}" value="${f.draftFrom}" data-list-date="${kind}" data-date-side="draftFrom"></div><div class="stack"><label for="v15-${kind}-to">到哪一天（可留白）</label><input type="date" id="v15-${kind}-to" max="${storyToday}" value="${f.draftTo}" data-list-date="${kind}" data-date-side="draftTo"></div></div><p class="setting-note">日期包含當天；留白不限範圍。${kind === "insights" ? "只搜尋目前保存的理解，不搜尋 AI 回覆或舊版本。" : ""}</p><p id="v15-${kind}-error" role="alert">${validListRange(f) ? "" : "請選擇有效日期，起日不晚於迄日，且不超過今天。"}</p><button type="button" data-act="list-apply" data-kind="${kind}" class="cursor-interaction" ${validListRange(f) ? "" : "disabled"}>套用日期範圍</button>`;
-    return `<div class="list-find-tools"><details class="list-find" data-fold="list-find-${kind}" ${f.open ? "open" : ""}><summary class="cursor-interaction">找${noun} · ${active ? parts.join(" · ") : "搜尋與日期"}</summary><div class="stack">${body}</div></details>${active ? `<button type="button" data-act="list-clear" data-kind="${kind}" class="quiet cursor-interaction">清除查找條件</button>` : ""}</div>`;
+    return `<div class="list-find-tools"><details class="list-find" data-fold="list-find-${kind}" ${f.open ? "open" : ""}><summary class="cursor-interaction">找${noun} · ${active ? parts.join(" · ") : kind === "moments" ? "搜尋、分類與日期" : "搜尋與日期"}</summary><div class="stack">${body}</div></details>${active ? `<button type="button" data-act="list-clear" data-kind="${kind}" class="quiet cursor-interaction">清除查找條件</button>` : ""}</div>`;
   }
   function collectionPage(kind) {
     const f = listFilter(kind),
@@ -877,7 +877,7 @@ export function mountPhone(root, state, preferences, host) {
           ]
             .filter(Boolean)
             .join(" · ")
-        : "搜尋與日期");
+        : "搜尋、分類與日期");
     const findBody = `<div class="search-row"><label for="v15-moment-search">搜尋片刻</label><input type="search" id="v15-moment-search" data-instance="moment-search" placeholder="搜尋名字或內文" value="${escape(st.momentSearch || "")}"></div>${rangeForm}`;
     const filter = st.onlySelected
       ? '<p class="setting-note">目前只列出已選片刻；原本的' +

@@ -8,6 +8,11 @@ def tags(page,out,inspect):
     screen=page.locator('#v15-screen')
     dialog=page.locator('dialog')
     def tap(act):
+        if act in ('find-terms', 'clear-terms'):
+            fold = page.locator('[data-fold="list-find-moments"],[data-fold="find-moments"]')
+            fold.wait_for(state='visible')
+            if not fold.evaluate('n=>n.open'):
+                fold.locator('summary').first.click()
         page.locator(f'[data-act="{act}"]:visible').first.click()
     def press(label):
         dialog.get_by_role('button',name=label,exact=True).last.click()
@@ -25,7 +30,9 @@ def tags(page,out,inspect):
         defects.append(('management',keys))
     if not screen.locator('[data-act=terms]').is_visible():defects.append('no direct tags')
     tap('nav-library')
-    if not screen.locator('[data-act=find-terms]').is_visible():defects.append('no library tag picker')
+    finder=screen.locator('details[data-fold=list-find-moments] [data-act=find-terms]')
+    expect(finder).to_have_count(1)
+    expect(finder).to_be_hidden()
     tap('settings')
     if not screen.locator('[data-act=versions]').is_visible():defects.append('no direct versions')
     assert not defects,defects
