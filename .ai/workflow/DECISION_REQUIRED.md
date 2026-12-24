@@ -4,12 +4,12 @@ Status: open
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
-- Created at: 2026-12-24T04:05:48.708261+00:00
-- Updated at: 2026-12-24T04:05:48.708261+00:00
+- Created at: 2026-12-24T15:13:50.174512+00:00
+- Updated at: 2026-12-24T15:13:50.174512+00:00
 
 ## Decision ID
 
-V15-FULL-13A-R4
+V15-FULL-13A-R5
 
 ## Sprint ID
 
@@ -17,11 +17,11 @@ v15-android-core-experience
 
 ## Decision Summary
 
-本輪產品 48ed1a701db269dbcdcdcf256102ffc6c784160c，證據 7ca0f828b863908155c979c588275ac3392f95a4。第三輪本人通過①版本與拒絕。②標籤已修改。③出處依賴與④更正清除依指示由工程代驗，已分別記錄。⑤完整匯出待回報。參見 docs/validation/v15-tags/MANUAL.md。
+產品 8a8a18509e3d50bec614abee5b4381b58000a6a4，證據 3be650eae202d33285f82cb041beec250d19c291。依第四輪回報，②改為任一標籤並顯示排除原因。⑤本人確認匯出操作 OK。匯出用途已說明，換機尚未授權。詳見 docs/validation/v15-tag-choice/MANUAL.md。
 
 ## Why Automation Stopped
 
-架構 12 第 37 行規定五項均需實作、自動驗證及本人查核。工程代驗不會自行取代本人手動驗收。保留 V15-FULL-02 A 的門檻。
+②仍需本人查看新版查找。③④依本人指示由工程代驗，架構 12 第 37 行的本人手動要求仍有效，未自行變更。
 
 ## Relevant Constitution Clauses
 
@@ -37,15 +37,15 @@ ADR-0010 的 13A 和 11B、ADR-0011 與既核定的 0014 限定工程。ADR-0013
 
 ## Available Options
 
-在原對話要求「開啟 13A 查核」。只需回報②和⑤通過、發現問題或尚未操作。可暫緩。若希望改變門檻接受委託驗證，需另行明示核定適用範圍。
+在原對話要求「開啟 13A 查核」。只需回報②通過、發現問題或尚未操作。可暫緩。
 
 ## Benefits
 
-保留已通過的本人結果。省去重複操作，讓本人集中查看標籤與匯出。
+分清相似標籤、保留已勾選片刻，列明被日期及其他條件擋住的原因。保留先前查核結果。
 
 ## Risks
 
-工程代驗並非本人觀感，合成記憶體匯出不能證明實機選檔及寫入。畫面核對不證明模型品質。
+四類單選未重現部分漏找，待本人確認。合成匯出操作不能證明換機能力，代驗身分仍與本人查核不同。
 
 ## Reversibility
 
@@ -57,7 +57,7 @@ ADR-0010 的 13A 和 11B、ADR-0011 與既核定的 0014 限定工程。ADR-0013
 
 ## Orchestrator Recommendation
 
-依本次意見只核對②新版操作與⑤匯出。①無須重做。③④不要求重做，代驗身分保留。不得自動解除 13A。
+先確認②。①、⑤免重複。③④依委託工程代驗不要求重做。換機方案獨立評估，不自行新增還原。
 
 ## Default Safe Action
 
@@ -69,7 +69,7 @@ ADR-0010 的 13A 和 11B、ADR-0011 與既核定的 0014 限定工程。ADR-0013
 
 ## Exact Founder Response Needed
 
-請依 docs/validation/v15-tags/MANUAL.md 回報②與⑤實際結果即可。開啟視窗和繼續工作均不算通過。若另有治理決定，需明示是否只對本次③④接受工程代驗作為手動查核替代，未核定前維持原門檻。
+請依 docs/validation/v15-tag-choice/MANUAL.md 回報②實際結果。若另有治理決定，請明示是否僅就本次③④接受工程代驗作為本人手動查核的替代。未核定前維持原門檻。
 
 ## Resolution Status
 

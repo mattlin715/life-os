@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
-  "state_revision": 55,
-  "last_event_id": "v15-android-core-experience:0055",
-  "last_event_hash": "f75d1a562021d6b520523e56764288b3161fcfa3c6853242e8d7970711b6be4c",
+  "state_revision": 60,
+  "last_event_id": "v15-android-core-experience:0060",
+  "last_event_hash": "bcf6449ab849467e2bc2e10a6d773103272879cb1c97f64e88cc32e2172fe316",
   "sprint_id": "v15-android-core-experience",
   "mission_title": "Life OS v15 Android — Core Experience",
   "status": "human_decision_required",
@@ -11,18 +11,18 @@
   "review_cycle": 2,
   "max_review_cycles": 3,
   "human_approval_required": true,
-  "blocking_reason": "本人第三輪已通過①。請查核新版②與⑤。③④依委託工程代驗，無自行替代架構手動驗收。",
+  "blocking_reason": "等待本人查看新版 OR 查找與單選漏找提示。換機與匯入未核定。保留原有驗證身分與門檻。",
   "blocked_phase": "implementation",
   "resume_phase": "implementation",
   "active_decision_ids": [
-    "V15-FULL-13A-R4"
+    "V15-FULL-13A-R5"
   ],
   "decision_resolution": null,
   "last_completed_phase": "implementation",
-  "next_action": "Preserve R3 item 1 passed. Await R4 items 2 and 5. Items 3 and 4 delegated engineering only. Hold 13A, 11B, Phase 4 and 14B.",
+  "next_action": "Await item 2 Founder feedback. Preserve R3 item 1 and R4 item 5 operation OK. Items 3 and 4 are engineering proxy checks only. Hold 13A, 11B, Phase 4 and 14B.",
   "base_branch": "develop",
   "working_branch": "codex/v15-android-full-experience",
-  "repository_head": "7ca0f828b863908155c979c588275ac3392f95a4",
+  "repository_head": "3be650eae202d33285f82cb041beec250d19c291",
   "working_tree_digest": "26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e",
   "artifacts": {
     "current_mission": "ready",
@@ -50,5 +50,5 @@
     }
   },
   "created_at": "2026-12-19T21:16:04.784Z",
-  "updated_at": "2026-12-24T04:05:48.955Z"
+  "updated_at": "2026-12-24T15:13:50.690Z"
 }
