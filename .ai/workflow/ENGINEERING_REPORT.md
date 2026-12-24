@@ -5,99 +5,99 @@ Status: in_progress
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: senior_product_engineer
-- Repository HEAD implemented: 01656c4c25adf9eb4b59b76828c4051477e17b50
+- Repository HEAD implemented: a4aea5c355580eac9adbb194c29387c9a6044465
 - Working-tree digest implemented: 26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e
 - Created at: 2026-12-19T21:39:32.179177+00:00
-- Updated at: 2026-12-24T16:06:48.931223+00:00
+- Updated at: 2026-12-24T16:36:58.182740+00:00
 
 ## Implementation Summary
 
-依 V15-FULL-13A-R5 本人回報改善片刻分類。產品 6d1261bc1bb5e7fffd9248c8bec5f3c9dde9cc7b，證據 01656c4c25adf9eb4b59b76828c4051477e17b50。①②本人通過，⑤本人確認匯出操作 OK，③④工程代驗。
+V15-FULL-13A-R6 A 依本人原話登記，只替代本次③④。現有五項合成查核處置支援提出 11B 精確方案。資料設計及證據 a4aea5c355580eac9adbb194c29387c9a6044465，產品仍為 6d1261bc1bb5e7fffd9248c8bec5f3c9dde9cc7b。
 
 ## Existing System Areas Inspected
 
-查閱 Phase 3 路線圖、架構 11 與 12、V15-FULL-02 A、原生 core_filter_terms 的當前版本清單、手機分類及兩處查找。
+原型三入口、手機 activity.mjs、固定 15003、Android Full 原生測試、架構 11、12、ADR-0010、0011 和各輪 13A 處置。
 
 ## Files Added
 
-tests/android-full/phone_classify.py、docs/validation/v15-classify。
+docs/validation/v15-11b 的提案、查核表、原件走讀、記憶體 SQL、R6 決策與結果。
 
 ## Files Modified
 
-MomentTags.tsx、v15/activity.mjs、phone.mjs、native.css、review_station.py、phone_choice.py、phone_native.py、phone_tags.py。
+僅工作流程文件及官方事件。產品與治理工具未變。
 
 ## Files Deleted
 
-無刪除既有產品或證據檔案。
+無。
 
 ## Behavior Changed
 
-片刻標題旁加入「為片刻分類」。已選項可明確刪除、復原或取消，清空時需明確確認。列表與一起回看統一從「搜尋、分類與日期」展開，保留多選任一符合。
+產品維持原有路徑，尚未提供多來源 AI。原件三條合成路徑及既有程式分歧已定位。
 
 ## Data Model Impact
 
-單片刻當前版本保存，保留 generation、CAS、交易及 receipt。無全域刪除、無新表，保留 15003 與 R1。
+提議 15004 合成新庫八表、七種原生命令，DDL SHA-256 374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2，未接入 runtime。
 
 ## Migration Impact
 
-無遷移、正式寫入或既有裝置操作。
+不執行遷移、不開既有庫，提案保留同身分全空准入、限定 R1、失敗保全及停用回復。
 
 ## Provenance Impact
 
-依精確片刻版本維護本人選填的四類特徵，不自動重綁或補猜。同名詞仍有其他片刻使用時繼續可選。
+精確來源和角色、作者、接受及改版分離。失效只保留本人已接受現行文字和非內容出處。未接受內容限會話。
 
 ## Historical Context Impact
 
-保留 R5 的任一符合、精確詞與價值配對、去重、日期、關鍵字、略過及排除說明。最後一處使用移除後可選清單自動更新。
+每次明選一層、限定 3B 本人觀點及 6A 可逐項排除。兩件限差異，三件另查時間及充分性，非比較提問和起草另列用途待核。
 
 ## Consent Impact
 
-明示保存才更新標籤，取消及復原不改原資料。未變更匯出或匯入權限。
+比較、提問與起草各次獨立揭露，只准一個目的、精確內容和一次消耗。保留 14B 本人矩陣。
 
 ## Provider Transmission Impact
 
-無真實模型、憑證或費用，未新增傳輸或診斷內容。
+無真實模型、金鑰、外送或新增費用。候選工程需安全 BYOK、合格額度、正式版本及逐次同意。
 
 ## Tests Added
 
---classify 驗證標題位置、兩個收合區、窄螢幕、刪除、取消、復原、共用標籤與移除後重新載入。
+baseline.py、check_design.py、original.py，分列既有契約、擬議結構與原件走讀。
 
 ## Tests Executed
 
-Full Vite、TypeScript、Vitest、原生 core_local_filter、Chromium 合成查核、原始 HTML 寫片刻比對及 ARM64 dev 嵌入檢查。
+核對四包證據、R6 station、重跑 full_local_tests 與 --tags、原件三路、SQLite 基線及擬議約束、工作流程驗證。
 
 ## Verification Results
 
-R5 四項介面問題先重現。初次新介面測試沒有等待查找區就緒，加入等待後通過。最終各項 exit 0，68 檔 634 項、原生兩項、分類四組、查找 21 組、19 頁走讀、32 個匯出區段、前輪 18 項、10 對寫片刻圖片與 17 份嵌入檔案。
+最終各項 exit 0，原生 11 過 287 未選，--tags 三組與 R6 相同，HTML 三路，15003 五項新用途拒絕，15004 退回 51 項及五組正向檢查。初始佔位摘要和 fixture 欄位數已修正，首次恢復命令缺決策引用被拒後按 66 合法恢復。
 
 ## Manual Verification Required
 
-③④委託工程查核完成。是否只限本次 13A 接受代驗替代本人手動要求仍待明示。保留①②及⑤操作結果，未推論已驗證正式寫檔或換機。
+①②本人通過，⑤本人確認匯出操作。③④為明示接受代驗。未驗證實機寫檔、換機、14B、架構 12 第 16B 或正式啟用。
 
 ## Documentation Updates
 
-docs/validation/v15-classify 記錄第五輪原話、分類依據、刪除範圍、腳本與介面證據。
+docs/validation/v15-11b/README.md、CONTRACT.md 及 VERIFY.md。
 
 ## ADR Impact
 
-無 ADR 變動。保留 13A、11B、14B、16B、ADR-0013、R3、M2-D／036。
+維持 ADR 狀態。11B 精確工程待決，保留 14B、15B、16B、ADR-0013、R3 和 M2-D／036。
 
 ## Deviations From Plan
 
-依本人回報調整原始 HTML 以外的分類入口，沿用受限的本機檢索和單片刻編輯範圍。
+納入一片刻帶本人理解的非比較提問提案，沒有將理解計為另一事件或自動更動白名單。
 
 ## Known Limitations
 
-無跨片刻批次刪除。無新 APK、Windows canonical、正式環境或真實模型驗證。
+本輪沒有實作 15004 或跨經驗傳輸，沒有新 Windows canonical、Android 包、裝置或真實 S1–S3 結果。
 
 ## Remaining Risks
 
-Android ARM64 dev 編譯 122 則警告。合成站不能確認實機輸入、Keystore、系統選檔或模型品質。
+SQL 檢查不能證明 native 准入、內容充分性、真實計時器、完整刪除與模型品質。身分不符不得原地更新。
 
 ## Git State
 
-專用 codex/v15-android-full-experience，產品與證據分別固定。歷史 Windows 結果僅屬原來源。
+專用 codex/v15-android-full-experience。R6 工程證據 01656c4c25adf9eb4b59b76828c4051477e17b50。未改 develop 或 main。
 
 ## Engineer Completion Status
 
-工程進行中。V15-FULL-13A-R6 待決定。未進入 11B、Phase 4 或 14B，未宣告驗收、結案、封存、合併或發布。
+工程進行中。待 V15-FULL-11B 精確核定，未進正式啟用、驗收、合併或發布。

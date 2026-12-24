@@ -1,33 +1,28 @@
 {
   "schema_version": "1.1",
-  "state_revision": 67,
-  "last_event_id": "v15-android-core-experience:0067",
-  "last_event_hash": "b38845ef9a8e5c965c644f7004e6fcd3b051bca2928622076d207f887a434504",
+  "state_revision": 70,
+  "last_event_id": "v15-android-core-experience:0070",
+  "last_event_hash": "798e183dfad09e5554590f5a2c9d57523672bc5e7fd8bc2924b15e32ed6dc3ef",
   "sprint_id": "v15-android-core-experience",
   "mission_title": "Life OS v15 Android — Core Experience",
-  "status": "implementation",
-  "current_phase": "implementation",
-  "current_role": "senior_product_engineer",
+  "status": "human_decision_required",
+  "current_phase": "human_decision_required",
+  "current_role": "orchestrator",
   "review_cycle": 2,
   "max_review_cycles": 3,
-  "human_approval_required": false,
-  "blocking_reason": null,
-  "blocked_phase": null,
-  "resume_phase": null,
-  "active_decision_ids": [],
-  "decision_resolution": {
-    "status": "resolved",
-    "exact_founder_response": "我核定 V15-FULL-13A-R6 A，僅本次③④以工程代驗替代本人手動查核。請繼續。",
-    "selected_option": "A",
-    "authorized_scope": "僅本次 Full 合成 13A 的③出處與依賴及④更正與清除，以固定工程代驗替代本人手動查核。保留①②及⑤匯出操作結果。可提 11B 精確方案。未代簽本人親測，未授權 11B 實作、14B、正式啟用、外傳、額外費用或發布。",
-    "decided_at": "2026-12-24T16:27:48.222Z",
-    "evidence_reference": "V15-FULL-13A-R6"
-  },
-  "last_completed_phase": "human_decision_required",
-  "next_action": "Bind all five scoped 13A results, then produce an exact synthetic-only 11B proposal. Preserve 14B, 15B and 16B.",
+  "human_approval_required": true,
+  "blocking_reason": "ADR-0010 and architecture 11 require a separate checkpoint before implementing these exact contracts.",
+  "blocked_phase": "implementation",
+  "resume_phase": "implementation",
+  "active_decision_ids": [
+    "V15-FULL-11B"
+  ],
+  "decision_resolution": null,
+  "last_completed_phase": "implementation",
+  "next_action": "Await the Founder decision on V15-FULL-11B. No 15004 runtime, migration or new transmission before authorization. Preserve 14B.",
   "base_branch": "develop",
   "working_branch": "codex/v15-android-full-experience",
-  "repository_head": "53076724fc39c720b75a9f60e79178e2bca4d7e8",
+  "repository_head": "a4aea5c355580eac9adbb194c29387c9a6044465",
   "working_tree_digest": "26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e",
   "artifacts": {
     "current_mission": "ready",
@@ -35,7 +30,7 @@
     "engineering_plan": "approved",
     "engineering_report": "in_progress",
     "theory_alignment_review": "pending",
-    "decision_required": "resolved",
+    "decision_required": "open",
     "sprint_report": "pending"
   },
   "verification": {
@@ -55,5 +50,5 @@
     }
   },
   "created_at": "2026-12-19T21:16:04.784Z",
-  "updated_at": "2026-12-24T16:27:58.942Z"
+  "updated_at": "2026-12-24T16:36:59.210Z"
 }

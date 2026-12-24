@@ -1,15 +1,15 @@
 # Decision Required
 
-Status: resolved
+Status: open
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
-- Created at: 2026-12-24T16:06:49.276122+00:00
-- Updated at: 2026-12-24T16:06:49.276122+00:00
+- Created at: 2026-12-24T16:36:58.716665+00:00
+- Updated at: 2026-12-24T16:36:58.716665+00:00
 
 ## Decision ID
 
-V15-FULL-13A-R6
+V15-FULL-11B
 
 ## Sprint ID
 
@@ -17,77 +17,75 @@ v15-android-core-experience
 
 ## Decision Summary
 
-產品 6d1261bc1bb5e7fffd9248c8bec5f3c9dde9cc7b，證據 01656c4c25adf9eb4b59b76828c4051477e17b50。本人已通過①及②，⑤已確認完整匯出操作 OK。本輪依第五輪回報調整分類入口、移除與查找，保留任一符合。操作與結果見 docs/validation/v15-classify。
+本次 13A 處置已具備。核定範圍見 a4aea5c355580eac9adbb194c29387c9a6044465 的 docs/validation/v15-11b/README.md、CONTRACT.md 和 VERIFY.md。15004 提議 DDL SHA-256 374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2。
 
 ## Why Automation Stopped
 
-③④已依指示由工程代驗。架構 12 第 37、507 行對 13A 仍要求本人手動查核。委託操作未明示能否替代這兩項的本人手動要求。
+ADR-0010 及架構 11 要求精確資料、清理、停用回復和驗證方案另行核定。13A-R6 A 只允許本次③④代驗，不含上述實作。
 
 ## Relevant Constitution Clauses
 
-docs/00_Constitution.md 的本人自主、隱私、最小揭露、證據與推論區分。
+docs/00_Constitution.md 的本人自主、AI 權限、隱私、證據與推論分離。
 
 ## Relevant Primary Definitions
 
-docs/06_Memory.md、Reflection.md、09_AI.md、10_Privacy.md、12_Roadmap.md，架構 11、12 及 16。
+docs/06_Memory.md、Reflection.md、09_AI.md、10_Privacy.md、架構 11 與 12。
 
 ## Relevant ADRs
 
-ADR-0010 的 13A 和 11B、ADR-0011 與已核定的 ADR-0014 限定工程。ADR-0013 仍為 Proposed。
+ADR-0007、0009、0010、0011、0012，已核定 Full 01 A 與 02 A 限定範圍。0013、0014 狀態不動。
 
 ## Available Options
 
-A 限本次 13A 的③出處與依賴檢查、④更正與清除，接受固定證據的工程代驗替代本人手動查核。B 保留本人查核要求，兩項維持待查。亦可暫緩。
+A 依上述固定契約僅核准全新隔離合成 15004 的限定工程，含單次比較、限定 3B 和 6A、另行非比較觀點提問與多來源起草、接受、失效、清理和回復。B 保留 15003 及本機並讀，暫不實作。
 
 ## Benefits
 
-A 遵照先前委託並免於重複操作，仍識別為工程代驗。B 保留本人直接觀察這兩項的機會。
+A 可補上多片刻、帶理解、後來片刻的 AI 入口，並在資料不足時保留本人決定權。B 暫不增加資料及處理用途。
 
 ## Risks
 
-工程合成查核涵蓋三語出處、依賴、更正、取消及清除，不能代為判定實機體驗與可理解性。A 限縮本次兩項的查核者要求。
+資料身分不相容，限定 R1 可能先回寫日誌。接受假設會保存一份當次內容與 AI 原件，來源變動後失去原封包，已送出與匯出的副本不可撤回。
 
 ## Reversibility
 
-可保留原門檻，或後續自行體驗。合成查核不接觸既有裝置。
+全新乾淨環境，無資料遷移。停用新功能仍可查回、讀取、匯出、清除及刪除。禁止降版覆寫。
 
 ## Data And Privacy Impact
 
-只用合成內容。無外部模型、憑證、真實私人資料、匯入或正式寫入。
+僅合成，無私人內容或新增費用。真實測試另需安全原生 BYOK、已核准額度和逐次明示同意。不得在聊天提供金鑰。
 
 ## Orchestrator Recommendation
 
-建議 A，因本人先前已委託工程查核且本輪重驗通過。①②與⑤的操作結果沿用，不要求重做。A 不自動構成整體驗收或授權下一階段。
+建議 A，從兩件獨立片刻的有限差異做首個完整切片。通過各自驗證後順序擴展，保留 14B。無須重做已處置的 13A。
 
 ## Default Safe Action
 
-未明示前，③④僅記工程代驗，維持 13A。
+未核定維持 B 的限制，不接入擬議 SQL 或外送。
 
 ## Blocked Files Or Phases
 
-保留 11B 精確提案、Phase 4、14B 及架構 12 的 16B 正式啟用要求。不授權正式資料遷移、外傳、額外費用或發布。
+不改既有資料、正式環境、ADR 狀態、R3 或 M2-D／036。禁止繞過 14B 或自動啟用、合併或發布。
 
 ## Exact Founder Response Needed
 
-如同意，請回覆「核定 V15-FULL-13A-R6 A，僅本次③④以工程代驗替代本人手動查核」。或回覆 B 保留原要求。
+請回覆「核定 V15-FULL-11B A，限全新合成 15004，保留 14B」或 B，亦可明列不同限制。
 
 ## Resolution Status
 
-resolved
+open
 
 ## Exact Founder Response
 
-我核定 V15-FULL-13A-R6 A，僅本次③④以工程代驗替代本人手動查核。請繼續。
+Required after resolution.
 
 ## Selected Option And Authorized Scope
 
-- Selected option: A
-- Authorized scope: 僅本次 Full 合成 13A 的③出處與依賴及④更正與清除，以固定工程代驗替代本人手動查核。保留①②及⑤匯出操作結果。可提 11B 精確方案。未代簽本人親測，未授權 11B 實作、14B、正式啟用、外傳、額外費用或發布。
+Required after resolution.
 
 ## Decided At And Evidence Reference
 
-- Decided at: 2026-12-24T16:27:48.222Z
-- Evidence reference: V15-FULL-13A-R6
+Required after resolution.
 
 ## Resume Phase
 
