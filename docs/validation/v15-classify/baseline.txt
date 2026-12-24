@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/core/tests/android-full/review_station.py", line 171, in <module>
+    classify(page,args.classify,lambda: native("v15_core",{"request":{"op":"inspect"}}))
+  File "/workspace/core/tests/android-full/phone_classify.py", line 70, in classify
+    assert not issues, issues
+           ^^^^^^^^^^
+AssertionError: ['unclear action away from title', 'no named delete action', 'list-find-moments missing integrated finder', 'find-moments missing integrated finder']

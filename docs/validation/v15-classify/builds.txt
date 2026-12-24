@@ -1,0 +1,21 @@
+
+running 2 tests
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_local_filter_unknown_ack_reconciles_without_replay_and_delete_removes_terms ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_local_filters_intersect_reverse_cas_clear_and_purge ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 296 filtered out; finished in 4.34s
+
+Full TypeScript exit 0 and Vitest
+ Test Files  68 passed (68)
+      Tests  634 passed (634)
+   Start at  01:04:35
+   Duration  37.28s (transform 3.43s, setup 0ms, collect 7.26s, tests 3.69s, environment 18ms, prepare 7.96s)
+
+Vite Full
+✓ built in 3.40s
+Android dev
+warning: `life-os` (lib) generated 122 warnings
+    Finished `dev` profile [unoptimized] target(s) in 46.29s
+/dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, for Android 24, built by NDK r30 (16248370), not stripped
+e50da630ebfbc7059c946b453d4fbd0881f48dd16657e406984d989d1c796440  /dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so
+17 /workspace/full/classify/embed3.log

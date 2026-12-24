@@ -1,0 +1,15 @@
+build2 0
+choice3 0
+classify2 1
+classify3 0
+direct3 0
+embed3 0
+feedback3 0
+native 0
+rebuild 0
+red 1
+smoke3 0
+tags3 0
+types3 0
+unit3 0
+verify3 0
