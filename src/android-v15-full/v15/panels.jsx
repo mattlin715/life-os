@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { PrivateTools } from "../PrivateTools";
 import { Settings } from "../Settings";
-import { TermEditor, TermSearch } from "../LocalTerms";
+import { MomentTags } from "../MomentTags";
 import { Results } from "../../android-v15-a/Results";
 import { Companion } from "../Companion";
 import { SourceReview } from "../../android-v15-a/SourceReview";
@@ -164,7 +164,7 @@ export async function receipts(root, flow, unknown) {
 export function settings(root, prefs, expand) {
   return panel(root, (done) => (
     <>
-      <PrivateTools />
+      <PrivateTools mode="credentials" />
       <button onClick={() => done("receipts")}>確認保存結果</button>
       <label>
         <input
@@ -187,39 +187,43 @@ export function language(root, value) {
     />
   ));
 }
-export function manage(root, moment, enabled, expand, refresh) {
-  return panel(root, (done) => (
+export function versions(root) {
+  return panel(root, () => <PrivateTools mode="versions" />);
+}
+export function historyPanel(root, moment, enabled, refresh) {
+  return panel(root, () => (
     <Companion
+      historyOnly
       moment={moment}
       enabled={enabled}
-      expandReferences={expand}
       refresh={refresh}
-      retained={async () => {
-        await refresh();
-        done(null);
-      }}
-      ownDraft={(title, body) => done({ title, body })}
+      expandReferences={false}
+      retained={refresh}
+      ownDraft={() => {}}
     />
   ));
 }
-export function terms(root, m, enabled) {
-  return panel(root, (done) => (
-    <TermEditor
-      id={m.id}
-      revision={m.revision}
-      enabled={enabled}
-      save={(change) => done(change)}
-    />
-  ));
+export function terms(root, m) {
+  return panel(
+    root,
+    (done) => (
+      <MomentTags mode="edit" id={m.id} revision={m.revision} save={done} />
+    ),
+    "取消",
+  );
 }
-export function findTerms(root) {
-  return panel(root, (done) => (
-    <TermSearch
-      apply={(match) => {
-        if (match) done(match);
-      }}
-    />
-  ));
+export function findTerms(root, current) {
+  return panel(
+    root,
+    (done) => (
+      <MomentTags
+        mode="find"
+        current={current}
+        apply={(match) => done({ match })}
+      />
+    ),
+    "取消",
+  );
 }
 export function sources(root, state, e, prior) {
   return panel(

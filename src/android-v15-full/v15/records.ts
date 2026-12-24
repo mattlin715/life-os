@@ -16,16 +16,22 @@ export const fonts = ["noto", "huninn", "wenkai"];
 export function preferences(local: LocalState) {
   const p = local.preferences ?? { ...defaults, font: 1 };
   return {
+    locale: p.locale,
     theme: themes[p.tone],
     font: fonts[p.font],
     days: p.days,
     frequency: p.frequency,
   };
 }
-export function stamp(date = new Date()) {
-  return (
-    day(date).slice(5).replace("-", "/") + " " + date.toTimeString().slice(0, 5)
-  );
+export function stamp(date = new Date(), locale = "zh-TW") {
+  const dateText =
+    locale === "zh-TW"
+      ? day(date).slice(5).replace("-", "/")
+      : new Intl.DateTimeFormat(locale, {
+          month: "short",
+          day: "numeric",
+        }).format(date);
+  return dateText + " " + date.toTimeString().slice(0, 5);
 }
 type Answer = {
   id: string;
@@ -41,7 +47,7 @@ function momentRow(m: Moment, flags: LocalState) {
     id: m.id,
     revision: m.revision,
     iso: day(created),
-    date: stamp(created),
+    date: stamp(created, flags.preferences?.locale),
     title: m.name || Array.from(m.content.trim()).slice(0, 16).join(""),
     text: m.content,
     skipReview: !!flags.moments[m.id]?.skipped,
@@ -116,7 +122,7 @@ export async function readRecords(
     return {
       key: u.revision,
       explorationId: u.revision,
-      date: stamp(new Date(u.saved_at!)),
+      date: stamp(new Date(u.saved_at!), local.preferences?.locale),
       order: Date.parse(u.saved_at!),
       sources,
       bases: [],
@@ -152,7 +158,7 @@ export async function readRecords(
       createdIso: day(u.created_at!),
       updatedIso: day(u.saved_at!),
       sequence: Date.parse(u.saved_at!),
-      updated: stamp(new Date(u.saved_at!)),
+      updated: stamp(new Date(u.saved_at!), local.preferences?.locale),
       paused: !!flags?.paused,
       action: flags?.reminder ?? "",
       versions: older.map(ideaRow),

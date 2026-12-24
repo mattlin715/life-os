@@ -710,6 +710,12 @@ export function mountPhone(root, state, preferences, host) {
               .insights.slice()
               .sort((a, b) => b.sequence - a.sequence);
     return all.filter((item) => {
+      if (
+        kind === "moments" &&
+        S().libraryMatch &&
+        !S().libraryMatch.ids.includes(item.revision)
+      )
+        return false;
       const date =
         kind === "moments"
           ? item.iso
@@ -767,7 +773,9 @@ export function mountPhone(root, state, preferences, host) {
         ? "依記錄時間由近到遠；回看時略過的片刻也在這裡。"
         : "依最近更新排列；先放一放的理解也在這裡。";
     const empty = all.length
-      ? "沒有符合的內容。可以換個關鍵字，或清除日期條件。"
+      ? kind === "moments" && S().libraryMatch
+        ? "沒有符合的片刻。可以換個標籤，或清除標籤篩選。"
+        : "沒有符合的內容。可以換個關鍵字，或清除日期條件。"
       : kind === "moments"
         ? "這裡還沒有片刻。想留下時，再慢慢寫。"
         : "這裡還沒有理解，不必急著填滿。";
@@ -826,7 +834,9 @@ export function mountPhone(root, state, preferences, host) {
         : "搜尋與日期");
     const findBody = `<div class="search-row"><label for="v15-moment-search">搜尋片刻</label><input type="search" id="v15-moment-search" data-instance="moment-search" placeholder="搜尋名字或內文" value="${escape(st.momentSearch || "")}"></div>${rangeForm}`;
     const filter = st.onlySelected
-      ? '<p class="setting-note">目前只列出已選片刻；原本的搜尋與日期條件保留。</p>'
+      ? '<p class="setting-note">目前只列出已選片刻；原本的' +
+        (st.match ? "篩選條件" : "搜尋與日期條件") +
+        "保留。</p>"
       : `<div class="find-tools">${D(filterLabel, findBody, "find-moments")}${active ? '<button type="button" class="quiet clear-find cursor-interaction" data-act="clear-find">清除查找條件</button>' : ""}</div><div class="list-option"><label><input id="v15-show-skipped" type="checkbox" ${st.showSkipped ? "checked" : ""}><span>顯示回看時略過的片刻</span></label><p>手動勾選，才會加入這一次。</p></div>`;
     const cards = shown
       .map((m) =>
@@ -837,7 +847,7 @@ export function mountPhone(root, state, preferences, host) {
         ),
       )
       .join("");
-    const moments = `<details class="select-group" data-fold="moments" ${st.momentsOpen ? "open" : ""}><summary class="cursor-interaction">片刻 · 記下的經驗（已選 ${selected.length} 個）</summary><div class="stack">${bulkSection()}${filter}<p class="setting-note">${st.onlySelected ? "已選" : "找到"} ${matches.length} 個 · 目前顯示 ${shown.length} 個</p>${cards || '<p class="muted">這裡沒有符合的片刻。可以換個關鍵字或日期，已選內容不會改變。</p>'}${matches.length > shown.length ? B("more-moments", `顯示更多（還有 ${matches.length - shown.length} 個）`) : ""}</div></details>`;
+    const moments = `<details class="select-group" data-fold="moments" ${st.momentsOpen ? "open" : ""}><summary class="cursor-interaction">片刻 · 記下的經驗（已選 ${selected.length} 個）</summary><div class="stack">${bulkSection()}${filter}<p class="setting-note">${st.onlySelected ? "已選" : "找到"} ${matches.length} 個 · 目前顯示 ${shown.length} 個</p>${cards || '<p class="muted">這裡沒有符合的片刻。可以換個' + (st.match ? "標籤、關鍵字或日期" : "關鍵字或日期") + "，已選內容不會改變。</p>"}${matches.length > shown.length ? B("more-moments", `顯示更多（還有 ${matches.length - shown.length} 個）`) : ""}</div></details>`;
     const ideaChoices = st.insights
       .filter((i) => !i.paused || st.showHidden)
       .map((i) => ideaChoice(i, "main"))
@@ -845,7 +855,7 @@ export function mountPhone(root, state, preferences, host) {
     const understanding = `<details class="select-group" data-fold="ideas"><summary class="cursor-interaction">我的理解 · 目前的看法（已選 ${ideas.length} 份）</summary><div class="stack">${hiddenControl()}${ideaChoices || '<p class="muted">這裡暫時沒有理解。</p>'}</div></details>`;
     return (
       H(escape(st.reviewContext), "這次，想把哪些放在一起？") +
-      `<div class="stack"><p>已選 ${selected.length} 個片刻、${ideas.length} 份理解。</p>${outside ? `<p class="setting-note">其中 ${outside} 個片刻不在目前搜尋／日期結果中，仍保留選取。</p>` : ""}${selected.length || st.onlySelected ? B("view-selected", st.onlySelected ? "返回查找片刻" : "查看已選片刻") : ""}</div>` +
+      `<div class="stack"><p>已選 ${selected.length} 個片刻、${ideas.length} 份理解。</p>${outside ? `<p class="setting-note">其中 ${outside} 個片刻不在目前${st.match ? "篩選" : "搜尋／日期"}結果中，仍保留選取。</p>` : ""}${selected.length || st.onlySelected ? B("view-selected", st.onlySelected ? "返回查找片刻" : "查看已選片刻") : ""}</div>` +
       moments +
       understanding +
       `<p class="setting-note">${escape(copy.selection)}</p>` +
@@ -1989,6 +1999,7 @@ export function mountPhone(root, state, preferences, host) {
         break;
       }
       case "list-clear": {
+        if (b.dataset.kind === "moments") st.libraryMatch = null;
         const f = listFilter(b.dataset.kind);
         Object.assign(f, {
           query: "",

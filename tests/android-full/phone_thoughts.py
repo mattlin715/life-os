@@ -136,7 +136,6 @@ def thoughts(page, out):
           '公園裡的風很舒服' in origins.text_content(),'native reference reopens with answer')
     open_moment('保留參考')
     check(records.count()==1,'retained one conversation after reload')
-    screen.locator('summary').filter(has_text='管理這個片刻').first.click()
     tap('answers')
     summary=dialog.locator('summary').filter(has_text='已留的問答').first
     if not summary.evaluate('n=>n.parentElement.open'):

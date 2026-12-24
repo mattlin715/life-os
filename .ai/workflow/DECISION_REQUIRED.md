@@ -1,6 +1,6 @@
 # Decision Required
 
-Status: open
+Status: resolved
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
@@ -73,19 +73,39 @@ ADR-0010 的 13A 和 11B、ADR-0011 與既核定的 0014 限定工程。ADR-0013
 
 ## Resolution Status
 
-open
+resolved
 
 ## Exact Founder Response
 
-Required after resolution.
+② 結構化查找
+這個功能非常難用
+按鈕過於複雜
+新增條件太繁瑣，連查找都用同樣的介面要一個一個新增只會增加使用者負擔
+定義太自由，使用者根本不記得自己當初填了甚麼條件
+不建議實裝，我記得V15也沒有這種東西，如果要裝，請重新設計更直覺的操作，例如像是google keep的標籤，要靠標籤搜尋片刻的時候也請把所有標籤列出來讓使用者選，不要讓使用者自己填
+
+③
+我根本不知道版本頁在哪裡
+我調成英文介面也沒有變英文
+我覺得③你可以自己確認，不用我確認，浪費我時間
+
+④ 更正與清除
+你自己確認
+
+
+我不懂，重新想想這個片刻和已留的問答的陪我想一想有什麼不同?"管理這個片刻"顧名思義就是編輯更新刪除，這裡出現"陪我想一想""看看另一個角度""從這個片刻起草理解"等等的延伸操作完全不符合這個意義。"從這個片刻起草理解"和"直接寫下我的理解"有甚麼不同? 為什麼要多做一個入口來干擾認知?這是V15的定義嗎?
+
+忘了說剛剛① 版本與拒絕紀錄 是通過的
 
 ## Selected Option And Authorized Scope
 
-Required after resolution.
+- Selected option: R3 ① 本人通過。② 回報問題，③④ 指示代驗，⑤ 未回報。
+- Authorized scope: 依本人回報修改標籤、版本入口與管理區。保留產品 04ba736006e8794ab9c6f5fa686aca72d56ab21d 的①本人結果。③④由工程代驗，分列來源，不宣告本人通過，不解除 13A、11B、14B。
 
 ## Decided At And Evidence Reference
 
-Required after resolution.
+- Decided at: 2026-12-23T18:04:48.827Z
+- Evidence reference: V15-FULL-13A-R3
 
 ## Resume Phase
 

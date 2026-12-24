@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 
 import { DecisionHistory, Lineage, nameOf, prose } from "./Lineage";
@@ -30,7 +30,11 @@ const statusText = {
   written: "已寫入所選文件。",
 };
 type Status = { state: keyof typeof statusText };
-export function PrivateTools() {
+export function PrivateTools({
+  mode = "all",
+}: {
+  mode?: "all" | "credentials" | "versions";
+}) {
   const [lang, language] = useState<"zh-TW" | "en" | "ja">("zh-TW");
   const [category, selectCategory] = useState("all");
   const [doc, set] = useState<Snapshot | null>(null);
@@ -57,6 +61,13 @@ export function PrivateTools() {
       lock(false);
     }
   }
+  useEffect(() => {
+    if (mode === "versions")
+      void run(async () => {
+        set(await request<Snapshot>("inspect"));
+        return "";
+      });
+  }, [mode]);
   function key(action: string) {
     void run(
       async () =>
@@ -102,173 +113,188 @@ export function PrivateTools() {
     : [];
   return (
     <>
-      <section className="panel">
-        <h2>Gemini 金鑰</h2>
-        <p>
-          僅限合成測試。由 Android 保管，不會在這裡顯示。設定金鑰不會送出內容。
-        </p>
-        <button disabled={busy} onClick={() => key("status")}>
-          查看金鑰狀態
-        </button>
-        <button disabled={busy} onClick={() => key("enter")}>
-          輸入或更新金鑰
-        </button>
-        <button disabled={busy} onClick={() => key("clear")}>
-          清除金鑰
-        </button>
-      </section>
-      <section className="panel">
-        <h2>我的記錄與出處</h2>
-        <button
-          disabled={busy}
-          onClick={() => {
-            if (doc) {
-              set(null);
-              say("");
-            } else
-              void run(async () => {
-                set(await request<Snapshot>("inspect"));
-                return "";
-              });
-          }}
-        >
-          {doc ? "關閉核對" : "查看版本與匯出"}
-        </button>
-        {doc && (
-          <>
-            <p>
-              這是 {new Date(doc.exportedAt).toLocaleString("zh-TW")}{" "}
-              的本機快照。
-            </p>
-            <label>
-              哪類記錄
-              <select value={kind} onChange={(e) => filter(e.target.value)}>
-                <option value="all">全部記錄</option>
-                {["片刻", "理解", "已審問答與參考"].map((k) => (
-                  <option key={k}>{k}</option>
+      {mode !== "versions" && (
+        <section className="panel">
+          <h2>Gemini 金鑰</h2>
+          <p>
+            僅限合成測試。由 Android
+            保管，不會在這裡顯示。設定金鑰不會送出內容。
+          </p>
+          <button disabled={busy} onClick={() => key("status")}>
+            查看金鑰狀態
+          </button>
+          <button disabled={busy} onClick={() => key("enter")}>
+            輸入或更新金鑰
+          </button>
+          <button disabled={busy} onClick={() => key("clear")}>
+            清除金鑰
+          </button>
+        </section>
+      )}
+      {mode !== "credentials" && (
+        <section className="panel">
+          <h2>我的記錄與出處</h2>
+          {(mode !== "versions" || (!busy && !doc)) && (
+            <>
+              <button
+                disabled={busy}
+                onClick={() => {
+                  if (doc) {
+                    set(null);
+                    say("");
+                  } else
+                    void run(async () => {
+                      set(await request<Snapshot>("inspect"));
+                      return "";
+                    });
+                }}
+              >
+                {doc ? "關閉核對" : "查看版本與匯出"}
+              </button>
+            </>
+          )}
+          {doc && (
+            <>
+              <p>
+                這是 {new Date(doc.exportedAt).toLocaleString("zh-TW")}{" "}
+                的本機快照。
+              </p>
+              <label>
+                哪類記錄
+                <select value={kind} onChange={(e) => filter(e.target.value)}>
+                  <option value="all">全部記錄</option>
+                  {["片刻", "理解", "已審問答與參考"].map((k) => (
+                    <option key={k}>{k}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                作者
+                <select
+                  value={authority}
+                  onChange={(e) => choose(e.target.value)}
+                >
+                  <option value="all">全部作者</option>
+                  <option value="user">本人</option>
+                  <option value="ai">AI</option>
+                  <option value="adopted_ai">採用 AI 原文</option>
+                  <option value="assisted">採用後修改</option>
+                </select>
+              </label>
+              <label>
+                版本狀態
+                <select value={history} onChange={(e) => show(e.target.value)}>
+                  <option value="any">全部版本</option>
+                  <option value="current">目前</option>
+                  <option value="old">過去版本</option>
+                  <option value="purged">正文已清除</option>
+                </select>
+              </label>
+              <label>
+                名稱或正文
+                <input value={query} onChange={(e) => find(e.target.value)} />
+              </label>
+              <label>
+                問答或參考類別
+                <select
+                  value={category}
+                  onChange={(e) => selectCategory(e.target.value)}
+                >
+                  <option value="all">全部類別</option>
+                  {[
+                    "question",
+                    "answer",
+                    "observation",
+                    "response",
+                    "supplement",
+                  ].map((k) => (
+                    <option value={k} key={k}>
+                      {nameOf(k, lang)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                出處說明語言
+                <select
+                  value={lang}
+                  onChange={(e) => language(e.target.value as typeof lang)}
+                >
+                  <option value="zh-TW">繁體中文</option>
+                  <option value="en">English</option>
+                  <option value="ja">日本語</option>
+                </select>
+              </label>
+              <small>
+                只切換版本出處與決定的說明，保留記錄原文與繁體中文介面。
+              </small>
+              <p>找到 {rows.length} 個版本</p>
+              {rows.map(({ row: r, type }) => {
+                return (
+                  <details key={String(r.id)}>
+                    <summary>
+                      {type} ·{" "}
+                      {label(r) || text(r).slice(0, 36) || "正文已清除"} ·{" "}
+                      {r.is_current ? "目前" : "歷史"}
+                    </summary>
+                    <p className="a-prose">
+                      {text(r) || nameOf("purged", lang)}
+                    </p>
+                    <Lineage doc={doc} row={r} lang={lang} />
+                  </details>
+                );
+              })}
+              <details>
+                <summary>審閱與傳送紀錄</summary>
+                {doc.attempts.length +
+                  doc.reviewEvents.length +
+                  doc.lifecycleEvents.length ===
+                  0 && <p>尚無紀錄。</p>}
+                {doc.attempts.map((a) => (
+                  <p key={String(a.id)}>
+                    {a.provider} · {a.model} · {nameOf(a.purpose, lang)} ·{" "}
+                    {nameOf(a.outcome, lang)} ·{" "}
+                    {new Date(Number(a.consumed_at) * 1000).toLocaleString(
+                      "zh-TW",
+                    )}
+                  </p>
                 ))}
-              </select>
-            </label>
-            <label>
-              作者
-              <select
-                value={authority}
-                onChange={(e) => choose(e.target.value)}
-              >
-                <option value="all">全部作者</option>
-                <option value="user">本人</option>
-                <option value="ai">AI</option>
-                <option value="adopted_ai">採用 AI 原文</option>
-                <option value="assisted">採用後修改</option>
-              </select>
-            </label>
-            <label>
-              版本狀態
-              <select value={history} onChange={(e) => show(e.target.value)}>
-                <option value="any">全部版本</option>
-                <option value="current">目前</option>
-                <option value="old">過去版本</option>
-                <option value="purged">正文已清除</option>
-              </select>
-            </label>
-            <label>
-              名稱或正文
-              <input value={query} onChange={(e) => find(e.target.value)} />
-            </label>
-            <label>
-              問答或參考類別
-              <select
-                value={category}
-                onChange={(e) => selectCategory(e.target.value)}
-              >
-                <option value="all">全部類別</option>
-                {[
-                  "question",
-                  "answer",
-                  "observation",
-                  "response",
-                  "supplement",
-                ].map((k) => (
-                  <option value={k} key={k}>
-                    {nameOf(k, lang)}
-                  </option>
+                {[...doc.reviewEvents, ...doc.lifecycleEvents].map((e) => (
+                  <p key={String(e.id)}>
+                    {e.occurred_at} · {e.actor} · {e.decision ?? e.event_type} ·{" "}
+                    {e.subject_revision_id}
+                  </p>
                 ))}
-              </select>
-            </label>
-            <label>
-              出處說明語言
-              <select
-                value={lang}
-                onChange={(e) => language(e.target.value as typeof lang)}
+              </details>
+              <DecisionHistory doc={doc} lang={lang} />
+              <h3>匯出全部記錄</h3>
+              <p>
+                包含未篩選的歷史、作者、出處、本人決策與傳送紀錄，也會包含選填的私人標籤。不含小提醒、金鑰或未存草稿。外部副本無法撤回，請選擇私密的本機位置。此
+                JSON 無法用來還原。
+              </p>
+              <button
+                disabled={busy}
+                onClick={() =>
+                  void run(
+                    async () =>
+                      statusText[
+                        (
+                          await request<Status>("export", {
+                            at: doc.exportedAt,
+                            digest: doc.manifest.bundleDigest,
+                            confirmed: true,
+                          })
+                        ).state
+                      ],
+                  )
+                }
               >
-                <option value="zh-TW">繁體中文</option>
-                <option value="en">English</option>
-                <option value="ja">日本語</option>
-              </select>
-            </label>
-            <p>找到 {rows.length} 個版本</p>
-            {rows.map(({ row: r, type }) => {
-              return (
-                <details key={String(r.id)}>
-                  <summary>
-                    {type} · {label(r) || text(r).slice(0, 36) || "正文已清除"}{" "}
-                    · {r.is_current ? "目前" : "歷史"}
-                  </summary>
-                  <p className="a-prose">{text(r) || nameOf("purged", lang)}</p>
-                  <Lineage doc={doc} row={r} lang={lang} />
-                </details>
-              );
-            })}
-            <details>
-              <summary>審閱與傳送紀錄</summary>
-              {doc.attempts.length +
-                doc.reviewEvents.length +
-                doc.lifecycleEvents.length ===
-                0 && <p>尚無紀錄。</p>}
-              {doc.attempts.map((a) => (
-                <p key={String(a.id)}>
-                  {a.provider} · {a.model} · {nameOf(a.purpose, lang)} ·{" "}
-                  {nameOf(a.outcome, lang)} ·{" "}
-                  {new Date(Number(a.consumed_at) * 1000).toLocaleString(
-                    "zh-TW",
-                  )}
-                </p>
-              ))}
-              {[...doc.reviewEvents, ...doc.lifecycleEvents].map((e) => (
-                <p key={String(e.id)}>
-                  {e.occurred_at} · {e.actor} · {e.decision ?? e.event_type} ·{" "}
-                  {e.subject_revision_id}
-                </p>
-              ))}
-            </details>
-            <DecisionHistory doc={doc} lang={lang} />
-            <h3>匯出全部記錄</h3>
-            <p>
-              包含未篩選的歷史、作者、出處、本人決策與傳送紀錄，也會包含選填的私人查找條件。不含小提醒、金鑰或未存草稿。外部副本無法撤回，請選擇私密的本機位置。此
-              JSON 無法用來還原。
-            </p>
-            <button
-              disabled={busy}
-              onClick={() =>
-                void run(
-                  async () =>
-                    statusText[
-                      (
-                        await request<Status>("export", {
-                          at: doc.exportedAt,
-                          digest: doc.manifest.bundleDigest,
-                          confirmed: true,
-                        })
-                      ).state
-                    ],
-                )
-              }
-            >
-              確認匯出全部記錄，選擇位置
-            </button>
-          </>
-        )}
-      </section>
+                確認匯出全部記錄，選擇位置
+              </button>
+            </>
+          )}
+        </section>
+      )}
       <p role="status">{busy ? "正在核對…" : message}</p>
     </>
   );

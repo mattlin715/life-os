@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import type { LocalChange } from "./local";
-const facets = {
+export const facets = {
   theme: "主題",
   emotion: "情緒",
   relationship: "關係",

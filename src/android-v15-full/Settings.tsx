@@ -161,9 +161,9 @@ export function Settings({
       )}
       {page === "language" && (
         <>
-          <h1>語言與日期</h1>
+          <h1>日期格式</h1>
           <label>
-            本機日期顯示
+            片刻與理解的日期格式
             <select
               value={p.locale}
               onChange={(e) => set({ ...p, locale: e.target.value })}
@@ -178,7 +178,7 @@ export function Settings({
               new Date(),
             )}
           </p>
-          <small>保留原文，介面主要使用繁體中文。</small>
+          <small>只改變日期格式，介面維持繁體中文。</small>
         </>
       )}
       <button

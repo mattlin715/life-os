@@ -88,15 +88,30 @@ pub(super) async fn read(owner: &Owner, id: &str, rev: &str) -> Result<Value, Mi
     let mut c = owner.read_connection().await?;
     let g = generation(&mut c, id, rev, &[]).await?;
     let rows=sqlx::query_as::<_,(String,String,String)>("SELECT facet,term,counterpart FROM core_filter_terms WHERE source_revision=? ORDER BY facet,ordinal").bind(rev).fetch_all(&mut *c).await.map_err(sql_fail)?;
-    let terms: Vec<_> = rows
+    Ok(json!({"generation":g,"terms":terms(rows)}))
+}
+/// Only expose the vocabulary of live, current revisions to the picker.
+pub(super) async fn tags(owner: &Owner) -> Result<Value, MigrationError> {
+    let mut c = owner.read_connection().await?;
+    let rows = sqlx::query_as::<_, (String, String, String)>(
+        "SELECT DISTINCT f.facet, f.term, f.counterpart FROM core_filter_terms f
+         JOIN source_heads h ON h.current_revision_id=f.source_revision
+         WHERE h.lifecycle_state='active' ORDER BY f.facet, f.term, f.counterpart",
+    )
+    .fetch_all(&mut *c)
+    .await
+    .map_err(sql_fail)?;
+    Ok(json!(terms(rows)))
+}
+fn terms(rows: Vec<(String, String, String)>) -> Vec<Term> {
+    rows
         .into_iter()
         .map(|(facet, term, counterpart)| Term {
             facet,
             term,
             counterpart,
         })
-        .collect();
-    Ok(json!({"generation":g,"terms":terms}))
+        .collect()
 }
 pub(super) async fn matching(owner: &Owner, terms: &[Term]) -> Result<Value, MigrationError> {
     if terms.is_empty() {

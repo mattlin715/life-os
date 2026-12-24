@@ -62,3 +62,24 @@
 #life-os-v15 dialog article.review-item {
   gap: 2px;
 }
+
+#life-os-v15 .tag-chips,
+#life-os-v15 .tag-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#life-os-v15 .tag-fields select {
+  width: auto;
+}
+#life-os-v15 .tag-fields input[type="text"] {
+  flex: 1 1 8em;
+}
+#life-os-v15 .tag-chips button {
+  border-radius: 24px;
+  max-width: 100%;
+}
+#life-os-v15 .tag-chips [aria-pressed="true"] {
+  background: var(--action);
+  color: var(--on-action);
+}

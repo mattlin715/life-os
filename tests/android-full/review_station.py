@@ -16,12 +16,13 @@ parser = argparse.ArgumentParser()
 parser.add_argument('binary', type=Path)
 parser.add_argument('dist', type=Path)
 parser.add_argument('--interactive', action='store_true')
+parser.add_argument("--tags", type=Path, help="tag selection, answer history and version details")
 parser.add_argument('--thoughts', type=Path, help='single-moment answer and followup regressions')
 parser.add_argument('--feedback', type=Path, help='13A feedback regressions and screenshots')
 parser.add_argument('--direct', type=Path, help='compare built app and HTML without replay')
 parser.add_argument('--verify', type=Path, help='additional headless native UI assertions')
 args = parser.parse_args()
-if sum(bool(v) for v in (args.verify,args.direct,args.interactive,args.feedback,args.thoughts))>1:
+if sum(bool(v) for v in (args.verify,args.direct,args.interactive,args.feedback,args.thoughts,args.tags))>1:
     parser.error('Headless assertions cannot run during a Founder walkthrough.')
 origin = 'http://127.0.0.1:4255/'
 files = {'': (args.dist/'index.html').read_bytes()}
@@ -132,6 +133,10 @@ try:
                     if not page.is_closed():
                         raise
                     break
+        elif args.tags:
+            from phone_tags import tags
+            tags(page,args.tags,lambda: native("v15_core",{"request":{"op":"inspect"}}))
+            assert not errors and not denied,(errors,denied)
         elif args.thoughts:
             from phone_thoughts import thoughts
             thoughts(page,args.thoughts)
@@ -161,7 +166,6 @@ try:
             tap('拒絕並清除這版 AI 內容')
             expect(page.get_by_text('已記下拒絕',exact=False)).to_be_visible()
             tap('設定')
-            tap('AI 服務與金鑰')
             tap('查看版本與匯出')
             tap('確認匯出全部記錄，選擇位置')
             expect(page.get_by_role('dialog').last).to_contain_text('"coreDecisions"')

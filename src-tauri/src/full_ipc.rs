@@ -9,6 +9,7 @@ pub(crate) enum Command {
     StorageStatus {},
     Local {},
     Inspect {},
+    ListTags {},
     FilterTerms {
         id: String,
         revision: String,
@@ -147,6 +148,7 @@ impl Command {
                 api.reflection.cancel(Some(&token)).await;
                 Ok(Value::Null)
             }
+            Self::ListTags {} => filters::tags(&api.owner).await,
             Self::FilterTerms { id, revision } => filters::read(&api.owner, &id, &revision).await,
             Self::MatchTerms { terms } => filters::matching(&api.owner, &terms).await,
             Self::Inspect {} => api.snapshot(None).await,

@@ -80,6 +80,7 @@ function error(reason: unknown) {
 }
 export function Companion({
   moment,
+  historyOnly = false,
   enabled,
   refresh,
   retained,
@@ -87,6 +88,7 @@ export function Companion({
   ownDraft,
 }: {
   moment: Moment;
+  historyOnly?: boolean;
   enabled: boolean;
   refresh: () => Promise<void>;
   retained: () => Promise<void>;
@@ -116,7 +118,7 @@ export function Companion({
   const [selected, choose] = useState(false);
   const [title, name] = useState("");
   const [body, update] = useState("");
-  const [saved, show] = useState(false);
+  const [saved, show] = useState(historyOnly);
   function clear() {
     version.current++;
     if (token.current) cancel(token.current);
@@ -141,7 +143,7 @@ export function Companion({
         if (mounted) say("無法查回問答。");
       });
     function leave() {
-      if (document.hidden) {
+      if (document.hidden && !historyOnly) {
         clear();
         say("已離開這次 AI 對話，送出的內容無法撤回。");
       }
@@ -400,19 +402,23 @@ export function Companion({
       )}
       {!editing && !pending && (
         <>
-          <button
-            className="primary"
-            disabled={disabled}
-            onClick={() => preview("question")}
-          >
-            陪我想一想
-          </button>
-          <button disabled={disabled} onClick={() => preview("alternate")}>
-            看看另一個角度
-          </button>
-          <button disabled={disabled} onClick={() => preview("draft")}>
-            從這個片刻起草理解
-          </button>
+          {!historyOnly && (
+            <>
+              <button
+                className="primary"
+                disabled={disabled}
+                onClick={() => preview("question")}
+              >
+                陪我想一想
+              </button>
+              <button disabled={disabled} onClick={() => preview("alternate")}>
+                看看另一個角度
+              </button>
+              <button disabled={disabled} onClick={() => preview("draft")}>
+                從這個片刻起草理解
+              </button>
+            </>
+          )}
           {pairs.length > 0 && (
             <details open={saved} onToggle={(e) => show(e.currentTarget.open)}>
               <summary>已留的問答 · {pairs.length}</summary>
@@ -470,7 +476,7 @@ export function Companion({
                   >
                     移除這組問答
                   </button>
-                  {row.current && row.question && (
+                  {!historyOnly && row.current && row.question && (
                     <button
                       disabled={disabled}
                       onClick={() => preview("feedback", { answer: row.id })}
@@ -731,7 +737,7 @@ export function Companion({
         </>
       )}
       {busy && <p role="status">正在核對這次內容…</p>}
-      {message && <p role="status">{message}</p>}
+      {message && (!editing || uncertain) && <p role="status">{message}</p>}
     </section>
   );
 }

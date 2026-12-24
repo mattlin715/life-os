@@ -26,12 +26,12 @@ const copy = {
   schedule: "回看邀請只在首頁顯示，不建立排程或系統通知。",
   invite: "邀請一次。",
   settings: "管理 Gemini 服務與 API Key。",
-  language: "繁體中文 · 語言與日期",
+  language: "只改變片刻與理解的日期格式，介面維持繁體中文。",
   ai: "AI 服務：Google Gemini，確認後才會送出。",
   selection: "下一步先核對選好的內容，不會自動送出。",
   share: "查看這次選好的內容。",
   deleteMoment:
-    "已留下的理解會保留。這個片刻的問答、AI 參考、查找條件及決策摘要會清除。",
+    "已留下的理解會保留。這個片刻的問答、AI 參考、標籤及決策摘要會清除。",
   deleteNote: "已匯出的副本不會跟著移除。",
   draft: "AI 起草的寫法",
 };
@@ -166,6 +166,7 @@ export async function start(root) {
     Object.assign(st, { moments: records.moments, insights: records.insights });
     Object.assign(prefs, preferences(records.local));
     st.match = null;
+    st.libraryMatch = null;
   }
   async function readings() {
     const m = target();
@@ -182,13 +183,13 @@ export async function start(root) {
         answered: true,
         origin: {
           key: row.id,
-          date: stamp(new Date(row.at)),
+          date: stamp(new Date(row.at), prefs.locale),
           sources: [
             {
               id: m.id,
               title: source.name || text.slice(0, 16),
               text,
-              date: stamp(new Date(m.created_at)),
+              date: stamp(new Date(m.created_at), prefs.locale),
             },
           ],
           bases: [],
@@ -283,6 +284,14 @@ export async function start(root) {
       const [service, language] = screen.querySelectorAll(
         ".settings-placeholder",
       );
+      const versions = button(
+        screen,
+        "versions",
+        "查看版本與匯出",
+        "entry-row",
+      );
+      service.before(versions);
+      language.querySelector("h2").textContent = "日期格式";
       for (const [box, act] of [
         [service, "private"],
         [language, "language"],
@@ -292,12 +301,30 @@ export async function start(root) {
       }
     }
     if (s.page === "entry") {
-      const manage = screen.querySelector(
-        'button[data-act="toggle-moment-skip"]',
-      ).parentElement;
-      button(manage, "terms", "我的查找條件（選填）");
-      button(manage, "answers", "已留的問答");
-      button(manage, "other", "看看另一個角度");
+      button(screen.querySelector("[data-reading-moment]"), "terms", "標籤");
+      if (api.M(s.entryId)?.answers?.length)
+        button(
+          screen.querySelector("[data-thought-records]"),
+          "answers",
+          "已留的問答",
+        );
+    }
+    if (s.page === "review-select" || s.page === "library") {
+      const review = s.page === "review-select";
+      const finder = screen.querySelector(
+        review ? ".find-tools" : ".list-find-tools",
+      );
+      const filter = review ? s.match : s.libraryMatch;
+      if (finder) {
+        const area = document.createElement("div");
+        area.className = "stack";
+        finder.after(area);
+        button(area, "find-terms", "用標籤找片刻");
+        if (filter) {
+          note(area, filter.reasons.join("、"));
+          button(area, "clear-terms", "清除標籤篩選");
+        }
+      }
     }
     if (s.page === "review-select") {
       for (const card of screen.querySelectorAll("[data-choice-moment]")) {
@@ -311,12 +338,6 @@ export async function start(root) {
         preview.textContent =
           " · " + chars.slice(0, 32).join("") + (chars.length > 32 ? "…" : "");
         card.querySelector(".choice-body summary").append(preview);
-      }
-      const fold = screen.querySelector('[data-fold="find-moments"] .stack');
-      if (fold) button(fold, "find-terms", "按我填過的條件找片刻");
-      if (s.match) {
-        note(fold || screen, s.match.reasons.join("、"));
-        button(fold || screen, "clear-terms", "清除已填條件篩選");
       }
       // The next action now opens the complete preview, not the editor.
       screen.querySelector(".sharing").remove();
@@ -418,7 +439,7 @@ export async function start(root) {
     ai.decorate(s, screen, e);
     if (locked()) {
       for (const node of screen.querySelectorAll(
-        "textarea,input,select,[data-act^=save-],[data-act^=discard-],[data-act^=confirm-],[data-act^=delete-],[data-act^=toggle-],[data-act^=angle-],[data-act^=try-],[data-act=unlink],[data-act=sources],[data-act=undo-discard],[data-act=apply-draft],[data-act=undo-draft],[data-act=terms],[data-act=other]",
+        "textarea,input,select,[data-act^=save-],[data-act^=discard-],[data-act^=confirm-],[data-act^=delete-],[data-act^=toggle-],[data-act^=angle-],[data-act^=try-],[data-act=unlink],[data-act=sources],[data-act=undo-discard],[data-act=apply-draft],[data-act=undo-draft],[data-act=terms]",
       ))
         node.disabled = true;
       screen.prepend(button(screen, "receipts", "保存結果待確認"));
@@ -806,7 +827,7 @@ export async function start(root) {
       e = api.E();
     if (
       locked() &&
-      !/^(back|nav-.*|pause|open-.*|settings|private|receipts|toggle-record|resume.*|list-.*|dismiss-notice)$/.test(
+      !/^(back|nav-.*|pause|open-.*|settings|private|versions|receipts|toggle-record|resume.*|list-.*|dismiss-notice)$/.test(
         act,
       )
     )
@@ -818,6 +839,8 @@ export async function start(root) {
     switch (act) {
       case "receipts":
         return results();
+      case "versions":
+        return panels.versions(root);
       case "private":
       case "language":
       case "save-appearance":
@@ -847,45 +870,38 @@ export async function start(root) {
       case "delete-insight":
         return remove(act);
       case "terms": {
-        const change = await panels.terms(root, target(), !locked());
+        const change = await panels.terms(root, target());
         if (change && (await local(change))) {
           await readings();
           api.render();
-          notice("已更新這一版的查找條件。");
+          notice("已更新這一版的標籤。");
         }
         return;
       }
-      case "find-terms": {
-        const match = await panels.findTerms(root);
-        if (match) {
-          st.match = match;
-          st.momentLimit = 10;
+      case "find-terms":
+      case "clear-terms": {
+        const library = st.page === "library";
+        const key = library ? "libraryMatch" : "match";
+        const result =
+          act === "find-terms"
+            ? await panels.findTerms(root, st[key])
+            : { match: null };
+        if (result) {
+          st[key] = result.match;
+          if (library) st.listFilters.moments.limit = 10;
+          else st.momentLimit = 10;
           api.rerenderSelection();
         }
         return;
       }
-      case "clear-terms":
-        st.match = null;
-        api.rerenderSelection();
-        return;
-      case "other":
       case "answers": {
-        ai.invalidate(st.entryId);
-        const work = await panels.manage(
-          root,
-          target(),
-          !locked(),
-          expand(),
-          reload,
-        );
+        await panels.historyPanel(root, target(), !locked(), async () => {
+          ai.invalidate(st.entryId);
+          await reload();
+        });
         await reload();
         await readings();
-        if (work) {
-          const x = api.makeExploration("single", [st.entryId]);
-          x.meaningDraft = work.body;
-          x.titleDraft = work.title;
-          api.nav("meaning");
-        } else api.render();
+        api.render();
         return;
       }
       case "sources": {
@@ -1062,7 +1078,7 @@ export async function start(root) {
     get today() {
       return day(new Date());
     },
-    stamp,
+    stamp: () => stamp(new Date(), prefs.locale),
     copy,
     activate,
     decorate,
