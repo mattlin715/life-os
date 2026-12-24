@@ -1,6 +1,6 @@
 # Decision Required
 
-Status: open
+Status: resolved
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
@@ -73,19 +73,21 @@ A 遵照先前委託並免於重複操作，仍識別為工程代驗。B 保留�
 
 ## Resolution Status
 
-open
+resolved
 
 ## Exact Founder Response
 
-Required after resolution.
+我核定 V15-FULL-13A-R6 A，僅本次③④以工程代驗替代本人手動查核。請繼續。
 
 ## Selected Option And Authorized Scope
 
-Required after resolution.
+- Selected option: A
+- Authorized scope: 僅本次 Full 合成 13A 的③出處與依賴及④更正與清除，以固定工程代驗替代本人手動查核。保留①②及⑤匯出操作結果。可提 11B 精確方案。未代簽本人親測，未授權 11B 實作、14B、正式啟用、外傳、額外費用或發布。
 
 ## Decided At And Evidence Reference
 
-Required after resolution.
+- Decided at: 2026-12-24T16:27:48.222Z
+- Evidence reference: V15-FULL-13A-R6
 
 ## Resume Phase
 

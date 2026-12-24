@@ -1,0 +1,13 @@
+running 11 tests
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_decisions_distinguish_explicit_actions_and_scrub_on_parent_delete ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_local_filter_unknown_ack_reconciles_without_replay_and_delete_removes_terms ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_local_filters_intersect_reverse_cas_clear_and_purge ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_malformed_event_history_and_changed_content_fail_closed ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_named_revision_reminder_and_skip_scrub ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_offline_adoption_undo_retention_and_delete ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_offline_reflection_consumption_and_scrub ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_real_database_identity_generation_cas_and_reopen ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_refuses_detached_cycles_wrong_model_and_extra_inputs ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_rejects_mixed_15002_files_without_mutation ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_reviewed_answer_revision_preview_drift_and_purge ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 287 filtered out; finished in 29.43s

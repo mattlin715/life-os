@@ -1,0 +1,9 @@
+DDL 15004 SHA-256 374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2
+SQLite 3.53.1 new tables 8
+PASS separate assisted adoption, no hypothesis
+PASS explicit acceptance, distinct original, ordered revision, support and counter roles
+PASS interrupted invalidation rolls back as a unit in memory
+PASS invalidated head retained alone, no archive, no resurrection
+PASS deletion, visible cleanup failure, 30-day boundary and repeat cleanup
+Refused 51 unguarded, digest, old consent purpose, mixed purpose, provider, locale, wrong expiry, immortal attempt, 120 seconds, no result pointer p4_consume, no result pointer p4_settle, no result pointer p4_accept, no result pointer p4_revise, no result pointer p4_remove, no result pointer p4_purge, no result pointer p4_cleanup, replay consent, replay packet, rebind model, early accept, unowned dependency, candidate archive, before acceptance, no hypothesis from perspective_question, no adoption from perspective_question, rejected replay perspective_question, no hypothesis from view_draft, rejected replay view_draft, no adoption from recurrence_review, rejected replay recurrence_review, false user author, draft as hypothesis, same source twice, overflow, view eligibility user, view eligibility reviewed_ai, oversize packet, replace original, rewrite role, rewrite review, skip revision, head rollback, event gap, head purge, unguarded purge, snapshot still present, superseded text still present, restore packet, restore prior text, reactivate, unpin before delete
+Design fixtures only. No live graph, transport, device, production cleanup or migration.

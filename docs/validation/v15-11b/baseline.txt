@@ -1,0 +1,6 @@
+15003 refused tension_review
+15003 refused recurrence_review
+15003 refused change_review
+15003 refused perspective_question
+15003 refused view_draft
+Single question control accepted, 5 new purposes refused, no Phase 4 tables.
