@@ -342,3 +342,70 @@ async fn comparison_rejects_spliced_citations_events_and_archive() {
         raw_sql("ROLLBACK").execute(&mut *c).await.unwrap();
     }
 }
+
+#[tokio::test]
+async fn comparison_perspective_is_not_an_event_and_does_not_fetch_parents() {
+    let (_t, profile, o) = fixture().await;
+    let api = Api::new(o);
+    let m = pins(&api).await;
+    let u=save(&api,json!({"kind":"u_create","body":"我重視當下是否自在","sources":[{"action":"add","source":m[0]["id"],"revision":m[0]["revision"],"role":"start"}]})).await;
+    let view = json!({"id":u["result_id"],"revision":u["revision"]});
+    assert!(action(
+        &api,
+        json!({"action":"preview","pins":[view,m[1]],"independent":true})
+    )
+    .await
+    .is_err());
+    assert!(action(&api, json!({"action":"perspective","pins":[m[0]]}))
+        .await
+        .is_err());
+    assert!(
+        action(&api, json!({"action":"perspective","pins":[view,view]}))
+            .await
+            .is_err()
+    );
+    for items in [
+        vec![view.clone()],
+        vec![view.clone(), m[1].clone()],
+        m.clone(),
+    ] {
+        let p = action(&api, json!({"action":"perspective","pins":items}))
+            .await
+            .unwrap();
+        assert_eq!(p["purpose"], "perspective_question");
+        let wire = p["body"].as_str().unwrap();
+        assert_eq!(wire.contains("當下是否自在"), items.contains(&view));
+        assert_eq!(wire.contains("合成乙"), items.contains(&m[1]));
+        assert_eq!(wire.contains("合成甲"), items.contains(&m[0]));
+        assert!(!wire.contains(view["id"].as_str().unwrap()));
+        assert_eq!(send(&api, &p["token"]).await.unwrap()["result"], "question");
+        assert!(accept(&api, &p["token"]).await.is_err());
+        action(&api, json!({"action":"cancel","token":p["token"]}))
+            .await
+            .unwrap();
+    }
+    let doc = api.snapshot(None).await.unwrap();
+    assert_eq!(doc["hypotheses"], json!([]));
+    assert_eq!(doc["comparisonInputs"], json!([]));
+    assert_eq!(doc["comparisonArchives"], json!([]));
+    assert!(!doc.to_string().contains("當時在意的哪一部分"));
+    let p = action(&api, json!({"action":"perspective","pins":[view]}))
+        .await
+        .unwrap();
+    save(&api,json!({"kind":"moment_correct","id":m[0]["id"],"expected":m[0]["revision"],"content":"更正後的內容"})).await;
+    assert!(send(&api, &p["token"]).await.is_err());
+    drop(api);
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    assert!(
+        action(&api, json!({"action":"perspective","pins":[view,m[1]]}))
+            .await
+            .is_err()
+    );
+    assert_eq!(
+        api.snapshot(None).await.unwrap()["comparisonAttempts"]
+            .as_array()
+            .unwrap()
+            .len(),
+        3
+    );
+}

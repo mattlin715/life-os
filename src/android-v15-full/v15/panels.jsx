@@ -305,7 +305,14 @@ function ChooseSources({ rows, initial, prior, done }) {
   );
 }
 
-export function previewReview(root, moments, ideas, canCompare) {
+export function previewReview(
+  root,
+  moments,
+  ideas,
+  canCompare,
+  canAsk,
+  reviewEnabled,
+) {
   const single = moments.length === 1 && ideas.length === 0;
   return panel(
     root,
@@ -317,7 +324,11 @@ export function previewReview(root, moments, ideas, canCompare) {
             ? "只選了這個片刻。你可以自己寫，或先查看與 AI 分享的內容。"
             : canCompare
               ? "這是兩件不同的事嗎？可以先看看原話，再決定是否比較。"
-              : "這次只在本機回看，沒有送給 AI。目前只能與 AI 分享單一片刻。"}
+              : canAsk
+                ? "可以帶著這次的選取問一個問題。理解只代表你的看法，不算另一件事。"
+                : reviewEnabled
+                  ? "這次只在本機回看。請選至多 32 項，移除已略過、暫放、AI 協作或出處已變動的內容，再一起看。"
+                  : "這次只在本機回看，沒有送給 AI。目前只能與 AI 分享單一片刻。"}
         </p>
         {moments.length > 0 && (
           <section>
@@ -351,6 +362,14 @@ export function previewReview(root, moments, ideas, canCompare) {
             是兩件不同的事，查看分享內容
           </button>
         )}
+        {canAsk && (
+          <button
+            className={canCompare ? "" : "primary"}
+            onClick={() => done({ perspective: true })}
+          >
+            {ideas.length ? "帶著觀點提問" : "只問一個問題"}
+          </button>
+        )}
         {single && (
           <button className="primary" onClick={() => done({ question: true })}>
             查看這次與 AI 分享的內容
@@ -358,7 +377,7 @@ export function previewReview(root, moments, ideas, canCompare) {
         )}
         {moments.length > 0 ? (
           <button
-            className={single || canCompare ? "" : "primary"}
+            className={single || canAsk ? "" : "primary"}
             onClick={() => done({ target: null })}
           >
             自己寫一份理解

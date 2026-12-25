@@ -49,7 +49,10 @@ function Edit({ initial, done, button }) {
   );
 }
 
-export async function compareMoments(root, panel, moments) {
+export async function compareMoments(root, panel, moments, ideas, perspective) {
+  const items = [...moments, ...ideas];
+  const opened = performance.now();
+  let timer;
   let token,
     stopped = false;
   function cancel() {
@@ -64,25 +67,37 @@ export async function compareMoments(root, panel, moments) {
   window.addEventListener("pagehide", cancel);
   window.addEventListener("popstate", cancel);
   try {
-    const packet = await comparison("preview", {
-      independent: true,
-      pins: moments.map(({ id, revision }) => ({ id, revision })),
+    const packet = await comparison(perspective ? "perspective" : "preview", {
+      ...(perspective ? {} : { independent: true }),
+      pins: items.map(({ id, revision }) => ({ id, revision })),
     });
     token = packet.token;
     if (stopped) return;
+    timer = window.setTimeout(
+      cancel,
+      Math.max(0, packet.expiresIn * 1000 - (performance.now() - opened)),
+    );
     const send = await panel(
       root,
       (done) => (
         <>
           <h2>這次與 AI 分享的內容</h2>
-          <p>看看兩個片刻裡有哪些不同，不推論重複或改變。</p>
+          <p>
+            {perspective
+              ? "只提一個問題，不比較、不保存問題。"
+              : "看看兩個片刻裡有哪些不同，不推論重複或改變。"}
+          </p>
           <small>
             {packet.offline ? "離線合成查核 · 不外送" : "Google Gemini"} ·{" "}
             {packet.model}
           </small>
           {packet.sources.map((source, i) => (
             <article key={source.alias} className="review-item">
-              <strong>{moments[i].date} · 本人記錄</strong>
+              <strong>
+                {i < moments.length
+                  ? items[i].date + " · 本人記錄"
+                  : items[i].updated + " · 本人觀點"}
+              </strong>
               <p>{source.body}</p>
             </article>
           ))}
@@ -91,8 +106,8 @@ export async function compareMoments(root, panel, moments) {
             <p style={{ overflowWrap: "anywhere" }}>{packet.body}</p>
           </details>
           <SharingDetails
-            revision={moments.map((m) => m.revision).join("、")}
-            prompt="tension_review · 1"
+            revision={items.map((m) => m.revision).join("、")}
+            prompt={packet.purpose + " · 1"}
           />
           <button className="primary" onClick={() => done(true)}>
             {packet.offline
@@ -106,6 +121,50 @@ export async function compareMoments(root, panel, moments) {
     if (!send || stopped) return;
     const reply = await call("comparison_send", { token, confirmed: true });
     if (stopped) return;
+    clearTimeout(timer);
+    timer = window.setTimeout(
+      cancel,
+      Math.max(0, 86400000 - (performance.now() - opened)),
+    );
+    if (perspective) {
+      if (reply.result !== "question")
+        return "這次沒有合適的問題，可以繼續自己寫。";
+      const next = await panel(
+        root,
+        (done) => (
+          <>
+            <h2>一起想想</h2>
+            {packet.offline && <small>離線示例，沒有外送。</small>}
+            <p>{reply.question}</p>
+            <small>離開後不保留這個問題。</small>
+            {moments.length > 0 && (
+              <button
+                className="primary"
+                onClick={() => done({ write: true, target: null })}
+              >
+                自己寫一份理解
+              </button>
+            )}
+            {ideas.map((i) => (
+              <button
+                key={i.id}
+                onClick={() => done({ write: true, target: i.id })}
+              >
+                修改「{i.title}」
+              </button>
+            ))}
+            <button onClick={() => done("reject")}>不符合，不留下</button>
+          </>
+        ),
+        "返回選取",
+      );
+      if (stopped || !next) return;
+      if (next === "reject") {
+        await comparison("reject", { token, confirmed: true });
+        return "已拒絕，沒有留下這個問題。";
+      }
+      return next;
+    }
     if (reply.result !== "tension")
       return "這次還看不出明確差異，可以繼續自己寫。";
     const action = await panel(
@@ -151,6 +210,7 @@ export async function compareMoments(root, panel, moments) {
     await comparison("accept", { token, body, confirmed: true });
     return "已留下。可在片刻列表的「一起看過的差異」查看。";
   } finally {
+    clearTimeout(timer);
     document.removeEventListener("visibilitychange", hide);
     window.removeEventListener("pagehide", cancel);
     window.removeEventListener("popstate", cancel);

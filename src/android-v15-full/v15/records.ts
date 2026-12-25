@@ -52,6 +52,7 @@ function momentRow(m: Moment, flags: LocalState) {
     text: m.content,
     skipReview: !!flags.moments[m.id]?.skipped,
     linkedInsightId: m.links?.[0]?.understanding ?? null,
+    linkedInsightRevision: m.links?.[0]?.revision ?? null,
   };
 }
 function ideaRow(u: Understanding) {

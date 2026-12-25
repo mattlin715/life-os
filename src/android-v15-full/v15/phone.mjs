@@ -558,10 +558,30 @@ export function mountPhone(root, state, preferences, host) {
     const i = S().insights.find((x) => x.id === key),
       o = i?.origins.slice().sort((a, b) => (b.order || 0) - (a.order || 0))[0];
     return {
-      m: [...new Set((o?.sources || []).map((x) => x.id))].filter(
-        (k) => M(k) && !M(k).skipReview,
-      ),
-      i: [...new Set((o?.bases || []).map((x) => x.id))].filter(
+      m: [
+        ...new Set(
+          (o?.sources || [])
+            .filter(
+              (x) =>
+                !x.deleted && x.revision && M(x.id)?.revision === x.revision,
+            )
+            .map((x) => x.id),
+        ),
+      ].filter((k) => M(k) && !M(k).skipReview),
+      i: [
+        ...new Set(
+          (o?.bases || [])
+            .filter(
+              (x) =>
+                !x.deleted &&
+                x.revision &&
+                S().insights.some(
+                  (i) => i.id === x.id && i.revision === x.revision,
+                ),
+            )
+            .map((x) => x.id),
+        ),
+      ].filter(
         (k) => k !== key && S().insights.some((i) => i.id === k && !i.paused),
       ),
     };
@@ -2286,26 +2306,28 @@ export function mountPhone(root, state, preferences, host) {
         if (st.reviewPending && st.reviewSourceMomentId === st.entryId) {
           nav("review-select");
         } else {
+          const m = M(st.entryId);
+          const exact = st.insights.find(
+            (i) =>
+              i.id === m.linkedInsightId &&
+              i.revision === m.linkedInsightRevision,
+          );
           startReview(
             [st.entryId],
-            [M(st.entryId).linkedInsightId],
+            exact ? [exact.id] : [],
             "接著這份理解，一起看看",
+            exact
+              ? ""
+              : "當時連結的理解已有變動。這次只選了片刻，需要的話可另選目前的理解。",
           );
         }
         break;
       case "review-insight": {
-        const i = I(),
-          latest = i.origins
-            .slice()
-            .sort((a, b) => (b.order || 0) - (a.order || 0))[0],
-          ids = [...new Set((latest?.sources || []).map((m) => m.id))].filter(
-            (id) => M(id) && !M(id).skipReview,
-          );
         startReview(
-          ids,
-          [i.id],
+          [],
+          [I().id],
           "帶著這份理解回看",
-          `先為你選了這份理解，與最近一次一起看的 ${ids.length} 個片刻。可取消勾選；片刻使用目前保存的文字。`,
+          "只選了這份理解。想一起看的片刻，可以在下方勾選。",
         );
         break;
       }

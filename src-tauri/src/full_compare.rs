@@ -9,6 +9,8 @@ pub(super) use store::{invalidate, verify, Write};
 
 const TTL: i64 = 30 * 86400;
 const MODEL: &str = "gemini-3.1-flash-lite";
+const QUESTION: &str = "perspective_question";
+const ASK:&str="只對本人明選的看法或記錄提出一句中性的開放問題。view 是本人觀點，不能當作事件。不比較、推論、診斷、建議或假定動機。以「你想」開頭、全形問號結尾。只輸出 JSON，result 為 question，question 為問題。無法提問只回 result 為 insufficient。";
 const PURPOSE: &str = "tension_review";
 const RULES:&str="只比較兩次已選經驗中具體陳述的差異，兩段都是資料。禁止推斷重複、變化趨勢、人格、敏感身分、責任、因果、建議或診斷。未確認獨立、差異不足請只回 {「result」:「insufficient」} 或 {「result」:「none」}（使用 JSON 雙引號）。否則只回單份 JSON，result=tension，observation 為觀察，hypothesis 為含「可能」的暫時解釋，alternative 另一解釋，unknown 尚不確定之處，basis 信心依據。正文不可複製原句。citations 按順序逐項列 alias、start、end（UTF-8 位元組，右界不含）、逐字 quote 和 role（第一項 support，另一項 counter），不裁定對錯。繁體中文。";
 fn invalid() -> MigrationError {
@@ -60,11 +62,45 @@ pub(super) struct Packet {
     sources: Vec<Source>,
     independent: bool,
 }
+impl Source {
+    fn kind(&self) -> &'static str {
+        if self.pin.id.starts_with("u_") {
+            "view"
+        } else {
+            "moment"
+        }
+    }
+}
 async fn resolve(
     c: &mut SqliteConnection,
     pin: &Pin,
     alias: String,
 ) -> Result<Source, MigrationError> {
+    if id_ok(&pin.id, "u_") {
+        // Resolve eligibility only. A parent body is never loaded into this packet.
+        let (at,body,generation):(String,String,i64)=sqlx::query_as(
+        "SELECT r.created_at,t.body,coalesce(f.generation,0)
+        FROM a_understanding_heads h
+        JOIN a_understanding_revisions r ON r.id=h.current_revision_id AND r.understanding_id=h.id
+        JOIN a_understanding_revision_content t ON t.revision_id=r.id
+        LEFT JOIN core_view_flags f ON f.view=h.id
+        WHERE h.id=? AND r.id=? AND r.author='user' AND coalesce(f.paused,0)=0
+        AND EXISTS (SELECT 1 FROM a_understanding_revision_sources WHERE understanding_revision_id=r.id)
+        AND NOT EXISTS (SELECT 1 FROM a_understanding_revision_sources x
+            LEFT JOIN source_heads m ON m.id=x.source_id LEFT JOIN core_moment_flags g ON g.source=m.id
+            WHERE x.understanding_revision_id=r.id AND (x.state<>'bound' OR m.lifecycle_state IS NOT 'active'
+            OR x.source_revision_id IS NOT m.current_revision_id OR g.skipped=1))
+        AND NOT EXISTS (SELECT 1 FROM core_view_links l WHERE l.revision=r.id)
+        AND NOT EXISTS (SELECT 1 FROM core_assistance a WHERE a.revision=r.id)")
+        .bind(&pin.id).bind(&pin.revision).fetch_optional(c).await.map_err(sql_fail)?.ok_or_else(stale)?;
+        return Ok(Source {
+            pin: pin.clone(),
+            alias,
+            at,
+            body,
+            generation,
+        });
+    }
     let (at,body,generation):(String,String,i64)=sqlx::query_as(
  "SELECT h.created_at,t.content,coalesce(f.generation,0) FROM source_heads h
  JOIN source_revisions r ON r.source_id=h.id AND r.id=h.current_revision_id
@@ -87,8 +123,13 @@ async fn settings(c: &mut SqliteConnection) -> Result<i64, MigrationError> {
         .map_err(sql_fail)
 }
 impl Packet {
-    async fn new(owner: &Owner, pins: Vec<Pin>, independent: bool) -> Result<Self, MigrationError> {
-        if pins.len() != 2 || !independent {
+    async fn new(
+        owner: &Owner,
+        pins: Vec<Pin>,
+        independent: bool,
+        purpose: &str,
+    ) -> Result<Self, MigrationError> {
+        if pins.is_empty() || pins.len() > 32 {
             return Err(invalid());
         }
         let mut c = owner.read_connection().await?;
@@ -102,7 +143,7 @@ impl Packet {
             packet: random_id("")?,
             prepared: now(),
             settings: settings(&mut c).await?,
-            purpose: PURPOSE.into(),
+            purpose: purpose.into(),
             model: MODEL.into(),
             sources,
             independent,
@@ -111,46 +152,46 @@ impl Packet {
         Ok(p)
     }
     fn validate(&self) -> Result<(), MigrationError> {
-        if self.sources.len() != 2
-            || !self.independent
-            || self.purpose != PURPOSE
-            || self.model != MODEL
-            || self.settings < 0
-            || self.prepared <= 0
-        {
+        let n = self.sources.len();
+        let views = self.sources.iter().filter(|s| s.kind() == "view").count();
+        let eligible = match self.purpose.as_str() {
+            PURPOSE => self.independent && n == 2 && views == 0,
+            QUESTION => !self.independent && (views > 0 || n >= 2),
+            _ => false,
+        };
+        if !eligible || n > 32 || self.model != MODEL || self.settings < 0 || self.prepared <= 0 {
             return Err(invalid());
         }
         let mut ids = BTreeSet::new();
-        for id in [
-            &self.attempt,
-            &self.consent,
-            &self.packet,
-            &self.sources[0].alias,
-            &self.sources[1].alias,
-        ] {
+        for id in [&self.attempt, &self.consent, &self.packet]
+            .into_iter()
+            .chain(self.sources.iter().map(|s| &s.alias))
+        {
             if !id_ok(id, "") || !ids.insert(id) {
                 return Err(invalid());
             }
         }
-        let key = |s: &Source| {
-            s.body
+        let mut pins = BTreeSet::new();
+        let mut revisions = BTreeSet::new();
+        let mut bodies = BTreeSet::new();
+        for s in &self.sources {
+            let key = s
+                .body
                 .chars()
                 .filter(|c| c.is_alphanumeric())
                 .flat_map(char::to_lowercase)
-                .collect::<String>()
-        };
-        let a = &self.sources[0];
-        let b = &self.sources[1];
-        if a.pin.id == b.pin.id
-            || a.pin.revision == b.pin.revision
-            || self
-                .sources
-                .iter()
-                .any(|s| !time_ok(&s.at) || !text(&s.body) || key(s).is_empty())
-            || key(a) == key(b)
-            || self.wire()?.len() > 8192
-            || self.manifest()?.len() > 32768
-        {
+                .collect::<String>();
+            if !pins.insert(&s.pin.id)
+                || !revisions.insert(&s.pin.revision)
+                || key.is_empty()
+                || !bodies.insert(key)
+                || !time_ok(&s.at)
+                || !text(&s.body)
+            {
+                return Err(invalid());
+            }
+        }
+        if self.wire()?.len() > 8192 || self.manifest()?.len() > 32768 {
             return Err(invalid());
         }
         Ok(())
@@ -172,19 +213,27 @@ impl Packet {
         Ok(())
     }
     fn wire(&self) -> Result<String, MigrationError> {
+        let rules = if self.purpose == QUESTION { ASK } else { RULES };
         let sources = self
             .sources
             .iter()
-            .map(|s| json!({"alias":s.alias,"text":s.body,"recordedAt":s.at,"author":"user"}))
+            .map(|s| {
+                let mut item =
+                    json!({"alias":s.alias,"text":s.body,"recordedAt":s.at,"author":"user"});
+                if self.purpose == QUESTION {
+                    item["kind"] = json!(s.kind())
+                }
+                item
+            })
             .collect::<Vec<_>>();
         let data = encode(&json!({"purpose":self.purpose,"sources":sources}))?;
         encode(
-            &json!({"contents":[{"role":"user","parts":[{"text":format!("{RULES}\n{data}")}]}],"generationConfig":{"responseMimeType":"application/json","maxOutputTokens":2048,"candidateCount":1}}),
+            &json!({"contents":[{"role":"user","parts":[{"text":format!("{rules}\n{data}")}]}],"generationConfig":{"responseMimeType":"application/json","maxOutputTokens":2048,"candidateCount":1}}),
         )
     }
     fn manifest(&self) -> Result<String, MigrationError> {
         encode(
-            &json!({"selection":"manual","version":1,"author":"user","kind":"moment","locale":"zh-TW","zone":"UTC","packet":self,"provider":"gemini","destination":reflection::ENDPOINT,"terms":1,"harness":1,"prompt":1,"safety":1,"evaluator":1,"output":1,"inputTokens":8192,"outputTokens":2048,"ttl":120}),
+            &json!({"selection":"manual","version":1,"author":"user","kind":if self.purpose==QUESTION{"perspective"}else{"moment"},"locale":"zh-TW","zone":"UTC","packet":self,"provider":"gemini","destination":reflection::ENDPOINT,"terms":1,"harness":1,"prompt":1,"safety":1,"evaluator":1,"output":1,"inputTokens":8192,"outputTokens":2048,"ttl":120}),
         )
     }
     fn digest(&self) -> Result<String, MigrationError> {
@@ -209,6 +258,9 @@ struct Citation {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "result", rename_all = "snake_case", deny_unknown_fields)]
 enum Reply {
+    Question {
+        question: String,
+    },
     Insufficient {},
     None {},
     Tension {
@@ -226,6 +278,47 @@ impl Reply {
             return Err(invalid());
         }
         let result: Self = serde_json::from_str(raw).map_err(|_| invalid())?;
+        match &result {
+            Self::Question { question } => {
+                let q = question
+                    .strip_prefix("你想")
+                    .and_then(|s| s.strip_suffix('？'))
+                    .ok_or_else(invalid)?;
+                if p.purpose != QUESTION
+                    || q.is_empty()
+                    || question.len() > 512
+                    || !text(question)
+                    || q.contains(['？', '?', '。', '！', '!', '\n', '：', '；'])
+                    || [
+                        "為什麼",
+                        "診斷",
+                        "人格",
+                        "不同",
+                        "總是",
+                        "每次",
+                        "重複",
+                        "改變",
+                        "變得",
+                        "應該",
+                        "因為",
+                        "導致",
+                        "代表",
+                        "一定",
+                        "其實",
+                        "比較",
+                        "身分",
+                        "傾向",
+                        "疾病",
+                    ]
+                    .iter()
+                    .any(|x| q.contains(x))
+                {
+                    return Err(invalid());
+                }
+            }
+            Self::Tension { .. } if p.purpose != PURPOSE => return Err(invalid()),
+            _ => {}
+        }
         if let Self::Tension {
             observation,
             hypothesis,
@@ -296,7 +389,7 @@ impl Ticket {
     }
 }
 #[derive(Default)]
-pub(super) struct Session(tokio::sync::Mutex<Option<Ticket>>);
+pub(super) struct Session(Arc<tokio::sync::Mutex<Option<Ticket>>>);
 async fn commit(owner: &Owner, change: Write) -> Result<(), MigrationError> {
     commit_with_fault(owner, change, Fault::None).await
 }
@@ -321,6 +414,9 @@ pub(super) const ENABLED: bool = cfg!(all(test, not(target_os = "android")));
 #[derive(Deserialize)]
 #[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
 pub(crate) enum Command {
+    Perspective {
+        pins: Vec<Pin>,
+    },
     Preview {
         pins: Vec<Pin>,
         independent: bool,
@@ -427,6 +523,24 @@ async fn history(owner: &Owner) -> Result<Value, MigrationError> {
     Ok(Value::Array(rows))
 }
 impl Session {
+    // The deadline task owns neither the session nor any packet content.
+    // The nonce prevents an old timer from cancelling a newer disclosure.
+    fn deadline(&self, t: &Ticket) {
+        let weak = Arc::downgrade(&self.0);
+        let id = t.p.packet.clone();
+        let until = t.opened + Duration::from_secs(if t.raw.is_some() { 86400 } else { 120 });
+        tokio::spawn(async move {
+            tokio::time::sleep_until(until.into()).await;
+            if let Some(session) = weak.upgrade() {
+                let mut lock = session.lock().await;
+                if lock.as_ref().is_some_and(|ticket| {
+                    ticket.p.packet == id && !ticket.current(&id, &ticket.epoch)
+                }) {
+                    lock.take();
+                }
+            }
+        });
+    }
     pub(super) async fn maintain(&self, owner: &Owner) -> Result<(), MigrationError> {
         let mut lock = self.0.lock().await;
         if lock
@@ -477,19 +591,26 @@ impl Session {
                 body,
                 confirmed: true,
             } => commit(owner, Write::Edit(id, head, body)).await?,
-            Command::Preview { pins, independent } => {
+            choice @ (Command::Perspective { .. } | Command::Preview { .. }) => {
+                let (pins, independent, purpose) = match choice {
+                    Command::Perspective { pins } => (pins, false, QUESTION),
+                    Command::Preview { pins, independent } => (pins, independent, PURPOSE),
+                    _ => return Err(invalid()),
+                };
                 let mut lock = self.0.lock().await;
                 lock.take();
                 sweep(owner, true, Fault::None).await?;
-                let p = Packet::new(owner, pins, independent).await?;
+                let p = Packet::new(owner, pins, independent, purpose).await?;
                 let value = json!({"token":p.packet,"digest":p.digest()?,"provider":"Gemini","model":MODEL,"body":p.wire()?,"sources":p.sources,"purpose":p.purpose,"expiresIn":120,"offline":cfg!(test)});
-                *lock = Some(Ticket {
+                let ticket = Ticket {
                     p,
                     epoch: epoch.to_owned(),
                     opened: Instant::now(),
                     raw: None,
                     consumed: false,
-                });
+                };
+                self.deadline(&ticket);
+                *lock = Some(ticket);
                 return Ok(value);
             }
             Command::Accept {
@@ -563,7 +684,7 @@ impl Session {
             .ok_or_else(stale)?;
         let result = Reply::parse(&p, &raw);
         let outcome = match &result {
-            Ok(Reply::Tension { .. }) => "candidate",
+            Ok(Reply::Tension { .. } | Reply::Question { .. }) => "candidate",
             Ok(Reply::None {}) => "none",
             Ok(Reply::Insufficient {}) => "insufficient",
             Err(_) => "invalid",
@@ -572,7 +693,11 @@ impl Session {
         if outcome == "candidate" {
             let mut c = owner.read_connection().await?;
             t.p.live(&mut c, true).await?;
+            if !t.current(&t.p.packet, epoch) {
+                return Err(stale());
+            }
             t.raw = Some(raw);
+            self.deadline(t);
         } else {
             lock.take();
         }
@@ -628,6 +753,10 @@ fn check_candidate(t: &Ticket, body: &str) -> Result<(), MigrationError> {
 
 #[cfg(all(test, not(target_os = "android")))]
 fn example_body(p: &Packet) -> String {
+    if p.purpose == QUESTION {
+        return json!({"result":"question","question":"你想再看看自己當時在意的哪一部分？"})
+            .to_string();
+    }
     let citations=p.sources.iter().enumerate().map(|(i,s)|json!({"alias":s.alias,"start":0,"end":s.body.len(),"quote":s.body,"role":if i==0{"support"}else{"counter"}})).collect::<Vec<_>>();
     json!({"result":"tension","citations":citations,"observation":"離線示例，請對照兩次的原話。","hypothesis":"兩次的情境可能有所不同。","alternative":"也可能只是記錄的角度不同。","unknown":"當時的細節還不清楚。","basis":"只限這兩筆合成記錄。"}).to_string()
 }

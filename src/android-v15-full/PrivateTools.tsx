@@ -15,6 +15,7 @@ export interface Snapshot {
   understandingRevisions: Row[];
   understandingSources: Row[];
   attempts: Row[];
+  comparisonAttempts: Row[];
   recordRevisions: Row[];
   recordInputs: Row[];
   coreDecisions: Row[];
@@ -246,10 +247,45 @@ export function PrivateTools({
               })}
               <details>
                 <summary>審閱與傳送紀錄</summary>
-                {doc.attempts.length +
+                {doc.comparisonAttempts.length +
+                  doc.attempts.length +
                   doc.reviewEvents.length +
                   doc.lifecycleEvents.length ===
                   0 && <p>尚無紀錄。</p>}
+                {doc.comparisonAttempts.map((a) => {
+                  const outcome =
+                    (
+                      {
+                        uncertain: "unknown",
+                        rejected: "userRejected",
+                        invalid: "rejected",
+                        none: "noHypothesis",
+                      } as Record<string, string>
+                    )[String(a.outcome)] ?? a.outcome;
+                  return (
+                    <p key={String(a.id)}>
+                      {a.provider} · {a.model} · {nameOf(a.purpose, lang)} ·{" "}
+                      {nameOf(outcome, lang)} ·{" "}
+                      {new Date(Number(a.consumed) * 1000).toLocaleString(lang)}
+                      {a.expiry && (
+                        <>
+                          <br />
+                          {nameOf("retainedUntil", lang)} ·{" "}
+                          {new Date(Number(a.expiry) * 1000).toLocaleString(
+                            lang,
+                          )}
+                        </>
+                      )}
+                      {a.cleanup_error && (
+                        <>
+                          <br />
+                          {nameOf("retryCleanup", lang)} · {a.cleanup_error} ·{" "}
+                          {a.retries}
+                        </>
+                      )}
+                    </p>
+                  );
+                })}
                 {doc.attempts.map((a) => (
                   <p key={String(a.id)}>
                     {a.provider} · {a.model} · {nameOf(a.purpose, lang)} ·{" "}
@@ -278,7 +314,9 @@ export function PrivateTools({
                 個問答與參考版本，包含已清除的版本標記。
               </p>
               <p>
-                匯出不受上方篩選影響，包含歷史、作者、出處、本人決定、傳送紀錄、私人標籤、一起看過的差異、已接受的 AI 原文和分享副本。不含小提醒、金鑰、未存草稿或已清除的原文。外部副本無法撤回，請選擇私密的本機位置。
+                匯出不受上方篩選影響，包含歷史、作者、出處、本人決定、傳送紀錄、私人標籤、一起看過的差異、已接受的
+                AI
+                原文和分享副本。不含小提醒、金鑰、未存草稿或已清除的原文。外部副本無法撤回，請選擇私密的本機位置。
               </p>
               <button
                 disabled={busy}

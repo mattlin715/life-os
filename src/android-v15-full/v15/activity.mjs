@@ -1038,31 +1038,63 @@ export async function start(root) {
       case "observe-selected": {
         // Only the native gate can offer a comparison. Local reading stays independent.
         const ids = st.selected,
-          ideas = st.insights.filter((i) => st.selectedInsights.includes(i.id));
+          ideas = st.selectedInsights.map((id) =>
+            st.insights.find((i) => i.id === id),
+          );
         if (!ids.length && !ideas.length) return;
         const moments = ids.map(api.M);
-        if (moments.some((m) => !m)) stale();
-        const eligible =
+        if (moments.some((m) => !m) || ideas.some((i) => !i)) stale();
+        const canAsk =
           records.local.comparisonEnabled &&
-          moments.length === 2 &&
-          !ideas.length &&
-          !moments.some((m) => m.skipReview);
-        const choice = await panels.previewReview(
+          (ideas.length > 0 || moments.length >= 2) &&
+          moments.length + ideas.length <= 32 &&
+          !moments.some((m) => m.skipReview) &&
+          ideas.every((i) => {
+            const u = nativeIdea(i.id);
+            return (
+              !i.paused &&
+              u?.author === "user" &&
+              !u.references?.length &&
+              u.refs.length > 0 &&
+              u.refs.every(
+                (r) =>
+                  r.state === "bound" &&
+                  api.M(r.source)?.revision === r.revision &&
+                  !api.M(r.source)?.skipReview,
+              )
+            );
+          });
+        const canCompare = canAsk && moments.length === 2 && !ideas.length;
+        let choice = await panels.previewReview(
           root,
           moments,
           ideas,
-          eligible,
+          canCompare,
+          canAsk,
+          records.local.comparisonEnabled,
         );
-        if (choice?.compare && eligible) {
-          let message;
+        if (
+          (choice?.compare && canCompare) ||
+          (choice?.perspective && canAsk)
+        ) {
+          let result;
           try {
-            message = await compareMoments(root, panels.panel, moments);
+            result = await compareMoments(
+              root,
+              panels.panel,
+              moments,
+              ideas,
+              !!choice.perspective,
+            );
           } finally {
             await reload();
             api.render();
           }
-          if (message) notice(message);
-          return;
+          if (!result?.write) {
+            if (result) notice(result);
+            return;
+          }
+          choice = { target: result.target };
         }
         if (!choice) return;
         if (choice.question) {
@@ -1150,6 +1182,15 @@ export async function start(root) {
       route();
     } catch (error) {
       const msg = String(error);
+      if (
+        msg.includes("core_comparison_changed") ||
+        msg.includes("core_invalid_comparison")
+      ) {
+        notice(
+          "這次無法核對選取或回覆。請確認版本、內容長度和是否重複，再決定要不要繼續。沒有自動重送。",
+        );
+        return;
+      }
       notice(
         msg.includes("core_no_credential")
           ? "請先到設定輸入合成測試專用的 Gemini 金鑰。這次沒有送出。"
