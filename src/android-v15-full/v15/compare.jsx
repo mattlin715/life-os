@@ -1,17 +1,129 @@
 import React, { useState } from "react";
-import { call } from "./records";
+import { answers, call } from "./records";
 import { SharingDetails } from "../SharingDetails";
 
 const comparison = (action, data = {}) =>
   call("comparison", { request: { action, ...data } });
 
-function Observation({ reply }) {
+const titles = { recurrence: "重複的情境", change: "不同時候的變化" };
+const roles = { support: "支持", counter: "反例", neutral: "無法判斷" };
+function TimelineChoice({ moments, rows, range, timeline, done }) {
+  const [picked, setPicked] = useState([]);
+  const [confirmed, setConfirmed] = useState(false);
+  const selected = rows.flat().filter((a) => picked.includes(a.id));
+  const days = new Set(moments.map((m) => m.iso));
+  const enough = new Set(selected.map((a) => a.revision)).size >= 2;
+  const offset = -new Date().getTimezoneOffset();
+  const issue =
+    days.size < 2
+      ? "需要不同日期的片刻。"
+      : moments.some((m) => m.iso < range.from || m.iso > range.to)
+        ? "有片刻不在這段時間內，請返回調整日期或選取。"
+        : moments.length + selected.length > 32
+          ? "片刻和回答合計最多 32 項。"
+          : !enough
+            ? "至少要在兩個不同片刻各勾選一則相關的本人回答。"
+            : "";
+  return (
+    <>
+      <h2>{titles[timeline]}</h2>
+      <p>
+        {range.from} 至 {range.to}（UTC {offset >= 0 ? "+" : ""}
+        {offset / 60}）
+      </p>
+      <small>
+        只分享所選片刻和你勾選的回答。不同版本、分段或重述都算同一件事。
+      </small>
+      {moments.map((m, i) => (
+        <section key={m.id} className="review-item">
+          <strong>
+            片刻 {i + 1} · {m.iso}
+          </strong>
+          <p>{m.text}</p>
+          {rows[i].length ? (
+            rows[i].map((a) => (
+              <label className="check" key={a.id}>
+                <input
+                  type="checkbox"
+                  checked={picked.includes(a.id)}
+                  onChange={(e) => {
+                    setConfirmed(false);
+                    setPicked(
+                      e.target.checked
+                        ? [...picked, a.id]
+                        : picked.filter((id) => id !== a.id),
+                    );
+                  }}
+                />
+                {a.answer}
+              </label>
+            ))
+          ) : (
+            <small>這個版本沒有可選的回答。</small>
+          )}
+        </section>
+      ))}
+      {issue ? (
+        <p role="status">{issue}</p>
+      ) : (
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={confirmed}
+            onChange={(e) => setConfirmed(e.target.checked)}
+          />
+          這些片刻是不同的事，勾選的回答和這次回看有關
+        </label>
+      )}
+      <button
+        className="primary"
+        disabled={!!issue || !confirmed}
+        onClick={() =>
+          done({
+            selected,
+            window: {
+              from: range.from,
+              through: range.to,
+              offset_minutes: offset,
+              relevant: true,
+            },
+          })
+        }
+      >
+        查看分享內容
+      </button>
+    </>
+  );
+}
+
+function sourceLabel(sources, i) {
+  const source = sources[i];
+  const parent = source.parent;
+  const number = parent
+    ? sources.findIndex((s) => (s.pin?.revision ?? s.revision) === parent) + 1
+    : i + 1;
+  return (
+    "片刻 " +
+    number +
+    (parent ? " 的本人回答" : "") +
+    " · " +
+    new Date(source.at).toLocaleDateString("zh-TW")
+  );
+}
+
+function Observation({ reply, sources }) {
   return (
     <>
       <p>{reply.observation}</p>
       {reply.citations.map((c, i) => (
         <section className="review-item" key={c.alias}>
-          <strong>{i === 0 ? "第一個片刻" : "另一個片刻"}</strong>
+          <strong>
+            {reply.result === "tension"
+              ? i === 0
+                ? "第一個片刻"
+                : "另一個片刻"
+              : sourceLabel(sources, i) + " · " + roles[c.role]}
+          </strong>
           <blockquote>{c.quote}</blockquote>
         </section>
       ))}
@@ -49,9 +161,17 @@ function Edit({ initial, done, button }) {
   );
 }
 
-export async function compareMoments(root, panel, moments, ideas, perspective) {
+export async function compareMoments(
+  root,
+  panel,
+  moments,
+  ideas,
+  perspective,
+  timeline,
+  range,
+) {
   const items = [...moments, ...ideas];
-  const opened = performance.now();
+
   let timer;
   let token,
     stopped = false;
@@ -67,10 +187,38 @@ export async function compareMoments(root, panel, moments, ideas, perspective) {
   window.addEventListener("pagehide", cancel);
   window.addEventListener("popstate", cancel);
   try {
-    const packet = await comparison(perspective ? "perspective" : "preview", {
-      ...(perspective ? {} : { independent: true }),
-      pins: items.map(({ id, revision }) => ({ id, revision })),
-    });
+    let selection;
+    if (timeline) {
+      const rows = [];
+      for (const m of moments) {
+        rows.push(
+          (await answers(m)).filter(
+            (a) => a.current && a.question && a.revision === m.revision,
+          ),
+        );
+        if (stopped) return;
+      }
+      selection = await panel(
+        root,
+        (done) => (
+          <TimelineChoice {...{ moments, rows, range, timeline, done }} />
+        ),
+        "返回選取",
+      );
+      if (stopped || !selection) return;
+      items.push(
+        ...selection.selected.map((a) => ({ id: a.record, revision: a.id })),
+      );
+    }
+    const opened = performance.now();
+    const packet = await comparison(
+      timeline || (perspective ? "perspective" : "preview"),
+      {
+        ...(timeline ? { window: selection.window } : {}),
+        ...(perspective ? {} : { independent: true }),
+        pins: items.map(({ id, revision }) => ({ id, revision })),
+      },
+    );
     token = packet.token;
     if (stopped) return;
     timer = window.setTimeout(
@@ -83,9 +231,15 @@ export async function compareMoments(root, panel, moments, ideas, perspective) {
         <>
           <h2>這次與 AI 分享的內容</h2>
           <p>
-            {perspective
-              ? "只提一個問題，不比較、不保存問題。"
-              : "看看兩個片刻裡有哪些不同，不推論重複或改變。"}
+            {timeline
+              ? titles[timeline] +
+                " · " +
+                selection.window.from +
+                " 至 " +
+                selection.window.through
+              : perspective
+                ? "只提一個問題，不比較、不保存問題。"
+                : "看看兩個片刻裡有哪些不同，不推論重複或改變。"}
           </p>
           <small>
             {packet.offline ? "離線合成查核 · 不外送" : "Google Gemini"} ·{" "}
@@ -94,9 +248,11 @@ export async function compareMoments(root, panel, moments, ideas, perspective) {
           {packet.sources.map((source, i) => (
             <article key={source.alias} className="review-item">
               <strong>
-                {i < moments.length
-                  ? items[i].date + " · 本人記錄"
-                  : items[i].updated + " · 本人觀點"}
+                {timeline
+                  ? sourceLabel(packet.sources, i)
+                  : i < moments.length
+                    ? items[i].date + " · 本人記錄"
+                    : items[i].updated + " · 本人觀點"}
               </strong>
               <p>{source.body}</p>
             </article>
@@ -106,6 +262,7 @@ export async function compareMoments(root, panel, moments, ideas, perspective) {
             <p style={{ overflowWrap: "anywhere" }}>{packet.body}</p>
           </details>
           <SharingDetails
+            versionLabel="分享內容版本"
             revision={items.map((m) => m.revision).join("、")}
             prompt={packet.purpose + " · 1"}
           />
@@ -165,15 +322,17 @@ export async function compareMoments(root, panel, moments, ideas, perspective) {
       }
       return next;
     }
-    if (reply.result !== "tension")
-      return "這次還看不出明確差異，可以繼續自己寫。";
+    if (reply.result !== (timeline || "tension"))
+      return timeline
+        ? "這次還沒有足夠的依據，可以繼續自己寫。"
+        : "這次還看不出明確差異，可以繼續自己寫。";
     const action = await panel(
       root,
       (done) => (
         <>
-          <h2>這兩個片刻，哪裡不一樣？</h2>
+          <h2>{titles[timeline] || "這兩個片刻，哪裡不一樣？"}</h2>
           {packet.offline && <small>離線示例，沒有外送。</small>}
-          <Observation reply={reply} />
+          <Observation reply={reply} sources={packet.sources} />
           <p>
             這個說法貼近你嗎？接受會在本機留下這次的分享內容、AI
             原文與你接受的說法。之後仍可以更改或刪除。
@@ -208,7 +367,7 @@ export async function compareMoments(root, panel, moments, ideas, perspective) {
         : reply.hypothesis;
     if (!body || stopped) return;
     await comparison("accept", { token, body, confirmed: true });
-    return "已留下。可在片刻列表的「一起看過的差異」查看。";
+    return "已留下。可在片刻列表的「一起回看的看法」查看。";
   } finally {
     clearTimeout(timer);
     document.removeEventListener("visibilitychange", hide);
@@ -223,7 +382,7 @@ export async function history(root, panel, ask, enabled) {
     const rows = await comparison("list");
     const pick = await panel(root, (done) => (
       <>
-        <h2>一起看過的差異</h2>
+        <h2>一起回看的看法</h2>
         {!rows.length && <p>還沒有留下看法。</p>}
         {rows.map((h) => (
           <article key={h.id} className="stack review-item">
@@ -232,6 +391,7 @@ export async function history(root, panel, ask, enabled) {
                 ? "我接受的看法"
                 : "依據已變動，這個看法已失效"}
             </h3>
+            <small>{titles[h.purpose.replace("_review", "")]}</small>
             <p>{h.body}</p>
             <small>
               {h.author === "ai_accepted"
@@ -242,7 +402,7 @@ export async function history(root, panel, ask, enabled) {
             {h.original ? (
               <details>
                 <summary>當時的出處與 AI 原文</summary>
-                <Observation reply={h.original} />
+                <Observation reply={h.original} sources={h.dates} />
                 <small>{h.model}</small>
               </details>
             ) : (

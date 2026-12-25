@@ -149,15 +149,18 @@ impl Write {
                     .execute(&mut *c)
                     .await
                     .map_err(sql_fail)?;
+                let reply = Reply::parse(p, raw)?;
+                let reading = reply.reading()?;
                 for (i, s) in p.sources.iter().enumerate() {
-                    sqlx::query("INSERT INTO p4_input VALUES(?,?,'moment',?,?,?,'user',?,?)")
+                    sqlx::query("INSERT INTO p4_input VALUES(?,?,?,?,?,?,'user',?,?)")
                         .bind(&p.attempt)
                         .bind(i as i64 + 1)
+                        .bind(s.kind())
                         .bind(&s.pin.id)
                         .bind(&s.pin.revision)
                         .bind(sha256_hex(s.body.as_bytes()))
-                        .bind(i == 0)
-                        .bind(i == 1)
+                        .bind(reading.citations[i].role == "support")
+                        .bind(reading.citations[i].role == "counter")
                         .execute(&mut *c)
                         .await
                         .map_err(sql_fail)?;
@@ -243,18 +246,13 @@ async fn attempt(c: &mut SqliteConnection, p: &Packet, status: &str) -> Result<(
     Ok(())
 }
 fn check_text(p: &Packet, raw: &str, body: &str) -> Result<bool, MigrationError> {
-    let Reply::Tension {
-        hypothesis,
-        citations,
-        ..
-    } = Reply::parse(p, raw)?
-    else {
-        return Err(invalid());
-    };
+    let reply = Reply::parse(p, raw)?;
+    let reading = reply.reading()?;
+    let citations = &reading.citations;
     if !text(body) || citations.iter().any(|v| body.contains(&v.quote)) {
         return Err(invalid());
     }
-    Ok(hypothesis != body)
+    Ok(reading.hypothesis != body)
 }
 async fn revision(
     c: &mut SqliteConnection,
@@ -342,7 +340,22 @@ pub(super) async fn due(c: &mut SqliteConnection) -> Result<Vec<String>, Migrati
 }
 pub(in super::super) async fn invalidate(c: &mut SqliteConnection) -> Result<(), MigrationError> {
     // Re-evaluate in the very same transaction as source lifecycle writes.
-    let affected:Vec<(String,String,String)>=sqlx::query_as("SELECT h.id,h.head,CASE WHEN min(coalesce(s.lifecycle_state,'deleted')='active')=0 THEN 'deleted' WHEN max(coalesce(f.skipped,0))=1 THEN 'ineligible' ELSE 'corrected' END FROM p4_hypothesis h JOIN p4_input i ON i.attempt=h.attempt LEFT JOIN source_heads s ON s.id=i.target LEFT JOIN core_moment_flags f ON f.source=s.id WHERE h.state='current' AND i.kind='moment' AND (s.current_revision_id IS NOT i.revision OR s.lifecycle_state IS NOT 'active' OR f.skipped=1) GROUP BY h.id,h.head").fetch_all(&mut *c).await.map_err(sql_fail)?;
+    let affected:Vec<(String,String,String)>=sqlx::query_as(
+        "SELECT h.id,h.head, CASE
+          WHEN max((i.kind='moment' AND s.lifecycle_state IS NOT 'active') OR
+                   (i.kind='answer' AND a.id IS NULL)) THEN 'deleted'
+          WHEN max(coalesce(f.skipped,0)) THEN 'ineligible'
+          ELSE 'corrected' END
+         FROM p4_hypothesis h JOIN p4_input i ON i.attempt=h.attempt
+         LEFT JOIN source_heads s ON i.kind='moment' AND s.id=i.target
+         LEFT JOIN core_moment_flags f ON f.source=s.id
+         LEFT JOIN core_records a ON i.kind='answer' AND a.id=i.target AND a.kind='answer'
+           AND EXISTS (SELECT 1 FROM core_revisions r WHERE r.id=a.head AND r.state='reviewed')
+         WHERE h.state='current' AND (
+          (i.kind='moment' AND (s.current_revision_id IS NOT i.revision OR s.lifecycle_state IS NOT 'active' OR f.skipped=1))
+          OR (i.kind='answer' AND a.head IS NOT i.revision))
+         GROUP BY h.id,h.head")
+        .fetch_all(&mut *c).await.map_err(sql_fail)?;
     for (id, head, reason) in affected {
         let t = now();
         sqlx::query("DELETE FROM p4_archive WHERE hypothesis=?")
@@ -391,14 +404,46 @@ pub(in super::super) async fn verify(c: &mut SqliteConnection) -> Result<(), Mig
     for q in [
  "SELECT count(*) FROM p4_adoption",
  "SELECT count(*) FROM p4_attempt WHERE (retries=0)<>(cleanup_error IS NULL) OR (expiry IS NULL AND retries<>0) OR id=packet OR packet=consent OR consent=id",
- "SELECT count(*) FROM p4_input WHERE length(target)<>41 OR substr(target,1,9)<>'a-moment-' OR substr(target,10) GLOB '*[^0-9a-f]*' OR length(revision)<>69 OR substr(revision,1,5)<>'v5sr_' OR substr(revision,6) GLOB '*[^0-9a-f]*'",
- "SELECT count(*) FROM p4_input i LEFT JOIN p4_hypothesis h ON i.attempt=h.attempt WHERE h.id IS NULL OR i.kind<>'moment' OR i.ordinal>2 OR i.supports<>(i.ordinal=1) OR i.counters<>(i.ordinal=2)",
- "SELECT count(*) FROM p4_attempt a LEFT JOIN p4_hypothesis h ON h.attempt=a.id WHERE (a.outcome='accepted')<>(h.id IS NOT NULL) OR a.purpose NOT IN ('tension_review','perspective_question') OR (a.purpose='perspective_question' AND a.outcome IN ('accepted','adopted','removed')) OR a.model<>'gemini-3.1-flash-lite' OR a.locale<>'zh-TW' OR a.harness<>1 OR a.prompt<>1 OR a.evaluator<>1 OR a.safety<>1 OR a.output_version<>1 OR a.prepared<=0 OR a.generated IS NOT NULL AND a.outcome NOT IN ('candidate','accepted','expired','stale','rejected','cancelled','removed') OR (a.outcome IN ('removed','rejected','expired') AND a.generated IS NULL)",
- "SELECT count(*) FROM p4_hypothesis h WHERE (SELECT count(*) FROM p4_input i WHERE i.attempt=h.attempt)<>2 OR (h.state='current')<>EXISTS(SELECT 1 FROM p4_archive a WHERE a.hypothesis=h.id) OR NOT EXISTS(SELECT 1 FROM p4_text t WHERE t.revision=h.head)",
+ "SELECT count(*) FROM p4_input i LEFT JOIN p4_hypothesis h ON i.attempt=h.attempt
+    JOIN p4_attempt a ON a.id=i.attempt
+    WHERE h.id IS NULL OR i.ordinal>32 OR i.kind NOT IN ('moment','answer') OR i.author<>'user'
+       OR i.supports+i.counters>1
+       OR (a.purpose='tension_review' AND (i.kind<>'moment' OR i.ordinal>2 OR i.supports<>(i.ordinal=1) OR i.counters<>(i.ordinal=2)))",
+ "SELECT count(*) FROM p4_attempt a JOIN p4_hypothesis h ON h.attempt=a.id
+    WHERE a.purpose IN ('recurrence_review','change_review') AND (
+    (SELECT count(*) FROM p4_input WHERE attempt=a.id AND kind='moment')<3 OR
+    (SELECT count(*) FROM p4_input WHERE attempt=a.id AND kind='answer' AND supports+counters=1)<2 OR
+    (SELECT count(*) FROM p4_input WHERE attempt=a.id AND kind='moment' AND supports=1)<2 OR
+    (SELECT max(ordinal) FROM p4_input WHERE attempt=a.id)<>(SELECT count(*) FROM p4_input WHERE attempt=a.id))",
+ "SELECT count(*) FROM p4_attempt a LEFT JOIN p4_hypothesis h ON h.attempt=a.id WHERE (a.outcome='accepted')<>(h.id IS NOT NULL) OR a.purpose NOT IN ('tension_review','perspective_question','recurrence_review','change_review') OR (a.purpose='perspective_question' AND a.outcome IN ('accepted','adopted','removed')) OR a.model<>'gemini-3.1-flash-lite' OR a.locale<>'zh-TW' OR a.harness<>1 OR a.prompt<>1 OR a.evaluator<>1 OR a.safety<>1 OR a.output_version<>1 OR a.prepared<=0 OR a.generated IS NOT NULL AND a.outcome NOT IN ('candidate','accepted','expired','stale','rejected','cancelled','removed') OR (a.outcome IN ('removed','rejected','expired') AND a.generated IS NULL)",
+ "SELECT count(*) FROM p4_hypothesis h WHERE NOT EXISTS(SELECT 1 FROM p4_input i WHERE i.attempt=h.attempt AND i.ordinal=2) OR (h.state='current')<>EXISTS(SELECT 1 FROM p4_archive a WHERE a.hypothesis=h.id) OR NOT EXISTS(SELECT 1 FROM p4_text t WHERE t.revision=h.head)",
  "SELECT count(*) FROM p4_revision r JOIN p4_hypothesis h ON h.id=r.hypothesis LEFT JOIN p4_text t ON t.revision=r.id WHERE (t.revision IS NOT NULL)<>(h.head=r.id OR (h.state='current' AND NOT EXISTS(SELECT 1 FROM p4_event e WHERE e.revision=r.id AND e.action='purge'))) OR r.seq>1 AND NOT EXISTS(SELECT 1 FROM p4_revision b WHERE b.id=r.previous AND b.seq+1=r.seq AND b.reviewed<=r.reviewed)",
  "SELECT count(*) FROM p4_event e JOIN p4_hypothesis h ON h.id=e.hypothesis JOIN p4_revision r ON r.id=e.revision WHERE e.happened<r.reviewed OR (e.action='invalidate' AND (h.head<>e.revision OR h.invalidated IS NOT e.happened)) OR (e.action='purge' AND r.id=h.head) OR (e.seq>1 AND NOT EXISTS(SELECT 1 FROM p4_event b WHERE b.hypothesis=h.id AND b.seq+1=e.seq AND b.happened<=e.happened AND b.action<>'invalidate'))",
  "SELECT count(*) FROM p4_revision r JOIN p4_hypothesis h ON r.hypothesis=h.id JOIN p4_attempt a ON a.id=h.attempt WHERE r.reviewed<a.generated OR (r.id=h.head)<>(r.seq=(SELECT max(seq) FROM p4_revision WHERE hypothesis=h.id)) OR (SELECT count(*) FROM p4_event e WHERE e.revision=r.id AND e.action IN ('accept','edit_accept','revise'))<>1 OR NOT EXISTS (SELECT 1 FROM p4_event e WHERE e.revision=r.id AND e.happened=r.reviewed AND e.action=CASE WHEN r.seq>1 THEN 'revise' WHEN r.author='ai_accepted' THEN 'accept' ELSE 'edit_accept' END)"
  ]{if count(c,q).await?!=0{return Err(invalid())}}
+    for row in sqlx::query("SELECT kind,target,revision FROM p4_input")
+        .fetch_all(&mut *c)
+        .await
+        .map_err(sql_fail)?
+    {
+        let rev: &str = row.get(2);
+        let valid = match row.get::<&str, _>(0) {
+            "moment" => {
+                id_ok(row.get(1), "a-moment-")
+                    && rev.strip_prefix("v5sr_").is_some_and(|id| {
+                        id.len() == 64
+                            && id
+                                .bytes()
+                                .all(|b| b.is_ascii_digit() || matches!(b, b'a'..=b'f'))
+                    })
+            }
+            "answer" => id_ok(row.get(1), "cr_") && id_ok(rev, "ar_"),
+            _ => false,
+        };
+        if !valid {
+            return Err(invalid());
+        }
+    }
     for row in sqlx::query("SELECT id,packet,consent FROM p4_attempt UNION ALL SELECT id,head,attempt FROM p4_hypothesis").fetch_all(&mut *c).await.map_err(sql_fail)?{
  for i in 0..3{if !id_ok(row.get(i),""){return Err(invalid())}}
  }
@@ -418,17 +463,25 @@ pub(in super::super) async fn verify(c: &mut SqliteConnection) -> Result<(), Mig
             }
         }
     }
-    for row in sqlx::query("SELECT h.id,h.attempt,h.state,a.digest,a.packet,a.consent,a.prepared FROM p4_hypothesis h JOIN p4_attempt a ON a.id=h.attempt").fetch_all(&mut *c).await.map_err(sql_fail)?{
+    for row in sqlx::query("SELECT h.id,h.attempt,h.state,a.digest,a.packet,a.consent,a.prepared,a.purpose FROM p4_hypothesis h JOIN p4_attempt a ON a.id=h.attempt").fetch_all(&mut *c).await.map_err(sql_fail)?{
  let id:&str=row.get(0);
  let status:&str=row.get(2);
  let n:i64=sqlx::query_scalar("SELECT count(*) FROM p4_event WHERE hypothesis=? AND action='invalidate'").bind(id).fetch_one(&mut *c).await.map_err(sql_fail)?;
  if n!=i64::from(status=="invalidated"){return Err(invalid())}
  if status=="invalidated"{continue}
  let (p,raw)=archive(c,id).await?;
- if p.purpose!=PURPOSE||p.attempt!=row.get::<String,_>(1)||p.digest()?!=row.get::<String,_>(3)||p.packet!=row.get::<String,_>(4)||p.consent!=row.get::<String,_>(5)||p.prepared!=row.get::<i64,_>(6){return Err(invalid())}
- for (i,s) in p.sources.iter().enumerate(){
- let n:i64=sqlx::query_scalar("SELECT count(*) FROM p4_input WHERE attempt=? AND ordinal=? AND target=? AND revision=? AND digest=?").bind(&p.attempt).bind(i as i64+1).bind(&s.pin.id).bind(&s.pin.revision).bind(sha256_hex(s.body.as_bytes())).fetch_one(&mut *c).await.map_err(sql_fail)?;
- if n!=1{return Err(invalid())}
+ if p.purpose!=row.get::<String,_>(7)||p.attempt!=row.get::<String,_>(1)||p.digest()?!=row.get::<String,_>(3)||p.packet!=row.get::<String,_>(4)||p.consent!=row.get::<String,_>(5)||p.prepared!=row.get::<i64,_>(6){return Err(invalid())}
+ let response=Reply::parse(&p,&raw)?;
+ let reading=response.reading()?;
+ let rows=sqlx::query("SELECT ordinal,kind,target,revision,digest,supports,counters FROM p4_input WHERE attempt=? ORDER BY ordinal")
+     .bind(&p.attempt).fetch_all(&mut *c).await.map_err(sql_fail)?;
+ if rows.len()!=p.sources.len(){return Err(invalid())}
+ for (i,(source,input)) in p.sources.iter().zip(&rows).enumerate(){
+    let role=&reading.citations[i].role;
+    if input.get::<i64,_>(0)!=i as i64+1 || input.get::<&str,_>(1)!=source.kind()
+    || input.get::<&str,_>(2)!=source.pin.id || input.get::<&str,_>(3)!=source.pin.revision
+    || input.get::<String,_>(4)!=sha256_hex(source.body.as_bytes())
+    || input.get::<bool,_>(5)!=(role=="support") || input.get::<bool,_>(6)!=(role=="counter") {return Err(invalid())}
  }
  for r in sqlx::query("SELECT r.seq,r.author,t.body FROM p4_text t JOIN p4_revision r ON t.revision=r.id WHERE r.hypothesis=?").bind(id).fetch_all(&mut *c).await.map_err(sql_fail)?{
  let edited=check_text(&p,&raw,r.get(2))?;

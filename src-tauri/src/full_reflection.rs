@@ -740,12 +740,12 @@ impl Session {
 }
 pub(super) async fn answers(owner: &Owner, target: Target) -> Result<Value, MigrationError> {
     let mut c = owner.read_connection().await?;
-    let rows=sqlx::query("SELECT m.source_revision,a.id,at.text,qt.text,a.reviewed_at,h.current_revision_id FROM core_revisions a JOIN core_records k ON k.head=a.id AND k.kind='answer' JOIN core_record_text at ON at.revision=a.id JOIN core_inputs m ON m.revision=a.id AND m.role='moment' JOIN core_inputs q ON q.revision=a.id AND q.role='question' LEFT JOIN core_record_text qt ON qt.revision=q.parent_revision JOIN source_revisions r ON r.id=m.source_revision JOIN source_heads h ON h.id=r.source_id WHERE h.id=? AND h.current_revision_id=? ORDER BY a.reviewed_at DESC,a.id").bind(&target.id).bind(&target.revision).fetch_all(&mut *c).await.map_err(sql_fail)?;
+    let rows=sqlx::query("SELECT m.source_revision,a.id,at.text,qt.text,a.reviewed_at,h.current_revision_id,k.id FROM core_revisions a JOIN core_records k ON k.head=a.id AND k.kind='answer' JOIN core_record_text at ON at.revision=a.id JOIN core_inputs m ON m.revision=a.id AND m.role='moment' JOIN core_inputs q ON q.revision=a.id AND q.role='question' LEFT JOIN core_record_text qt ON qt.revision=q.parent_revision JOIN source_revisions r ON r.id=m.source_revision JOIN source_heads h ON h.id=r.source_id WHERE h.id=? AND h.current_revision_id=? ORDER BY a.reviewed_at DESC,a.id").bind(&target.id).bind(&target.revision).fetch_all(&mut *c).await.map_err(sql_fail)?;
     let mut pairs = Vec::new();
     for r in rows {
         let id = r.get::<String, _>(1);
         let impact = answers::impact(&mut c, &id).await?;
-        pairs.push(json!({"id":id,"impact":impact,"revision":r.get::<String,_>(0),"answer":r.get::<String,_>(2),"question":r.get::<Option<String>,_>(3),"at":r.get::<String,_>(4),"current":r.get::<String,_>(0)==r.get::<String,_>(5)}));
+        pairs.push(json!({"id":id,"record":r.get::<String,_>(6),"impact":impact,"revision":r.get::<String,_>(0),"answer":r.get::<String,_>(2),"question":r.get::<Option<String>,_>(3),"at":r.get::<String,_>(4),"current":r.get::<String,_>(0)==r.get::<String,_>(5)}));
     }
     c.close().await.map_err(sql_fail)?;
     Ok(Value::Array(pairs))

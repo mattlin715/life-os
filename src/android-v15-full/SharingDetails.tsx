@@ -2,9 +2,11 @@ import React from "react";
 
 export function SharingDetails({
   revision,
+  versionLabel = "片刻版本",
   prompt,
 }: {
   revision: string;
+  versionLabel?: string;
   prompt: string;
 }) {
   return (
@@ -16,7 +18,7 @@ export function SharingDetails({
           Google，免費服務可能用於改善產品及人工審閱。請依帳戶條款核對費用與處理方式。送出後無法撤回。
         </p>
         <small>
-          片刻版本 {revision} · {prompt}
+          {versionLabel} {revision} · {prompt}
         </small>
       </div>
     </details>

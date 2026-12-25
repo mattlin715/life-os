@@ -409,3 +409,134 @@ async fn comparison_perspective_is_not_an_event_and_does_not_fetch_parents() {
         3
     );
 }
+
+async fn saved_answer(api: &Api, pin: &Value) -> Value {
+    run(api, json!({"op":"answers","target":pin}))
+        .await
+        .unwrap()[0]
+        .clone()
+}
+fn change_answer(row: &Value, edit: Value) -> Value {
+    json!({"kind":"local","change":{"kind":"review_answer","id":row["id"],"proof":row["impact"]["proof"],"edit":edit}})
+}
+
+#[tokio::test]
+async fn comparison_timeline_consent_relevance_and_answer_invalidation() {
+    let (_t, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let mut items = vec![];
+    for (i, body) in [
+        "散步時我想先準備",
+        "出發前我想到散步的話題",
+        "合成音樂會我改成傾聽",
+    ]
+    .iter()
+    .enumerate()
+    {
+        let m = submit(
+            &api.owner,
+            Request::Moment {
+                content: body.to_string(),
+            },
+            &format!("2026-11-0{}T10:00:00.000Z", i + 1),
+        )
+        .await;
+        let id = m.result_id.unwrap();
+        let rev = m.revision.unwrap();
+        if i < 2 {
+            reflection::examples::exercise(&api.owner, id.clone(), rev.clone()).await
+        }
+        items.push(json!({"id":id,"revision":rev}));
+    }
+    let first = saved_answer(&api, &items[0]).await;
+    let second = saved_answer(&api, &items[1]).await;
+    save(
+        &api,
+        change_answer(
+            &second,
+            json!({"action":"correct","body":"我想先把想法寫下來"}),
+        ),
+    )
+    .await;
+    let later = saved_answer(&api, &items[1]).await;
+    let answer_pin = |v: &Value| json!({"id":v["record"],"revision":v["id"]});
+    items.extend([answer_pin(&first), answer_pin(&later)]);
+    let req = json!({"action":"recurrence","pins":items,"independent":true,
+        "window":{"from":"2026-11-01","through":"2026-11-03","offset_minutes":480,"relevant":true}});
+    for (path, value) in [
+        ("/independent", json!(false)),
+        ("/window/relevant", json!(false)),
+        ("/window/from", json!("2026-11-02")),
+        ("/window/through", json!("2026-02-31")),
+        ("/window/offset_minutes", json!(841)),
+        ("/pins/4", answer_pin(&second)),
+        ("/pins/4", answer_pin(&first)),
+        ("/pins/0", items[2].clone()),
+        ("/pins", json!(&items[..4])),
+        ("/pins", json!(&items[1..])),
+    ] {
+        let mut bad = req.clone();
+        *bad.pointer_mut(path).unwrap() = value;
+        assert!(action(&api, bad).await.is_err(), "{path}");
+    }
+    assert_eq!(
+        api.snapshot(None).await.unwrap()["comparisonAttempts"],
+        json!([])
+    );
+    let old_edit = change_answer(&first, json!({"action":"delete"}));
+    for mode in ["recurrence", "change"] {
+        let mut cmd = req.clone();
+        cmd["action"] = json!(mode);
+        let p = action(&api, cmd).await.unwrap();
+        let body = p["body"].as_str().unwrap();
+        assert!(
+            !body.contains("你最在意哪一段") && !body.contains("v5sr_") && !body.contains("cr_")
+        );
+        assert!(body.contains("我想先把想法寫下來"));
+        let response = send(&api, &p["token"]).await.unwrap();
+        assert_eq!(response["result"], mode);
+        assert_eq!(response["citations"].as_array().unwrap().len(), 5);
+        assert_eq!(response["citations"][2]["role"], "counter");
+        accept(&api, &p["token"]).await.unwrap();
+    }
+    assert!(api.begin(input(old_edit)).await.is_err());
+    drop(api);
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    let doc = api.snapshot(None).await.unwrap();
+    assert_eq!(doc["comparisonArchives"].as_array().unwrap().len(), 2);
+    assert_eq!(doc["comparisonInputs"].as_array().unwrap().len(), 10);
+    let pending = action(&api, req.clone()).await.unwrap();
+    let fresh = saved_answer(&api, &items[0]).await;
+    assert_eq!(fresh["impact"]["comparisons"], 2);
+    save(
+        &api,
+        change_answer(
+            &fresh,
+            json!({"action":"correct","body":"修訂後的本人回答"}),
+        ),
+    )
+    .await;
+    assert!(send(&api, &pending["token"]).await.is_err());
+    assert!(action(&api, req.clone()).await.is_err());
+    let doc = api.snapshot(None).await.unwrap();
+    assert_eq!(doc["comparisonArchives"], json!([]));
+    assert!(doc["hypotheses"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|h| h["state"] == "invalidated"));
+    assert_eq!(doc["hypothesisTexts"].as_array().unwrap().len(), 2);
+    let mut next = req;
+    let refreshed = saved_answer(&api, &items[0]).await;
+    next["pins"][3] = answer_pin(&refreshed);
+    let token = action(&api, next).await.unwrap()["token"].clone();
+    send(&api, &token).await.unwrap();
+    accept(&api, &token).await.unwrap();
+    let row = saved_answer(&api, &items[1]).await;
+    assert_eq!(row["impact"]["comparisons"], 1);
+    save(&api, change_answer(&row, json!({"action":"delete"}))).await;
+    let doc = api.snapshot(None).await.unwrap();
+    assert_eq!(doc["comparisonArchives"], json!([]));
+    assert!(!doc.to_string().contains("我想先把想法寫下來"));
+    assert_eq!(doc["hypothesisTexts"].as_array().unwrap().len(), 3);
+}

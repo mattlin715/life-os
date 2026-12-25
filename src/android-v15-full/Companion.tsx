@@ -33,6 +33,7 @@ type Pair = {
     proof: string;
     versions: number;
     older: { id: string; text: string; at: string }[];
+    comparisons: number;
     references: number;
     links: number;
   };
@@ -370,6 +371,13 @@ export function Companion({
                 參考失效並清除原文。涉及 {editing.row.impact.links}{" "}
                 處理解連結。片刻和理解仍保留。
               </p>
+              {editing.row.impact.comparisons > 0 && (
+                <p>
+                  另有 {editing.row.impact.comparisons}{" "}
+                  份一起回看的看法會失效，將清除當時分享的內容和 AI
+                  原文，只留下你接受的說法。
+                </p>
+              )}
               {editing.review ? (
                 <button
                   disabled={disabled}

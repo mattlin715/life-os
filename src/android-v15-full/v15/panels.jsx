@@ -362,6 +362,16 @@ export function previewReview(
             是兩件不同的事，查看分享內容
           </button>
         )}
+        {canAsk && moments.length >= 3 && !ideas.length && (
+          <>
+            <button onClick={() => done({ timeline: "recurrence" })}>
+              看看有沒有重複的情境
+            </button>
+            <button onClick={() => done({ timeline: "change" })}>
+              看看不同時候的變化
+            </button>
+          </>
+        )}
         {canAsk && (
           <button
             className={canCompare ? "" : "primary"}

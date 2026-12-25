@@ -45,6 +45,8 @@ const words = {
   draft: ["起草", "Draft", "下書き"],
   feedback: ["問答回饋", "Feedback on the answer", "回答へのフィードバック"],
   counterexample: ["重新考慮補充", "Reconsideration", "補足を踏まえた再検討"],
+  recurrence_review: ["重複的情境", "Recurring situations", "繰り返す場面"],
+  change_review: ["不同時候的變化", "Changes over time", "時間による変化"],
   tension_review: [
     "兩個片刻的差異",
     "Two-moment comparison",

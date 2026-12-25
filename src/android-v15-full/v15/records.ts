@@ -34,6 +34,7 @@ export function stamp(date = new Date(), locale = "zh-TW") {
   return dateText + " " + date.toTimeString().slice(0, 5);
 }
 type Answer = {
+  record: string;
   id: string;
   question: string | null;
   answer: string;

@@ -18,6 +18,7 @@ struct Scope {
     older: Vec<Value>,
     derived: Vec<String>,
     links: Vec<(String, i64)>,
+    comparisons: Vec<(String, String)>,
 }
 impl Scope {
     fn digest(&self) -> Result<String, MigrationError> {
@@ -38,6 +39,8 @@ async fn scope(c: &mut SqliteConnection, id: &str) -> Result<Scope, MigrationErr
         .map_err(sql_fail)?;
     let older=sqlx::query_as::<_,(String,String,String)>("SELECT r.id,r.reviewed_at,t.text FROM core_revisions r JOIN core_record_text t ON t.revision=r.id WHERE r.record=? AND r.id<>? AND r.state='reviewed' ORDER BY r.reviewed_at DESC,r.rowid DESC").bind(&record).bind(id).fetch_all(&mut *c).await.map_err(sql_fail)?.into_iter().map(|(id,at,text)|json!({"id":id,"at":at,"text":text})).collect();
     let derived:Vec<String>=sqlx::query_scalar("SELECT DISTINCT x.id FROM core_revisions x JOIN core_inputs i ON i.revision=x.id JOIN core_revisions parent ON parent.id=i.parent_revision WHERE parent.record=? AND x.state='reviewed' AND x.author='ai' ORDER BY x.id").bind(&record).fetch_all(&mut *c).await.map_err(sql_fail)?;
+    let comparisons=sqlx::query_as("SELECT h.id,h.head FROM p4_hypothesis h JOIN p4_input i ON h.attempt=i.attempt WHERE h.state='current' AND i.kind='answer' AND i.revision=? ORDER BY h.id")
+        .bind(id).fetch_all(&mut *c).await.map_err(sql_fail)?;
     let links=sqlx::query_as("SELECT revision,ordinal FROM core_view_links WHERE record_revision=? OR record_revision IN (SELECT id FROM core_revisions WHERE record=?) OR record_revision IN (SELECT revision FROM core_inputs WHERE parent_revision IN (SELECT id FROM core_revisions WHERE record=?)) ORDER BY revision,ordinal").bind(&question).bind(&record).bind(&record).fetch_all(c).await.map_err(sql_fail)?;
     Ok(Scope {
         record,
@@ -49,12 +52,13 @@ async fn scope(c: &mut SqliteConnection, id: &str) -> Result<Scope, MigrationErr
         older,
         derived,
         links,
+        comparisons,
     })
 }
 pub(super) async fn impact(c: &mut SqliteConnection, id: &str) -> Result<Value, MigrationError> {
     let s = scope(c, id).await?;
     Ok(
-        json!({"older":s.older,"proof":s.digest()?,"versions":s.versions.len(),"references":s.derived.len(),"links":s.links.len()}),
+        json!({"older":s.older,"proof":s.digest()?,"versions":s.versions.len(),"references":s.derived.len(),"links":s.links.len(),"comparisons":s.comparisons.len()}),
     )
 }
 impl Edit {

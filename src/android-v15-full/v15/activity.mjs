@@ -292,7 +292,7 @@ export async function start(root) {
       const entry = button(
         screen,
         "comparisons",
-        "一起看過的差異",
+        "一起回看的看法",
         "entry-row",
       );
       screen.querySelector('[data-act="start-review"]')?.after(entry);
@@ -505,7 +505,7 @@ export async function start(root) {
       !count ||
       (await panels.ask(
         root,
-        "一起看過的差異也會變動",
+        "一起回看的看法也會變動",
         count +
           " 份已接受的看法會失效。只保留最後接受的文字與紀錄，清除舊版、AI 原件和分享副本。",
         "了解，繼續",
@@ -1077,7 +1077,8 @@ export async function start(root) {
         );
         if (
           (choice?.compare && canCompare) ||
-          (choice?.perspective && canAsk)
+          (choice?.perspective && canAsk) ||
+          (choice?.timeline && canAsk && moments.length >= 3 && !ideas.length)
         ) {
           let result;
           try {
@@ -1087,6 +1088,8 @@ export async function start(root) {
               moments,
               ideas,
               !!choice.perspective,
+              choice.timeline,
+              st.reviewRange,
             );
           } finally {
             await reload();
