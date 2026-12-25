@@ -1,0 +1,4 @@
+PASS title action and both search disclosures
+PASS restore and cancel keep saved classifications
+PASS narrow title, unsaved removal, single saved removal
+PASS shared usage survives, last deletion clears reusable label after reload

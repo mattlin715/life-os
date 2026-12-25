@@ -1,0 +1,13 @@
+running 10 tests
+test schema_v5_migration::a_f1_host::compare::comparison_exact_bounds_and_forbidden_claims ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_batch_rollback_audit_and_restart ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_accept_edit_reopen_invalidate_remove ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_disconnect_unknown_reopen_no_replay ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_orphan_expires_without_rejection_or_replay ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_eligibility_one_shot_and_rejection ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_purge_one_revision_delete_source_and_keep_last_text ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_perspective_is_not_an_event_and_does_not_fetch_parents ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_rejects_spliced_citations_events_and_archive ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_source_changes_block_send_and_accept ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 298 filtered out; finished in 44.14s

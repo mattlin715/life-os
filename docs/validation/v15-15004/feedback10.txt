@@ -1,0 +1,18 @@
+PASS collapsed disclosure
+PASS calendar change-only
+PASS date confirmation
+PASS first sentence
+PASS excerpt returns on collapse
+PASS review range confirmation
+PASS preview before writing
+PASS direct author update
+PASS one submission
+PASS joint understanding provenance
+PASS no transmission
+PASS invalid, empty and cleared range
+PASS ideas only, cancel source adjustment and save
+PASS exact cited version after revision
+PASS deleted reference has no old text
+PASS single preview cancellation
+PASS offline rejection returns to chosen moment
+PASS reload preserves moments without invented links

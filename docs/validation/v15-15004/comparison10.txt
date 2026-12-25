@@ -1,0 +1,6 @@
+PASS cancel before consent, no attempt
+PASS reject without archive
+PASS edit and accept, 40 sections, reopen
+PASS correction impact, cancel, invalidation and erasure
+PASS deletion keeps both moments
+PASS view alone, explicit group and exclusion, linked moment, no acceptance or question persistence

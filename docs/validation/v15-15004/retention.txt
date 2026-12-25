@@ -1,0 +1,52 @@
+PASS cancel keeps answer
+PASS confirmed followup displays response
+PASS new AI reference starts checked
+PASS explicit opt-out survives returning to draft
+PASS 散步想法 only a selected reference is retained once on save, no send
+PASS opt-out omits AI response
+PASS after followup exact Q&A in origin
+PASS after followup no false AI placeholder
+PASS after followup one row per conversation
+PASS after followup saved answer visible
+PASS 直接寫的理解 only a selected reference is retained once on save, no send
+PASS direct exact Q&A in origin
+PASS direct no false AI placeholder
+PASS direct one row per conversation
+PASS direct saved answer visible
+PASS 重想的理解 only a selected reference is retained once on save, no send
+PASS separate answers on same moment
+PASS think again exact Q&A in origin
+PASS think again no false AI placeholder
+PASS think again one row per conversation
+PASS think again saved answer visible
+PASS new AI reference starts checked
+PASS 附上回應 only a selected reference is retained once on save, no send
+PASS default retention displays response on save
+PASS retained exact Q&A in origin
+PASS retained no false AI placeholder
+PASS retained one row per conversation
+PASS retained saved answer visible
+PASS native reference reopens with answer
+PASS retained one conversation after reload
+PASS correction invalidates old reference without rebinding
+PASS corrected answer remains accessible
+PASS two distinct answers after reload
+PASS no guessing on reload
+PASS new AI reference starts checked
+PASS folding keeps the explicit choice and shows its state
+PASS 收合後保留 only a selected reference is retained once on save, no send
+PASS collapsed selection is respected on save
+PASS supplement uses its own consent and response
+PASS response after a supplement starts checked
+PASS active reference stays bound to the original source
+PASS reject clears reply and keeps saved question and answer
+PASS changing the source does not create a reference
+PASS changing moment does not transfer answer
+PASS answer stays with original moment
+PASS failed followup stays on answer
+PASS failure distinguishes saved answer, no retry
+PASS 失聯後仍可寫 only a selected reference is retained once on save, no send
+PASS failed followup exact Q&A in origin
+PASS failed followup no false AI placeholder
+PASS failed followup one row per conversation
+PASS failed followup saved answer visible

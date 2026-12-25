@@ -1,0 +1,18 @@
+b93e88f072b341c950e34446d8ec5f58cbfafb12
+tsc --noEmit exit 0
+
+ Test Files  68 passed (68)
+      Tests  634 passed (634)
+✓ built in 3.24s
+warning: `life-os` (lib) generated 122 warnings
+    Finished `dev` profile [unoptimized] target(s) in 1m 03s
+/dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, for Android 24, built by NDK r30 (16248370), not stripped
+2ef6d1fe760bf2239aa6ba61bc112f5d99b7b54ccd937d43b0b79c69ff65eb12  /dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so
+17 /workspace/full/p4/embed12.log
+post-commit Vite diff -qr exit 0
+src-tauri diff 73bffc2..b93e88f exit 0
+053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58  src-tauri/schema/schema_a_f1.sql
+739b4f34735483db0bc58a6bac5967be12bda826a7efa22e00d3326163b63845  src-tauri/schema/schema_core_15002.sql
+5208f09b4c813ac835196d4507a193b80afe1bb0afc346e6b8b194cf979ef28b  src-tauri/schema/schema_core_15003.sql
+374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2  src-tauri/schema/schema_core_15004.sql
+CREDENTIAL_LIFECYCLE_HOST_CHECKS=26; PASS (injected backend, not Android Keystore)
