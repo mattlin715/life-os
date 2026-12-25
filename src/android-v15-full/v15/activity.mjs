@@ -453,16 +453,17 @@ export async function start(root) {
         if (box) {
           const detail = document.createElement("details");
           const summary = document.createElement("summary");
-          summary.textContent = "展開 AI 參考保留選項";
+          const checkbox = box.querySelector("input");
+          const describe = () => {
+            summary.textContent = checkbox.checked
+              ? "一併保留 AI 的觀察與回應"
+              : "不保留 AI 的觀察與回應";
+          };
+          describe();
+          checkbox.addEventListener("change", describe);
           detail.append(summary);
           box.replaceWith(detail);
           detail.append(box);
-          detail.ontoggle = () => {
-            if (!detail.open) {
-              e.keepAi = false;
-              box.querySelector("input").checked = false;
-            }
-          };
         }
       }
     }
@@ -1012,6 +1013,7 @@ export async function start(root) {
           ) {
             // An answer belongs to the original moment, even if the author
             // chooses a different source for this understanding.
+            ai.clear(e);
             Object.assign(e, {
               answerId: null,
               answerSource: null,

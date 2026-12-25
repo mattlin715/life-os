@@ -272,7 +272,9 @@ export function conversation(root, phone, records) {
       if (reply) {
         e.corrected = act === "supplement";
         e.response = reply.text;
-        e.keepAi = false;
+        // Initialize once per eligible reply. Editing and reopening the same
+        // draft must respect a later opt-out.
+        e.keepAi = true;
         api.nav("response");
       }
       return;

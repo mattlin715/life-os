@@ -62,16 +62,60 @@ def thoughts(page, out):
         ready()
         return screen.get_attribute('data-page')=='response'
 
-    def save(title,keep=False):
+    def save(title,keep=None,folded=False):
+        # Track command names only. Editing the choice must not issue either command.
+        page.evaluate("""() => {
+            const bridge=window.__TAURI_INTERNALS__;
+            if (!window.keepCommands) {
+                const invoke=bridge.invoke;
+                bridge.invoke=(c,a)=>{
+                    if (["ai_send","ai_retain"].includes(a.request.op))
+                        window.keepCommands.push(a.request.op);
+                    return invoke(c,a);
+                };
+            }
+            window.keepCommands=[];
+        }""")
         tap('write-understanding')
         shown('meaning')
         field('meaning-title',title)
         field('meaning-text','我想先說自己的想法。')
-        if keep:
-            expect(page.locator('#v15-keep-ai')).not_to_be_checked()
-            page.locator('#v15-keep-ai').check()
+        box=page.locator('#v15-keep-ai')
+        if keep is None:
+            expect(box).to_have_count(0)
+        else:
+            expect(box).to_be_checked()
+            snap("collapsed-keep" if folded else "default-keep")
+            print("PASS new AI reference starts checked",flush=True)
+            if folded:
+                summary=screen.locator('details').filter(has=box).locator('summary')
+                expect(box).not_to_be_visible()
+                expect(summary).to_have_text("一併保留 AI 的觀察與回應")
+                summary.click()
+                box.uncheck()
+                summary.click()
+                expect(summary).to_have_text("不保留 AI 的觀察與回應")
+                summary.click()
+                expect(box).not_to_be_checked()
+                box.check()
+                summary.click()
+                expect(box).to_be_checked()
+                expect(summary).to_have_text("一併保留 AI 的觀察與回應")
+                print("PASS folding keeps the explicit choice and shows its state",flush=True)
+            if not keep:
+                box.uncheck()
+                tap("back")
+                shown("response")
+                tap("write-understanding")
+                shown("meaning")
+                expect(box).not_to_be_checked()
+                expect(page.locator("#v15-meaning-text")).to_have_value("我想先說自己的想法。")
+                print("PASS explicit opt-out survives returning to draft",flush=True)
+        assert page.evaluate("window.keepCommands")==[]
         tap('save-understanding')
         shown('insight')
+        check(page.evaluate("window.keepCommands")==(["ai_retain"] if keep else []),
+              title+" only a selected reference is retained once on save, no send")
         origins.locator('summary').first.click()
 
     def open_moment(title):
@@ -97,8 +141,8 @@ def thoughts(page, out):
     ok=follow('我先開口了')
     check(ok,'confirmed followup displays response')
     snap('followup')
-    save('散步想法')
-    check(reply not in origins.text_content(),'no default retention')
+    save('散步想法',keep=False)
+    check(reply not in origins.text_content(),'opt-out omits AI response')
     snap('origin')
     verify_story('我先開口了','after followup',1)
     snap('entry')
@@ -127,7 +171,7 @@ def thoughts(page, out):
     assert follow('公園裡的風很舒服')
     expect(screen).to_contain_text('離線測試觀察')
     save('附上回應',keep=True)
-    check(reply in origins.text_content(),'explicit retention displays response')
+    check(reply in origins.text_content(),'default retention displays response on save')
     verify_story('公園裡的風很舒服','retained',1)
     page.reload()
     shown('home')
@@ -160,6 +204,21 @@ def thoughts(page, out):
           'no guessing on reload')
 
     tap('nav-home')
+    tap('settings')
+    shown('settings-hub')
+    tap('private')
+    pref=dialog.get_by_role('checkbox',name='寫理解時展開保留選項')
+    expect(pref).to_be_checked()
+    pref.click()  # Changing the preference closes the dialog immediately.
+    ready()
+    tap('back')
+    shown('home')
+    new('收合選項')
+    answer('我選擇散步')
+    assert follow('我選擇散步')
+    save('收合後保留',keep=True,folded=True)
+    check(reply in origins.text_content(),'collapsed selection is respected on save')
+    tap('nav-home')
     new('更正補充')
     answer('先聽一分鐘')
     assert follow('先聽一分鐘')
@@ -170,6 +229,14 @@ def thoughts(page, out):
     press(consent)
     shown('response')
     check('離線測試回應' in screen.inner_text(), 'supplement uses its own consent and response')
+    tap('write-understanding')
+    shown('meaning')
+    expect(page.locator('#v15-keep-ai')).to_be_checked()
+    print('PASS response after a supplement starts checked',flush=True)
+    expect(screen.locator('[data-act=sources]')).to_have_count(0)
+    print('PASS active reference stays bound to the original source',flush=True)
+    tap('back')
+    shown('response')
     tap('reject')
     shown('entry')
     check(records.count()==1 and '離線測試回應' not in screen.text_content(),
@@ -180,6 +247,7 @@ def thoughts(page, out):
     answer('只屬於原片刻的回答')
     tap('write-understanding')
     shown('meaning')
+    expect(page.locator('#v15-keep-ai')).to_have_count(0)
     field('meaning-text','這是我自己寫的理解')
     screen.locator('summary').filter(has_text='查看與調整片刻出處').click()
     tap('sources')
@@ -187,6 +255,8 @@ def thoughts(page, out):
     press('第一次')
     press('套用出處，繼續編輯')
     shown('meaning')
+    expect(page.locator('#v15-keep-ai')).to_have_count(0)
+    print('PASS changing the source does not create a reference',flush=True)
     tap('save-understanding')
     shown('insight')
     check('只屬於原片刻的回答' not in origins.text_content() and '第一次' in origins.text_content(),
