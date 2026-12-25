@@ -1,6 +1,6 @@
 # Decision Required
 
-Status: open
+Status: resolved
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
@@ -73,19 +73,21 @@ A 可補上多片刻、帶理解、後來片刻的 AI 入口，並在資料不�
 
 ## Resolution Status
 
-open
+resolved
 
 ## Exact Founder Response
 
-Required after resolution.
+我核定 V15-FULL-11B A，限全新合成 15004，保留 14B。請繼續。
 
 ## Selected Option And Authorized Scope
 
-Required after resolution.
+- Selected option: A
+- Authorized scope: 依 a4aea5c355580eac9adbb194c29387c9a6044465 的 V15-FULL-11B A、CONTRACT.md 及 VERIFY.md，限全新隔離合成 15004、DDL 374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2。從兩件差異開始，保留 14B、15B、16B，禁止遷移、舊庫、私人資料、額外費用或自動啟用。
 
 ## Decided At And Evidence Reference
 
-Required after resolution.
+- Decided at: 2026-12-24T16:44:27.961Z
+- Evidence reference: V15-FULL-11B
 
 ## Resume Phase
 

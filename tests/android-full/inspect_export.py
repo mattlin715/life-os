@@ -11,8 +11,8 @@ def digest(obj):
 
 
 def validate(doc, full=False):
-    assert doc['format'] == 'life-os-export' and doc['formatVersion'] == (3 if full else 2)
-    assert doc['application']['schemaVersion'] == (15003 if full else 15001)
+    assert doc['format'] == 'life-os-export' and doc['formatVersion'] == (4 if full else 2)
+    assert doc['application']['schemaVersion'] == (15004 if full else 15001)
     if full:
         assert doc['application']['identity'] == 'com.lifeos.review.v15.core'
         assert all('reminder' not in r for r in doc['viewFlags'])
@@ -21,7 +21,7 @@ def validate(doc, full=False):
     assert manifest['bundleDigest'] == digest(dict(doc, manifest={
         k: v for k, v in manifest.items() if k != 'bundleDigest'
     }))
-    assert len(manifest['counts']) == (32 if full else 19)
+    assert len(manifest['counts']) == (40 if full else 19)
     for section, count in manifest['counts'].items():
         rows = doc[section]
         assert len(rows) == count == len({r['id'] for r in rows})

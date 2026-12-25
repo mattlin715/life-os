@@ -1,3 +1,4 @@
+import { compareMoments, history as comparisons } from "./compare.jsx";
 import { mountPhone } from "./phone.mjs";
 import { client } from "../../android-v15-a/client";
 import { AFlow, snapshot } from "../../android-v15-a/flow";
@@ -75,7 +76,14 @@ function revisionDraft(u, selected) {
 }
 export async function start(root) {
   const flow = new AFlow(client);
-  await client.ready();
+  const ready = await client.ready();
+  if (
+    ready.schema_version !== 15004 ||
+    ready.application_id !== "com.lifeos.review.v15.core" ||
+    !ready.synthetic_only ||
+    ready.contract_id !== "life-os/android-v15-core/schema-3"
+  )
+    throw Error("core_identity");
   // Direct writing has no durable answer link. Remember only the exact IDs
   // for this session, never infer a relationship from timestamps or text.
   const sessionAnswers = new Map();
@@ -280,6 +288,15 @@ export async function start(root) {
   }
   function decorate(s, screen) {
     const e = s.explorations.find((x) => x.id === s.explorationId);
+    if (s.page === "library" && records.local.comparisonCount) {
+      const entry = button(
+        screen,
+        "comparisons",
+        "一起看過的差異",
+        "entry-row",
+      );
+      screen.querySelector('[data-act="start-review"]')?.after(entry);
+    }
     if (s.page === "settings-hub") {
       const [service, language] = screen.querySelectorAll(
         ".settings-placeholder",
@@ -481,6 +498,19 @@ export async function start(root) {
       screen.prepend(button(screen, "receipts", "保存結果待確認"));
     }
   }
+  async function confirmImpact(id) {
+    const count = records.local.comparisonImpact?.[id];
+    return (
+      !count ||
+      (await panels.ask(
+        root,
+        "一起看過的差異也會變動",
+        count +
+          " 份已接受的看法會失效。只保留最後接受的文字與紀錄，清除舊版、AI 原件和分享副本。",
+        "了解，繼續",
+      ))
+    );
+  }
   async function saveMoment(edit) {
     const draft = edit ? st.momentEdit : st.composer;
     if (!draft.text.trim()) return;
@@ -494,6 +524,7 @@ export async function start(root) {
       content: draft.text,
       name: draft.title.trim() || null,
     };
+    if (edit && !(await confirmImpact(st.entryId))) return;
     if (edit) Object.assign(req, { id: st.entryId, expected: draft.revision });
     if (link)
       Object.assign(req, { understanding: link, expected: draft.expected });
@@ -648,6 +679,7 @@ export async function start(root) {
       id: item.id,
       expected: item.revision,
     };
+    if (moment && !(await confirmImpact(item.id))) return;
     prepared = await flow.prepare(req);
     st.deleteTarget = item.id;
     st.deleteReturn = api.routeSnapshot();
@@ -771,6 +803,7 @@ export async function start(root) {
       generation: before?.generation ?? 0,
     };
     if (m) {
+      if (!item.skipReview && !(await confirmImpact(item.id))) return;
       if (
         !(await local({
           ...base,
@@ -873,6 +906,19 @@ export async function start(root) {
         ? finishRemoval()
         : cancelRemoval();
     switch (act) {
+      case "comparisons":
+        try {
+          await comparisons(
+            root,
+            panels.panel,
+            panels.ask,
+            records.local.comparisonEnabled,
+          );
+        } finally {
+          await reload();
+          api.render();
+        }
+        return;
       case "receipts":
         return results();
       case "versions":
@@ -990,13 +1036,34 @@ export async function start(root) {
           return;
         return api.startTimeReview();
       case "observe-selected": {
-        // No multi-experience provider call before 13A/11B. Only local reading.
+        // Only the native gate can offer a comparison. Local reading stays independent.
         const ids = st.selected,
           ideas = st.insights.filter((i) => st.selectedInsights.includes(i.id));
         if (!ids.length && !ideas.length) return;
         const moments = ids.map(api.M);
         if (moments.some((m) => !m)) stale();
-        const choice = await panels.previewReview(root, moments, ideas);
+        const eligible =
+          records.local.comparisonEnabled &&
+          moments.length === 2 &&
+          !ideas.length &&
+          !moments.some((m) => m.skipReview);
+        const choice = await panels.previewReview(
+          root,
+          moments,
+          ideas,
+          eligible,
+        );
+        if (choice?.compare && eligible) {
+          let message;
+          try {
+            message = await compareMoments(root, panels.panel, moments);
+          } finally {
+            await reload();
+            api.render();
+          }
+          if (message) notice(message);
+          return;
+        }
         if (!choice) return;
         if (choice.question) {
           if (moments.length !== 1 || ideas.length) return;
@@ -1112,10 +1179,18 @@ export async function start(root) {
   }
   history.replaceState({ __lifeosADepth: 0 }, "");
   window.addEventListener("popstate", back);
+  const resume = () => {
+    if (!document.hidden)
+      client
+        .ready()
+        .catch(() => notice("暫時無法核對保存和清理狀態。請先查回結果。"));
+  };
+  document.addEventListener("visibilitychange", resume);
   window.addEventListener(
     "pagehide",
     () => {
       window.removeEventListener("popstate", back);
+      document.removeEventListener("visibilitychange", resume);
       ai.destroy();
     },
     { once: true },

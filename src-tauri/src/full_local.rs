@@ -1,4 +1,4 @@
-//! 15003-only local projections. No caller SQL, root or profile identifiers.
+//! 15004-only local projections. No caller SQL, root or profile identifiers.
 use super::*;
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
@@ -158,6 +158,13 @@ pub(super) async fn read(c: &mut SqliteConnection) -> Result<Value, MigrationErr
     .await
     .map_err(sql_fail)?;
     let mut result = json!({"preferences":null,"moments":{},"views":{}});
+    result["comparisonEnabled"]=json!(compare::ENABLED);
+    result["comparisonCount"]=json!(count(c,"SELECT count(*) FROM p4_hypothesis").await?);
+    result["comparisonImpact"]=json!({});
+    for row in sqlx::query("SELECT i.target,count(*) FROM p4_input i JOIN p4_hypothesis h ON i.attempt=h.attempt WHERE h.state='current' AND i.kind='moment' GROUP BY i.target")
+        .fetch_all(&mut *c).await.map_err(sql_fail)? {
+        result["comparisonImpact"][row.get::<&str,_>(0)] = json!(row.get::<i64,_>(1));
+    }
     if let Some(p) = pref {
         result["preferences"] = json!({"expand_references":p.get::<bool,_>(7),"generation":p.get::<i64,_>(0),"tone":p.get::<i64,_>(1),"font":p.get::<i64,_>(2),"locale":p.get::<String,_>(3),"frequency":p.get::<String,_>(4),"days":p.get::<i64,_>(5),"last_review_day":p.get::<Option<String>,_>(6)});
     }
@@ -180,6 +187,7 @@ pub(super) async fn read(c: &mut SqliteConnection) -> Result<Value, MigrationErr
 }
 
 pub(super) async fn verify(c: &mut SqliteConnection) -> Result<(), MigrationError> {
+    compare::verify(c).await?;
     ledger::verify(c).await?;
     filters::verify(c).await?;
     reflection::verify(c).await?;
@@ -218,7 +226,7 @@ pub(super) async fn manifest(c: &mut SqliteConnection) -> Result<String, Migrati
         }
         let q = format!(
             "SELECT json_group_array(json_array({})) FROM (SELECT * FROM {table} ORDER BY rowid)",
-            cols.join(",")
+            if *table=="p4_archive" { "hypothesis,hex(wire),hex(manifest),hex(original)".to_string() } else { cols.join(",") }
         );
         let data: String = sqlx::query_scalar(&q)
             .fetch_one(&mut *c)

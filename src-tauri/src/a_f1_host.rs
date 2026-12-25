@@ -24,6 +24,9 @@ mod transactions;
 #[path="full_ledger.rs"]
 mod ledger;
 #[cfg(feature="android-v15-full")]
+#[path="full_compare.rs"]
+mod compare;
+#[cfg(feature="android-v15-full")]
 #[path="full_filters.rs"]
 mod filters;
 #[cfg(feature="android-v15-full")]
@@ -80,19 +83,19 @@ pub(super) const EXTRA_TABLES:&[&str]=&[];
 }
 #[cfg(feature="android-v15-full")]
 mod identity {
-pub(super) const DDL: &str = include_str!("../schema/schema_core_15003.sql");
-pub(super) const DDL_HASH: &str = "5208f09b4c813ac835196d4507a193b80afe1bb0afc346e6b8b194cf979ef28b";
-pub(super) const OBJECT_HASH: &str = "4c5f1c0b6e3f1d5b45c59877e3c68416cd2b336f4775a5b4c463db9685baebd8";
-pub(super) const CONTRACT: &str = "life-os/android-v15-core/schema-2";
+pub(super) const DDL: &str = include_str!("../schema/schema_core_15004.sql");
+pub(super) const DDL_HASH: &str = "374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2";
+pub(super) const OBJECT_HASH: &str = "ddfd6f8fa2fbeb0da61e8cf01b076b5e9b893f29a69e5f56182ab7cc99a311f6";
+pub(super) const CONTRACT: &str = "life-os/android-v15-core/schema-3";
 pub(super) const APP: &str = "com.lifeos.review.v15.core";
 pub(super) const FORMAT: &str = "life-os/android-v15-core/direct-fresh-1";
-pub(super) const DB: &str = "v15-core-15003-synthetic.db";
-pub(super) const RECEIPT: &str = "v15-core-15003-fresh.receipt.json";
-pub(super) const LOCK: &str = ".v15-core-15003.lock";
-pub(super) const VERSION:i64=15003;
+pub(super) const DB: &str = "v15-core-15004-synthetic.db";
+pub(super) const RECEIPT: &str = "v15-core-15004-fresh.receipt.json";
+pub(super) const LOCK: &str = ".v15-core-15004.lock";
+pub(super) const VERSION:i64=15004;
 pub(super) const LEAF:&str="v15-core";
 pub(super) const EXPORT:&str="enabled";
-pub(super) const EXTRA_TABLES:&[&str]=&["core_preferences", "core_titles", "core_moment_flags", "core_view_flags", "core_attempts", "core_records", "core_revisions", "core_record_text", "core_inputs", "core_view_links", "core_assistance","core_review_events","core_filter_sets","core_filter_terms"];
+pub(super) const EXTRA_TABLES:&[&str]=&["core_preferences", "core_titles", "core_moment_flags", "core_view_flags", "core_attempts", "core_records", "core_revisions", "core_record_text", "core_inputs", "core_view_links", "core_assistance","core_review_events","core_filter_sets","core_filter_terms","p4_attempt","p4_hypothesis","p4_revision","p4_text","p4_archive","p4_adoption","p4_input","p4_event"];
 }
 use identity::*;
 #[path = "a_f1_root_path.rs"]

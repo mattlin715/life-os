@@ -13,8 +13,8 @@ assert config['app']['security']['capabilities']==[acl['identifier']]
 a='{http://schemas.android.com/apk/res/android}'
 tree=ElementTree.parse(sys.argv[1]).getroot()
 assert tree.get('package')==config['identifier']==app_id and a+'sharedUserId' not in tree.attrib
-assert tree.get(a+'versionName')==config['version']=='0.4.1'
-assert int(tree.get(a+'versionCode'))==config['bundle']['android']['versionCode']==20
+assert tree.get(a+'versionName')==config['version']=='0.4.2'
+assert int(tree.get(a+'versionCode'))==config['bundle']['android']['versionCode']==21
 application=tree.find('application')
 assert all(application.get(a+key)=='false' for key in ('allowBackup','usesCleartextTraffic'))
 permissions={node.get(a+'name') for node in tree if node.tag.startswith('uses-permission')}
@@ -27,4 +27,4 @@ for node in application:
     if node.get(a+'exported')=='true':
         assert node.get(a+'name')==app_id+'.MainActivity' or node.get(a+'permission')=='android.permission.DUMP'
         assert not node.findall('intent-filter/data')
-print('Core 0.4.1 vc20 merged debug manifest, app permissions, backup and local WebView ACL verified')
+print('Core 0.4.2 vc21 merged debug manifest, app permissions, backup and local WebView ACL verified')

@@ -41,9 +41,17 @@ async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -
         let result=match call {
             #[cfg(feature="android-v15-full")]
             Call::Core(super::full_ipc::Command::Credential{action})=>{
+                api.comparison.clear().await;
                 api.reflection.cancel(None).await;
                 return crate::full_mobile::credential(&app,action)
             }
+            #[cfg(feature="android-v15-full")]
+            Call::Core(super::full_ipc::Command::Comparison{request})=>{
+                let epoch=crate::full_mobile::epoch(&app)?;
+                api.comparison.run(&api.owner,request,&epoch).await
+            }
+            #[cfg(feature="android-v15-full")]
+            Call::Core(super::full_ipc::Command::ComparisonSend{token,confirmed:true})=>api.comparison.send(&api.owner,&app,&token).await,
             #[cfg(feature="android-v15-full")]
             Call::Core(super::full_ipc::Command::AiPreview{target,intent})=>{
                 let epoch=crate::full_mobile::epoch(&app)?;

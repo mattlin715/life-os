@@ -83,15 +83,18 @@ pub(super) struct Api {
     pub(super) owner: Arc<Owner>,
     #[cfg(feature="android-v15-full")]
     pub(super) reflection:reflection::Session,
+    #[cfg(feature="android-v15-full")]
+    pub(super) comparison:compare::Session,
     handles: Mutex<HashMap<String, Handle>>,
     cursors: Mutex<HashMap<String, Cursor>>,
 }
 impl Api {
     pub(super) fn new(owner: Owner) -> Self {
-        Self { owner: Arc::new(owner), #[cfg(feature="android-v15-full")] reflection:Default::default(), handles: Mutex::new(HashMap::new()), cursors: Mutex::new(HashMap::new()) }
+        Self { owner: Arc::new(owner), #[cfg(feature="android-v15-full")] reflection:Default::default(), #[cfg(feature="android-v15-full")] comparison:Default::default(), handles: Mutex::new(HashMap::new()), cursors: Mutex::new(HashMap::new()) }
     }
     #[cfg(feature="android-v15-full")]
     pub(super) async fn snapshot(&self, proof:Option<(&str,&str)>)->Result<Value,MigrationError>{
+        self.comparison.maintain(&self.owner).await?;
         let now=clock()?;
         let mut at=now.as_str();
         if let Some((stamp,_))=proof {
@@ -114,8 +117,10 @@ impl Api {
         Ok(data)
     }
     pub(super) async fn ready(&self) -> Result<Value, MigrationError> {
+        #[cfg(feature="android-v15-full")]
+        self.comparison.maintain(&self.owner).await?;
         let c = self.owner.read_connection().await?; c.close().await.map_err(sql_fail)?;
-        Ok(json!({"state":"ready","contract_id":CONTRACT,"schema_version":VERSION,"application_id":APP,"synthetic_only":true,"capability":if VERSION==15003 {"v15-core"} else {"v15-understanding-a"}}))
+        Ok(json!({"state":"ready","contract_id":CONTRACT,"schema_version":VERSION,"application_id":APP,"synthetic_only":true,"capability":if VERSION==15004 {"v15-core"} else {"v15-understanding-a"}}))
     }
     pub(super) async fn begin(&self, input: Input) -> Result<Value, MigrationError> {
         let (h, impact) = self.owner.begin_with_impact(&input.request()).await?;

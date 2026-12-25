@@ -7,6 +7,8 @@ use super::{
 #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
 pub(crate) enum Command {
     StorageStatus {},
+    Comparison { request: compare::Command },
+    ComparisonSend { token:String, confirmed:bool },
     Local {},
     Inspect {},
     ListTags {},
@@ -117,6 +119,10 @@ impl Command {
     pub(super) async fn run(self, api: &Api) -> Result<Value, MigrationError> {
         match self {
             Self::StorageStatus {} => api.ready().await,
+            #[cfg(all(test,not(target_os="android")))]
+            Self::Comparison{request}=>api.comparison.run(&api.owner,request,"offline-lease").await,
+            #[cfg(all(test,not(target_os="android")))]
+            Self::ComparisonSend{token,confirmed:true}=>api.comparison.example(&api.owner,&token).await,
             #[cfg(all(test, not(target_os = "android")))]
             Self::AiPreview { target, intent } => {
                 api.reflection
@@ -165,6 +171,7 @@ impl Command {
             Self::BeginEdit { request } => api.begin(request).await,
             Self::AbandonEdit { handle } => api.abandon(&handle).await.map(|_| Value::Null),
             Self::Submit { handle, request } => {
+                api.comparison.clear().await;
                 api.reflection.cancel(None).await;
                 api.submit(&handle, request).await
             }

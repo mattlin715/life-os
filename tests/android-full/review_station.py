@@ -16,6 +16,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('binary', type=Path)
 parser.add_argument('dist', type=Path)
 parser.add_argument('--interactive', action='store_true')
+parser.add_argument("--comparison", type=Path, help="offline 15004 two-event lifecycle")
 parser.add_argument("--classify", type=Path, help="classification placement and explicit label removal")
 parser.add_argument("--choice", type=Path, help="single facet, union and hidden tag matches")
 parser.add_argument("--tags", type=Path, help="tag selection, answer history and version details")
@@ -24,7 +25,7 @@ parser.add_argument('--feedback', type=Path, help='13A feedback regressions and 
 parser.add_argument('--direct', type=Path, help='compare built app and HTML without replay')
 parser.add_argument('--verify', type=Path, help='additional headless native UI assertions')
 args = parser.parse_args()
-if sum(bool(v) for v in (args.verify,args.direct,args.interactive,args.feedback,args.thoughts,args.tags,args.choice,args.classify))>1:
+if sum(bool(v) for v in (args.verify,args.direct,args.interactive,args.feedback,args.thoughts,args.tags,args.choice,args.classify,args.comparison))>1:
     parser.error('Headless assertions cannot run during a Founder walkthrough.')
 origin = 'http://127.0.0.1:4255/'
 files = {'': (args.dist/'index.html').read_bytes()}
@@ -77,7 +78,7 @@ def bridge(command, args):
     if op == 'inspect':
         validate(value, full=True)
         last, opened = value, monotonic()
-    if op in ('submit','ai_decision','ai_save','ai_retain'):
+    if op in ('submit','ai_decision','ai_save','ai_retain','comparison_send','comparison'):
         last = None
     return value
 
@@ -95,6 +96,10 @@ def serve(route):
 
 
 try:
+    # Finish synthetic seeding independently of the cold WebView timeout.
+    identity = native("v15_core", {"request": {"op": "storage_status"}})
+    assert identity["state"] == "ready" and identity["synthetic_only"] is True
+    assert identity["schema_version"] == 15004 and identity["contract_id"] == "life-os/android-v15-core/schema-3"
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path='/usr/bin/chromium',chromium_sandbox=True,
                                      headless=not args.interactive, args=['--window-size=540,900'])
@@ -166,6 +171,10 @@ try:
                     if not page.is_closed():
                         raise
                     break
+        elif args.comparison:
+            from phone_comparison import exercise
+            exercise(page,args.comparison,lambda: native("v15_core",{"request":{"op":"inspect"}}))
+            assert not errors and not denied,(errors,denied)
         elif args.classify:
             from phone_classify import classify
             classify(page,args.classify,lambda: native("v15_core",{"request":{"op":"inspect"}}))

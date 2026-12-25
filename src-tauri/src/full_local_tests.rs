@@ -9,7 +9,7 @@ async fn core_real_database_identity_generation_cas_and_reopen() {
     let (_temp, profile, owner) = fixture().await;
     let api = Api::new(owner);
     let ready = api.ready().await.unwrap();
-    assert_eq!(ready["schema_version"], 15003);
+    assert_eq!(ready["schema_version"], 15004);
     assert_eq!(ready["application_id"], "com.lifeos.review.v15.core");
     assert!(!native_identity_matches(
         APP,
@@ -360,10 +360,16 @@ async fn core_refuses_detached_cycles_wrong_model_and_extra_inputs() {
 }
 
 #[tokio::test]
-async fn core_rejects_mixed_15002_files_without_mutation() {
+async fn core_rejects_mixed_15001_through_15003_files_without_mutation() {
     let (_temp, profile, owner) = fixture().await;
     drop(owner);
     for name in [
+        "v15-a-synthetic.db",
+        "v15-a-fresh.receipt.json",
+        ".v15-a.lock",
+        "v15-core-15003-synthetic.db",
+        "v15-core-15003-fresh.receipt.json",
+        ".v15-core-15003.lock",
         "v15-core-synthetic.db",
         "v15-core-fresh.receipt.json",
         ".v15-core.lock",
@@ -566,3 +572,7 @@ async fn core_malformed_event_history_and_changed_content_fail_closed() {
         raw_sql("ROLLBACK").execute(&mut *c).await.unwrap();
     }
 }
+
+#[cfg(not(target_os="android"))]
+#[path = "full_compare_tests.rs"]
+mod comparison_tests;

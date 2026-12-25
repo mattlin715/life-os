@@ -22,6 +22,8 @@ pub(super) enum Request {
     #[cfg(feature="android-v15-full")]
     Reflection(reflection::Write),
     #[cfg(feature="android-v15-full")]
+    Compare(Box<compare::Write>),
+    #[cfg(feature="android-v15-full")]
     Named { title: Option<String>, base: Box<Request> },
     Create {
         title: Option<String>,
@@ -60,6 +62,8 @@ pub(super) enum Request {
 impl Request {
     fn binding(&self) -> (String, String, String) {
         let (kind, id, expected) = match self {
+            #[cfg(feature="android-v15-full")]
+            Self::Compare(change)=>return change.binding(),
             #[cfg(feature="android-v15-full")]
             Self::Reflection(change)=>return change.binding(),
             #[cfg(feature="android-v15-full")]
@@ -220,7 +224,7 @@ async fn preview_with_impact(c: &mut SqliteConnection, request: &Request) -> Res
         _=>{}
     }
     #[cfg(feature="android-v15-full")]
-    if matches!(request, Request::DeleteMoment{..}|Request::DeleteUnderstanding{..}) {
+    if matches!(request, Request::DeleteMoment{..}|Request::DeleteUnderstanding{..}|Request::Named{..}|Request::CorrectMoment{..}|Request::Local(_)|Request::Revise{..}|Request::Compare(_)) {
         values.push(local::manifest(c).await?);
     }
     // Only in RAM; never written to a receipt/log. Counts and identifiers bind the confirmed deletion scope.
@@ -464,6 +468,8 @@ impl Owner {
             let context=ExperienceWriteContext{occurred_at:at,guard_token:&op,failure_point:ExperienceWriteFailurePoint::None};
             let mut core=super::core(self,&mut c,&self.profile.receipt,&context).await?;
             let result=apply(&mut core,&request,&context,fault).await?;
+            #[cfg(feature="android-v15-full")]
+            compare::invalidate(core.connection_for_a()).await?;
             drop(core);
             experience_write::remove_guard(&mut c,&context).await?;
             let updated=sqlx::query("UPDATE a_operation_receipts SET state='committed',settled_at=?,result_kind=?,result_id=?,result_revision_id=? WHERE op_id=? AND state='pending'")
@@ -723,6 +729,7 @@ impl Owner {
 async fn check_target(c: &mut SqliteConnection, request: &Request) -> Result<(), MigrationError> {
     #[cfg(feature="android-v15-full")]
     let request = match request {
+        Request::Compare(change)=>return change.check(c).await,
         Request::Reflection(change)=>return change.check(c).await,
         Request::Local(change)=>return change.check(c).await,
         Request::Named{title,base}=>{
@@ -896,6 +903,10 @@ async fn apply(
 ) -> Result<(String, Option<String>, Option<String>), MigrationError> {
     #[cfg(feature="android-v15-full")]
     let (request, title) = match request {
+        Request::Compare(change)=>{
+            change.write(tx.connection_for_a()).await?;
+            return Ok(("core_ack".into(),None,None))
+        }
         Request::Reflection(change)=>{
             change.write(tx.connection_for_a(),context.occurred_at).await?;
             return Ok(("core_ack".into(),None,None))
@@ -909,7 +920,7 @@ async fn apply(
     };
     let outcome = match request {
         #[cfg(feature="android-v15-full")]
-        Request::Reflection(_)|Request::Local(_)|Request::Named{..}=>Err(fail("core_nested_change")),
+        Request::Compare(_)|Request::Reflection(_)|Request::Local(_)|Request::Named{..}=>Err(fail("core_nested_change")),
         Request::Moment { content } | Request::LinkedMoment { content, .. } => {
             let id = random_id("a-moment-")?;
             let input = ExperienceWriteInput {
@@ -1289,7 +1300,7 @@ pub(super) async fn verify_graph(c: &mut SqliteConnection) -> Result<(), Migrati
                         0 => match kind.as_deref() {
                             #[cfg(feature="android-v15-full")]
                             Some("core_ack")=>result.is_none() && revision.is_none() && matches!(operation.as_str(),
-                                "set_preferences"|"set_moment_flags"|"set_view_flags"|"record_save"|"record_correct"|"record_delete"|"record_skip"|"record_reject"|"revision_purge"|"set_filter_terms"|"ai_consume"|"ai_settle"|"ai_cleanup"),
+                                "set_preferences"|"set_moment_flags"|"set_view_flags"|"record_save"|"record_correct"|"record_delete"|"record_skip"|"record_reject"|"revision_purge"|"set_filter_terms"|"ai_consume"|"ai_settle"|"ai_cleanup"|"p4_consume"|"p4_settle"|"p4_accept"|"p4_revise"|"p4_remove"|"p4_purge"|"p4_cleanup"),
                             Some("deletion_ack") => {
                                 deleting && result.is_none() && revision.is_none()
                             }

@@ -229,7 +229,7 @@ export function AndroidAApp({ store = client }: { store?: AClient }) {
         };
         if (
           expected.application_id !== "com.lifeos.review.v15.core" ||
-          expected.schema_version !== 15003 ||
+          expected.schema_version !== 15004 ||
           expected.synthetic_only !== true ||
           !store.local
         )

@@ -50,6 +50,22 @@ const SECTIONS: &[(&str, &str)] = &[
     #[cfg(feature="android-v15-full")]
     ("filterTerms","SELECT source_revision,facet,ordinal,term,counterpart FROM core_filter_terms"),
     #[cfg(feature="android-v15-full")]
+    ("comparisonAttempts","SELECT id,consent,packet,digest,purpose,provider,model,locale,packet_version,harness,prompt,evaluator,safety,output_version,prepared,consumed,outcome,generated,closed,expiry,retries,cleanup_error FROM p4_attempt"),
+    #[cfg(feature="android-v15-full")]
+    ("hypotheses","SELECT id,attempt,head,state,invalidated,reason FROM p4_hypothesis"),
+    #[cfg(feature="android-v15-full")]
+    ("hypothesisRevisions","SELECT r.id,r.hypothesis,r.seq,r.previous,r.author,r.reviewed,r.digest,CASE WHEN t.revision IS NULL THEN 'purged' ELSE 'present' END AS contentState FROM p4_revision r LEFT JOIN p4_text t ON r.id=t.revision"),
+    #[cfg(feature="android-v15-full")]
+    ("hypothesisTexts","SELECT revision,body FROM p4_text"),
+    #[cfg(feature="android-v15-full")]
+    ("comparisonArchives","SELECT hypothesis,CAST(wire AS TEXT) AS wire,CAST(manifest AS TEXT) AS manifest,CAST(original AS TEXT) AS original FROM p4_archive"),
+    #[cfg(feature="android-v15-full")]
+    ("comparisonAdoptions","SELECT revision,attempt,adopted FROM p4_adoption"),
+    #[cfg(feature="android-v15-full")]
+    ("comparisonInputs","SELECT attempt,ordinal,kind,target,revision,digest,author,supports,counters FROM p4_input"),
+    #[cfg(feature="android-v15-full")]
+    ("hypothesisEvents","SELECT hypothesis,seq,revision,action,actor,happened FROM p4_event"),
+    #[cfg(feature="android-v15-full")]
     ("assistance","SELECT revision,attempt,adopted_at FROM core_assistance"),
 ];
 
@@ -111,6 +127,10 @@ async fn section(
         if item["id"].is_null() {
             // These are immutable edge identities, never new database IDs.
             let key = match name {
+                "comparisonArchives" => json!([name,item["hypothesis"]]),
+                "hypothesisTexts" | "comparisonAdoptions" => json!([name,item["revision"]]),
+                "comparisonInputs" => json!([name,item["attempt"],item["ordinal"]]),
+                "hypothesisEvents" => json!([name,item["hypothesis"],item["seq"]]),
                 "filterTerms" => json!([name,item["source_revision"],item["facet"],item["ordinal"]]),
                 "preferences" => json!([name, item["singleton"]]),
                 "momentTitles" | "assistance" => json!([name, item["revision"]]),
@@ -165,8 +185,8 @@ pub(super) async fn bundle(owner: &Owner, at: &str) -> Result<Value, MigrationEr
         "manifest":{"counts":{},"omittedByPolicy":{},"contentDigestAlgorithm":"sha256"}});
     #[cfg(feature = "android-v15-full")]
     {
-        doc["formatVersion"] = json!(3);
-        doc["application"]["version"] = json!("0.4.1");
+        doc["formatVersion"] = json!(4);
+        doc["application"]["version"] = json!("0.4.2");
         doc["manifest"]["omittedByPolicy"]["privateReminders"] =
             json!(sqlx::query_scalar::<_, i64>(
                 "SELECT count(*) FROM core_view_flags WHERE reminder IS NOT NULL"

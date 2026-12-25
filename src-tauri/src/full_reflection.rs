@@ -6,7 +6,7 @@ use std::time::Instant;
 use transactions::{Fault, Request};
 
 const MODEL: &str = "gemini-3.1-flash-lite";
-const ENDPOINT: &str =
+pub(super) const ENDPOINT: &str =
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent";
 const PROMPT: &str = "core.single.zh-Hant.1";
 const LIMIT: usize = 8192;
@@ -922,7 +922,7 @@ pub(super) mod examples {
 }
 
 #[cfg(target_os = "android")]
-async fn transmit(
+pub(super) async fn transmit(
     key: reqwest::header::HeaderValue,
     body: String,
 ) -> Result<Vec<u8>, MigrationError> {

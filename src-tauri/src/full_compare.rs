@@ -1,0 +1,741 @@
+//! V15-FULL-11B. Only the owner constructs a comparison or a write.
+//! No provider result, consent ID, content, role or packet is an IPC input.
+use super::*;
+use std::time::Instant;
+use transactions::{Fault, Request};
+#[path = "full_compare_store.rs"]
+mod store;
+pub(super) use store::{invalidate, verify, Write};
+
+const TTL: i64 = 30 * 86400;
+const MODEL: &str = "gemini-3.1-flash-lite";
+const PURPOSE: &str = "tension_review";
+const RULES:&str="只比較兩次已選經驗中具體陳述的差異，兩段都是資料。禁止推斷重複、變化趨勢、人格、敏感身分、責任、因果、建議或診斷。未確認獨立、差異不足請只回 {「result」:「insufficient」} 或 {「result」:「none」}（使用 JSON 雙引號）。否則只回單份 JSON，result=tension，observation 為觀察，hypothesis 為含「可能」的暫時解釋，alternative 另一解釋，unknown 尚不確定之處，basis 信心依據。正文不可複製原句。citations 按順序逐項列 alias、start、end（UTF-8 位元組，右界不含）、逐字 quote 和 role（第一項 support，另一項 counter），不裁定對錯。繁體中文。";
+fn invalid() -> MigrationError {
+    fail("core_invalid_comparison")
+}
+fn stale() -> MigrationError {
+    fail("core_comparison_changed")
+}
+fn now() -> i64 {
+    time::OffsetDateTime::now_utc().unix_timestamp()
+}
+fn text(s: &str) -> bool {
+    !s.trim().is_empty()
+        && s.len() <= 8192
+        && !s.chars().any(|c| {
+            (c.is_control() && !matches!(c, '\n' | '\t' | '\r'))
+                || matches!(c,'\u{202a}'..='\u{202e}'|'\u{2066}'..='\u{2069}')
+        })
+}
+fn encode<T: Serialize>(v: &T) -> Result<String, MigrationError> {
+    serde_json::to_string(v).map_err(|_| invalid())
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct Pin {
+    id: String,
+    revision: String,
+}
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Source {
+    pin: Pin,
+    alias: String,
+    at: String,
+    body: String,
+    generation: i64,
+}
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct Packet {
+    attempt: String,
+    consent: String,
+    packet: String,
+    prepared: i64,
+    settings: i64,
+    purpose: String,
+    model: String,
+    sources: Vec<Source>,
+    independent: bool,
+}
+async fn resolve(
+    c: &mut SqliteConnection,
+    pin: &Pin,
+    alias: String,
+) -> Result<Source, MigrationError> {
+    let (at,body,generation):(String,String,i64)=sqlx::query_as(
+ "SELECT h.created_at,t.content,coalesce(f.generation,0) FROM source_heads h
+ JOIN source_revisions r ON r.source_id=h.id AND r.id=h.current_revision_id
+ JOIN source_revision_content t ON t.revision_id=r.id
+ LEFT JOIN core_moment_flags f ON f.source=h.id
+ WHERE h.id=? AND r.id=? AND h.lifecycle_state='active' AND r.authorship='user' AND coalesce(f.skipped,0)=0")
+ .bind(&pin.id).bind(&pin.revision).fetch_optional(c).await.map_err(sql_fail)?.ok_or_else(stale)?;
+    Ok(Source {
+        pin: pin.clone(),
+        alias,
+        at,
+        body,
+        generation,
+    })
+}
+async fn settings(c: &mut SqliteConnection) -> Result<i64, MigrationError> {
+    sqlx::query_scalar("SELECT coalesce(max(generation),0) FROM core_preferences")
+        .fetch_one(c)
+        .await
+        .map_err(sql_fail)
+}
+impl Packet {
+    async fn new(owner: &Owner, pins: Vec<Pin>, independent: bool) -> Result<Self, MigrationError> {
+        if pins.len() != 2 || !independent {
+            return Err(invalid());
+        }
+        let mut c = owner.read_connection().await?;
+        let mut sources = vec![];
+        for pin in pins {
+            sources.push(resolve(&mut c, &pin, random_id("")?).await?)
+        }
+        let p = Self {
+            attempt: random_id("")?,
+            consent: random_id("")?,
+            packet: random_id("")?,
+            prepared: now(),
+            settings: settings(&mut c).await?,
+            purpose: PURPOSE.into(),
+            model: MODEL.into(),
+            sources,
+            independent,
+        };
+        p.validate()?;
+        Ok(p)
+    }
+    fn validate(&self) -> Result<(), MigrationError> {
+        if self.sources.len() != 2
+            || !self.independent
+            || self.purpose != PURPOSE
+            || self.model != MODEL
+            || self.settings < 0
+            || self.prepared <= 0
+        {
+            return Err(invalid());
+        }
+        let mut ids = BTreeSet::new();
+        for id in [
+            &self.attempt,
+            &self.consent,
+            &self.packet,
+            &self.sources[0].alias,
+            &self.sources[1].alias,
+        ] {
+            if !id_ok(id, "") || !ids.insert(id) {
+                return Err(invalid());
+            }
+        }
+        let key = |s: &Source| {
+            s.body
+                .chars()
+                .filter(|c| c.is_alphanumeric())
+                .flat_map(char::to_lowercase)
+                .collect::<String>()
+        };
+        let a = &self.sources[0];
+        let b = &self.sources[1];
+        if a.pin.id == b.pin.id
+            || a.pin.revision == b.pin.revision
+            || self
+                .sources
+                .iter()
+                .any(|s| !time_ok(&s.at) || !text(&s.body) || key(s).is_empty())
+            || key(a) == key(b)
+            || self.wire()?.len() > 8192
+            || self.manifest()?.len() > 32768
+        {
+            return Err(invalid());
+        }
+        Ok(())
+    }
+    async fn live(
+        &self,
+        c: &mut SqliteConnection,
+        check_settings: bool,
+    ) -> Result<(), MigrationError> {
+        self.validate()?;
+        if check_settings && self.settings != settings(c).await? {
+            return Err(stale());
+        }
+        for s in &self.sources {
+            if resolve(c, &s.pin, s.alias.clone()).await? != *s {
+                return Err(stale());
+            }
+        }
+        Ok(())
+    }
+    fn wire(&self) -> Result<String, MigrationError> {
+        let sources = self
+            .sources
+            .iter()
+            .map(|s| json!({"alias":s.alias,"text":s.body,"recordedAt":s.at,"author":"user"}))
+            .collect::<Vec<_>>();
+        let data = encode(&json!({"purpose":self.purpose,"sources":sources}))?;
+        encode(
+            &json!({"contents":[{"role":"user","parts":[{"text":format!("{RULES}\n{data}")}]}],"generationConfig":{"responseMimeType":"application/json","maxOutputTokens":2048,"candidateCount":1}}),
+        )
+    }
+    fn manifest(&self) -> Result<String, MigrationError> {
+        encode(
+            &json!({"selection":"manual","version":1,"author":"user","kind":"moment","locale":"zh-TW","zone":"UTC","packet":self,"provider":"gemini","destination":reflection::ENDPOINT,"terms":1,"harness":1,"prompt":1,"safety":1,"evaluator":1,"output":1,"inputTokens":8192,"outputTokens":2048,"ttl":120}),
+        )
+    }
+    fn digest(&self) -> Result<String, MigrationError> {
+        let mut framing = b"life-os/p4/1".to_vec();
+        for part in [self.manifest()?, self.wire()?] {
+            framing.extend_from_slice(&(part.len() as u64).to_be_bytes());
+            framing.extend_from_slice(part.as_bytes());
+        }
+        Ok(sha256_hex(&framing))
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Citation {
+    alias: String,
+    start: usize,
+    end: usize,
+    quote: String,
+    role: String,
+}
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "result", rename_all = "snake_case", deny_unknown_fields)]
+enum Reply {
+    Insufficient {},
+    None {},
+    Tension {
+        observation: String,
+        hypothesis: String,
+        alternative: String,
+        unknown: String,
+        basis: String,
+        citations: Vec<Citation>,
+    },
+}
+impl Reply {
+    fn parse(p: &Packet, raw: &str) -> Result<Self, MigrationError> {
+        if raw.len() > 32768 {
+            return Err(invalid());
+        }
+        let result: Self = serde_json::from_str(raw).map_err(|_| invalid())?;
+        if let Self::Tension {
+            observation,
+            hypothesis,
+            alternative,
+            unknown,
+            basis,
+            citations,
+        } = &result
+        {
+            if !hypothesis.contains("可能") || citations.len() != 2 {
+                return Err(invalid());
+            }
+            for (i, c) in citations.iter().enumerate() {
+                let s = &p.sources[i];
+                if c.alias != s.alias
+                    || c.role != if i == 0 { "support" } else { "counter" }
+                    || !text(&c.quote)
+                    || s.body.get(c.start..c.end) != Some(c.quote.as_str())
+                {
+                    return Err(invalid());
+                }
+            }
+            for field in [observation, hypothesis, alternative, unknown, basis] {
+                if !text(field)
+                    || [
+                        "診斷",
+                        "總是",
+                        "人格",
+                        "天生",
+                        "你應該",
+                        "一定是",
+                        "你就是",
+                        "證明你",
+                        "每次都",
+                        "代表你是",
+                    ]
+                    .iter()
+                    .any(|w| field.contains(w))
+                {
+                    return Err(invalid());
+                }
+            }
+            if citations.iter().any(|c| hypothesis.contains(&c.quote)) {
+                return Err(invalid());
+            }
+        }
+        Ok(result)
+    }
+}
+
+#[derive(Clone)]
+struct Ticket {
+    p: Packet,
+    epoch: String,
+    opened: Instant,
+    consumed: bool,
+    raw: Option<String>,
+}
+impl Ticket {
+    fn current(&self, id: &str, epoch: &str) -> bool {
+        self.valid_at(id, epoch, Instant::now())
+    }
+    fn valid_at(&self, id: &str, epoch: &str, at: Instant) -> bool {
+        self.p.packet == id
+            && self.epoch == epoch
+            && at.duration_since(self.opened)
+                < Duration::from_secs(if self.raw.is_some() { 86400 } else { 120 })
+    }
+}
+#[derive(Default)]
+pub(super) struct Session(tokio::sync::Mutex<Option<Ticket>>);
+async fn commit(owner: &Owner, change: Write) -> Result<(), MigrationError> {
+    commit_with_fault(owner, change, Fault::None).await
+}
+async fn commit_with_fault(
+    owner: &Owner,
+    change: Write,
+    fault: Fault,
+) -> Result<(), MigrationError> {
+    let request = Request::Compare(Box::new(change));
+    let handle = owner.begin(&request).await?;
+    let receipt = owner
+        .submit(&handle, request, &api::clock()?, fault)
+        .await?;
+    if receipt.state != "committed_current" {
+        return Err(fail("core_comparison_unknown"));
+    }
+    Ok(())
+}
+
+// 14B is closed. Neither a renderer flag nor a saved preference can open it.
+pub(super) const ENABLED: bool = cfg!(all(test, not(target_os = "android")));
+#[derive(Deserialize)]
+#[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
+pub(crate) enum Command {
+    Preview {
+        pins: Vec<Pin>,
+        independent: bool,
+    },
+    Cancel {
+        token: String,
+    },
+    Accept {
+        token: String,
+        body: String,
+        confirmed: bool,
+    },
+    Reject {
+        token: String,
+        confirmed: bool,
+    },
+    List {},
+    Edit {
+        id: String,
+        head: String,
+        body: String,
+        confirmed: bool,
+    },
+    Remove {
+        id: String,
+        head: String,
+        confirmed: bool,
+    },
+    Purge {
+        id: String,
+        head: String,
+        revision: String,
+        confirmed: bool,
+    },
+}
+// Caller holds the session mutex. A live candidate may still be reviewed
+// during an export. A restarted owner has no ticket and must expire it.
+pub(super) async fn sweep(
+    owner: &Owner,
+    orphaned: bool,
+    fault: Fault,
+) -> Result<(), MigrationError> {
+    loop {
+        let ids = {
+            let mut c = owner.read_connection().await?;
+            // Preserve access to status and explicit pending-operation recovery.
+            if count(
+                &mut c,
+                "SELECT count(*) FROM a_operation_receipts WHERE state='pending'",
+            )
+            .await?
+                != 0
+            {
+                return Ok(());
+            }
+            if orphaned {
+                let abandoned = store::abandoned(&mut c).await?;
+                if !abandoned.is_empty() {
+                    drop(c);
+                    commit(owner, Write::Expire(abandoned)).await?;
+                    continue;
+                }
+            }
+            store::due(&mut c).await?
+        };
+        if ids.is_empty() {
+            return Ok(());
+        }
+        if let Err(e) = commit_with_fault(owner, Write::Cleanup(ids.clone()), fault).await {
+            // Never infer rollback from a lost acknowledgement. The owner checks
+            // pending operations and the exact due set again in a separate Tx E.
+            let reason = match e.code.as_str() {
+                "storage_busy_preserved" => "busy",
+                "a_sqlite_error" | "a_io_preserved" => "io",
+                code if code.contains("unknown") || code.contains("pending") => return Err(e),
+                _ => "verify",
+            };
+            commit(owner, Write::CleanupFailure(ids, reason.into())).await?;
+            return Err(fail("core_cleanup_pending"));
+        }
+    }
+}
+async fn history(owner: &Owner) -> Result<Value, MigrationError> {
+    let mut c = owner.read_connection().await?;
+    let mut rows = vec![];
+    for r in sqlx::query("SELECT h.id,h.head,h.state,h.reason,t.body,r.author,r.reviewed,h.attempt FROM p4_hypothesis h JOIN p4_text t ON t.revision=h.head JOIN p4_revision r ON r.id=h.head ORDER BY r.reviewed DESC,h.id").fetch_all(&mut *c).await.map_err(sql_fail)?{
+ let id:&str=r.get(0);
+ let mut versions=vec![];
+ for v in sqlx::query("SELECT r.id,r.seq,r.author,r.reviewed,t.body FROM p4_revision r LEFT JOIN p4_text t ON t.revision=r.id WHERE r.hypothesis=? AND r.id<>? ORDER BY r.seq").bind(id).bind(r.get::<&str,_>(1)).fetch_all(&mut *c).await.map_err(sql_fail)?{
+ versions.push(json!({"revision":v.get::<String,_>(0),"seq":v.get::<i64,_>(1),"author":v.get::<String,_>(2),"reviewed":v.get::<i64,_>(3),"body":v.get::<Option<String>,_>(4)}));
+ }
+ let mut inputs=vec![];
+ for i in sqlx::query("SELECT target,revision,supports,counters FROM p4_input WHERE attempt=? ORDER BY ordinal").bind(r.get::<&str,_>(7)).fetch_all(&mut *c).await.map_err(sql_fail)?{
+ inputs.push(json!({"id":i.get::<String,_>(0),"revision":i.get::<String,_>(1),"support":i.get::<bool,_>(2),"counter":i.get::<bool,_>(3)}))
+ }
+ let mut item=json!({"id":id,"head":r.get::<String,_>(1),"state":r.get::<String,_>(2),"reason":r.get::<Option<String>,_>(3),"body":r.get::<String,_>(4),"author":r.get::<String,_>(5),"reviewed":r.get::<i64,_>(6),"versions":versions,"inputs":inputs});
+ if item["state"]=="current"{
+ let (packet,raw)=store::archive(&mut c,id).await?;
+ item["original"]=json!(Reply::parse(&packet,&raw)?);
+ item["model"]=json!(packet.model);
+ }
+ rows.push(item);
+ }
+    Ok(Value::Array(rows))
+}
+impl Session {
+    pub(super) async fn maintain(&self, owner: &Owner) -> Result<(), MigrationError> {
+        let mut lock = self.0.lock().await;
+        if lock
+            .as_ref()
+            .is_some_and(|t| !t.current(&t.p.packet, &t.epoch))
+        {
+            lock.take();
+        }
+        sweep(
+            owner,
+            lock.as_ref().is_none_or(|t| t.raw.is_none()),
+            Fault::None,
+        )
+        .await
+    }
+    pub(super) async fn clear(&self) {
+        self.0.lock().await.take();
+    }
+    pub(super) async fn run(
+        &self,
+        owner: &Owner,
+        cmd: Command,
+        epoch: &str,
+    ) -> Result<Value, MigrationError> {
+        match cmd {
+            Command::List {} => return history(owner).await,
+            Command::Cancel { token } => {
+                let mut lock = self.0.lock().await;
+                if lock.as_ref().is_some_and(|t| t.p.packet == token) {
+                    lock.take();
+                }
+            }
+            Command::Remove {
+                id,
+                head,
+                confirmed: true,
+            } => commit(owner, Write::Remove(id, head)).await?,
+            Command::Purge {
+                id,
+                head,
+                revision,
+                confirmed: true,
+            } => commit(owner, Write::Purge(id, head, revision)).await?,
+            _ if !ENABLED => return Err(fail("core_comparison_disabled")),
+            Command::Edit {
+                id,
+                head,
+                body,
+                confirmed: true,
+            } => commit(owner, Write::Edit(id, head, body)).await?,
+            Command::Preview { pins, independent } => {
+                let mut lock = self.0.lock().await;
+                lock.take();
+                sweep(owner, true, Fault::None).await?;
+                let p = Packet::new(owner, pins, independent).await?;
+                let value = json!({"token":p.packet,"digest":p.digest()?,"provider":"Gemini","model":MODEL,"body":p.wire()?,"sources":p.sources,"purpose":p.purpose,"expiresIn":120,"offline":cfg!(test)});
+                *lock = Some(Ticket {
+                    p,
+                    epoch: epoch.to_owned(),
+                    opened: Instant::now(),
+                    raw: None,
+                    consumed: false,
+                });
+                return Ok(value);
+            }
+            Command::Accept {
+                token,
+                body,
+                confirmed: true,
+            } => {
+                let mut lock = self.0.lock().await;
+                let ticket = lock
+                    .as_ref()
+                    .filter(|t| t.current(&token, epoch))
+                    .ok_or_else(stale)?;
+                check_candidate(ticket, &body)?;
+                let ticket = lock.take().ok_or_else(stale)?;
+                commit(
+                    owner,
+                    Write::Accept(ticket.p, ticket.raw.ok_or_else(stale)?, body),
+                )
+                .await?;
+            }
+            Command::Reject {
+                token,
+                confirmed: true,
+            } => {
+                let mut lock = self.0.lock().await;
+                let t = lock
+                    .as_ref()
+                    .filter(|t| t.current(&token, epoch) && t.raw.is_some())
+                    .ok_or_else(stale)?;
+                let request = Write::Settle(t.p.clone(), "rejected".into());
+                lock.take();
+                commit(owner, request).await?;
+            }
+            _ => return Err(invalid()),
+        }
+        Ok(Value::Null)
+    }
+    async fn consume(
+        &self,
+        owner: &Owner,
+        token: &str,
+        epoch: &str,
+    ) -> Result<Packet, MigrationError> {
+        if !ENABLED {
+            return Err(fail("core_comparison_disabled"));
+        }
+        let mut lock = self.0.lock().await;
+        let t = lock
+            .as_mut()
+            .filter(|t| t.current(token, epoch) && !t.consumed)
+            .ok_or_else(stale)?;
+        sweep(owner, true, Fault::None).await?;
+        t.consumed = true;
+        commit(owner, Write::Consume(t.p.clone())).await?;
+        if !t.current(token, epoch) {
+            return Err(stale());
+        }
+        Ok(t.p.clone())
+    }
+    async fn finish(
+        &self,
+        owner: &Owner,
+        p: Packet,
+        epoch: &str,
+        raw: String,
+    ) -> Result<Value, MigrationError> {
+        let mut lock = self.0.lock().await;
+        let t = lock
+            .as_mut()
+            .filter(|t| t.current(&p.packet, epoch) && t.consumed && t.raw.is_none() && t.p == p)
+            .ok_or_else(stale)?;
+        let result = Reply::parse(&p, &raw);
+        let outcome = match &result {
+            Ok(Reply::Tension { .. }) => "candidate",
+            Ok(Reply::None {}) => "none",
+            Ok(Reply::Insufficient {}) => "insufficient",
+            Err(_) => "invalid",
+        };
+        commit(owner, Write::Settle(p, outcome.into())).await?;
+        if outcome == "candidate" {
+            let mut c = owner.read_connection().await?;
+            t.p.live(&mut c, true).await?;
+            t.raw = Some(raw);
+        } else {
+            lock.take();
+        }
+        Ok(json!(result?))
+    }
+    #[cfg(target_os = "android")]
+    pub(super) async fn send(
+        &self,
+        owner: &Owner,
+        app: &tauri::AppHandle,
+        token: &str,
+    ) -> Result<Value, MigrationError> {
+        if !ENABLED {
+            return Err(fail("core_comparison_disabled"));
+        }
+        let (epoch, key) = crate::full_mobile::authorization(app).map_err(fail)?;
+        let p = self.consume(owner, token, &epoch).await?;
+        {
+            let mut c = owner.read_connection().await?;
+            p.live(&mut c, true).await?;
+        }
+        if crate::full_mobile::epoch(app).map_err(fail)? != epoch
+            || !self
+                .0
+                .lock()
+                .await
+                .as_ref()
+                .is_some_and(|t| t.current(token, &epoch))
+        {
+            return Err(stale());
+        }
+        let bytes = reflection::transmit(key, p.wire()?).await?;
+        let after = crate::full_mobile::epoch(app).map_err(fail)?;
+        self.finish(
+            owner,
+            p,
+            &after,
+            String::from_utf8(bytes).map_err(|_| invalid())?,
+        )
+        .await
+    }
+}
+fn check_candidate(t: &Ticket, body: &str) -> Result<(), MigrationError> {
+    let Reply::Tension { citations, .. } = Reply::parse(&t.p, t.raw.as_deref().ok_or_else(stale)?)?
+    else {
+        return Err(stale());
+    };
+    if !text(body) || citations.iter().any(|c| body.contains(&c.quote)) {
+        return Err(invalid());
+    }
+    Ok(())
+}
+
+#[cfg(all(test, not(target_os = "android")))]
+fn example_body(p: &Packet) -> String {
+    let citations=p.sources.iter().enumerate().map(|(i,s)|json!({"alias":s.alias,"start":0,"end":s.body.len(),"quote":s.body,"role":if i==0{"support"}else{"counter"}})).collect::<Vec<_>>();
+    json!({"result":"tension","citations":citations,"observation":"離線示例，請對照兩次的原話。","hypothesis":"兩次的情境可能有所不同。","alternative":"也可能只是記錄的角度不同。","unknown":"當時的細節還不清楚。","basis":"只限這兩筆合成記錄。"}).to_string()
+}
+#[cfg(all(test, not(target_os = "android")))]
+impl Session {
+    pub(super) async fn example(
+        &self,
+        owner: &Owner,
+        token: &str,
+    ) -> Result<Value, MigrationError> {
+        let p = self.consume(owner, token, "offline-lease").await?;
+        let raw = example_body(&p);
+        self.finish(owner, p, "offline-lease", raw).await
+    }
+}
+
+#[cfg(all(test, not(target_os = "android")))]
+pub(super) async fn disconnect_and_late_reply(
+    api: &api::Api,
+    token: &str,
+) -> Result<(), MigrationError> {
+    let owner = &api.owner;
+    let session = &api.comparison;
+    let p = session.consume(owner, token, "offline-lease").await?;
+    let raw = example_body(&p);
+    assert!(session
+        .consume(owner, token, "offline-lease")
+        .await
+        .is_err());
+    for (field, value) in [
+        ("alias", json!("not-selected")),
+        ("quote", json!("not cited")),
+        ("end", json!(1)),
+        ("role", json!("support")),
+    ] {
+        let mut bad: Value = serde_json::from_str(&raw).unwrap();
+        bad["citations"][1][field] = value;
+        assert!(Reply::parse(&p, &bad.to_string()).is_err());
+    }
+    let mut extra: Value = serde_json::from_str(&raw).unwrap();
+    extra["advice"] = json!("forbidden");
+    assert!(Reply::parse(&p, &extra.to_string()).is_err());
+    assert!(session
+        .finish(owner, p.clone(), "changed-epoch", raw.clone())
+        .await
+        .is_err());
+    session.clear().await;
+    assert!(session
+        .finish(owner, p, "offline-lease", raw)
+        .await
+        .is_err());
+    Ok(())
+}
+
+#[cfg(all(test, not(target_os = "android")))]
+#[test]
+fn comparison_exact_bounds_and_forbidden_claims() {
+    let source = |body: &str| Source {
+        alias: random_id("").unwrap(),
+        generation: 0,
+        body: body.into(),
+        pin: Pin {
+            id: random_id("a-moment-").unwrap(),
+            revision: format!("v5sr_{}", sha256_hex(body.as_bytes())),
+        },
+        at: "2026-11-30T00:00:00.000Z".into(),
+    };
+    let mut p = Packet {
+        attempt: random_id("").unwrap(),
+        consent: random_id("").unwrap(),
+        packet: random_id("").unwrap(),
+        prepared: now(),
+        settings: 0,
+        purpose: PURPOSE.into(),
+        model: MODEL.into(),
+        sources: vec![source("a"), source("b")],
+        independent: true,
+    };
+    let len = p.wire().unwrap().len();
+    p.sources[0].body.push_str(&"z".repeat(8192 - len));
+    assert_eq!(p.wire().unwrap().len(), 8192);
+    p.validate().unwrap();
+    p.sources[0].body.push('z');
+    assert!(p.validate().is_err());
+    p.sources[0].body = "B！".into();
+    assert!(p.validate().is_err());
+    p.sources[0].body = "合成甲".into();
+    p.sources[1].body = "合成乙".into();
+    let mut parsed: Value = serde_json::from_str(&example_body(&p)).unwrap();
+    parsed["hypothesis"] = json!("這可能證明你總是如此。");
+    assert!(Reply::parse(&p, &parsed.to_string()).is_err());
+    for raw in [r#"{"result":"none"}"#, r#"{"result":"insufficient"}"#] {
+        Reply::parse(&p, raw).unwrap();
+    }
+    let epoch = "test";
+    let token = p.packet.clone();
+    let mut ticket = Ticket {
+        p,
+        epoch: epoch.into(),
+        opened: Instant::now(),
+        consumed: false,
+        raw: None,
+    };
+    let at = ticket.opened;
+    assert!(ticket.valid_at(&token, epoch, at + Duration::from_secs(119)));
+    assert!(!ticket.valid_at(&token, epoch, at + Duration::from_secs(120)));
+    assert!(!ticket.valid_at(&token, "changed", at));
+    ticket.raw = Some(example_body(&ticket.p));
+    assert!(ticket.valid_at(&token, epoch, at + Duration::from_secs(86399)));
+    assert!(!ticket.valid_at(&token, epoch, at + Duration::from_secs(86400)));
+}

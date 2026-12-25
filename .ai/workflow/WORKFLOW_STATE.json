@@ -1,28 +1,33 @@
 {
   "schema_version": "1.1",
-  "state_revision": 70,
-  "last_event_id": "v15-android-core-experience:0070",
-  "last_event_hash": "798e183dfad09e5554590f5a2c9d57523672bc5e7fd8bc2924b15e32ed6dc3ef",
+  "state_revision": 72,
+  "last_event_id": "v15-android-core-experience:0072",
+  "last_event_hash": "0d73bbf2eb7de9ea18bcbb998632d85a2385951588c8ac8228a5cde48bbfa2ee",
   "sprint_id": "v15-android-core-experience",
   "mission_title": "Life OS v15 Android — Core Experience",
-  "status": "human_decision_required",
-  "current_phase": "human_decision_required",
-  "current_role": "orchestrator",
+  "status": "implementation",
+  "current_phase": "implementation",
+  "current_role": "senior_product_engineer",
   "review_cycle": 2,
   "max_review_cycles": 3,
-  "human_approval_required": true,
-  "blocking_reason": "ADR-0010 and architecture 11 require a separate checkpoint before implementing these exact contracts.",
-  "blocked_phase": "implementation",
-  "resume_phase": "implementation",
-  "active_decision_ids": [
-    "V15-FULL-11B"
-  ],
-  "decision_resolution": null,
-  "last_completed_phase": "implementation",
-  "next_action": "Await the Founder decision on V15-FULL-11B. No 15004 runtime, migration or new transmission before authorization. Preserve 14B.",
+  "human_approval_required": false,
+  "blocking_reason": null,
+  "blocked_phase": null,
+  "resume_phase": null,
+  "active_decision_ids": [],
+  "decision_resolution": {
+    "status": "resolved",
+    "exact_founder_response": "我核定 V15-FULL-11B A，限全新合成 15004，保留 14B。請繼續。",
+    "selected_option": "A",
+    "authorized_scope": "依 a4aea5c355580eac9adbb194c29387c9a6044465 的 V15-FULL-11B A、CONTRACT.md 及 VERIFY.md，限全新隔離合成 15004、DDL 374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2。從兩件差異開始，保留 14B、15B、16B，禁止遷移、舊庫、私人資料、額外費用或自動啟用。",
+    "decided_at": "2026-12-24T16:44:27.961Z",
+    "evidence_reference": "V15-FULL-11B"
+  },
+  "last_completed_phase": "human_decision_required",
+  "next_action": "Verify exact fresh admission and the first tension review slice before any expansion.",
   "base_branch": "develop",
   "working_branch": "codex/v15-android-full-experience",
-  "repository_head": "a4aea5c355580eac9adbb194c29387c9a6044465",
+  "repository_head": "fd26e535e2ff1995855627934cd2a9eeb00c4fa0",
   "working_tree_digest": "26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e",
   "artifacts": {
     "current_mission": "ready",
@@ -30,7 +35,7 @@
     "engineering_plan": "approved",
     "engineering_report": "in_progress",
     "theory_alignment_review": "pending",
-    "decision_required": "open",
+    "decision_required": "resolved",
     "sprint_report": "pending"
   },
   "verification": {
@@ -50,5 +55,5 @@
     }
   },
   "created_at": "2026-12-19T21:16:04.784Z",
-  "updated_at": "2026-12-24T16:36:59.210Z"
+  "updated_at": "2026-12-24T16:44:28.208Z"
 }

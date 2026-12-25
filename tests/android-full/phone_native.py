@@ -198,7 +198,7 @@ def exercise(page,out,inspect):
     bundle=doc()
     assert '我先說了新的想法' not in json.dumps(bundle,ensure_ascii=False)
     assert '這是我的回答' not in json.dumps(bundle,ensure_ascii=False)
-    print('Native walk passed, all 32 export sections verified. No external requests.')
+    print('Native walk passed, all 40 export sections verified. No external requests.')
 
     tap('nav-home')
     shown('home')
