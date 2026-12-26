@@ -5,26 +5,26 @@ Status: in_progress
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: senior_product_engineer
-- Repository HEAD implemented: f19f7c637720edb6802730ea4669261abd9d4684
+- Repository HEAD implemented: 7c67a0b7a9626dc7b6825b27b0f096b0234f99ee
 - Working-tree digest implemented: 26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e
 - Created at: 2026-12-19T21:39:32.179177+00:00
-- Updated at: 2026-12-26T07:38:50.776768+00:00
+- Updated at: 2026-12-26T08:13:53.147659+00:00
 
 ## Implementation Summary
 
-依 V15-FULL-11B A 實作全新合成 15004 的多片刻回看與理解起草。兩件差異、觀點提問、重複、變化與起草各用獨立同意。保留 14B，未啟用 Android 跨經驗傳送。
+依 V15-FULL-11B A 實作限定新合成 15004 的單次傳送、拒絕無效回覆和結果查閱。Android 跨經驗能力仍關閉，保留 14B。
 
 ## Existing System Areas Inspected
 
-核對 11B 核定原件、原始 HTML、Full 手機流程、原生准入、來源、回答與依賴、匯出、收據、架構 11 及單次授權。
+核對既有工程計畫、11B 核定、架構 11、單片刻傳輸、跨經驗同意與失效、原生工作階段、稽核和手機提示。
 
 ## Files Added
 
-新增 full_period.rs、full_draft.rs、phone_timeline.py、phone_draft.py、docs/validation/v15-11b-drafting。前次新增檔案與舊結果保留於 v15-15004。
+新增 full_exchange.rs、phone_transport.py、docs/validation/v15-11b-transport。原有階段的變更紀錄保留在 v15-15004 和 v15-11b-drafting。
 
 ## Files Modified
 
-修改 Full 手機選取、問答、起草、保存、作者與出處、原生版本核對、u_create 和 u_revise 交易、解除採用、匯出查閱及測試。檔案差異見 4a82e7f 和 e26c28ebc4afe50d5e43b5b5278ae78ab1095391。
+修改 full_compare.rs、full_compare_tests.rs、full_reflection.rs、android_v15_a.rs、a_f1_api_tests.rs、activity.mjs、review_station.py 和 phone_comparison.py。
 
 ## Files Deleted
 
@@ -32,51 +32,51 @@ Status: in_progress
 
 ## Behavior Changed
 
-新回應的單片刻 AI 參考維持本人要求的預設勾選。多片刻另選用途和回答，逐項顯示引文及反例。起草另行揭露，關閉和拒絕分開。採用後可復原或修改，明確保存才提交。
+核對原始揭露內容並只取用一次，授權過時或資料改變拒絕。失去前景後仍可撤銷同一選取。額度、拒絕存取、服務、結果未知及無效回覆各有提示。單片刻新 AI 參考保留預設勾選。
 
 ## Data Model Impact
 
-15004 核定 DDL 374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2 不變，維持八表、七種 core_ack 及 40 區段匯出。起草只用原理解收據。
+維持核定 15004 DDL 374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2，原有八表、七命令、交易及收據不變。
 
 ## Migration Impact
 
-只允許全空隔離合成環境。保持原有 15001 至 15003 身分拒絕及限定 R1。未執行遷移或舊庫更新。
+只用全新合成 15004，禁止混用 15001 至 15003。無遷移、真實資料或舊裝置操作。
 
 ## Provenance Impact
 
-每筆回看來源只綁明選版本。更正或刪除回答先列影響，提交時核對依賴並同筆清除舊封包。起草採用紀錄與理解同交易，不另存原稿或雙掛 core_assistance。
+已知服務失敗與斷線未知分開記錄，無效回覆和本人拒絕分開記錄。未接受的回覆與封包不寫入封存。
 
 ## Historical Context Impact
 
-重複及變化至少三件獨立片刻、兩個所選範圍內的當地日期和兩件各有已存相關回答。觀點不是獨立事件。起草不送編輯文字、未選母片刻、AI 原文或過時出處。
+未修改歷史內容，沒有將已撤銷的看法或其他用途的資料加入傳送。重新開啟可查看最小稽核資訊。
 
 ## Consent Impact
 
-單片刻預設保留不延伸至其他用途。回看回答預設未勾選，變更須重新確認。各次預覽有效 120 秒。拒絕、關閉、復原、採用、保存各自獨立。
+每次新預覽另取同意，舊的單片刻同意、缺少確認、已撤銷授權或過期狀態不能傳送。結果未知不重送。
 
 ## Provider Transmission Impact
 
-本次無真實模型、金鑰、外送或費用。僅 Linux 測試程式提供標明離線的合成示例。Android 跨經驗服務維持關閉。
+共用固定目的地 HTTP 呼叫，保留單片刻原本解析。跨經驗回覆驗證模型、單一候選、角色、限制與停止狀態。僅非 Android 測試程式可產生離線示例，本次無金鑰、實際服務、外送或費用。
 
 ## Tests Added
 
-跨日邊界、缺少有效回答、錯誤反例、來源過時、關閉與拒絕、採用與復原、原文及修改採用、來源次序和摘要替換、舊令牌、刪除與匯出。
+6 項原生傳送專測，另測七次各自確認後的結果、重開查閱三語紀錄、跨用途令牌和未授權命令欄位。
 
 ## Tests Executed
 
-使用 TypeScript、Vitest、Vite、Rust 隔離原生測試、SQLite DDL、Chromium 及 ARM64 編譯和逐檔比對。分版結果與早期失敗詳見證據。
+TypeScript、Vitest、Vite、隔離原生套件、SQLite、Chromium、ARM64 函式庫與資產核對及來源前後驗。
 
 ## Verification Results
 
-前端 68 檔 634 項、Linux 原生 305 過與 6 個工具用例略過，內含 13 項專測。6 組 Chromium 手機流程、51 項 DDL 預期拒絕及 17 份 ARM64 嵌入資產均通過。完整失敗與修正紀錄見證據。
+前端 68 檔 634 項、原生 311 項通過與 6 個工具入口略過，內含 19 項 comparison 專測。7 組 Chromium，SQL 51 個預期拒絕，ARM64 17 項內嵌資產相符。最終各命令 exit 0，編譯有 122 個警告。
 
 ## Manual Verification Required
 
-保留 14B 三語本人矩陣、合格裝置、Keystore、SAF、實際 Gemini 合成故事與逐次同意。13A R6 A 僅適用已核定的③④。
+保留 14B 三語本人矩陣、合格裝置、Keystore、SAF、實際服務合成故事與逐次同意。本次沒有使用工程回歸取代本人查核。
 
 ## Documentation Updates
 
-docs/validation/v15-11b-drafting/README.md、合成畫面、驗證結果與 SHA256SUMS。
+docs/validation/v15-11b-transport/README.md、測試摘要、前後驗與 SHA256SUMS。
 
 ## ADR Impact
 
@@ -84,20 +84,20 @@ docs/validation/v15-11b-drafting/README.md、合成畫面、驗證結果與 SHA2
 
 ## Deviations From Plan
 
-編譯和原生重啟測試曾共用路徑導致 17 項找不到程式。改以固定且前後核對雜湊的副本重測，未改門檻。
+先以合成測試重現兩項原生問題和舊提示錯誤。期間修正 Rust 借用衝突及測站參數衝突。未降低既有測試要求。
 
 ## Known Limitations
 
-離線工程模式僅驗操作和資料契約。未完成完整三語、真實模型、合格裝置或最終 Windows canonical。未建置中間 APK。
+離線測試不證明實際網路、模型品質、tokenizer 上界、真機生命週期或三語全文。Windows canonical 依計畫保留在完整來源的 validation。
 
 ## Remaining Risks
 
-語意判斷與獨立性不能由固定示例證實。實機生命週期、時鐘及傳輸風險待驗。保存假設會保留精確分享副本，匯出外部檔案無法撤回。
+服務版本、用量回報與實際輸出可能不符，需要實機、敏感推論、反例品質及完整三語查核。Android 跨經驗功能保持關閉。
 
 ## Git State
 
-專用 codex/v15-android-full-experience，產品 e26c28ebc4afe50d5e43b5b5278ae78ab1095391，證據 f19f7c637720edb6802730ea4669261abd9d4684。未改 develop 或 main。
+專用 codex/v15-android-full-experience，產品 be6114907555cca8c050f09434038ad89bf06fbd，證據 7c67a0b7a9626dc7b6825b27b0f096b0234f99ee。未合併或發行。
 
 ## Engineer Completion Status
 
-工程仍在 implementation。保留 14B，實機、真實服務與最終整體驗證待辦，未宣告接受、合併或發布。
+仍在 implementation，保留 14B，未宣告本人接受或理論審閱通過，未完成或封存。
