@@ -5,6 +5,8 @@ use std::time::Instant;
 use transactions::{Fault, Request};
 #[path = "full_draft.rs"]
 mod draft;
+#[path = "full_exchange.rs"]
+mod exchange;
 #[path = "full_period.rs"]
 mod period;
 use draft::DRAFT;
@@ -468,6 +470,7 @@ impl Reply {
 
 #[derive(Clone)]
 struct Ticket {
+    wire: Option<String>,
     selected: Option<i64>,
     p: Packet,
     epoch: String,
@@ -742,8 +745,10 @@ impl Session {
                 lock.take();
                 sweep(owner, true, Fault::None).await?;
                 let p = Packet::new(owner, pins, independent, purpose, window, target).await?;
-                let value = json!({"token":p.packet,"digest":p.digest()?,"provider":"Gemini","model":MODEL,"body":p.wire()?,"sources":p.sources,"purpose":p.purpose,"expiresIn":120,"offline":cfg!(test)});
+                let wire = p.wire()?;
+                let value = json!({"token":p.packet,"digest":p.digest()?,"provider":"Gemini","model":MODEL,"body":wire,"sources":p.sources,"purpose":p.purpose,"expiresIn":120,"offline":cfg!(test)});
                 let ticket = Ticket {
+                    wire: Some(wire),
                     selected: None,
                     p,
                     epoch: epoch.to_owned(),
@@ -809,56 +814,23 @@ impl Session {
             return Err(fail("core_comparison_disabled"));
         }
         let mut lock = self.0.lock().await;
-        let t = lock
-            .as_mut()
-            .filter(|t| t.current(token, epoch) && !t.consumed)
-            .ok_or_else(stale)?;
-        sweep(owner, true, Fault::None).await?;
-        t.consumed = true;
-        commit(owner, Write::Consume(t.p.clone())).await?;
+        if !lock
+            .as_ref()
+            .is_some_and(|t| t.p.packet == token && !t.consumed)
+        {
+            return Err(stale());
+        }
+        // A failed authorization or uncertain commit burns only this ticket.
+        let mut t = lock.take().ok_or_else(stale)?;
         if !t.current(token, epoch) {
             return Err(stale());
         }
-        Ok(t.p.clone())
-    }
-    async fn finish(
-        &self,
-        owner: &Owner,
-        p: Packet,
-        epoch: &str,
-        raw: String,
-    ) -> Result<Value, MigrationError> {
-        let mut lock = self.0.lock().await;
-        let t = lock
-            .as_mut()
-            .filter(|t| t.current(&p.packet, epoch) && t.consumed && t.raw.is_none() && t.p == p)
-            .ok_or_else(stale)?;
-        let result = Reply::parse(&p, &raw);
-        let outcome = match &result {
-            Ok(
-                Reply::Tension(_)
-                | Reply::Change(_)
-                | Reply::Recurrence(_)
-                | Reply::Draft { .. }
-                | Reply::Question { .. },
-            ) => "candidate",
-            Ok(Reply::None {}) => "none",
-            Ok(Reply::Insufficient {}) => "insufficient",
-            Err(_) => "invalid",
-        };
-        commit(owner, Write::Settle(p, outcome.into())).await?;
-        if outcome == "candidate" {
-            let mut c = owner.read_connection().await?;
-            t.p.live(&mut c, true).await?;
-            if !t.current(&t.p.packet, epoch) {
-                return Err(stale());
-            }
-            t.raw = Some(raw);
-            self.deadline(t);
-        } else {
-            lock.take();
-        }
-        Ok(json!(result?))
+        sweep(owner, true, Fault::None).await?;
+        let p = t.p.clone();
+        commit(owner, Write::Consume(p.clone())).await?;
+        t.consumed = true;
+        *lock = Some(t);
+        Ok(p)
     }
     #[cfg(target_os = "android")]
     pub(super) async fn send(
@@ -871,28 +843,12 @@ impl Session {
             return Err(fail("core_comparison_disabled"));
         }
         let (epoch, key) = crate::full_mobile::authorization(app).map_err(fail)?;
-        let p = self.consume(owner, token, &epoch).await?;
-        {
-            let mut c = owner.read_connection().await?;
-            p.live(&mut c, true).await?;
-        }
-        if crate::full_mobile::epoch(app).map_err(fail)? != epoch
-            || !self
-                .0
-                .lock()
-                .await
-                .as_ref()
-                .is_some_and(|t| t.current(token, &epoch))
-        {
-            return Err(stale());
-        }
-        let bytes = reflection::transmit(key, p.wire()?).await?;
-        let after = crate::full_mobile::epoch(app).map_err(fail)?;
-        self.finish(
+        self.exchange(
             owner,
-            p,
-            &after,
-            String::from_utf8(bytes).map_err(|_| invalid())?,
+            token,
+            &epoch,
+            || crate::full_mobile::epoch(app).map_err(fail),
+            |body| reflection::post_gemini(key, body),
         )
         .await
     }
@@ -929,9 +885,17 @@ impl Session {
         owner: &Owner,
         token: &str,
     ) -> Result<Value, MigrationError> {
-        let p = self.consume(owner, token, "offline-lease").await?;
-        let raw = example_body(&p);
-        self.finish(owner, p, "offline-lease", raw).await
+        let raw = {
+            let lock = self.0.lock().await;
+            let ticket = lock
+                .as_ref()
+                .filter(|t| t.p.packet == token)
+                .ok_or_else(stale)?;
+            example_body(&ticket.p)
+        };
+        self.exchange(owner,token,"offline-lease",||Ok("offline-lease".into()),|_|async move{
+            Ok(json!({"modelVersion":MODEL,"candidates":[{"finishReason":"STOP","content":{"role":"model","parts":[{"text":raw}]}}]}).to_string().into_bytes())
+        }).await
     }
 }
 
@@ -962,12 +926,20 @@ pub(super) async fn disconnect_and_late_reply(
     extra["advice"] = json!("forbidden");
     assert!(Reply::parse(&p, &extra.to_string()).is_err());
     assert!(session
-        .finish(owner, p.clone(), "changed-epoch", raw.clone())
+        .finish(owner, p.clone(), "changed-epoch", raw.clone(), || Ok(
+            "changed-epoch".into()
+        ))
         .await
         .is_err());
     session.clear().await;
     assert!(session
-        .finish(owner, p, "offline-lease", raw)
+        .finish(
+            owner,
+            p,
+            "offline-lease",
+            raw,
+            || Ok("offline-lease".into())
+        )
         .await
         .is_err());
     Ok(())
@@ -1019,6 +991,7 @@ fn comparison_exact_bounds_and_forbidden_claims() {
     let epoch = "test";
     let token = p.packet.clone();
     let mut ticket = Ticket {
+        wire: Some(p.wire().unwrap()),
         selected: None,
         p,
         epoch: epoch.into(),

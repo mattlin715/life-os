@@ -86,6 +86,8 @@ fn browser_fixture(month:bool,_answer:bool) {
                     Err(_)=>Err(fail("core_invalid_command")),
                 },
                 #[cfg(all(feature="android-v15-full",not(target_os="android")))]
+                "fixture_transport" if a["confirmed"]==true=>api.comparison.fixture_exchange(&api.owner,text("token"),text("scenario")).await,
+                #[cfg(all(feature="android-v15-full",not(target_os="android")))]
                 "fixture_question" if a["confirmed"]==true=>reflection::examples::offline_reply(&api,text("token")).await,
                 "fixture_full_export" if a["confirmed"]==true=>api.export_fixture().await,
                 "v15_a_moment_list"=>api.moments(a["limit"].as_u64().unwrap_or(10) as usize,optional("cursor")).await,

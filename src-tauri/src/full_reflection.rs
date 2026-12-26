@@ -921,8 +921,18 @@ pub(super) mod examples {
     }
 }
 
+#[cfg(any(test, target_os = "android"))]
+pub(super) fn check_service_status(code: u16) -> Result<(), MigrationError> {
+    match code {
+        200 => Ok(()),
+        401 | 403 => Err(fail("core_access_refused")),
+        429 => Err(fail("core_quota")),
+        _ => Err(fail("core_service_unavailable")),
+    }
+}
+
 #[cfg(target_os = "android")]
-pub(super) async fn transmit(
+pub(super) async fn post_gemini(
     key: reqwest::header::HeaderValue,
     body: String,
 ) -> Result<Vec<u8>, MigrationError> {
@@ -942,12 +952,7 @@ pub(super) async fn transmit(
         .send()
         .await
         .map_err(|_| fail("core_transmission_unknown"))?;
-    match response.status().as_u16() {
-        200 => {}
-        401 | 403 => return Err(fail("core_access_refused")),
-        429 => return Err(fail("core_quota")),
-        _ => return Err(fail("core_service_unavailable")),
-    }
+    check_service_status(response.status().as_u16())?;
     let mut bytes = Vec::new();
     while let Some(chunk) = response
         .chunk()
@@ -959,7 +964,7 @@ pub(super) async fn transmit(
         }
         bytes.extend_from_slice(&chunk);
     }
-    extract(&bytes)
+    Ok(bytes)
 }
 fn extract(bytes: &[u8]) -> Result<Vec<u8>, MigrationError> {
     let envelope: Value = serde_json::from_slice(bytes).map_err(|_| invalid())?;
@@ -1005,7 +1010,7 @@ impl Session {
             commit(owner, id, Action::Settle("cancelled".into())).await?;
             return Err(invalid());
         }
-        let bytes = match transmit(key, packet.body.clone()).await {
+        let bytes = match post_gemini(key, packet.body.clone()).await.and_then(|b|extract(&b)) {
             Ok(bytes) => bytes,
             Err(e) => {
                 if e.code != "core_transmission_unknown" {

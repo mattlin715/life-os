@@ -47,7 +47,10 @@ async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -
             }
             #[cfg(feature="android-v15-full")]
             Call::Core(super::full_ipc::Command::Comparison{request})=>{
-                let epoch=crate::full_mobile::epoch(&app)?;
+                // Revocation must still work after the foreground lease ends.
+                let epoch=if matches!(&request,compare::Command::Cancel{..}) {
+                    String::new()
+                } else { crate::full_mobile::epoch(&app)? };
                 api.comparison.run(&api.owner,request,&epoch).await
             }
             #[cfg(feature="android-v15-full")]

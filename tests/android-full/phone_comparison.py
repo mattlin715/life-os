@@ -2,7 +2,7 @@
 from playwright.sync_api import expect
 from inspect_export import validate
 
-def exercise(page, out, inspect):
+def exercise(page, out, inspect, *, transport=False):
     out.mkdir(parents=True,exist_ok=True)
     page.set_viewport_size({'width':360,'height':780})
     screen=page.locator('#v15-screen')
@@ -41,6 +41,9 @@ def exercise(page, out, inspect):
     ready()
     for title in ['合成散步片刻','我和朋友在公園聊天']:
         screen.locator('[data-choice-moment]').filter(has_text=title).locator('input').check()
+    if transport:
+        from phone_transport import check_transport
+        return check_transport(page, disclose, press, ready, document, tap)
     disclose()
     snapshot('disclosure')
     press('返回選取')

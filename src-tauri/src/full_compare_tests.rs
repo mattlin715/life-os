@@ -688,3 +688,233 @@ async fn comparison_draft_select_undo_exact_create_revise_and_remove() {
         2
     );
 }
+
+fn service_envelope() -> Value {
+    json!({"modelVersion":"gemini-3.1-flash-lite","candidates":[{
+        "finishReason":"STOP","content":{"role":"model","parts":[{"text":r#"{"result":"none"}"#}]}
+    }]})
+}
+fn lease() -> Result<String, MigrationError> {
+    Ok("offline-lease".into())
+}
+
+#[tokio::test]
+async fn comparison_transport_known_failure_and_interruption_are_distinct() {
+    let (_t, _p, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = pins(&api).await;
+    for (code, status) in [
+        ("core_quota", "failed"),
+        ("core_access_refused", "failed"),
+        ("core_service_unavailable", "failed"),
+        ("core_invalid_reflection", "invalid"),
+        ("core_transmission_unknown", "uncertain"),
+    ] {
+        let p = action(
+            &api,
+            json!({"action":"preview","pins":m,"independent":true}),
+        )
+        .await
+        .unwrap();
+        let token = p["token"].as_str().unwrap();
+        let calls = std::cell::Cell::new(0);
+        let result = api
+            .comparison
+            .exchange(&api.owner, token, "offline-lease", lease, |body| {
+                calls.set(calls.get() + 1);
+                assert_eq!(body.as_bytes(), p["body"].as_str().unwrap().as_bytes());
+                async { Err(fail(code)) }
+            })
+            .await;
+        assert!(result.is_err());
+        assert_eq!(calls.get(), 1);
+        assert!(send(&api, &p["token"]).await.is_err());
+        let doc = api.snapshot(None).await.unwrap();
+        let row = doc["comparisonAttempts"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|a| a["packet"] == token)
+            .unwrap();
+        assert_eq!(row["outcome"], status, "{code}");
+        assert!(doc["comparisonArchives"].as_array().unwrap().is_empty());
+        assert!(doc["comparisonInputs"].as_array().unwrap().is_empty());
+    }
+}
+
+#[tokio::test]
+async fn comparison_transport_rejects_wrong_role_and_late_source_change() {
+    let (_t, _p, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = pins(&api).await;
+    let t = preview(&api, &m).await;
+    let mut v = service_envelope();
+    v["candidates"][0]["content"]["role"] = json!("user");
+    assert!(api
+        .comparison
+        .exchange(
+            &api.owner,
+            t.as_str().unwrap(),
+            "offline-lease",
+            lease,
+            |_| async { Ok(v.to_string().into_bytes()) }
+        )
+        .await
+        .is_err());
+    let t = preview(&api, &m).await;
+    let result=api.comparison.exchange(&api.owner,t.as_str().unwrap(),"offline-lease",lease,|_|async{
+        save(&api,json!({"kind":"moment_correct","id":m[0]["id"],"expected":m[0]["revision"],"content":"已改變的本人片刻"})).await;
+        Ok(service_envelope().to_string().into_bytes())
+    }).await;
+    assert!(result.is_err());
+    let doc = api.snapshot(None).await.unwrap();
+    assert_eq!(
+        doc["comparisonAttempts"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|a| a["packet"] == t)
+            .unwrap()["outcome"],
+        "stale"
+    );
+    assert_eq!(doc["comparisonArchives"], json!([]));
+}
+
+#[test]
+fn comparison_transport_status_allowlist() {
+    for code in [200, 204, 301, 302, 307, 308, 400, 401, 403, 429, 500, 503] {
+        let result = reflection::check_service_status(code);
+        if code == 200 {
+            result.unwrap();
+            continue;
+        }
+        assert_eq!(
+            result.unwrap_err().code,
+            match code {
+                401 | 403 => "core_access_refused",
+                429 => "core_quota",
+                _ => "core_service_unavailable",
+            }
+        );
+    }
+}
+
+#[tokio::test]
+async fn comparison_transport_revocation_and_supersession() {
+    let (_t, _p, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = pins(&api).await;
+    let t = preview(&api, &m).await;
+    let token = t.as_str().unwrap();
+    assert!(api
+        .comparison
+        .exchange(&api.owner, token, "different", lease, |_| async {
+            panic!("revoked")
+        })
+        .await
+        .is_err());
+    assert!(send(&api, &t).await.is_err());
+    assert_eq!(
+        api.snapshot(None).await.unwrap()["comparisonAttempts"],
+        json!([])
+    );
+
+    let t = preview(&api, &m).await;
+    let token = t.as_str().unwrap();
+    assert!(api
+        .comparison
+        .exchange(
+            &api.owner,
+            token,
+            "offline-lease",
+            || Ok("background".into()),
+            |_| async { panic!("background") }
+        )
+        .await
+        .is_err());
+    assert_eq!(
+        api.snapshot(None).await.unwrap()["comparisonAttempts"][0]["outcome"],
+        "cancelled"
+    );
+    let t = preview(&api, &m).await;
+    let changed = std::cell::Cell::new(false);
+    let reply = api
+        .comparison
+        .exchange(
+            &api.owner,
+            t.as_str().unwrap(),
+            "offline-lease",
+            || {
+                if changed.get() {
+                    Ok("background".into())
+                } else {
+                    lease()
+                }
+            },
+            |_| async {
+                changed.set(true);
+                Ok(service_envelope().to_string().into_bytes())
+            },
+        )
+        .await;
+    assert_eq!(reply.unwrap_err().code, "core_comparison_changed");
+    let doc = api.snapshot(None).await.unwrap();
+    assert!(doc["comparisonAttempts"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|a| a["packet"] == t && a["outcome"] == "stale"));
+
+    let t = preview(&api, &m).await;
+    let mut next = Value::Null;
+    let result = api
+        .comparison
+        .exchange(
+            &api.owner,
+            t.as_str().unwrap(),
+            "offline-lease",
+            lease,
+            |_| async {
+                action(&api, json!({"action":"cancel","token":t}))
+                    .await
+                    .unwrap();
+                next = preview(&api, &m).await;
+                Ok(service_envelope().to_string().into_bytes())
+            },
+        )
+        .await;
+    assert!(result.is_err());
+    assert!(send(&api, &t).await.is_err());
+    assert!(accept(&api, &t).await.is_err());
+    send(&api, &next).await.unwrap();
+    assert_ne!(next, t);
+    assert_eq!(
+        api.snapshot(None).await.unwrap()["comparisonArchives"],
+        json!([])
+    );
+}
+
+#[tokio::test]
+async fn comparison_transport_preference_change_before_dispatch() {
+    let (_t, _p, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = pins(&api).await;
+    let t = preview(&api, &m).await;
+    save(&api, prefs(0)).await;
+    let result = api
+        .comparison
+        .exchange(
+            &api.owner,
+            t.as_str().unwrap(),
+            "offline-lease",
+            lease,
+            |_| async { panic!("settings changed") },
+        )
+        .await;
+    assert!(result.is_err());
+    assert!(send(&api, &t).await.is_err());
+    assert_eq!(
+        api.snapshot(None).await.unwrap()["comparisonAttempts"],
+        json!([])
+    );
+}

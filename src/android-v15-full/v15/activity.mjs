@@ -1262,13 +1262,22 @@ export async function start(root) {
       route();
     } catch (error) {
       const msg = String(error);
-      if (
-        msg.includes("core_comparison_changed") ||
-        msg.includes("core_invalid_comparison")
-      ) {
-        notice(
-          "這次無法核對選取或回覆。請確認版本、內容長度和是否重複，再決定要不要繼續。沒有自動重送。",
-        );
+      const messages = {
+        core_transmission_unknown:
+          "送出結果未知，請勿重送。可到設定查看傳送紀錄。",
+        core_quota: "這次的可用額度不足，沒有自動重送。",
+        core_access_refused: "服務拒絕了這次存取，沒有自動重送。",
+        core_service_unavailable: "這次無法使用服務，沒有自動重送。",
+        core_comparison_reply_invalid:
+          "這次的回覆未通過檢查，沒有保留回覆或自動重送。",
+        core_comparison_changed:
+          "內容或這次授權已變動，請重新核對。沒有自動重送。",
+        core_invalid_comparison:
+          "這次無法核對選取。請確認版本、內容長度和是否重複，再決定要不要繼續。沒有自動重送。",
+      };
+      const code = Object.keys(messages).find((key) => msg.includes(key));
+      if (code) {
+        notice(messages[code]);
         return;
       }
       notice(
