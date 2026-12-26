@@ -1231,7 +1231,11 @@ export function mountPhone(root, state, preferences, host) {
       question: e?.corrected ? "先聽聽你的補充" : "正在想一個問題",
       "answer-saved": "你的回答已留下",
       response: "接著可以寫下自己的理解",
-      meaning: e?.targetId ? "重新寫下這份理解" : "用自己的話留下一份理解",
+      meaning: e?.targetId
+        ? "重新寫下這份理解"
+        : e?.adoption
+          ? "留下一份理解"
+          : "用自己的話留下一份理解",
       "compare-ready": "你選擇把新片刻與這份理解一起看",
       comparison: "新經驗會支持、細化，也可能改變理解",
       "action-edit": "選一個想試試的小步驟",

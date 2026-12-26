@@ -24,6 +24,8 @@ pub(super) enum Request {
     #[cfg(feature="android-v15-full")]
     Compare(Box<compare::Write>),
     #[cfg(feature="android-v15-full")]
+    Adopt(Box<compare::Adoption>,Box<Request>),
+    #[cfg(feature="android-v15-full")]
     Named { title: Option<String>, base: Box<Request> },
     Create {
         title: Option<String>,
@@ -64,6 +66,8 @@ impl Request {
         let (kind, id, expected) = match self {
             #[cfg(feature="android-v15-full")]
             Self::Compare(change)=>return change.binding(),
+            #[cfg(feature="android-v15-full")]
+            Self::Adopt(_,base)=>return base.binding(),
             #[cfg(feature="android-v15-full")]
             Self::Reflection(change)=>return change.binding(),
             #[cfg(feature="android-v15-full")]
@@ -224,7 +228,7 @@ async fn preview_with_impact(c: &mut SqliteConnection, request: &Request) -> Res
         _=>{}
     }
     #[cfg(feature="android-v15-full")]
-    if matches!(request, Request::DeleteMoment{..}|Request::DeleteUnderstanding{..}|Request::Named{..}|Request::CorrectMoment{..}|Request::Local(_)|Request::Revise{..}|Request::Compare(_)) {
+    if matches!(request, Request::DeleteMoment{..}|Request::DeleteUnderstanding{..}|Request::Named{..}|Request::CorrectMoment{..}|Request::Local(_)|Request::Revise{..}|Request::Compare(_)|Request::Adopt(..)) {
         values.push(local::manifest(c).await?);
     }
     // Only in RAM; never written to a receipt/log. Counts and identifiers bind the confirmed deletion scope.
@@ -730,6 +734,7 @@ async fn check_target(c: &mut SqliteConnection, request: &Request) -> Result<(),
     #[cfg(feature="android-v15-full")]
     let request = match request {
         Request::Compare(change)=>return change.check(c).await,
+        Request::Adopt(d,base)=>{ d.check(c,base).await?; base.as_ref() },
         Request::Reflection(change)=>return change.check(c).await,
         Request::Local(change)=>return change.check(c).await,
         Request::Named{title,base}=>{
@@ -823,7 +828,7 @@ async fn get(
         refs,
     })
 }
-async fn resolved_refs(
+pub(super) async fn resolved_refs(
     c: &mut SqliteConnection,
     choices: &[SourceChoice],
     prior: Option<&str>,
@@ -902,7 +907,10 @@ async fn apply(
     fault: Fault,
 ) -> Result<(String, Option<String>, Option<String>), MigrationError> {
     #[cfg(feature="android-v15-full")]
+    let adoption=if let Request::Adopt(d,..)=request{Some(d)}else{None};
+    #[cfg(feature="android-v15-full")]
     let (request, title) = match request {
+        Request::Adopt(_,base)=>(base.as_ref(),None),
         Request::Compare(change)=>{
             change.write(tx.connection_for_a()).await?;
             return Ok(("core_ack".into(),None,None))
@@ -920,7 +928,7 @@ async fn apply(
     };
     let outcome = match request {
         #[cfg(feature="android-v15-full")]
-        Request::Compare(_)|Request::Reflection(_)|Request::Local(_)|Request::Named{..}=>Err(fail("core_nested_change")),
+        Request::Adopt(..)|Request::Compare(_)|Request::Reflection(_)|Request::Local(_)|Request::Named{..}=>Err(fail("core_nested_change")),
         Request::Moment { content } | Request::LinkedMoment { content, .. } => {
             let id = random_id("a-moment-")?;
             let input = ExperienceWriteInput {
@@ -1018,6 +1026,8 @@ async fn apply(
             if fault == Fault::AfterScrub {
                 return Err(fail("a_injected_after_scrub"));
             }
+            #[cfg(feature="android-v15-full")]
+            compare::detach(c,id).await?;
             sqlx::query("DELETE FROM a_understanding_heads WHERE id=?")
                 .bind(id).execute(&mut *c).await.map_err(sql_fail)?;
             #[cfg(feature="android-v15-full")]
@@ -1066,11 +1076,16 @@ async fn apply(
                     .await
                     .map_err(sql_fail)?;
             }
-            sqlx::query("INSERT INTO a_understanding_revisions VALUES (?,?,?,?,'user',?)")
+            #[cfg(feature="android-v15-full")]
+            let author=adoption.map_or("user",|d|d.author(body));
+            #[cfg(not(feature="android-v15-full"))]
+            let author="user";
+            sqlx::query("INSERT INTO a_understanding_revisions VALUES (?,?,?,?,?,?)")
                 .bind(&revision)
                 .bind(&id)
                 .bind(seq)
                 .bind(&previous)
+                .bind(author)
                 .bind(context.occurred_at)
                 .execute(&mut *c)
                 .await
@@ -1101,6 +1116,8 @@ async fn apply(
                     return Err(fail("a_stale_understanding"));
                 }
             }
+            #[cfg(feature="android-v15-full")]
+            if let Some(d)=adoption{ d.attach(c,&revision).await? }
             Ok(("understanding_revision".into(), Some(id), Some(revision)))
         }
     }?;

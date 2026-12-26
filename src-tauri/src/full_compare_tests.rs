@@ -540,3 +540,151 @@ async fn comparison_timeline_consent_relevance_and_answer_invalidation() {
     assert!(!doc.to_string().contains("我想先把想法寫下來"));
     assert_eq!(doc["hypothesisTexts"].as_array().unwrap().len(), 3);
 }
+
+#[tokio::test]
+async fn comparison_draft_select_undo_exact_create_revise_and_remove() {
+    let (_t, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = pins(&api).await;
+    let sources=m.iter().enumerate().map(|(i,m)|json!({"action":"add","source":m["id"],"revision":m["revision"],"role":if i==0{"start"}else{"later"}})).collect::<Vec<_>>();
+    let draft = json!({"action":"draft","pins":m});
+    let create = json!({"kind":"u_create","title":"新的合成理解","body":"我自己改過的文字","sources":sources});
+    let save_draft =
+        |t: &Value, v: &Value| json!({"action":"save_draft","token":t,"value":v,"confirmed":true});
+    let select = |t: &Value| json!({"action":"select_draft","token":t,"confirmed":true});
+    assert!(action(&api, json!({"action":"draft","pins":[m[0]]}))
+        .await
+        .is_err());
+    assert!(
+        action(&api, json!({"action":"draft","pins":m,"target":m[0]}))
+            .await
+            .is_err()
+    );
+    for phase in 0..5 {
+        let p = action(&api, draft.clone()).await.unwrap();
+        let t = &p["token"];
+        let reply = send(&api, t).await.unwrap();
+        assert_eq!(reply["result"], "draft");
+        assert!(accept(&api, t).await.is_err());
+        if phase == 0 {
+            assert!(action(&api, save_draft(t, &create)).await.is_err());
+            continue;
+        }
+        action(&api, select(t)).await.unwrap();
+        assert!(action(&api, select(t)).await.is_err());
+        match phase {
+            1 => {
+                action(&api, json!({"action":"cancel","token":t}))
+                    .await
+                    .unwrap();
+            }
+            2 => {
+                let mut changed = create.clone();
+                changed["sources"] = json!([sources[0]]);
+                assert!(action(&api, save_draft(t, &changed)).await.is_err());
+            }
+            3 => {
+                let mut changed = create.clone();
+                changed["sources"] = json!([sources[1], sources[0]]);
+                assert!(action(&api, save_draft(t, &changed)).await.is_err());
+            }
+            _ => {
+                assert!(action(&api, save_draft(&json!("other-session"), &create))
+                    .await
+                    .is_err());
+                action(&api, save_draft(t, &create)).await.unwrap();
+            }
+        }
+        assert!(action(&api, save_draft(t, &create)).await.is_err());
+    }
+    let doc = api.snapshot(None).await.unwrap();
+    assert_eq!(doc["comparisonAdoptions"].as_array().unwrap().len(), 1);
+    assert_eq!(doc["comparisonInputs"].as_array().unwrap().len(), 2);
+    assert_eq!(doc["understandingRevisions"][0]["author"], "assisted");
+    assert_eq!(doc["hypotheses"], json!([]));
+    assert_eq!(doc["assistance"], json!([]));
+    assert!(!doc.to_string().contains("再想想自己在意的事"));
+    let prior = &doc["understandings"][0];
+    let view = json!({"id":prior["id"],"revision":prior["current_revision_id"]});
+    assert!(action(&api, json!({"action":"draft","pins":[m[0],view]}))
+        .await
+        .is_err());
+    let mut user = create.clone();
+    user["body"] = json!("我想先好好準備");
+    let u = save(&api, user).await;
+    let view = json!({"id":u["result_id"],"revision":u["revision"]});
+    let p = action(
+        &api,
+        json!({"action":"draft","pins":[m[0],view],"target":view}),
+    )
+    .await
+    .unwrap();
+    let t = &p["token"];
+    assert!(!p["body"].as_str().unwrap().contains("電話"));
+    let reply = send(&api, t).await.unwrap();
+    action(&api, select(t)).await.unwrap();
+    let revise = json!({"kind":"u_revise","title":null,"body":reply["text"],"id":view["id"],"expected":view["revision"],"sources":[{"action":"keep","ordinal":1},{"action":"keep","ordinal":2}]});
+    let result = action(&api, save_draft(t, &revise)).await.unwrap();
+    assert_eq!(result["result_id"], view["id"]);
+    drop(api);
+    {
+        let mut c = open(&profile.root.join(DB), false).await.unwrap();
+        // Direct UPDATE is forbidden even under a write guard. Exercise
+        // independent load-time checks with synthetic replacement rows.
+        for change in [
+            "INSERT OR REPLACE INTO p4_input SELECT attempt,ordinal,kind,target,revision,lower(hex(zeroblob(32))),author,supports,counters FROM p4_input WHERE kind='view'",
+            "INSERT OR REPLACE INTO p4_input SELECT attempt,ordinal,kind,target,revision,lower(hex(zeroblob(32))),author,supports,counters FROM p4_input WHERE kind='moment'",
+            "INSERT OR REPLACE INTO p4_input SELECT attempt,ordinal,kind,'u_00000000000000000000000000000000',revision,digest,author,supports,counters FROM p4_input WHERE kind='view'",
+            "DELETE FROM p4_input WHERE kind='view'",
+            "DELETE FROM p4_adoption",
+        ] {
+            compare::verify(&mut c).await.unwrap();
+            raw_sql("BEGIN; INSERT INTO v5_compatibility_write_guard VALUES('fixture','fixture')")
+                .execute(&mut *c)
+                .await
+                .unwrap();
+            raw_sql(change).execute(&mut *c).await.unwrap();
+            raw_sql("DELETE FROM v5_compatibility_write_guard")
+                .execute(&mut *c)
+                .await
+                .unwrap();
+            assert!(compare::verify(&mut c).await.is_err(), "{change}");
+            raw_sql("ROLLBACK").execute(&mut *c).await.unwrap();
+        }
+    }
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    let doc = api.snapshot(None).await.unwrap();
+    assert_eq!(doc["comparisonAdoptions"].as_array().unwrap().len(), 2);
+    assert_eq!(doc["comparisonArchives"], json!([]));
+    assert!(doc["understandingRevisions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|r| r["id"] == result["revision"] && r["author"] == "adopted_ai"));
+    save(
+        &api,
+        json!({"kind":"moment_delete","id":m[0]["id"],"expected":m[0]["revision"]}),
+    )
+    .await;
+    let doc = api.snapshot(None).await.unwrap();
+    assert_eq!(doc["comparisonAdoptions"].as_array().unwrap().len(), 2);
+    for u in doc["understandings"].as_array().unwrap() {
+        save(
+            &api,
+            json!({"kind":"u_delete","id":u["id"],"expected":u["current_revision_id"]}),
+        )
+        .await;
+    }
+    let doc = api.snapshot(None).await.unwrap();
+    assert_eq!(doc["comparisonAdoptions"], json!([]));
+    assert_eq!(doc["comparisonInputs"], json!([]));
+    assert_eq!(
+        doc["comparisonAttempts"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|r| r["outcome"] == "removed")
+            .count(),
+        2
+    );
+}

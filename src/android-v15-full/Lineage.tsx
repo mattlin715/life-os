@@ -45,6 +45,8 @@ const words = {
   draft: ["起草", "Draft", "下書き"],
   feedback: ["問答回饋", "Feedback on the answer", "回答へのフィードバック"],
   counterexample: ["重新考慮補充", "Reconsideration", "補足を踏まえた再検討"],
+  view_draft: ["協助起草理解", "Drafting an understanding", "理解の下書き"],
+  adopted: ["已採用", "Adopted", "採用済み"],
   recurrence_review: ["重複的情境", "Recurring situations", "繰り返す場面"],
   change_review: ["不同時候的變化", "Changes over time", "時間による変化"],
   tension_review: [
@@ -261,6 +263,16 @@ export function Lineage({
           .join(" · ")
       : t("removed");
   const edges = [
+    ...doc.comparisonAdoptions.flatMap((d) =>
+      doc.comparisonInputs
+        .filter((i) => i.attempt === d.attempt && i.kind === "view")
+        .map((i) => ({
+          from: d.revision,
+          parent: i.revision,
+          role: "view",
+          state: "bound",
+        })),
+    ),
     ...doc.understandingSources.map((e) => ({
       from: e.understanding_revision_id,
       parent: e.source_revision_id,
@@ -282,12 +294,15 @@ export function Lineage({
   ];
   const inputs = edges.filter((e) => e.from === row.id);
   const uses = edges.filter((e) => e.parent === row.id);
-  const a = doc.attempts.find(
-    (a) =>
-      a.id ===
-      (row.attempt ??
-        doc.assistance.find((d) => d.revision === row.id)?.attempt),
-  );
+  const adoption = doc.comparisonAdoptions.find((d) => d.revision === row.id);
+  const a =
+    doc.comparisonAttempts.find((a) => a.id === adoption?.attempt) ??
+    doc.attempts.find(
+      (a) =>
+        a.id ===
+        (row.attempt ??
+          doc.assistance.find((d) => d.revision === row.id)?.attempt),
+    );
   return (
     <section lang={lang}>
       <h3>
@@ -324,7 +339,9 @@ export function Lineage({
         <>
           <p>
             {a.provider} · {a.model} · {t(a.purpose)} · {t(a.outcome)} ·{" "}
-            {new Date(Number(a.consumed_at) * 1000).toLocaleString(lang)}
+            {new Date(
+              Number(a.consumed_at ?? a.consumed) * 1000,
+            ).toLocaleString(lang)}
           </p>
           <p>{t("consent")}</p>
         </>
@@ -341,7 +358,8 @@ export function Lineage({
         </p>
         {a && (
           <p>
-            {a.prompt_version} · v{a.packet_version} · {a.packet_digest}
+            {a.prompt_version ?? a.prompt} · v{a.packet_version} ·{" "}
+            {a.packet_digest ?? a.digest}
           </p>
         )}
       </details>

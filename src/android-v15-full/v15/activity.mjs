@@ -398,18 +398,37 @@ export async function start(root) {
         !s.selected.length && !s.selectedInsights.length;
     }
     if (s.page === "meaning" && e) {
-      if (!ai.active(e)) {
+      if (e.type === "review" && (ai.active(e) || e.adoption)) {
+        const mode = screen.querySelector("#v15-save-mode");
+        if (mode) mode.disabled = true;
+        if (e.adoption && !ai.active(e)) {
+          const save = screen.querySelector('[data-act="save-understanding"]');
+          save.disabled = true;
+          save.before(
+            note(
+              screen,
+              "起草已失效。請先復原起草前的文字，再自行撰寫或重新起草。",
+            ),
+          );
+        }
+      }
+      if (!ai.active(e) || e.type === "review") {
         const u = nativeIdea(e.targetId),
           sources = plannedSources(e, u);
         const menu = document.createElement("details");
         const head = document.createElement("summary");
-        head.textContent = "查看與調整片刻出處（" + sources.length + "）";
+        const editableSources = !ai.active(e) && !e.adoption;
+        head.textContent =
+          (editableSources ? "查看與調整片刻出處" : "查看片刻出處") +
+          "（" +
+          sources.length +
+          "）";
         menu.append(head);
         menu.insertAdjacentHTML(
           "beforeend",
           api.currentPacket({ sources, bases: [] }),
         );
-        button(menu, "sources", "調整片刻出處");
+        if (editableSources) button(menu, "sources", "調整片刻出處");
         const save = screen.querySelector('[data-act="save-understanding"]');
         if (e.type === "review") {
           if (u) {
@@ -442,10 +461,47 @@ export async function start(root) {
         save.before(menu);
       }
       if (
-        e.type === "review" ||
+        e.type === "review" &&
+        e.previewDraft &&
+        ai.active(e) &&
+        ai.reviewingDraft()
+      ) {
+        const preview = screen.querySelector(".draft-preview");
+        if (preview) button(preview, "reject-draft", "不符合，不留下");
+      }
+      const multi =
+        e.type === "review" &&
+        records.local.comparisonEnabled &&
+        e.sources.length > 0 &&
+        e.sources.length + e.bases.length >= 2 &&
+        e.sources.length + e.bases.length <= 32 &&
+        !e.sources.some(
+          (m) =>
+            m.removed ||
+            m.skipReview ||
+            api.M(m.id)?.revision !== m.revision ||
+            api.M(m.id)?.skipReview,
+        ) &&
+        e.bases.every((i) => {
+          const row = nativeIdea(i.id);
+          return (
+            row?.revision === i.revision &&
+            row.author === "user" &&
+            !row.references?.length &&
+            !records.insights.find((x) => x.id === i.id)?.paused &&
+            row.refs.every(
+              (r) =>
+                r.state === "bound" &&
+                api.M(r.source)?.revision === r.revision &&
+                !api.M(r.source)?.skipReview,
+            )
+          );
+        });
+      if (
         e.adoption ||
-        e.targetId ||
-        e.sources.length !== 1
+        e.previewDraft ||
+        (!multi &&
+          (e.type === "review" || e.targetId || e.sources.length !== 1))
       )
         screen.querySelector('[data-act="draft-example"]')?.remove();
       if (!expand()) {
@@ -493,7 +549,7 @@ export async function start(root) {
     ai.decorate(s, screen, e);
     if (locked()) {
       for (const node of screen.querySelectorAll(
-        "textarea,input,select,[data-act^=save-],[data-act^=discard-],[data-act^=confirm-],[data-act^=delete-],[data-act^=toggle-],[data-act^=angle-],[data-act^=try-],[data-act=unlink],[data-act=sources],[data-act=undo-discard],[data-act=apply-draft],[data-act=undo-draft],[data-act=terms]",
+        "textarea,input,select,[data-act^=save-],[data-act^=discard-],[data-act^=confirm-],[data-act^=delete-],[data-act^=toggle-],[data-act^=angle-],[data-act^=try-],[data-act=unlink],[data-act=sources],[data-act=undo-discard],[data-act=draft-example],[data-act=reject-draft],[data-act=dismiss-draft],[data-act=apply-draft],[data-act=undo-draft],[data-act=terms]",
       ))
         node.disabled = true;
       screen.prepend(button(screen, "receipts", "保存結果待確認"));
@@ -595,7 +651,25 @@ export async function start(root) {
         }
       : { kind: "u_create", body, title, sources };
     let id;
-    if (e.adoption || e.keepAi) {
+    if (e.type === "review" && e.adoption) {
+      if (!ai.active(e) || !ai.reviewingDraft()) stale();
+      try {
+        const receipt = await ai.saveDraft(e, req);
+        if (receipt.state !== "committed_current") {
+          block(req);
+          return;
+        }
+        id = receipt.result_id;
+        await reload();
+        if (nativeIdea(id)?.revision !== receipt.revision) {
+          block(req);
+          return;
+        }
+      } catch {
+        block(req);
+        return;
+      }
+    } else if (e.adoption || e.keepAi) {
       if (u || sources.length !== 1 || !ai.active(e)) stale();
       const before = new Set(records.insights.map((i) => i.id));
       try {
@@ -775,6 +849,7 @@ export async function start(root) {
       return;
     const index = st.explorations.indexOf(selected);
     if (!composer && index < 0) return;
+    if (!composer) ai.clear(selected);
     st.discarded = {
       kind: composer ? "composer" : "thought",
       value: structuredClone(selected),
@@ -782,7 +857,6 @@ export async function start(root) {
     };
     if (composer) st.composer = empty();
     else {
-      ai.clear(selected);
       st.explorations.splice(index, 1);
       if (st.explorationId === selected.id) st.explorationId = null;
       if (st.entryOriginKey === selected.id) st.entryOriginKey = null;
@@ -1143,6 +1217,7 @@ export async function start(root) {
       case "draft-example":
       case "apply-draft":
       case "undo-draft":
+      case "reject-draft":
       case "dismiss-draft":
       case "skip":
       case "reject":

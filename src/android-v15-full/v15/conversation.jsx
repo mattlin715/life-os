@@ -1,3 +1,4 @@
+import { comparison, disclose } from "./compare.jsx";
 import React from "react";
 import { call, answers } from "./records";
 import { authorize, panel, ask } from "./panels.jsx";
@@ -25,6 +26,20 @@ export function conversation(root, phone, records) {
         prior.keepAi = false;
         prior.previewDraft = "";
       }
+      if (previous.purpose === "view_draft") {
+        if (
+          prior?.adoption &&
+          prior.beforeAiDraft &&
+          prior.meaningDraft === previous.result?.text
+        ) {
+          prior.meaningDraft = prior.beforeAiDraft.text;
+          prior.assisted = prior.beforeAiDraft.assisted;
+          prior.beforeAiDraft = null;
+          prior.adoption = false;
+        }
+        void comparison("cancel", { token: previous.token }).catch(() => {});
+        return;
+      }
       void call("ai_cancel", { token: previous.token }).catch(() => {});
     }
   }
@@ -40,7 +55,8 @@ export function conversation(root, phone, records) {
     clear();
   }
   function invalidate(id) {
-    if (current?.source === id) clear();
+    if (current?.source === id || current?.pins?.some((p) => p.id === id))
+      clear();
     for (const e of phone().state.explorations) {
       if (e.sources?.some((m) => m.id === id)) {
         e.response = "";
@@ -104,6 +120,69 @@ export function conversation(root, phone, records) {
       throw err;
     }
   }
+
+  const reviewingDraft = () => current?.purpose === "view_draft";
+  async function offerDraft(e) {
+    clear();
+    const n = epoch,
+      opened = performance.now();
+    const pins = [...e.sources, ...e.bases].map(({ id, revision }) => ({
+      id,
+      revision,
+    }));
+    const target = e.targetId
+      ? { id: e.targetId, revision: e.targetRevision }
+      : null;
+    const packet = await comparison("draft", { pins, target });
+    const token = packet.token;
+    if (document.hidden || n !== epoch) {
+      await comparison("cancel", { token });
+      return;
+    }
+    current = { id: e.id, token, purpose: "view_draft", pins };
+    try {
+      timer = setTimeout(
+        () => {
+          clear();
+          root.querySelector("dialog")?.close();
+        },
+        Math.max(0, packet.expiresIn * 1000 - (performance.now() - opened)),
+      );
+      if (
+        !(await disclose(root, panel, packet, pins, { draft: true })) ||
+        document.hidden ||
+        n !== epoch
+      ) {
+        clear();
+        return;
+      }
+      const result = await call("comparison_send", { token, confirmed: true });
+      if (n !== epoch || document.hidden || result.result !== "draft") {
+        clear();
+        return;
+      }
+      clearTimeout(timer);
+      current.result = result;
+      timer = setTimeout(
+        () => {
+          clear();
+          phone().render();
+        },
+        Math.max(0, 86400000 - (performance.now() - opened)),
+      );
+      return result;
+    } catch (error) {
+      clear();
+      throw error;
+    }
+  }
+  async function saveDraft(e, value) {
+    if (!active(e) || !reviewingDraft() || !e.adoption) throw Error("stale");
+    const { token } = current;
+    current = null;
+    clearTimeout(timer);
+    return comparison("save_draft", { token, value, confirmed: true });
+  }
   async function retain(e, title, body) {
     check(e);
     if (!active(e) || !!e.adoption !== (current.purpose === "draft"))
@@ -119,6 +198,10 @@ export function conversation(root, phone, records) {
     });
   }
   function decorate(st, screen, e) {
+    if (reviewingDraft()) {
+      if (st.page !== "meaning" || !active(e)) clear();
+      return;
+    }
     if (!active(e) || !current.result) return;
     const { purpose, result } = current;
     const question = st.page === "question" && purpose === "question";
@@ -280,7 +363,20 @@ export function conversation(root, phone, records) {
       return;
     }
     if (act === "draft-example") {
-      if (e.adoption || e.targetId || e.type === "review") return;
+      if (e.adoption) return;
+      if (e.type === "review") {
+        if (!records().local.comparisonEnabled || active(e)) return;
+        const draft = await offerDraft(e);
+        if (draft) {
+          e.previewDraft = draft.text;
+          api.render();
+          root
+            .querySelector(".draft-preview")
+            ?.scrollIntoView({ block: "nearest" });
+        }
+        return;
+      }
+      if (e.targetId) return;
       if (
         e.keepAi &&
         !(await ask(
@@ -302,7 +398,12 @@ export function conversation(root, phone, records) {
       }
       return;
     }
-    if (act === "dismiss-draft") {
+    if (act === "dismiss-draft" || act === "reject-draft") {
+      if (act === "reject-draft") {
+        if (!reviewingDraft() || !active(e) || e.adoption || !e.previewDraft)
+          return;
+        await comparison("reject", { token: current.token, confirmed: true });
+      }
       clear(e);
       e.previewDraft = "";
       api.render();
@@ -312,11 +413,24 @@ export function conversation(root, phone, records) {
       const selected = act === "apply-draft";
       if (
         selected &&
-        (!e.previewDraft || !active(e) || current.purpose !== "draft")
+        (!e.previewDraft ||
+          !active(e) ||
+          !["draft", "view_draft"].includes(current.purpose))
       )
         return;
       if (!selected && !e.beforeAiDraft) return;
-      if (active(e)) await call("ai_adopt", { token: current.token, selected });
+      if (active(e)) {
+        if (reviewingDraft()) {
+          if (selected) {
+            const n = epoch;
+            await comparison("select_draft", {
+              token: current.token,
+              confirmed: true,
+            });
+            if (n !== epoch || document.hidden) return;
+          }
+        } else await call("ai_adopt", { token: current.token, selected });
+      }
       if (selected) {
         e.beforeAiDraft = { text: e.meaningDraft, assisted: e.assisted };
         e.meaningDraft = e.previewDraft;
@@ -335,6 +449,8 @@ export function conversation(root, phone, records) {
   }
   return {
     active,
+    reviewingDraft,
+    saveDraft,
     act,
     decorate,
     clear,

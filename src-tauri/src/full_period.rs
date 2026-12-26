@@ -197,6 +197,7 @@ fn comparison_period_checks_dates_parentage_and_counterexamples() {
         model: MODEL.into(),
         prepared: now(),
         purpose: CHANGE.into(),
+        target: None,
         window: Some(Window {
             from: "2026-11-02".into(),
             through: "2026-11-03".into(),

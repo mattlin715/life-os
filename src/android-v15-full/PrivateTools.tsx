@@ -16,6 +16,8 @@ export interface Snapshot {
   understandingSources: Row[];
   attempts: Row[];
   comparisonAttempts: Row[];
+  comparisonInputs: Row[];
+  comparisonAdoptions: Row[];
   recordRevisions: Row[];
   recordInputs: Row[];
   coreDecisions: Row[];

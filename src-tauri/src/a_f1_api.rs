@@ -47,7 +47,7 @@ pub(crate) enum MomentInput {
     Linked{understanding:String,expected:String,content:String},
 }
 impl Input {
-    fn request(self) -> Request {
+    pub(super) fn request(self) -> Request {
         let choices = |sources: Vec<SourceInput>| sources.into_iter().map(|s| match s {
             SourceInput::Add { source, revision, role } => SourceChoice::Add { source, revision, role },
             SourceInput::Keep { ordinal } => SourceChoice::Keep(ordinal),

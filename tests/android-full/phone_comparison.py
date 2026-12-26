@@ -147,3 +147,39 @@ def exercise(page, out, inspect):
     assert "當時在意的哪一部分" not in str(doc)
     assert sum(a["purpose"]=="perspective_question" for a in doc["comparisonAttempts"])==2
     print("PASS view alone, explicit group and exclusion, linked moment, no acceptance or question persistence")
+
+    # A new purpose always needs a new disclosure. The retained citation to
+    # the parent is local, even when revising the originating understanding.
+    mode = page.locator("#v15-save-mode")
+    mode.select_option(label="更新：我在意的事")
+    field = page.locator("#v15-meaning-text")
+    expect(field).to_have_value("我在意自己的感覺")
+    field.fill("只留在編輯器的修訂文字")
+    tap("draft-example")
+    expect(dialog).to_contain_text("只協助起草")
+    expect(dialog).to_contain_text("這次我先停下來")
+    expect(dialog).to_contain_text("我在意自己的感覺")
+    expect(dialog).not_to_contain_text("母片刻不自動送出")
+    expect(dialog).not_to_contain_text("只留在編輯器的修訂文字")
+    press("確認合成內容，查看離線示例")
+    expect(screen.locator(".draft-preview")).to_be_visible(timeout=20000)
+    expect(mode).to_be_disabled()
+    expect(field).to_have_value("只留在編輯器的修訂文字")
+    tap("apply-draft")
+    expect(field).to_have_value("我想把這些片刻放在一起，再想想自己在意的事。")
+    expect(mode).to_be_disabled()
+    assert not document()["comparisonAdoptions"]
+    tap("save-understanding")
+    expect(screen).to_have_attribute("data-page","insight",timeout=20000)
+    current = document()
+    assert len(current["comparisonAdoptions"]) == 1 and not current["comparisonArchives"]
+    adoption = current["comparisonAdoptions"][0]
+    assert not any(a["revision"] == adoption["revision"] for a in current["assistance"])
+    rows = [r for r in current["understandingRevisions"] if r["id"] == adoption["revision"]]
+    assert len(rows)==1 and rows[0]["author"]=="adopted_ai" and rows[0]["seq"]==2
+    inputs = sorted((i for i in current["comparisonInputs"] if i["attempt"]==adoption["attempt"]),key=lambda i:i["ordinal"])
+    assert [i["kind"] for i in inputs] == ["moment","view"]
+    assert inputs[1]["revision"] == rows[0]["predecessor_id"]
+    assert len([r for r in current["understandingSources"] if r["understanding_revision_id"]==adoption["revision"]])==2
+    assert "只留在編輯器的修訂文字" not in str(current)
+    print("PASS separate disclosure, linked moment and authored view only, unchanged adoption on exact revision, local parent retained")

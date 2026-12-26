@@ -3,8 +3,12 @@
 use super::*;
 use std::time::Instant;
 use transactions::{Fault, Request};
+#[path = "full_draft.rs"]
+mod draft;
 #[path = "full_period.rs"]
 mod period;
+use draft::DRAFT;
+pub(super) use draft::{detach, Adoption};
 #[path = "full_compare_store.rs"]
 mod store;
 use period::{Window, CHANGE, RECURRENCE};
@@ -68,6 +72,8 @@ pub(super) struct Packet {
     independent: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     window: Option<Window>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    target: Option<Pin>,
 }
 impl Source {
     fn kind(&self) -> &'static str {
@@ -143,6 +149,7 @@ impl Packet {
         independent: bool,
         purpose: &str,
         window: Option<Window>,
+        target: Option<Pin>,
     ) -> Result<Self, MigrationError> {
         if pins.is_empty() || pins.len() > 32 {
             return Err(invalid());
@@ -162,6 +169,7 @@ impl Packet {
             model: MODEL.into(),
             sources,
             window,
+            target,
             independent,
         };
         p.validate()?;
@@ -183,9 +191,20 @@ impl Packet {
         if let Some(w) = &self.window {
             w.check(&self.sources)?
         }
+        if let Some(t) = &self.target {
+            if self.purpose != DRAFT
+                || !self
+                    .sources
+                    .iter()
+                    .any(|s| s.kind() == "view" && &s.pin == t)
+            {
+                return Err(invalid());
+            }
+        }
         let eligible = match self.purpose.as_str() {
             RECURRENCE | CHANGE => self.independent,
             PURPOSE => self.independent && n == 2 && views == 0,
+            DRAFT => !self.independent && n >= 2 && views < n,
             QUESTION => !self.independent && (views > 0 || n >= 2),
             _ => false,
         };
@@ -244,6 +263,7 @@ impl Packet {
     }
     fn wire(&self) -> Result<String, MigrationError> {
         let rules = match self.purpose.as_str() {
+            DRAFT => draft::PROMPT,
             QUESTION => ASK,
             RECURRENCE | CHANGE => period::RULES,
             _ => RULES,
@@ -254,7 +274,7 @@ impl Packet {
             .map(|s| {
                 let mut item =
                     json!({"alias":s.alias,"text":s.body,"recordedAt":s.at,"author":"user"});
-                if self.purpose == QUESTION || self.window.is_some() {
+                if matches!(self.purpose.as_str(), QUESTION | DRAFT) || self.window.is_some() {
                     item["kind"] = json!(s.kind())
                 }
                 if let Some(parent) = &s.parent {
@@ -278,7 +298,7 @@ impl Packet {
     }
     fn manifest(&self) -> Result<String, MigrationError> {
         encode(
-            &json!({"selection":"manual","version":1,"author":"user","kind":if self.purpose==QUESTION{"perspective"}else if self.window.is_some(){"moments_with_answers"}else{"moment"},"locale":"zh-TW","zone":"UTC","packet":self,"provider":"gemini","destination":reflection::ENDPOINT,"terms":1,"harness":1,"prompt":1,"safety":1,"evaluator":1,"output":1,"inputTokens":8192,"outputTokens":2048,"ttl":120}),
+            &json!({"selection":"manual","version":1,"author":"user","kind":if self.purpose==DRAFT{"draft"}else if self.purpose==QUESTION{"perspective"}else if self.window.is_some(){"moments_with_answers"}else{"moment"},"locale":"zh-TW","zone":"UTC","packet":self,"provider":"gemini","destination":reflection::ENDPOINT,"terms":1,"harness":1,"prompt":1,"safety":1,"evaluator":1,"output":1,"inputTokens":8192,"outputTokens":2048,"ttl":120}),
         )
     }
     fn digest(&self) -> Result<String, MigrationError> {
@@ -303,6 +323,7 @@ struct Citation {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "result", rename_all = "snake_case", deny_unknown_fields)]
 enum Reply {
+    Draft { text: String },
     Question { question: String },
     Insufficient {},
     None {},
@@ -333,6 +354,9 @@ impl Reply {
         }
         let result: Self = serde_json::from_str(raw).map_err(|_| invalid())?;
         match &result {
+            Self::Draft { text } if p.purpose != DRAFT || !draft::valid(text) => {
+                return Err(invalid())
+            }
             Self::Question { question } => {
                 let q = question
                     .strip_prefix("你想")
@@ -444,6 +468,7 @@ impl Reply {
 
 #[derive(Clone)]
 struct Ticket {
+    selected: Option<i64>,
     p: Packet,
     epoch: String,
     opened: Instant,
@@ -487,6 +512,19 @@ pub(super) const ENABLED: bool = cfg!(all(test, not(target_os = "android")));
 #[derive(Deserialize)]
 #[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
 pub(crate) enum Command {
+    Draft {
+        pins: Vec<Pin>,
+        target: Option<Pin>,
+    },
+    SelectDraft {
+        token: String,
+        confirmed: bool,
+    },
+    SaveDraft {
+        token: String,
+        value: api::Input,
+        confirmed: bool,
+    },
     Recurrence {
         pins: Vec<Pin>,
         independent: bool,
@@ -675,11 +713,17 @@ impl Session {
                 body,
                 confirmed: true,
             } => commit(owner, Write::Edit(id, head, body)).await?,
-            choice @ (Command::Recurrence { .. }
+            choice @ (Command::Draft { .. }
+            | Command::Recurrence { .. }
             | Command::Change { .. }
             | Command::Perspective { .. }
             | Command::Preview { .. }) => {
+                let target = match &choice {
+                    Command::Draft { target, .. } => target.clone(),
+                    _ => None,
+                };
                 let (pins, independent, purpose, window) = match choice {
+                    Command::Draft { pins, .. } => (pins, false, DRAFT, None),
                     Command::Recurrence {
                         pins,
                         independent,
@@ -697,9 +741,10 @@ impl Session {
                 let mut lock = self.0.lock().await;
                 lock.take();
                 sweep(owner, true, Fault::None).await?;
-                let p = Packet::new(owner, pins, independent, purpose, window).await?;
+                let p = Packet::new(owner, pins, independent, purpose, window, target).await?;
                 let value = json!({"token":p.packet,"digest":p.digest()?,"provider":"Gemini","model":MODEL,"body":p.wire()?,"sources":p.sources,"purpose":p.purpose,"expiresIn":120,"offline":cfg!(test)});
                 let ticket = Ticket {
+                    selected: None,
                     p,
                     epoch: epoch.to_owned(),
                     opened: Instant::now(),
@@ -710,6 +755,15 @@ impl Session {
                 *lock = Some(ticket);
                 return Ok(value);
             }
+            Command::SelectDraft {
+                token,
+                confirmed: true,
+            } => self.select_draft(owner, epoch, &token).await?,
+            Command::SaveDraft {
+                token,
+                value,
+                confirmed: true,
+            } => return self.save_draft(owner, epoch, &token, value).await,
             Command::Accept {
                 token,
                 body,
@@ -785,6 +839,7 @@ impl Session {
                 Reply::Tension(_)
                 | Reply::Change(_)
                 | Reply::Recurrence(_)
+                | Reply::Draft { .. }
                 | Reply::Question { .. },
             ) => "candidate",
             Ok(Reply::None {}) => "none",
@@ -855,6 +910,10 @@ fn check_candidate(t: &Ticket, body: &str) -> Result<(), MigrationError> {
 fn example_body(p: &Packet) -> String {
     if p.window.is_some() {
         return period::example(p);
+    }
+    if p.purpose == DRAFT {
+        return json!({"result":"draft","text":"我想把這些片刻放在一起，再想想自己在意的事。"})
+            .to_string();
     }
     if p.purpose == QUESTION {
         return json!({"result":"question","question":"你想再看看自己當時在意的哪一部分？"})
@@ -939,6 +998,7 @@ fn comparison_exact_bounds_and_forbidden_claims() {
         sources: vec![source("a"), source("b")],
         independent: true,
         window: None,
+        target: None,
     };
     let len = p.wire().unwrap().len();
     p.sources[0].body.push_str(&"z".repeat(8192 - len));
@@ -959,6 +1019,7 @@ fn comparison_exact_bounds_and_forbidden_claims() {
     let epoch = "test";
     let token = p.packet.clone();
     let mut ticket = Ticket {
+        selected: None,
         p,
         epoch: epoch.into(),
         opened: Instant::now(),

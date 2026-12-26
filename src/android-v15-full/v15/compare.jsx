@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { answers, call } from "./records";
 import { SharingDetails } from "../SharingDetails";
 
-const comparison = (action, data = {}) =>
+export const comparison = (action, data = {}) =>
   call("comparison", { request: { action, ...data } });
 
 const titles = { recurrence: "重複的情境", change: "不同時候的變化" };
@@ -225,56 +225,12 @@ export async function compareMoments(
       cancel,
       Math.max(0, packet.expiresIn * 1000 - (performance.now() - opened)),
     );
-    const send = await panel(
-      root,
-      (done) => (
-        <>
-          <h2>這次與 AI 分享的內容</h2>
-          <p>
-            {timeline
-              ? titles[timeline] +
-                " · " +
-                selection.window.from +
-                " 至 " +
-                selection.window.through
-              : perspective
-                ? "只提一個問題，不比較、不保存問題。"
-                : "看看兩個片刻裡有哪些不同，不推論重複或改變。"}
-          </p>
-          <small>
-            {packet.offline ? "離線合成查核 · 不外送" : "Google Gemini"} ·{" "}
-            {packet.model}
-          </small>
-          {packet.sources.map((source, i) => (
-            <article key={source.alias} className="review-item">
-              <strong>
-                {timeline
-                  ? sourceLabel(packet.sources, i)
-                  : i < moments.length
-                    ? items[i].date + " · 本人記錄"
-                    : items[i].updated + " · 本人觀點"}
-              </strong>
-              <p>{source.body}</p>
-            </article>
-          ))}
-          <details>
-            <summary>查看完整請求</summary>
-            <p style={{ overflowWrap: "anywhere" }}>{packet.body}</p>
-          </details>
-          <SharingDetails
-            versionLabel="分享內容版本"
-            revision={items.map((m) => m.revision).join("、")}
-            prompt={packet.purpose + " · 1"}
-          />
-          <button className="primary" onClick={() => done(true)}>
-            {packet.offline
-              ? "確認合成內容，查看離線示例"
-              : "同意分享並一起看看"}
-          </button>
-        </>
-      ),
-      "返回選取",
-    );
+    const send = await disclose(root, panel, packet, items, {
+      timeline,
+      perspective,
+      moments,
+      selection,
+    });
     if (!send || stopped) return;
     const reply = await call("comparison_send", { token, confirmed: true });
     if (stopped) return;
@@ -457,4 +413,68 @@ export async function history(root, panel, ask, enabled) {
     }
     await comparison(action, data);
   }
+}
+
+export function disclose(
+  root,
+  panel,
+  packet,
+  items,
+  { draft, timeline, perspective, moments, selection },
+) {
+  return panel(
+    root,
+    (done) => (
+      <>
+        <h2>這次與 AI 分享的內容</h2>
+        <p>
+          {draft
+            ? "只協助起草。不傳送編輯中的文字。採用後仍須另按保存，才會記下理解和起草出處。"
+            : timeline
+              ? titles[timeline] +
+                " · " +
+                selection.window.from +
+                " 至 " +
+                selection.window.through
+              : perspective
+                ? "只提一個問題，不比較、不保存問題。"
+                : "看看兩個片刻裡有哪些不同，不推論重複或改變。"}
+        </p>
+        <small>
+          {packet.offline ? "離線合成查核 · 不外送" : "Google Gemini"} ·{" "}
+          {packet.model}
+        </small>
+        {packet.sources.map((source, i) => (
+          <article key={source.alias} className="review-item">
+            <strong>
+              {draft
+                ? new Date(source.at).toLocaleDateString("zh-TW") +
+                  (source.pin.id.startsWith("u_")
+                    ? " · 本人觀點"
+                    : " · 本人記錄")
+                : timeline
+                  ? sourceLabel(packet.sources, i)
+                  : i < moments.length
+                    ? items[i].date + " · 本人記錄"
+                    : items[i].updated + " · 本人觀點"}
+            </strong>
+            <p>{source.body}</p>
+          </article>
+        ))}
+        <details>
+          <summary>查看完整請求</summary>
+          <p style={{ overflowWrap: "anywhere" }}>{packet.body}</p>
+        </details>
+        <SharingDetails
+          versionLabel="分享內容版本"
+          revision={items.map((m) => m.revision).join("、")}
+          prompt={packet.purpose + " · 1"}
+        />
+        <button className="primary" onClick={() => done(true)}>
+          {packet.offline ? "確認合成內容，查看離線示例" : "同意分享並一起看看"}
+        </button>
+      </>
+    ),
+    draft ? "取消" : "返回選取",
+  );
 }

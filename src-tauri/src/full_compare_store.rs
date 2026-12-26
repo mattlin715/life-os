@@ -237,7 +237,11 @@ impl Write {
         Ok(())
     }
 }
-async fn attempt(c: &mut SqliteConnection, p: &Packet, status: &str) -> Result<(), MigrationError> {
+pub(super) async fn attempt(
+    c: &mut SqliteConnection,
+    p: &Packet,
+    status: &str,
+) -> Result<(), MigrationError> {
     let n:i64=sqlx::query_scalar("SELECT count(*) FROM p4_attempt WHERE id=? AND packet=? AND consent=? AND digest=? AND outcome=? AND expiry>?")
  .bind(&p.attempt).bind(&p.packet).bind(&p.consent).bind(p.digest()?).bind(status).bind(now()).fetch_one(c).await.map_err(sql_fail)?;
     if n != 1 {
@@ -402,11 +406,19 @@ pub(super) async fn archive(
 pub(in super::super) async fn verify(c: &mut SqliteConnection) -> Result<(), MigrationError> {
     // Unlinked attempts have no content, and unused purposes fail closed in this slice.
     for q in [
- "SELECT count(*) FROM p4_adoption",
+ "SELECT count(*) FROM p4_attempt a LEFT JOIN p4_adoption d ON d.attempt=a.id WHERE (a.outcome='adopted')<>(d.revision IS NOT NULL) OR d.adopted<a.generated",
+ "SELECT count(*) FROM p4_adoption d JOIN a_understanding_revisions r ON r.id=d.revision WHERE r.author NOT IN ('adopted_ai','assisted') OR
+   (SELECT count(*) FROM p4_input WHERE attempt=d.attempt)<2 OR
+   (SELECT max(ordinal) FROM p4_input WHERE attempt=d.attempt)<>(SELECT count(*) FROM p4_input WHERE attempt=d.attempt) OR
+   NOT EXISTS(SELECT 1 FROM p4_input WHERE attempt=d.attempt AND kind='moment') OR
+   EXISTS(SELECT 1 FROM p4_input i WHERE i.attempt=d.attempt AND i.kind='moment'
+      AND EXISTS(SELECT 1 FROM source_heads WHERE id=i.target AND lifecycle_state='active')
+      AND NOT EXISTS(SELECT 1 FROM a_understanding_revision_sources s WHERE s.understanding_revision_id=d.revision AND s.source_id=i.target AND s.source_revision_id=i.revision))",
  "SELECT count(*) FROM p4_attempt WHERE (retries=0)<>(cleanup_error IS NULL) OR (expiry IS NULL AND retries<>0) OR id=packet OR packet=consent OR consent=id",
  "SELECT count(*) FROM p4_input i LEFT JOIN p4_hypothesis h ON i.attempt=h.attempt
     JOIN p4_attempt a ON a.id=i.attempt
-    WHERE h.id IS NULL OR i.ordinal>32 OR i.kind NOT IN ('moment','answer') OR i.author<>'user'
+    WHERE (a.outcome<>'adopted' AND (h.id IS NULL OR i.kind NOT IN ('moment','answer'))) OR i.ordinal>32 OR i.author<>'user'
+       OR (a.outcome='adopted' AND (i.kind NOT IN ('moment','view') OR i.supports+i.counters<>0))
        OR i.supports+i.counters>1
        OR (a.purpose='tension_review' AND (i.kind<>'moment' OR i.ordinal>2 OR i.supports<>(i.ordinal=1) OR i.counters<>(i.ordinal=2)))",
  "SELECT count(*) FROM p4_attempt a JOIN p4_hypothesis h ON h.attempt=a.id
@@ -415,16 +427,31 @@ pub(in super::super) async fn verify(c: &mut SqliteConnection) -> Result<(), Mig
     (SELECT count(*) FROM p4_input WHERE attempt=a.id AND kind='answer' AND supports+counters=1)<2 OR
     (SELECT count(*) FROM p4_input WHERE attempt=a.id AND kind='moment' AND supports=1)<2 OR
     (SELECT max(ordinal) FROM p4_input WHERE attempt=a.id)<>(SELECT count(*) FROM p4_input WHERE attempt=a.id))",
- "SELECT count(*) FROM p4_attempt a LEFT JOIN p4_hypothesis h ON h.attempt=a.id WHERE (a.outcome='accepted')<>(h.id IS NOT NULL) OR a.purpose NOT IN ('tension_review','perspective_question','recurrence_review','change_review') OR (a.purpose='perspective_question' AND a.outcome IN ('accepted','adopted','removed')) OR a.model<>'gemini-3.1-flash-lite' OR a.locale<>'zh-TW' OR a.harness<>1 OR a.prompt<>1 OR a.evaluator<>1 OR a.safety<>1 OR a.output_version<>1 OR a.prepared<=0 OR a.generated IS NOT NULL AND a.outcome NOT IN ('candidate','accepted','expired','stale','rejected','cancelled','removed') OR (a.outcome IN ('removed','rejected','expired') AND a.generated IS NULL)",
+ "SELECT count(*) FROM p4_attempt a LEFT JOIN p4_hypothesis h ON h.attempt=a.id WHERE (a.outcome='accepted')<>(h.id IS NOT NULL) OR a.purpose NOT IN ('tension_review','perspective_question','recurrence_review','change_review','view_draft') OR (a.purpose='perspective_question' AND a.outcome IN ('accepted','adopted','removed')) OR a.model<>'gemini-3.1-flash-lite' OR a.locale<>'zh-TW' OR a.harness<>1 OR a.prompt<>1 OR a.evaluator<>1 OR a.safety<>1 OR a.output_version<>1 OR a.prepared<=0 OR a.generated IS NOT NULL AND a.outcome NOT IN ('candidate','accepted','adopted','expired','stale','rejected','cancelled','removed') OR (a.outcome IN ('removed','rejected','expired') AND a.generated IS NULL)",
  "SELECT count(*) FROM p4_hypothesis h WHERE NOT EXISTS(SELECT 1 FROM p4_input i WHERE i.attempt=h.attempt AND i.ordinal=2) OR (h.state='current')<>EXISTS(SELECT 1 FROM p4_archive a WHERE a.hypothesis=h.id) OR NOT EXISTS(SELECT 1 FROM p4_text t WHERE t.revision=h.head)",
  "SELECT count(*) FROM p4_revision r JOIN p4_hypothesis h ON h.id=r.hypothesis LEFT JOIN p4_text t ON t.revision=r.id WHERE (t.revision IS NOT NULL)<>(h.head=r.id OR (h.state='current' AND NOT EXISTS(SELECT 1 FROM p4_event e WHERE e.revision=r.id AND e.action='purge'))) OR r.seq>1 AND NOT EXISTS(SELECT 1 FROM p4_revision b WHERE b.id=r.previous AND b.seq+1=r.seq AND b.reviewed<=r.reviewed)",
  "SELECT count(*) FROM p4_event e JOIN p4_hypothesis h ON h.id=e.hypothesis JOIN p4_revision r ON r.id=e.revision WHERE e.happened<r.reviewed OR (e.action='invalidate' AND (h.head<>e.revision OR h.invalidated IS NOT e.happened)) OR (e.action='purge' AND r.id=h.head) OR (e.seq>1 AND NOT EXISTS(SELECT 1 FROM p4_event b WHERE b.hypothesis=h.id AND b.seq+1=e.seq AND b.happened<=e.happened AND b.action<>'invalidate'))",
  "SELECT count(*) FROM p4_revision r JOIN p4_hypothesis h ON r.hypothesis=h.id JOIN p4_attempt a ON a.id=h.attempt WHERE r.reviewed<a.generated OR (r.id=h.head)<>(r.seq=(SELECT max(seq) FROM p4_revision WHERE hypothesis=h.id)) OR (SELECT count(*) FROM p4_event e WHERE e.revision=r.id AND e.action IN ('accept','edit_accept','revise'))<>1 OR NOT EXISTS (SELECT 1 FROM p4_event e WHERE e.revision=r.id AND e.happened=r.reviewed AND e.action=CASE WHEN r.seq>1 THEN 'revise' WHEN r.author='ai_accepted' THEN 'accept' ELSE 'edit_accept' END)"
  ]{if count(c,q).await?!=0{return Err(invalid())}}
-    for row in sqlx::query("SELECT kind,target,revision FROM p4_input")
-        .fetch_all(&mut *c)
-        .await
-        .map_err(sql_fail)?
+    // An adopted draft has no archive. Check its ordered historical pins
+    // against their exact revisions while those exist. Missing, removed
+    // content must never be replaced with the current version.
+    for row in sqlx::query(
+        "SELECT i.kind,i.target,i.revision,i.digest,
+                coalesce(m.source_id,v.understanding_id,a.record),
+                coalesce(m.authorship,v.author,a.author),
+                coalesce(mt.content,vt.body,at.text)
+         FROM p4_input i
+         LEFT JOIN source_revisions m ON i.kind='moment' AND m.id=i.revision
+         LEFT JOIN source_revision_content mt ON mt.revision_id=m.id
+         LEFT JOIN a_understanding_revisions v ON i.kind='view' AND v.id=i.revision
+         LEFT JOIN a_understanding_revision_content vt ON vt.revision_id=v.id
+         LEFT JOIN core_revisions a ON i.kind='answer' AND a.id=i.revision
+         LEFT JOIN core_record_text at ON at.revision=a.id",
+    )
+    .fetch_all(&mut *c)
+    .await
+    .map_err(sql_fail)?
     {
         let rev: &str = row.get(2);
         let valid = match row.get::<&str, _>(0) {
@@ -437,10 +464,18 @@ pub(in super::super) async fn verify(c: &mut SqliteConnection) -> Result<(), Mig
                                 .all(|b| b.is_ascii_digit() || matches!(b, b'a'..=b'f'))
                     })
             }
+            "view" => id_ok(row.get(1), "u_") && id_ok(rev, "ur_"),
             "answer" => id_ok(row.get(1), "cr_") && id_ok(rev, "ar_"),
             _ => false,
         };
-        if !valid {
+        let target: Option<&str> = row.get(4);
+        let author: Option<&str> = row.get(5);
+        let body: Option<&str> = row.get(6);
+        if !valid
+            || target.is_some_and(|id| id != row.get::<&str, _>(1))
+            || author.is_some_and(|a| a != "user")
+            || body.is_some_and(|body| sha256_hex(body.as_bytes()) != row.get::<&str, _>(3))
+        {
             return Err(invalid());
         }
     }
