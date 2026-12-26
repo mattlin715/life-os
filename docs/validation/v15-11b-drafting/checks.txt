@@ -1,0 +1,21 @@
+e26c28ebc4afe50d5e43b5b5278ae78ab1095391
+pnpm exec tsc --noEmit  exit 0
+pnpm test --run --maxWorkers=1  exit 0
+ Test Files  68 passed (68)
+      Tests  634 passed (634)
+   Duration  72.95s (transform 6.64s, setup 0ms, collect 15.13s, tests 5.97s, environment 61ms, prepare 15.83s)
+pnpm exec vite build --mode android-v15-full  exit 0
+✓ built in 4.18s
+cargo build --locked --target aarch64-linux-android --no-default-features --features android-v15-full --lib  exit 0
+warning: `life-os` (lib) generated 122 warnings
+/dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, for Android 24, built by NDK r30 (16248370), not stripped
+d1df6508eba86e35e5f165f8a7f052b12067531bbe8ecbbbc81f8ce8f9746c09  /dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so
+17 /workspace/full/p4/embed28.log
+/dev/shm/results/host-checked: OK
+a066c36a51c863c437a9a627990434729cc69182e77a6ac307a4c6200bb68600  src-tauri/Cargo.lock
+053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58  src-tauri/schema/schema_a_f1.sql
+739b4f34735483db0bc58a6bac5967be12bda826a7efa22e00d3326163b63845  src-tauri/schema/schema_core_15002.sql
+5208f09b4c813ac835196d4507a193b80afe1bb0afc346e6b8b194cf979ef28b  src-tauri/schema/schema_core_15003.sql
+374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2  src-tauri/schema/schema_core_15004.sql
+/dev/shm/p4host/Cargo.lock: OK
+cafddfade442dfad885767ea5dd1d9c7ca681b14ddb95cc3170e6c4a007b5f0e  /dev/shm/results/host-checked
