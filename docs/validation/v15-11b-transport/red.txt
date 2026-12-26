@@ -1,0 +1,10 @@
+Initial native fixture, exit 101
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_known_failure_and_interruption_are_distinct ... FAILED
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_rejects_wrong_role_and_late_source_change ... FAILED
+assertion `left == right` failed: core_quota
+  left: String("uncertain")
+ right: "failed"
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 311 filtered out; finished in 1.20s
+Previous frontend against updated native fixture, exit 1
+AssertionError: Locator expected to contain text '這次的可用額度不足'
+Actual value: 這次無法完成。請核對內容與保存結果，沒有自動重送。
