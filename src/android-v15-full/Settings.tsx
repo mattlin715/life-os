@@ -1,9 +1,11 @@
+import { reviewText } from "./v15/reviewText";
 import { PrivateTools } from "./PrivateTools";
 import React, { useState } from "react";
 import { tones, fonts, type Prefs } from "../android-v15-a/Preferences";
 type Page = "appearance" | "schedule" | "language";
 export function Settings({
   value,
+  reviewEnabled = false,
   apply,
   open,
   page,
@@ -14,6 +16,7 @@ export function Settings({
   receipts,
 }: {
   value: Prefs;
+  reviewEnabled?: boolean;
   apply: (value: Prefs) => void;
   open: (p: Page) => void;
   page: Page | "settings";
@@ -24,6 +27,7 @@ export function Settings({
   receipts: () => void;
 }) {
   const [p, set] = useState(value);
+  const review = reviewText(p.locale);
   const [mode, change] = useState(
     [7, 14, 30].includes(value.days) ? String(value.days) : "custom",
   );
@@ -161,9 +165,9 @@ export function Settings({
       )}
       {page === "language" && (
         <>
-          <h1>日期格式</h1>
+          <h1>{reviewEnabled ? review.language : "日期格式"}</h1>
           <label>
-            片刻與理解的日期格式
+            片刻與理解的日期格式{reviewEnabled ? "與回看說明語言" : ""}
             <select
               value={p.locale}
               onChange={(e) => set({ ...p, locale: e.target.value })}
@@ -178,7 +182,11 @@ export function Settings({
               new Date(),
             )}
           </p>
-          <small>只改變日期格式，介面維持繁體中文。</small>
+          <small>
+            {reviewEnabled
+              ? review.scope
+              : "只改變日期格式，介面維持繁體中文。"}
+          </small>
         </>
       )}
       <button

@@ -1,3 +1,4 @@
+import { reviewText } from "./reviewText";
 import { SharingDetails } from "../SharingDetails";
 // Native-only confirmations and disclosures. Keep these out of the page flow.
 import React, { useState } from "react";
@@ -10,9 +11,10 @@ import { Companion } from "../Companion";
 import { SourceReview } from "../../android-v15-a/SourceReview";
 import { client } from "../../android-v15-a/client";
 
-export function panel(root, content, cancel = "上一頁") {
+export function panel(root, content, cancel = "上一頁", locale = "zh-TW") {
   return new Promise((resolve, reject) => {
     const node = document.createElement("dialog");
+    node.lang = locale;
     root.append(node);
     const react = createRoot(node);
     let settled = false;
@@ -44,7 +46,7 @@ export function panel(root, content, cancel = "上一頁") {
     }
   });
 }
-export function ask(root, title, description, label) {
+export function ask(root, title, description, label, cancel = "取消", locale) {
   return panel(
     root,
     (done) => (
@@ -56,7 +58,8 @@ export function ask(root, title, description, label) {
         </button>
       </>
     ),
-    "取消",
+    cancel,
+    locale,
   );
 }
 export function review(root, change) {
@@ -177,10 +180,11 @@ export function settings(root, prefs, expand) {
     </>
   ));
 }
-export function language(root, value) {
+export function language(root, value, reviewEnabled) {
   return panel(root, (done) => (
     <Settings
       page="language"
+      reviewEnabled={reviewEnabled}
       value={value}
       apply={(p) => done(p)}
       back={() => done(null)}
@@ -312,27 +316,32 @@ export function previewReview(
   canCompare,
   canAsk,
   reviewEnabled,
+  locale,
 ) {
   const single = moments.length === 1 && ideas.length === 0;
+  const language = single || !reviewEnabled ? "zh-TW" : locale;
+  const t = reviewText(language);
   return panel(
     root,
     (done) => (
       <>
-        <h2>這次一起看的內容</h2>
+        <h2>{t.selection}</h2>
         <p className="setting-note">
           {single
             ? "只選了這個片刻。你可以自己寫，或先查看與 AI 分享的內容。"
             : canCompare
-              ? "這是兩件不同的事嗎？可以先看看原話，再決定是否比較。"
+              ? t.compareHint
               : canAsk
-                ? "可以帶著這次的選取問一個問題。理解只代表你的看法，不算另一件事。"
+                ? t.askHint
                 : reviewEnabled
-                  ? "這次只在本機回看。請選至多 32 項，移除已略過、暫放、AI 協作或出處已變動的內容，再一起看。"
+                  ? t.local
                   : "這次只在本機回看，沒有送給 AI。目前只能與 AI 分享單一片刻。"}
         </p>
         {moments.length > 0 && (
           <section>
-            <h3>片刻 · {moments.length}</h3>
+            <h3>
+              {t.moments} · {moments.length}
+            </h3>
             {moments.map((m) => (
               <article key={m.id} className="review-item">
                 <div>
@@ -345,30 +354,30 @@ export function previewReview(
         )}
         {ideas.length > 0 && (
           <section>
-            <h3>我的理解 · {ideas.length}</h3>
+            <h3>
+              {t.ideas} · {ideas.length}
+            </h3>
             {ideas.map((i) => (
               <article key={i.id} className="review-item">
                 <strong>{i.title}</strong>
                 <p>{i.text}</p>
               </article>
             ))}
-            <small>
-              一起看的理解只在本次開啟期間列為參考，重新開啟後只保留片刻出處。
-            </small>
+            <small>{t.context}</small>
           </section>
         )}
         {canCompare && (
           <button className="primary" onClick={() => done({ compare: true })}>
-            是兩件不同的事，查看分享內容
+            {t.compare}
           </button>
         )}
         {canAsk && moments.length >= 3 && !ideas.length && (
           <>
             <button onClick={() => done({ timeline: "recurrence" })}>
-              看看有沒有重複的情境
+              {t.recurrence}
             </button>
             <button onClick={() => done({ timeline: "change" })}>
-              看看不同時候的變化
+              {t.change}
             </button>
           </>
         )}
@@ -377,7 +386,7 @@ export function previewReview(
             className={canCompare ? "" : "primary"}
             onClick={() => done({ perspective: true })}
           >
-            {ideas.length ? "帶著觀點提問" : "只問一個問題"}
+            {ideas.length ? t.perspective : t.ask}
           </button>
         )}
         {single && (
@@ -390,20 +399,19 @@ export function previewReview(
             className={single || canAsk ? "" : "primary"}
             onClick={() => done({ target: null })}
           >
-            自己寫一份理解
+            {t.write}
           </button>
         ) : (
-          <p className="setting-note">
-            可以選一份理解來修改。要另寫一份，請先選一個片刻。
-          </p>
+          <p className="setting-note">{t.needsMoment}</p>
         )}
         {ideas.map((i) => (
           <button key={i.id} onClick={() => done({ target: i.id })}>
-            修改「{i.title}」
+            {t.edit}「{i.title}」
           </button>
         ))}
       </>
     ),
-    "返回選取",
+    t.back,
+    language,
   );
 }

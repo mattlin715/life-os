@@ -1,3 +1,4 @@
+import { reviewText } from "./reviewText";
 import { compareMoments, history as comparisons } from "./compare.jsx";
 import { mountPhone } from "./phone.mjs";
 import { client } from "../../android-v15-a/client";
@@ -292,7 +293,7 @@ export async function start(root) {
       const entry = button(
         screen,
         "comparisons",
-        "一起回看的看法",
+        reviewText(prefs.locale).history,
         "entry-row",
       );
       screen.querySelector('[data-act="start-review"]')?.after(entry);
@@ -309,6 +310,11 @@ export async function start(root) {
       );
       service.before(versions);
       language.querySelector("h2").textContent = "日期格式";
+      if (records.local.comparisonEnabled) {
+        const labels = reviewText(prefs.locale);
+        language.querySelector("h2").textContent = labels.language;
+        language.querySelector(".setting-note").textContent = labels.scope;
+      }
       for (const [box, act] of [
         [service, "private"],
         [language, "language"],
@@ -404,12 +410,7 @@ export async function start(root) {
         if (e.adoption && !ai.active(e)) {
           const save = screen.querySelector('[data-act="save-understanding"]');
           save.disabled = true;
-          save.before(
-            note(
-              screen,
-              "起草已失效。請先復原起草前的文字，再自行撰寫或重新起草。",
-            ),
-          );
+          save.before(note(screen, reviewText(prefs.locale).lostDraft));
         }
       }
       if (!ai.active(e) || e.type === "review") {
@@ -467,7 +468,8 @@ export async function start(root) {
         ai.reviewingDraft()
       ) {
         const preview = screen.querySelector(".draft-preview");
-        if (preview) button(preview, "reject-draft", "不符合，不留下");
+        if (preview)
+          button(preview, "reject-draft", reviewText(prefs.locale).reject);
       }
       const multi =
         e.type === "review" &&
@@ -504,6 +506,37 @@ export async function start(root) {
           (e.type === "review" || e.targetId || e.sources.length !== 1))
       )
         screen.querySelector('[data-act="draft-example"]')?.remove();
+      if (
+        e.type === "review" &&
+        records.local.comparisonEnabled &&
+        prefs.locale !== "zh-TW"
+      ) {
+        const t = reviewText(prefs.locale);
+        const label = (act, text) => {
+          const node = screen.querySelector('[data-act="' + act + '"]');
+          if (!node) return;
+          node.lang = prefs.locale;
+          if (act !== "dismiss-draft") node.textContent = text;
+          if (node.hasAttribute("aria-label"))
+            node.setAttribute("aria-label", text);
+        };
+        label("draft-example", t.draftHelp);
+        label("undo-draft", t.undoDraft);
+        if (e.adoption)
+          label("save-understanding", e.targetId ? t.updateDraft : t.saveDraft);
+        const preview = screen.querySelector(".draft-preview");
+        if (preview && ai.reviewingDraft()) {
+          preview.lang = prefs.locale;
+          preview.setAttribute("aria-label", t.draftHeading);
+          preview.querySelector(".eyebrow").textContent = t.draftHeading;
+          preview.querySelector(".setting-note").textContent = t.noEdit;
+          label("dismiss-draft", t.dismissDraft);
+          label(
+            "apply-draft",
+            e.meaningDraft.trim() ? t.replaceDraft : t.useDraft,
+          );
+        }
+      }
       if (!expand()) {
         const box = screen.querySelector("#v15-keep-ai")?.closest("label");
         if (box) {
@@ -947,7 +980,11 @@ export async function start(root) {
       return;
     }
     if (act === "language") {
-      const p = await panels.language(root, localPrefs());
+      const p = await panels.language(
+        root,
+        localPrefs(),
+        records.local.comparisonEnabled,
+      );
       if (p) await savePrefs(p);
       return;
     }
@@ -988,6 +1025,7 @@ export async function start(root) {
             panels.panel,
             panels.ask,
             records.local.comparisonEnabled,
+            prefs.locale,
           );
         } finally {
           await reload();
@@ -1148,6 +1186,7 @@ export async function start(root) {
           canCompare,
           canAsk,
           records.local.comparisonEnabled,
+          prefs.locale,
         );
         if (
           (choice?.compare && canCompare) ||
@@ -1164,6 +1203,7 @@ export async function start(root) {
               !!choice.perspective,
               choice.timeline,
               st.reviewRange,
+              prefs.locale,
             );
           } finally {
             await reload();
@@ -1262,20 +1302,12 @@ export async function start(root) {
       route();
     } catch (error) {
       const msg = String(error);
-      const messages = {
-        core_transmission_unknown:
-          "送出結果未知，請勿重送。可到設定查看傳送紀錄。",
-        core_quota: "這次的可用額度不足，沒有自動重送。",
-        core_access_refused: "服務拒絕了這次存取，沒有自動重送。",
-        core_service_unavailable: "這次無法使用服務，沒有自動重送。",
-        core_comparison_reply_invalid:
-          "這次的回覆未通過檢查，沒有保留回覆或自動重送。",
-        core_comparison_changed:
-          "內容或這次授權已變動，請重新核對。沒有自動重送。",
-        core_invalid_comparison:
-          "這次無法核對選取。請確認版本、內容長度和是否重複，再決定要不要繼續。沒有自動重送。",
-      };
-      const code = Object.keys(messages).find((key) => msg.includes(key));
+      const messages = reviewText(
+        records.local.comparisonEnabled ? prefs.locale : "zh-TW",
+      );
+      const code = Object.keys(messages).find(
+        (key) => key.startsWith("core_") && msg.includes(key),
+      );
       if (code) {
         notice(messages[code]);
         return;

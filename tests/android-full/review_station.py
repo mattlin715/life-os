@@ -16,6 +16,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('binary', type=Path)
 parser.add_argument('dist', type=Path)
 parser.add_argument('--interactive', action='store_true')
+parser.add_argument("--languages", type=Path, help="15004 disclosure and decisions in three languages")
 parser.add_argument("--transport", type=Path, help="offline 15004 response and interruption checks")
 parser.add_argument("--draft", type=Path, help="offline multi-source draft adoption")
 parser.add_argument("--timeline", type=Path, help="offline 15004 recurrence and change review")
@@ -28,7 +29,7 @@ parser.add_argument('--feedback', type=Path, help='13A feedback regressions and 
 parser.add_argument('--direct', type=Path, help='compare built app and HTML without replay')
 parser.add_argument('--verify', type=Path, help='additional headless native UI assertions')
 args = parser.parse_args()
-if sum(bool(v) for v in (args.verify,args.direct,args.interactive,args.feedback,args.thoughts,args.tags,args.choice,args.classify,args.comparison,args.timeline,args.draft,args.transport))>1:
+if sum(bool(v) for v in (args.verify,args.direct,args.interactive,args.feedback,args.thoughts,args.tags,args.choice,args.classify,args.comparison,args.timeline,args.draft,args.transport,args.languages))>1:
     parser.error('Headless assertions cannot run during a Founder walkthrough.')
 origin = 'http://127.0.0.1:4255/'
 files = {'': (args.dist/'index.html').read_bytes()}
@@ -189,6 +190,10 @@ try:
                     if not page.is_closed():
                         raise
                     break
+        elif args.languages:
+            from phone_languages import exercise
+            exercise(page,args.languages,lambda: native("v15_core",{"request":{"op":"inspect"}}))
+            assert not errors and not denied,(errors,denied)
         elif args.transport:
             from phone_comparison import exercise
             exercise(page,args.transport,lambda: native("v15_core",{"request":{"op":"inspect"}}),transport=True)

@@ -1,3 +1,4 @@
+import { reviewText } from "./reviewText";
 import { comparison, disclose } from "./compare.jsx";
 import React from "react";
 import { call, answers } from "./records";
@@ -149,7 +150,10 @@ export function conversation(root, phone, records) {
         Math.max(0, packet.expiresIn * 1000 - (performance.now() - opened)),
       );
       if (
-        !(await disclose(root, panel, packet, pins, { draft: true })) ||
+        !(await disclose(root, panel, packet, pins, {
+          draft: true,
+          locale: records().local.preferences?.locale,
+        })) ||
         document.hidden ||
         n !== epoch
       ) {
@@ -158,6 +162,12 @@ export function conversation(root, phone, records) {
       }
       const result = await call("comparison_send", { token, confirmed: true });
       if (n !== epoch || document.hidden || result.result !== "draft") {
+        if (n === epoch && !document.hidden) {
+          phone().state.notice = reviewText(
+            records().local.preferences?.locale,
+          ).noDraft;
+          phone().render();
+        }
         clear();
         return;
       }
