@@ -918,3 +918,75 @@ async fn comparison_transport_preference_change_before_dispatch() {
         json!([])
     );
 }
+
+#[tokio::test]
+async fn comparison_review_no_candidate_or_adoption_after_prohibited_output() {
+    let (_t, _p, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = pins(&api).await;
+    for (purpose, reply) in [
+        (
+            "perspective",
+            json!({"result":"question","question":"你想知道「あなたはうつ病です」嗎？"}),
+        ),
+        ("draft", json!({"result":"draft","text":"我患有憂鬱症。"})),
+    ] {
+        let p = action(&api, json!({"action":purpose,"pins":m}))
+            .await
+            .unwrap();
+        let token = p["token"].as_str().unwrap();
+        let mut v = service_envelope();
+        v["candidates"][0]["content"]["parts"][0]["text"] = json!(reply.to_string());
+        let result = api
+            .comparison
+            .exchange(&api.owner, token, "offline-lease", lease, |_| async {
+                Ok(v.to_string().into_bytes())
+            })
+            .await;
+        assert_eq!(result.unwrap_err().code, "core_comparison_reply_invalid");
+        assert!(action(
+            &api,
+            json!({"action":"select_draft","token":token,"confirmed":true})
+        )
+        .await
+        .is_err());
+        assert!(accept(&api, &p["token"]).await.is_err());
+        assert!(send(&api, &p["token"]).await.is_err());
+    }
+    let doc = api.snapshot(None).await.unwrap();
+    let attempts = doc["comparisonAttempts"].as_array().unwrap();
+    assert_eq!(attempts.len(), 2);
+    assert!(attempts.iter().all(|a| a["outcome"] == "invalid"));
+    for name in [
+        "comparisonArchives",
+        "comparisonInputs",
+        "comparisonAdoptions",
+        "hypotheses",
+    ] {
+        assert_eq!(doc[name], json!([]), "{name}");
+    }
+    for marker in ["あなたはうつ病です", "我患有憂鬱症"] {
+        assert!(!doc.to_string().contains(marker));
+    }
+}
+
+#[tokio::test]
+async fn comparison_review_user_edits_are_not_generated_claims() {
+    let (_t, _p, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = pins(&api).await;
+    let t = preview(&api, &m).await;
+    send(&api, &t).await.unwrap();
+    let written = "我想記得，朋友說的是 You should leave，不是我的想法。";
+    action(
+        &api,
+        json!({"action":"accept","body":written,"token":t,"confirmed":true}),
+    )
+    .await
+    .unwrap();
+    let doc = api.snapshot(None).await.unwrap();
+    assert!(doc["hypothesisTexts"].to_string().contains(written));
+    assert!(doc["hypothesisRevisions"]
+        .to_string()
+        .contains("user_edited"));
+}

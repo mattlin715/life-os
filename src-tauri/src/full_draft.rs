@@ -184,7 +184,7 @@ impl Session {
         let ticket = guard.take().ok_or_else(stale)?;
         let reviewed = ticket.selected.ok_or_else(stale)?;
         let Reply::Draft { text } =
-            Reply::parse(&ticket.p, ticket.raw.as_deref().ok_or_else(stale)?)?
+            Reply::for_review(&ticket.p, ticket.raw.as_deref().ok_or_else(stale)?)?
         else {
             return Err(invalid());
         };

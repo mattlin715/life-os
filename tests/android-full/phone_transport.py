@@ -10,6 +10,7 @@ def check_transport(page, disclose, press, ready, document, tap):
         ('failed', '這次無法使用服務'),
         ('uncertain', '送出結果未知，請勿重送'),
         ('invalid', '這次的回覆未通過檢查'),
+        ('invalid', '這次的回覆未通過檢查'),
         ('none', '這次還看不出明確差異'),
         ('rejected', None),
     ]
@@ -23,6 +24,8 @@ def check_transport(page, disclose, press, ready, document, tap):
         if message:
             expect(page.locator('#v15-notice-text')).to_contain_text(message)
         doc = document()
+        assert '合成未核准內容' not in str(doc)
+        expect(page.locator('body')).not_to_contain_text('合成未核准內容')
         current = {a['packet']: a['outcome'] for a in doc['comparisonAttempts']}
         assert len(current) == len(attempts) + 1 == len(doc['comparisonAttempts'])
         assert attempts.items() <= current.items()
@@ -45,7 +48,7 @@ def check_transport(page, disclose, press, ready, document, tap):
         dialog.get_by_label('出處說明語言').select_option(lang)
         comparisons = rows.filter(has_text=purpose)
         expect(comparisons).to_have_count(len(cases))
-        for label, count in zip(labels, [3, 1, 1, 1, 1]):
+        for label, count in zip(labels, [3, 1, 2, 1, 1]):
             expect(comparisons.filter(has_text=label)).to_have_count(count)
         print('PASS distinct service, unknown, invalid, no hypothesis, user rejection labels', lang)
     assert {a['packet']: a['outcome'] for a in document()['comparisonAttempts']} == attempts

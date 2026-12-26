@@ -42,7 +42,7 @@ worker = subprocess.Popen([str(args.binary.resolve()), 'v15_answer_browser_fixtu
 last, opened = None, 0
 denied = []
 transport_mode = bool(args.transport)
-transport_cases = iter(["quota","denied","redirect","disconnect","invalid","none"])
+transport_cases = iter(["quota","denied","redirect","disconnect","invalid","claim","none"])
 
 
 def native(command, payload, *, expect_refusal=None):

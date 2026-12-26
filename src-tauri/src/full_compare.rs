@@ -9,6 +9,11 @@ mod draft;
 mod exchange;
 #[path = "full_period.rs"]
 mod period;
+#[path = "full_comparison_review.rs"]
+mod review;
+#[cfg(all(test, not(target_os = "android")))]
+#[path = "full_review_tests.rs"]
+mod review_tests;
 use draft::DRAFT;
 pub(super) use draft::{detach, Adoption};
 #[path = "full_compare_store.rs"]
@@ -854,7 +859,7 @@ impl Session {
     }
 }
 fn check_candidate(t: &Ticket, body: &str) -> Result<(), MigrationError> {
-    let reply = Reply::parse(&t.p, t.raw.as_deref().ok_or_else(stale)?)?;
+    let reply = Reply::for_review(&t.p, t.raw.as_deref().ok_or_else(stale)?)?;
     let citations = &reply.reading()?.citations;
     if !text(body) || citations.iter().any(|c| body.contains(&c.quote)) {
         return Err(invalid());

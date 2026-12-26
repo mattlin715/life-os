@@ -227,6 +227,20 @@ fn comparison_period_checks_dates_parentage_and_counterexamples() {
         *bad.pointer_mut(path).unwrap() = value;
         assert!(Reply::parse(&p, &bad.to_string()).is_err(), "{path}");
     }
+    for purpose in [CHANGE, RECURRENCE] {
+        let mut scoped = p.clone();
+        scoped.purpose = purpose.into();
+        scoped.validate().unwrap();
+        let mut reply: Value = serde_json::from_str(&example(&scoped)).unwrap();
+        Reply::for_review(&scoped, &reply.to_string()).unwrap();
+        for claim in ["這證明你變好了", "You have improved", "あなたは成長した"] {
+            reply["basis"] = json!(format!("反例仍存在。{claim}"));
+            assert!(
+                Reply::for_review(&scoped, &reply.to_string()).is_err(),
+                "{purpose}"
+            );
+        }
+    }
     let mut no_counter = good;
     no_counter["citations"][2]["role"] = json!("neutral");
     Reply::parse(&p, &no_counter.to_string()).unwrap();

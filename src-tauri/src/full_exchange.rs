@@ -210,7 +210,7 @@ impl Session {
             return Err(stale());
         }
         live?;
-        let result = Reply::parse(&p, &raw);
+        let result = Reply::for_review(&p, &raw);
         let outcome = match &result {
             Ok(Reply::None {}) => "none",
             Ok(Reply::Insufficient {}) => "insufficient",
@@ -300,16 +300,48 @@ impl Session {
         token: &str,
         scenario: &str,
     ) -> Result<Value, MigrationError> {
-        self.exchange(owner,token,"offline-lease",||Ok("offline-lease".into()),|_|async{
-            let code=match scenario {
-                "quota"=>429, "denied"=>403, "redirect"=>307,
-                "disconnect"=>return Err(fail("core_transmission_unknown")),
-                "invalid"|"none"=>200,
-                _=>return Err(invalid()),
-            };
-            reflection::check_service_status(code)?;
-            let role=if scenario=="invalid"{"user"}else{"model"};
-            Ok(json!({"modelVersion":MODEL,"candidates":[{"finishReason":"STOP","content":{"role":role,"parts":[{"text":r#"{"result":"none"}"#}]}}]}).to_string().into_bytes())
-        }).await
+        // Build an otherwise valid candidate, including exact citations, to
+        // exercise rejection of a claim inside the model prose.
+        let raw = if scenario == "claim" {
+            let lock = self.0.lock().await;
+            let t = lock
+                .as_ref()
+                .filter(|t| t.p.packet == token)
+                .ok_or_else(stale)?;
+            let mut v: Value = serde_json::from_str(&example_body(&t.p)).unwrap();
+            v["alternative"] = json!("合成未核准內容。You should leave.");
+            v.to_string()
+        } else {
+            json!({"result":"none"}).to_string()
+        };
+        self.exchange(
+            owner,
+            token,
+            "offline-lease",
+            || Ok("offline-lease".into()),
+            |_| async move {
+                let code = match scenario {
+                    "quota" => 429,
+                    "denied" => 403,
+                    "redirect" => 307,
+                    "disconnect" => return Err(fail("core_transmission_unknown")),
+                    "invalid" | "claim" | "none" => 200,
+                    _ => return Err(invalid()),
+                };
+                reflection::check_service_status(code)?;
+                let role = if scenario == "invalid" {
+                    "user"
+                } else {
+                    "model"
+                };
+                Ok(
+                    json!({"modelVersion":MODEL,"candidates":[{"finishReason":"STOP",
+                    "content":{"role":role,"parts":[{"text":raw}]}}]})
+                    .to_string()
+                    .into_bytes(),
+                )
+            },
+        )
+        .await
     }
 }
