@@ -1,0 +1,38 @@
+Branch codex/v15-android-full-experience
+Product and origin after push 65f89420514a03c1ebefae07a6e829b1c01ef978
+Linux extracted host, exit 0
+Unchanged native sources. Reran pinned Linux binary from eea618fdf6815e940a4ee2b92dcbfbe27d75948c.
+1981ad89d5b15e927c89edb81f22ed2eb778140cb79e2b4204a875a5de3791ac  /dev/shm/share11/host-final
+/dev/shm/share11/host-final: OK
+a066c36a51c863c437a9a627990434729cc69182e77a6ac307a4c6200bb68600  src-tauri/Cargo.lock
+053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58  src-tauri/schema/schema_a_f1.sql
+739b4f34735483db0bc58a6bac5967be12bda826a7efa22e00d3326163b63845  src-tauri/schema/schema_core_15002.sql
+5208f09b4c813ac835196d4507a193b80afe1bb0afc346e6b8b194cf979ef28b  src-tauri/schema/schema_core_15003.sql
+374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2  src-tauri/schema/schema_core_15004.sql
+/dev/shm/p4host/Cargo.lock: OK
+Fixed binary hash and extracted source verification, exit 0
+Schema and DDL refusal fixtures, exit 0
+TypeScript noEmit, exit 0
+Vitest --run --maxWorkers=1, exit 0
+ Test Files  69 passed (69)
+      Tests  651 passed (651)
+   Duration  67.16s (transform 5.38s, setup 0ms, collect 11.91s, tests 5.15s, environment 76ms, prepare 13.61s)
+Vite android-v15-full rebuild and recursive diff after commit, exit 0
+Android arm64 --locked build, source/schema/dist comparisons and assets, exit 0
+ ✓ src/android-v15-full/v15/reviewPacket.test.ts (17 tests) 297ms
+warning: `life-os` (lib) generated 122 warnings
+    Finished `dev` profile [unoptimized] target(s) in 1m 06s
+/dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, for Android 24, built by NDK r30 (16248370), not stripped
+2d9adac9a375a8fdbb840c746ff600f0bf84aaef4d89d464cdfbc1c7b7382d63  /dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so
+17 /workspace/full/p4/embed34.log
+Product source files
+f64b3b08c6b5c74d13127f1b4cc239e66a98e4dfda6d9dd3d404558f87b86a73  src/android-v15-full/v15/activity.mjs
+ff80f84ef5debb094434e57f680b67fd6899f1d89ad8140ea401bee0845b48e8  src/android-v15-full/v15/compare.jsx
+685efe1ad56d88b3aa2f8a36d9465946afc1d291cbb433425ff70c1ec88d811a  src/android-v15-full/v15/conversation.jsx
+734daadffe076809bbcc7a890e934e8297d6f660ad3a53c85fc9d84d017f0fff  src/android-v15-full/v15/panels.jsx
+8bc7a2c1f42468d51c3be6f15a294cebf65ef2e0fed36e59aa2401d4239244ae  src/android-v15-full/v15/reviewText.ts
+31e9d1aeb46e4c6d3c7ec098911421d0dc49db3258486c9f72a1c8329033ffe3  src/android-v15-full/v15/reviewPacket.ts
+53566bfe63921353bb9b8019a26f31d986ca44bd3f6556984cce680687cf45ab  src/android-v15-full/v15/reviewPacket.test.ts
+e0a27f1f7bb11873a9fd46c2f4dc46da7d002b85619c6f88821e4cb078fa8d3d  src/android-v15-full/Settings.tsx
+e99415c9ff60ec9f417c53a5bdcf4801f0e70c77056d3a6b8f5c9f8eb03faeb0  tests/android-full/review_station.py
+24c5030ce04602a31752525ac7957b381dbb24bc0e020838ace849dae6328eb4  tests/android-full/phone_languages.py

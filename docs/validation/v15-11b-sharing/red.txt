@@ -1,0 +1,4 @@
+Two setup runs (exit 1) started with three preselected moments. Explicitly deselect the third before the two-moment flow.
+Baseline frontend f2edb84, offline disclosure with two moments, exit 1
+AssertionError: Locator expected to contain text '不會傳給 Google'
+Actual value: 費用、資料使用與版本只可使用已核准額度與合成內容。資料將傳給 Google，免費服務可能用於改善產品及人工審閱。請依帳戶條款核對費用與處理方式。送出後無法撤回。
