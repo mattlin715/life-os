@@ -5,14 +5,14 @@ Status: in_progress
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: senior_product_engineer
-- Repository HEAD implemented: 01ad7f78b9d4708dc7467b85355a3a60fcc3c704
+- Repository HEAD implemented: f19f7c637720edb6802730ea4669261abd9d4684
 - Working-tree digest implemented: 26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e
 - Created at: 2026-12-19T21:39:32.179177+00:00
-- Updated at: 2026-12-25T15:08:50.444133+00:00
+- Updated at: 2026-12-26T07:38:50.776768+00:00
 
 ## Implementation Summary
 
-V15-FULL-11B A 依本人原話登記。限全新合成 15004。實作兩片刻差異、明選本人觀點提問與未啟用的原生通道。依後續本人要求調整單片刻參考的保留預設。
+依 V15-FULL-11B A 實作全新合成 15004 的多片刻回看與理解起草。兩件差異、觀點提問、重複、變化與起草各用獨立同意。保留 14B，未啟用 Android 跨經驗傳送。
 
 ## Existing System Areas Inspected
 
@@ -20,11 +20,11 @@ V15-FULL-11B A 依本人原話登記。限全新合成 15004。實作兩片刻�
 
 ## Files Added
 
-新增 schema_core_15004.sql、full_compare.rs、full_compare_store.rs、full_compare_tests.rs、compare.jsx、phone_comparison.py 和 docs/validation/v15-15004。
+新增 full_period.rs、full_draft.rs、phone_timeline.py、phone_draft.py、docs/validation/v15-11b-drafting。前次新增檔案與舊結果保留於 v15-15004。
 
 ## Files Modified
 
-修改 Full 手機選取、問答、保存、出處、審閱和匯出，固定身分、Android IPC、交易驗證、清理、測試與流程文件。
+修改 Full 手機選取、問答、起草、保存、作者與出處、原生版本核對、u_create 和 u_revise 交易、解除採用、匯出查閱及測試。檔案差異見 4a82e7f 和 e26c28ebc4afe50d5e43b5b5278ae78ab1095391。
 
 ## Files Deleted
 
@@ -32,11 +32,11 @@ V15-FULL-11B A 依本人原話登記。限全新合成 15004。實作兩片刻�
 
 ## Behavior Changed
 
-成功取得單片刻回饋或補充後的新回應才勾選保留。明確取消後返回不重設。收合顯示本次狀態。保存理解才按勾選寫入。理解單獨回看不自動加入母片刻。本人明選兩事件才能申請比較，提問不會產生可接受的假設。
+新回應的單片刻 AI 參考維持本人要求的預設勾選。多片刻另選用途和回答，逐項顯示引文及反例。起草另行揭露，關閉和拒絕分開。採用後可復原或修改，明確保存才提交。
 
 ## Data Model Impact
 
-依核定 DDL SHA-256 374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2，八張新表、七種 core_ack 命令、完整匯出格式 4 共 40 區段。選項預設變動不新增持久欄位。
+15004 核定 DDL 374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2 不變，維持八表、七種 core_ack 及 40 區段匯出。起草只用原理解收據。
 
 ## Migration Impact
 
@@ -44,15 +44,15 @@ V15-FULL-11B A 依本人原話登記。限全新合成 15004。實作兩片刻�
 
 ## Provenance Impact
 
-片刻版本、本人說法、採用、AI 原文與引文分離。失效只保留現行已接受文字和非內容出處。未接受無正文。已存資料不追補 AI 回應。
+每筆回看來源只綁明選版本。更正或刪除回答先列影響，提交時核對依賴並同筆清除舊封包。起草採用紀錄與理解同交易，不另存原稿或雙掛 core_assistance。
 
 ## Historical Context Impact
 
-本人明選、直接一層、過時出處不得替換。觀點不算事件。對未證實資格拒絕，未提供重複、變化或多來源起草。
+重複及變化至少三件獨立片刻、兩個所選範圍內的當地日期和兩件各有已存相關回答。觀點不是獨立事件。起草不送編輯文字、未選母片刻、AI 原文或過時出處。
 
 ## Consent Impact
 
-保留 AI 參考的預設值不授權傳輸、採用、起草或接受。新的比較和提問有各自的 120 秒預覽和單次消耗。保留 14B。
+單片刻預設保留不延伸至其他用途。回看回答預設未勾選，變更須重新確認。各次預覽有效 120 秒。拒絕、關閉、復原、採用、保存各自獨立。
 
 ## Provider Transmission Impact
 
@@ -60,7 +60,7 @@ V15-FULL-11B A 依本人原話登記。限全新合成 15004。實作兩片刻�
 
 ## Tests Added
 
-新增來源資格、重送、時限、大小、角色、斷線、交錯刪除、失效、封存、30 天清理重啟、單獨觀點與連結片刻。回歸預設勾選、收合、取消、返回、保存與不外送。
+跨日邊界、缺少有效回答、錯誤反例、來源過時、關閉與拒絕、採用與復原、原文及修改採用、來源次序和摘要替換、舊令牌、刪除與匯出。
 
 ## Tests Executed
 
@@ -68,7 +68,7 @@ V15-FULL-11B A 依本人原話登記。限全新合成 15004。實作兩片刻�
 
 ## Verification Results
 
-前端 68 檔 634 項通過。相同原生來源 302 過、6 工具用例忽略，10 項專測均過。最新版手機問答 52 項、多來源 6 組、ARM64 函式庫嵌入 17 項均過。未主張完整產品通過。
+前端 68 檔 634 項、Linux 原生 305 過與 6 個工具用例略過，內含 13 項專測。6 組 Chromium 手機流程、51 項 DDL 預期拒絕及 17 份 ARM64 嵌入資產均通過。完整失敗與修正紀錄見證據。
 
 ## Manual Verification Required
 
@@ -76,7 +76,7 @@ V15-FULL-11B A 依本人原話登記。限全新合成 15004。實作兩片刻�
 
 ## Documentation Updates
 
-docs/validation/v15-15004/README.md、核定原件、合成畫面、分版驗證與 SHA256SUMS。
+docs/validation/v15-11b-drafting/README.md、合成畫面、驗證結果與 SHA256SUMS。
 
 ## ADR Impact
 
@@ -84,11 +84,11 @@ docs/validation/v15-15004/README.md、核定原件、合成畫面、分版驗證
 
 ## Deviations From Plan
 
-依本人要求變更保留選項初始值。既有單片刻保留及拒絕交易未改。維持明選、明示保存與傳送分離。
+編譯和原生重啟測試曾共用路徑導致 17 項找不到程式。改以固定且前後核對雜湊的副本重測，未改門檻。
 
 ## Known Limitations
 
-跨經驗比較只有限定的離線工程驗證。未試用真實模型、三語完整體驗、最終 Windows canonical、簽章安裝包或實機。
+離線工程模式僅驗操作和資料契約。未完成完整三語、真實模型、合格裝置或最終 Windows canonical。未建置中間 APK。
 
 ## Remaining Risks
 
@@ -96,8 +96,8 @@ docs/validation/v15-15004/README.md、核定原件、合成畫面、分版驗證
 
 ## Git State
 
-專用 codex/v15-android-full-experience，產品 b93e88f072b341c950e34446d8ec5f58cbfafb12，證據 01ad7f78b9d4708dc7467b85355a3a60fcc3c704。未改 develop 或 main。
+專用 codex/v15-android-full-experience，產品 e26c28ebc4afe50d5e43b5b5278ae78ab1095391，證據 f19f7c637720edb6802730ea4669261abd9d4684。未改 develop 或 main。
 
 ## Engineer Completion Status
 
-工程進行中。持續收斂剩餘資格、用途與驗證。14B 未開始，未宣告驗收、合併或發布。
+工程仍在 implementation。保留 14B，實機、真實服務與最終整體驗證待辦，未宣告接受、合併或發布。
