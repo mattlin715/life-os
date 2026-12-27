@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
-  "state_revision": 80,
-  "last_event_id": "v15-android-core-experience:0080",
-  "last_event_hash": "9dc99dba2bda3737045e88effc6c93fcddd2cc3d66b636027fe96ed112986a0b",
+  "state_revision": 84,
+  "last_event_id": "v15-android-core-experience:0084",
+  "last_event_hash": "8d8c5824f4aea33f7f357b8b7026aa53307f83817ca9c6c6dddd9b85529fbbc6",
   "sprint_id": "v15-android-core-experience",
   "mission_title": "Life OS v15 Android — Core Experience",
   "status": "implementation",
@@ -17,17 +17,17 @@
   "active_decision_ids": [],
   "decision_resolution": {
     "status": "resolved",
-    "exact_founder_response": "我核定 V15-FULL-11B A，限全新合成 15004，保留 14B。請繼續。",
+    "exact_founder_response": "我核定 V15-FULL-14B-TRIAL A，依提案限定範圍建立及交付本人查核版，限全新合成 15004、單一乾淨 ARM64 裝置、7 天、最多 48 次 Gemini 生成嘗試、額外費用為零。授權補足官方公開分詞器及建置環境。API Key 由本人在 App 輸入，每次外送仍須本人同意。保留 14B 正式啟用門檻，請繼續執行。",
     "selected_option": "A",
-    "authorized_scope": "依 a4aea5c355580eac9adbb194c29387c9a6044465 的 V15-FULL-11B A、CONTRACT.md 及 VERIFY.md，限全新隔離合成 15004、DDL 374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2。從兩件差異開始，保留 14B、15B、16B，禁止遷移、舊庫、私人資料、額外費用或自動啟用。",
-    "decided_at": "2026-12-24T16:44:27.961Z",
-    "evidence_reference": "V15-FULL-11B"
+    "authorized_scope": "限 0fa0dda09d3f12385a4fea70be9ecfdba035de72 的 TRIAL.md，僅本人全新合成 15004、單一乾淨 ARM64、7 天、48 次生成嘗試、零額外費用。原生接入及每次同意，保留正式 14B。",
+    "decided_at": "2026-12-27T15:32:50.230Z",
+    "evidence_reference": "V15-FULL-14B-TRIAL"
   },
   "last_completed_phase": "human_decision_required",
-  "next_action": "Verify exact fresh admission and the first tension review slice before any expansion.",
+  "next_action": "Deliver a time- and attempt-limited single-installation synthetic trial. Preserve 14B and the local token gate.",
   "base_branch": "develop",
   "working_branch": "codex/v15-android-full-experience",
-  "repository_head": "0fa0dda09d3f12385a4fea70be9ecfdba035de72",
+  "repository_head": "cf81a504d2333cc54ccdde1429eaab016e827c91",
   "working_tree_digest": "26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e",
   "artifacts": {
     "current_mission": "ready",
@@ -55,5 +55,5 @@
     }
   },
   "created_at": "2026-12-19T21:16:04.784Z",
-  "updated_at": "2026-12-27T15:28:36.564Z"
+  "updated_at": "2026-12-27T15:32:50.372Z"
 }
