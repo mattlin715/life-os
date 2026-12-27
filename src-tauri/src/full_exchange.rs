@@ -2,96 +2,8 @@
 //! The renderer never supplies a URL, epoch, model, bytes, or a reply.
 use super::*;
 
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-struct Envelope {
-    model_version: String,
-    candidates: Vec<Candidate>,
-    #[serde(default)]
-    prompt_feedback: Option<Feedback>,
-    #[serde(default)]
-    usage_metadata: Option<Usage>,
-    #[serde(rename = "responseId")]
-    _response_id: Option<String>,
-    #[serde(rename = "createTime")]
-    _create_time: Option<String>,
-}
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-struct Candidate {
-    finish_reason: String,
-    content: Content,
-    #[serde(default)]
-    index: u32,
-    #[serde(default)]
-    safety_ratings: Vec<Rating>,
-    #[serde(rename = "avgLogprobs")]
-    _score: Option<f64>,
-}
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-struct Feedback {
-    block_reason: Option<String>,
-    #[serde(default)]
-    safety_ratings: Vec<Rating>,
-}
-#[derive(Deserialize)]
-struct Rating {
-    #[serde(default)]
-    blocked: bool,
-}
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct Usage {
-    prompt_token_count: u64,
-    candidates_token_count: u64,
-    #[serde(default)]
-    thoughts_token_count: u64,
-}
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Content {
-    role: String,
-    parts: Vec<Part>,
-}
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Part {
-    text: String,
-}
-
 fn decode(bytes: &[u8]) -> Result<String, MigrationError> {
-    if bytes.len() > 65536 {
-        return Err(invalid());
-    }
-    let e: Envelope = serde_json::from_slice(bytes).map_err(|_| invalid())?;
-    if e.model_version != MODEL
-        || e.candidates.len() != 1
-        || e.prompt_feedback
-            .is_some_and(|f| f.block_reason.is_some() || f.safety_ratings.iter().any(|r| r.blocked))
-        || e.usage_metadata.is_some_and(|u| {
-            u.prompt_token_count > 8192
-                || u.candidates_token_count
-                    .saturating_add(u.thoughts_token_count)
-                    > 2048
-        })
-    {
-        return Err(invalid());
-    }
-    let c = e.candidates.into_iter().next().ok_or_else(invalid)?;
-    if c.finish_reason != "STOP"
-        || c.index != 0
-        || c.safety_ratings.iter().any(|r| r.blocked)
-        || c.content.role != "model"
-        || c.content.parts.len() != 1
-    {
-        return Err(invalid());
-    }
-    let part = c.content.parts.into_iter().next().ok_or_else(invalid)?;
-    if part.text.trim().is_empty() || part.text.len() > 32768 {
-        return Err(invalid());
-    }
-    Ok(part.text)
+    gemini::text(bytes, MODEL, gemini::Purpose::Comparison).ok_or_else(invalid)
 }
 
 impl Session {
@@ -231,6 +143,42 @@ impl Session {
             result.map_err(|_| fail("core_comparison_reply_invalid"))?
         ))
     }
+}
+
+#[cfg(all(test, not(target_os = "android")))]
+#[test]
+fn gemini_metadata_exchange() {
+    let v = json!({"modelVersion":MODEL,"modelStatus":{"modelStage":"STABLE","message":"metadata"},
+        "candidates":[{"finishReason":"STOP","content":{"role":"model",
+        "parts":[{"text":"{}","thoughtSignature":"YWJjZA=="}]}}]});
+    let read = |value: &Value| decode(value.to_string().as_bytes());
+    assert_eq!(read(&v).unwrap(), "{}");
+    for (path, field) in [
+        ("/modelStatus", json!({"modelStage":"PREVIEW"})),
+        ("/modelStatus", json!(null)),
+        (
+            "/candidates/0/content/parts/0/thoughtSignature",
+            json!(null),
+        ),
+        ("/candidates/0/content/parts/0/thoughtSignature", json!({})),
+        ("/candidates/0/content/parts/0/thoughtSignature", json!("")),
+        (
+            "/candidates/0/content/parts/0",
+            json!({"text":"{}", "thought":true}),
+        ),
+        (
+            "/candidates/0/content/parts/0",
+            json!({"text":"{}", "functionCall":{}}),
+        ),
+        ("/candidates/0/content/role", json!("user")),
+    ] {
+        let mut bad = v.clone();
+        *bad.pointer_mut(path).unwrap() = field;
+        assert!(read(&bad).is_err(), "{path}");
+    }
+    let mut blocked = v.clone();
+    blocked["candidates"][0]["safetyRatings"] = json!([{"blocked":true}]);
+    assert!(read(&blocked).is_err());
 }
 
 #[cfg(all(test, not(target_os = "android")))]

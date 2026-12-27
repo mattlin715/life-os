@@ -17,6 +17,8 @@ assert tree.get(a+'versionName')==config['version']=='0.4.2'
 assert int(tree.get(a+'versionCode'))==config['bundle']['android']['versionCode']==21
 application=tree.find('application')
 assert all(application.get(a+key)=='false' for key in ('allowBackup','usesCleartextTraffic'))
+assert application.get(a+'debuggable','false')=='false', 'debuggable Android application'
+assert [(w['label'], w.get('devtools')) for w in config['app']['windows']]==[('main',False)], 'WebView debugging not explicitly disabled'
 permissions={node.get(a+'name') for node in tree if node.tag.startswith('uses-permission')}
 assert 'android.permission.INTERNET' in permissions
 assert permissions<={'android.permission.INTERNET',app_id+'.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'}
@@ -27,4 +29,4 @@ for node in application:
     if node.get(a+'exported')=='true':
         assert node.get(a+'name')==app_id+'.MainActivity' or node.get(a+'permission')=='android.permission.DUMP'
         assert not node.findall('intent-filter/data')
-print('Core 0.4.2 vc21 merged debug manifest, app permissions, backup and local WebView ACL verified')
+print('Core 0.4.2 vc21 merged manifest, debugging disabled in manifest and Tauri config, app permissions, backup and local WebView ACL verified')

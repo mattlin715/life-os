@@ -13,7 +13,7 @@
       "capabilities": ["v15-core"],
       "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'"
     },
-    "windows": [{"label":"main","title":"Life OS Core"}]
+    "windows": [{"label":"main","title":"Life OS Core","devtools":false}]
   },
   "bundle": {"active":false,"android":{"versionCode":21},"icon":["icons/icon.png"]}
 }

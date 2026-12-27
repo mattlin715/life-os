@@ -73,6 +73,14 @@ text = text.replace('android {', 'android {\n    ndkVersion = "30.0.16248370"\n 
 text = text.replace('    defaultConfig {', '    defaultConfig {\n        ndk { abiFilters.add("arm64-v8a") }', 1)
 text = text.replace('manifestPlaceholders["usesCleartextTraffic"] = "true"',
                     'manifestPlaceholders["usesCleartextTraffic"] = "false"')
+if a.full:
+    # Use the existing non-production signing path without exposing a debugger
+    # on an APK that can receive a founder-supplied credential.
+    for setting in ('isDebuggable', 'isJniDebuggable'):
+        original = f'{setting} = true'
+        if text.count(original) != 1:
+            raise SystemExit(f'Unexpected Core scaffold debugger setting: {setting}')
+        text = text.replace(original, f'{setting} = false')
 build.write_text(text)
 # Standalone Gradle packaging must use the same version as the A config rather
 # than the generated scaffold's fallback versionCode=1 / versionName=1.0.

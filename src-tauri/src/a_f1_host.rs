@@ -24,6 +24,9 @@ mod transactions;
 #[path="full_ledger.rs"]
 mod ledger;
 #[cfg(feature="android-v15-full")]
+#[path="full_gemini.rs"]
+mod gemini;
+#[cfg(feature="android-v15-full")]
 #[path="full_compare.rs"]
 mod compare;
 #[cfg(feature="android-v15-full")]

@@ -755,6 +755,32 @@ pub(super) async fn answers(owner: &Owner, target: Target) -> Result<Value, Migr
 pub(super) mod examples {
     use super::*;
     #[test]
+    fn gemini_metadata_reflection() {
+        let v = json!({"modelVersion":MODEL,"modelStatus":{"modelStage":"STABLE","message":"metadata"},
+            "candidates":[{"finishReason":"STOP","content":{"role":"model",
+            "parts":[{"text":"{}","thoughtSignature":"YWJjZA=="}]}}]});
+        let read = |value: &Value| extract(value.to_string().as_bytes());
+        assert_eq!(read(&v).unwrap(), b"{}");
+        for (path, field) in [
+            ("/modelStatus", json!({"modelStage":"PREVIEW"})),
+            ("/modelStatus", json!(null)),
+            ("/candidates/0/content/parts/0/thoughtSignature", json!(null)),
+            ("/candidates/0/content/parts/0/thoughtSignature", json!({})),
+            ("/candidates/0/content/parts/0/thoughtSignature", json!("")),
+            ("/candidates/0/content/parts/0", json!({"text":"{}", "thought":true})),
+            ("/candidates/0/content/parts/0", json!({"text":"{}", "functionCall":{}})),
+            ("/candidates/0/content/role", json!("user")),
+        ] {
+            let mut bad = v.clone();
+            *bad.pointer_mut(path).unwrap() = field;
+            assert!(read(&bad).is_err(), "{path}");
+        }
+        let mut blocked = v.clone();
+        blocked["candidates"][0]["safetyRatings"] = json!([{"blocked":true}]);
+        assert!(read(&blocked).is_err());
+    }
+
+    #[test]
     fn provider_contract_refuses_unverified_model_and_shape() {
         let mut v = json!({"modelVersion":MODEL,"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":"{}"}]}}]});
         assert_eq!(extract(v.to_string().as_bytes()).unwrap(), b"{}");
@@ -967,26 +993,9 @@ pub(super) async fn post_gemini(
     Ok(bytes)
 }
 fn extract(bytes: &[u8]) -> Result<Vec<u8>, MigrationError> {
-    let envelope: Value = serde_json::from_slice(bytes).map_err(|_| invalid())?;
-    let candidates = envelope["candidates"].as_array().ok_or_else(invalid)?;
-    if candidates.len() != 1
-        || candidates[0]["finishReason"] != "STOP"
-        || envelope["modelVersion"] != MODEL
-        || !envelope["promptFeedback"]["blockReason"].is_null()
-    {
-        return Err(invalid());
-    }
-    let parts = candidates[0]["content"]["parts"]
-        .as_array()
-        .ok_or_else(invalid)?;
-    if parts.len() != 1 || parts[0].as_object().map(|o| o.len()) != Some(1) {
-        return Err(invalid());
-    }
-    let s = parts[0]["text"].as_str().ok_or_else(invalid)?;
-    if s.len() > 32768 {
-        return Err(invalid());
-    }
-    Ok(s.as_bytes().to_vec())
+    gemini::text(bytes, MODEL, gemini::Purpose::Single)
+        .map(String::into_bytes)
+        .ok_or_else(invalid)
 }
 #[cfg(target_os = "android")]
 impl Session {
