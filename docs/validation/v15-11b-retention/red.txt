@@ -1,0 +1,7 @@
+Baseline fd255691ce0e1796b8780dbcb626704a6a8ca4f9 with the regression tests
+Linux host comparison_cleanup_exact_terminal_only, exit 101
+called `Result::unwrap()` on an `Err` value: Error("unknown variant `clear_audit`, expected one of `draft`, `select_draft`, `save_draft`, `recurrence`, `change`, `perspective`, `preview`, `cancel`, `accept`, `reject`, `list`, `edit`, `remove`, `purge`", line: 0, column: 0)
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 323 filtered out; finished in 5.70s
+Chromium transport, exit 1
+AssertionError: Locator expected to have count '7'
+Actual value: 0
