@@ -1,0 +1,34 @@
+Branch codex/v15-android-full-experience
+Product and origin after push b2279254e30634600e71757207c6b47e8d914d34
+Linux extracted host, exit 0
+7b94553b2f7832af87b7b868a856e86c280b1080f162241bddb7ab9bad24d571  /dev/shm/expiry-final
+/dev/shm/expiry-final: OK
+a066c36a51c863c437a9a627990434729cc69182e77a6ac307a4c6200bb68600  src-tauri/Cargo.lock
+053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58  src-tauri/schema/schema_a_f1.sql
+739b4f34735483db0bc58a6bac5967be12bda826a7efa22e00d3326163b63845  src-tauri/schema/schema_core_15002.sql
+5208f09b4c813ac835196d4507a193b80afe1bb0afc346e6b8b194cf979ef28b  src-tauri/schema/schema_core_15003.sql
+374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2  src-tauri/schema/schema_core_15004.sql
+/dev/shm/p4host/Cargo.lock: OK
+Fixed binary hash and extracted source verification, exit 0
+Synthetic selection isolation on fresh host, exit 0
+Schema and DDL refusal fixtures, exit 0
+TypeScript noEmit, exit 0
+Vitest --run --maxWorkers=1, exit 0
+ Test Files  69 passed (69)
+      Tests  651 passed (651)
+   Duration  119.73s (transform 10.21s, setup 0ms, collect 25.33s, tests 8.32s, environment 71ms, prepare 27.98s)
+Vite android-v15-full rebuild and recursive diff after commit, exit 0
+Android arm64 --locked build, source/schema/dist comparisons and assets, exit 0
+warning: `life-os` (lib) generated 122 warnings
+    Finished `dev` profile [unoptimized] target(s) in 2m 43s
+/dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, for Android 24, built by NDK r30 (16248370), not stripped
+46d715e07ce51cfc461d66907f0f42a5fa172af264e2057eeb72e1944527d1a5  /dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so
+17 /workspace/full/p4/embed36.log
+Product source files
+6229e544eb2e43cf79d32375f0a381acc20ba77bececd3856c17d6cbdfffd7f1  src-tauri/src/full_compare.rs
+0e1f571d2963af8f2578c883cb969f5f14d90bc6b95db44f5c063f8d7055e96d  src-tauri/src/full_compare_store.rs
+0ecbb7dea191a6a3502b9456f873bcffe9a79a666fc943d16e232735e462dc00  src-tauri/src/full_draft.rs
+72a324f9870f9f0ddf7bd12c882435027854337e63c46c00e1aeb463d9d20af8  src-tauri/src/full_exchange.rs
+4777bdb66ef6cb1c736dcedde61e1a9cbb6cf15f6fe091c664f0972e94a22608  src/android-v15-full/v15/conversation.jsx
+9ad5e326cdc8e6fe1bd5228cb807b48cc4e33469d79774f3aa7510b99c7425de  tests/android-full/phone_draft.py
+75639e85a36e79c990be869cd29cdeee8ef3fb9ee4d864ddf88f3007e55955f1  tests/android-full/isolated_selection.py

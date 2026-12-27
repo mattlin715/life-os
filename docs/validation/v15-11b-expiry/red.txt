@@ -1,0 +1,7 @@
+Baseline b00bdfc69a15820d0234ff0aa093c42bd8e88763 with the regression tests
+Linux host comparison_deadline_requires_both_clocks, exit 101
+elapsed UTC reached disclosure deadline
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 325 filtered out; finished in 0.00s
+Chromium draft with back during a delayed reply, exit 1
+AssertionError: Locator expected to have count '0'
+Actual value: 1

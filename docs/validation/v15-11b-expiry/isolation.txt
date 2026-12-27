@@ -1,0 +1,7 @@
+PASS correction removes the archive and preserves the accepted reading locally
+PASS only selected inputs in order, fresh aliases, no prior content preview 2
+PASS only selected inputs in order, fresh aliases, no prior content perspective 2
+PASS only selected inputs in order, fresh aliases, no prior content draft 2
+PASS only selected inputs in order, fresh aliases, no prior content recurrence 5
+PASS only selected inputs in order, fresh aliases, no prior content change 5
+PASS cancelled previews leave no new attempt, adoption, archive or content in receipts
