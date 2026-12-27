@@ -563,6 +563,12 @@ pub(crate) enum Command {
         confirmed: bool,
     },
     List {},
+    ClearAudit {
+        id: String,
+        outcome: String,
+        expiry: i64,
+        confirmed: bool,
+    },
     Edit {
         id: String,
         head: String,
@@ -714,6 +720,13 @@ impl Session {
                 revision,
                 confirmed: true,
             } => commit(owner, Write::Purge(id, head, revision)).await?,
+            // Account maintenance remains available when generation is disabled.
+            Command::ClearAudit {
+                id,
+                outcome,
+                expiry,
+                confirmed: true,
+            } => commit(owner, Write::ClearAudit(id, outcome, expiry)).await?,
             _ if !ENABLED => return Err(fail("core_comparison_disabled")),
             Command::Edit {
                 id,

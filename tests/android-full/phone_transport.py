@@ -53,6 +53,48 @@ def check_transport(page, disclose, press, ready, document, tap):
         print('PASS distinct service, unknown, invalid, no hypothesis, user rejection labels', lang)
     assert {a['packet']: a['outcome'] for a in document()['comparisonAttempts']} == attempts
 
+    dialog.get_by_label('出處說明語言').select_option('zh-TW')
+    def clear(scope):
+        return scope.get_by_role('button', name='提前清除此筆紀錄', exact=True)
+
+    unknown = rows.filter(has_text='結果未知，請勿重送')
+    rejected = rows.filter(has_text='本人拒絕')
+    expect(clear(unknown)).to_have_count(0)
+    expect(clear(rows.filter(has_text='兩個片刻的差異'))).to_have_count(7)
+    clear(rejected).click()
+    expect(clear(rejected)).to_be_disabled()
+    clear(rows.filter(has_text='沒有提出看法')).click()
+    expect(rejected.get_by_role('button', name='確認清除此筆紀錄')).to_have_count(0)
+    for lang, label, confirm in [
+        ('en', 'Clear this log entry early', 'Confirm clearing this entry'),
+        ('ja', 'この履歴を期限前に消去', 'この履歴の消去を確定'),
+    ]:
+        dialog.get_by_label('出處說明語言').select_option(lang)
+        expect(dialog.get_by_role('button', name=confirm)).to_have_count(0)
+        buttons = rows.get_by_role('button', name=label, exact=True)
+        expect(buttons).to_have_count(7)
+        buttons.first.click()
+        expect(dialog.get_by_role('button', name=confirm)).to_have_count(1)
+    dialog.get_by_label('出處說明語言').select_option('zh-TW')
+    expect(dialog.get_by_role('button', name='確認清除此筆紀錄')).to_have_count(0)
+    print('PASS switching entries and languages revokes previous confirmation in zh-TW, en and ja')
+    clear(rejected).click()
+    press('取消清除')
+    assert len(document()['comparisonAttempts']) == len(attempts)
+    clear(rejected).click()
+    summary.click()
+    summary.click()
+    expect(dialog.get_by_role('button', name='確認清除此筆紀錄')).to_have_count(0)
+    clear(rejected).click()
+    press('確認清除此筆紀錄')
+    expect(rejected).to_have_count(0, timeout=15000)
+    expect(unknown).to_have_count(1)
+    after = document()
+    assert {a['packet']: a['outcome'] for a in after['comparisonAttempts']} == {
+        packet: outcome for packet, outcome in attempts.items() if outcome != 'rejected'}
+    assert len(after['sources']) == 2
+    print('PASS clear only selected audit after cancellation and collapse, unknown protected')
+
 
 def check_native_boundary(native):
     """Use the closed native command, bypassing the scripted service responses."""
@@ -60,6 +102,13 @@ def check_native_boundary(native):
         return native('v15_core', {'request': dict(op=op, **fields)}, expect_refusal=refuse)
 
     before = call('inspect')
+    unknown = next(a for a in before['comparisonAttempts'] if a['outcome'] == 'uncertain')
+    clear = dict(action='clear_audit', id=unknown['id'], outcome='uncertain',
+                 expiry=unknown['expiry'], confirmed=True)
+    call('comparison', request=clear, refuse='core_comparison_changed')
+    call('comparison', request={**clear, 'outcome':'failed'}, refuse='core_comparison_changed')
+    call('comparison', request={**clear, 'all':True}, refuse='core_invalid_command')
+    print('PASS unknown audit, forged outcome and unrecognized bulk request refused')
     pins = [dict(id=r['source_id'], revision=r['id'])
             for r in before['sourceRevisions'] if r['is_current']]
     assert len(pins) == 2

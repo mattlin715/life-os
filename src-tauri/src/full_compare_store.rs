@@ -9,6 +9,7 @@ pub(in super::super) enum Write {
     Remove(String, String),
     Purge(String, String, String),
     Cleanup(Vec<String>),
+    ClearAudit(String, String, i64),
     Expire(Vec<String>),
     CleanupFailure(Vec<String>, String),
 }
@@ -21,7 +22,10 @@ impl Write {
             Self::Edit(id, ..) => ("p4_revise", id.as_str()),
             Self::Remove(id, _) => ("p4_remove", id.as_str()),
             Self::Purge(id, ..) => ("p4_purge", id.as_str()),
-            Self::Cleanup(_) | Self::Expire(_) | Self::CleanupFailure(..) => ("p4_cleanup", ""),
+            Self::ClearAudit(..)
+            | Self::Cleanup(_)
+            | Self::Expire(_)
+            | Self::CleanupFailure(..) => ("p4_cleanup", ""),
         };
         (
             kind.into(),
@@ -82,6 +86,23 @@ impl Write {
                     if n != 1 {
                         return Err(stale());
                     }
+                }
+            }
+            Self::ClearAudit(id, outcome, expiry) => {
+                // The owner verifies the graph first. Accept only terminal rows
+                // with no live references. Unknown delivery is never a decision.
+                let eligible:i64=sqlx::query_scalar(
+                    "SELECT count(*) FROM p4_attempt a
+                     WHERE a.id=? AND a.outcome=? AND a.expiry=? AND a.retries=0
+                     AND a.outcome IN ('failed','cancelled','stale','invalid','insufficient','none','rejected','expired','removed')
+                     AND unixepoch() >= max(a.consumed,coalesce(a.generated,0),coalesce(a.closed,0))
+                     AND unixepoch() < a.expiry
+                     AND NOT EXISTS(SELECT 1 FROM p4_input WHERE attempt=a.id)
+                     AND NOT EXISTS(SELECT 1 FROM p4_adoption WHERE attempt=a.id)
+                     AND NOT EXISTS(SELECT 1 FROM p4_hypothesis WHERE attempt=a.id)"
+                ).bind(id).bind(outcome).bind(expiry).fetch_one(c).await.map_err(sql_fail)?;
+                if eligible != 1 {
+                    return Err(stale());
                 }
             }
             Self::Expire(ids) => {
@@ -216,6 +237,12 @@ impl Write {
             Self::CleanupFailure(ids, reason) => {
                 for id in ids {
                     if sqlx::query("UPDATE p4_attempt SET retries=retries+1,cleanup_error=? WHERE id=? AND expiry<=?").bind(reason).bind(id).bind(t).execute(&mut *c).await.map_err(sql_fail)?.rows_affected()!=1{return Err(stale())}
+                }
+            }
+            Self::ClearAudit(id,outcome,expiry) => {
+                if sqlx::query("DELETE FROM p4_attempt WHERE id=? AND outcome=? AND expiry=? AND expiry>unixepoch()")
+                    .bind(id).bind(outcome).bind(expiry).execute(c).await.map_err(sql_fail)?.rows_affected()!=1 {
+                    return Err(stale());
                 }
             }
             Self::Cleanup(ids) => {

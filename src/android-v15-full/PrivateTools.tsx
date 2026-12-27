@@ -24,6 +24,17 @@ export interface Snapshot {
   reviewEvents: Row[];
   lifecycleEvents: Row[];
 }
+const terminalOutcomes = new Set([
+  "failed",
+  "cancelled",
+  "stale",
+  "invalid",
+  "insufficient",
+  "none",
+  "rejected",
+  "expired",
+  "removed",
+]);
 const request = <T,>(op: string, fields = {}) =>
   invoke<T>("v15_core", { request: { op, ...fields } });
 const statusText = {
@@ -47,8 +58,31 @@ export function PrivateTools({
   const [query, find] = useState("");
   const [authority, choose] = useState("all");
   const [history, show] = useState("any");
+  const [clearing, selectAudit] = useState<Row | null>(null);
+  useEffect(() => {
+    const cancel = () => selectAudit(null);
+    document.addEventListener("visibilitychange", cancel);
+    return () => document.removeEventListener("visibilitychange", cancel);
+  }, []);
+  function clearAudit(row: Row) {
+    if (clearing !== row || !doc?.comparisonAttempts.includes(row)) return;
+    void run(async () => {
+      await request("comparison", {
+        request: {
+          action: "clear_audit",
+          id: row.id,
+          outcome: row.outcome,
+          expiry: row.expiry,
+          confirmed: true,
+        },
+      });
+      set(await request<Snapshot>("inspect"));
+      return nameOf("auditCleared", lang);
+    });
+  }
   async function run(job: () => Promise<string>) {
     if (busy) return;
+    selectAudit(null);
     lock(true);
     say("");
     try {
@@ -221,7 +255,10 @@ export function PrivateTools({
                 出處說明語言
                 <select
                   value={lang}
-                  onChange={(e) => language(e.target.value as typeof lang)}
+                  onChange={(e) => {
+                    selectAudit(null);
+                    language(e.target.value as typeof lang);
+                  }}
                 >
                   <option value="zh-TW">繁體中文</option>
                   <option value="en">English</option>
@@ -248,13 +285,19 @@ export function PrivateTools({
                 );
               })}
               <details>
-                <summary>審閱與傳送紀錄</summary>
+                <summary onClick={() => selectAudit(null)}>
+                  審閱與傳送紀錄
+                </summary>
                 {doc.comparisonAttempts.length +
                   doc.attempts.length +
                   doc.reviewEvents.length +
                   doc.lifecycleEvents.length ===
                   0 && <p>尚無紀錄。</p>}
                 {doc.comparisonAttempts.map((a) => {
+                  const canClear =
+                    typeof a.expiry === "number" &&
+                    a.retries === 0 &&
+                    terminalOutcomes.has(String(a.outcome));
                   const outcome =
                     (
                       {
@@ -283,6 +326,36 @@ export function PrivateTools({
                           <br />
                           {nameOf("retryCleanup", lang)} · {a.cleanup_error} ·{" "}
                           {a.retries}
+                        </>
+                      )}
+                      {canClear && (
+                        <>
+                          <br />
+                          <button
+                            disabled={busy || clearing === a}
+                            onClick={() => selectAudit(a)}
+                          >
+                            {nameOf("clearAudit", lang)}
+                          </button>
+                          {clearing === a && (
+                            <>
+                              <br />
+                              {nameOf("clearScope", lang)}
+                              <br />
+                              <button
+                                disabled={busy}
+                                onClick={() => selectAudit(null)}
+                              >
+                                {nameOf("cancelClear", lang)}
+                              </button>
+                              <button
+                                disabled={busy}
+                                onClick={() => clearAudit(a)}
+                              >
+                                {nameOf("confirmClear", lang)}
+                              </button>
+                            </>
+                          )}
                         </>
                       )}
                     </p>

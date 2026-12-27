@@ -178,6 +178,13 @@ async fn comparison_disconnect_unknown_reopen_no_replay() {
     assert!(send(&api, &token).await.is_err());
     assert!(accept(&api, &token).await.is_err());
     let doc = api.snapshot(None).await.unwrap();
+    assert!(action(&api, clear_audit(&doc["comparisonAttempts"][0]))
+        .await
+        .is_err());
+    assert_eq!(
+        api.snapshot(None).await.unwrap()["comparisonAttempts"],
+        doc["comparisonAttempts"]
+    );
     assert_eq!(doc["comparisonAttempts"][0]["outcome"], "uncertain");
     assert_eq!(doc["comparisonArchives"], json!([]));
     assert_eq!(doc["comparisonInputs"], json!([]));
@@ -989,4 +996,161 @@ async fn comparison_review_user_edits_are_not_generated_claims() {
     assert!(doc["hypothesisRevisions"]
         .to_string()
         .contains("user_edited"));
+}
+
+fn clear_audit(a: &Value) -> Value {
+    json!({"action":"clear_audit","id":a["id"],"outcome":a["outcome"],"expiry":a["expiry"],"confirmed":true})
+}
+
+#[tokio::test]
+async fn comparison_cleanup_exact_terminal_only() {
+    let (_t, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = pins(&api).await;
+    let token = preview(&api, &m).await;
+    send(&api, &token).await.unwrap();
+    let doc = api.snapshot(None).await.unwrap();
+    let candidate = clear_audit(&doc["comparisonAttempts"][0]);
+    assert!(action(&api, candidate.clone()).await.is_err());
+    action(
+        &api,
+        json!({"action":"reject","token":token,"confirmed":true}),
+    )
+    .await
+    .unwrap();
+    let rejected = api.snapshot(None).await.unwrap();
+    let row = &rejected["comparisonAttempts"][0];
+    let clear = clear_audit(row);
+    assert!(action(&api, candidate).await.is_err());
+    for (field, bad) in [
+        ("confirmed", json!(false)),
+        ("outcome", json!("expired")),
+        ("id", json!("missing")),
+        ("expiry", json!(row["expiry"].as_i64().unwrap() + 1)),
+    ] {
+        let mut wrong = clear.clone();
+        wrong[field] = bad;
+        assert!(action(&api, wrong).await.is_err());
+    }
+    let another = preview(&api, &m).await;
+    send(&api, &another).await.unwrap();
+    accept(&api, &another).await.unwrap();
+    let before = api.snapshot(None).await.unwrap();
+    let accepted = before["comparisonAttempts"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|a| a["outcome"] == "accepted")
+        .unwrap();
+    let mut forbidden = clear.clone();
+    forbidden["id"] = accepted["id"].clone();
+    assert!(action(&api, forbidden).await.is_err());
+    let (a, b) = tokio::join!(action(&api, clear.clone()), action(&api, clear.clone()));
+    assert_ne!(a.is_ok(), b.is_ok());
+    assert!(api
+        .snapshot(Some((
+            before["exportedAt"].as_str().unwrap(),
+            before["manifest"]["bundleDigest"].as_str().unwrap()
+        )))
+        .await
+        .is_err());
+    drop(api);
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    assert!(action(&api, clear).await.is_err());
+    let after = api.snapshot(None).await.unwrap();
+    assert_eq!(after["comparisonAttempts"], json!([accepted]));
+    for key in [
+        "sources",
+        "sourceRevisions",
+        "hypotheses",
+        "comparisonInputs",
+        "comparisonArchives",
+        "hypothesisTexts",
+    ] {
+        assert_eq!(before[key], after[key]);
+    }
+}
+#[tokio::test]
+async fn comparison_cleanup_pending_rollback_and_ack_loss() {
+    use transactions::{Fault, Request};
+    let (_t, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let token = preview(&api, &pins(&api).await).await;
+    send(&api, &token).await.unwrap();
+    action(
+        &api,
+        json!({"action":"reject","token":token,"confirmed":true}),
+    )
+    .await
+    .unwrap();
+    let before = api.snapshot(None).await.unwrap();
+    let row = &before["comparisonAttempts"][0];
+    let change = || {
+        Request::Compare(Box::new(compare::Write::ClearAudit(
+            row["id"].as_str().unwrap().into(),
+            "rejected".into(),
+            row["expiry"].as_i64().unwrap(),
+        )))
+    };
+    let h = api.owner.begin(&change()).await.unwrap();
+    assert_eq!(
+        api.owner
+            .submit(&h, change(), &api::clock().unwrap(), Fault::AfterP)
+            .await
+            .err()
+            .unwrap()
+            .code,
+        "a_injected_after_p_unknown"
+    );
+    drop(api);
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    let op = api
+        .owner
+        .operations()
+        .await
+        .unwrap()
+        .into_iter()
+        .find(|r| r.view.state == "unknown" && r.kind == "p4_cleanup")
+        .unwrap()
+        .view
+        .op_id;
+    assert!(action(&api, clear_audit(row)).await.is_err());
+    assert_eq!(
+        api.snapshot(None).await.unwrap()["comparisonAttempts"],
+        before["comparisonAttempts"]
+    );
+    assert_eq!(api.resolve(&op).await.unwrap()["state"], "not_applied");
+    for (fault, code) in [
+        (Fault::BeforeCommit, "a_injected_before_commit"),
+        (Fault::AfterCommitAck, "a_ack_lost_unknown"),
+    ] {
+        let h = api.owner.begin(&change()).await.unwrap();
+        let err = api
+            .owner
+            .submit(&h, change(), &api::clock().unwrap(), fault)
+            .await
+            .err()
+            .unwrap();
+        assert_eq!(err.code, code);
+        if fault == Fault::BeforeCommit {
+            assert_eq!(
+                api.snapshot(None).await.unwrap()["comparisonAttempts"],
+                before["comparisonAttempts"]
+            );
+        }
+    }
+    drop(api);
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    assert_eq!(
+        api.snapshot(None).await.unwrap()["comparisonAttempts"],
+        json!([])
+    );
+    let ops = api.owner.operations().await.unwrap();
+    assert_eq!(
+        ops.iter()
+            .filter(|o| o.kind == "p4_cleanup" && o.view.state == "committed_current")
+            .count(),
+        1
+    );
+    assert!(action(&api, clear_audit(row)).await.is_err());
 }

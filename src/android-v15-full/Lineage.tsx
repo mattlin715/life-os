@@ -82,6 +82,27 @@ const words = {
     "Cleanup pending, will recheck next time",
     "消去未完了。次回再確認",
   ],
+  clearAudit: [
+    "提前清除此筆紀錄",
+    "Clear this log entry early",
+    "この履歴を期限前に消去",
+  ],
+  clearScope: [
+    "只清除這筆傳送紀錄，無法復原。片刻、理解與操作收據會保留。已送出的內容無法撤回，已匯出的副本不受影響。",
+    "This permanently clears only this log entry. Moments, understandings and operation receipts remain. It cannot recall sent content or change exported copies.",
+    "この送信履歴だけを消去します。元に戻せません。ひとこま、理解、操作の記録は残ります。送信の取り消しや、書き出したコピーの変更はできません。",
+  ],
+  cancelClear: ["取消清除", "Cancel clearing", "消去をキャンセル"],
+  confirmClear: [
+    "確認清除此筆紀錄",
+    "Confirm clearing this entry",
+    "この履歴の消去を確定",
+  ],
+  auditCleared: [
+    "已清除這筆傳送紀錄。",
+    "Log entry cleared.",
+    "送信履歴を1件消去しました。",
+  ],
   retainedUntil: ["預定清理", "Scheduled cleanup", "消去予定"],
   sent: ["已送出並取得回覆", "Sent and answered", "送信・応答済み"],
   failed: ["未取得可用回覆", "No usable reply", "利用できる応答なし"],
