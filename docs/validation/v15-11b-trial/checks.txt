@@ -1,0 +1,28 @@
+Final manifest checks applied to existing scaffold
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: debuggable Android application
+exit 1
+Offline assembly, required Android lint dependencies
+Execution failed for task ':tauri-android:generateDebugLintModel'.
+> Could not resolve all files for configuration ':tauri-android:debugRuntimeClasspath'.
+   > Could not download emoji2-views-helper-1.2.0.aar (androidx.emoji2:emoji2-views-helper:1.2.0): No cached version available for offline mode
+   > Could not download emoji2-1.2.0.aar (androidx.emoji2:emoji2:1.2.0): No cached version available for offline mode
+   > Could not download lifecycle-process-2.4.1.aar (androidx.lifecycle:lifecycle-process:2.4.1): No cached version available for offline mode
+   > Could not download concurrent-futures-1.0.0.jar (androidx.concurrent:concurrent-futures:1.0.0): No cached version available for offline mode
+exit 1
+Final ARM64
+warning: `life-os` (lib) generated 122 warnings
+    Finished `dev` profile [unoptimized] target(s) in 50.32s
+exit 0
+> Task :app:lintVitalDebug
+BUILD SUCCESSFUL in 1m 40s
+89 actionable tasks: 34 executed, 55 up-to-date
+exit 0
+aapt AndroidManifest.xml from final APK
+      A: android:allowBackup(0x01010280)=(type 0x12)0x0
+      A: android:usesCleartextTraffic(0x010104ec)=(type 0x12)0x0
+No explicit debuggable, testOnly or profileable attribute in the APK.
+            isDebuggable = false
+            isJniDebuggable = false
+Offline checklist
+320px / 18 pending, 4 states, CSV 18x8, fresh start, resume, overwrite refused, 0 network requests. No human result recorded.

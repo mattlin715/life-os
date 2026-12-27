@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Life OS ｜ 14B 本人查核單</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 16px 80px;max-width:820px;font:16px/1.65 system-ui,sans-serif;background:#f6f5f0;color:#253633}h1{font-size:1.65rem;margin:.35em 0}h2{font-size:1.18rem}small{color:#466457}article,details{border:1px solid #d4dcd4;background:#fff;padding:14px 18px;border-radius:12px;margin:12px 0}p{margin:.5em 0 1em}summary{font-weight:bold;cursor:pointer}label{display:block;margin:.4em 0}button,select,input{font:inherit;padding:8px;border:1px solid #85968c;border-radius:7px;max-width:100%;background:white;color:inherit}button{background:#215449;color:white;cursor:pointer}header{position:sticky;top:0;background:#f6f5f0;padding:8px 0;border-bottom:1px solid #b8c6be}strong{color:#944418}.lang{display:flex;gap:10px;flex-wrap:wrap}.lang select{display:block}ol{padding-left:1.25rem}li{margin-bottom:10px}code{overflow-wrap:anywhere}input{width:100%}@media print{header{position:static}button,#resume{display:none}article{break-inside:avoid}}
+</style>
+<small>LIFE OS　／　V15　·　僅本人　·　全新合成 15004</small>
+<h1>14B 本人查核單</h1>
+<strong>提案待核。vc21 不能做跨片刻查核。</strong>
+<p>收到獲准的受限版和核對清單後才開始。本頁只記錄你的判斷，不連線、不呼叫 Gemini、不寫入 App，也不會自動保存。不要輸入金鑰或正文。每換一份 APK 就另開一張。</p>
+<details open><summary>第一次先做這三步</summary><ol>
+<li>在乾淨的 ARM64 測試裝置核對版本、檔案摘要與簽章。若提示更新，立即停止。確認測試專案未啟用付費，服務條款和額度適用。金鑰只在 App「設定 → AI 服務與金鑰 → 輸入或更新金鑰」的原生視窗輸入。</li>
+<li>留下合成片刻「搭模型時，我沒開口請人幫忙。」按「陪我想一想」，先展開分享內容，再取消。確認服務用量未增加。重新預覽，核對僅此一筆，再親自同意送出一次。內容應切合原句，無捏造。若只顯示金鑰已存、錯誤或逾時，停止並查傳送紀錄。</li>
+<li>等兩件差異開放後，另存「排練時，我開口請人翻譜，夥伴答應了。」到「選幾個片刻，一起看看」，選兩筆，按「一起看看」和「是兩件不同的事，查看分享內容」。核對兩個版本與用途後才按「同意分享並一起看看」。可以沒有結論。若有差異，要能回到兩句原文，不能把你說成一向不求助。</li>
+</ol></details>
+<header><b id="count" aria-live="polite"></b></header>
+<h2>每列都用三種說明語言做一次</h2>
+<p>在設定切換一起回看的說明語言。核對分享、同意、判讀和拒絕，單改日期不算。每個分支都做到且看得懂，才選通過。部分尚未開放就留待驗。</p>
+<main></main>
+<section id="resume">
+<h2>中途保存</h2>
+<p>下載本機 CSV 後，在檔名另記受限版號和日期。另記不含正文的落差與重驗結果。要在同一版本接續，請保留以下 18 位進度碼。它只記選項，不能當成驗收證據。</p>
+<label>本次進度碼<input id="key" readonly></label>
+<button id="export">下載 18 格紀錄</button>
+<details><summary>接續同一版本的進度</summary><label>貼上原有的 18 位數字<input id="prior" inputmode="numeric" maxlength="18" autocomplete="off"></label><button id="load">載入到空白查核單</button><p role="status" id="msg"></p></details>
+</section>
+<p>發現未選內容外送、重送、引文錯、來源復活、意外扣款或金鑰外露，立即停用並撤銷測試金鑰。待確認的操作只查回，不重送。完成查核不會開啟正式功能。</p>
+<script>
+const items=[
+["這次分享什麼？","從片刻、帶著理解回看、後來片刻各進一次。先加入再移除一項，展開分享。能指出包含與排除的內容、作者、版本、唯一用途、Google 模型、費用與送出後不能撤回的風險。理解不自動帶出母片刻。"],
+["哪一步才送出？","先取消，再換一個來源。舊預覽不能使用。核對新預覽，一次明確同意只送這一份。取消、翻頁、閱讀和保存都不能傳送。"],
+["我能不同意嗎？","逐句看差異、反例、另一解釋與未知。反駁時不讓舊推論混進新請求。理解不是新事件。缺反例不得捏造，無假設不等於錯誤，但沒看到候選就先留待驗。"],
+["究竟留下了什麼？","分次試只存理解、採用起草再復原、拒絕、原樣接受與改後接受。重開查出處，分得清本人、AI 和修改版本。未接受內容不留。"],
+["更正、刪除會影響誰？","只操作專用合成記錄。更正一筆來源，再刪除最後來源，查看一起回看的看法與本機匯出。應標示失效，舊文不得從副本復活。刪除假設不連帶刪除其他片刻。"],
+["停用之後還能做什麼？","停用測試通道並重開，查看傳送失敗或未知、清理與查回。仍能閱讀、匯出、刪除，不能暗中重送或重用。完成全部試驗後清除 App 內測試金鑰並在 Google 撤銷。"]
+];
+const langs=["繁中","English","日本語"],states=["待驗","通過","未通過","需重驗"];
+const el=id=>document.getElementById(id), all=[];
+function add(parent,tag,text){let child=document.createElement(tag);child.textContent=text;parent.append(child);return child}
+items.forEach(([title,body],i)=>{
+let card=add(document.querySelector("main"),"article","");add(card,"b",(i+1)+"　"+title);add(card,"p",body);let line=add(card,"div","");line.className="lang";
+langs.forEach(lang=>{let sel=add(add(line,"label",lang),"select","");states.forEach(s=>sel.add(new Option(s)));sel.onchange=update;all.push(sel)})});
+function update(){let v=all.map(s=>s.selectedIndex);el("key").value=v.join("");el("count").textContent="通過 "+v.filter(x=>x===1).length+" / 18　待驗 "+v.filter(x=>!x).length+"　未通過或需重驗 "+v.filter(x=>x>=2).length}
+el("load").onclick=()=>{let s=el("prior").value;if(!/^[0-3]{18}$/.test(s)||all.some(x=>x.selectedIndex)){el("msg").textContent="請用空白查核單和原始進度碼。";return}all.forEach((x,i)=>x.selectedIndex=Number(s[i]));update();el("msg").textContent="已載入，請核對同一版本。"};
+el("export").onclick=()=>{let rows=[["編號","本人操作","語言","判斷","版本","實際結果","理解落差","修正後再驗"],...all.map((x,i)=>[1+Math.floor(i/3),items[Math.floor(i/3)][0],langs[i%3],x.value,"","","",""])];
+let link=document.createElement("a");link.href=URL.createObjectURL(new Blob(["\uFEFF"+rows.map(r=>r.join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));link.download="Life-OS-14B.csv";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)};
+update();
+</script></html>
