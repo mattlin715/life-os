@@ -5,99 +5,99 @@ Status: in_progress
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: senior_product_engineer
-- Repository HEAD implemented: 8648422a70a5f57c18e7242c5ce2d0e8a7b333d0
+- Repository HEAD implemented: 0fa0dda09d3f12385a4fea70be9ecfdba035de72
 - Working-tree digest implemented: 26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e
 - Created at: 2026-12-19T21:39:32.179177+00:00
-- Updated at: 2026-12-27T09:53:03.471400+00:00
+- Updated at: 2026-12-27T15:28:36.460211+00:00
 
 ## Implementation Summary
 
-依 V15-FULL-11B A 在全新合成 15004 修正返回後顯示遲到起草結果及時限不一致。Android 跨經驗生成關閉，14B 保留。
+依 V15-FULL-11B A 準備 Android 實測，修正 Gemini 單筆及多來源回覆解析與 Full 建包除錯設定。受限發放提案待核。Android 跨片刻仍關閉，正式 14B 保留。
 
 ## Existing System Areas Inspected
 
-核對架構 11、11B A 的時限、15B、16B、原生預覽與傳送、草稿選用與保存、介面返回事件、原生收據和匯出。
+核對 sequence 79、核定契約及前輪證據、原生封包與傳送、Gemini 公開 API 規格、設定及憑證、Android scaffold、合併 manifest、簽章及嵌入資產。
 
 ## Files Added
 
-新增 tests/android-full/isolated_selection.py 及 docs/validation/v15-11b-expiry 的測試證據。
+新增 src-tauri/src/full_gemini.rs 與 docs/validation/v15-11b-trial 下的盤點、受限方案、查核單及驗證證據。
 
 ## Files Modified
 
-修改 full_compare.rs、full_compare_store.rs、full_draft.rs、full_exchange.rs、conversation.jsx、phone_draft.py。
+修改 a_f1_host.rs、full_exchange.rs、full_reflection.rs、tauri.android-full.conf.json、prepare-android-a-gradle.py、tests/android-full/manifest.py。
 
 ## Files Deleted
 
-無。
+未刪除檔案。
 
 ## Behavior Changed
 
-起草預覽、回覆或套用等待中按返回，撤銷當次操作，保留本人文字。UTC 與單調時間都須有效，按 120 秒和自原準備起 24 小時核對。失效票證不能清除新會話。
+允許正式模型附帶可識別的簽章資料並丟棄。只取一個有效最終文字段，拒絕未核定模型階段、阻擋、安全風險或不合法的回覆結構。關閉 Core Android 的 App、JNI 與主 WebView 除錯設定。
 
 ## Data Model Impact
 
-沿用 15004 DDL 374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2，不改收據、封包格式、資料表和正式 ABI。
+合成 15004 DDL 仍為 374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2。未更改表、保存或清理語意。
 
 ## Migration Impact
 
-僅全新合成 15004，未操作舊裝置、舊庫或真實資料，無遷移。
+無遷移或降版，未讀寫舊庫、舊手機或私人資料。
 
 ## Provenance Impact
 
-五種用途各檢查精確輸入、版本、代號和順序，另核對兩個跨日期用途的回答與片刻關係。
+只將正文交給原有出處與引文審核，不留存簽章及模型狀態。原生對照與採用邊界不變。
 
 ## Historical Context Impact
 
-同庫的未選取合成健康紀錄、更正前後未選內容、失效看法及明確拒絕的生成結果未進入新請求。已接受的失效文字只留在本機。
+不增加歷史來源、未選內容或跨次回送。保留原始版本與作者限制。
 
 ## Consent Impact
 
-返回不能當拒絕或新同意。新預覽不帶舊授權，沒有自動重送。已進入保存的交易仍走原查回邊界。
+核定範圍不變。原生安全接入與本人逐次同意仍為必要條件。提案未授權發放或任何外送。
 
 ## Provider Transmission Impact
 
-只檢查原生產生的合成請求和離線回覆。無真實傳輸、私人資料、金鑰、裝置或費用。
+固定 Gemini Developer API 及 gemini-3.1-flash-lite。零真實模型請求、零外部計數、零模型費用。本輪只查服務公開文件及必要建置依賴。
 
 ## Tests Added
 
-新增雙時限及失效保護測試。手機分三次延遲交付原生結果再返回。另跑五個用途共 16 個輸入位置的隔離測試。
+新增兩條 metadata 正負回歸、Android 除錯狀態拒絕與 14B 空白查核單操作檢查。
 
 ## Tests Executed
 
-TypeScript、Vitest、Vite、SQL、Linux 原生完整套件、九組 Chromium 測試、獨立隔離測試、ARM64 函式庫和嵌入比對，提交前後核對來源。
+執行鎖定原生篩選、Vite 重建比對、ARM64 Cargo、Android Gradle、lintVitalDebug、apksigner、aapt、原生庫與嵌入資產比對及離線查核表測試。
 
 ## Verification Results
 
-前端 69 檔 651 項通過，原生 320 通過、6 個工具入口略過，含比較測試 28 項。手機 9 組、SQL 51 個拒絕、隔離測試及 17 項嵌入比對通過。ARM64 122 個警告。最終各 exit 0。
+解析回歸原先 2 敗 exit 101，修正後 2 過，已含於 59 過、269 未選的原生篩選，exit 0。舊除錯版檢查及缺快取建包各 exit 1。補齊依賴後 ARM64 與 APK 檢查 exit 0，17 項資產吻合。內部 vc21 SHA-256 為 94e890f9b17e6cb9a0c24bad1d0129832fae76073a856d92cf4677a4cd6dfef2。
 
 ## Manual Verification Required
 
-保留 14B 本人三語矩陣。真機返回手勢、休眠、程序終止、金鑰、文件選擇、合格服務 S1–S3 與逐次同意仍待查核。
+本人受限試驗須先核可並實作控制，確認合格免費額度與乾淨裝置。單筆連線、兩事差異、所有用途、S1–S3、實機生命週期、Keystore、SAF 和三語 18 格均待查核。
 
 ## Documentation Updates
 
-docs/validation/v15-11b-expiry/README.md、基準失敗、修正後實測及固定雜湊。
+docs/validation/v15-11b-trial/README.md 盤點剩餘工作與完成標準。TRIAL.md 是提案，14B.html、14B.csv 及 stories.csv 不包含本人查核結果。
 
 ## ADR Impact
 
-依 11B A 既有規則實作，未改 Book Zero、架構或 ADR。保留 14B、15B、16B、ADR-0013、R3 及 M2-D／036 限制。
+未修改 ADR、Book Zero 或架構。保留 14B、15B、16B 及 ADR-0013、R3、M2-D／036 原限制。
 
 ## Deviations From Plan
 
-基準原生 exit 101，手機 exit 1。用合成時間起點與延遲交付重現，沒有調整主機時間、變更依賴或降低門檻。
+僅做內部建包和實測提案。未交付部分 APK。未用工程測試代替本人矩陣或舊 Windows 結果代替本次驗證。
 
 ## Known Limitations
 
-只驗離線合成資料，未跑最終 Windows canonical、真機、簽章或 APK。
+對應公開 tokenizer 檔案遭代理 403，SDK 本機計數屬實驗性，未證實精確輸入上界。不以 bytes 或回覆用量代替。最終同源全套及 Windows canonical 未執行。
 
 ## Remaining Risks
 
-仍待驗真機生命週期、時鐘變動、輸入 token 上界、實際模型品質與三語本人理解。模擬返回無法取代 Android 實機查核。
+未驗實際 Gemini 服務的相容性、拒絕率、反例與未知處理、實機安全或理解落差。未經正式例外和控制不得發放受限版。
 
 ## Git State
 
-專用 codex/v15-android-full-experience，產品 b2279254e30634600e71757207c6b47e8d914d34，證據 8648422a70a5f57c18e7242c5ce2d0e8a7b333d0。未合併或發行。
+專用 codex/v15-android-full-experience，產品 fa9a5937309179ce88368934c9ff4731d675b454，固定證據 0fa0dda09d3f12385a4fea70be9ecfdba035de72。兩者均已推送並核對遠端。
 
 ## Engineer Completion Status
 
-工程仍在 implementation。未宣告本人接受、理論審閱通過、完成、封存或啟用。
+持續 implementation，未宣告實測驗收、正式啟用、完成、合併或發布。受限方案優先本人單片刻及合格兩事差異，未證實輸入上界前保持跨片刻拒絕。
