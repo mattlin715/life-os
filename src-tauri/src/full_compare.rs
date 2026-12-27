@@ -21,6 +21,8 @@ mod store;
 use period::{Window, CHANGE, RECURRENCE};
 pub(super) use store::{invalidate, verify, Write};
 
+const DISCLOSURE_SECS: i64 = 120;
+const REVIEW_SECS: i64 = 86400;
 const TTL: i64 = 30 * 86400;
 const MODEL: &str = "gemini-3.1-flash-lite";
 const QUESTION: &str = "perspective_question";
@@ -150,6 +152,10 @@ async fn settings(c: &mut SqliteConnection) -> Result<i64, MigrationError> {
         .map_err(sql_fail)
 }
 impl Packet {
+    fn within(&self, utc: i64, limit: i64) -> bool {
+        utc.checked_sub(self.prepared)
+            .is_some_and(|age| (0..limit).contains(&age))
+    }
     async fn new(
         owner: &Owner,
         pins: Vec<Pin>,
@@ -484,14 +490,39 @@ struct Ticket {
     raw: Option<String>,
 }
 impl Ticket {
+    fn lifetime(&self) -> i64 {
+        if self.raw.is_some() {
+            REVIEW_SECS
+        } else {
+            DISCLOSURE_SECS
+        }
+    }
+    // A stale action cannot discard a newer ticket. Once this ticket has
+    // expired, clock changes must not make its content available again.
+    fn require<'a>(
+        slot: &'a mut Option<Self>,
+        id: &str,
+        epoch: &str,
+    ) -> Result<&'a mut Self, MigrationError> {
+        if !slot.as_ref().is_some_and(|t| t.p.packet == id) {
+            return Err(stale());
+        }
+        if !slot.as_ref().is_some_and(|t| t.current(id, epoch)) {
+            slot.take();
+            return Err(stale());
+        }
+        slot.as_mut().ok_or_else(stale)
+    }
     fn current(&self, id: &str, epoch: &str) -> bool {
         self.valid_at(id, epoch, Instant::now())
     }
     fn valid_at(&self, id: &str, epoch: &str, at: Instant) -> bool {
         self.p.packet == id
             && self.epoch == epoch
-            && at.duration_since(self.opened)
-                < Duration::from_secs(if self.raw.is_some() { 86400 } else { 120 })
+            // Monotonic time may pause while suspended. UTC alone can move backwards.
+            && self.p.within(now(), self.lifetime())
+            && at.checked_duration_since(self.opened)
+                 .is_some_and(|age| age < Duration::from_secs(self.lifetime() as u64))
     }
 }
 #[derive(Default)]
@@ -664,7 +695,7 @@ impl Session {
     fn deadline(&self, t: &Ticket) {
         let weak = Arc::downgrade(&self.0);
         let id = t.p.packet.clone();
-        let until = t.opened + Duration::from_secs(if t.raw.is_some() { 86400 } else { 120 });
+        let until = t.opened + Duration::from_secs(t.lifetime() as u64);
         tokio::spawn(async move {
             tokio::time::sleep_until(until.into()).await;
             if let Some(session) = weak.upgrade() {
@@ -764,7 +795,7 @@ impl Session {
                 sweep(owner, true, Fault::None).await?;
                 let p = Packet::new(owner, pins, independent, purpose, window, target).await?;
                 let wire = p.wire()?;
-                let value = json!({"token":p.packet,"digest":p.digest()?,"provider":"Gemini","model":MODEL,"body":wire,"sources":p.sources,"purpose":p.purpose,"expiresIn":120,"offline":cfg!(test)});
+                let value = json!({"token":p.packet,"digest":p.digest()?,"provider":"Gemini","model":MODEL,"body":wire,"sources":p.sources,"purpose":p.purpose,"expiresIn":DISCLOSURE_SECS,"offline":cfg!(test)});
                 let ticket = Ticket {
                     wire: Some(wire),
                     selected: None,
@@ -793,10 +824,7 @@ impl Session {
                 confirmed: true,
             } => {
                 let mut lock = self.0.lock().await;
-                let ticket = lock
-                    .as_ref()
-                    .filter(|t| t.current(&token, epoch))
-                    .ok_or_else(stale)?;
+                let ticket = Ticket::require(&mut lock, &token, epoch)?;
                 check_candidate(ticket, &body)?;
                 let ticket = lock.take().ok_or_else(stale)?;
                 commit(
@@ -810,10 +838,10 @@ impl Session {
                 confirmed: true,
             } => {
                 let mut lock = self.0.lock().await;
-                let t = lock
-                    .as_ref()
-                    .filter(|t| t.current(&token, epoch) && t.raw.is_some())
-                    .ok_or_else(stale)?;
+                let t = Ticket::require(&mut lock, &token, epoch)?;
+                if t.raw.is_none() {
+                    return Err(stale());
+                }
                 let request = Write::Settle(t.p.clone(), "rejected".into());
                 lock.take();
                 commit(owner, request).await?;
@@ -1024,4 +1052,56 @@ fn comparison_exact_bounds_and_forbidden_claims() {
     ticket.raw = Some(example_body(&ticket.p));
     assert!(ticket.valid_at(&token, epoch, at + Duration::from_secs(86399)));
     assert!(!ticket.valid_at(&token, epoch, at + Duration::from_secs(86400)));
+}
+
+#[cfg(all(test, not(target_os = "android")))]
+#[test]
+fn comparison_deadline_requires_both_clocks() {
+    // Simulate suspend or a changed wall clock without changing device time.
+    let mut t = Ticket {
+        p: Packet {
+            attempt: "attempt".into(),
+            consent: "consent".into(),
+            packet: "token".into(),
+            prepared: now(),
+            settings: 0,
+            purpose: DRAFT.into(),
+            model: MODEL.into(),
+            sources: vec![],
+            independent: false,
+            window: None,
+            target: None,
+        },
+        wire: None,
+        selected: None,
+        epoch: "lease".into(),
+        opened: Instant::now(),
+        consumed: true,
+        raw: None,
+    };
+    let active = |t: &Ticket| t.current("token", "lease");
+    assert!(active(&t));
+    t.p.prepared = now() - 120;
+    assert!(!active(&t), "elapsed UTC reached disclosure deadline");
+    t.p.prepared = now() + 60;
+    assert!(!active(&t), "preparation is in the future");
+    t.p.prepared = now() - 121;
+    t.raw = Some("synthetic".into());
+    assert!(active(&t));
+    t.p.prepared = now() - 86400;
+    assert!(!active(&t), "candidate reached UTC limit");
+    t.p.prepared = now() + 60;
+    assert!(!active(&t));
+    t.p.prepared = now();
+    assert!(!t.valid_at("token", "lease", t.opened - Duration::from_secs(1)));
+    assert!(t.p.within(t.p.prepared + 119, DISCLOSURE_SECS));
+    assert!(!t.p.within(t.p.prepared + 120, DISCLOSURE_SECS));
+    assert!(t.p.within(t.p.prepared + 86399, REVIEW_SECS));
+    assert!(!t.p.within(t.p.prepared + 86400, REVIEW_SECS));
+    t.p.prepared = now() - 86400;
+    let mut slot = Some(t);
+    assert!(Ticket::require(&mut slot, "older", "lease").is_err());
+    assert!(slot.is_some());
+    assert!(Ticket::require(&mut slot, "token", "lease").is_err());
+    assert!(slot.is_none());
 }

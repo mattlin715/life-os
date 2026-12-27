@@ -43,7 +43,7 @@ impl Adoption {
             || !valid(&self.original)
             || self.reviewed < p.prepared
             || now() < self.reviewed
-            || !(0..86400).contains(&(now() - p.prepared))
+            || !p.within(now(), REVIEW_SECS)
         {
             return Err(stale());
         }
@@ -152,19 +152,15 @@ impl Session {
         token: &str,
     ) -> Result<(), MigrationError> {
         let mut guard = self.0.lock().await;
-        let t = guard
-            .as_mut()
-            .filter(|t| {
-                t.current(token, epoch)
-                    && t.p.purpose == DRAFT
-                    && t.selected.is_none()
-                    && t.raw.is_some()
-            })
-            .ok_or_else(stale)?;
+        let t = Ticket::require(&mut guard, token, epoch)?;
+        if t.p.purpose != DRAFT || t.selected.is_some() || t.raw.is_none() {
+            return Err(stale());
+        }
         let mut c = owner.read_connection().await?;
         t.p.live(&mut c, true).await?;
         store::attempt(&mut c, &t.p, "candidate").await?;
-        t.selected = Some(now());
+        // The native reads above may have crossed the review deadline.
+        Ticket::require(&mut guard, token, epoch)?.selected = Some(now());
         Ok(())
     }
     pub(super) async fn save_draft(
@@ -175,10 +171,7 @@ impl Session {
         value: api::Input,
     ) -> Result<Value, MigrationError> {
         let mut guard = self.0.lock().await;
-        if !guard
-            .as_ref()
-            .is_some_and(|t| t.current(token, epoch) && t.p.purpose == DRAFT)
-        {
+        if Ticket::require(&mut guard, token, epoch)?.p.purpose != DRAFT {
             return Err(stale());
         }
         let ticket = guard.take().ok_or_else(stale)?;

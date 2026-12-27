@@ -40,7 +40,7 @@ impl Write {
         match self {
             Self::Consume(p) => {
                 p.live(c, true).await?;
-                if !(0..120).contains(&(now() - p.prepared)) {
+                if !p.within(now(), DISCLOSURE_SECS) {
                     return Err(stale());
                 }
                 if count(c,"SELECT COUNT(*) FROM p4_attempt WHERE expiry<=unixepoch() OR cleanup_error IS NOT NULL").await?!=0{return Err(fail("core_cleanup_pending"))}
@@ -55,11 +55,16 @@ impl Write {
                     "uncertain"
                 };
                 attempt(c, p, expected).await?;
+                if (outcome == "candidate" && !p.within(now(), DISCLOSURE_SECS))
+                    || (outcome == "rejected" && !p.within(now(), REVIEW_SECS))
+                {
+                    return Err(stale());
+                }
             }
             Self::Accept(p, raw, body) => {
                 p.live(c, true).await?;
                 attempt(c, p, "candidate").await?;
-                if !(0..86400).contains(&(now() - p.prepared)) {
+                if !p.within(now(), REVIEW_SECS) {
                     return Err(stale());
                 }
                 check_text(p, raw, body)?;

@@ -142,11 +142,7 @@ impl Session {
                 .filter(|t| t.p == p && t.consumed && t.current(token, epoch))
                 .ok_or_else(stale)?;
             let wire = t.wire.take().ok_or_else(stale)?;
-            if wire != p.wire()?
-                || current_epoch()? != epoch
-                || !t.current(token, epoch)
-                || !(0..120).contains(&(now() - p.prepared))
-            {
+            if wire != p.wire()? || current_epoch()? != epoch || !t.current(token, epoch) {
                 return Err(stale());
             }
             Ok(wire)

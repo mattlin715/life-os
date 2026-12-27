@@ -49,6 +49,52 @@ def exercise(page, out, inspect):
         press('確認合成內容，查看離線示例')
         expect(screen.locator('.draft-preview')).to_be_visible(timeout=20000)
         expect(field).to_have_value("不分享的編輯中草稿")
+    # Hold an actual native result at the bridge. Returning must win even
+    # during the gap between a dismissed panel and the next render.
+    page.evaluate("""() => {
+        const bridge = window.__TAURI_INTERNALS__, invoke = bridge.invoke;
+        window.sentDraftCount = 0;
+        bridge.invoke = async (c,a) => {
+            const op = a.request.op === 'comparison' ? a.request.request.action : a.request.op;
+            if (op === 'comparison_send') window.sentDraftCount++;
+            const value = await invoke(c,a);
+            if (op === window.pauseReply) {
+                window.pauseReply = null;
+                await new Promise(resolve => { window.resumeReply = resolve; });
+                window.resumeReply = null;
+            }
+            return value;
+        };
+    }""")
+    def interrupt(action):
+        page.evaluate('(op) => { window.pauseReply = op; }', action)
+        if action == 'select_draft':
+            offer()
+            tap('apply-draft')
+        else:
+            draft.click()
+            if action == 'comparison_send':
+                press('確認合成內容，查看離線示例')
+        page.wait_for_function("typeof window.resumeReply === 'function'")
+        page.evaluate("""() => new Promise(resolve => {
+            window.addEventListener('popstate', () => resolve(true), {once:true});
+            history.back();
+        })""")
+        page.evaluate('() => window.resumeReply()')
+        ready()
+        expect(dialog).to_have_count(0)
+        expect(screen.locator('.draft-preview')).to_have_count(0)
+        expect(field).to_have_value("不分享的編輯中草稿")
+        expect(draft).to_be_enabled()
+        check = document()
+        assert not check['comparisonAdoptions'] and not check['comparisonArchives']
+        assert all(a['outcome']=='expired' for a in check['comparisonAttempts'])
+        assert '不分享的編輯中草稿' not in str(check)
+        print('PASS back invalidates delayed draft result, keeps author text', action)
+    for step, requests in [('comparison_send', 1), ('draft', 1), ('select_draft', 2)]:
+        interrupt(step)
+        assert page.evaluate("window.sentDraftCount") == requests
+        assert len(document()['comparisonAttempts']) == requests
     offer()
     tap("dismiss-draft")
     ready()

@@ -123,6 +123,22 @@ export function conversation(root, phone, records) {
   }
 
   const reviewingDraft = () => current?.purpose === "view_draft";
+  // Back closes an open panel via the activity. Between panels, the phone
+  // is inert while native work runs, so revoke only the pending draft step.
+  async function draftStep(request) {
+    const n = epoch;
+    function cancelStep() {
+      if (n !== epoch) return;
+      clear();
+      phone().render();
+    }
+    window.addEventListener("popstate", cancelStep);
+    try {
+      return await request();
+    } finally {
+      window.removeEventListener("popstate", cancelStep);
+    }
+  }
   async function offerDraft(e) {
     clear();
     const n = epoch,
@@ -134,7 +150,7 @@ export function conversation(root, phone, records) {
     const target = e.targetId
       ? { id: e.targetId, revision: e.targetRevision }
       : null;
-    const packet = await comparison("draft", { pins, target });
+    const packet = await draftStep(() => comparison("draft", { pins, target }));
     const token = packet.token;
     if (document.hidden || n !== epoch) {
       await comparison("cancel", { token });
@@ -160,7 +176,9 @@ export function conversation(root, phone, records) {
         clear();
         return;
       }
-      const result = await call("comparison_send", { token, confirmed: true });
+      const result = await draftStep(() =>
+        call("comparison_send", { token, confirmed: true }),
+      );
       if (n !== epoch || document.hidden || result.result !== "draft") {
         if (n === epoch && !document.hidden) {
           phone().state.notice = reviewText(
@@ -433,10 +451,12 @@ export function conversation(root, phone, records) {
         if (reviewingDraft()) {
           if (selected) {
             const n = epoch;
-            await comparison("select_draft", {
-              token: current.token,
-              confirmed: true,
-            });
+            await draftStep(() =>
+              comparison("select_draft", {
+                token: current.token,
+                confirmed: true,
+              }),
+            );
             if (n !== epoch || document.hidden) return;
           }
         } else await call("ai_adopt", { token: current.token, selected });
