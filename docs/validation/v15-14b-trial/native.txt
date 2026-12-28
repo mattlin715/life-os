@@ -1,0 +1,11 @@
+
+running 7 tests
+test schema_v5_migration::a_f1_host::compare::exchange::gemini_metadata_exchange ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::gemini_metadata_reflection ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::provider_contract_refuses_unverified_model_and_shape ... ok
+test schema_v5_migration::a_f1_host::compare::exchange::comparison_transport_envelope_and_limits ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_offline_reflection_consumption_and_scrub ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_real_database_identity_generation_cas_and_reopen ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_offline_adoption_undo_retention_and_delete ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 321 filtered out; finished in 28.32s

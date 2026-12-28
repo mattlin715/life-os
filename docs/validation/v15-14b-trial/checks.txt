@@ -1,0 +1,20 @@
+PASS installation, issuer, expiry, rollback, restart, 48 reservations, 49th refused, 62 negative checks. Ephemeral test issuer only.
+Isolated issuer checks: no delivery denied, first accepted, same installation same proof, second denied. Candidate public verifier matches. No real grant issued.
+320px settings: denied/enabled/disabled, no WebView password input, no overflow or external requests. UI fixture only.
+pnpm run typecheck exit 0
+ Test Files  4 passed (4)
+      Tests  31 passed (31)
+pnpm exec vitest run src/android-v15-full --maxWorkers=1 exit 0
+native filter exit 0
+warning: `life-os` (lib) generated 122 warnings
+    Finished `dev` profile [unoptimized] target(s) in 3m 37s
+ARM64 exit 0
+PASS default build disabled, trial opt-in independent of comparison gate, same verifier sources
+Trial APK: ZIP integrity, ARM64 only, distinct credential and trial stores, issuer and signer pins, native gates and model endpoint present
+SO SHA-256 501b2e52d977683a42aa73198f3f6d52532afe9aed7638fb71c5c7813b4cdbb0
+Signed identity, package manifest, 17 embedded assets, native library, product and remote SHA match.
+d7dbc90bf4e947fdba861e7917e1a95412f235285ed9728890f08a770a4de7e1  /dev/shm/ready11/founder/app/build/outputs/apk/debug/app-debug.apk
+53489944
+> Task :app:lintVitalDebug
+BUILD SUCCESSFUL in 3m
+89 actionable tasks: 89 executed
