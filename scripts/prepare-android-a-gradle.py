@@ -17,7 +17,7 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--project', type=Path, required=True)
 p.add_argument('--preserve-original', type=Path, required=True)
 p.add_argument('--full', action='store_true', help='Use only with the separate v15 Core scaffold')
-p.add_argument('--founder-trial', action='store_true', help='Enable only the installation-bound vc22 trial verifier')
+p.add_argument('--founder-trial', action='store_true', help='Enable only the vc23 update of the installation-bound vc22 trial')
 a = p.parse_args()
 if a.founder_trial and not a.full:
     p.error('Founder checks require the isolated Core scaffold')
@@ -61,7 +61,7 @@ if a.full:
     (dest / 'TrialBackend.java').write_text(trial)
     (dest / 'TrialBuild.java').write_text(
         f'package {APP}.credentials; final class TrialBuild {{ static final boolean ENABLED = {str(a.founder_trial).lower()}; }}\n')
-    for name in ('CorePlugin.java', 'NativeTrial.java', 'TrialPolicy.java'):
+    for name in ('CorePlugin.java', 'NativeTrial.java', 'TrialPolicy.java', 'TrialUpdate.java'):
         shutil.copyfile(ROOT / 'src-tauri/android-full' / name, dest / name)
     (project / 'app/core.pro').write_text('-keep class ' + APP + '.credentials.CorePlugin { *; }\n')
 # Keep the repository foundation; no dependency/lockfile upgrades.

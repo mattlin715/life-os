@@ -595,3 +595,65 @@ async fn core_malformed_event_history_and_changed_content_fail_closed() {
 #[cfg(not(target_os="android"))]
 #[path = "full_compare_tests.rs"]
 mod comparison_tests;
+
+#[tokio::test]
+async fn core_update_never_initializes_a_missing_or_empty_profile() {
+    let temp = tempfile::tempdir().unwrap();
+    let root = temp.path().join(LEAF);
+    assert!(p0_restart_entry(&root).await.is_err());
+    assert!(!root.exists());
+    fs::create_dir(&root).unwrap();
+    fs::set_permissions(&root, fs::Permissions::from_mode(0o700)).unwrap();
+    assert!(p0_restart_entry(&root).await.is_err());
+    assert_eq!(fs::read_dir(&root).unwrap().count(), 0);
+}
+
+// Only the pinned, isolated previous Linux fixture can seed this temporary
+// directory. No external database, Android filesystem or service is accepted.
+#[tokio::test]
+#[ignore = "requires the verified vc22 host fixture"]
+async fn core_update_reopens_vc22_without_rewriting_or_rebinding() {
+    use std::io::{BufRead, BufReader, Write};
+    let binary = std::env::var("LIFE_OS_VC22_TEST_BINARY").unwrap();
+    assert_eq!(sha256_hex(&fs::read(&binary).unwrap()),
+        "dabfb484cd6e8a6d84ea6ccbb07f930062fe5c7eeef41b0181f50230cb537146");
+    let temp = tempfile::tempdir().unwrap();
+    let mut prior = Command::new(binary)
+        .args(["v15_answer_browser_fixture", "--ignored", "--nocapture"])
+        .env("TMPDIR", temp.path())
+        .stdin(Stdio::piped()).stdout(Stdio::piped()).spawn().unwrap();
+    let mut input = prior.stdin.take().unwrap();
+    writeln!(input, "{}", json!({"command":"fixture_full_export","args":{"confirmed":true}})).unwrap();
+    let mut lines = BufReader::new(prior.stdout.take().unwrap()).lines();
+    let result = lines.by_ref().find_map(|line| {
+        line.unwrap().strip_prefix("A_BRIDGE_REPLY ").map(|s| serde_json::from_str::<Value>(s).unwrap())
+    }).unwrap();
+    assert_eq!(result["ok"], true);
+    let mut before = result["value"].clone();
+    assert_eq!(before["application"]["version"], "0.4.3");
+    assert_eq!(before["manifest"]["counts"]["attempts"], 2);
+    assert!(before.to_string().contains("core.single.zh-Hant.1"));
+    let seed = fs::read_dir(temp.path()).unwrap().next().unwrap().unwrap().path();
+    let root = temp.path().join(LEAF);
+    fs::create_dir(&root).unwrap();
+    fs::set_permissions(&root, fs::Permissions::from_mode(0o700)).unwrap();
+    for name in [DB, RECEIPT, LOCK] {
+        fs::copy(seed.join(name), root.join(name)).unwrap();
+    }
+    writeln!(input, "{}", json!({"command":"fixture_shutdown"})).unwrap();
+    drop(input);
+    for line in lines { line.unwrap(); }
+    assert!(prior.wait().unwrap().success());
+    let profile = reopen_controlled_profile(&ControlledSyntheticRoot::fixture_native_context(&root)).unwrap();
+    let files = snapshot(&profile,"vc22");
+    let api = Api::new(p0_restart_entry(&root).await.unwrap());
+    let mut after = portability::bundle(&api.owner, before["exportedAt"].as_str().unwrap()).await.unwrap();
+    assert_eq!(after["application"]["version"], "0.4.4");
+    for doc in [&mut before, &mut after] {
+        doc["application"].as_object_mut().unwrap().remove("version");
+        doc["manifest"].as_object_mut().unwrap().remove("bundleDigest");
+    }
+    assert!(before == after, "unexpected change in exported graph");
+    drop(api);
+    assert_eq!(snapshot(&profile,"vc23"), files);
+}

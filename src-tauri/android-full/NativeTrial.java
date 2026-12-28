@@ -9,10 +9,7 @@ import android.os.Build;
 import android.os.SystemClock;
 import android.provider.Settings;
 import android.util.Base64;
-import android.view.View;
 import android.view.WindowManager;
-import android.widget.EditText;
-import android.widget.TextView;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Arrays;
@@ -35,29 +32,31 @@ final class NativeTrial {
     }
 
     @SuppressWarnings("deprecation")
-    private void identity() throws Exception {
+    private long identity() throws Exception {
         require(TrialBuild.ENABLED && android.os.Process.is64Bit()
                 && Arrays.asList(Build.SUPPORTED_ABIS).contains("arm64-v8a"));
         PackageInfo p = host.getPackageManager().getPackageInfo(host.getPackageName(), PackageManager.GET_SIGNATURES);
-        require(p.versionCode == 22 && "0.4.3".equals(p.versionName)
-                && p.firstInstallTime == p.lastUpdateTime && p.signatures.length == 1
+        TrialUpdate.requireUpdate(p.packageName, p.versionCode, p.versionName,
+                p.firstInstallTime, p.lastUpdateTime, System.currentTimeMillis());
+        require(p.signatures != null && p.signatures.length == 1
                 && (host.getApplicationInfo().flags & (ApplicationInfo.FLAG_DEBUGGABLE | ApplicationInfo.FLAG_ALLOW_BACKUP)) == 0);
         byte[] digest = MessageDigest.getInstance("SHA-256").digest(p.signatures[0].toByteArray());
         StringBuilder hex = new StringBuilder();
         for (byte b : digest) hex.append(String.format(java.util.Locale.ROOT, "%02x", b & 255));
         require("e7e995b7c0b8e4c13238172e37d07b7ef4875e27c4f1da2c9a45c204c9a5858e".contentEquals(hex));
         require(Settings.Global.getInt(host.getContentResolver(), Settings.Global.AUTO_TIME) == 1);
+        return p.firstInstallTime;
     }
 
-    private TrialPolicy read(boolean create) throws Exception {
-        identity();
+    private TrialPolicy read() throws Exception {
+        long installed = identity();
         byte[] blob = backend.read();
-        require(create || blob != null);
-        TrialPolicy state = blob == null ? new TrialPolicy()
-                : new TrialPolicy(new String(backend.open(blob), StandardCharsets.US_ASCII));
+        require(blob != null);
+        TrialPolicy state = TrialUpdate.restore(new String(backend.open(blob), StandardCharsets.US_ASCII));
+        require(state.wall >= installed);
+        verify(state, state.grant);
         state.checkClock(System.currentTimeMillis(), SystemClock.elapsedRealtime(),
                 Settings.Global.getInt(host.getContentResolver(), Settings.Global.BOOT_COUNT));
-        if (!state.grant.isEmpty()) verify(state, state.grant);
         return state;
     }
 
@@ -82,7 +81,7 @@ final class NativeTrial {
     synchronized void check(boolean sending) throws Exception {
         require(armed);
         try {
-            TrialPolicy s = read(false);
+            TrialPolicy s = read();
             require(s.installation.equals(activeId) && !s.grant.isEmpty());
             if (sending) require(!s.pending && s.used < TrialPolicy.LIMIT);
         } catch (Exception ex) {
@@ -94,7 +93,7 @@ final class NativeTrial {
     synchronized void reserve() throws Exception {
         require(armed);
         try {
-            TrialPolicy s = read(false);
+            TrialPolicy s = read();
             require(s.installation.equals(activeId));
             s.reserve();
             save(s);
@@ -107,24 +106,17 @@ final class NativeTrial {
 
     synchronized void success() throws Exception {
         require(armed && reservation > 0);
-        TrialPolicy s = read(false);
+        TrialPolicy s = read();
         require(s.installation.equals(activeId) && s.pending && s.used == reservation);
-        // The first connection is a separate checkpoint, even on success.
-        if (s.used > 1) {
-            s.pending = false;
-            save(s);
-        }
+        s.pending = false;
+        save(s);
         reservation = 0;
     }
 
-    private synchronized void enable(String id, String code) throws Exception {
-        TrialPolicy s = read(false);
-        require(s.installation.equals(id) && s.used < TrialPolicy.LIMIT);
-        if (s.grant.isEmpty()) {
-            verify(s, code);
-            s.grant = code;
-        }
-        s.pending = false;
+    private synchronized void enable(String id, int used, boolean pending) throws Exception {
+        TrialPolicy s = read();
+        require(s.installation.equals(id) && reservation == 0);
+        TrialUpdate.resume(s, used, pending);
         save(s);
         activeId = id;
         armed = true;
@@ -134,41 +126,32 @@ final class NativeTrial {
     synchronized void manage(Consumer<String> finish) {
         String end = new Date(TrialPolicy.END).toString();
         try {
-            TrialPolicy s = read(true);
+            TrialPolicy s = read();
+            // Opening status must not acknowledge a pending attempt. The
+            // original version also persisted clock progress on inspection.
             save(s);
-            boolean first = s.grant.isEmpty();
-            final EditText code = new EditText(host);
-            code.setSingleLine(true);
-            code.setHint("貼上本機啟用碼，勿填 API Key");
-            code.setSaveEnabled(false);
-            code.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-            if (Build.VERSION.SDK_INT >= 26) code.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
-            String intro = first ? "請把下方安裝碼回傳給 Codex，取得專屬啟用碼。安裝碼與 Google 金鑰無關。\n\n"+s.installation+"\n\n" : "";
+            if (s.pending) stop();
             String status = s.used >= TrialPolicy.LIMIT ? "額度已用完。" :
-                    s.pending ? "首輪或上次結果待核對。先查看傳送紀錄和服務用量，未知請勿重送。" :
+                    s.pending ? "上次結果待核對。先查看傳送紀錄和服務用量，請勿重送原請求。" :
                     armed ? "已開啟。" : "目前已停用。";
             AlertDialog.Builder b = new AlertDialog.Builder(host)
-                    .setTitle("本人限定查核 · 單片刻")
-                    .setMessage(intro+status+"\n已用 "+s.used+" / 48 次 · 截止 "+end+
-                        "\n\n限本人乾淨裝置及合成內容。請先確認成年、所在地及開發測試條款適用，專案未開計費且有免費額度。每次送出仍須另行同意。")
+                    .setTitle("本人限定查核 · 原裝置更新")
+                    .setMessage(status+"\n已用 "+s.used+" / 48 次 · 截止 "+end+
+                        "\n\n限本人原查核裝置及合成內容。請先確認成年、所在地及開發測試條款適用，專案未開計費且有免費額度。每次送出仍須另行同意。")
                     .setNegativeButton("關閉", (d,i)->finish.accept("cancelled"))
                     .setOnCancelListener(d->finish.accept("cancelled"));
-            if (first) b.setView(code);
             if (armed) b.setNeutralButton("停用",(d,i)->{stop();finish.accept("disabled");});
             if ((!armed || s.pending) && s.used < TrialPolicy.LIMIT)
                 b.setPositiveButton(s.pending ? "已核對，繼續查核" : "確認資格並開啟", (d,i)->{
                     try {
                         require(!host.isFinishing() && !host.isDestroyed() && host.getWindow().getDecorView().isShown());
-                        enable(s.installation, code.getText().toString().trim());
+                        enable(s.installation, s.used, s.pending);
                         finish.accept("enabled");
                     } catch (Exception ex) { stop(); finish.accept("denied"); }
-                    finally { code.getText().clear(); }
                 });
             AlertDialog dialog = b.create();
             dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
             dialog.show();
-            TextView message = dialog.findViewById(android.R.id.message);
-            if (first && message != null) message.setTextIsSelectable(true);
         } catch (Exception ex) {
             stop();
             finish.accept("denied");

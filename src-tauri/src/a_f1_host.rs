@@ -266,6 +266,11 @@ impl ControlledSyntheticRoot {
 #[cfg(all(target_os = "android", any(feature = "android-v15-understanding-a",feature="android-v15-full")))]
 async fn android_owner(app: &tauri::AppHandle) -> Result<Owner, MigrationError> {
     let root=ControlledSyntheticRoot::from_app_read_only(app)?;
+    // U1 is an update of the existing synthetic 15004 installation only.
+    // Refuse even a vacant directory instead of creating or repairing a profile.
+    #[cfg(feature="android-v15-full")]
+    let profile=reopen_controlled_profile(&root)?;
+    #[cfg(not(feature="android-v15-full"))]
     let profile=fresh_entry::entry_with_hook(&root,&api::clock()?,|_|Ok(())).await?;
     admit(&profile,Recovery::TrustedR1).await.map_err(|e|fail(&e.code))
 }

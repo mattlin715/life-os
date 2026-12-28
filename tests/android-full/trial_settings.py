@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     page.locator('[data-act="private"]').first.click()
     dialog = page.get_by_role('dialog').last
     expect(dialog).to_contain_text("跨片刻外送尚未開放")
-    control = dialog.get_by_role("button",name="查看安裝碼、額度與啟用狀態")
+    control = dialog.get_by_role("button",name="查看剩餘額度與查核狀態")
     for result in ["未開啟","本機查核已開啟","已停用"]:
         control.click()
         expect(dialog.get_by_role('status')).to_contain_text(result)
