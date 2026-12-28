@@ -1,15 +1,15 @@
 # Decision Required
 
-Status: resolved
+Status: open
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
-- Created at: 2026-12-27T15:32:49.000Z
-- Updated at: 2026-12-27T15:32:49.805735+00:00
+- Created at: 2026-12-28T08:01:39.755Z
+- Updated at: 2026-12-28T08:01:39.755Z
 
 ## Decision ID
 
-V15-FULL-14B-TRIAL
+V15-FULL-14B-TRIAL-U1
 
 ## Sprint ID
 
@@ -17,77 +17,75 @@ v15-android-core-experience
 
 ## Decision Summary
 
-受限查核發放例外，固定提案為 0fa0dda09d3f12385a4fea70be9ecfdba035de72 的 docs/validation/v15-11b-trial/TRIAL.md。
+僅針對已綁定 vc22 的本人查核裝置，是否允許簽署及交付一次保留原查核狀態的 vc23 修正更新。
 
 ## Why Automation Stopped
 
-既有工程計畫限制完整候選前的交付。需要本人明確授權單機受限查核，正式啟用門檻不變。
+現有核定僅允許乾淨安裝。vc22 檢查固定版號與安裝時間相等，啟用證明綁定 vc22。不能自行變更身分門檻或重設原有查核。
 
 ## Relevant Constitution Clauses
 
-docs/00_Constitution.md 的本人自主、隱私與證據邊界。
+docs/00_Constitution.md 的本人自主、隱私、證據及可追溯邊界。
 
 ## Relevant Primary Definitions
 
-docs/06_Memory.md、Reflection.md、09_AI.md、10_Privacy.md、架構 11 及 12。
+docs/06_Memory.md、Reflection.md、09_AI.md、10_Privacy.md 及架構 11、12。
 
 ## Relevant ADRs
 
-ADR-0005、0007、0010、0014。既有核定的 11B、15B、16B 不擴張。
+ADR-0005、0007、0010、0014。原 11B、14B-TRIAL、15B、16B 其餘限制不變。
 
 ## Available Options
 
-A 依固定提案限本人發放與查核。保留原限制時不發放。
+A 只准本人在同一台已綁定查核裝置安裝一次同包名、同簽章、原資料及原額度的 vc23 更新。B 保留 vc22 並停在本機操作，不發新版。
 
 ## Benefits
 
-本人可在安全接入後核對實際費用、同意、來源和模型品質。
+A 可用新合成案例驗證問答回饋與分項錯誤提示，保留原本的紀錄。B 無更新風險。
 
 ## Risks
 
-金鑰需安全保管。已送內容無法撤回。必須拒絕到期、超額、未知資格及非指定裝置。
+原地更新更動已安裝程式，無法保證可安全降版。原授權、密封用量、版本或簽章有任何不確定即停止。已外送內容無法撤回。
 
 ## Reversibility
 
-停用、清除金鑰、服務端撤銷，不讀寫舊版或遷移資料。
+可以不安裝或停用外送。不得卸載、重裝、清資料、降版、重發啟用碼、更換裝置或補回額度。
 
 ## Data And Privacy Impact
 
-全新隔離合成 15004，原生輸入憑證，單次預覽明示同意才外送。僅免費合格帳戶。
+限原安裝的全新合成 15004。只讀驗證原 vc22 授權，沿用原時鐘、待核對狀態及已耗用次數。不得在新安裝啟用。期限不延長，總計最多 48 次，額外費用為零，每次由本人另行同意。
 
 ## Orchestrator Recommendation
 
-依 A 先開本人單筆測試，跨片刻先證明本機 token 上界並通過各自工程門檻。
+建議 A。先獨立驗證更新身分與狀態延續、故障拒絕、原資料與簽章，再沿用 owner-only 交付新版。本人先核對上次用量，僅可另用新合成案例，原請求不重送。
 
 ## Default Safe Action
 
-未取得核定不開立查核版或放寬 Android 限制。
+vc22 限定原安裝。未核定前不更改建置或授權邊界、不交付或安裝更新。
 
 ## Blocked Files Or Phases
 
-私人資料、非本人裝置、計費、正式 14B 啟用、合併與發布不在範圍內。
+受阻項目為 vc23 更新專用的身分驗證、簽署、發放與真機複驗。跨片刻外送及正式 14B 仍關閉。保護其他裝置及舊版。
 
 ## Exact Founder Response Needed
 
-請指定是否核定 V15-FULL-14B-TRIAL A 及適用限制。
+請指定是否核定 V15-FULL-14B-TRIAL-U1 A，或選 B 停在本機查核。
 
 ## Resolution Status
 
-resolved
+open
 
 ## Exact Founder Response
 
-我核定 V15-FULL-14B-TRIAL A，依提案限定範圍建立及交付本人查核版，限全新合成 15004、單一乾淨 ARM64 裝置、7 天、最多 48 次 Gemini 生成嘗試、額外費用為零。授權補足官方公開分詞器及建置環境。API Key 由本人在 App 輸入，每次外送仍須本人同意。保留 14B 正式啟用門檻，請繼續執行。
+Required after resolution.
 
 ## Selected Option And Authorized Scope
 
-- Selected option: A
-- Authorized scope: 限 0fa0dda09d3f12385a4fea70be9ecfdba035de72 的 TRIAL.md，僅本人全新合成 15004、單一乾淨 ARM64、7 天、48 次生成嘗試、零額外費用。原生接入及每次同意，保留正式 14B。
+Required after resolution.
 
 ## Decided At And Evidence Reference
 
-- Decided at: 2026-12-27T15:32:50.230Z
-- Evidence reference: V15-FULL-14B-TRIAL
+Required after resolution.
 
 ## Resume Phase
 

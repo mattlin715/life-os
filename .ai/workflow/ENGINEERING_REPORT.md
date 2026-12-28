@@ -5,14 +5,16 @@ Status: in_progress
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: senior_product_engineer
-- Repository HEAD implemented: 63f4f331e542076ca294f935b8c8728d3cfdb4e6
+- Repository HEAD implemented: 7e2a9cead2cc08d19316d80c15af0737055c73ca
 - Working-tree digest implemented: 26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e
 - Created at: 2026-12-19T21:39:32.179177+00:00
-- Updated at: 2026-12-28T06:43:28.597975+00:00
+- Updated at: 2026-12-28T08:01:39.373Z
 
 ## Implementation Summary
 
 依 V15-FULL-14B-TRIAL A 製作及交付 Life OS Core 0.4.3／vc22 的 Founder 限定查核版。先驗單片刻，未開放 Android 跨片刻或正式 14B。
+
+續查 vc22 單片刻問答回饋。本人回報首問成功，回饋紀錄為回覆未通過檢查。HTTP 200 後拒收，無法判定確切原因。已完成原始碼修正和定向測試，未更動手機。
 
 ## Existing System Areas Inspected
 
@@ -26,6 +28,8 @@ Status: in_progress
 
 修改 Android Full 版本、隔離 scaffold、CorePlugin、Android IPC、full_mobile、full_reflection、full_compare、full_portability、PrivateTools、activity 與 manifest 檢查。
 
+續修 full_reflection.rs、full_local_tests.rs、activity.mjs 與 phone_thoughts.py。
+
 ## Files Deleted
 
 未刪除產品檔案或舊候選。
@@ -33,6 +37,8 @@ Status: in_progress
 ## Behavior Changed
 
 指定查核建置預設停用，限單一安裝。預先核對簽章、時鐘、資格與上限。原生先保留額度才可外送。首輪及不確定結果需核對，禁止自動重送。設定顯示啟用和停用操作，處理晚於首次 onResume 的外掛註冊。
+
+單筆 feedback 以專屬結構要求傳送，封裝、格式、引文有各別提示。拒收後保留原問答，不重送。
 
 ## Data Model Impact
 
@@ -45,6 +51,8 @@ Status: in_progress
 ## Provenance Impact
 
 保留既有單筆來源、作者、引文、版本、交易和保存決定。匯出標示與應用版本一致。
+
+僅 feedback 新請求使用 core.single.zh-Hant.2，舊紀錄保持 .1。請求及預覽同一份內容，逐字驗證不變。
 
 ## Historical Context Impact
 
@@ -62,21 +70,29 @@ Status: in_progress
 
 新增安裝碼、簽發者、時鐘、額度、失敗及重啟邊界，另有 320px 設定入口和 APK 靜態核對。
 
+新增格式、引文、提示版號綁定、拒收後重開與錯誤畫面的合成回歸。
+
 ## Tests Executed
 
 實際執行型別、Vitest、Vite、原生篩選、JVM、獨立測試簽發、Chromium、鎖定 ARM64 Cargo、Gradle、lintVital、apksigner、aapt、嵌入資產、Drive 權限與摘要前後驗。
+
+續修僅執行 Rust 指定篩選、ARM64 Cargo、TypeScript、前端 Vitest、Vite 與瀏覽器 thoughts。未包裝新 APK 或代為連線。
 
 ## Verification Results
 
 前端 31 通過。原生 7 通過、321 未選。JVM 62 負例按預期拒絕。重啟後預建缺 Tauri 產物 exit 1，等待 Cargo 接線後重建全部檢查 exit 0。v2、17 資產及原生庫吻合，53,489,944 bytes，SHA-256 d7dbc90bf4e947fdba861e7917e1a95412f235285ed9728890f08a770a4de7e1。Drive 新檔同摘要，檔案與資料夾皆 owner-only。
 
+續修前原生兩項及畫面三項針對性斷言失敗。修正後原生 12 通過、318 未選，Vitest 31 通過，Chromium 58 個檢查點通過，型別、Vite 和 ARM64 編譯 exit 0。僅工程證據。
+
 ## Manual Verification Required
 
-本人安裝後提供 32 位隨機公開安裝碼以簽發本機啟用碼。金鑰只在本人裝置輸入。實機 Keystore、SAF、網路、配額、模型品質、S1–S3、完整三語 14B 未驗。
+原安裝已綁定。本輪停止外送，先核對服務用量，原請求不得重送。須另經本人核定才能變更既有查核安裝限制。真機更新、修正後新合成問答、服務用量、SAF、S1–S3、三語 14B 尚待查核。
 
 ## Documentation Updates
 
 docs/validation/v15-14b-trial/FOUNDER.md 為操作指引，README.md 與 SHA256SUMS 保存本輪結果。決策及適用範圍另存 V15-FULL-14B-TRIAL.md。
+
+續修追查、結果和受限更新提案見 docs/validation/v15-14b-feedback/README.md。
 
 ## ADR Impact
 
@@ -98,6 +114,8 @@ docs/validation/v15-14b-trial/FOUNDER.md 為操作指引，README.md 與 SHA256S
 
 專用分支 codex/v15-android-full-experience，核定 547a1ceea7935569c92379e8d33b6c01fa5dd323，產品 b52ff738748c4cc86eafa4bbdd408c9eac9549f9，證據 63f4f331e542076ca294f935b8c8728d3cfdb4e6，均已固定並推送。
 
+問答回饋修正 145f2362e1f2bcb60b43562d770acf94b4d0e278，工程證據 7e2a9cead2cc08d19316d80c15af0737055c73ca。
+
 ## Engineer Completion Status
 
-implementation 持續中。受限 APK 已交付，等待本人首次安裝綁定，未代驗、未宣告 14B 通過、正式啟用、接受、完成、合併或發布。
+持續中。vc22 已簽發，回饋拒收。更新必須先核定同裝置限定例外。保留 14B 正式啟用門檻。
