@@ -7,14 +7,15 @@ from xml.etree import ElementTree
 app_id='com.lifeos.review.v15.core'
 root=Path(__file__).resolve().parents[2]
 config=json.loads((root/'src-tauri/tauri.android-full.conf.json').read_text())
+assert ('json!("'+config["version"]+'")') in (root/"src-tauri/src/full_portability.rs").read_text(), "export version drift"
 acl=json.loads((root/'src-tauri/capabilities/v15-core.json').read_text())
 assert acl['permissions']==[] and acl['windows']==['main'] and 'remote' not in acl
 assert config['app']['security']['capabilities']==[acl['identifier']]
 a='{http://schemas.android.com/apk/res/android}'
 tree=ElementTree.parse(sys.argv[1]).getroot()
 assert tree.get('package')==config['identifier']==app_id and a+'sharedUserId' not in tree.attrib
-assert tree.get(a+'versionName')==config['version']=='0.4.2'
-assert int(tree.get(a+'versionCode'))==config['bundle']['android']['versionCode']==21
+assert tree.get(a+'versionName')==config['version']=='0.4.3'
+assert int(tree.get(a+'versionCode'))==config['bundle']['android']['versionCode']==22
 application=tree.find('application')
 assert all(application.get(a+key)=='false' for key in ('allowBackup','usesCleartextTraffic'))
 assert application.get(a+'debuggable','false')=='false', 'debuggable Android application'
@@ -29,4 +30,4 @@ for node in application:
     if node.get(a+'exported')=='true':
         assert node.get(a+'name')==app_id+'.MainActivity' or node.get(a+'permission')=='android.permission.DUMP'
         assert not node.findall('intent-filter/data')
-print('Core 0.4.2 vc21 merged manifest, debugging disabled in manifest and Tauri config, app permissions, backup and local WebView ACL verified')
+print('Core 0.4.3 vc22 merged manifest, debugging disabled in manifest and Tauri config, app permissions, backup and local WebView ACL verified')

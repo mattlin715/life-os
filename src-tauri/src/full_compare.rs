@@ -894,7 +894,7 @@ impl Session {
             token,
             &epoch,
             || crate::full_mobile::epoch(app).map_err(fail),
-            |body| reflection::post_gemini(key, body),
+            |body| reflection::post_gemini(app, &epoch, key, body),
         )
         .await
     }

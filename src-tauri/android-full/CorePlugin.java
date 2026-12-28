@@ -11,6 +11,8 @@ import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import androidx.activity.result.ActivityResult;
+import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.LifecycleOwner;
 import app.tauri.annotation.ActivityCallback;
 import app.tauri.annotation.Command;
 import app.tauri.annotation.TauriPlugin;
@@ -25,6 +27,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 @TauriPlugin
 public final class CorePlugin extends Plugin {
     private final Activity host;
+    private final NativeTrial trial;
     private final CredentialStore store;
     private final AtomicBoolean busy = new AtomicBoolean();
     private byte[] pending;
@@ -43,8 +46,20 @@ public final class CorePlugin extends Plugin {
             if (busy.get() || !foreground || host.isFinishing() || host.isDestroyed()) throw new SecurityException();
             JSObject data = new JSObject();
             String stamp = epoch;
-            data.put("epoch", stamp);
-            if (call.getArgs().getBoolean("include")) {
+            String op = call.getArgs().getString("operation");
+            if ("reserve".equals(op) || "success".equals(op)) {
+                if (!stamp.equals(call.getArgs().getString("expected"))) throw new SecurityException();
+                if ("reserve".equals(op)) trial.reserve();
+                else trial.success();
+            } else if ("preview".equals(op) || "key".equals(op)) {
+                trial.check(true);
+            } else if ("epoch".equals(op)) {
+                // Local history/cleanup uses a lease too, including when generation is off.
+                try { trial.check(false); }
+                catch (Exception denied) { data.put("epoch", "inactive-" + stamp); }
+            } else throw new SecurityException();
+            if (!data.has("epoch")) data.put("epoch", stamp);
+            if ("key".equals(op)) {
                 String key = store.load();
                 if (key != null) data.put("key", key);
             }
@@ -57,6 +72,17 @@ public final class CorePlugin extends Plugin {
         super(activity);
         if (!"com.lifeos.review.v15.core".equals(activity.getPackageName())) throw new SecurityException();
         host = activity;
+        trial = new NativeTrial(activity);
+        // The Tauri plugin can register after the Activity's first onResume.
+        // Read the actual lifecycle on the UI thread, never assume foreground.
+        final String initial = epoch;
+        activity.runOnUiThread(() -> {
+            if (activity instanceof LifecycleOwner && initial.equals(epoch)
+                    && !activity.isFinishing() && !activity.isDestroyed()) {
+                foreground = ((LifecycleOwner)activity).getLifecycle().getCurrentState()
+                        .isAtLeast(Lifecycle.State.RESUMED);
+            }
+        });
         store = new CredentialStore(new AndroidCredentialBackend(activity));
     }
 
@@ -85,7 +111,16 @@ public final class CorePlugin extends Plugin {
                     return;
                 }
                 epoch = java.util.UUID.randomUUID().toString();
+                if ("trial".equals(action)) {
+                    if (!foreground || host.isFinishing() || host.isDestroyed()) throw new SecurityException();
+                    trial.manage(state -> end(call, state));
+                    return;
+                }
                 boolean clear = "clear".equals(action);
+                if (!clear) {
+                    try { trial.check(true); }
+                    catch (Exception denied) { end(call, "denied"); return; }
+                }
                 if (!clear && !"enter".equals(action)) throw new SecurityException();
                 EditText input = new EditText(host);
                 input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
@@ -102,6 +137,8 @@ public final class CorePlugin extends Plugin {
                     .setNegativeButton("取消", (d,i) -> { input.getText().clear(); end(call,"cancelled"); })
                     .setPositiveButton(clear ? "確認清除" : "儲存在本機", (d,i) -> {
                         try {
+                            if (clear) trial.stop();
+                            else trial.check(true);
                             store.replace(clear ? null : input.getText().toString());
                             end(call, clear ? "empty" : "stored");
                         } catch (Exception ignored) { end(call,null); }

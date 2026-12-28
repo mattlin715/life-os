@@ -57,7 +57,7 @@ async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -
             Call::Core(super::full_ipc::Command::ComparisonSend{token,confirmed:true})=>api.comparison.send(&api.owner,&app,&token).await,
             #[cfg(feature="android-v15-full")]
             Call::Core(super::full_ipc::Command::AiPreview{target,intent})=>{
-                let epoch=crate::full_mobile::epoch(&app)?;
+                let epoch=crate::full_mobile::preview_epoch(&app)?;
                 api.reflection.preview(&api.owner,target,intent,epoch).await
             }
             #[cfg(feature="android-v15-full")]

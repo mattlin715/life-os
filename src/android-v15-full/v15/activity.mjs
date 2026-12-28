@@ -1312,6 +1312,19 @@ export async function start(root) {
         notice(messages[code]);
         return;
       }
+      const trialError = {
+        core_trial_closed: "請到「設定 → AI 服務與金鑰」查看查核狀態及剩餘額度。這次沒有送出。",
+        core_quota: "Gemini 額度或速率受限。請停止並查核用量，沒有自動重送。",
+        core_access_refused: "Gemini 拒絕存取。請核對測試專案與金鑰，不要提供金鑰給他人。",
+        core_service_unavailable: "服務無法完成這次請求。請先查看傳送紀錄。",
+        core_transmission_unknown: "送出結果未知，請勿重送。請先核對傳送紀錄與服務用量。",
+        core_invalid_reflection: "未能核對本次內容或出處，請查看傳送紀錄。沒有自動重送。",
+      };
+      const reason = Object.keys(trialError).find((key) => msg.includes(key));
+      if (reason) {
+        notice(trialError[reason]);
+        return;
+      }
       notice(
         msg.includes("core_no_credential")
           ? "請先到設定輸入合成測試專用的 Gemini 金鑰。這次沒有送出。"

@@ -38,6 +38,9 @@ const terminalOutcomes = new Set([
 const request = <T,>(op: string, fields = {}) =>
   invoke<T>("v15_core", { request: { op, ...fields } });
 const statusText = {
+  enabled: "本機查核已開啟。每次傳送前仍需核對並同意。",
+  disabled: "已停用。已送出的內容無法撤回。",
+  denied: "未開啟。請核對安裝碼、啟用碼、期限與額度。請勿變更裝置時間。",
   stored: "金鑰已在本機加密保存，尚未驗證服務。",
   empty: "本機未保存金鑰。",
   cancelled: "已取消。",
@@ -152,6 +155,11 @@ export function PrivateTools({
     <>
       {mode !== "versions" && (
         <section className="panel">
+          <h2>本人限定查核</h2>
+          <p>僅限全新合成資料。單片刻最多 48 次，失敗也計入。跨片刻外送尚未開放。程序重開後須重新確認資格。</p>
+          <button disabled={busy} onClick={() => key("trial")}>
+            查看安裝碼、額度與啟用狀態
+          </button>
           <h2>Gemini 金鑰</h2>
           <p>
             僅限合成測試。由 Android

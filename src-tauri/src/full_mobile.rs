@@ -9,6 +9,7 @@ struct Bridge(PluginHandle<Wry>);
 #[derive(serde::Deserialize, serde::Serialize)]
 #[serde(rename_all = "snake_case")]
 pub(crate) enum Action {
+    Trial,
     Status,
     Enter,
     Clear,
@@ -33,6 +34,9 @@ struct Reply {
 #[derive(serde::Deserialize, serde::Serialize)]
 #[serde(rename_all = "snake_case")]
 enum State {
+    Enabled,
+    Disabled,
+    Denied,
     Stored,
     Empty,
     Written,
@@ -60,19 +64,41 @@ struct NativeLease {
     epoch: String,
     key: Option<String>,
 }
-fn lease(app: &tauri::AppHandle, include: bool) -> Result<NativeLease, &'static str> {
+fn lease(
+    app: &tauri::AppHandle,
+    operation: &str,
+    expected: Option<&str>,
+) -> Result<NativeLease, &'static str> {
     app.state::<Bridge>()
         .0
-        .run_mobile_plugin::<NativeLease>("nativeLease", json!({"include":include}))
+        .run_mobile_plugin::<NativeLease>(
+            "nativeLease",
+            json!({"operation":operation,"expected":expected}),
+        )
         .map_err(|_| "core_inactive")
 }
 pub(crate) fn epoch(app: &tauri::AppHandle) -> Result<String, &'static str> {
-    Ok(lease(app, false)?.epoch)
+    Ok(lease(app, "epoch", None)?.epoch)
+}
+pub(crate) fn preview_epoch(app: &tauri::AppHandle) -> Result<String, &'static str> {
+    Ok(lease(app, "preview", None)
+        .map_err(|_| "core_trial_closed")?
+        .epoch)
+}
+pub(crate) fn reserve(app: &tauri::AppHandle, expected: &str) -> Result<(), &'static str> {
+    let l = lease(app, "reserve", Some(expected)).map_err(|_| "core_trial_closed")?;
+    if l.epoch != expected {
+        return Err("core_trial_closed");
+    }
+    Ok(())
+}
+pub(crate) fn success(app: &tauri::AppHandle, expected: &str) -> Result<(), &'static str> {
+    lease(app, "success", Some(expected)).map(|_| ())
 }
 pub(crate) fn authorization(
     app: &tauri::AppHandle,
 ) -> Result<(String, reqwest::header::HeaderValue), &'static str> {
-    let l = lease(app, true)?;
+    let l = lease(app, "key", None).map_err(|_| "core_trial_closed")?;
     let mut key = reqwest::header::HeaderValue::from_str(&l.key.ok_or("core_no_credential")?)
         .map_err(|_| "core_invalid_credential")?;
     key.set_sensitive(true);

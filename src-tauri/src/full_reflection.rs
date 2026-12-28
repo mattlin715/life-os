@@ -959,6 +959,8 @@ pub(super) fn check_service_status(code: u16) -> Result<(), MigrationError> {
 
 #[cfg(target_os = "android")]
 pub(super) async fn post_gemini(
+    app: &tauri::AppHandle,
+    stamp: &str,
     key: reqwest::header::HeaderValue,
     body: String,
 ) -> Result<Vec<u8>, MigrationError> {
@@ -970,6 +972,9 @@ pub(super) async fn post_gemini(
         .timeout(Duration::from_secs(25))
         .build()
         .map_err(|_| fail("core_service_unavailable"))?;
+    // Both purposes share a durable, single-installation allowance.
+    // Consume before I/O and never refund unknown or failed transmissions.
+    crate::full_mobile::reserve(app, stamp).map_err(fail)?;
     let mut response = client
         .post(ENDPOINT)
         .header("x-goog-api-key", key)
@@ -1019,7 +1024,7 @@ impl Session {
             commit(owner, id, Action::Settle("cancelled".into())).await?;
             return Err(invalid());
         }
-        let bytes = match post_gemini(key, packet.body.clone()).await.and_then(|b|extract(&b)) {
+        let bytes = match post_gemini(app, &stamp, key, packet.body.clone()).await.and_then(|b|extract(&b)) {
             Ok(bytes) => bytes,
             Err(e) => {
                 if e.code != "core_transmission_unknown" {
@@ -1035,6 +1040,7 @@ impl Session {
         };
         let live = epoch(app).map_err(fail)?;
         let result = self.finish(owner, id, &live, &packet, &bytes).await?;
+        crate::full_mobile::success(app, &stamp).map_err(fail)?;
         if live != stamp || epoch(app).map_err(fail)? != stamp {
             return Err(invalid());
         }

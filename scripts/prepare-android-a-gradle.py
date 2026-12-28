@@ -17,7 +17,10 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--project', type=Path, required=True)
 p.add_argument('--preserve-original', type=Path, required=True)
 p.add_argument('--full', action='store_true', help='Use only with the separate v15 Core scaffold')
+p.add_argument('--founder-trial', action='store_true', help='Enable only the installation-bound vc22 trial verifier')
 a = p.parse_args()
+if a.founder_trial and not a.full:
+    p.error('Founder checks require the isolated Core scaffold')
 if a.full:
     APP = 'com.lifeos.review.v15.core'
 project, backup = a.project.resolve(), a.preserve_original.resolve()
@@ -48,7 +51,18 @@ if a.full:
         if 'pilot' in source.lower():
             raise ValueError('Unbound credential identity')
         (dest / filename).write_text(source)
-    shutil.copyfile(ROOT / 'src-tauri/android-full/CorePlugin.java', dest / 'CorePlugin.java')
+    # Distinct Keystore alias and AtomicFile. Clearing a Gemini key cannot reset the budget.
+    backend = (dest / 'AndroidCredentialBackend.java').read_text()
+    trial = (backend.replace('AndroidCredentialBackend', 'TrialBackend')
+             .replace('lifeos-v15-core-api-wrap-v1', 'lifeos-v15-core-trial-vc22')
+             .replace('v15-core-api-key-v1.enc', 'v15-core-trial-vc22.enc'))
+    if 'lifeos-v15-core-trial-vc22' not in trial or 'v15-core-trial-vc22.enc' not in trial:
+        raise ValueError('Missing trial isolation')
+    (dest / 'TrialBackend.java').write_text(trial)
+    (dest / 'TrialBuild.java').write_text(
+        f'package {APP}.credentials; final class TrialBuild {{ static final boolean ENABLED = {str(a.founder_trial).lower()}; }}\n')
+    for name in ('CorePlugin.java', 'NativeTrial.java', 'TrialPolicy.java'):
+        shutil.copyfile(ROOT / 'src-tauri/android-full' / name, dest / name)
     (project / 'app/core.pro').write_text('-keep class ' + APP + '.credentials.CorePlugin { *; }\n')
 # Keep the repository foundation; no dependency/lockfile upgrades.
 base = ROOT / 'src-tauri/gen/android'
