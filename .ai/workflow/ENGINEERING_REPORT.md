@@ -5,99 +5,99 @@ Status: in_progress
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: senior_product_engineer
-- Repository HEAD implemented: 0fa0dda09d3f12385a4fea70be9ecfdba035de72
+- Repository HEAD implemented: 63f4f331e542076ca294f935b8c8728d3cfdb4e6
 - Working-tree digest implemented: 26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e
 - Created at: 2026-12-19T21:39:32.179177+00:00
-- Updated at: 2026-12-27T15:28:36.460211+00:00
+- Updated at: 2026-12-28T06:43:28.597975+00:00
 
 ## Implementation Summary
 
-依 V15-FULL-11B A 準備 Android 實測，修正 Gemini 單筆及多來源回覆解析與 Full 建包除錯設定。受限發放提案待核。Android 跨片刻仍關閉，正式 14B 保留。
+依 V15-FULL-14B-TRIAL A 製作及交付 Life OS Core 0.4.3／vc22 的 Founder 限定查核版。先驗單片刻，未開放 Android 跨片刻或正式 14B。
 
 ## Existing System Areas Inspected
 
-核對 sequence 79、核定契約及前輪證據、原生封包與傳送、Gemini 公開 API 規格、設定及憑證、Android scaffold、合併 manifest、簽章及嵌入資產。
+核對 sequence 80、原始 11B 與 14B 受限提案、本人核定、單一 writer、App 及建置身分、原生授權、前景生命週期、外送與出處、Gradle 與簽章及受限資料夾權限。
 
 ## Files Added
 
-新增 src-tauri/src/full_gemini.rs 與 docs/validation/v15-11b-trial 下的盤點、受限方案、查核單及驗證證據。
+新增 NativeTrial.java、TrialPolicy.java、TrialPolicyTest.java、trial_settings.py、trial_apk.py 及 docs/validation/v15-14b-trial 的核定、本人步驟和證據。
 
 ## Files Modified
 
-修改 a_f1_host.rs、full_exchange.rs、full_reflection.rs、tauri.android-full.conf.json、prepare-android-a-gradle.py、tests/android-full/manifest.py。
+修改 Android Full 版本、隔離 scaffold、CorePlugin、Android IPC、full_mobile、full_reflection、full_compare、full_portability、PrivateTools、activity 與 manifest 檢查。
 
 ## Files Deleted
 
-未刪除檔案。
+未刪除產品檔案或舊候選。
 
 ## Behavior Changed
 
-允許正式模型附帶可識別的簽章資料並丟棄。只取一個有效最終文字段，拒絕未核定模型階段、阻擋、安全風險或不合法的回覆結構。關閉 Core Android 的 App、JNI 與主 WebView 除錯設定。
+指定查核建置預設停用，限單一安裝。預先核對簽章、時鐘、資格與上限。原生先保留額度才可外送。首輪及不確定結果需核對，禁止自動重送。設定顯示啟用和停用操作，處理晚於首次 onResume 的外掛註冊。
 
 ## Data Model Impact
 
-合成 15004 DDL 仍為 374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2。未更改表、保存或清理語意。
+15004 SQL 未變，新增隔離的原生查核授權與用量紀錄，使用獨立 Keystore alias 及 no-backup 加密檔，無正文、不進資料庫或匯出。
 
 ## Migration Impact
 
-無遷移或降版，未讀寫舊庫、舊手機或私人資料。
+無遷移、降版或舊機操作。只限無舊 Core 的乾淨 ARM64，禁止原地更新。
 
 ## Provenance Impact
 
-只將正文交給原有出處與引文審核，不留存簽章及模型狀態。原生對照與採用邊界不變。
+保留既有單筆來源、作者、引文、版本、交易和保存決定。匯出標示與應用版本一致。
 
 ## Historical Context Impact
 
-不增加歷史來源、未選內容或跨次回送。保留原始版本與作者限制。
+沒有增加可送出的歷史來源、未選內容或回送模型舊回答的用途。
 
 ## Consent Impact
 
-核定範圍不變。原生安全接入與本人逐次同意仍為必要條件。提案未授權發放或任何外送。
+本人已核定限定發放及準備，未核定任何實際封包。原生啟用和金鑰管理不等於同意外送。本人須確認專案未開計費、條款及免費額度。
 
 ## Provider Transmission Impact
 
-固定 Gemini Developer API 及 gemini-3.1-flash-lite。零真實模型請求、零外部計數、零模型費用。本輪只查服務公開文件及必要建置依賴。
+只限 gemini-3.1-flash-lite，7 天共最多 48 次，台灣時間 2027-01-03 23:33 截止。未使用真實憑證、未呼叫模型、未新增費用。跨片刻輸入上限尚未證實，仍關閉外送。
 
 ## Tests Added
 
-新增兩條 metadata 正負回歸、Android 除錯狀態拒絕與 14B 空白查核單操作檢查。
+新增安裝碼、簽發者、時鐘、額度、失敗及重啟邊界，另有 320px 設定入口和 APK 靜態核對。
 
 ## Tests Executed
 
-執行鎖定原生篩選、Vite 重建比對、ARM64 Cargo、Android Gradle、lintVitalDebug、apksigner、aapt、原生庫與嵌入資產比對及離線查核表測試。
+實際執行型別、Vitest、Vite、原生篩選、JVM、獨立測試簽發、Chromium、鎖定 ARM64 Cargo、Gradle、lintVital、apksigner、aapt、嵌入資產、Drive 權限與摘要前後驗。
 
 ## Verification Results
 
-解析回歸原先 2 敗 exit 101，修正後 2 過，已含於 59 過、269 未選的原生篩選，exit 0。舊除錯版檢查及缺快取建包各 exit 1。補齊依賴後 ARM64 與 APK 檢查 exit 0，17 項資產吻合。內部 vc21 SHA-256 為 94e890f9b17e6cb9a0c24bad1d0129832fae76073a856d92cf4677a4cd6dfef2。
+前端 31 通過。原生 7 通過、321 未選。JVM 62 負例按預期拒絕。重啟後預建缺 Tauri 產物 exit 1，等待 Cargo 接線後重建全部檢查 exit 0。v2、17 資產及原生庫吻合，53,489,944 bytes，SHA-256 d7dbc90bf4e947fdba861e7917e1a95412f235285ed9728890f08a770a4de7e1。Drive 新檔同摘要，檔案與資料夾皆 owner-only。
 
 ## Manual Verification Required
 
-本人受限試驗須先核可並實作控制，確認合格免費額度與乾淨裝置。單筆連線、兩事差異、所有用途、S1–S3、實機生命週期、Keystore、SAF 和三語 18 格均待查核。
+本人安裝後提供 32 位隨機公開安裝碼以簽發本機啟用碼。金鑰只在本人裝置輸入。實機 Keystore、SAF、網路、配額、模型品質、S1–S3、完整三語 14B 未驗。
 
 ## Documentation Updates
 
-docs/validation/v15-11b-trial/README.md 盤點剩餘工作與完成標準。TRIAL.md 是提案，14B.html、14B.csv 及 stories.csv 不包含本人查核結果。
+docs/validation/v15-14b-trial/FOUNDER.md 為操作指引，README.md 與 SHA256SUMS 保存本輪結果。決策及適用範圍另存 V15-FULL-14B-TRIAL.md。
 
 ## ADR Impact
 
-未修改 ADR、Book Zero 或架構。保留 14B、15B、16B 及 ADR-0013、R3、M2-D／036 原限制。
+未改 ADR、架構或 Book Zero。保留 11B、14B 正式啟用、15B、16B、ADR-0013、R3 和 M2-D／036 限制。
 
 ## Deviations From Plan
 
-僅做內部建包和實測提案。未交付部分 APK。未用工程測試代替本人矩陣或舊 Windows 結果代替本次驗證。
+唯一提前發放例外為正式登記的 V15-FULL-14B-TRIAL A，受限本人查核檔案不代表完成候選。
 
 ## Known Limitations
 
-對應公開 tokenizer 檔案遭代理 403，SDK 本機計數屬實驗性，未證實精確輸入上界。不以 bytes 或回覆用量代替。最終同源全套及 Windows canonical 未執行。
+官方公開 tokenizer 檔案遭 HTTP CONNECT 403。本機無法證實跨片刻輸入上限，未使用外部計數。未驗完整來源及 Windows canonical，沒有轉用舊 PASS。
 
 ## Remaining Risks
 
-未驗實際 Gemini 服務的相容性、拒絕率、反例與未知處理、實機安全或理解落差。未經正式例外和控制不得發放受限版。
+實際帳單與專案資格須本人核對。時鐘及授權依賴正常裝置、原生 Keystore 和本次唯一簽發環境。到期或無法確認即停止。本人仍須驗證實際服務行為。
 
 ## Git State
 
-專用 codex/v15-android-full-experience，產品 fa9a5937309179ce88368934c9ff4731d675b454，固定證據 0fa0dda09d3f12385a4fea70be9ecfdba035de72。兩者均已推送並核對遠端。
+專用分支 codex/v15-android-full-experience，核定 547a1ceea7935569c92379e8d33b6c01fa5dd323，產品 b52ff738748c4cc86eafa4bbdd408c9eac9549f9，證據 63f4f331e542076ca294f935b8c8728d3cfdb4e6，均已固定並推送。
 
 ## Engineer Completion Status
 
-持續 implementation，未宣告實測驗收、正式啟用、完成、合併或發布。受限方案優先本人單片刻及合格兩事差異，未證實輸入上界前保持跨片刻拒絕。
+implementation 持續中。受限 APK 已交付，等待本人首次安裝綁定，未代驗、未宣告 14B 通過、正式啟用、接受、完成、合併或發布。
