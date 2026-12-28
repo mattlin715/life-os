@@ -1,6 +1,6 @@
 # Decision Required
 
-Status: open
+Status: resolved
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
@@ -73,19 +73,21 @@ vc22 限定原安裝。未核定前不更改建置或授權邊界、不交付或
 
 ## Resolution Status
 
-open
+resolved
 
 ## Exact Founder Response
 
-Required after resolution.
+**核定 V15-FULL-14B-TRIAL-U1 A，請繼續。**
 
 ## Selected Option And Authorized Scope
 
-Required after resolution.
+- Selected option: A
+- Authorized scope: 僅限 7e2a9cead2cc08d19316d80c15af0737055c73ca 的 docs/validation/v15-14b-feedback/README.md U1 A。同安裝同簽章 vc22 至 vc23，保留原 15004、金鑰、密封授權、待核對、時鐘與已耗額度，零費用逐次同意，保留正式 14B。
 
 ## Decided At And Evidence Reference
 
-Required after resolution.
+- Decided at: 2026-12-28T08:16:30.998Z
+- Evidence reference: V15-FULL-14B-TRIAL-U1
 
 ## Resume Phase
 
