@@ -1312,7 +1312,23 @@ export async function start(root) {
         notice(messages[code]);
         return;
       }
+      const rejected = {
+        core_reply_envelope: "未取得可核對的單一回覆",
+        core_reply_format: "回覆格式不符",
+        core_reply_citation: "回覆缺少必要引文，或引文無法對上原文",
+      };
+      const issue = Object.keys(rejected).find((key) => msg.includes(key));
+      if (issue) {
+        const saved = button.dataset.act === "followup" && st.page === "answer-saved";
+        notice(
+          (saved ? "你的回答已留下。" : "") +
+            rejected[issue] + "，這次未採用。請勿重送，請先核對用量。" +
+            (saved ? "你可以直接寫下理解。" : ""),
+        );
+        return;
+      }
       const trialError = {
+        core_packet_too_large: "這次的分享內容超過上限，沒有截短或送出。",
         core_trial_closed: "請到「設定 → AI 服務與金鑰」查看查核狀態及剩餘額度。這次沒有送出。",
         core_quota: "Gemini 額度或速率受限。請停止並查核用量，沒有自動重送。",
         core_access_refused: "Gemini 拒絕存取。請核對測試專案與金鑰，不要提供金鑰給他人。",

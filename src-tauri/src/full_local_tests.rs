@@ -138,6 +138,24 @@ async fn core_named_revision_reminder_and_skip_scrub() {
 }
 
 #[tokio::test]
+async fn core_feedback_rejection_keeps_one_saved_pair_and_no_observation() {
+    let (_temp, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = save(&api, json!({"kind":"moment_create","content":"散步時到公園。"})).await;
+    reflection::examples::rejected_feedback(
+        &api.owner,
+        m["result_id"].as_str().unwrap().into(),
+        m["revision"].as_str().unwrap().into(),
+    ).await;
+    drop(api);
+    let api = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    let doc = api.snapshot(None).await.unwrap();
+    assert_eq!(doc["manifest"]["counts"]["records"], 2);
+    assert_eq!(doc["manifest"]["counts"]["attempts"], 2);
+    assert!(!api.export_fixture().await.unwrap().to_string().contains("不應保留的觀察"));
+}
+
+#[tokio::test]
 async fn core_offline_reflection_consumption_and_scrub() {
     let (_temp, profile, owner) = fixture().await;
     let api = Api::new(owner);
@@ -336,6 +354,7 @@ async fn core_refuses_detached_cycles_wrong_model_and_extra_inputs() {
     for change in [
         "UPDATE core_attempts SET model='other'",
         "UPDATE core_attempts SET prompt_version='other'",
+        "UPDATE core_attempts SET prompt_version='core.single.zh-Hant.2' WHERE purpose='question'",
         "UPDATE core_attempts SET purpose='alternate' WHERE purpose='question'",
         "UPDATE core_revisions SET previous=id WHERE author='user'",
         "INSERT INTO core_inputs SELECT id,6,'supplement',NULL,NULL,'session_only' FROM core_revisions WHERE author='user'",

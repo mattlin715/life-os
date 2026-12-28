@@ -279,6 +279,23 @@ def thoughts(page, out):
     shown('answer-saved')
     check(page.evaluate('window.attempts')==1 and '你的回答已留下' in page.locator('#v15-notice').inner_text(),
           'failure distinguishes saved answer, no retry')
+    for number,(code, hint) in enumerate([
+        ('core_reply_envelope','未取得可核對的單一回覆'),
+        ('core_reply_format','回覆格式不符'),
+        ('core_reply_citation','引文無法對上原文'),
+    ],start=2):
+        page.evaluate("""code => {
+            const api=window.__TAURI_INTERNALS__,invoke=api.invoke;
+            api.invoke=async(c,a)=>{
+              if(a.request.op==='ai_send'){window.attempts++;throw Error(code)}
+              return invoke(c,a)
+            }
+        }""",code)
+        check(not follow('我的回答還在'),code+' stays on saved answer')
+        shown('answer-saved')
+        notice=page.locator('#v15-notice').inner_text()
+        check(hint in notice and '請勿重送' in notice and '回答已留下' in notice
+              and page.evaluate('window.attempts')==number,code+' specific guidance without retry')
     save('失聯後仍可寫')
     verify_story('我的回答還在','failed followup',1)
     assert not failure,failure
