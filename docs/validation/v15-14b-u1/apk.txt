@@ -1,0 +1,34 @@
+540ecb8cb57221bab51c96bae514520c3cf7792c91c1ffa29b02bec1151aeb0b  /dev/shm/u1/founder/app/build/outputs/apk/debug/app-debug.apk
+52881636
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Number of signers: 1
+Signer #1 certificate SHA-256 digest: e7e995b7c0b8e4c13238172e37d07b7ef4875e27c4f1da2c9a45c204c9a5858e
+package: name='com.lifeos.review.v15.core' versionCode='23' versionName='0.4.4' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='com.lifeos.review.v15.core.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Life OS Core'
+native-code: 'arm64-v8a'
+Core 0.4.4 vc23 merged manifest, debugging disabled in manifest and Tauri config, app permissions, backup and local WebView ACL verified
+4a1ea9f3389d8c1bc38d6ba1e76bffdfd70d8042bb004f28f2c450ccf8a692bd  /dev/shm/u1/v15-packaged.so
+4a1ea9f3389d8c1bc38d6ba1e76bffdfd70d8042bb004f28f2c450ccf8a692bd  /dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so
+index.html 1ae1267f2d96ab87b243ae3127d2724adfb98d3f8da750c5c84629b3e18dcf83
+assets/activity-BbC74GZ0.css 94be25c8ba51612ad623381e465a4e56f7ec8adbeb11f26e449d1f0883d9f2f9
+assets/activity-BjeAkQkC.js d787f80211727597d12c2d9ae519faf749aec0ade0c2f6834944aaf4f1e43641
+assets/huninn-chinese-traditional-400-normal-C3VyeNzO.woff2 40b40cc2bb11d26344335d3738ef67f6478b619801a781b432385cad5f8283cb
+assets/huninn-latin-400-normal-Dfq77yHm.woff2 04071cff7fd51304fc6ebf59d881e18b32a97aef8d9fbc5b89053864da725019
+assets/index-CLTBZPVO.css 8cb7262c8f1a10bb06130cf943733800f9728597ba00200889cefd36191424d9
+assets/index-D8gbIyP4.js 649811298fb01f328419d069ad3f432a0803b5950a84f17bf57976351e5e7b5e
+assets/lxgw-wenkai-tc-chinese-traditional-400-normal-BfqVVHHX.woff2 9380a5bd144b7b19d87dd0f558f72f5aaa9213a63a9c585b0b61d556c4305bea
+assets/lxgw-wenkai-tc-chinese-traditional-700-normal-CHaJPJSo.woff2 af1c04641b3fde4f7d3175dc77f983e40b64137aa2c9ac1962b2f129f34c8c21
+assets/lxgw-wenkai-tc-latin-400-normal-123bg8iA.woff2 1819583a1c255ae6ba05444910220b8a60dc91b1ba45774f023c939c53001d67
+assets/lxgw-wenkai-tc-latin-700-normal-Bu8RQm0l.woff2 d0f8730e09641d1515ee03298022b7ec56106c8275efab6e5a9cb800d5f58cac
+assets/noto-sans-tc-chinese-traditional-400-normal-ijqRPkq_.woff2 3d1d5e0fb09bee286abf60061b1f464cc52172704ee610fab9527af88bca5253
+assets/noto-sans-tc-chinese-traditional-500-normal-CI7IWX24.woff2 ce5d7285a2ab34f25880fc026fa7ce0b5a947581dc0249b3dc6c37be58bb9f38
+assets/noto-sans-tc-chinese-traditional-600-normal--YsX0P_o.woff2 5eff788e63cefaa02c0d21282e89e1a84952bdcf09ee31bbc82f195b612ba627
+assets/noto-sans-tc-latin-400-normal-DiJT3MpU.woff2 30c452b21b3d120ea5337960964ffede356e9bce27c5f7420f0872812d7399fd
+assets/noto-sans-tc-latin-500-normal-Cg5bA8hj.woff2 c2fc2d7eed14f3b58743a8bbbe076566f5e8278e8b2ba339c79fd7c044ee9747
+assets/noto-sans-tc-latin-600-normal-V4nOK6f4.woff2 615abe412f563381eaa9c8f57eca4ca0f91a61b32219667fa33fdfa94de09c87
