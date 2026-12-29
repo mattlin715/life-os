@@ -354,6 +354,7 @@ async fn core_refuses_detached_cycles_wrong_model_and_extra_inputs() {
     for change in [
         "UPDATE core_attempts SET model='other'",
         "UPDATE core_attempts SET prompt_version='other'",
+        "UPDATE core_attempts SET prompt_version='core.single.zh-Hant.3' WHERE purpose='feedback'",
         "UPDATE core_attempts SET prompt_version='core.single.zh-Hant.2' WHERE purpose='question'",
         "UPDATE core_attempts SET purpose='alternate' WHERE purpose='question'",
         "UPDATE core_revisions SET previous=id WHERE author='user'",

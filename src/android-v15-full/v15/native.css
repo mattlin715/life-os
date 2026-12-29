@@ -134,3 +134,50 @@
 #life-os-v15 .tag-restore {
   border-style: dashed;
 }
+
+#life-os-v15 [data-ai-progress] {
+  position: fixed;
+  z-index: 20;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(398px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px #0002;
+}
+#life-os-v15 [data-ai-progress] small {
+  white-space: nowrap;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+#life-os-v15 [data-ai-progress]::before {
+  content: "";
+  flex: 0 0 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--rule);
+  border-top-color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #life-os-v15 [data-ai-progress]::before {
+    animation: v15-ai-wait 1s linear infinite;
+  }
+}
+@keyframes v15-ai-wait { to { transform: rotate(1turn); } }
+#life-os-v15 [data-writing-reference] details > .stack {
+  max-height: min(32dvh, 280px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+#life-os-v15 [data-writing-reference] p { white-space: pre-wrap; }
+#life-os-v15 [data-ai-directions] [aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--ink);
+}

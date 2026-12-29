@@ -80,6 +80,25 @@ def thoughts(page, out):
         shown('meaning')
         field('meaning-title',title)
         field('meaning-text','我想先說自己的想法。')
+        if title in ('散步想法','直接寫的理解','失聯後仍可寫'):
+            refs=screen.locator('[data-writing-reference]')
+            refs.locator('summary').first.click()
+            expect(refs).to_contain_text('我在公園散步。')
+            expect(refs).to_contain_text(question)
+            if title=='散步想法':
+                expect(refs).to_contain_text('我先開口了')
+                snap('reference')
+                refs.get_by_text('對照 AI 的觀察與回應',exact=True).click()
+                expect(refs.get_by_text(reply,exact=False).first).to_be_visible()
+                expect(refs).to_contain_text(reply)
+                snap('observation')
+                expect(refs).to_contain_text('這段話的意思仍需要你自己確認。')
+            else:
+                expect(refs).not_to_contain_text(reply)
+            expect(refs).not_to_contain_text('散步的步調')
+            refs.locator('summary').last.click()
+            expect(page.locator('#v15-meaning-text')).to_have_value('我想先說自己的想法。')
+            check(page.evaluate("window.keepCommands")==[],title+' reading in-place preserves writing without sending')
         box=page.locator('#v15-keep-ai')
         if keep is None:
             expect(box).to_have_count(0)
@@ -132,15 +151,74 @@ def thoughts(page, out):
         check(records.count()==n, name+' one row per conversation')
         check(text in records.inner_text() if records.count()==1 else text in screen.inner_text(),name+' saved answer visible')
 
+    # Delay only the local fixture. Double activation must never mint a new request.
+    page.evaluate("""() => {
+      const api=window.__TAURI_INTERNALS__, invoke=api.invoke;
+      window.aiSteps=[];
+      api.invoke=async(c,a)=>{
+        const op=a.request.op;
+        if(op==='ai_send'||op==='ai_preview'){
+          window.aiSteps.push(op);
+          if(window.aiSteps.length<=2||window.aiSteps.length===5)
+            await new Promise(resolve=>window.releaseStep=resolve);
+        }
+        return invoke(c,a);
+      }
+    }""")
+    progress=page.locator('[data-ai-progress]')
     new('第一次')
-    answer('我先開口了')
+    expect(progress).to_contain_text('核對這次要分享的內容')
+    page.evaluate('window.releaseStep()')
+    expect(dialog).to_be_visible()
+    expect(progress).to_have_count(0)
+    expect(dialog).to_contain_text('思考方向')
+    press(consent)
+    expect(progress).to_contain_text('等待 AI 回覆')
+    expect(progress).to_contain_text('1 秒')
+    expect(progress).to_be_in_viewport()
+    page.screenshot(path=out/'waiting.png')
+    page.evaluate("""() => {
+        document.querySelector('[data-act="daily-question"]').click()
+        window.dispatchEvent(new PopStateEvent('popstate'))
+    }""")
+    check(page.evaluate('window.aiSteps')==['ai_preview','ai_send'],'wait is visible, back and repeat do not resend')
+    page.evaluate('window.releaseStep()')
+    shown('question')
+    expect(progress).to_have_count(0)
+    field('answer','正在輸入的原文')
+    hints=screen.locator('[data-ai-directions]')
+    hints.locator('summary').click()
+    expect(hints).to_contain_text('散步的步調')
+    expect(hints).not_to_contain_text('被認為能力不足')
+    snap('directions')
+    hints.get_by_role('button').first.click()
+    expect(page.locator('#v15-answer')).to_have_value('正在輸入的原文')
+    check(page.evaluate('window.aiSteps.length')==2,'AI directions never overwrite or issue a second request')
+    field('answer','我先開口了')
+    tap('save-answer')
+    shown('answer-saved')
     tap('followup')
     press('先不分享')
     shown('answer-saved')
     check('我先開口了' in screen.inner_text(),'cancel keeps answer')
-    ok=follow('我先開口了')
+    tap('followup')
+    expect(dialog).to_contain_text('我先開口了')
+    expect(dialog).not_to_contain_text('散步的步調')
+    press(consent)
+    expect(progress).to_contain_text('等待 AI 回覆')
+    page.evaluate('window.releaseStep()')
+    shown('response')
+    expect(progress).to_have_count(0)
+    ok=page.evaluate('window.aiSteps')==['ai_preview','ai_send','ai_preview','ai_preview','ai_send']
     check(ok,'confirmed followup displays response')
     snap('followup')
+    tap('back')
+    shown('answer-saved')
+    check(screen.locator('[data-act="followup"]').count()==0,'back cannot send the same answer again')
+    expect(screen.locator('[data-act="return-response"]')).to_be_visible()
+    tap('return-response')
+    shown('response')
+    check(page.evaluate('window.aiSteps.length')==5,'return to live feedback without another preview or send')
     save('散步想法',keep=False)
     check(reply not in origins.text_content(),'opt-out omits AI response')
     snap('origin')
@@ -280,6 +358,8 @@ def thoughts(page, out):
     check(page.evaluate('window.attempts')==1 and '你的回答已留下' in page.locator('#v15-notice').inner_text(),
           'failure distinguishes saved answer, no retry')
     for number,(code, hint) in enumerate([
+        ('core_invalid_reflection','未能完成核對'),
+        ('core_inactive','查核已中斷'),
         ('core_reply_envelope','未取得可核對的單一回覆'),
         ('core_reply_format','回覆格式不符'),
         ('core_reply_citation','引文無法對上原文'),
@@ -293,9 +373,24 @@ def thoughts(page, out):
         }""",code)
         check(not follow('我的回答還在'),code+' stays on saved answer')
         shown('answer-saved')
+        expect(progress).to_have_count(0)
         notice=page.locator('#v15-notice').inner_text()
         check(hint in notice and '請勿重送' in notice and '回答已留下' in notice
               and page.evaluate('window.attempts')==number,code+' specific guidance without retry')
+    for code,hint in [('core_invalid_reflection','重新查看片刻版本'),('core_trial_closed','不必先重填金鑰')]:
+        page.evaluate("""code => {
+            const api=window.__TAURI_INTERNALS__,invoke=api.invoke;
+            api.invoke=async(c,a)=>{
+              if(a.request.op==='ai_preview') throw Error(code)
+              return invoke(c,a)
+            }
+        }""",code)
+        tap('followup')
+        shown('answer-saved')
+        expect(progress).to_have_count(0)
+        notice=page.locator('#v15-notice').inner_text()
+        check(hint in notice and '沒有送出' in notice and page.evaluate('window.attempts')==number,
+              code+' preflight failure makes no send')
     save('失聯後仍可寫')
     verify_story('我的回答還在','failed followup',1)
     assert not failure,failure

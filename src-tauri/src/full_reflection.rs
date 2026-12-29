@@ -10,15 +10,35 @@ pub(super) const ENDPOINT: &str =
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent";
 const PROMPT: &str = "core.single.zh-Hant.1";
 const FEEDBACK_PROMPT: &str = "core.single.zh-Hant.2";
+const QUESTION_PROMPT: &str = "core.single.zh-Hant.3";
 fn prompt_for(purpose: &str) -> &'static str {
-    if purpose == "feedback" { FEEDBACK_PROMPT } else { PROMPT }
+    match purpose {
+        "feedback" => FEEDBACK_PROMPT,
+        "question" => QUESTION_PROMPT,
+        _ => PROMPT,
+    }
 }
 
 // Keep the request, preview and receipt bound to the same version. No
 // quotations or IDs are copied into the schema. Native validation is final.
 fn request_body(intent: &Intent, input: String) -> String {
     let mut config = json!({"responseMimeType":"application/json","candidateCount":1});
-    let output = if matches!(intent, Intent::Feedback { .. }) {
+    let output = if matches!(intent, Intent::Question {}) {
+        config["responseJsonSchema"] = json!({
+            "type":"object", "additionalProperties":false,
+            "required":["text","uncertainty","citations","suggestions"],
+            "properties":{
+                "text":{"type":"string"}, "uncertainty":{"type":"string"},
+                "citations":{"type":"array","minItems":1,"maxItems":6,
+                    "items":{"type":"object","additionalProperties":false,
+                        "required":["field","quote"],
+                        "properties":{"field":{"type":"string","enum":["moment"]},
+                                      "quote":{"type":"string"}}}},
+                "suggestions":{"type":"array","maxItems":3,"items":{"type":"string"}}
+            }
+        });
+        "繁中 JSON。uncertainty 說明未確定之處。citations 至少一筆 field=moment，quote 逐字複製該片刻連續原文。suggestions 是供本人選看的思考方向，依此片刻和問題給 2 至 3 個不同的簡短切入點，各 30 字內。用中性的短語，別替本人回答、假設感受、動機或補造事實，不另出問題。沒有貼切方向可給空陣列。"
+    } else if matches!(intent, Intent::Feedback { .. }) {
         config["responseJsonSchema"] = json!({
             "type":"object", "additionalProperties":false,
             "required":["text","interpretation","uncertainty","citations"],
@@ -403,13 +423,15 @@ pub(super) async fn verify(c: &mut SqliteConnection) -> Result<(), MigrationErro
     // nor can it bind a valid attempt to the purpose that produced this record.
     let invalid_attempts: i64 = sqlx::query_scalar(
         "SELECT count(*) FROM core_attempts WHERE model<>?
-         OR (prompt_version<>? AND (purpose<>'feedback' OR prompt_version<>?))
+         OR (prompt_version<>? AND (purpose<>'feedback' OR prompt_version<>?)
+                              AND (purpose<>'question' OR prompt_version<>?))
          OR consumed_at<=0 OR length(id)<>35 OR substr(id,1,3)<>'ai_'
          OR substr(id,4) GLOB '*[^0-9a-f]*'",
     )
     .bind(MODEL)
     .bind(PROMPT)
     .bind(FEEDBACK_PROMPT)
+    .bind(QUESTION_PROMPT)
     .fetch_one(&mut *c)
     .await
     .map_err(sql_fail)?;
@@ -487,11 +509,42 @@ pub(super) fn reviewed_text(text: &str) -> Result<Value, MigrationError> {
     }
     Ok(json!(reference))
 }
-fn validate(p: &Packet, bytes: &[u8]) -> Result<Candidate, MigrationError> {
+// Suggestions exist only while reading a live question. Keep the persisted
+// Candidate schema unchanged, including its rejection of unrecognized fields.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct QuestionReply {
+    text: String,
+    uncertainty: String,
+    citations: Vec<Citation>,
+    #[serde(default)]
+    suggestions: Vec<String>,
+}
+
+fn validate(p: &Packet, bytes: &[u8]) -> Result<(Candidate, Vec<String>), MigrationError> {
     if bytes.len() > 32768 {
         return Err(fail("core_reply_format"));
     }
-    let reply: Candidate = serde_json::from_slice(bytes).map_err(|_| fail("core_reply_format"))?;
+    let mut directions = Vec::new();
+    let reply: Candidate = if p.purpose == "question" {
+        let q: QuestionReply = serde_json::from_slice(bytes).map_err(|_| fail("core_reply_format"))?;
+        if q.suggestions.len() > 3 {
+            return Err(fail("core_reply_format"));
+        }
+        for value in q.suggestions {
+            let hint = value.trim();
+            if !valid(hint) || hint.chars().count() > 60 || hint.contains(['\r', '\n']) {
+                return Err(fail("core_reply_format"));
+            }
+            if !directions.iter().any(|seen| seen == hint) {
+                directions.push(hint.to_owned());
+            }
+        }
+        Candidate { text: q.text, uncertainty: q.uncertainty, citations: q.citations,
+                    interpretation: None, decision: None }
+    } else {
+        serde_json::from_slice(bytes).map_err(|_| fail("core_reply_format"))?
+    };
     let f = p.fields()?;
     let required = match p.purpose.as_str() {
         "counterexample" => "supplement",
@@ -525,7 +578,7 @@ fn validate(p: &Packet, bytes: &[u8]) -> Result<Candidate, MigrationError> {
     {
         return Err(fail("core_reply_citation"));
     }
-    Ok(reply)
+    Ok((reply, directions))
 }
 struct Ticket {
     id: String,
@@ -700,7 +753,7 @@ impl Session {
             Action::Settle(if reply.is_ok() { "sent" } else { "rejected" }.into()),
         )
         .await?;
-        let reply = reply?;
+        let (reply, directions) = reply?;
         self.recheck(owner, id, epoch, p).await?;
         let mut state = self.0.lock().await;
         let ticket = state
@@ -708,8 +761,12 @@ impl Session {
             .filter(|t| t.current(id, epoch) && t.result.is_none())
             .ok_or_else(invalid)?;
         ticket.candidate_id = Some(random_id("")?);
-        ticket.result = Some(reply.clone());
-        Ok(json!(reply))
+        let mut display = json!(reply);
+        if !directions.is_empty() {
+            display["suggestions"] = json!(directions);
+        }
+        ticket.result = Some(reply);
+        Ok(display)
     }
     pub(super) async fn decide(
         &self,
@@ -800,6 +857,47 @@ pub(super) async fn answers(owner: &Owner, target: Target) -> Result<Value, Migr
 #[cfg(test)]
 pub(super) mod examples {
     use super::*;
+    #[test]
+    fn question_offers_optional_directions_in_the_same_request() {
+        let input = json!({"purpose":"question","sections":[{"field":"moment","text":"合成片刻"}]}).to_string();
+        let body: Value = serde_json::from_str(&request_body(&Intent::Question {}, input.clone())).unwrap();
+        assert_eq!(body["contents"][0]["parts"][0]["text"], input);
+        let config = &body["generationConfig"];
+        assert_eq!(config["candidateCount"], 1);
+        let schema = &config["responseJsonSchema"];
+        assert_eq!(schema["properties"]["suggestions"]["maxItems"], 3);
+        assert_eq!(schema["properties"]["citations"]["items"]["properties"]["field"]["enum"], json!(["moment"]));
+        assert_eq!(prompt_for("question"), "core.single.zh-Hant.3");
+        assert_eq!(prompt_for("feedback"), "core.single.zh-Hant.2");
+        assert_eq!(prompt_for("draft"), "core.single.zh-Hant.1");
+    }
+
+    #[test]
+    fn question_directions_are_ephemeral_and_not_evidence() {
+        let input = json!({"purpose":"question","sections":[{"field":"moment","text":"合成片刻"}]});
+        let mut p = Packet {
+            target: Target { id: "m".into(), revision: "r".into() },
+            purpose: "question".into(), answer: None,
+            body: request_body(&Intent::Question {}, input.to_string()),
+        };
+        let mut reply = json!({"text":"問題？","uncertainty":"未知",
+            "citations":[{"field":"moment","quote":"合成"}],
+            "suggestions":[" 看見的形狀 ","看見的形狀","顏色"]});
+        let (candidate, hints) = validate(&p, reply.to_string().as_bytes()).unwrap();
+        assert_eq!(hints, ["看見的形狀","顏色"]);
+        assert!(json!(candidate).get("suggestions").is_none());
+        assert!(reviewed_text(&reply.to_string()).is_err());
+        for bad in [json!("x"), json!([""]), json!(["a","b","c","d"]), json!(["a".repeat(61)]),
+                    json!(["x\ny"]), json!([{}])] {
+            reply["suggestions"] = bad;
+            assert!(validate(&p, reply.to_string().as_bytes()).is_err());
+        }
+        reply["suggestions"] = json!([]);
+        assert!(validate(&p, reply.to_string().as_bytes()).unwrap().1.is_empty());
+        p.purpose = "alternate".into();
+        assert!(validate(&p, reply.to_string().as_bytes()).is_err());
+    }
+
     #[test]
     fn feedback_rejections_distinguish_structure_and_exact_sources() {
         let input = json!({"purpose":"feedback","sections":[
@@ -899,7 +997,10 @@ pub(super) mod examples {
         let mut reply = json!({"uncertainty":"合成測試，未接模型",
             "citations":[{"field":field,"quote":quote}]});
         match field {
-            "moment" => reply["text"] = json!("離線測試問題，哪一段值得再看？"),
+            "moment" => {
+                reply["text"] = json!("離線測試問題，哪一段值得再看？");
+                reply["suggestions"] = json!(["散步的步調", "周圍的聲音"]);
+            }
             "answer" => {
                 reply["text"] = json!(format!("離線測試觀察：你的回答提到「{quote}」。"));
                 reply["interpretation"] = json!("這段話的意思仍需要你自己確認。");
@@ -1006,7 +1107,7 @@ pub(super) mod examples {
         assert_eq!(cites["maxItems"], 6);
         assert_eq!(cites["items"]["properties"]["field"]["enum"], json!(["answer","moment"]));
         assert_eq!(f["prompt"], "core.single.zh-Hant.2");
-        assert_eq!(preview["prompt"], "core.single.zh-Hant.1");
+        assert_eq!(preview["prompt"], QUESTION_PROMPT);
         assert!(body["systemInstruction"]["parts"][0]["text"].as_str().unwrap().contains("至少一筆 field=answer"));
         (s, target, f)
     }

@@ -1,3 +1,4 @@
+import { withAiProgress } from "./aiProgress.mjs";
 import React, { useState } from "react";
 import { answers, call } from "./records";
 import { reviewText } from "./reviewText";
@@ -242,7 +243,9 @@ export async function compareMoments(
       locale,
     });
     if (!send || stopped) return;
-    const reply = await call("comparison_send", { token, confirmed: true });
+    const reply = await withAiProgress(root, "send", () =>
+      call("comparison_send", { token, confirmed: true }),
+    );
     if (stopped) return;
     clearTimeout(timer);
     timer = window.setTimeout(

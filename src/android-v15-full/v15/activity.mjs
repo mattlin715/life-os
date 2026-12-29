@@ -1253,6 +1253,7 @@ export async function start(root) {
       case "single-start":
       case "daily-question":
       case "save-answer":
+      case "return-response":
       case "followup":
       case "draft-example":
       case "apply-draft":
@@ -1327,18 +1328,22 @@ export async function start(root) {
         );
         return;
       }
+      const savedFollowup = button.dataset.act === "followup" && st.page === "answer-saved";
       const trialError = {
         core_packet_too_large: "這次的分享內容超過上限，沒有截短或送出。",
-        core_trial_closed: "請到「設定 → AI 服務與金鑰」查看查核狀態及剩餘額度。這次沒有送出。",
+        core_preview_unverified: "這次沒有送出。請重新查看片刻版本和已留的問答。",
+        core_inactive: "這次查核已中斷。請先查看傳送紀錄與用量，請勿重送。",
+        core_reply_inactive: "這次畫面已失效。請查看傳送紀錄與用量，請勿重送。",
+        core_trial_closed: "這次沒有送出。請到「設定 → AI 服務與金鑰 → 查看剩餘額度與查核狀態」。不必先重填金鑰。",
         core_quota: "Gemini 額度或速率受限。請停止並查核用量，沒有自動重送。",
         core_access_refused: "Gemini 拒絕存取。請核對測試專案與金鑰，不要提供金鑰給他人。",
         core_service_unavailable: "服務無法完成這次請求。請先查看傳送紀錄。",
         core_transmission_unknown: "送出結果未知，請勿重送。請先核對傳送紀錄與服務用量。",
-        core_invalid_reflection: "未能核對本次內容或出處，請查看傳送紀錄。沒有自動重送。",
+        core_invalid_reflection: "這次未能完成核對。請先查看「審閱與傳送紀錄」和用量，請勿重送。",
       };
       const reason = Object.keys(trialError).find((key) => msg.includes(key));
       if (reason) {
-        notice(trialError[reason]);
+        notice((savedFollowup ? "你的回答已留下。" : "") + trialError[reason]);
         return;
       }
       notice(
@@ -1407,5 +1412,6 @@ export async function start(root) {
           : null,
       ),
     canRetain: ai.canRetain,
+    writingReply: ai.writingReply,
   });
 }

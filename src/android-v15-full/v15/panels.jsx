@@ -89,6 +89,9 @@ export function authorize(root, p) {
           }{" "}
           · {p.provider} · {p.model}
         </p>
+        {p.purpose === "question" && (
+          <p>這次提問也會請 AI 提供可選的思考方向，不另送出請求，也不會代填回答。</p>
+        )}
         <SharingDetails revision={p.revision} prompt={p.prompt} />
         {p.sections.map((s) => (
           <article key={s.field}>

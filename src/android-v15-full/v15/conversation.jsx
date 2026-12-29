@@ -1,3 +1,4 @@
+import { withAiProgress } from "./aiProgress.mjs";
 import { reviewText } from "./reviewText";
 import { comparison, disclose } from "./compare.jsx";
 import React from "react";
@@ -85,10 +86,18 @@ export function conversation(root, phone, records) {
     const target = check(e),
       n = ++epoch;
     if (document.hidden) return;
-    const preview = await call("ai_preview", {
-      target,
-      intent: { purpose, ...extra },
-    });
+    phone().state.notice = "";
+    phone().renderNotice();
+    let preview;
+    try {
+      preview = await withAiProgress(root, "preview", () =>
+        call("ai_preview", { target, intent: { purpose, ...extra } }),
+      );
+    } catch (error) {
+      if (String(error).includes("core_invalid_reflection"))
+        throw Error("core_preview_unverified");
+      throw error;
+    }
     clearTimeout(timer);
     current = { id: e.id, token: preview.token, purpose, source: target.id };
     try {
@@ -102,13 +111,12 @@ export function conversation(root, phone, records) {
         clear();
         return;
       }
-      const result = await call("ai_send", {
-        token: preview.token,
-        confirmed: true,
-      });
+      const result = await withAiProgress(root, "send", () =>
+        call("ai_send", { token: preview.token, confirmed: true }),
+      );
       if (n !== epoch || document.hidden) {
         clear();
-        return;
+        throw Error("core_reply_inactive");
       }
       current.result = result;
       timer = setTimeout(() => {
@@ -177,7 +185,9 @@ export function conversation(root, phone, records) {
         return;
       }
       const result = await draftStep(() =>
-        call("comparison_send", { token, confirmed: true }),
+        withAiProgress(root, "send", () =>
+          call("comparison_send", { token, confirmed: true }),
+        ),
       );
       if (n !== epoch || document.hidden || result.result !== "draft") {
         if (n === epoch && !document.hidden) {
@@ -238,6 +248,31 @@ export function conversation(root, phone, records) {
       ["feedback", "counterexample"].includes(purpose);
     if (!question && !reply && !(st.page === "meaning" && e.previewDraft))
       return;
+    if (question && result.suggestions?.length) {
+      const hints = document.createElement("details");
+      hints.dataset.aiDirections = "";
+      const head = document.createElement("summary");
+      head.textContent = "還沒頭緒？看看 AI 提供的思考方向";
+      const body = document.createElement("div");
+      body.className = "stack";
+      const note = document.createElement("p");
+      note.textContent = "可以都不選。點選只會標記方向，回答由你自己寫。";
+      body.append(note);
+      for (const text of result.suggestions) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = text;
+        b.setAttribute("aria-pressed", "false");
+        b.onclick = () => {
+          const pressed = b.getAttribute("aria-pressed") === "true";
+          b.setAttribute("aria-pressed", String(!pressed));
+          screen.querySelector("#v15-answer").focus();
+        };
+        body.append(b);
+      }
+      hints.append(head, body);
+      screen.querySelector('[data-act="save-answer"]').before(hints);
+    }
     function option(act, text) {
       const b = document.createElement("button");
       b.className = "quiet cursor-interaction";
@@ -268,6 +303,12 @@ export function conversation(root, phone, records) {
       if (question) option("skip", "跳過這個問題");
       option("end-ai", "結束對話，清除未存內容");
     }
+  }
+  function writingReply(e) {
+    return active(e) && ["feedback", "counterexample"].includes(current.purpose) &&
+      e.answerId && e.sources.length === 1 && current.source === e.sources[0].id &&
+      e.answerSource?.id === current.source && e.answerSource.revision === e.sources[0].revision
+        ? current.result : null;
   }
   async function act(act, e, block) {
     const api = phone(),
@@ -351,8 +392,13 @@ export function conversation(root, phone, records) {
       }
       return;
     }
+    if (act === "return-response" || (act === "followup" && writingReply(e))) {
+      if (!writingReply(e)) throw Error("core_reply_inactive");
+      api.nav("response");
+      return;
+    }
     if (act === "followup" || act === "supplement") {
-      if (!e.answerId) return;
+      if (!e.answerId) throw Error("core_preview_unverified");
       let reply;
       if (act === "supplement") {
         if (!active(e) || current.purpose !== "feedback") return;
@@ -487,6 +533,7 @@ export function conversation(root, phone, records) {
     destroy,
     retain,
     invalidate,
+    writingReply,
     canRetain: (e) =>
       active(e) && ["feedback", "counterexample"].includes(current.purpose),
   };

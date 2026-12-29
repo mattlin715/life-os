@@ -1006,6 +1006,24 @@ export function mountPhone(root, state, preferences, host) {
     root.querySelector("#v15-notice-text").textContent = S().notice;
     root.querySelector("#v15-notice").hidden = !S().notice;
   }
+  function writingReference(e) {
+    if (e.type === "edit" || (!e.sources.length && !e.bases.length)) return "";
+    const ai = host.writingReply?.(e);
+    const pair = e.answerId && e.sources.length === 1 &&
+      e.answerSource?.id === e.sources[0].id &&
+      e.answerSource?.revision === e.sources[0].revision;
+    const panel = (label, content) =>
+      `<details name="writing-reference"><summary class="cursor-interaction">${label}</summary><div class="stack" tabindex="0">${content}</div></details>`;
+    const sources = panel(pair ? "對照片刻與問答" : "查看這次的出處", currentPacket(e, pair));
+    const response = ai ? panel("對照 AI 的觀察與回應", [
+      Q(ai.text),
+      ai.interpretation ? "<h3>暫時解釋</h3>" + Q(ai.interpretation) : "",
+      "<h3>還不確定的地方</h3>", Q(ai.uncertainty),
+      ...ai.citations.map(({ field, quote }) =>
+        "<h3>引自" + ({moment:"片刻",answer:"我的回答",supplement:"我的補充"}[field] || "原文") + "</h3>" + Q(quote)),
+    ].join("")) : "";
+    return `<div class="stack" data-writing-reference>${sources}${response}</div>`;
+  }
   function meaningField(e) {
     const help =
       e.type === "edit"
@@ -1589,32 +1607,18 @@ export function mountPhone(root, state, preferences, host) {
             escape(e.question),
           ) +
           field("answer", "我的想法", e.answerDraft) +
-          (e.corrected
-            ? ""
-            : D(
-                "還沒頭緒？看看幾個可能的想法",
-                '<p class="muted">只是起點，也可以都不符合。</p>' +
-                  [
-                    "我擔心被認為能力不足。",
-                    "我擔心對方生氣。",
-                    "我擔心有實際不利後果。",
-                    "我還沒有想清楚自己的需要。",
-                    "目前都不符合。",
-                  ]
-                    .map((v, i) => B("angle-" + i, escape(v)))
-                    .join(""),
-              )) +
           B("save-answer", "留下我的回答", true, !e.answerDraft.trim());
         break;
       case "answer-saved":
         html =
           H("我的回答", "你的話已經留下") +
           Q(e.answer) +
-          sharing(
-            `一起看這次選好的內容、${e.observation ? "剛才的觀察、" : ""}問題與回答。不包含小提醒。`,
-            currentPacket(e, true),
-          ) +
-          B("followup", "帶著回答，再一起看看", true) +
+          (host.writingReply?.(e)
+            ? B("return-response", "回到這次 AI 的觀察", true)
+            : sharing(
+                `一起看這次選好的內容、${e.observation ? "剛才的觀察、" : ""}問題與回答。不包含小提醒。`,
+                currentPacket(e, true),
+              ) + B("followup", "帶著回答，再一起看看", true)) +
           B("write-understanding", "直接寫下我的理解");
         break;
       case "response":
@@ -1643,6 +1647,7 @@ export function mountPhone(root, state, preferences, host) {
           ) +
           saveChoice +
           titleField(e) +
+          writingReference(e) +
           meaningField(e) +
           (hasAi
             ? `<label class="check"><input id="v15-keep-ai" type="checkbox" ${e.keepAi ? "checked" : ""}><span>一併保留這次 AI 的觀察與回應，方便日後回看。<br><small>保留作為參考，不代表認同，也不會自動分享給 AI。</small></span></label>`
@@ -2353,16 +2358,6 @@ export function mountPhone(root, state, preferences, host) {
         nav("action-edit");
         break;
       default:
-        if (act.startsWith("angle-")) {
-          e.answerDraft = [
-            "我擔心被認為能力不足。",
-            "我擔心對方生氣。",
-            "我擔心有實際不利後果。",
-            "我還沒有想清楚自己的需要。",
-            "目前都不符合。",
-          ][Number(act.slice(6))];
-          render();
-        }
         if (act.startsWith("try-")) {
           st.actionDraft = [
             "分開留意我預期的反應，與實際發生的事。",
