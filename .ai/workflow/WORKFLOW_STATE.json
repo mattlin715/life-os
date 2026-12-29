@@ -1,28 +1,33 @@
 {
   "schema_version": "1.1",
-  "state_revision": 99,
-  "last_event_id": "v15-android-core-experience:0099",
-  "last_event_hash": "37402d09398c8147b067b4076172bad70fd005cce0c6efad01f0f8051e8251c8",
+  "state_revision": 101,
+  "last_event_id": "v15-android-core-experience:0101",
+  "last_event_hash": "44ec054c942289c1fe014fadf53f68b1ee76e2b6f0dd81b74a9a0a6fcc06ab47",
   "sprint_id": "v15-android-core-experience",
   "mission_title": "Life OS v15 Android — Core Experience",
-  "status": "human_decision_required",
-  "current_phase": "human_decision_required",
-  "current_role": "orchestrator",
+  "status": "implementation",
+  "current_phase": "implementation",
+  "current_role": "senior_product_engineer",
   "review_cycle": 2,
   "max_review_cycles": 3,
-  "human_approval_required": true,
-  "blocking_reason": "Selected perspective observations, per-turn clarifications and a vc25 trial update require explicit Founder approval.",
-  "blocked_phase": "implementation",
-  "resume_phase": "implementation",
-  "active_decision_ids": [
-    "V15-FULL-14B-TRIAL-U3"
-  ],
-  "decision_resolution": null,
-  "last_completed_phase": "implementation",
-  "next_action": "Await U3 decision for limited comparison and follow-up scope. Preserve the vc24 boundaries.",
+  "human_approval_required": false,
+  "blocking_reason": null,
+  "blocked_phase": null,
+  "resume_phase": null,
+  "active_decision_ids": [],
+  "decision_resolution": {
+    "status": "resolved",
+    "exact_founder_response": "核定 V15-FULL-14B-TRIAL-U3 A，請繼續",
+    "selected_option": "A",
+    "authorized_scope": "僅限 0a0b26011bda739308fc1e04c667e86823b6b636 的 docs/validation/v15-14b-u3-proposal/README.md A。原頁查核、明選來源觀點對照與逐輪釐清，最多三次生成。只准原裝置 vc24 至 vc25 更新一次，原合成 15004、時鐘、已用與待核對不變，總計 48 次，零額外費用，逐次同意，保留正式 14B。無本機上界不得外送，未達條件不發部分 APK。",
+    "decided_at": "2026-12-29T16:15:43.625Z",
+    "evidence_reference": "V15-FULL-14B-TRIAL-U3"
+  },
+  "last_completed_phase": "human_decision_required",
+  "next_action": "Verify bounded U3 observations, follow-ups and local budget before any restricted update",
   "base_branch": "develop",
   "working_branch": "codex/v15-android-full-experience",
-  "repository_head": "0a0b26011bda739308fc1e04c667e86823b6b636",
+  "repository_head": "45a3bd8cf5576ad107d6d2f6e203832fe9ec9e20",
   "working_tree_digest": "26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e",
   "artifacts": {
     "current_mission": "ready",
@@ -30,7 +35,7 @@
     "engineering_plan": "approved",
     "engineering_report": "in_progress",
     "theory_alignment_review": "pending",
-    "decision_required": "open",
+    "decision_required": "resolved",
     "sprint_report": "pending"
   },
   "verification": {
@@ -50,5 +55,5 @@
     }
   },
   "created_at": "2026-12-19T21:16:04.784Z",
-  "updated_at": "2026-12-29T16:08:58.153Z"
+  "updated_at": "2026-12-29T16:15:44.093Z"
 }

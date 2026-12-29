@@ -1,6 +1,6 @@
 # Decision Required
 
-Status: open
+Status: resolved
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
@@ -73,19 +73,21 @@ A 可逐輪補充條件或反例，分辨本人看法與事件。每次仍可停
 
 ## Resolution Status
 
-open
+resolved
 
 ## Exact Founder Response
 
-Required after resolution.
+核定 V15-FULL-14B-TRIAL-U3 A，請繼續
 
 ## Selected Option And Authorized Scope
 
-Required after resolution.
+- Selected option: A
+- Authorized scope: 僅限 0a0b26011bda739308fc1e04c667e86823b6b636 的 docs/validation/v15-14b-u3-proposal/README.md A。原頁查核、明選來源觀點對照與逐輪釐清，最多三次生成。只准原裝置 vc24 至 vc25 更新一次，原合成 15004、時鐘、已用與待核對不變，總計 48 次，零額外費用，逐次同意，保留正式 14B。無本機上界不得外送，未達條件不發部分 APK。
 
 ## Decided At And Evidence Reference
 
-Required after resolution.
+- Decided at: 2026-12-29T16:15:43.625Z
+- Evidence reference: V15-FULL-14B-TRIAL-U3
 
 ## Resume Phase
 
