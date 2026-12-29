@@ -1,0 +1,2 @@
+PASS installation, issuer, expiry, rollback, restart, 48 reservations, 49th refused, 62 negative checks. Ephemeral test issuer only.
+PASS vc24 with vc23 state and original vc22 sealed payload format, pending, restart, original clock and 2..48 continuity, 116 refusals. Disposable test identity only.

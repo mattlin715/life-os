@@ -1,0 +1,27 @@
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 334 filtered out; finished in 10.09s
+test result: ok. 32 passed; 0 failed; 2 ignored; 0 measured; 301 filtered out; finished in 109.72s
+      Tests  31 passed (31)
+BUILD SUCCESSFUL in 5m 43s
+PASS vc24 with vc23 state and original vc22 sealed payload format, pending, restart, original clock and 2..48 continuity, 116 refusals. Disposable test identity only.
+PASS installation, issuer, expiry, rollback, restart, 48 reservations, 49th refused, 62 negative checks. Ephemeral test issuer only.
+320px settings: denied/enabled/disabled, no WebView password input, no overflow or external requests. UI fixture only.
+> Task :app:lintVitalDebug
+39ed35247fef394c7914e634a1527104f60d25fbd5e4e93ba981a1e55c5d2b6d  /dev/shm/u24/founder/app/build/outputs/apk/debug/app-debug.apk
+52931160
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Number of signers: 1
+Signer #1 certificate SHA-256 digest: e7e995b7c0b8e4c13238172e37d07b7ef4875e27c4f1da2c9a45c204c9a5858e
+package: name='com.lifeos.review.v15.core' versionCode='24' versionName='0.4.5' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='com.lifeos.review.v15.core.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Life OS Core'
+native-code: 'arm64-v8a'
+Core 0.4.5 vc24 merged manifest, debugging disabled in manifest and Tauri config, app permissions, backup and local WebView ACL verified
+Trial APK: ZIP integrity, ARM64 only, distinct credential and trial stores, issuer and signer pins, native gates and model endpoint present
+SO SHA-256 b0f10beedb3ed3e1f518643d91c9b4157acd8925781bbe41e762bf4e701674ae
+PASS signed vc24 vs vc23 delivery evidence and regenerated sources. Same signer, package, ABI, permissions, storage, backup rules, trial and credential backends.
+AI workflow validation passed.
