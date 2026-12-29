@@ -1,28 +1,33 @@
 {
   "schema_version": "1.1",
-  "state_revision": 94,
-  "last_event_id": "v15-android-core-experience:0094",
-  "last_event_hash": "2a21ad8e07b2a7d976e9dfec24aebf4f05204d79e294d1dd5a984f637fd6e866",
+  "state_revision": 96,
+  "last_event_id": "v15-android-core-experience:0096",
+  "last_event_hash": "f90079ecffc789d5bbb0c296e3c51385085d46e4a5c84e10fdd8c7a0309d10f5",
   "sprint_id": "v15-android-core-experience",
   "mission_title": "Life OS v15 Android — Core Experience",
-  "status": "human_decision_required",
-  "current_phase": "human_decision_required",
-  "current_role": "orchestrator",
+  "status": "implementation",
+  "current_phase": "implementation",
+  "current_role": "senior_product_engineer",
   "review_cycle": 2,
   "max_review_cycles": 3,
-  "human_approval_required": true,
-  "blocking_reason": "U1 allowed one vc22 to vc23 update only. A vc24 trial update requires separate Founder approval.",
-  "blocked_phase": "implementation",
-  "resume_phase": "implementation",
-  "active_decision_ids": [
-    "V15-FULL-14B-TRIAL-U2"
-  ],
-  "decision_resolution": null,
-  "last_completed_phase": "implementation",
-  "next_action": "Await V15-FULL-14B-TRIAL-U2 A or B before changing installation checks or delivering an update.",
+  "human_approval_required": false,
+  "blocking_reason": null,
+  "blocked_phase": null,
+  "resume_phase": null,
+  "active_decision_ids": [],
+  "decision_resolution": {
+    "status": "resolved",
+    "exact_founder_response": "**核定 V15-FULL-14B-TRIAL-U2 A，請繼續**",
+    "selected_option": "A",
+    "authorized_scope": "僅限 de560f5d75e5cdfca91b50219d46c77575043f0e 的 docs/validation/v15-14b-u2-proposal/README.md U2 A。本人原裝置同簽章 vc23 至 vc24 一次，保留原合成 15004、金鑰、密封授權、待核對、時鐘、期限與已耗額度。總計 48 次，逐次同意、零額外費用，僅原 owner-only 交付。保留正式 14B 與跨片刻外送門檻。",
+    "decided_at": "2026-12-29T10:38:00.961Z",
+    "evidence_reference": "V15-FULL-14B-TRIAL-U2"
+  },
+  "last_completed_phase": "human_decision_required",
+  "next_action": "Verify continuity and deliver the restricted vc24 update for Founder checks",
   "base_branch": "develop",
   "working_branch": "codex/v15-android-full-experience",
-  "repository_head": "de560f5d75e5cdfca91b50219d46c77575043f0e",
+  "repository_head": "0e585ca74a2128b92e6fa9a525b5321a46558b76",
   "working_tree_digest": "26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e",
   "artifacts": {
     "current_mission": "ready",
@@ -30,7 +35,7 @@
     "engineering_plan": "approved",
     "engineering_report": "in_progress",
     "theory_alignment_review": "pending",
-    "decision_required": "open",
+    "decision_required": "resolved",
     "sprint_report": "pending"
   },
   "verification": {
@@ -50,5 +55,5 @@
     }
   },
   "created_at": "2026-12-19T21:16:04.784Z",
-  "updated_at": "2026-12-29T00:35:34.366Z"
+  "updated_at": "2026-12-29T10:38:10.861Z"
 }
