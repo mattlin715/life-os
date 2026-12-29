@@ -442,7 +442,7 @@ export function disclose(
   panel,
   packet,
   items,
-  { draft, timeline, perspective, selection, locale = "zh-TW" },
+  { draft, timeline, perspective, selection, dialogue, locale = "zh-TW" },
 ) {
   const t = reviewText(locale);
   const purpose = draft
@@ -452,10 +452,12 @@ export function disclose(
       : timeline
         ? timeline + "_review"
         : "tension_review";
-  if (!matchesDisclosure(packet, items, purpose, selection?.window)) {
+  if (!matchesDisclosure(packet, items, purpose, selection?.window, dialogue)) {
     throw new Error("core_comparison_changed");
   }
-  const description = draft
+  const description = dialogue
+    ? (perspective ? "對照原句中的不同說法。理解只代表當時的看法。" : "對照這兩件獨立片刻的具體差異。")
+    : draft
     ? t.draftPurpose
     : perspective
       ? t.oneQuestion
@@ -472,6 +474,11 @@ export function disclose(
       <>
         <h2>{t.sharing}</h2>
         <p>{description}</p>
+        {dialogue && <>
+          <strong>第 {dialogue.round} 輪 · 最多三輪</strong>
+          <small>每輪單獨確認，最多使用一次額度。只分享下方原文與補充。補充用來釐清，不另算一件事。送出後無法撤回。</small>
+          {dialogue.notes.map((note,i)=><article key={i} className="review-item"><strong>本人這次的補充</strong><p>{note}</p></article>)}
+        </>}
         <small>
           {packet.offline ? t.offline : "Google Gemini"} · {packet.model}
         </small>
@@ -500,7 +507,7 @@ export function disclose(
             <small>
               {t.versions}{" "}
               {packet.sources.map((s) => s.pin.revision).join("、")} ·{" "}
-              {packet.purpose} · 1
+              {packet.purpose} · {dialogue ? 2 : 1}
             </small>
           </div>
         </details>

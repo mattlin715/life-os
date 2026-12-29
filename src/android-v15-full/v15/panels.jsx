@@ -320,6 +320,7 @@ export function previewReview(
   canAsk,
   reviewEnabled,
   locale,
+  canDialogue,
 ) {
   const single = moments.length === 1 && ideas.length === 0;
   const language = single || !reviewEnabled ? "zh-TW" : locale;
@@ -330,7 +331,7 @@ export function previewReview(
       <>
         <h2>{t.selection}</h2>
         <p className="setting-note">
-          {single
+          {canDialogue ? "可以先看 AI 的觀察，再補充兩次。每輪都由你決定要不要送出。" : single
             ? "只選了這個片刻。你可以自己寫，或先查看與 AI 分享的內容。"
             : canCompare
               ? t.compareHint
@@ -374,6 +375,9 @@ export function previewReview(
             {t.compare}
           </button>
         )}
+        {canDialogue && <button className="primary" onClick={()=>done({dialogue:true})}>
+          {ideas.length ? "帶著理解，請 AI 一起看" : "是兩件不同的事，請 AI 一起看"}
+        </button>}
         {canAsk && moments.length >= 3 && !ideas.length && (
           <>
             <button onClick={() => done({ timeline: "recurrence" })}>
@@ -399,7 +403,7 @@ export function previewReview(
         )}
         {moments.length > 0 ? (
           <button
-            className={single || canAsk ? "" : "primary"}
+            className={single || canAsk || canDialogue ? "" : "primary"}
             onClick={() => done({ target: null })}
           >
             {t.write}

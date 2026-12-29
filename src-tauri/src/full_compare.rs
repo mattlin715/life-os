@@ -7,6 +7,8 @@ use transactions::{Fault, Request};
 mod draft;
 #[path = "full_exchange.rs"]
 mod exchange;
+#[path = "full_dialogue.rs"]
+pub(super) mod dialogue;
 #[path = "full_period.rs"]
 mod period;
 #[path = "full_comparison_review.rs"]
@@ -83,6 +85,8 @@ pub(super) struct Packet {
     window: Option<Window>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     target: Option<Pin>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    dialogue: Option<dialogue::Turn>,
 }
 impl Source {
     fn kind(&self) -> &'static str {
@@ -184,11 +188,18 @@ impl Packet {
             window,
             target,
             independent,
+            dialogue: None,
         };
         p.validate()?;
         Ok(p)
     }
+    fn protocol(&self) -> i64 {
+        if self.dialogue.is_some() { 2 } else { 1 }
+    }
     fn validate(&self) -> Result<(), MigrationError> {
+        if let Some(turn) = &self.dialogue {
+            turn.check(self)?;
+        }
         let n = self.sources.len();
         let views = self.sources.iter().filter(|s| s.kind() == "view").count();
         let timeline = matches!(self.purpose.as_str(), RECURRENCE | CHANGE);
@@ -254,7 +265,7 @@ impl Packet {
             }
         }
         if self.wire()?.len() > 8192 || self.manifest()?.len() > 32768 {
-            return Err(invalid());
+            return Err(if self.dialogue.is_some() { fail("core_packet_too_large") } else { invalid() });
         }
         Ok(())
     }
@@ -287,7 +298,7 @@ impl Packet {
             .map(|s| {
                 let mut item =
                     json!({"alias":s.alias,"text":s.body,"recordedAt":s.at,"author":"user"});
-                if matches!(self.purpose.as_str(), QUESTION | DRAFT) || self.window.is_some() {
+                if self.dialogue.is_some() || matches!(self.purpose.as_str(), QUESTION | DRAFT) || self.window.is_some() {
                     item["kind"] = json!(s.kind())
                 }
                 if let Some(parent) = &s.parent {
@@ -304,6 +315,7 @@ impl Packet {
         if let Some(window) = &self.window {
             payload["range"] = json!(window);
         }
+        if let Some(turn) = &self.dialogue { return turn.wire(payload); }
         let data = encode(&payload)?;
         encode(
             &json!({"contents":[{"role":"user","parts":[{"text":format!("{rules}\n{data}")}]}],"generationConfig":{"responseMimeType":"application/json","maxOutputTokens":2048,"candidateCount":1}}),
@@ -311,7 +323,7 @@ impl Packet {
     }
     fn manifest(&self) -> Result<String, MigrationError> {
         encode(
-            &json!({"selection":"manual","version":1,"author":"user","kind":if self.purpose==DRAFT{"draft"}else if self.purpose==QUESTION{"perspective"}else if self.window.is_some(){"moments_with_answers"}else{"moment"},"locale":"zh-TW","zone":"UTC","packet":self,"provider":"gemini","destination":reflection::ENDPOINT,"terms":1,"harness":1,"prompt":1,"safety":1,"evaluator":1,"output":1,"inputTokens":8192,"outputTokens":2048,"ttl":120}),
+            &json!({"selection":"manual","version":1,"author":"user","kind":if self.purpose==DRAFT{"draft"}else if self.purpose==QUESTION{"perspective"}else if self.window.is_some(){"moments_with_answers"}else{"moment"},"locale":"zh-TW","zone":"UTC","packet":self,"provider":"gemini","destination":reflection::ENDPOINT,"terms":1,"harness":self.protocol(),"prompt":self.protocol(),"safety":1,"evaluator":self.protocol(),"output":self.protocol(),"inputTokens":8192,"outputTokens":2048,"ttl":120}),
         )
     }
     fn digest(&self) -> Result<String, MigrationError> {
@@ -336,6 +348,7 @@ struct Citation {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "result", rename_all = "snake_case", deny_unknown_fields)]
 enum Reply {
+    Dialogue(dialogue::Observation),
     Draft { text: String },
     Question { question: String },
     Insufficient {},
@@ -366,7 +379,16 @@ impl Reply {
             return Err(invalid());
         }
         let result: Self = serde_json::from_str(raw).map_err(|_| invalid())?;
+        if p.dialogue.is_some() {
+            match &result {
+                Self::Dialogue(reply) => reply.check(p)?,
+                Self::Insufficient {} => (),
+                _ => return Err(invalid()),
+            }
+            return Ok(result);
+        }
         match &result {
+            Self::Dialogue(_) => return Err(invalid()),
             Self::Draft { text } if p.purpose != DRAFT || !draft::valid(text) => {
                 return Err(invalid())
             }
@@ -492,7 +514,7 @@ struct Ticket {
 impl Ticket {
     fn lifetime(&self) -> i64 {
         if self.raw.is_some() {
-            REVIEW_SECS
+            if self.p.dialogue.is_some() { 900 } else { REVIEW_SECS }
         } else {
             DISCLOSURE_SECS
         }
@@ -547,10 +569,15 @@ async fn commit_with_fault(
 }
 
 // 14B is closed. Neither a renderer flag nor a saved preference can open it.
+// No Android admission until the frozen input token limit is independently verified.
+pub(super) const DIALOGUE: bool = cfg!(all(test, not(target_os = "android")));
 pub(super) const ENABLED: bool = cfg!(all(test, not(target_os = "android")));
 #[derive(Deserialize)]
 #[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
 pub(crate) enum Command {
+    ReadDialogue { token: String },
+    Dialogue { pins: Vec<Pin>, independent: bool },
+    Clarify { token: String, note: String, include_previous: bool },
     Draft {
         pins: Vec<Pin>,
         target: Option<Pin>,
@@ -758,7 +785,19 @@ impl Session {
                 expiry,
                 confirmed: true,
             } => commit(owner, Write::ClearAudit(id, outcome, expiry)).await?,
-            _ if !ENABLED => return Err(fail("core_comparison_disabled")),
+            Command::ReadDialogue {token} if DIALOGUE => {
+                let mut lock = self.0.lock().await;
+                let t = Ticket::require(&mut lock, &token, epoch)?;
+                if t.raw.is_none() || t.p.dialogue.is_none() { return Err(stale()); }
+                let mut c = owner.read_connection().await?;
+                t.p.live(&mut c, true).await?;
+                store::attempt(&mut c, &t.p, "candidate").await?;
+                if !t.current(&token, epoch) { return Err(stale()); }
+                return Ok(json!({"current":true}));
+            }
+            choice @ (Command::Dialogue {..} | Command::Clarify {..}) if DIALOGUE =>
+                return self.dialogue(owner, choice, epoch).await,
+            _ if !ENABLED && !(DIALOGUE && matches!(&cmd, Command::Reject { .. })) => return Err(fail("core_comparison_disabled")),
             Command::Edit {
                 id,
                 head,
@@ -856,7 +895,7 @@ impl Session {
         token: &str,
         epoch: &str,
     ) -> Result<Packet, MigrationError> {
-        if !ENABLED {
+        if !ENABLED && !DIALOGUE {
             return Err(fail("core_comparison_disabled"));
         }
         let mut lock = self.0.lock().await;
@@ -868,6 +907,9 @@ impl Session {
         }
         // A failed authorization or uncertain commit burns only this ticket.
         let mut t = lock.take().ok_or_else(stale)?;
+        if (t.p.dialogue.is_some() && !DIALOGUE) || (t.p.dialogue.is_none() && !ENABLED) {
+            return Err(fail("core_comparison_disabled"));
+        }
         if !t.current(token, epoch) {
             return Err(stale());
         }
@@ -885,18 +927,28 @@ impl Session {
         app: &tauri::AppHandle,
         token: &str,
     ) -> Result<Value, MigrationError> {
-        if !ENABLED {
+        if !ENABLED && !DIALOGUE {
             return Err(fail("core_comparison_disabled"));
         }
         let (epoch, key) = crate::full_mobile::authorization(app).map_err(fail)?;
-        self.exchange(
+        let result = self.exchange(
             owner,
             token,
             &epoch,
             || crate::full_mobile::epoch(app).map_err(fail),
             |body| reflection::post_gemini(app, &epoch, key, body),
         )
-        .await
+        .await?;
+        // Match success to the reservation only after provenance and epoch checks.
+        if let Err(e) = crate::full_mobile::success(app, &epoch) {
+            self.run(owner, Command::Cancel {token: token.into()}, &epoch).await?;
+            return Err(fail(e));
+        }
+        if crate::full_mobile::epoch(app).ok().as_ref() != Some(&epoch) {
+            self.run(owner, Command::Cancel {token: token.into()}, &epoch).await?;
+            return Err(stale());
+        }
+        Ok(result)
     }
 }
 fn check_candidate(t: &Ticket, body: &str) -> Result<(), MigrationError> {
@@ -910,6 +962,7 @@ fn check_candidate(t: &Ticket, body: &str) -> Result<(), MigrationError> {
 
 #[cfg(all(test, not(target_os = "android")))]
 fn example_body(p: &Packet) -> String {
+    if let Some(turn) = &p.dialogue {return dialogue::example(p,turn);}
     if p.window.is_some() {
         return period::example(p);
     }
@@ -1017,6 +1070,7 @@ fn comparison_exact_bounds_and_forbidden_claims() {
         independent: true,
         window: None,
         target: None,
+        dialogue: None,
     };
     let len = p.wire().unwrap().len();
     p.sources[0].body.push_str(&"z".repeat(8192 - len));
@@ -1071,6 +1125,7 @@ fn comparison_deadline_requires_both_clocks() {
             independent: false,
             window: None,
             target: None,
+            dialogue: None,
         },
         wire: None,
         selected: None,

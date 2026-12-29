@@ -1154,3 +1154,85 @@ async fn comparison_cleanup_pending_rollback_and_ack_loss() {
     );
     assert!(action(&api, clear_audit(row)).await.is_err());
 }
+
+#[tokio::test]
+async fn u3_two_events_then_explicit_clarifications_only() {
+    let (_t, _p, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = pins(&api).await;
+    let start = |independent| json!({"action":"dialogue","pins":m,"independent":independent});
+    let next = |token:&Value, note:&str, include_previous:bool| json!({"action":"clarify","token":token,"note":note,"include_previous":include_previous});
+    assert!(action(&api, start(false)).await.is_err());
+    let a = action(&api, start(true)).await.unwrap();
+    assert_eq!(a["round"], 1);
+    assert!(action(&api, next(&a["token"],"還沒同意",false)).await.is_err());
+    let answer = send(&api,&a["token"]).await.unwrap();
+    assert_eq!(answer["result"],"dialogue");
+    assert!(send(&api,&a["token"]).await.is_err());
+    assert!(accept(&api,&a["token"]).await.is_err());
+    let b = action(&api,next(&a["token"],"只剩三分鐘",false)).await.unwrap();
+    assert_eq!(b["round"], 2);
+    let wire=b["body"].as_str().unwrap();
+    assert!(wire.contains("只剩三分鐘"));
+    assert!(!wire.contains(answer["question"].as_str().unwrap()));
+    assert_ne!(a["digest"],b["digest"]);
+    assert!(action(&api,next(&a["token"],"舊令牌",false)).await.is_err());
+    send(&api,&b["token"]).await.unwrap();
+    let c=action(&api,next(&b["token"],"上次換了搭檔",false)).await.unwrap();
+    assert_eq!(c["round"],3);
+    assert!(!c["body"].as_str().unwrap().contains("只剩三分鐘"));
+    send(&api,&c["token"]).await.unwrap();
+    assert!(action(&api,next(&c["token"],"第四次",true)).await.is_err());
+    action(&api,json!({"action":"reject","token":c["token"],"confirmed":true})).await.unwrap();
+    let doc=api.snapshot(None).await.unwrap();
+    assert_eq!(doc["comparisonAttempts"].as_array().unwrap().len(),3);
+    for value in ["只剩三分鐘","上次換了搭檔",answer["question"].as_str().unwrap()] {
+        assert!(!doc.to_string().contains(value));
+    }
+    assert_eq!(doc["comparisonArchives"],json!([]));
+    assert_eq!(doc["hypotheses"],json!([]));
+}
+
+#[tokio::test]
+async fn u3_views_mixed_explicit_carry_and_drift() {
+    let (_t, _p, owner) = fixture().await;
+    let api = Api::new(owner);
+    let m = pins(&api).await;
+    let mut views=vec![];
+    for body in ["我看重表達","我也想先了解對方"] {
+        let u=save(&api,json!({"kind":"u_create","body":body,"sources":[{"action":"add","source":m[0]["id"],"revision":m[0]["revision"],"role":"start"}]})).await;
+        views.push(json!({"id":u["result_id"],"revision":u["revision"]}));
+    }
+    compare::dialogue::exercise_validation(&api.owner,serde_json::from_value(json!(views)).unwrap()).await;
+    let start=|items:Value|json!({"action":"dialogue","pins":items,"independent":false});
+    let next=|t:&Value,n:&str,prev:bool|json!({"action":"clarify","token":t,"note":n,"include_previous":prev});
+    let read=|t:&Value|json!({"action":"read_dialogue","token":t});
+    assert!(action(&api,start(json!([views[0]]))).await.is_err());
+    let p=action(&api,start(json!(views))).await.unwrap();
+    assert!(!p["body"].as_str().unwrap().contains("合成甲"));
+    assert!(run(&api,json!({"op":"comparison_send","confirmed":false,"token":p["token"]})).await.is_err());
+    assert!(api.snapshot(None).await.unwrap()["comparisonAttempts"].as_array().unwrap().is_empty());
+    send(&api,&p["token"]).await.unwrap();
+    assert!(action(&api,read(&p["token"])).await.is_ok());
+    for (n,old) in [("第一輪沒有舊補充",true),(" ",false)]{
+        assert!(action(&api,next(&p["token"],n,old)).await.is_err());
+    }
+    let b=action(&api,next(&p["token"],"剩三分鐘",false)).await.unwrap();
+    send(&api,&b["token"]).await.unwrap();
+    let c=action(&api,next(&b["token"],"例外一",true)).await.unwrap();
+    assert_eq!(c["notes"],json!(["剩三分鐘","例外一"]));
+    action(&api,json!({"action":"cancel","token":c["token"]})).await.unwrap();
+    assert!(send(&api,&c["token"]).await.is_err());
+    let mixed=start(json!([m[1],views[0]]));
+    let d=action(&api,mixed.clone()).await.unwrap();
+    assert!(!d["body"].as_str().unwrap().contains("合成甲"));
+    let answer=send(&api,&d["token"]).await.unwrap();
+    assert_eq!(answer["citations"][0]["kind"],"moment");
+    assert_eq!(answer["citations"][1]["kind"],"view");
+    save(&api,json!({"kind":"moment_correct","id":m[0]["id"],"expected":m[0]["revision"],"content":"另一件事。"})).await;
+    assert!(action(&api,read(&d["token"])).await.is_err());
+    assert!(action(&api,next(&d["token"],"不能繼續",false)).await.is_err());
+    assert!(action(&api,mixed).await.is_err());
+    save(&api,json!({"kind":"moment_delete","id":m[1]["id"],"expected":m[1]["revision"]})).await;
+    assert!(action(&api,json!({"action":"dialogue","pins":m,"independent":true})).await.is_err());
+}

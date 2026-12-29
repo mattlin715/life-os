@@ -644,7 +644,16 @@ async fn check_previous_profile(env_name: &str, version: &str, digest: &str) {
     let mut before = result["value"].clone();
     assert_eq!(before["application"]["version"], version);
     assert_eq!(before["manifest"]["counts"]["attempts"], 2);
-    assert!(before.to_string().contains("core.single.zh-Hant.1"));
+    if version == "0.4.5" {
+        // The U2 fixture generated both attempts after the question upgrade.
+        let attempts = before["attempts"].as_array().unwrap();
+        assert_eq!(attempts.len(), 2);
+        for (purpose, prompt) in [("question","core.single.zh-Hant.3"), ("feedback","core.single.zh-Hant.2")] {
+            assert!(attempts.iter().any(|a| a["purpose"] == purpose && a["prompt_version"] == prompt));
+        }
+    } else {
+        assert!(before.to_string().contains("core.single.zh-Hant.1"));
+    }
     if version == "0.4.4" {
         assert!(before.to_string().contains("core.single.zh-Hant.2"));
         assert!(!before.to_string().contains("core.single.zh-Hant.3"));
@@ -664,12 +673,19 @@ async fn check_previous_profile(env_name: &str, version: &str, digest: &str) {
     let files = snapshot(&profile,version);
     let api = Api::new(p0_restart_entry(&root).await.unwrap());
     let mut after = portability::bundle(&api.owner, before["exportedAt"].as_str().unwrap()).await.unwrap();
-    assert_eq!(after["application"]["version"], "0.4.5");
+    assert_eq!(after["application"]["version"], "0.4.6");
     for doc in [&mut before, &mut after] {
         doc["application"].as_object_mut().unwrap().remove("version");
         doc["manifest"].as_object_mut().unwrap().remove("bundleDigest");
     }
     assert!(before == after, "unexpected change in exported graph");
     drop(api);
-    assert_eq!(snapshot(&profile,"vc24"), files);
+    assert_eq!(snapshot(&profile,"vc25"), files);
+}
+
+#[tokio::test]
+#[ignore = "requires the verified vc24 host fixture"]
+async fn core_update_reopens_vc24_without_rewriting_or_rebinding() {
+    check_previous_profile("LIFE_OS_VC24_TEST_BINARY", "0.4.5",
+        "42fe7011cebf17ed74dd4de01e837881f5ddfc71f97365ec9d032a9716592a2c").await;
 }

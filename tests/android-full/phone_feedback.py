@@ -2,7 +2,7 @@
 from playwright.sync_api import expect
 
 
-def feedback(page, out):
+def feedback(page, out, *, views=False):
     out.mkdir(exist_ok=True, parents=True)
     page.set_viewport_size(dict(width=360, height=740))
     page.evaluate("""() => {
@@ -90,6 +90,10 @@ def feedback(page, out):
     tap('list-clear')
     entry('合成散步片刻')
     idea('另一份理解','聽聽彼此的想法')
+    if views:
+        assert not issues, issues
+        from phone_dialogue import check_views
+        return check_views(page,tap,press,shown,fold,snap)
     tap('nav-home')
     tap('start-review')
     shown('review-select')

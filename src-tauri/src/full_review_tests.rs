@@ -30,6 +30,7 @@ fn packet(purpose: &str) -> Packet {
         independent: purpose == PURPOSE,
         window: None,
         target: None,
+        dialogue: None,
     };
     p.validate().unwrap();
     p

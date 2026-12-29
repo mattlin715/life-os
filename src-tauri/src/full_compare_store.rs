@@ -130,8 +130,8 @@ impl Write {
         let t = now();
         match self {
             Self::Consume(p) => {
-                sqlx::query("INSERT INTO p4_attempt(id,consent,packet,digest,purpose,provider,model,locale,packet_version,harness,prompt,evaluator,safety,output_version,prepared,consumed,outcome,expiry) VALUES(?,?,?,?,?,'gemini',?,'zh-TW',1,1,1,1,1,1,?,?,'uncertain',?)")
- .bind(&p.attempt).bind(&p.consent).bind(&p.packet).bind(p.digest()?).bind(&p.purpose).bind(&p.model).bind(p.prepared).bind(t).bind(t+TTL).execute(c).await.map_err(sql_fail)?;
+                sqlx::query("INSERT INTO p4_attempt(id,consent,packet,digest,purpose,provider,model,locale,packet_version,harness,prompt,evaluator,safety,output_version,prepared,consumed,outcome,expiry) VALUES(?,?,?,?,?,'gemini',?,'zh-TW',1,?,?,?,1,?,?,?,'uncertain',?)")
+ .bind(&p.attempt).bind(&p.consent).bind(&p.packet).bind(p.digest()?).bind(&p.purpose).bind(&p.model).bind(p.protocol()).bind(p.protocol()).bind(p.protocol()).bind(p.protocol()).bind(p.prepared).bind(t).bind(t+TTL).execute(c).await.map_err(sql_fail)?;
             }
             Self::Settle(p, outcome) => {
                 if outcome == "candidate" {
@@ -274,8 +274,8 @@ pub(super) async fn attempt(
     p: &Packet,
     status: &str,
 ) -> Result<(), MigrationError> {
-    let n:i64=sqlx::query_scalar("SELECT count(*) FROM p4_attempt WHERE id=? AND packet=? AND consent=? AND digest=? AND outcome=? AND expiry>?")
- .bind(&p.attempt).bind(&p.packet).bind(&p.consent).bind(p.digest()?).bind(status).bind(now()).fetch_one(c).await.map_err(sql_fail)?;
+    let n:i64=sqlx::query_scalar("SELECT count(*) FROM p4_attempt WHERE id=? AND packet=? AND consent=? AND digest=? AND outcome=? AND expiry>? AND purpose=? AND harness=? AND prompt=harness AND evaluator=harness AND output_version=harness AND safety=1")
+ .bind(&p.attempt).bind(&p.packet).bind(&p.consent).bind(p.digest()?).bind(status).bind(now()).bind(&p.purpose).bind(p.protocol()).fetch_one(c).await.map_err(sql_fail)?;
     if n != 1 {
         return Err(stale());
     }
@@ -459,7 +459,8 @@ pub(in super::super) async fn verify(c: &mut SqliteConnection) -> Result<(), Mig
     (SELECT count(*) FROM p4_input WHERE attempt=a.id AND kind='answer' AND supports+counters=1)<2 OR
     (SELECT count(*) FROM p4_input WHERE attempt=a.id AND kind='moment' AND supports=1)<2 OR
     (SELECT max(ordinal) FROM p4_input WHERE attempt=a.id)<>(SELECT count(*) FROM p4_input WHERE attempt=a.id))",
- "SELECT count(*) FROM p4_attempt a LEFT JOIN p4_hypothesis h ON h.attempt=a.id WHERE (a.outcome='accepted')<>(h.id IS NOT NULL) OR a.purpose NOT IN ('tension_review','perspective_question','recurrence_review','change_review','view_draft') OR (a.purpose='perspective_question' AND a.outcome IN ('accepted','adopted','removed')) OR a.model<>'gemini-3.1-flash-lite' OR a.locale<>'zh-TW' OR a.harness<>1 OR a.prompt<>1 OR a.evaluator<>1 OR a.safety<>1 OR a.output_version<>1 OR a.prepared<=0 OR a.generated IS NOT NULL AND a.outcome NOT IN ('candidate','accepted','adopted','expired','stale','rejected','cancelled','removed') OR (a.outcome IN ('removed','rejected','expired') AND a.generated IS NULL)",
+ "SELECT count(*) FROM p4_attempt a LEFT JOIN p4_hypothesis h ON h.attempt=a.id WHERE (a.outcome='accepted')<>(h.id IS NOT NULL) OR a.purpose NOT IN ('tension_review','perspective_question','recurrence_review','change_review','view_draft') OR (a.purpose='perspective_question' AND a.outcome IN ('accepted','adopted','removed')) OR a.model<>'gemini-3.1-flash-lite' OR a.locale<>'zh-TW' OR a.safety<>1 OR a.prompt<>a.harness OR a.evaluator<>a.harness OR a.output_version<>a.harness
+ OR NOT (a.harness=1 OR (a.harness=2 AND a.purpose IN ('tension_review','perspective_question') AND a.outcome NOT IN ('accepted','adopted','removed'))) OR a.prepared<=0 OR a.generated IS NOT NULL AND a.outcome NOT IN ('candidate','accepted','adopted','expired','stale','rejected','cancelled','removed') OR (a.outcome IN ('removed','rejected','expired') AND a.generated IS NULL)",
  "SELECT count(*) FROM p4_hypothesis h WHERE NOT EXISTS(SELECT 1 FROM p4_input i WHERE i.attempt=h.attempt AND i.ordinal=2) OR (h.state='current')<>EXISTS(SELECT 1 FROM p4_archive a WHERE a.hypothesis=h.id) OR NOT EXISTS(SELECT 1 FROM p4_text t WHERE t.revision=h.head)",
  "SELECT count(*) FROM p4_revision r JOIN p4_hypothesis h ON h.id=r.hypothesis LEFT JOIN p4_text t ON t.revision=r.id WHERE (t.revision IS NOT NULL)<>(h.head=r.id OR (h.state='current' AND NOT EXISTS(SELECT 1 FROM p4_event e WHERE e.revision=r.id AND e.action='purge'))) OR r.seq>1 AND NOT EXISTS(SELECT 1 FROM p4_revision b WHERE b.id=r.previous AND b.seq+1=r.seq AND b.reviewed<=r.reviewed)",
  "SELECT count(*) FROM p4_event e JOIN p4_hypothesis h ON h.id=e.hypothesis JOIN p4_revision r ON r.id=e.revision WHERE e.happened<r.reviewed OR (e.action='invalidate' AND (h.head<>e.revision OR h.invalidated IS NOT e.happened)) OR (e.action='purge' AND r.id=h.head) OR (e.seq>1 AND NOT EXISTS(SELECT 1 FROM p4_event b WHERE b.hypothesis=h.id AND b.seq+1=e.seq AND b.happened<=e.happened AND b.action<>'invalidate'))",

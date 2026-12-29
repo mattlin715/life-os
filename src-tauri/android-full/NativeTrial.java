@@ -78,6 +78,17 @@ final class NativeTrial {
         reservation = 0;
     }
 
+    synchronized String readiness() {
+        if (System.currentTimeMillis() >= TrialPolicy.END) return "expired";
+        try {
+            TrialPolicy s = read();
+            if (armed) require(s.installation.equals(activeId));
+            return TrialUpdate.readiness(s, armed);
+        } catch (Exception unavailable) {
+            return "denied";
+        }
+    }
+
     synchronized void check(boolean sending) throws Exception {
         require(armed);
         try {
@@ -107,8 +118,7 @@ final class NativeTrial {
     synchronized void success() throws Exception {
         require(armed && reservation > 0);
         TrialPolicy s = read();
-        require(s.installation.equals(activeId) && s.pending && s.used == reservation);
-        s.pending = false;
+        TrialUpdate.settle(s, activeId, reservation);
         save(s);
         reservation = 0;
     }

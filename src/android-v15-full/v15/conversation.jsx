@@ -11,10 +11,47 @@ export function conversation(root, phone, records) {
   let current = null,
     epoch = 0,
     timer;
+  // This reference is for reading only. Never set the adoption/retention
+  // capability or attach generated content to an exploration.
+  let reading, expiry;
+  function forget() {
+    clearTimeout(expiry);
+    reading = null;
+    root.querySelector("[data-dialogue-reference]")?.remove();
+  }
+  function reference(e, value) {
+    forget();
+    reading = {...value, id:e.id};
+    expiry = setTimeout(forget, Math.max(0, value.until-performance.now()));
+  }
+  function showReference(st,screen,e) {
+    if (!reading) return;
+    const {items,reply,notes,id,until}=reading;
+    const data=records();
+    if (st.page!=="meaning" || e?.id!==id || document.hidden || performance.now()>=until ||
+      items.some(pin=>![...data.moments,...data.insights].some(row=>
+        row.id===pin.id && row.revision===pin.revision && !row.skipReview && !row.paused))) {
+      forget();
+      return;
+    }
+    const box=document.createElement("details");
+    box.dataset.dialogueReference="";
+    const head=document.createElement("summary");
+    head.textContent="參考這次的原文與 AI 觀察";
+    box.append(head);
+    for(const line of [...items.map(item=>item.text),...notes.map(n=>"我的補充 · "+n),
+      "AI 的暫時觀察",reply.observation,reply.hypothesis,reply.alternative,reply.basis,reply.unknown,reply.question]){
+      const p=document.createElement("p");
+      p.textContent=line;
+      box.append(p);
+    }
+    screen.querySelector("#v15-meaning-text")?.before(box);
+  }
   function active(e) {
     return !!current && current.id === e?.id;
   }
   function clear(e) {
+    if (!e || reading?.id===e.id) forget();
     if (e && !active(e)) return;
     epoch++;
     clearTimeout(timer);
@@ -57,6 +94,7 @@ export function conversation(root, phone, records) {
     clear();
   }
   function invalidate(id) {
+    if (reading) forget();
     if (current?.source === id || current?.pins?.some((p) => p.id === id))
       clear();
     for (const e of phone().state.explorations) {
@@ -236,6 +274,7 @@ export function conversation(root, phone, records) {
     });
   }
   function decorate(st, screen, e) {
+    showReference(st,screen,e);
     if (reviewingDraft()) {
       if (st.page !== "meaning" || !active(e)) clear();
       return;
@@ -529,6 +568,7 @@ export function conversation(root, phone, records) {
     saveDraft,
     act,
     decorate,
+    reference,
     clear,
     destroy,
     retain,

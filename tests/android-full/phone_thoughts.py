@@ -391,6 +391,30 @@ def thoughts(page, out):
         notice=page.locator('#v15-notice').inner_text()
         check(hint in notice and '沒有送出' in notice and page.evaluate('window.attempts')==number,
               code+' preflight failure makes no send')
+    page.evaluate("""() => {
+      const api=window.__TAURI_INTERNALS__,invoke=api.invoke;
+      window.actions=[];
+      api.invoke=async(c,a)=>{
+        if(a.request.op!=='credential') return invoke(c,a);
+        window.actions.push(a.request.action);
+        return {state:a.request.action==='readiness'?window.readiness:'enabled'};
+      };
+    }""")
+    for state,hint in [('expired','期限已到'),('denied','無法驗證'),('exhausted','額度已用完'),
+                       ('enabled','仍已開啟'),('pending','待核對'),('disabled','已開啟查核')]:
+        page.evaluate('v=>{window.readiness=v;window.actions=[]}',state)
+        tap('followup')
+        if state=='pending':
+            expect(dialog).to_contain_text('請勿重送')
+            press('先到這裡')
+        if state=='disabled':
+            expect(dialog).to_contain_text('不必先重填金鑰')
+            press('確認資格並開啟查核')
+        shown('answer-saved')
+        notice=page.locator('#v15-notice').inner_text()
+        expected=['readiness','trial'] if state=='disabled' else ['readiness']
+        check(hint in notice and '沒有送出' in notice and page.evaluate('window.attempts')==number
+              and page.evaluate('window.actions')==expected, state+' checks status in place, never retries')
     save('失聯後仍可寫')
     verify_story('我的回答還在','failed followup',1)
     assert not failure,failure

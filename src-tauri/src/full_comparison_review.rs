@@ -50,7 +50,7 @@ const CLAIMS: &[&str] = &[
     "べきです", "するべき", "あなたは成長", "あなたは改善", "あなたは退歩", "原因はあなた",
 ];
 
-fn prose(value: &str) -> Result<String, MigrationError> {
+pub(super) fn prose(value: &str) -> Result<String, MigrationError> {
     let key = comparison_key(value);
     if key.is_empty() || CLAIMS.iter().any(|s| key.contains(s)) {
         return Err(invalid());
@@ -62,7 +62,7 @@ impl Reply {
     pub(super) fn for_review(p: &Packet, raw: &str) -> Result<Self, MigrationError> {
         let result = Self::parse(p, raw)?;
         match &result {
-            Self::None {} | Self::Insufficient {} => {}
+            Self::None {} | Self::Insufficient {} | Self::Dialogue(_) => {}
             Self::Question { question } => {
                 if prose(question)? == "你想" {
                     return Err(invalid());

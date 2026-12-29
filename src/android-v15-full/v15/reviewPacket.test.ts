@@ -112,3 +112,28 @@ it("does not trust a changed body or extra hidden context", () => {
     matchesDisclosure(packet({ sources: rows }), pins, purpose, range),
   ).toBe(false);
 });
+
+it("binds the exact dialogue round, authorship, role and chosen notes to the disclosed wire", () => {
+  const turn = { round: 3, notes: ["只附這次"] };
+  const selected = pins.slice(0,2);
+  const check = (change: object = {}, metadata: object = {}) => {
+    const p = {
+      ...packet({
+        purpose:"tension_review", sources:items.slice(0,2),range:undefined,
+        dialogue:{...turn, author:"user",role:"clarification",...change}
+      }),
+      ...turn,
+      purpose:"tension_review", sources:sources.slice(0,2),
+      ...metadata
+    };
+    expect(matchesDisclosure(p,selected,p.purpose)).toBe(false);
+    return matchesDisclosure(p,selected,p.purpose,undefined,turn);
+  };
+  expect(check()).toBe(true);
+  for(const mismatch of [
+    {round:2},{author:"ai"},{role:"event"},{question:"prior"},
+    {notes:["前次補充","只附這次"]},{notes:[]},
+  ]) expect(check(mismatch)).toBe(false);
+  expect(check({}, {notes:["替換"]})).toBe(false);
+  expect(check({}, {round:2})).toBe(false);
+});

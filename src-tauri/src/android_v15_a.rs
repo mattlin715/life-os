@@ -41,8 +41,10 @@ async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -
         let result=match call {
             #[cfg(feature="android-v15-full")]
             Call::Core(super::full_ipc::Command::Credential{action})=>{
-                api.comparison.clear().await;
-                api.reflection.cancel(None).await;
+                if !matches!(&action, crate::full_mobile::Action::Readiness) {
+                    api.comparison.clear().await;
+                    api.reflection.cancel(None).await;
+                }
                 return crate::full_mobile::credential(&app,action)
             }
             #[cfg(feature="android-v15-full")]
@@ -50,6 +52,8 @@ async fn dispatch(window: WebviewWindow, state: Arc<AndroidState>, call: Call) -
                 // Revocation must still work after the foreground lease ends.
                 let epoch=if matches!(&request,compare::Command::Cancel{..}) {
                     String::new()
+                } else if matches!(&request,compare::Command::Dialogue{..}|compare::Command::Clarify{..}) {
+                    crate::full_mobile::preview_epoch(&app)?
                 } else { crate::full_mobile::epoch(&app)? };
                 api.comparison.run(&api.owner,request,&epoch).await
             }

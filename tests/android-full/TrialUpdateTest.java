@@ -19,18 +19,19 @@ public final class TrialUpdateTest {
         long start = TrialPolicy.START;
         long updated = start + 5000;
         String pkg = "com.lifeos.review.v15.core";
-        TrialUpdate.requireUpdate(pkg,24,"0.4.5",start,updated,updated);
-        reject(() -> TrialUpdate.requireUpdate(pkg,24,"0.4.5",updated,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg,24,"0.4.5",start-1,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg,24,"0.4.5",start,updated,updated-1));
-        reject(() -> TrialUpdate.requireUpdate(pkg,23,"0.4.5",start,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg,24,"0.4.4",start,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg+".other",24,"0.4.5",start,updated,updated));
+        TrialUpdate.requireUpdate(pkg,25,"0.4.6",start,updated,updated);
+        reject(() -> TrialUpdate.requireUpdate(pkg,25,"0.4.6",updated,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,25,"0.4.6",start-1,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,25,"0.4.6",start,updated,updated-1));
+        reject(() -> TrialUpdate.requireUpdate(pkg,24,"0.4.6",start,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,25,"0.4.5",start,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg+".other",25,"0.4.6",start,updated,updated));
 
         reject(() -> TrialUpdate.requireUpdate(pkg,23,"0.4.4",start,updated,updated));
         reject(() -> TrialUpdate.requireUpdate(pkg,22,"0.4.3",start,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg,25,"0.4.5",start,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg,24,"0.4.5",start,TrialPolicy.END,TrialPolicy.END));
+        reject(() -> TrialUpdate.requireUpdate(pkg,24,"0.4.5",start,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,26,"0.4.6",start,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,25,"0.4.6",start,TrialPolicy.END,TrialPolicy.END));
 
         String id = "a".repeat(32);
         var generator = KeyPairGenerator.getInstance("EC");
@@ -50,9 +51,30 @@ public final class TrialUpdateTest {
                 TrialPolicy previous = TrialUpdate.restore(record);
                 previous.verify(pub,proof);
                 if (!previous.record().equals(record)) throw new AssertionError();
+                for (boolean active : new boolean[]{true,false}) {
+                    String expected = count==48 ? "exhausted" : pending==1 ? "pending" : active ? "enabled" : "disabled";
+                    if (!TrialUpdate.readiness(previous,active).equals(expected)
+                            || !previous.record().equals(record)) throw new AssertionError();
+                }
                 if (pending==1 || count==48) reject(previous::reserve);
             }
         }
+        TrialPolicy continuous = TrialUpdate.restore(prefix+"2|0");
+        for (int i=3; i<=48; ++i) {
+            continuous.reserve();
+            final int reserved = continuous.used;
+            TrialPolicy inFlight = TrialUpdate.restore(continuous.record());
+            reject(() -> TrialUpdate.settle(inFlight, id, 0));
+            reject(() -> TrialUpdate.settle(inFlight, id, reserved-1));
+            reject(() -> TrialUpdate.settle(inFlight, "other", reserved));
+            reject(inFlight::reserve);
+            if (!inFlight.pending || inFlight.used != i) throw new AssertionError();
+            TrialUpdate.settle(inFlight, id, reserved);
+            reject(() -> TrialUpdate.settle(inFlight, id, reserved));
+            if (inFlight.pending || inFlight.used!=i) throw new AssertionError();
+            continuous = TrialUpdate.restore(inFlight.record());
+        }
+        reject(continuous::reserve);
         TrialPolicy s = TrialUpdate.restore(v22);
         s.verify(pub,proof);
         if (!s.record().equals(v22) || !s.pending || s.used!=2) throw new AssertionError();
@@ -82,6 +104,6 @@ public final class TrialUpdateTest {
         reject(last::reserve);
         reject(() -> last.checkClock(TrialPolicy.END,8000,2));
         reject(() -> TrialUpdate.restore(prefix+"49|1"));
-        System.out.println("PASS vc24 with vc23 state and original vc22 sealed payload format, pending, restart, original clock and 2..48 continuity, "+refused+" refusals. Disposable test identity only.");
+        System.out.println("PASS vc25 with vc24 state and original vc22 sealed payload format, pending, restart, original clock and 2..48 continuity, "+refused+" refusals. Disposable test identity only.");
     }
 }

@@ -2,12 +2,12 @@ package com.lifeos.review.v15.core.credentials;
 
 import static com.lifeos.review.v15.core.credentials.TrialPolicy.require;
 
-/** U2 resumes the original vc22 grant carried by vc23. No issuance or fresh state. */
+/** U3 resumes the original vc22 grant carried by vc24. No issuance or fresh state. */
 final class TrialUpdate {
     private TrialUpdate() {}
 
     static void requireUpdate(String pkg, int version, String name, long first, long updated, long now) {
-        require("com.lifeos.review.v15.core".equals(pkg) && version == 24 && "0.4.5".equals(name));
+        require("com.lifeos.review.v15.core".equals(pkg) && version == 25 && "0.4.6".equals(name));
         require(first >= TrialPolicy.START && first < updated && updated <= now && updated < TrialPolicy.END);
     }
 
@@ -19,6 +19,21 @@ final class TrialUpdate {
         // The initial question and rejected follow-up both consumed a reservation.
         require(state.used >= 2);
         return state;
+    }
+
+    // Classification is read-only, including when an earlier attempt is pending.
+    static String readiness(TrialPolicy state, boolean active) {
+        if (state.used >= TrialPolicy.LIMIT) return "exhausted";
+        if (state.pending) return "pending";
+        return active ? "enabled" : "disabled";
+    }
+
+    // Only a verified reply for the in-memory reservation may settle it.
+    // Neither inspecting readiness nor restarting recreates that reservation.
+    static void settle(TrialPolicy state, String activeId, int reservation) {
+        require(reservation > 0 && state.installation.equals(activeId)
+                && state.pending && state.used == reservation);
+        state.pending = false;
     }
 
     static void resume(TrialPolicy state, int displayedUsed, boolean displayedPending) {

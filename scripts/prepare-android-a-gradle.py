@@ -17,7 +17,7 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--project', type=Path, required=True)
 p.add_argument('--preserve-original', type=Path, required=True)
 p.add_argument('--full', action='store_true', help='Use only with the separate v15 Core scaffold')
-p.add_argument('--founder-trial', action='store_true', help='Enable only the vc24 update of vc23 retaining the original vc22 grant')
+p.add_argument('--founder-trial', action='store_true', help='Enable only the vc25 update of vc24 retaining the original vc22 grant')
 a = p.parse_args()
 if a.founder_trial and not a.full:
     p.error('Founder checks require the isolated Core scaffold')

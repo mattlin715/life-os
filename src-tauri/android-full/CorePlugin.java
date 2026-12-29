@@ -106,6 +106,11 @@ public final class CorePlugin extends Plugin {
         host.runOnUiThread(() -> {
             try {
                 String action = call.getArgs().getString("action");
+                if ("readiness".equals(action)) {
+                    end(call, foreground && !host.isFinishing() && !host.isDestroyed()
+                            ? trial.readiness() : "denied");
+                    return;
+                }
                 if ("status".equals(action)) {
                     end(call, store.load() == null ? "empty" : "stored");
                     return;

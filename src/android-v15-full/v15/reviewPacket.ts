@@ -13,6 +13,8 @@ type Source = {
   parent?: string;
 };
 type Packet = {
+  round?: number;
+  notes?: string[];
   token: string;
   provider: string;
   model: string;
@@ -29,6 +31,7 @@ export function matchesDisclosure(
   pins: Pin[],
   purpose: string,
   range?: Range,
+  dialogue?: {round:number;notes:string[]},
 ): boolean {
   try {
     if (
@@ -61,10 +64,18 @@ export function matchesDisclosure(
     // v1 ends the prompt with one line of JSON. Newlines in user text are escaped.
     if (typeof text !== "string" || text.indexOf("\n") < 1) return false;
     const payload = JSON.parse(text.slice(text.lastIndexOf("\n") + 1));
+    if (dialogue) {
+      const turn=payload.dialogue;
+      if (!turn || range || Object.keys(turn).length!==4 ||
+          turn.role!=="clarification" || turn.author!=="user" ||
+          turn.round!==dialogue.round || p.round!==dialogue.round ||
+          JSON.stringify(turn.notes)!==JSON.stringify(dialogue.notes) ||
+          JSON.stringify(p.notes)!==JSON.stringify(dialogue.notes)) return false;
+    } else if (payload.dialogue!==undefined || p.round!==undefined || p.notes!==undefined) return false;
     if (
       payload.purpose !== purpose ||
       Object.keys(payload).some(
-        (k) => !["purpose", "sources", "range"].includes(k),
+        (k) => !["purpose", "sources", "range", "dialogue"].includes(k),
       ) ||
       !Array.isArray(payload.sources) ||
       payload.sources.length !== pins.length ||
@@ -106,7 +117,7 @@ export function matchesDisclosure(
         row.author === "user" &&
         row.text === body &&
         row.recordedAt === at &&
-        (purpose === "tension_review"
+        (!dialogue && purpose === "tension_review"
           ? kind === "moment" && row.kind === undefined
           : row.kind === kind) &&
         (kind === "answer"

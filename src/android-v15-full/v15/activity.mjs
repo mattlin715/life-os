@@ -1,4 +1,5 @@
 import { reviewText } from "./reviewText";
+import { dialogue } from "./dialogue.jsx";
 import { compareMoments, history as comparisons } from "./compare.jsx";
 import { mountPhone } from "./phone.mjs";
 import { client } from "../../android-v15-a/client";
@@ -9,6 +10,7 @@ import { defaults } from "../../android-v15-a/Preferences";
 import { due } from "../selection";
 import { toSettings } from "../local";
 import {
+  call,
   preferences,
   readRecords,
   stamp,
@@ -1158,8 +1160,8 @@ export async function start(root) {
         if (!ids.length && !ideas.length) return;
         const moments = ids.map(api.M);
         if (moments.some((m) => !m) || ideas.some((i) => !i)) stale();
-        const canAsk =
-          records.local.comparisonEnabled &&
+        const eligible =
+          (records.local.comparisonEnabled || records.local.dialogueEnabled) &&
           (ideas.length > 0 || moments.length >= 2) &&
           moments.length + ideas.length <= 32 &&
           !moments.some((m) => m.skipReview) &&
@@ -1178,6 +1180,9 @@ export async function start(root) {
               )
             );
           });
+        const canAsk = eligible && records.local.comparisonEnabled;
+        const canDialogue = eligible && records.local.dialogueEnabled &&
+          (ideas.length ? moments.length+ideas.length>=2 : moments.length===2);
         const canCompare = canAsk && moments.length === 2 && !ideas.length;
         let choice = await panels.previewReview(
           root,
@@ -1185,9 +1190,14 @@ export async function start(root) {
           ideas,
           canCompare,
           canAsk,
-          records.local.comparisonEnabled,
+          records.local.comparisonEnabled || records.local.dialogueEnabled,
           prefs.locale,
+          canDialogue,
         );
+        if (choice?.dialogue && canDialogue) {
+          choice = await dialogue(root,panels.panel,moments,ideas);
+          if (!choice?.write || document.hidden) return;
+        }
         if (
           (choice?.compare && canCompare) ||
           (choice?.perspective && canAsk) ||
@@ -1246,6 +1256,7 @@ export async function start(root) {
         }));
         x.baselines = Object.fromEntries(ideas.map((i) => [i.id, baseline(i)]));
         st.reviewPending = false;
+        if (choice.reference) ai.reference(x,choice.reference);
         api.nav("meaning");
         if (choice.target) api.changeSaveMode(choice.target);
         return;
@@ -1292,6 +1303,27 @@ export async function start(root) {
     if (!history.state?.__lifeosADepth)
       history.pushState({ __lifeosADepth: 1 }, "");
   }
+  async function trialStatus() {
+    const {state} = await call("credential", {action:"readiness"}).catch(() => ({}));
+    const pending = state === "pending";
+    const reasons = {
+      expired: "查核期限已到，不能再使用 AI。",
+      exhausted: "本次查核的 48 次額度已用完，請查看傳送紀錄與用量。",
+      denied: "無法驗證原裝置或查核資格。請先停止使用 AI。",
+      enabled: "查核仍已開啟。請重新查看這次要分享的內容。",
+      disabled: "本次查核尚未開啟。不必先重填金鑰。",
+      pending: "上次結果待核對。請先查看傳送紀錄與服務用量，請勿重送上次請求。",
+    };
+    const reason = reasons[state];
+    if (!pending && state !== "disabled") return reason;
+    const open = await panels.ask(root,"這次沒有送出",reason,
+      pending ? "查看用量與查核狀態" : "確認資格並開啟查核","先到這裡");
+    if (!open || document.hidden) return reason;
+    const result = await call("credential",{action:"trial"}).catch(()=>({}));
+    if (result.state === "enabled") return "已開啟查核。請重新查看並確認要分享的內容，沒有自動重送。";
+    return result.state === "denied" ? reasons.denied : reason;
+  }
+
   async function activate(button) {
     if (working) return;
     working = true;
@@ -1343,7 +1375,9 @@ export async function start(root) {
       };
       const reason = Object.keys(trialError).find((key) => msg.includes(key));
       if (reason) {
-        notice((savedFollowup ? "你的回答已留下。" : "") + trialError[reason]);
+        const status = reason === "core_trial_closed" ? await trialStatus() : null;
+        notice((savedFollowup ? "你的回答已留下。" : "") +
+          (status ? "這次沒有送出。" + status : trialError[reason]));
         return;
       }
       notice(

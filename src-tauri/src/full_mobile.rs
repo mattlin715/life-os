@@ -9,6 +9,7 @@ struct Bridge(PluginHandle<Wry>);
 #[derive(serde::Deserialize, serde::Serialize)]
 #[serde(rename_all = "snake_case")]
 pub(crate) enum Action {
+    Readiness,
     Trial,
     Status,
     Enter,
@@ -34,6 +35,9 @@ struct Reply {
 #[derive(serde::Deserialize, serde::Serialize)]
 #[serde(rename_all = "snake_case")]
 enum State {
+    Pending,
+    Exhausted,
+    Expired,
     Enabled,
     Disabled,
     Denied,
