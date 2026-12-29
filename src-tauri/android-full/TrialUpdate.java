@@ -2,12 +2,12 @@ package com.lifeos.review.v15.core.credentials;
 
 import static com.lifeos.review.v15.core.credentials.TrialPolicy.require;
 
-/** U1 may only resume the already-issued vc22 trial. No issuance or fresh state. */
+/** U2 resumes the original vc22 grant carried by vc23. No issuance or fresh state. */
 final class TrialUpdate {
     private TrialUpdate() {}
 
     static void requireUpdate(String pkg, int version, String name, long first, long updated, long now) {
-        require("com.lifeos.review.v15.core".equals(pkg) && version == 23 && "0.4.4".equals(name));
+        require("com.lifeos.review.v15.core".equals(pkg) && version == 24 && "0.4.5".equals(name));
         require(first >= TrialPolicy.START && first < updated && updated <= now && updated < TrialPolicy.END);
     }
 

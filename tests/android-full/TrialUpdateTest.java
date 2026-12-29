@@ -19,13 +19,18 @@ public final class TrialUpdateTest {
         long start = TrialPolicy.START;
         long updated = start + 5000;
         String pkg = "com.lifeos.review.v15.core";
-        TrialUpdate.requireUpdate(pkg,23,"0.4.4",start,updated,updated);
-        reject(() -> TrialUpdate.requireUpdate(pkg,23,"0.4.4",updated,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg,23,"0.4.4",start-1,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg,23,"0.4.4",start,updated,updated-1));
-        reject(() -> TrialUpdate.requireUpdate(pkg,22,"0.4.4",start,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg,23,"0.4.3",start,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg+".other",23,"0.4.4",start,updated,updated));
+        TrialUpdate.requireUpdate(pkg,24,"0.4.5",start,updated,updated);
+        reject(() -> TrialUpdate.requireUpdate(pkg,24,"0.4.5",updated,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,24,"0.4.5",start-1,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,24,"0.4.5",start,updated,updated-1));
+        reject(() -> TrialUpdate.requireUpdate(pkg,23,"0.4.5",start,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,24,"0.4.4",start,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg+".other",24,"0.4.5",start,updated,updated));
+
+        reject(() -> TrialUpdate.requireUpdate(pkg,23,"0.4.4",start,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,22,"0.4.3",start,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,25,"0.4.5",start,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,24,"0.4.5",start,TrialPolicy.END,TrialPolicy.END));
 
         String id = "a".repeat(32);
         var generator = KeyPairGenerator.getInstance("EC");
@@ -38,6 +43,16 @@ public final class TrialUpdateTest {
         String code = Base64.getUrlEncoder().withoutPadding().encodeToString(proof);
         String prefix = id+"|"+code+"|"+(start+2000)+"|4000|1|";
         String v22 = prefix+"2|1";
+        // U1 has the same original grant, including when an attempt is unresolved.
+        for (int count=2; count<=48; ++count) {
+            for (int pending=0; pending<=1; ++pending) {
+                String record = prefix+count+"|"+pending;
+                TrialPolicy previous = TrialUpdate.restore(record);
+                previous.verify(pub,proof);
+                if (!previous.record().equals(record)) throw new AssertionError();
+                if (pending==1 || count==48) reject(previous::reserve);
+            }
+        }
         TrialPolicy s = TrialUpdate.restore(v22);
         s.verify(pub,proof);
         if (!s.record().equals(v22) || !s.pending || s.used!=2) throw new AssertionError();
@@ -67,6 +82,6 @@ public final class TrialUpdateTest {
         reject(last::reserve);
         reject(() -> last.checkClock(TrialPolicy.END,8000,2));
         reject(() -> TrialUpdate.restore(prefix+"49|1"));
-        System.out.println("PASS vc22 sealed payload format, pending, restart, original clock and 2..48 continuity, "+refused+" refusals. Disposable test identity only.");
+        System.out.println("PASS vc24 with vc23 state and original vc22 sealed payload format, pending, restart, original clock and 2..48 continuity, "+refused+" refusals. Disposable test identity only.");
     }
 }

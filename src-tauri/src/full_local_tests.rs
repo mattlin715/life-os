@@ -614,10 +614,21 @@ async fn core_update_never_initializes_a_missing_or_empty_profile() {
 #[tokio::test]
 #[ignore = "requires the verified vc22 host fixture"]
 async fn core_update_reopens_vc22_without_rewriting_or_rebinding() {
+    check_previous_profile("LIFE_OS_VC22_TEST_BINARY", "0.4.3",
+        "dabfb484cd6e8a6d84ea6ccbb07f930062fe5c7eeef41b0181f50230cb537146").await;
+}
+
+#[tokio::test]
+#[ignore = "requires the verified vc23 host fixture"]
+async fn core_update_reopens_vc23_without_rewriting_or_rebinding() {
+    check_previous_profile("LIFE_OS_VC23_TEST_BINARY", "0.4.4",
+        "6aff916df903fec22328d769d7817c2fe1959144d85df3ad04fc250be7488971").await;
+}
+
+async fn check_previous_profile(env_name: &str, version: &str, digest: &str) {
     use std::io::{BufRead, BufReader, Write};
-    let binary = std::env::var("LIFE_OS_VC22_TEST_BINARY").unwrap();
-    assert_eq!(sha256_hex(&fs::read(&binary).unwrap()),
-        "dabfb484cd6e8a6d84ea6ccbb07f930062fe5c7eeef41b0181f50230cb537146");
+    let binary = std::env::var(env_name).unwrap();
+    assert_eq!(sha256_hex(&fs::read(&binary).unwrap()), digest);
     let temp = tempfile::tempdir().unwrap();
     let mut prior = Command::new(binary)
         .args(["v15_answer_browser_fixture", "--ignored", "--nocapture"])
@@ -631,9 +642,13 @@ async fn core_update_reopens_vc22_without_rewriting_or_rebinding() {
     }).unwrap();
     assert_eq!(result["ok"], true);
     let mut before = result["value"].clone();
-    assert_eq!(before["application"]["version"], "0.4.3");
+    assert_eq!(before["application"]["version"], version);
     assert_eq!(before["manifest"]["counts"]["attempts"], 2);
     assert!(before.to_string().contains("core.single.zh-Hant.1"));
+    if version == "0.4.4" {
+        assert!(before.to_string().contains("core.single.zh-Hant.2"));
+        assert!(!before.to_string().contains("core.single.zh-Hant.3"));
+    }
     let seed = fs::read_dir(temp.path()).unwrap().next().unwrap().unwrap().path();
     let root = temp.path().join(LEAF);
     fs::create_dir(&root).unwrap();
@@ -646,15 +661,15 @@ async fn core_update_reopens_vc22_without_rewriting_or_rebinding() {
     for line in lines { line.unwrap(); }
     assert!(prior.wait().unwrap().success());
     let profile = reopen_controlled_profile(&ControlledSyntheticRoot::fixture_native_context(&root)).unwrap();
-    let files = snapshot(&profile,"vc22");
+    let files = snapshot(&profile,version);
     let api = Api::new(p0_restart_entry(&root).await.unwrap());
     let mut after = portability::bundle(&api.owner, before["exportedAt"].as_str().unwrap()).await.unwrap();
-    assert_eq!(after["application"]["version"], "0.4.4");
+    assert_eq!(after["application"]["version"], "0.4.5");
     for doc in [&mut before, &mut after] {
         doc["application"].as_object_mut().unwrap().remove("version");
         doc["manifest"].as_object_mut().unwrap().remove("bundleDigest");
     }
     assert!(before == after, "unexpected change in exported graph");
     drop(api);
-    assert_eq!(snapshot(&profile,"vc23"), files);
+    assert_eq!(snapshot(&profile,"vc24"), files);
 }
