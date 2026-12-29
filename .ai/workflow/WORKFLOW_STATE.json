@@ -1,33 +1,28 @@
 {
   "schema_version": "1.1",
-  "state_revision": 91,
-  "last_event_id": "v15-android-core-experience:0091",
-  "last_event_hash": "3210770d8c7930383ecefb9ad4ba7142d0e231411cbee893b60cb65ac1f9d354",
+  "state_revision": 94,
+  "last_event_id": "v15-android-core-experience:0094",
+  "last_event_hash": "2a21ad8e07b2a7d976e9dfec24aebf4f05204d79e294d1dd5a984f637fd6e866",
   "sprint_id": "v15-android-core-experience",
   "mission_title": "Life OS v15 Android — Core Experience",
-  "status": "implementation",
-  "current_phase": "implementation",
-  "current_role": "senior_product_engineer",
+  "status": "human_decision_required",
+  "current_phase": "human_decision_required",
+  "current_role": "orchestrator",
   "review_cycle": 2,
   "max_review_cycles": 3,
-  "human_approval_required": false,
-  "blocking_reason": null,
-  "blocked_phase": null,
-  "resume_phase": null,
-  "active_decision_ids": [],
-  "decision_resolution": {
-    "status": "resolved",
-    "exact_founder_response": "**核定 V15-FULL-14B-TRIAL-U1 A，請繼續。**",
-    "selected_option": "A",
-    "authorized_scope": "僅限 7e2a9cead2cc08d19316d80c15af0737055c73ca 的 docs/validation/v15-14b-feedback/README.md U1 A。同安裝同簽章 vc22 至 vc23，保留原 15004、金鑰、密封授權、待核對、時鐘與已耗額度，零費用逐次同意，保留正式 14B。",
-    "decided_at": "2026-12-28T08:16:30.998Z",
-    "evidence_reference": "V15-FULL-14B-TRIAL-U1"
-  },
-  "last_completed_phase": "human_decision_required",
-  "next_action": "Verify vc23 update-only continuity before restricted handoff",
+  "human_approval_required": true,
+  "blocking_reason": "U1 allowed one vc22 to vc23 update only. A vc24 trial update requires separate Founder approval.",
+  "blocked_phase": "implementation",
+  "resume_phase": "implementation",
+  "active_decision_ids": [
+    "V15-FULL-14B-TRIAL-U2"
+  ],
+  "decision_resolution": null,
+  "last_completed_phase": "implementation",
+  "next_action": "Await V15-FULL-14B-TRIAL-U2 A or B before changing installation checks or delivering an update.",
   "base_branch": "develop",
   "working_branch": "codex/v15-android-full-experience",
-  "repository_head": "c2cf6255b1495c4c360e244108ef5c539dc570fa",
+  "repository_head": "de560f5d75e5cdfca91b50219d46c77575043f0e",
   "working_tree_digest": "26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e",
   "artifacts": {
     "current_mission": "ready",
@@ -35,7 +30,7 @@
     "engineering_plan": "approved",
     "engineering_report": "in_progress",
     "theory_alignment_review": "pending",
-    "decision_required": "resolved",
+    "decision_required": "open",
     "sprint_report": "pending"
   },
   "verification": {
@@ -55,5 +50,5 @@
     }
   },
   "created_at": "2026-12-19T21:16:04.784Z",
-  "updated_at": "2026-12-28T15:50:08.863Z"
+  "updated_at": "2026-12-29T00:35:34.366Z"
 }

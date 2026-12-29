@@ -1,15 +1,15 @@
 # Decision Required
 
-Status: resolved
+Status: open
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: orchestrator
-- Created at: 2026-12-28T08:01:39.755Z
-- Updated at: 2026-12-28T08:01:39.755Z
+- Created at: 2026-12-29T00:35:34.022Z
+- Updated at: 2026-12-29T00:35:34.022Z
 
 ## Decision ID
 
-V15-FULL-14B-TRIAL-U1
+V15-FULL-14B-TRIAL-U2
 
 ## Sprint ID
 
@@ -17,11 +17,11 @@ v15-android-core-experience
 
 ## Decision Summary
 
-僅針對已綁定 vc22 的本人查核裝置，是否允許簽署及交付一次保留原查核狀態的 vc23 修正更新。
+是否准許本人在原 vc23 查核裝置更新一次至 vc24，查核等待提示、單次提問所附的思考方向及寫理解時的參考區。
 
 ## Why Automation Stopped
 
-現有核定僅允許乾淨安裝。vc22 檢查固定版號與安裝時間相等，啟用證明綁定 vc22。不能自行變更身分門檻或重設原有查核。
+U1 A 僅核定 vc22 更新到 vc23。再次更新要變更版本身分檢查，原授權並未涵蓋。畫面與原生回歸可以先做，不能自行簽發或延長試驗。
 
 ## Relevant Constitution Clauses
 
@@ -37,57 +37,55 @@ ADR-0005、0007、0010、0014。原 11B、14B-TRIAL、15B、16B 其餘限制不�
 
 ## Available Options
 
-A 只准本人在同一台已綁定查核裝置安裝一次同包名、同簽章、原資料及原額度的 vc23 更新。B 保留 vc22 並停在本機操作，不發新版。
+A 限原 vc23 本人查核安裝，由本人更新一次至同包名同簽章 vc24。只調整必要的更新門檻並驗證、建包、簽署及以原 owner-only 資料夾交付。B 保留 vc23，不發更新，限本機查看。
 
 ## Benefits
 
-A 可用新合成案例驗證問答回饋與分項錯誤提示，保留原本的紀錄。B 無更新風險。
+A 可由本人實測 Gemini 同一次回覆給出可選方向、可見等待與原地對照。B 不變更已安裝版本。
 
 ## Risks
 
-原地更新更動已安裝程式，無法保證可安全降版。原授權、密封用量、版本或簽章有任何不確定即停止。已外送內容無法撤回。
+無法保證可降版。過期、身分或資料連續性不明即停。生成內容可能不適用或被拒收，外送不能撤回，拒收也會占用額度。
 
 ## Reversibility
 
-可以不安裝或停用外送。不得卸載、重裝、清資料、降版、重發啟用碼、更換裝置或補回額度。
+本人可不安裝或停止外送。不得卸載、重裝、清資料、降版、重發啟用碼、更換裝置、重設或補回額度。
 
 ## Data And Privacy Impact
 
-限原安裝的全新合成 15004。只讀驗證原 vc22 授權，沿用原時鐘、待核對狀態及已耗用次數。不得在新安裝啟用。期限不延長，總計最多 48 次，額外費用為零，每次由本人另行同意。
+原 ARM64 安裝與合成 15004，不新增外送欄位、跨程序草稿或方向保存。繼承原金鑰、密封授權、待核對、時鐘與已用次數。原截止台灣時間 2027 年 1 月 3 日 23:33，總計最多 48 次，額外費用為零，每次均由本人同意。
 
 ## Orchestrator Recommendation
 
-建議 A。先獨立驗證更新身分與狀態延續、故障拒絕、原資料與簽章，再沿用 owner-only 交付新版。本人先核對上次用量，僅可另用新合成案例，原請求不重送。
+建議 A。先驗證原狀態延續、錯誤來源拒絕、簽章與資產，再受限交付。先核對先前用量與紀錄，只用新合成例，不重送原內容。
 
 ## Default Safe Action
 
-vc22 限定原安裝。未核定前不更改建置或授權邊界、不交付或安裝更新。
+未核定不修改安裝檢查、不交付新版、不代為呼叫 Gemini。
 
 ## Blocked Files Or Phases
 
-受阻項目為 vc23 更新專用的身分驗證、簽署、發放與真機複驗。跨片刻外送及正式 14B 仍關閉。保護其他裝置及舊版。
+vc24 更新檢查、建包、簽署、發放與本人真機查核。跨片刻外送與正式 14B 仍關閉。
 
 ## Exact Founder Response Needed
 
-請指定是否核定 V15-FULL-14B-TRIAL-U1 A，或選 B 停在本機查核。
+請核定 V15-FULL-14B-TRIAL-U2 A 或選 B 保留 vc23。
 
 ## Resolution Status
 
-resolved
+open
 
 ## Exact Founder Response
 
-**核定 V15-FULL-14B-TRIAL-U1 A，請繼續。**
+Required after resolution.
 
 ## Selected Option And Authorized Scope
 
-- Selected option: A
-- Authorized scope: 僅限 7e2a9cead2cc08d19316d80c15af0737055c73ca 的 docs/validation/v15-14b-feedback/README.md U1 A。同安裝同簽章 vc22 至 vc23，保留原 15004、金鑰、密封授權、待核對、時鐘與已耗額度，零費用逐次同意，保留正式 14B。
+Required after resolution.
 
 ## Decided At And Evidence Reference
 
-- Decided at: 2026-12-28T08:16:30.998Z
-- Evidence reference: V15-FULL-14B-TRIAL-U1
+Required after resolution.
 
 ## Resume Phase
 
