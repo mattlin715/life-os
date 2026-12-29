@@ -5,10 +5,10 @@ Status: in_progress
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: senior_product_engineer
-- Repository HEAD implemented: de560f5d75e5cdfca91b50219d46c77575043f0e
+- Repository HEAD implemented: 2d433942d5890fcc3b05b3e8be53a19ec2ac1310
 - Working-tree digest implemented: 26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e
 - Created at: 2026-12-19T21:39:32.179177+00:00
-- Updated at: 2026-12-29T00:35:24.620Z
+- Updated at: 2026-12-29T10:59:41.037Z
 
 ## Implementation Summary
 
@@ -19,6 +19,8 @@ Status: in_progress
 U1 A 已由本人核定，正式決策與回復 implementation 在 89、90。交付 vc23 只供已綁定的 vc22 查核裝置更新，先前未核准更新的描述為舊階段紀錄。
 
 U2 工程查核處理本人提出的三個操作問題。僅實作來源與驗證，尚未核定第二次更新。
+
+本人核定 V15-FULL-14B-TRIAL-U2 A，95 登記、96 回到 implementation。vc24 限原 vc23 查核安裝，先前的待核定敘述為歷史紀錄。
 
 ## Existing System Areas Inspected
 
@@ -32,6 +34,8 @@ U1 新增 TrialUpdate.java、TrialUpdateTest.java、trial_update.py 與 docs/val
 
 U2 新增 aiProgress.mjs 與 docs/validation/v15-14b-u2-proposal。
 
+U2 發放新增 tests/android-full/trial_u2.py 與 docs/validation/v15-14b-u2。
+
 ## Files Modified
 
 修改 Android Full 版本、隔離 scaffold、CorePlugin、Android IPC、full_mobile、full_reflection、full_compare、full_portability、PrivateTools、activity 與 manifest 檢查。
@@ -41,6 +45,8 @@ U2 新增 aiProgress.mjs 與 docs/validation/v15-14b-u2-proposal。
 U1 限 Android Full 更新檢查、原生啟動、查核設定、版本及相關驗證。變更檔案摘要見 docs/validation/v15-14b-u1/PRODUCT.sha256。
 
 U2 修改 full_reflection.rs、full_local_tests.rs、activity.mjs、compare.jsx、conversation.jsx、native.css、panels.jsx、phone.mjs、phone_thoughts.py。
+
+vc24 的身分檢查、設定、匯出版本、原生跨版測試與 APK 驗證。相對 vc23 的完整產品檔案摘要見 docs/validation/v15-14b-u2/PRODUCT.sha256。
 
 ## Files Deleted
 
@@ -56,6 +62,8 @@ vc23 拒絕建立新合成庫或新啟用。沿用既有授權與安裝，待核
 
 核對與等候分段計秒，保留一次操作限制。可直接回到有效回覆，寫理解時可對照片刻、問答及本次有效觀察。移除五項固定代填。
 
+0.4.5／vc24 更新仍拒絕空白安裝與新授權。本人可在同次提問取得可選方向、分辨等待與核對，並在撰寫理解時原地參考。
+
 ## Data Model Impact
 
 15004 SQL 未變，新增隔離的原生查核授權與用量紀錄，使用獨立 Keystore alias 及 no-backup 加密檔，無正文、不進資料庫或匯出。
@@ -65,6 +73,8 @@ vc23 拒絕建立新合成庫或新啟用。沿用既有授權與安裝，待核
 無遷移、降版或舊機操作。只限無舊 Core 的乾淨 ARM64，禁止原地更新。
 
 U1 A 例外只限本人在已綁定的 vc22 上安裝同簽章 vc23，無 DDL、遷移、清庫、降版或新安裝。
+
+不遷移。沿用原合成 15004、金鑰別名、原密封狀態、原試驗時鐘與所有累計次數。
 
 ## Provenance Impact
 
@@ -86,6 +96,8 @@ U1 A 例外只限本人在已綁定的 vc22 上安裝同簽章 vc23，無 DDL、
 
 告知同次提問也會請模型給思考方向。沒有增加分享資料、請求次數或變更原安裝門檻。
 
+只限原 ARM64 本人試驗安裝。本人每次另行同意，更新不增加 48 次上限或延長截止，不由工程端外送。
+
 ## Provider Transmission Impact
 
 只限 gemini-3.1-flash-lite，7 天共最多 48 次，台灣時間 2027-01-03 23:33 截止。未使用真實憑證、未呼叫模型、未新增費用。跨片刻輸入上限尚未證實，仍關閉外送。
@@ -102,6 +114,8 @@ U1 新增更新資格、密封狀態延續、空白目錄拒絕、跨版重新�
 
 U2 覆蓋方向有效性、版本用途、延遲與重入、回看、核對失敗、拒收與寫作參考。
 
+U2 新增 vc23 固定合成問答重開、原授權下的已用 2 到 48 次及待核對組合、版本閘門及交付證據比對。
+
 ## Tests Executed
 
 實際執行型別、Vitest、Vite、原生篩選、JVM、獨立測試簽發、Chromium、鎖定 ARM64 Cargo、Gradle、lintVital、apksigner、aapt、嵌入資產、Drive 權限與摘要前後驗。
@@ -111,6 +125,8 @@ U2 覆蓋方向有效性、版本用途、延遲與重入、回看、核對失�
 U1 執行原生指定篩選及跨版測試、JVM、TypeScript、Vitest、Vite、設定與 Chromium、ARM64、Gradle、APK 與 Drive 前後驗。
 
 U2 以隔離 host、TypeScript、Vitest、Vite、Chromium、ARM64 與嵌入資產驗證。
+
+U2 身分測試先紅後綠，JVM、鎖定 host、跨版、TypeScript、Vitest、Vite、設定、Chromium、ARM64、Gradle、APK 與受限交付前後驗。
 
 ## Verification Results
 
@@ -122,9 +138,11 @@ U1 工程結果與限制見 docs/validation/v15-14b-u1/README.md。原生 21 項
 
 U2 三次回歸修正前各 exit 1。最終選測原生 24 通過，1 舊更新測試未執行，309 未選。Vitest 31、瀏覽器 71 個檢查點、17 筆資產通過。工程驗證 exit 0。
 
+原生 32 通過，另專項命中 vc23 跨版 1 項。JVM 62 與 116 項負向檢查。Vitest 31。Chromium 首次與編譯並行於 48 個 PASS 後逾時，單獨重驗結果與限制詳見 docs/validation/v15-14b-u2/README.md。
+
 ## Manual Verification Required
 
-須本人核定 U2 A 後才可處理 vc24 更新資格及交付。保留原狀態，僅以新合成例由本人真機查核。正式 14B、S1–S3 與三語仍待驗。
+原裝置更新前後先比對資料、金鑰狀態、待核對、額度與截止。本人確認服務資格和用量後才使用新合成例，核對兩次生成、返回與對照。見 docs/validation/v15-14b-u2/FOUNDER.md。正式 14B、S1–S3 與三語驗收尚未通過。
 
 ## Documentation Updates
 
@@ -135,6 +153,8 @@ docs/validation/v15-14b-trial/FOUNDER.md 為操作指引，README.md 與 SHA256S
 U1 核定、操作與結果保存於 docs/validation/v15-14b-u1。
 
 U2 查核證據與提案見 docs/validation/v15-14b-u2-proposal/README.md。
+
+本人 U2 決策原件、試驗說明及檢查輸出見 docs/validation/v15-14b-u2。
 
 ## ADR Impact
 
@@ -152,6 +172,8 @@ U2 查核證據與提案見 docs/validation/v15-14b-u2-proposal/README.md。
 
 原錯誤圖無法唯一歸因，未確認服務端結果或金鑰失效。U2 尚無 APK 或真實模型驗證。
 
+Drive vc23 檔案串流下載代理回覆 403。核對原固定簽章、父資料夾、大小、雜湊和原始碼，另直接驗證 vc24。未直接重驗舊 APK，未操作真機，未驗真實生成。
+
 ## Remaining Risks
 
 實際帳單與專案資格須本人核對。時鐘及授權依賴正常裝置、原生 Keystore 和本次唯一簽發環境。到期或無法確認即停止。本人仍須驗證實際服務行為。
@@ -166,6 +188,8 @@ U1 產品 5a86f28cb02febdaa3e7b7d545f8799b81ab4c01，證據 c2cf6255b1495c4c360e
 
 U2 工程來源 c147a1f52aa0ea835fde1fc82b9942963363a1ac，證據 de560f5d75e5cdfca91b50219d46c77575043f0e。
 
+U2 發放來源 388e8f20b221a5f14e3a770fd52a5470572918c9，證據 2d433942d5890fcc3b05b3e8be53a19ec2ac1310。
+
 ## Engineer Completion Status
 
-工程進行中。等待本人決定 U2，未擴大 U1 限定的單次更新。
+implementation 持續中。vc24 待本人真機查核。正式 14B 與跨片刻外送仍關閉。
