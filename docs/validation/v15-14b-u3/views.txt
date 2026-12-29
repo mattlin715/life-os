@@ -1,0 +1,6 @@
+PASS collapsed disclosure
+PASS calendar change-only
+PASS date confirmation
+PASS start from insight, two personal views without parent bodies, stop
+PASS mixed group, explicit prior note, no send after cancellation
+PASS update keeps personal text separate from reading

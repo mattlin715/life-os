@@ -1,0 +1,16 @@
+4f5661a6223c85db9efedeeb42872208e967193cbebff250fc71bf75720c6e2b  /dev/shm/u25/host
+39b41f5c313eb1c95dafff10a371652aab883dc312f73c971eaec45bef2bacab  /dev/shm/life-full-1000-v15/aarch64-linux-android/debug/liblife_os_lib.so
+PASS original vc24 APK digest, size and signer. Generated vc25 sources only, no vc25 package verified.
+Core 0.4.6 vc25 merged manifest, debugging disabled in manifest and Tauri config, app permissions, backup and local WebView ACL verified
+BUILD SUCCESSFUL in 5m 1s
+      Tests  32 passed (32)
+320px settings: denied/enabled/disabled, no WebView password input, no overflow or external requests. UI fixture only.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 337 filtered out; finished in 10.53s
+test result: ok. 49 passed; 0 failed; 3 ignored; 0 measured; 286 filtered out; finished in 404.39s
+PASS vc25 with vc24 state and original vc22 sealed payload format, pending, restart, original clock and 2..48 continuity, 348 refusals. Disposable test identity only.
+PASS installation, issuer, expiry, rollback, restart, 48 reservations, 49th refused, 62 negative checks. Ephemeral test issuer only.
+dialogue 0
+views 0
+thoughts 0
+comparison 0
+AI workflow validation passed.

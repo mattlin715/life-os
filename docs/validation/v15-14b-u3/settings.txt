@@ -1,0 +1,1 @@
+320px settings: denied/enabled/disabled, no WebView password input, no overflow or external requests. UI fixture only.

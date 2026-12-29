@@ -1,0 +1,6 @@
+PASS no consent, no attempt
+PASS reject without retaining observation
+PASS second preview omits prior AI and waits for consent
+PASS unselected earlier note omitted, no fourth round
+PASS writing reference cleared on background, personal draft unchanged
+PASS no dialogue body in export or adoption
