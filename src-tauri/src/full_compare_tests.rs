@@ -1300,3 +1300,80 @@ async fn u3_capacity_exact_large_sources_views_and_export() {
     save(&api,json!({"kind":"moment_delete","id":picks[1]["id"],"expected":picks[1]["revision"]})).await;
     assert!(!api.snapshot(None).await.unwrap().to_string().contains(&serde_json::to_string(&bodies[1]).unwrap()));
 }
+
+#[tokio::test]
+async fn u4_three_moments_wire_and_clarification() {
+    let (_t, _p, owner) = fixture().await;
+    let api = Api::new(owner);
+    let mut picks = pins(&api).await;
+    let m = save(&api,json!({"kind":"named","title":null,"moment":{"kind":"moment_create","content":"合成第三件事"}})).await;
+    picks.push(json!({"id":m["result_id"],"revision":m["revision"]}));
+    let mut p = action(&api,json!({"action":"dialogue","pins":picks,"independent":false})).await.unwrap();
+    for n in 0..=2 {
+        let wire:Value = serde_json::from_str(p["body"].as_str().unwrap()).unwrap();
+        let cfg = &wire["generationConfig"];
+        assert!(cfg.get("maxOutputTokens").is_none());
+        let branches = &cfg["responseJsonSchema"]["anyOf"];
+        assert_eq!(branches[1]["properties"]["result"]["enum"],json!(["insufficient"]));
+        let schema = &branches[0];
+        let props = &schema["properties"];
+        assert_eq!(schema["required"].as_array().unwrap().len(),props.as_object().unwrap().len());
+        for bound in ["minItems","maxItems"] {
+            assert_eq!(props["citations"][bound],3);
+            if n>0 { assert_eq!(props["note_quotes"][bound],n); }
+            else { assert!(props.get("note_quotes").is_none()); }
+        }
+        // Exercise the same extraction and provenance checks as Android, including
+        // the first-turn omission of note_quotes. No model or network required.
+        let answer = api.comparison.exchange(&api.owner,p["token"].as_str().unwrap(),"offline-lease",lease,|body|async move {
+            let wire:Value=serde_json::from_str(&body).unwrap();
+            let data:Value=serde_json::from_str(wire["contents"][0]["parts"][0]["text"].as_str().unwrap().rsplit_once('\n').unwrap().1).unwrap();
+            let citations:Vec<_>=data["sources"].as_array().unwrap().iter().map(|s|
+                json!({"alias":s["alias"],"kind":s["kind"],"quote":s["text"]})).collect();
+            let mut reply=json!({"result":"dialogue","observation":"原文寫了不同場合。","hypothesis":"可能與場合有關。",
+                "alternative":"可能與當時的時間有關。","basis":"只依選取文字。","unknown":"仍缺當時的背景。",
+                "question":"當時有什麼不同？","citations":citations});
+            if n>0 { reply["note_quotes"]=data["dialogue"]["notes"].clone(); }
+            let mut envelope=service_envelope();
+            envelope["candidates"][0]["content"]["parts"][0]["text"]=json!(reply.to_string());
+            Ok(envelope.to_string().into_bytes())
+        }).await.unwrap();
+        assert_eq!(answer["citations"].as_array().unwrap().len(),3);
+        if n<2 {
+            p=action(&api,json!({"action":"clarify","token":p["token"],"note":format!("第 {n} 次補充"),"include_previous":n>0})).await.unwrap();
+        }
+    }
+}
+
+#[tokio::test]
+async fn u4_reply_failures_are_distinct_without_retry_or_retention() {
+    let (_t,_p,owner)=fixture().await;
+    let api=Api::new(owner);
+    let picks=pins(&api).await;
+    for (reason,body,expected) in [
+        ("STOP",r#"{"result":"dialogue"}"#,"core_dialogue_format"),
+        ("SAFETY","discarded-U4-body-8371","core_dialogue_blocked"),
+        ("OTHER","discarded-U4-body-8371","core_dialogue_envelope"),
+        ("MAX_TOKENS","discarded-U4-body-8371","core_output_capacity"),
+    ] {
+        let p=action(&api,json!({"action":"dialogue","pins":picks,"independent":true})).await.unwrap();
+        let token=p["token"].as_str().unwrap();
+        let mut v=service_envelope();
+        v["candidates"][0]["finishReason"]=json!(reason);
+        v["candidates"][0]["content"]["parts"][0]["text"]=json!(body);
+        let err=api.comparison.exchange(&api.owner,token,"offline-lease",lease,|_|async {
+            Ok(v.to_string().into_bytes())
+        }).await.unwrap_err();
+        assert_eq!(err.code,expected);
+        assert!(send(&api,&p["token"]).await.is_err());
+    }
+    let doc=api.snapshot(None).await.unwrap();
+    for row in doc["comparisonAttempts"].as_array().unwrap() {
+        for key in ["harness","prompt","evaluator","output_version"] {
+            assert_eq!(row[key],3);
+        }
+    }
+    assert_eq!(doc["comparisonAttempts"].as_array().unwrap().len(),4);
+    assert_eq!(doc["comparisonArchives"],json!([]));
+    assert!(!doc.to_string().contains("discarded-U4-body-8371"));
+}

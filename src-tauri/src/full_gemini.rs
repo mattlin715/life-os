@@ -144,3 +144,42 @@ pub(super) fn text(bytes: &[u8], model: &str, purpose: Purpose) -> Option<String
     }
     Some(part.text)
 }
+
+// After strict decoding failed, classify only service control fields. No raw
+// response, message or arbitrary provider string is passed back to the UI.
+pub(super) fn rejection(bytes: &[u8]) -> &'static str {
+    #[derive(Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct Status {
+        #[serde(default)]
+        candidates: Vec<Finish>,
+        prompt_feedback: Option<Feedback>,
+    }
+    #[derive(Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct Finish {
+        finish_reason: Option<String>,
+        #[serde(default)]
+        safety_ratings: Vec<Rating>,
+    }
+    if let Ok(status) = serde_json::from_slice::<Status>(bytes) {
+        if status.prompt_feedback.is_some_and(|f| {
+            f.block_reason.is_some() || f.safety_ratings.iter().any(|r| r.blocked)
+        }) {
+            return "core_dialogue_blocked";
+        }
+        if let [candidate] = status.candidates.as_slice() {
+            match candidate.finish_reason.as_deref() {
+                Some("MAX_TOKENS") => return "core_output_capacity",
+                Some("SAFETY" | "BLOCKLIST" | "PROHIBITED_CONTENT" | "SPII" | "RECITATION") => {
+                    return "core_dialogue_blocked";
+                }
+                _ if candidate.safety_ratings.iter().any(|r| r.blocked) => {
+                    return "core_dialogue_blocked";
+                }
+                _ => {}
+            }
+        }
+    }
+    "core_dialogue_envelope"
+}

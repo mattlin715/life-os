@@ -1342,7 +1342,7 @@ export async function start(root) {
       denied: "無法驗證原裝置或查核資格。請先停止使用 AI。",
       enabled: "查核仍已開啟。請重新查看這次要分享的內容。",
       disabled: "本次查核尚未開啟。不必先重填金鑰。",
-      pending: "上次結果待核對。請先查看傳送紀錄與服務用量，請勿重送上次請求。",
+      pending: "上次結果待核對。不必重設金鑰。先查看傳送紀錄與服務用量，再到「設定 → AI 服務與金鑰 → 查看剩餘額度與查核狀態」繼續查核。請勿重送上次請求。",
     };
     const reason = reasons[state];
     if (!pending && state !== "disabled") return reason;
@@ -1393,8 +1393,7 @@ export async function start(root) {
       const savedFollowup = button.dataset.act === "followup" && st.page === "answer-saved";
       const trialError = {
         core_provider_capacity: "Gemini 無法一次接收這麼多內容。請返回調整選取，再決定是否送出。沒有自動重送。",
-        core_provider_request: "Gemini 無法處理這次請求，可能是內容太多或格式不符。請核對內容與服務用量，沒有自動重送。",
-        core_output_capacity: "Gemini 的回覆超出服務長度，未採用不完整的內容。可以調整選取，沒有自動重送。",
+        core_provider_request: "Gemini 拒絕了這次請求，未確認具體原因。請先核對傳送紀錄與用量，沒有自動重送。",
         core_device_capacity: "裝置暫時無法容納完整回覆。請先查看傳送紀錄和用量，沒有自動重送。",
         core_storage_format: "這個版本無法完整保存這份內容和出處。請保留草稿，調整後再試。",
         core_preview_unverified: "這次沒有送出。請重新查看片刻版本和已留的問答。",

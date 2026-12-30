@@ -635,17 +635,41 @@ async fn check_previous_profile(env_name: &str, version: &str, digest: &str) {
         .env("TMPDIR", temp.path())
         .stdin(Stdio::piped()).stdout(Stdio::piped()).spawn().unwrap();
     let mut input = prior.stdin.take().unwrap();
-    writeln!(input, "{}", json!({"command":"fixture_full_export","args":{"confirmed":true}})).unwrap();
     let mut lines = BufReader::new(prior.stdout.take().unwrap()).lines();
-    let result = lines.by_ref().find_map(|line| {
-        line.unwrap().strip_prefix("A_BRIDGE_REPLY ").map(|s| serde_json::from_str::<Value>(s).unwrap())
-    }).unwrap();
-    assert_eq!(result["ok"], true);
-    let mut before = result["value"].clone();
+    let mut call = |command:&str, args:Value| {
+        writeln!(input, "{}", json!({"command":command,"args":args})).unwrap();
+        let result = lines.by_ref().find_map(|line| {
+            line.unwrap().strip_prefix("A_BRIDGE_REPLY ").map(|s| serde_json::from_str::<Value>(s).unwrap())
+        }).unwrap();
+        assert_eq!(result["ok"], true, "{}", result["code"]);
+        result["value"].clone()
+    };
+    if version=="0.4.6" {
+        // Create a real protocol-2 receipt with the old binary. No DB patching.
+        let mut invoke = |request:Value| call("v15_core",json!({"request":request}));
+        let mut pins = Vec::new();
+        for content in ["合成排練時先確認順序","合成演出時先換了順序"] {
+            let request = json!({"kind":"moment_create","content":content});
+            let edit = invoke(json!({"op":"begin_edit","request":request}));
+            let receipt = invoke(json!({"op":"submit","handle":edit["handle"],"request":request}));
+            assert_eq!(receipt["state"],"committed_current");
+            pins.push(json!({"id":receipt["result_id"],"revision":receipt["revision"]}));
+        }
+        let packet = invoke(json!({"op":"comparison","request":{"action":"dialogue","pins":pins,"independent":true}}));
+        assert_eq!(packet["offline"],true);
+        let token = &packet["token"];
+        invoke(json!({"op":"comparison_send","token":token,"confirmed":true}));
+        invoke(json!({"op":"comparison","request":{"action":"reject","token":token,"confirmed":true}}));
+    }
+    let mut before = call("fixture_full_export",json!({"confirmed":true}));
+    if version=="0.4.6" {
+        assert_eq!(before["comparisonAttempts"][0]["harness"],2);
+        assert_eq!(before["comparisonAttempts"][0]["outcome"],"rejected");
+    }
     assert_eq!(before["application"]["version"], version);
     assert_eq!(before["manifest"]["counts"]["attempts"], 2);
-    if version == "0.4.5" {
-        // The U2 fixture generated both attempts after the question upgrade.
+    if matches!(version, "0.4.5" | "0.4.6") {
+        // The U2 and U3 fixtures generated both attempts after the question upgrade.
         let attempts = before["attempts"].as_array().unwrap();
         assert_eq!(attempts.len(), 2);
         for (purpose, prompt) in [("question","core.single.zh-Hant.3"), ("feedback","core.single.zh-Hant.2")] {
@@ -673,14 +697,14 @@ async fn check_previous_profile(env_name: &str, version: &str, digest: &str) {
     let files = snapshot(&profile,version);
     let api = Api::new(p0_restart_entry(&root).await.unwrap());
     let mut after = portability::bundle(&api.owner, before["exportedAt"].as_str().unwrap()).await.unwrap();
-    assert_eq!(after["application"]["version"], "0.4.6");
+    assert_eq!(after["application"]["version"], "0.4.7");
     for doc in [&mut before, &mut after] {
         doc["application"].as_object_mut().unwrap().remove("version");
         doc["manifest"].as_object_mut().unwrap().remove("bundleDigest");
     }
     assert!(before == after, "unexpected change in exported graph");
     drop(api);
-    assert_eq!(snapshot(&profile,"vc25"), files);
+    assert_eq!(snapshot(&profile,"vc26"), files);
 }
 
 #[tokio::test]
@@ -688,4 +712,11 @@ async fn check_previous_profile(env_name: &str, version: &str, digest: &str) {
 async fn core_update_reopens_vc24_without_rewriting_or_rebinding() {
     check_previous_profile("LIFE_OS_VC24_TEST_BINARY", "0.4.5",
         "42fe7011cebf17ed74dd4de01e837881f5ddfc71f97365ec9d032a9716592a2c").await;
+}
+
+#[tokio::test]
+#[ignore = "requires the verified vc25 host fixture"]
+async fn core_update_reopens_vc25_without_rewriting_or_rebinding() {
+    check_previous_profile("LIFE_OS_VC25_TEST_BINARY", "0.4.6",
+        "89c64a132b9b86cab34eae04a905925f58d4c52ea447e5115a9975a9df6ef5fa").await;
 }

@@ -25,7 +25,7 @@ impl Session {
                 return e;
             }
         }
-        if status == Some("invalid") {
+        if status == Some("invalid") && !error.code.starts_with("core_dialogue_") {
             fail("core_comparison_reply_invalid")
         } else {
             error
@@ -82,6 +82,11 @@ impl Session {
         };
         let raw = match decode(&bytes) {
             Ok(v) => v,
+            Err(_) if p.dialogue.is_some() => {
+                let code = gemini::rejection(&bytes);
+                let status = if code == "core_output_capacity" { "failed" } else { "invalid" };
+                return Err(self.stop_exchange(owner, p, fail(code), Some(status)).await);
+            }
             Err(e) => return Err(self.stop_exchange(owner, p, e, Some("invalid")).await),
         };
         self.finish(owner, p, epoch, raw, current_epoch).await
@@ -119,6 +124,7 @@ impl Session {
             return Err(stale());
         }
         live?;
+        let dialogue = p.dialogue.is_some();
         let result = Reply::for_review(&p, &raw);
         let outcome = match &result {
             Ok(Reply::None {}) => "none",
@@ -141,7 +147,15 @@ impl Session {
             return Err(stale());
         }
         Ok(json!(
-            result.map_err(|_| fail("core_comparison_reply_invalid"))?
+            result.map_err(|e| {
+                if !dialogue {
+                    fail("core_comparison_reply_invalid")
+                } else if e.code.starts_with("core_dialogue_") {
+                    e
+                } else {
+                    fail("core_dialogue_format")
+                }
+            })?
         ))
     }
 }

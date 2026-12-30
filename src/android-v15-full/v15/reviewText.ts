@@ -1,6 +1,12 @@
 // Display language only. Never localize native identifiers, user text, the
 // request, the reply, or a stored quotation.
 type Labels = readonly [string, string, string];
+// Only show fixed, reviewed reasons. Never display service messages or the rejected content.
+const unused = (zh: string, en: string, ja: string): Labels => [
+  zh + "這次未採用，也沒有自動重送。不必重設金鑰，請先核對傳送紀錄與用量。",
+  en + " Reply unused. No automatic retry. Keep your key and check history and usage.",
+  ja + "応答は採用せず、自動再送もしていません。キーの再設定は不要です。送信履歴と使用量を確認してください。",
+];
 const labels = {
   language: [
     "日期與一起回看的語言",
@@ -340,11 +346,61 @@ const labels = {
     "Service unavailable. No automatic retry.",
     "サービスを利用できません。自動再送はしていません。",
   ],
-  core_comparison_reply_invalid: [
-    "這次的回覆未通過檢查，沒有保留回覆或自動重送。",
-    "The reply failed validation. It was discarded. No automatic retry.",
-    "応答は検証に失敗したため破棄しました。自動再送はしていません。",
-  ],
+  core_output_capacity: unused(
+    "Gemini 生成回覆時達到輸出上限，回答沒有完成。這個提示不代表選了太多內容。",
+    "Gemini reached its output limit before finishing. This does not mean you selected too much.",
+    "Gemini の回答が出力上限に達し、途中で終了しました。選択内容が多すぎるという意味ではありません。",
+  ),
+  core_dialogue_blocked: unused(
+    "Gemini 根據服務規則限制了這次回覆。",
+    "Gemini restricted this response under its service rules.",
+    "Gemini のポリシーにより応答が制限されました。",
+  ),
+  core_dialogue_envelope: unused(
+    "Gemini 已回應，但無法核對為一份完整的分析。",
+    "Gemini responded, but a single complete analysis could not be verified.",
+    "Gemini から応答がありましたが、完全な分析を一件確認できませんでした。",
+  ),
+  core_dialogue_format: unused(
+    "Gemini 回覆的分析欄位不完整或格式不符。",
+    "Gemini returned missing or malformed analysis fields.",
+    "Gemini の分析に不足項目または形式の誤りがあります。",
+  ),
+  core_dialogue_sources: unused(
+    "Gemini 列出的出處數量、順序或類型與這次選取不符。",
+    "The source list did not match the selected items, order or types.",
+    "出典の件数、順番または種類が今回の選択と一致しません。",
+  ),
+  core_dialogue_quote: unused(
+    "Gemini 的引文無法在對應的片刻或理解中逐字找到唯一出處。",
+    "A quotation could not be matched exactly and uniquely to its source.",
+    "引用箇所を元の記録内で一意に照合できませんでした。",
+  ),
+  core_dialogue_notes: unused(
+    "Gemini 的引文與這次分享的補充無法逐一核對。",
+    "Quotations did not match the shared clarifications.",
+    "今回共有した補足と引用を照合できませんでした。",
+  ),
+  core_dialogue_question: unused(
+    "Gemini 沒有依格式提出一個完整的問題。",
+    "Gemini did not return one complete question in the expected format.",
+    "Gemini から指定形式の質問を一つ取得できませんでした。",
+  ),
+  core_dialogue_hypotheses: unused(
+    "Gemini 沒有依要求提出兩種不同的可能解釋。",
+    "Gemini did not provide two distinct tentative explanations as requested.",
+    "異なる二つの仮説が指定どおりに提示されませんでした。",
+  ),
+  core_dialogue_prose: unused(
+    "Gemini 的分析含有不適合採用的推論或語句。",
+    "The analysis contained an unsupported inference or unsuitable wording.",
+    "分析に裏付けのない推論または不適切な表現が含まれます。",
+  ),
+  core_comparison_reply_invalid: unused(
+    "收到的回覆無法核對為這次要求的分析。",
+    "The response could not be verified for this analysis.",
+    "今回の分析に対する応答を確認できませんでした。",
+  ),
   core_comparison_changed: [
     "內容或這次授權已變動，請重新核對。沒有自動重送。",
     "The content or authorization changed. Review it again. No automatic retry.",

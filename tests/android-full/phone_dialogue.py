@@ -39,6 +39,38 @@ def check_dialogue(page, tap, press, ready, document, snapshot):
     page.evaluate('revertPreview()')
     assert not document()['comparisonAttempts']
     print('PASS no consent, no attempt')
+    # Production error codes at the IPC boundary. Each injected failure consumes
+    # exactly one explicit button press and no real service call.
+    for code, reason in [
+        ('core_dialogue_format','分析欄位不完整'),
+        ('core_dialogue_sources','出處數量、順序或類型'),
+        ('core_dialogue_quote','逐字找到唯一出處'),
+        ('core_output_capacity','生成回覆時達到輸出上限'),
+    ]:
+        start()
+        page.evaluate("""code => {
+          const bridge=window.__TAURI_INTERNALS__, original=bridge.invoke;
+          window.failedSends=0;
+          bridge.invoke=async(c,a)=>{
+            if(a.request.op==='comparison_send') {
+              window.failedSends++;
+              throw Error(code);
+            }
+            return original(c,a);
+          };
+          window.restoreTransport=()=>{bridge.invoke=original};
+        }""",code)
+        press(confirm)
+        ready()
+        message = page.get_by_text(reason,exact=False)
+        expect(message).to_be_visible()
+        expect(message).to_contain_text('不必重設金鑰')
+        expect(message).not_to_contain_text('調整選取')
+        expect(message).to_contain_text('沒有自動重送')
+        expect(page.locator('[data-choice-moment] input:checked')).to_have_count(2)
+        assert page.evaluate('failedSends') == 1
+        page.evaluate('restoreTransport()')
+        print('PASS', code, 'specific notice and unchanged selection, no retry')
     start()
     send()
     expect(dialog.get_by_role('button',name='查看下一輪分享內容')).to_be_disabled()

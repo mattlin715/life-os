@@ -193,7 +193,7 @@ impl Packet {
         Ok(p)
     }
     fn protocol(&self) -> i64 {
-        if self.dialogue.is_some() { 2 } else { 1 }
+        if self.dialogue.is_some() { 3 } else { 1 }
     }
     fn validate(&self) -> Result<(), MigrationError> {
         if let Some(turn) = &self.dialogue {
@@ -571,11 +571,11 @@ async fn commit_with_fault(
 }
 
 // 14B is closed. Neither a renderer flag nor a saved preference can open it.
-// Only the explicitly built vc25 library and the matching Android trial
+// Only the explicitly built vc26 library and the matching Android trial
 // bridge may present U3. The Java trial still checks identity before I/O.
 pub(super) fn dialogue_enabled() -> bool {
     cfg!(all(test,not(target_os="android"))) ||
-        (cfg!(target_os="android") && option_env!("LIFE_OS_FOUNDER_U3") == Some("vc25"))
+        (cfg!(target_os="android") && option_env!("LIFE_OS_FOUNDER_U4") == Some("vc26"))
 }
 pub(super) const ENABLED: bool = cfg!(all(test, not(target_os = "android")));
 #[derive(Deserialize)]

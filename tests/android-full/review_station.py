@@ -101,7 +101,7 @@ def bridge(command, args):
     value = native(command, args)
     if op == 'local' and u3_mode:
         assert value['dialogueEnabled']
-        # Match the vc25 trial. Legacy P4 comparison remains unavailable.
+        # Match the vc26 trial. Legacy P4 comparison remains unavailable.
         value['comparisonEnabled'] = False
     if op == 'inspect':
         validate(value, full=True)
