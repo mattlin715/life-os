@@ -1,0 +1,45 @@
+{"project": "/dev/shm/u26/preflight/default", "preserved_original": "/dev/shm/u26/preflight/default-before", "application_id": "com.lifeos.review.v15.core"}
+{"project": "/dev/shm/u26/preflight/founder", "preserved_original": "/dev/shm/u26/preflight/founder-before", "application_id": "com.lifeos.review.v15.core"}
+package com.lifeos.review.v15.core.credentials; final class TrialBuild { static final boolean ENABLED = false; }
+package com.lifeos.review.v15.core.credentials; final class TrialBuild { static final boolean ENABLED = true; }
+
+Original vc24 binary checks made before the cloud restart, intermediate vc25 only
+
+PASS original vc24 APK digest, size and signer. Generated vc25 sources only, no vc25 package verified.
+
+PASS signed vc25 vs vc24 delivery evidence and regenerated sources. Same signer, package, ABI, permissions, storage, backup rules, trial and credential backends.
+
+Final build, signed output, independent compare to pinned report
+
+    Finished `dev` profile [unoptimized] target(s) in 24m 23s
+
+BUILD SUCCESSFUL in 2m 58s
+89 actionable tasks: 31 executed, 58 up-to-date
+
+androidx.emoji2/emoji2-views-helper/1.2.0 7ffa4d464d9db259fca0cdb50fbd4ab63d6872bcda59468b9f7555504c7d5ac4 module digest verified
+androidx.emoji2/emoji2/1.2.0 f31a06c150ecb03073f55a6f7b0b74a240a6a8d727c14ce76726d020570dfa8c module digest verified
+androidx.lifecycle/lifecycle-process/2.4.1 db649b3efa24e31052145310b002db91da346b3f89c093ec38c3046db45e794e module digest verified
+androidx.concurrent/concurrent-futures/1.0.0 5595a40e278a7b39fa78a09490e3d7f3faa95c7b01447148bd38b5ade0605c35 Gradle cache content address verified
+
+Trial APK: ZIP integrity, ARM64 only, distinct credential and trial stores, issuer and signer pins, native gates and model endpoint present
+SO SHA-256 c3605d48ad7a431b6df0c575f093753fdf93ea8fe658c82e486bb98540bfc119
+
+PASS generated continuity, including grant, credential and backup stores
+PASS final signed vc25 vs pinned vc24 report, same certificate, ID, ARM64 and permissions
+
+RUN  v3.2.7 /workspace/core
+
+ ✓ src/android-v15-full/v15/reviewPacket.test.ts (22 tests) 1549ms
+   ✓ preserves a large mixed selection through the disclosure check for Long English passage.   427ms
+   ✓ preserves a large mixed selection through the disclosure check for 中文
+English 日本語 🐈  702ms
+ ✓ src/android-v15-full/selection.test.ts (7 tests) 114ms
+ ✓ src/android-v15-full/LocalTerms.test.ts (4 tests) 78ms
+ ✓ src/android-v15-full/Assistance.test.tsx (3 tests) 11ms
+
+ Test Files  4 passed (4)
+      Tests  36 passed (36)
+   Start at  22:43:01
+   Duration  12.77s (transform 1.56s, setup 0ms, collect 2.70s, tests 1.75s, environment 1ms, prepare 1.99s)
+
+320px settings: denied/enabled/disabled, no WebView password input, no overflow or external requests. UI fixture only.

@@ -1,0 +1,230 @@
+src2.log
+a066c36a51c863c437a9a627990434729cc69182e77a6ac307a4c6200bb68600  src-tauri/Cargo.lock
+053ae375a816df6ffe63df58a8ca69d61f2f0f5b225c6a485f087b499c49dc58  src-tauri/schema/schema_a_f1.sql
+739b4f34735483db0bc58a6bac5967be12bda826a7efa22e00d3326163b63845  src-tauri/schema/schema_core_15002.sql
+5208f09b4c813ac835196d4507a193b80afe1bb0afc346e6b8b194cf979ef28b  src-tauri/schema/schema_core_15003.sql
+374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2  src-tauri/schema/schema_core_15004.sql
+/dev/shm/p4host/Cargo.lock: OK
+
+native-final.log
+running 57 tests
+test schema_v5_migration::a_f1_host::compare::comparison_deadline_requires_both_clocks ... ok
+test schema_v5_migration::a_f1_host::compare::comparison_exact_bounds_and_forbidden_claims ... ok
+test schema_v5_migration::a_f1_host::compare::exchange::gemini_metadata_exchange ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::feedback_rejections_distinguish_structure_and_exact_sources ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::gemini_metadata_reflection ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::provider_contract_refuses_unverified_model_and_shape ... ok
+test schema_v5_migration::a_f1_host::compare::exchange::comparison_transport_envelope_and_limits ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::question_directions_are_ephemeral_and_not_evidence ... ok
+test schema_v5_migration::a_f1_host::reflection::u3_service_capacity_messages ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::question_offers_optional_directions_in_the_same_request ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_batch_rollback_audit_and_restart ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_accept_edit_reopen_invalidate_remove ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_cleanup_exact_terminal_only ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_cleanup_pending_rollback_and_ack_loss ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_disconnect_unknown_reopen_no_replay ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_eligibility_one_shot_and_rejection ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_orphan_expires_without_rejection_or_replay ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_draft_select_undo_exact_create_revise_and_remove has been running for over 60 seconds
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_draft_select_undo_exact_create_revise_and_remove ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_perspective_is_not_an_event_and_does_not_fetch_parents ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_rejects_spliced_citations_events_and_archive ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_purge_one_revision_delete_source_and_keep_last_text ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_review_no_candidate_or_adoption_after_prohibited_output ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_review_user_edits_are_not_generated_claims ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_source_changes_block_send_and_accept ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_known_failure_and_interruption_are_distinct ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_timeline_consent_relevance_and_answer_invalidation has been running for over 60 seconds
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_preference_change_before_dispatch ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_rejects_wrong_role_and_late_source_change ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_timeline_consent_relevance_and_answer_invalidation ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_status_allowlist ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_revocation_and_supersession ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u3_two_events_then_explicit_clarifications_only ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u3_capacity_exact_large_sources_views_and_export has been running for over 60 seconds
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u3_views_mixed_explicit_carry_and_drift ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_decisions_distinguish_explicit_actions_and_scrub_on_parent_delete ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_feedback_rejection_keeps_one_saved_pair_and_no_observation ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_local_filter_unknown_ack_reconciles_without_replay_and_delete_removes_terms ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_local_filters_intersect_reverse_cas_clear_and_purge ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_malformed_event_history_and_changed_content_fail_closed ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_named_revision_reminder_and_skip_scrub ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u3_capacity_exact_large_sources_views_and_export ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_offline_adoption_undo_retention_and_delete ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_real_database_identity_generation_cas_and_reopen ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_offline_reflection_consumption_and_scrub ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_rejects_mixed_15001_through_15003_files_without_mutation ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_refuses_detached_cycles_wrong_model_and_extra_inputs ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_update_never_initializes_a_missing_or_empty_profile ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_update_reopens_vc22_without_rewriting_or_rebinding ... ignored, requires the verified vc22 host fixture
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_update_reopens_vc23_without_rewriting_or_rebinding ... ignored, requires the verified vc23 host fixture
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_update_reopens_vc24_without_rewriting_or_rebinding ... ignored, requires the verified vc24 host fixture
+test schema_v5_migration::a_f1_host::tests::application::full_portability_pins_revisions_across_reopen_and_excludes_retired_content ... ok
+test schema_v5_migration::a_f1_host::tests::p0_lock_only_failed_initialization_preserved_without_open_or_retry ... ok
+test schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_reviewed_answer_revision_preview_drift_and_purge ... ok
+test schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite ... ok
+test schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability ... ok
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::p0_new_process_pending_reconciles_metadata_without_business_replay ... ok
+test schema_v5_migration::a_f1_host::tests::p0_new_process_real_journal_uses_limited_r1_or_preserves_unknown_original ... ok
+test schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write ... ok
+
+successes:
+
+---- schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u3_capacity_exact_large_sources_views_and_export stdout ----
+U3 exact wire 774646 bytes for 37 selections
+
+---- schema_v5_migration::a_f1_host::tests::p0_lock_only_failed_initialization_preserved_without_open_or_retry stdout ----
+lock-only bytes and inode preserved; SQLite opens=0; no initialization retry
+
+---- schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite stdout ----
+P0-refuse-receipt_app: {"code":"a_external_contract_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-receipt_format: {"code":"a_external_contract_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-receipt_profile: {"code":"a_external_contract_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-receipt_oversize: {"code":"a_receipt_size","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-missing_lock: {"code":"blocked_publication_or_sidecar_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-mixed: {"code":"blocked_publication_or_sidecar_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-unknown_journal: {"code":"a_unknown_journal_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+P0-refuse-busy: {"code":"storage_busy_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+
+---- schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability stdout ----
+P0-clean: {"body":"本人自寫的合成理解","business":"13bfe9d709030106d3952cd990cb05aea3c1f3bf292f8a5e3808127cd70262e4","ready":true,"refs":[{"ordinal":1,"revision":"v5sr_9af0e0a2e894467cb63386f3adf24b533affe18671fa0085c0b7f966dc84d52d","role":"start","source":"a-moment-2b550c37233617fb5551adb02f78e4dc","state":"bound"}],"revision":"ur_4762c546acf16f20cf8d84bdf1728f49"}
+
+---- schema_v5_migration::a_f1_host::tests::p0_new_process_pending_reconciles_metadata_without_business_replay stdout ----
+P0-pending: {"body":"本人自寫的合成理解","business":"805eb56f08d1969292a575322f67f6a9b51ddb32e48b732fe148163a4589c437","ready":true,"refs":[{"ordinal":1,"revision":"v5sr_9363a728d6e7142e1c556465253d17b70e04213f794f698197f1e30aa84868a4","role":"start","source":"a-moment-c9cb97b815fa199f846a9a2240bb9037","state":"bound"}],"revision":"ur_3e2d985726ce2a3656a17e3c310b6745"}
+
+---- schema_v5_migration::a_f1_host::tests::p0_new_process_real_journal_uses_limited_r1_or_preserves_unknown_original stdout ----
+P0-real-journal: {"body":"本人自寫的合成理解","business":"ee6f5063e10f1030a9c207ca3855ff88d7fa43044ed849e02483665c4979b264","ready":true,"refs":[{"ordinal":1,"revision":"v5sr_1175ca79dab5ed2ae848b7e809f79b525f19a17509a0ccfcd15986711740a526","role":"start","source":"a-moment-d06fd81eee75e99c9c00d845b931044d","state":"bound"}],"revision":"ur_22784ecf17b4396a0e0f62fe963719b1"}
+P0 real journal: engine rollback and S3 verified on Linux, no replay
+
+---- schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write stdout ----
+P0-unknown: {"code":"blocked_publication_or_sidecar_preserved","ready":false,"recovery_attempted":false,"sqlite_opens":0}
+
+
+successes:
+    schema_v5_migration::a_f1_host::compare::comparison_deadline_requires_both_clocks
+    schema_v5_migration::a_f1_host::compare::comparison_exact_bounds_and_forbidden_claims
+    schema_v5_migration::a_f1_host::compare::exchange::comparison_transport_envelope_and_limits
+    schema_v5_migration::a_f1_host::compare::exchange::gemini_metadata_exchange
+    schema_v5_migration::a_f1_host::reflection::examples::feedback_rejections_distinguish_structure_and_exact_sources
+    schema_v5_migration::a_f1_host::reflection::examples::gemini_metadata_reflection
+    schema_v5_migration::a_f1_host::reflection::examples::provider_contract_refuses_unverified_model_and_shape
+    schema_v5_migration::a_f1_host::reflection::examples::question_directions_are_ephemeral_and_not_evidence
+    schema_v5_migration::a_f1_host::reflection::examples::question_offers_optional_directions_in_the_same_request
+    schema_v5_migration::a_f1_host::reflection::u3_service_capacity_messages
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_accept_edit_reopen_invalidate_remove
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_batch_rollback_audit_and_restart
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_cleanup_exact_terminal_only
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_cleanup_pending_rollback_and_ack_loss
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_disconnect_unknown_reopen_no_replay
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_draft_select_undo_exact_create_revise_and_remove
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_eligibility_one_shot_and_rejection
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_orphan_expires_without_rejection_or_replay
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_perspective_is_not_an_event_and_does_not_fetch_parents
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_purge_one_revision_delete_source_and_keep_last_text
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_rejects_spliced_citations_events_and_archive
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_review_no_candidate_or_adoption_after_prohibited_output
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_review_user_edits_are_not_generated_claims
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_source_changes_block_send_and_accept
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_timeline_consent_relevance_and_answer_invalidation
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_known_failure_and_interruption_are_distinct
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_preference_change_before_dispatch
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_rejects_wrong_role_and_late_source_change
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_revocation_and_supersession
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_status_allowlist
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u3_capacity_exact_large_sources_views_and_export
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u3_two_events_then_explicit_clarifications_only
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u3_views_mixed_explicit_carry_and_drift
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_decisions_distinguish_explicit_actions_and_scrub_on_parent_delete
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_feedback_rejection_keeps_one_saved_pair_and_no_observation
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_local_filter_unknown_ack_reconciles_without_replay_and_delete_removes_terms
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_local_filters_intersect_reverse_cas_clear_and_purge
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_malformed_event_history_and_changed_content_fail_closed
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_named_revision_reminder_and_skip_scrub
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_offline_adoption_undo_retention_and_delete
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_offline_reflection_consumption_and_scrub
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_real_database_identity_generation_cas_and_reopen
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_refuses_detached_cycles_wrong_model_and_extra_inputs
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_rejects_mixed_15001_through_15003_files_without_mutation
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_reviewed_answer_revision_preview_drift_and_purge
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_update_never_initializes_a_missing_or_empty_profile
+    schema_v5_migration::a_f1_host::tests::application::full_portability_pins_revisions_across_reopen_and_excludes_retired_content
+    schema_v5_migration::a_f1_host::tests::p0_lock_only_failed_initialization_preserved_without_open_or_retry
+    schema_v5_migration::a_f1_host::tests::p0_native_package_binding_uses_os_data_dir_not_receipt_claim
+    schema_v5_migration::a_f1_host::tests::p0_new_process_bad_bundle_and_busy_owner_refuse_without_sqlite
+    schema_v5_migration::a_f1_host::tests::p0_new_process_clean_reopen_without_inherited_capability
+    schema_v5_migration::a_f1_host::tests::p0_new_process_pending_reconciles_metadata_without_business_replay
+    schema_v5_migration::a_f1_host::tests::p0_new_process_real_journal_uses_limited_r1_or_preserves_unknown_original
+    schema_v5_migration::a_f1_host::tests::p0_new_process_unknown_sidecar_refuses_without_open_or_write
+
+test result: ok. 54 passed; 0 failed; 3 ignored; 0 measured; 283 filtered out; finished in 437.17s
+
+cross-final.log
+running 1 test
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_update_reopens_vc24_without_rewriting_or_rebinding ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 339 filtered out; finished in 20.00s
+
+review.log
+running 5 tests
+test schema_v5_migration::a_f1_host::compare::period::comparison_period_checks_dates_parentage_and_counterexamples ... ok
+test schema_v5_migration::a_f1_host::compare::review_tests::comparison_review_preserves_user_quotes_and_neutral_content ... ok
+test schema_v5_migration::a_f1_host::compare::review_tests::comparison_review_question_and_draft_cannot_smuggle_claims ... ok
+test schema_v5_migration::a_f1_host::compare::review_tests::comparison_review_requires_a_real_alternative_and_tentative_language ... ok
+test schema_v5_migration::a_f1_host::compare::review_tests::comparison_review_all_generated_reading_fields ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 335 filtered out; finished in 0.08s
+
+disclosure.log
+running 4 tests
+test checks::only_disclosed_six_fields_leave_the_local_projection ... ok
+test checks::preview_rejection_and_late_results_are_terminal ... ok
+test checks::refuse_mismatched_parents_destination_and_accept_large_input ... ok
+test checks::only_exact_authored_quotes_and_closed_response_shape ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+quick3.log
+running 19 tests
+test schema_v5_migration::a_f1_host::compare::comparison_deadline_requires_both_clocks ... ok
+test schema_v5_migration::a_f1_host::compare::comparison_exact_bounds_and_forbidden_claims ... ok
+test schema_v5_migration::a_f1_host::compare::exchange::gemini_metadata_exchange ... ok
+test schema_v5_migration::a_f1_host::compare::period::comparison_period_checks_dates_parentage_and_counterexamples ... ok
+test schema_v5_migration::a_f1_host::compare::review_tests::comparison_review_all_generated_reading_fields ... ok
+test schema_v5_migration::a_f1_host::compare::review_tests::comparison_review_preserves_user_quotes_and_neutral_content ... ok
+test schema_v5_migration::a_f1_host::compare::review_tests::comparison_review_question_and_draft_cannot_smuggle_claims ... ok
+test schema_v5_migration::a_f1_host::compare::review_tests::comparison_review_requires_a_real_alternative_and_tentative_language ... ok
+test schema_v5_migration::a_f1_host::full_disclosure::checks::only_disclosed_six_fields_leave_the_local_projection ... ok
+test schema_v5_migration::a_f1_host::full_disclosure::checks::only_exact_authored_quotes_and_closed_response_shape ... ok
+test schema_v5_migration::a_f1_host::compare::exchange::comparison_transport_envelope_and_limits ... ok
+test schema_v5_migration::a_f1_host::full_disclosure::checks::preview_rejection_and_late_results_are_terminal ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::feedback_rejections_distinguish_structure_and_exact_sources ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::gemini_metadata_reflection ... ok
+test schema_v5_migration::a_f1_host::full_disclosure::checks::refuse_mismatched_parents_destination_and_accept_large_input ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::provider_contract_refuses_unverified_model_and_shape ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::question_offers_optional_directions_in_the_same_request ... ok
+test schema_v5_migration::a_f1_host::reflection::u3_service_capacity_messages ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::question_directions_are_ephemeral_and_not_evidence ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 321 filtered out; finished in 0.15s
+
+wire.log
+PASS zh 2 88503 UTF-8 bytes, exact full ordered bodies and pins
+PASS en 2 83703 UTF-8 bytes, exact full ordered bodies and pins
+PASS ja 2 102903 UTF-8 bytes, exact full ordered bodies and pins
+PASS mixed 2 184503 UTF-8 bytes, exact full ordered bodies and pins
+PASS all moments 8 454313 UTF-8 bytes, exact full ordered bodies and pins
+PASS views only 4 70185 UTF-8 bytes, exact full ordered bodies and pins
+PASS mixed roles 12 522577 UTF-8 bytes, exact full ordered bodies and pins
+PASS all saved originals present in export, seven cancellations, zero attempts
+
+ddl.log
+DDL 15005 SHA-256 aa1967b41410e505a76855b2a95fdefc66d443eb26c043de8441f8cecbeb8d00
+PASS 53 dependencies, bytes [1007309, 1007618, 1007116] SQL dump roundtrip
+PASS invalidation, rollback, head retention, purge, integrity, 10 refusals
+
+current/jvm.log
+PASS installation, issuer, expiry, rollback, restart, 48 reservations, 49th refused, 62 negative checks. Ephemeral test issuer only.
+PASS vc25 with vc24 state and original vc22 sealed payload format, pending, restart, original clock and 2..48 continuity, 348 refusals. Disposable test identity only.

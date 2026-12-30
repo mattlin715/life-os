@@ -1,0 +1,7 @@
+LifeOS-Core-0.4.6-vc25-14B-U3-Update-ARM64-8b64f65d.apk
+53279868 bytes
+600187b278251e4590e864b749ff679e02887980ee5009612078b45e79fae191 SHA-256
+PASS remote file name unique, restricted original Life OS APK parent, original 66 file IDs preserved, 67 files after delivery.
+PASS Drive metadata readback, application/vnd.android.package-archive, exact size and SHA-256.
+PASS folder, previous vc24 and new vc25 shared=false, permissions exactly one user owner. No ACL change.
+PASS prior vc24 52931160 bytes SHA-256 39ed35247fef394c7914e634a1527104f60d25fbd5e4e93ba981a1e55c5d2b6d before and after. Owner link provided directly.
