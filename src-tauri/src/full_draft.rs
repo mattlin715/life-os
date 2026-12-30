@@ -7,7 +7,6 @@ pub(super) const PROMPT:&str="只幫本人把明選的片刻整理成第一人�
 pub(super) fn valid(body: &str) -> bool {
     body.starts_with('我')
         && body.chars().count() >= 3
-        && body.encode_utf16().count() <= 2000
         && text(body)
         && ![
             "不同", "相同", "一直", "比起", "總是", "每次", "重複", "變得", "改變", "變化", "更常",

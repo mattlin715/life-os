@@ -41,7 +41,6 @@ export function matchesDisclosure(
       typeof p.offline !== "boolean" ||
       p.purpose !== purpose ||
       !pins.length ||
-      pins.length > 32 ||
       !Array.isArray(p.sources) ||
       p.sources.length !== pins.length
     )

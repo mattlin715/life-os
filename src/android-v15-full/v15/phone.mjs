@@ -1,3 +1,4 @@
+import { wrapProse } from "./longText.mjs";
 // View and interaction layer ported from design-review-02 (91eb8d73).
 // No sample store. Native commands own persistence, AI and all irreversible transitions.
 export function mountPhone(root, state, preferences, host) {
@@ -224,7 +225,7 @@ export function mountPhone(root, state, preferences, host) {
   const D = (title, body, key = "") =>
     `<details ${key ? `data-fold="${escape(key)}"` : ""}><summary class="cursor-interaction">${title}</summary><div class="stack">${body}</div></details>`;
   const field = (key, label, value, large = true) =>
-    `<div class="stack"><label for="v15-${key}">${label}</label>${large ? `<textarea id="v15-${key}" maxlength="2000">${escape(value)}</textarea>` : `<input id="v15-${key}" type="text" maxlength="90" value="${escape(value)}">`}</div>`;
+    `<div class="stack"><label for="v15-${key}">${label}</label>${large ? `<textarea id="v15-${key}">${escape(value)}</textarea>` : `<input id="v15-${key}" type="text" maxlength="90" value="${escape(value)}">`}</div>`;
   const flowPages = [
     "recorded",
     "observation",
@@ -1032,7 +1033,7 @@ export function mountPhone(root, state, preferences, host) {
     const preview = e.previewDraft
       ? `<section class="draft-preview" aria-label="AI 起草的寫法"><div class="reminder-heading"><p class="eyebrow">${escape(copy.draft)}</p><button type="button" data-act="dismiss-draft" class="quiet cursor-interaction" aria-label="先不用這個寫法">×</button></div>${Q(e.previewDraft)}<p class="setting-note">只是一個起點，還沒有改動你的文字。</p>${B("apply-draft", e.meaningDraft.trim() ? "用這個寫法取代，再修改" : "放入輸入欄，再修改")}</section>`
       : "";
-    return `<div class="stack"><div class="field-heading"><label for="v15-meaning-text">我目前的理解</label>${help}</div><textarea id="v15-meaning-text" maxlength="2000">${escape(e.meaningDraft)}</textarea><p class="muted">${e.assisted ? "AI 協助起草，由你修改與決定。" : "由你撰寫，之後仍可以改變。"}</p>${e.beforeAiDraft ? `<button type="button" data-act="undo-draft" class="quiet cursor-interaction">復原起草前的文字</button>` : ""}${preview}</div>`;
+    return `<div class="stack"><div class="field-heading"><label for="v15-meaning-text">我目前的理解</label>${help}</div><textarea id="v15-meaning-text">${escape(e.meaningDraft)}</textarea><p class="muted">${e.assisted ? "AI 協助起草，由你修改與決定。" : "由你撰寫，之後仍可以改變。"}</p>${e.beforeAiDraft ? `<button type="button" data-act="undo-draft" class="quiet cursor-interaction">復原起草前的文字</button>` : ""}${preview}</div>`;
   }
   function settingsDays() {
     const s = S().settingsDraft;
@@ -1760,6 +1761,7 @@ export function mountPhone(root, state, preferences, host) {
     updateFontStatus();
     if (st.page === "review-select") updateBulkStates();
     host.decorate?.(state, screen);
+    wrapProse(screen);
     st.renderedRoute = routeSnapshot();
   }
   function insightDraft(e) {

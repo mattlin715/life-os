@@ -118,21 +118,14 @@ pub(super) enum Purpose {
 }
 
 pub(super) fn text(bytes: &[u8], model: &str, purpose: Purpose) -> Option<String> {
-    if bytes.len() > 65536 {
-        return None;
-    }
     let e: Envelope = serde_json::from_slice(bytes).ok()?;
     if e.model_version != model
         || e.candidates.len() != 1
         || e.prompt_feedback
             .is_some_and(|f| f.block_reason.is_some() || f.safety_ratings.iter().any(|r| r.blocked))
-        || (purpose == Purpose::Comparison
-            && e.usage_metadata.is_some_and(|u| {
-                u.prompt_token_count > 8192
-                    || u.candidates_token_count
-                        .saturating_add(u.thoughts_token_count)
-                        > 2048
-            }))
+        || e.usage_metadata.is_some_and(|u| u.candidates_token_count
+            .checked_add(u.thoughts_token_count)
+            .and_then(|out| out.checked_add(u.prompt_token_count)).is_none())
     {
         return None;
     }
@@ -146,7 +139,7 @@ pub(super) fn text(bytes: &[u8], model: &str, purpose: Purpose) -> Option<String
         return None;
     }
     let part = c.content.parts.into_iter().next()?;
-    if part.text.trim().is_empty() || part.text.len() > 32768 {
+    if part.text.trim().is_empty() {
         return None;
     }
     Some(part.text)

@@ -89,7 +89,7 @@ impl Edit {
             }
         }
         if let Self::Correct { body } = self {
-            if s.source != s.current || !text_ok(body, 8192) {
+            if s.source != s.current || !text_ok(body, 32768) {
                 return Err(stale());
             }
             let original: String =

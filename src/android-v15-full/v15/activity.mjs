@@ -289,7 +289,25 @@ export async function start(root) {
       .map((m) => ({ ...m, role: "later" }));
     return [...prior, ...additions];
   }
+  // Personal clarification only. No AI output, prior packet or consent survives.
+  let clarification = "";
+  function forgetClarification() {
+    clarification = "";
+    root.querySelector("[data-recovery-note]")?.remove();
+  }
   function decorate(s, screen) {
+    if (s.page !== "review-select" || document.hidden) forgetClarification();
+    if (clarification && s.page === "review-select") {
+      const block = document.createElement("label");
+      block.dataset.recoveryNote = "";
+      block.textContent = "剛才的補充仍在這裡。可先複製或修改，不會自動送出。離開或切到背景會清除。";
+      const field = document.createElement("textarea");
+      field.rows = 4;
+      field.value = clarification;
+      field.oninput = () => {clarification = field.value};
+      block.append(field);
+      screen.querySelector('[data-act="observe-selected"]')?.before(block);
+    }
     const e = s.explorations.find((x) => x.id === s.explorationId);
     if (s.page === "library" && records.local.comparisonCount) {
       const entry = button(
@@ -667,8 +685,12 @@ export async function start(root) {
           revision: m.revision,
           role: m.role ?? (index === 0 ? "start" : "later"),
         }));
+    if (new TextEncoder().encode(body).length > 32768) {
+      notice("這份理解超過目前版本能完整保存的長度。草稿仍在，請先複製或調整文字。");
+      return;
+    }
     if (sources.length > 32) {
-      notice("一次最多選 32 個片刻。");
+      notice("這個版本的理解最多能保存 32 個片刻出處。請在「查看與調整片刻出處」調整，草稿和選取仍在。一起回看不受此限制。");
       return;
     }
     if (!sources.length) {
@@ -710,7 +732,11 @@ export async function start(root) {
       try {
         await ai.retain(e, title, body);
         await reload();
-      } catch {
+      } catch (error) {
+        if (String(error).includes("core_storage_format")) {
+          notice("這則 AI 觀察超過目前版本能完整保存的長度。草稿仍在，可取消保留觀察後只保存自己的理解。");
+          return;
+        }
         block(req);
         return;
       }
@@ -1163,7 +1189,6 @@ export async function start(root) {
         const eligible =
           (records.local.comparisonEnabled || records.local.dialogueEnabled) &&
           (ideas.length > 0 || moments.length >= 2) &&
-          moments.length + ideas.length <= 32 &&
           !moments.some((m) => m.skipReview) &&
           ideas.every((i) => {
             const u = nativeIdea(i.id);
@@ -1182,7 +1207,7 @@ export async function start(root) {
           });
         const canAsk = eligible && records.local.comparisonEnabled;
         const canDialogue = eligible && records.local.dialogueEnabled &&
-          (ideas.length ? moments.length+ideas.length>=2 : moments.length===2);
+          moments.length + ideas.length >= 2;
         const canCompare = canAsk && moments.length === 2 && !ideas.length;
         let choice = await panels.previewReview(
           root,
@@ -1195,7 +1220,12 @@ export async function start(root) {
           canDialogue,
         );
         if (choice?.dialogue && canDialogue) {
-          choice = await dialogue(root,panels.panel,moments,ideas);
+          choice = await dialogue(root,panels.panel,moments,ideas, note=>{
+            if (!document.hidden && st.page==="review-select") {
+              clarification=note;
+              api.render();
+            }
+          });
           if (!choice?.write || document.hidden) return;
         }
         if (
@@ -1362,7 +1392,11 @@ export async function start(root) {
       }
       const savedFollowup = button.dataset.act === "followup" && st.page === "answer-saved";
       const trialError = {
-        core_packet_too_large: "這次的分享內容超過上限，沒有截短或送出。",
+        core_provider_capacity: "Gemini 無法一次接收這麼多內容。請返回調整選取，再決定是否送出。沒有自動重送。",
+        core_provider_request: "Gemini 無法處理這次請求，可能是內容太多或格式不符。請核對內容與服務用量，沒有自動重送。",
+        core_output_capacity: "Gemini 的回覆超出服務長度，未採用不完整的內容。可以調整選取，沒有自動重送。",
+        core_device_capacity: "裝置暫時無法容納完整回覆。請先查看傳送紀錄和用量，沒有自動重送。",
+        core_storage_format: "這個版本無法完整保存這份內容和出處。請保留草稿，調整後再試。",
         core_preview_unverified: "這次沒有送出。請重新查看片刻版本和已留的問答。",
         core_inactive: "這次查核已中斷。請先查看傳送紀錄與用量，請勿重送。",
         core_reply_inactive: "這次畫面已失效。請查看傳送紀錄與用量，請勿重送。",
@@ -1410,6 +1444,7 @@ export async function start(root) {
   history.replaceState({ __lifeosADepth: 0 }, "");
   window.addEventListener("popstate", back);
   const resume = () => {
+    if (document.hidden) forgetClarification();
     if (!document.hidden)
       client
         .ready()
@@ -1421,6 +1456,7 @@ export async function start(root) {
     () => {
       window.removeEventListener("popstate", back);
       document.removeEventListener("visibilitychange", resume);
+      forgetClarification();
       ai.destroy();
     },
     { once: true },

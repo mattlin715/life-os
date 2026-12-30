@@ -789,7 +789,7 @@ async fn comparison_transport_rejects_wrong_role_and_late_source_change() {
 
 #[test]
 fn comparison_transport_status_allowlist() {
-    for code in [200, 204, 301, 302, 307, 308, 400, 401, 403, 429, 500, 503] {
+    for code in [200, 204, 301, 302, 307, 308, 400, 401, 403, 413, 429, 500, 503] {
         let result = reflection::check_service_status(code);
         if code == 200 {
             result.unwrap();
@@ -799,6 +799,8 @@ fn comparison_transport_status_allowlist() {
             result.unwrap_err().code,
             match code {
                 401 | 403 => "core_access_refused",
+                400 => "core_provider_request",
+                413 => "core_provider_capacity",
                 429 => "core_quota",
                 _ => "core_service_unavailable",
             }
@@ -1235,4 +1237,66 @@ async fn u3_views_mixed_explicit_carry_and_drift() {
     assert!(action(&api,mixed).await.is_err());
     save(&api,json!({"kind":"moment_delete","id":m[1]["id"],"expected":m[1]["revision"]})).await;
     assert!(action(&api,json!({"action":"dialogue","pins":m,"independent":true})).await.is_err());
+}
+
+#[tokio::test]
+async fn u3_capacity_exact_large_sources_views_and_export() {
+    let (_tmp, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let mut picks=vec![];
+    let mut bodies=vec![];
+    for i in 0..32 {
+        let sample=["合成中文。","English only. ","日本語の例。","中文 English 日 🐈\n"][i%4];
+        let body=format!("{i} {}",sample.repeat(if i < 4 { 3100 } else { 900 }));
+        let m=save(&api,json!({"kind":"named","title":null,"moment":{"kind":"moment_create","content":body}})).await;
+        picks.push(json!({"id":m["result_id"],"revision":m["revision"]}));
+        bodies.push(body);
+        if i==1 {
+            let p=action(&api,json!({"action":"dialogue","pins":picks,"independent":true})).await.unwrap();
+            assert!(p["body"].as_str().unwrap().len()>8192);
+            action(&api,json!({"action":"cancel","token":p["token"]})).await.unwrap();
+        }
+    }
+    for i in 0..5 {
+        let body=format!("{i} {}", "當時的理解 View 見方".repeat(600));
+        let v=save(&api,json!({"kind":"u_create","body":body,"sources":[{"action":"add","source":picks[i]["id"],"revision":picks[i]["revision"],"role":"start"}]})).await;
+        picks.push(json!({"id":v["result_id"],"revision":v["revision"]}));
+        bodies.push(body);
+    }
+    let cmd=json!({"action":"dialogue","pins":picks,"independent":false});
+    let p=action(&api,cmd.clone()).await.unwrap();
+    let raw=p["body"].as_str().unwrap();
+    assert!(raw.len()>400000);
+    eprintln!("U3 exact wire {} bytes for {} selections",raw.len(),bodies.len());
+    let wire:Value=serde_json::from_str(raw).unwrap();
+    let data:Value=serde_json::from_str(wire["contents"][0]["parts"][0]["text"].as_str().unwrap().rsplit_once('\n').unwrap().1).unwrap();
+    let rows=data["sources"].as_array().unwrap();
+    assert_eq!(rows.len(),37);
+    for (i,row) in rows.iter().enumerate(){
+        assert_eq!(row["text"],bodies[i]);
+        assert_eq!(row["kind"],if i<32 {"moment"}else{"view"});
+    }
+    assert!(api.snapshot(None).await.unwrap()["comparisonAttempts"].as_array().unwrap().is_empty());
+    let result=send(&api,&p["token"]).await.unwrap();
+    assert_eq!(result["citations"].as_array().unwrap().len(),37);
+    let note="例外の補充".repeat(800);
+    let q=action(&api,json!({"action":"clarify","token":p["token"],"note":note,"include_previous":false})).await.unwrap();
+    assert!(q["body"].as_str().unwrap().contains(&note));
+    assert!(send(&api,&p["token"]).await.is_err());
+    drop(api);
+    let api=Api::new(admit(&profile,Recovery::Preserve).await.unwrap());
+    assert!(send(&api,&q["token"]).await.is_err());
+    let doc=api.snapshot(None).await.unwrap();
+    let exported=doc.to_string();
+    assert!(!exported.contains(&note));
+    assert_eq!(doc["comparisonArchives"],json!([]));
+    for body in &bodies {
+        assert!(exported.contains(&serde_json::to_string(body).unwrap()));
+    }
+    let old=action(&api,cmd.clone()).await.unwrap();
+    save(&api,json!({"kind":"moment_correct","id":picks[0]["id"],"expected":picks[0]["revision"],"content":"合成更正"})).await;
+    assert!(send(&api,&old["token"]).await.is_err());
+    assert!(action(&api,cmd).await.is_err());
+    save(&api,json!({"kind":"moment_delete","id":picks[1]["id"],"expected":picks[1]["revision"]})).await;
+    assert!(!api.snapshot(None).await.unwrap().to_string().contains(&serde_json::to_string(&bodies[1]).unwrap()));
 }

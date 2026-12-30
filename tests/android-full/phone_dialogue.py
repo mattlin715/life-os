@@ -9,8 +9,10 @@ def check_dialogue(page, tap, press, ready, document, snapshot):
         tap('observe-selected')
         press('是兩件不同的事，請 AI 一起看')
         expect(dialog).to_contain_text('第 1 輪')
+        expect(dialog.locator('[data-share-count]')).to_contain_text('2 個片刻。')
         expect(dialog).to_contain_text('合成散步片刻')
         expect(dialog).to_contain_text('我和朋友在公園聊天')
+        expect(dialog).to_contain_text('完整末句')
     def send():
         press(confirm)
         expect(dialog).to_contain_text('哪一個細節值得再確認',timeout=25000)
@@ -19,9 +21,22 @@ def check_dialogue(page, tap, press, ready, document, snapshot):
         press('查看下一輪分享內容')
         expect(dialog).to_contain_text(note)
         expect(dialog).not_to_contain_text('哪一個細節值得再確認')
+    # Show the production wording once, with every send explicitly forbidden.
+    page.evaluate('''() => {
+      const bridge=window.__TAURI_INTERNALS__, original=bridge.invoke;
+      bridge.invoke=async(c,a)=>{
+        if(a.request.op==='comparison_send') throw Error('no consent');
+        const packet=await original(c,a);
+        if(a.request.op==='comparison' && packet?.round) packet.offline=false;
+        return packet;
+      };
+      window.revertPreview=()=>{bridge.invoke=original};
+    }''')
     start()
-    press('返回選取')
+    expect(dialog.get_by_role('button',name='確認送出',exact=True)).to_have_count(1)
+    press('返回調整')
     ready()
+    page.evaluate('revertPreview()')
     assert not document()['comparisonAttempts']
     print('PASS no consent, no attempt')
     start()
@@ -34,9 +49,33 @@ def check_dialogue(page, tap, press, ready, document, snapshot):
     print('PASS reject without retaining observation')
     start()
     send()
+    clarify('合成容量測試草稿')
+    page.evaluate('''() => {
+      const bridge=window.__TAURI_INTERNALS__, original=bridge.invoke;
+      window.failedSends=0;
+      bridge.invoke=async(c,a)=>{
+        if(a.request.op==='comparison_send'){
+          window.failedSends++;
+          throw Error('core_provider_capacity');
+        }
+        return original(c,a);
+      };
+      window.restoreTransport=()=>{bridge.invoke=original};
+    }''')
+    press(confirm)
+    ready()
+    expect(page.get_by_text('Gemini 無法一次接收',exact=False)).to_be_visible()
+    expect(page.locator('[data-recovery-note] textarea')).to_have_value('合成容量測試草稿')
+    expect(page.locator('[data-choice-moment] input:checked')).to_have_count(2)
+    assert page.evaluate('failedSends') == 1
+    page.evaluate('restoreTransport()')
+    print('PASS capacity failure retains picks and note without resend')
+    start()
+    expect(dialog).not_to_contain_text('合成容量測試草稿')
+    send()
     clarify('合成補充甲')
     expect(dialog).to_contain_text('第 2 輪')
-    assert len(document()['comparisonAttempts'])==2
+    assert len(document()['comparisonAttempts'])==3
     print('PASS second preview omits prior AI and waits for consent')
     send()
     expect(dialog.locator('input[type=checkbox]')).not_to_be_checked()
@@ -63,7 +102,7 @@ def check_dialogue(page, tap, press, ready, document, snapshot):
     expect(editor).to_have_value('自己寫的合成內容')
     print('PASS writing reference cleared on background, personal draft unchanged')
     doc=document()
-    assert len(doc['comparisonAttempts'])==4 and not doc['comparisonArchives']
+    assert len(doc['comparisonAttempts'])==5 and not doc['comparisonArchives']
     assert all(s not in str(doc) for s in ['合成補充甲','合成補充乙','哪一個細節值得再確認'])
     print('PASS no dialogue body in export or adoption')
 
@@ -91,6 +130,7 @@ def check_views(page,tap,press,shown,fold,snap):
     fold('ideas')
     page.locator('[data-choice-insight]').filter(has_text='原先想法').locator('input').check()
     review()
+    expect(dialog.locator('[data-share-count]')).to_contain_text('2 份理解。')
     expect(dialog).not_to_contain_text('我先說了想法')
     snap('views')
     send()
@@ -100,6 +140,7 @@ def check_views(page,tap,press,shown,fold,snap):
     page.locator('[data-choice-moment]').filter(has_text='一起散步').locator('input').check()
     review()
     expect(dialog).to_contain_text('我先說了想法')
+    expect(dialog.locator('[data-share-count]')).to_contain_text('1 個片刻、2 份理解。')
     snap('mixed')
     send()
     dialog.locator('textarea').fill('只剩三分鐘')
@@ -111,6 +152,7 @@ def check_views(page,tap,press,shown,fold,snap):
     press('查看下一輪分享內容')
     expect(dialog).to_contain_text('只剩三分鐘')
     expect(dialog).to_contain_text('這次例外')
+    expect(dialog.locator('[data-share-count]')).to_contain_text('1 個片刻、2 份理解、2 則本人補充。')
     press('返回選取')
     shown('review-select')
     assert page.evaluate("calls.filter(x=>x==='comparison_send').length")==3

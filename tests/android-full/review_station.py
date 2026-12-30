@@ -68,6 +68,9 @@ def native(command, payload, *, expect_refusal=None):
     raise RuntimeError('Fixture ended')
 
 
+u3_mode = bool(args.dialogue or args.views)
+
+
 def bridge(command, args):
     global last, opened
     if command != 'v15_core':
@@ -96,6 +99,10 @@ def bridge(command, args):
             raise ValueError('Source changed')
         return {'document': last}
     value = native(command, args)
+    if op == 'local' and u3_mode:
+        assert value['dialogueEnabled']
+        # Match the vc25 trial. Legacy P4 comparison remains unavailable.
+        value['comparisonEnabled'] = False
     if op == 'inspect':
         validate(value, full=True)
         last, opened = value, monotonic()

@@ -42,7 +42,6 @@ fn now() -> i64 {
 }
 fn text(s: &str) -> bool {
     !s.trim().is_empty()
-        && s.len() <= 8192
         && !s.chars().any(|c| {
             (c.is_control() && !matches!(c, '\n' | '\t' | '\r'))
                 || matches!(c,'\u{202a}'..='\u{202e}'|'\u{2066}'..='\u{2069}')
@@ -168,7 +167,7 @@ impl Packet {
         window: Option<Window>,
         target: Option<Pin>,
     ) -> Result<Self, MigrationError> {
-        if pins.is_empty() || pins.len() > 32 {
+        if pins.is_empty() {
             return Err(invalid());
         }
         let mut c = owner.read_connection().await?;
@@ -232,7 +231,7 @@ impl Packet {
             QUESTION => !self.independent && (views > 0 || n >= 2),
             _ => false,
         };
-        if !eligible || n > 32 || self.model != MODEL || self.settings < 0 || self.prepared <= 0 {
+        if !eligible || self.model != MODEL || self.settings < 0 || self.prepared <= 0 {
             return Err(invalid());
         }
         let mut ids = BTreeSet::new();
@@ -263,9 +262,6 @@ impl Packet {
             {
                 return Err(invalid());
             }
-        }
-        if self.wire()?.len() > 8192 || self.manifest()?.len() > 32768 {
-            return Err(if self.dialogue.is_some() { fail("core_packet_too_large") } else { invalid() });
         }
         Ok(())
     }
@@ -322,6 +318,16 @@ impl Packet {
         )
     }
     fn manifest(&self) -> Result<String, MigrationError> {
+        if self.dialogue.is_some() {
+            return encode(&json!({
+                "selection":"manual", "version":1, "author":"user", "kind":"dialogue",
+                "locale":"zh-TW","zone":"UTC","packet":self,"provider":"gemini",
+                "destination":reflection::ENDPOINT,"terms":1,"harness":self.protocol(),
+                "prompt":self.protocol(),"safety":1,"evaluator":self.protocol(),
+                "output":self.protocol(),"ttl":DISCLOSURE_SECS
+            }));
+        }
+        // Preserve the original 15004 digest and bytes of v1 archives.
         encode(
             &json!({"selection":"manual","version":1,"author":"user","kind":if self.purpose==DRAFT{"draft"}else if self.purpose==QUESTION{"perspective"}else if self.window.is_some(){"moments_with_answers"}else{"moment"},"locale":"zh-TW","zone":"UTC","packet":self,"provider":"gemini","destination":reflection::ENDPOINT,"terms":1,"harness":self.protocol(),"prompt":self.protocol(),"safety":1,"evaluator":self.protocol(),"output":self.protocol(),"inputTokens":8192,"outputTokens":2048,"ttl":120}),
         )
@@ -375,9 +381,6 @@ impl Reply {
         }
     }
     fn parse(p: &Packet, raw: &str) -> Result<Self, MigrationError> {
-        if raw.len() > 32768 {
-            return Err(invalid());
-        }
         let result: Self = serde_json::from_str(raw).map_err(|_| invalid())?;
         if p.dialogue.is_some() {
             match &result {
@@ -399,7 +402,6 @@ impl Reply {
                     .ok_or_else(invalid)?;
                 if p.purpose != QUESTION
                     || q.is_empty()
-                    || question.len() > 512
                     || !text(question)
                     || q.contains(['？', '?', '。', '！', '!', '\n', '：', '；'])
                     || [
@@ -569,8 +571,12 @@ async fn commit_with_fault(
 }
 
 // 14B is closed. Neither a renderer flag nor a saved preference can open it.
-// No Android admission until the frozen input token limit is independently verified.
-pub(super) const DIALOGUE: bool = cfg!(all(test, not(target_os = "android")));
+// Only the explicitly built vc25 library and the matching Android trial
+// bridge may present U3. The Java trial still checks identity before I/O.
+pub(super) fn dialogue_enabled() -> bool {
+    cfg!(all(test,not(target_os="android"))) ||
+        (cfg!(target_os="android") && option_env!("LIFE_OS_FOUNDER_U3") == Some("vc25"))
+}
 pub(super) const ENABLED: bool = cfg!(all(test, not(target_os = "android")));
 #[derive(Deserialize)]
 #[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
@@ -784,8 +790,13 @@ impl Session {
                 outcome,
                 expiry,
                 confirmed: true,
-            } => commit(owner, Write::ClearAudit(id, outcome, expiry)).await?,
-            Command::ReadDialogue {token} if DIALOGUE => {
+            } => {
+                // Serialize a double tap across both begin and submit. Only
+                // one exact terminal row may be removed, even under contention.
+                let _guard = self.0.lock().await;
+                commit(owner, Write::ClearAudit(id, outcome, expiry)).await?;
+            }
+            Command::ReadDialogue {token} if dialogue_enabled() => {
                 let mut lock = self.0.lock().await;
                 let t = Ticket::require(&mut lock, &token, epoch)?;
                 if t.raw.is_none() || t.p.dialogue.is_none() { return Err(stale()); }
@@ -795,9 +806,9 @@ impl Session {
                 if !t.current(&token, epoch) { return Err(stale()); }
                 return Ok(json!({"current":true}));
             }
-            choice @ (Command::Dialogue {..} | Command::Clarify {..}) if DIALOGUE =>
+            choice @ (Command::Dialogue {..} | Command::Clarify {..}) if dialogue_enabled() =>
                 return self.dialogue(owner, choice, epoch).await,
-            _ if !ENABLED && !(DIALOGUE && matches!(&cmd, Command::Reject { .. })) => return Err(fail("core_comparison_disabled")),
+            _ if !ENABLED && !(dialogue_enabled() && matches!(&cmd, Command::Reject { .. })) => return Err(fail("core_comparison_disabled")),
             Command::Edit {
                 id,
                 head,
@@ -895,7 +906,7 @@ impl Session {
         token: &str,
         epoch: &str,
     ) -> Result<Packet, MigrationError> {
-        if !ENABLED && !DIALOGUE {
+        if !ENABLED && !dialogue_enabled() {
             return Err(fail("core_comparison_disabled"));
         }
         let mut lock = self.0.lock().await;
@@ -907,7 +918,7 @@ impl Session {
         }
         // A failed authorization or uncertain commit burns only this ticket.
         let mut t = lock.take().ok_or_else(stale)?;
-        if (t.p.dialogue.is_some() && !DIALOGUE) || (t.p.dialogue.is_none() && !ENABLED) {
+        if (t.p.dialogue.is_some() && !dialogue_enabled()) || (t.p.dialogue.is_none() && !ENABLED) {
             return Err(fail("core_comparison_disabled"));
         }
         if !t.current(token, epoch) {
@@ -927,7 +938,7 @@ impl Session {
         app: &tauri::AppHandle,
         token: &str,
     ) -> Result<Value, MigrationError> {
-        if !ENABLED && !DIALOGUE {
+        if !ENABLED && !dialogue_enabled() {
             return Err(fail("core_comparison_disabled"));
         }
         let (epoch, key) = crate::full_mobile::authorization(app).map_err(fail)?;
@@ -1077,7 +1088,7 @@ fn comparison_exact_bounds_and_forbidden_claims() {
     assert_eq!(p.wire().unwrap().len(), 8192);
     p.validate().unwrap();
     p.sources[0].body.push('z');
-    assert!(p.validate().is_err());
+    p.validate().unwrap();
     p.sources[0].body = "B！".into();
     assert!(p.validate().is_err());
     p.sources[0].body = "合成甲".into();

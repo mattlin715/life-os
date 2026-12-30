@@ -31,7 +31,7 @@ function Reading({ reply, packet, moments, ideas, done }) {
       </>}
     {next && <>
       <label>我的補充
-        <textarea rows={4} maxLength={1000} value={note}
+        <textarea rows={4} value={note}
           placeholder="可以說說認同的部分、不準的地方，或另一個例子。"
           onChange={e=>edit(e.target.value)} />
       </label>
@@ -51,10 +51,10 @@ function Reading({ reply, packet, moments, ideas, done }) {
 
 // One foreground visit. No data is appended to routes, persisted drafts or
 // previous messages. Native reconstructs the new request from live pins.
-export async function dialogue(root,panel,moments,ideas) {
+export async function dialogue(root,panel,moments,ideas,keepNote) {
   const items=[...moments,...ideas];
-  const perspective=ideas.length>0;
-  let token, timeout, stopped=false;
+  const perspective=ideas.length>0 || moments.length>2;
+  let token, timeout, stopped=false, draft="";
   const revoke=()=>token ? comparison("cancel",{token}).catch(()=>{}) : undefined;
   function stop(){
     stopped=true;
@@ -96,10 +96,14 @@ export async function dialogue(root,panel,moments,ideas) {
         return {...choice,reference:{reply,items,notes,until:opened+900000}};
       }
       if(!choice.note?.trim() || !reply.question || round===3) return;
+      draft=choice.note;
       notes=choice.previous ? [...notes,choice.note] : [choice.note];
       command="clarify";
       data={token,note:choice.note,include_previous:choice.previous};
     }
+  } catch(error) {
+    if (!stopped && draft && !document.hidden) keepNote(draft);
+    throw error;
   } finally {
     clearTimeout(timeout);
     document.removeEventListener("visibilitychange",hide);

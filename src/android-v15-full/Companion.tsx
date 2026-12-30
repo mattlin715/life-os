@@ -394,7 +394,7 @@ export function Companion({
                     editing.body === editing.row.answer ||
                     (editing.body !== null &&
                       (!editing.body.trim() ||
-                        new TextEncoder().encode(editing.body).length > 8192))
+                        new TextEncoder().encode(editing.body).length > 32768))
                   }
                   onClick={() => selectEdit({ ...editing, review: true })}
                 >

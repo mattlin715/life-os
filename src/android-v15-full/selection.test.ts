@@ -89,14 +89,14 @@ describe("explicit local selection", () => {
       identity(m),
     ]);
     expect(select(c, refs, "manual", false)).toEqual([]);
-    expect(() =>
+    expect(
       select(
         [],
         Array.from({ length: 33 }, (_, i) => ({ ...refs[0], id: String(i) })),
         "manual",
         true,
       ),
-    ).toThrow();
+    ).toHaveLength(33);
   });
   it("only brings one direct level, excluding paused, changed or removed sources", () => {
     const edges = [

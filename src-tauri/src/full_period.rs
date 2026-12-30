@@ -39,7 +39,7 @@ impl Window {
     }
 
     pub(super) fn check(&self, items: &[Source]) -> Result<(), MigrationError> {
-        if !self.relevant || items.len() > 32 {
+        if !self.relevant {
             return Err(invalid());
         }
         let mut parents = BTreeSet::new();

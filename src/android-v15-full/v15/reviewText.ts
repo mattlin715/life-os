@@ -31,9 +31,9 @@ const labels = {
     "選んだ内容について一つ質問を受けられます。理解はあなたの見方で、別の出来事には数えません。",
   ],
   local: [
-    "這次只在本機回看。請選至多 32 項，移除已略過、暫放、AI 協作或出處已變動的內容，再一起看。",
-    "Local review only. Select up to 32 items. Exclude skipped, paused or AI-assisted items and those whose sources changed.",
-    "端末内でのみ振り返れます。32 件以内で、スキップ・保留・AI 補助・出典変更のある項目を除いてください。",
+    "這次只在本機回看。請移除已略過、暫放、AI 協作或出處已變動的內容，再一起看。",
+    "Local review only. Exclude skipped, paused or AI-assisted items and those whose sources changed.",
+    "端末内でのみ振り返れます。スキップ・保留・AI 補助・出典変更のある項目を除いてください。",
   ],
   moments: ["片刻", "Moments", "出来事"],
   ideas: ["我的理解", "My understandings", "私の理解"],
@@ -81,11 +81,6 @@ const labels = {
     "有片刻不在這段時間內，請返回調整日期或選取。",
     "Some moments are outside this range. Go back to change the dates or selection.",
     "期間外の出来事があります。戻って日付か選択を変更してください。",
-  ],
-  max: [
-    "片刻和回答合計最多 32 項。",
-    "Select at most 32 moments and answers in total.",
-    "出来事と回答は合わせて 32 件までです。",
   ],
   minimum: [
     "至少要在兩個不同片刻各勾選一則相關的本人回答。",

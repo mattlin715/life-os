@@ -22,9 +22,7 @@ function TimelineChoice({ moments, rows, range, timeline, done, t }) {
       ? t.separateDays
       : moments.some((m) => m.iso < range.from || m.iso > range.to)
         ? t.outOfRange
-        : moments.length + selected.length > 32
-          ? t.max
-          : !enough
+        : !enough
             ? t.minimum
             : "";
   return (
@@ -455,8 +453,10 @@ export function disclose(
   if (!matchesDisclosure(packet, items, purpose, selection?.window, dialogue)) {
     throw new Error("core_comparison_changed");
   }
+  const views = packet.sources.filter(s=>s.pin.id.startsWith("u_")).length;
+  const count = packet.sources.filter(s=>!s.parent && !s.pin.id.startsWith("u_")).length;
   const description = dialogue
-    ? (perspective ? "對照原句中的不同說法。理解只代表當時的看法。" : "對照這兩件獨立片刻的具體差異。")
+    ? (views ? "對照原句中的不同說法。理解只代表當時的看法。" : perspective ? "一起看看這些片刻的具體差異。" : "對照這兩件獨立片刻的具體差異。")
     : draft
     ? t.draftPurpose
     : perspective
@@ -476,7 +476,11 @@ export function disclose(
         <p>{description}</p>
         {dialogue && <>
           <strong>第 {dialogue.round} 輪 · 最多三輪</strong>
-          <small>每輪單獨確認，最多使用一次額度。只分享下方原文與補充。補充用來釐清，不另算一件事。送出後無法撤回。</small>
+          <p data-share-count>這次將分享 {[
+            count && count+" 個片刻", views && views+" 份理解",
+            dialogue.notes.length && dialogue.notes.length+" 則本人補充"
+          ].filter(Boolean).join("、")}。內容越多，可能消耗越多 AI 服務額度。</p>
+          <small>每輪單獨確認。補充只用來釐清。送出後無法撤回。</small>
           {dialogue.notes.map((note,i)=><article key={i} className="review-item"><strong>本人這次的補充</strong><p>{note}</p></article>)}
         </>}
         <small>
@@ -512,11 +516,11 @@ export function disclose(
           </div>
         </details>
         <button className="primary" onClick={() => done(true)}>
-          {packet.offline ? t.confirmOffline : t.confirm}
+          {packet.offline ? t.confirmOffline : dialogue ? "確認送出" : t.confirm}
         </button>
       </>
     ),
-    draft ? t.cancel : t.back,
+    draft ? t.cancel : dialogue && !packet.offline ? "返回調整" : t.back,
     locale,
   );
 }

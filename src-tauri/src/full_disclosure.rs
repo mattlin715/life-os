@@ -16,7 +16,6 @@ const FIELDS: [&str; 6] = [
     "interpretation",
     "supplement",
 ];
-const LIMIT: usize = 8192;
 
 #[derive(Clone, PartialEq, Eq)]
 struct Revision {
@@ -39,9 +38,8 @@ struct Snapshot {
     endpoint: String,
 }
 
-fn acceptable(s: &str, bytes: usize) -> bool {
+fn acceptable(s: &str) -> bool {
     !s.trim().is_empty()
-        && s.len() <= bytes
         && !s.chars().any(|c| {
             (c.is_control() && !matches!(c, '\r' | '\n' | '\t'))
                 || matches!(c, '\u{202a}'..='\u{202e}'|'\u{2066}'..='\u{2069}')
@@ -63,7 +61,7 @@ impl Preview {
             || s.question_parent != s.pins[0] || s.answer_parent != s.pins[1]
             || s.observation_parents != s.pins[..3]
             || s.pins.iter().any(|r| r.id.is_empty() || r.revision.is_empty())
-            || s.text.iter().any(|t| !acceptable(t,LIMIT)) {
+            || s.text.iter().any(|t| !acceptable(t)) {
             return None;
         }
         let sections: Vec<_> = FIELDS
@@ -81,9 +79,6 @@ impl Preview {
             "generationConfig":{"responseMimeType":"application/json","candidateCount":1}
         })
         .to_string();
-        if body.len() > LIMIT {
-            return None;
-        }
         Some(Self {
             exact: s,
             until: now + Duration::from_secs(120),
@@ -123,15 +118,15 @@ struct Reply {
 impl Waiting {
     // Input is a single candidate text, after provider envelope checks.
     fn finish(self, live: &Snapshot, now: Instant, candidate: &[u8]) -> Option<Reply> {
-        if now >= self.0.until || &self.0.exact != live || candidate.len() > 32768 {
+        if now >= self.0.until || &self.0.exact != live {
             return None;
         }
         let result: Reply = serde_json::from_slice(candidate).ok()?;
         if !matches!(
             result.decision.as_str(),
             "withdraw" | "narrow" | "revise" | "unknown"
-        ) || !acceptable(&result.response, 2048)
-            || !acceptable(&result.uncertainty, 1024)
+        ) || !acceptable(&result.response)
+            || !acceptable(&result.uncertainty)
             || result.citations.len() > 6
             || !result.citations.iter().any(|c| c.field == "supplement")
         {
@@ -144,7 +139,7 @@ impl Waiting {
                 "supplement" => 5,
                 _ => return None,
             };
-            if !acceptable(&c.quote, 512) || !live.text[i].contains(&c.quote) {
+            if !acceptable(&c.quote) || !live.text[i].contains(&c.quote) {
                 return None;
             }
         }
@@ -207,7 +202,7 @@ mod checks {
     }
 
     #[test]
-    fn refuse_mismatched_parents_destination_and_oversize_before_consent() {
+    fn refuse_mismatched_parents_destination_and_accept_large_input() {
         for i in 0..10 {
             let mut s = sample();
             match i {
@@ -220,7 +215,7 @@ mod checks {
                 8 => s.text[0] = "甲".repeat(2700),
                 _ => s.text[3].push('\u{202e}'),
             }
-            assert!(Preview::freeze(s, Instant::now()).is_none());
+            assert_eq!(Preview::freeze(s, Instant::now()).is_some(),i==8);
         }
     }
 
@@ -268,6 +263,9 @@ mod checks {
                 .is_some()
         };
         assert!(check(&reply().to_string()));
+        let mut long = reply();
+        long["response"] = json!("甲".repeat(24000));
+        assert!(check(&long.to_string()));
         for i in 0..9 {
             let mut r = reply();
             match i {
@@ -279,7 +277,7 @@ mod checks {
                 5 => r["uncertainty"] = json!(" "),
                 6 => r["decision"] = json!("diagnosis"),
                 7 => r["citations"] = json!([]),
-                _ => r["response"] = json!("甲".repeat(700)),
+                _ => r["response"] = json!("甲\u{202e}乙"),
             }
             assert!(!check(&r.to_string()));
         }

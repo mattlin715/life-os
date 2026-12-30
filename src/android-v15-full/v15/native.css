@@ -181,3 +181,9 @@
   background: var(--soft);
   border-color: var(--ink);
 }
+
+/* Keep long text selectable as a single, unchanged string. */
+#life-os-v15 .long-prose {
+  min-width: 0;
+  line-break: anywhere;
+}

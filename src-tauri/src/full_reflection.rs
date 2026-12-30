@@ -71,13 +71,11 @@ fn request_body(intent: &Intent, input: String) -> String {
     }).to_string()
 }
 
-const LIMIT: usize = 8192;
 fn invalid() -> MigrationError {
     fail("core_invalid_reflection")
 }
 fn valid(s: &str) -> bool {
     !s.trim().is_empty()
-        && s.len() <= LIMIT
         && !s.chars().any(|c| {
             (c.is_control() && !matches!(c, '\n' | '\r' | '\t'))
                 || matches!(c,'\u{202a}'..='\u{202e}'|'\u{2066}'..='\u{2069}')
@@ -522,9 +520,6 @@ struct QuestionReply {
 }
 
 fn validate(p: &Packet, bytes: &[u8]) -> Result<(Candidate, Vec<String>), MigrationError> {
-    if bytes.len() > 32768 {
-        return Err(fail("core_reply_format"));
-    }
     let mut directions = Vec::new();
     let reply: Candidate = if p.purpose == "question" {
         let q: QuestionReply = serde_json::from_slice(bytes).map_err(|_| fail("core_reply_format"))?;
@@ -670,9 +665,6 @@ impl Session {
         let purpose = intent.purpose();
         let input = json!({"purpose":purpose,"sections":sections}).to_string();
         let body = request_body(&intent, input);
-        if body.len() > LIMIT {
-            return Err(fail("core_packet_too_large"));
-        }
         let id = random_id("ai_")?;
         let preview = json!({"token":id,"purpose":purpose,"provider":"Google Gemini","model":MODEL,"endpoint":ENDPOINT,"prompt":prompt_for(purpose),"body":body,"sections":sections,"revision":target.revision});
         *state = Some(Ticket {
@@ -825,6 +817,10 @@ impl Session {
         {
             return Err(invalid());
         }
+        if answer.len() > 32768 || state.as_ref().and_then(|t| t.result.as_ref())
+            .is_some_and(|q| q.text.len() > 32768) {
+            return Err(fail("core_storage_format"));
+        }
         let ticket = state.take().ok_or_else(invalid)?;
         drop(state);
         commit(
@@ -969,6 +965,8 @@ pub(super) mod examples {
             assert!(extract(bad.to_string().as_bytes()).is_err());
         }
         v["candidates"][0]["content"]["parts"][0]["text"] = json!("a".repeat(32769));
+        assert_eq!(extract(v.to_string().as_bytes()).unwrap(), vec![b'a';32769]);
+        v["candidates"][0]["content"]["parts"][0]["text"] = json!("  ");
         assert!(extract(v.to_string().as_bytes()).is_err());
     }
     // Test-only local stdin adapter. This path has no provider or Android IPC.
@@ -1165,10 +1163,29 @@ pub(super) mod examples {
 }
 
 #[cfg(any(test, target_os = "android"))]
+// Read just the finish reason for a user-facing refusal. Never display partial text.
+fn truncated_response(bytes:&[u8])->bool {
+    #[derive(Deserialize)]
+    struct Finish { #[serde(rename="finishReason")] reason:String }
+    #[derive(Deserialize)]
+    struct ResultEnvelope { candidates:Vec<Finish> }
+    serde_json::from_slice::<ResultEnvelope>(bytes).is_ok_and(|e|
+        e.candidates.len()==1 && e.candidates[0].reason=="MAX_TOKENS")
+}
+#[test]
+fn u3_service_capacity_messages() {
+    assert_eq!(check_service_status(413).unwrap_err().code,"core_provider_capacity");
+    assert_eq!(check_service_status(400).unwrap_err().code,"core_provider_request");
+    assert_eq!(check_service_status(429).unwrap_err().code,"core_quota");
+    assert!(truncated_response(br#"{"candidates":[{"finishReason":"MAX_TOKENS"}]}"#));
+    assert!(!truncated_response(br#"{"candidates":[{"finishReason":"STOP"}]}"#));
+}
 pub(super) fn check_service_status(code: u16) -> Result<(), MigrationError> {
     match code {
         200 => Ok(()),
         401 | 403 => Err(fail("core_access_refused")),
+        413 => Err(fail("core_provider_capacity")),
+        400 => Err(fail("core_provider_request")),
         429 => Err(fail("core_quota")),
         _ => Err(fail("core_service_unavailable")),
     }
@@ -1186,7 +1203,7 @@ pub(super) async fn post_gemini(
         .no_proxy()
         .redirect(reqwest::redirect::Policy::none())
         .retry(reqwest::retry::never())
-        .timeout(Duration::from_secs(25))
+        .timeout(Duration::from_secs(120))
         .build()
         .map_err(|_| fail("core_service_unavailable"))?;
     // Both purposes share a durable, single-installation allowance.
@@ -1207,11 +1224,10 @@ pub(super) async fn post_gemini(
         .await
         .map_err(|_| fail("core_transmission_unknown"))?
     {
-        if bytes.len() + chunk.len() > 65536 {
-            return Err(invalid());
-        }
+        bytes.try_reserve(chunk.len()).map_err(|_| fail("core_device_capacity"))?;
         bytes.extend_from_slice(&chunk);
     }
+    if truncated_response(&bytes) { return Err(fail("core_output_capacity")); }
     Ok(bytes)
 }
 fn extract(bytes: &[u8]) -> Result<Vec<u8>, MigrationError> {
@@ -1246,7 +1262,7 @@ impl Session {
             Ok(bytes) => bytes,
             Err(e) if e.code == "core_transmission_unknown" => return Err(e),
             Err(e) if matches!(e.code.as_str(), "core_invalid_reflection" | "core_reply_envelope") => {
-                // Includes an oversized response from the shared transport.
+                // Reject malformed provider envelopes without accepting partial text.
                 commit(owner, id, Action::Settle("rejected".into())).await?;
                 return Err(fail("core_reply_envelope"));
             }

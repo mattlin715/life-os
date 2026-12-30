@@ -264,14 +264,20 @@ export function conversation(root, phone, records) {
     if (!active(e) || !!e.adoption !== (current.purpose === "draft"))
       throw Error("stale");
     const { token } = current;
+    // Only an explicit, pre-write refusal may preserve this capability.
+    try {
+      await call("ai_retain", {
+        token,
+        title,
+        body,
+        category: e.adoption ? "adoption" : "reference",
+        confirmed: true,
+      });
+    } catch (error) {
+      if (!String(error).includes("core_storage_format")) current = null;
+      throw error;
+    }
     current = null;
-    await call("ai_retain", {
-      token,
-      title,
-      body,
-      category: e.adoption ? "adoption" : "reference",
-      confirmed: true,
-    });
   }
   function decorate(st, screen, e) {
     showReference(st,screen,e);
@@ -372,6 +378,8 @@ export function conversation(root, phone, records) {
         e.answerId
       )
         throw Error("stale");
+      if ([e.answerDraft.trim(),e.question].some(value => new TextEncoder().encode(value).length > 32768))
+        throw Error("core_storage_format");
       const target = check(e),
         answer = e.answerDraft.trim(),
         before = await answers(target);
@@ -452,7 +460,7 @@ export function conversation(root, phone, records) {
             >
               <label>
                 我的補充
-                <textarea name="supplement" required maxLength={2000} />
+                <textarea name="supplement" required />
               </label>
               <button>查看這次補充會分享的內容</button>
             </form>

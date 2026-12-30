@@ -1,3 +1,4 @@
+import { wrapProse } from "./longText.mjs";
 import { reviewText } from "./reviewText";
 import { SharingDetails } from "../SharingDetails";
 // Native-only confirmations and disclosures. Keep these out of the page flow.
@@ -33,7 +34,7 @@ export function panel(root, content, cancel = "上一頁", locale = "zh-TW") {
     node.onclose = () => finish(null);
     try {
       react.render(
-        <div className="stack">
+        <div className="stack" ref={wrapProse}>
           {content(finish)}
           <button onClick={() => finish(null)}>{cancel}</button>
         </div>,
@@ -92,6 +93,8 @@ export function authorize(root, p) {
         {p.purpose === "question" && (
           <p>這次提問也會請 AI 提供可選的思考方向，不另送出請求，也不會代填回答。</p>
         )}
+        <small>這次將分享 {p.sections.filter(s=>s.field==="moment").length} 個片刻
+          {p.sections.length>1 ? "和下方列出的問答內容" : ""}。內容越多，可能使用越多 AI 服務額度。</small>
         <SharingDetails revision={p.revision} prompt={p.prompt} />
         {p.sections.map((s) => (
           <article key={s.field}>
@@ -376,7 +379,7 @@ export function previewReview(
           </button>
         )}
         {canDialogue && <button className="primary" onClick={()=>done({dialogue:true})}>
-          {ideas.length ? "帶著理解，請 AI 一起看" : "是兩件不同的事，請 AI 一起看"}
+          {ideas.length ? "帶著理解，請 AI 一起看" : moments.length===2 ? "是兩件不同的事，請 AI 一起看" : "帶著這些片刻，請 AI 一起看"}
         </button>}
         {canAsk && moments.length >= 3 && !ideas.length && (
           <>

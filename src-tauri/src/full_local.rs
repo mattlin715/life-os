@@ -158,7 +158,7 @@ pub(super) async fn read(c: &mut SqliteConnection) -> Result<Value, MigrationErr
     .await
     .map_err(sql_fail)?;
     let mut result = json!({"preferences":null,"moments":{},"views":{}});
-    result["dialogueEnabled"]=json!(compare::DIALOGUE);
+    result["dialogueEnabled"]=json!(compare::dialogue_enabled());
     result["comparisonEnabled"]=json!(compare::ENABLED);
     result["comparisonCount"]=json!(count(c,"SELECT count(*) FROM p4_hypothesis").await?);
     result["comparisonImpact"]=json!({});

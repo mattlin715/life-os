@@ -92,7 +92,7 @@ export function Review({
       warn("");
       choose("");
     } catch {
-      warn("這次最多選取 32 筆，剛才的選擇沒有改變。");
+      warn("無法更新選取，剛才的選擇沒有改變。");
     }
   }
   const filterError = validate(input);
@@ -141,7 +141,7 @@ export function Review({
             </div>
           );
         })}
-        {page.more && s.limits[i] < 100 && (
+        {page.more && (
           <button
             onClick={() => {
               const limits: [number, number] = [...s.limits];
@@ -151,9 +151,6 @@ export function Review({
           >
             顯示更多
           </button>
-        )}
-        {page.more && s.limits[i] === 100 && (
-          <p>已列出前 100 筆，請縮小查找範圍。</p>
         )}
       </details>
     );
@@ -169,7 +166,7 @@ export function Review({
       )}
       {!!s.picks.length && (
         <section className="panel">
-          <h2>這次的選擇 · {s.picks.length}／32</h2>
+          <h2>這次的選擇 · {s.picks.length}</h2>
           {s.picks.map(({ ref }, i) => {
             const item = items[i];
             return (

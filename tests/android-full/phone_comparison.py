@@ -27,7 +27,11 @@ def exercise(page, out, inspect, *, transport=False, dialogue=False):
         expect(dialog).to_contain_text('合成散步片刻')
         expect(dialog).to_contain_text('我和朋友在公園聊天')
     tap('new-moment')
-    page.locator('#v15-moment-text').fill('我和朋友在公園聊天。')
+    body = '我和朋友在公園聊天。'
+    if dialogue:
+        body += '合成 English 日本語 🌱' * 1700 + '完整末句'
+    page.locator('#v15-moment-text').fill(body)
+    expect(page.locator('#v15-moment-text')).to_have_value(body)
     tap('save-moment')
     expect(screen).to_have_attribute('data-page','recorded')
     tap('back')

@@ -58,7 +58,7 @@ export function validate(f: Filter) {
 // Explicit local signals only. Every match is explainable from visible words.
 // A relationship or emotion is never inferred or saved as a property of a person.
 export function find(rows: Item[], f: Filter, paused: string[], limit = 10) {
-  if (validate(f) || !Number.isInteger(limit) || limit < 1 || limit > 100)
+  if (validate(f) || !Number.isInteger(limit) || limit < 1)
     throw new Error("invalid_filter");
   const terms = [
     ["關鍵字", f.topic],
@@ -111,7 +111,6 @@ export function select(
     if (owners.length) map.set(k, { ref: { ...ref }, owners });
     else map.delete(k);
   }
-  if (map.size > 32) throw new Error("limit");
   return Array.from(map.values());
 }
 

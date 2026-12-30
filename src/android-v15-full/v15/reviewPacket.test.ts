@@ -137,3 +137,44 @@ it("binds the exact dialogue round, authorship, role and chosen notes to the dis
   expect(check({}, {notes:["替換"]})).toBe(false);
   expect(check({}, {round:2})).toBe(false);
 });
+
+it.each(["長段中文。", "Long English passage. ", "日本語の原文。", "中文\nEnglish 日本語 🐈"])(
+  "preserves a large mixed selection through the disclosure check for %s",
+  (sample) => {
+    const turn = { round: 2, notes: [sample.repeat(2200)] };
+    const purpose = "perspective_question";
+    const selected = Array.from({ length: 137 }, (_, i) => ({
+      id: i < 106 ? "a-moment-" + i : "u_" + i,
+      revision: "r" + i,
+      text: i + sample.repeat(900) + "完整末句",
+    }));
+    const visible = selected.map(({ id, revision, text }, i) => ({
+      pin: { id, revision },
+      alias: "a" + i,
+      body: text,
+      at: sources[0].at,
+    }));
+    const rows = visible.map((row, i) => ({
+      alias: row.alias,
+      recordedAt: row.at,
+      text: row.body,
+      kind: i < 106 ? "moment" : "view",
+      author: "user",
+    }));
+    function verify() {
+      const request = packet({
+        purpose,
+        range: undefined,
+        sources: rows,
+        dialogue: { ...turn, author: "user", role: "clarification" },
+      });
+      const shown = { ...request, ...turn, purpose, sources: visible, offline: false };
+      return matchesDisclosure(shown, selected, purpose, undefined, turn);
+    }
+    expect(verify()).toBe(true);
+    rows[136].text = rows[136].text.slice(0, -1);
+    expect(verify()).toBe(false);
+    rows.pop();
+    expect(verify()).toBe(false);
+  },
+);

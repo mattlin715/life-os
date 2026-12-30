@@ -71,7 +71,8 @@ impl Session {
             Err(e) => {
                 let status = match e.code.as_str() {
                     "core_invalid_reflection" => Some("invalid"),
-                    "core_access_refused" | "core_quota" | "core_service_unavailable" => {
+                    "core_access_refused" | "core_quota" | "core_service_unavailable"
+                    | "core_provider_capacity" | "core_provider_request" | "core_output_capacity" => {
                         Some("failed")
                     }
                     _ => None,
@@ -203,21 +204,12 @@ fn comparison_transport_envelope_and_limits() {
         ),
         ("/candidates/0/content/role", json!("user")),
         (
-            "/candidates/0/content/parts/0/text",
-            json!("字".repeat(10923)),
-        ),
-        (
             "/candidates/0/content/parts/0",
             json!({"text":"a","functionCall":{}}),
         ),
         ("/candidates/0/index", json!(1)),
         ("/candidates/0/safetyRatings/0/blocked", json!(true)),
-        ("/usageMetadata/promptTokenCount", json!(8193)),
-        ("/usageMetadata/candidatesTokenCount", json!(2049)),
-        (
-            "/usageMetadata",
-            json!({"promptTokenCount":10,"candidatesTokenCount":1,"thoughtsTokenCount":2048}),
-        ),
+        ("/usageMetadata",json!({"promptTokenCount":u64::MAX,"candidatesTokenCount":2})),
     ] {
         let mut v = valid.clone();
         *v.pointer_mut(path).unwrap() = value;
@@ -233,7 +225,11 @@ fn comparison_transport_envelope_and_limits() {
     bytes.resize(65536, b' ');
     decode(&bytes).unwrap();
     bytes.push(b' ');
-    assert!(decode(&bytes).is_err());
+    decode(&bytes).unwrap();
+    let mut large = valid;
+    large["usageMetadata"]=json!({"promptTokenCount":48000,"candidatesTokenCount":5500});
+    large["candidates"][0]["content"]["parts"][0]["text"]=json!("日".repeat(24000));
+    assert_eq!(check(&large).unwrap().len(),72000);
 }
 
 #[cfg(all(test, not(target_os = "android")))]

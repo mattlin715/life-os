@@ -742,7 +742,12 @@ async fn check_target(c: &mut SqliteConnection, request: &Request) -> Result<(),
                 Request::Moment{content}|Request::CorrectMoment{content,..}|Request::LinkedMoment{content,..}=>content,
                 _=>return Err(fail("core_invalid_named")),
             };
-            check_text(title,body)?;
+            // Named moments use source_revision_content, not the fixed
+            // 15004 understanding content column. Preserve title semantics.
+            if body.trim().is_empty() || body.contains('\0')
+                || title.as_ref().is_some_and(|s| !text_ok(s, 256) || s.trim() != s) {
+                return Err(fail("a_text_invalid"));
+            }
             base.as_ref()
         }
         _=>request,

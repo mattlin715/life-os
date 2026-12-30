@@ -228,6 +228,11 @@ impl Session {
             return Err(invalid());
         }
         check_text(&title, &body)?;
+        // core_record_text on 15004 stores the complete serialized candidate.
+        if category == "reference" &&
+            serde_json::to_vec(t.result.as_ref().ok_or_else(invalid)?).map_err(|_|invalid())?.len() > 32768 {
+            return Err(fail("core_storage_format"));
+        }
         let t = state.take().ok_or_else(invalid)?;
         drop(state);
         let review = Review {

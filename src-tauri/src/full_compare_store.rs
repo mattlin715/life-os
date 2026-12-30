@@ -67,6 +67,13 @@ impl Write {
                 if !p.within(now(), REVIEW_SECS) {
                     return Err(stale());
                 }
+                // Only the legacy archival operation has these physical CHECKs.
+                // A transient U3 session never inserts p4_input or p4_archive.
+                if p.dialogue.is_some() { return Err(invalid()); }
+                if p.sources.len() > 32 || p.wire()?.len() > 8192 ||
+                    p.manifest()?.len() > 32768 || raw.len() > 32768 || body.len()>32768 {
+                    return Err(fail("core_storage_format"));
+                }
                 check_text(p, raw, body)?;
             }
             Self::Remove(id, head) | Self::Edit(id, head, _) | Self::Purge(id, head, _) => {
