@@ -1,0 +1,41 @@
+# env-dep:LIFE_OS_FOUNDER_U4=vc26
+PASS U4 build flag and source checks, native dependencies exclude both host test modules, web rebuild identical.
+PASS installation, issuer, expiry, rollback, restart, 48 reservations, 49th refused, 62 negative checks. Ephemeral test issuer only.
+PASS vc26 with vc25 state and original vc22 sealed payload format, pending, restart, original clock and 2..48 continuity, 349 refusals. Disposable test identity only.
+pnpm exec tsc --noEmit exit 0
+ ✓ src/android-v15-full/dialogueErrors.test.ts (3 tests) 33ms
+
+ Test Files  5 passed (5)
+      Tests  39 passed (39)
+   Start at  05:06:47
+   Duration  67.82s (transform 10.27s, setup 0ms, collect 17.47s, tests 9.78s, environment 53ms, prepare 7.56s)
+
+../../dev/shm/u27/rebuilt/assets/index-9l81yYRZ.js                                               143.96 kB │ gzip: 46.55 kB
+../../dev/shm/u27/rebuilt/assets/activity-4H8CXbfm.js                                            172.19 kB │ gzip: 69.81 kB
+✓ built in 18.66s
+warning: `life-os` (lib) generated 122 warnings
+    Finished `dev` profile [unoptimized] target(s) in 2m 16s
+BUILD SUCCESSFUL in 11m 12s
+89 actionable tasks: 89 executed
+PASS original vc25 APK digest, size and signer. Generated vc26 sources only, no vc26 package verified.
+Trial APK: ZIP integrity, ARM64 only, distinct credential and trial stores, issuer and signer pins, native gates and model endpoint present
+SO SHA-256 1caee071e43a6b5a0e1a64a966df88b0b7941d2b42fef257984a562ed94b527b
+PASS signed vc26 vs vc25 delivery evidence and regenerated sources. Same signer, package, ABI, permissions, storage, backup rules, trial and credential backends.
+Chromium --dialogue and --views, each exit 0, unchanged timeouts.
+PASS no consent, no attempt
+PASS core_dialogue_format specific notice and unchanged selection, no retry
+PASS core_dialogue_sources specific notice and unchanged selection, no retry
+PASS core_dialogue_quote specific notice and unchanged selection, no retry
+PASS core_output_capacity specific notice and unchanged selection, no retry
+PASS reject without retaining observation
+PASS capacity failure retains picks and note without resend
+PASS second preview omits prior AI and waits for consent
+PASS unselected earlier note omitted, no fourth round
+PASS writing reference cleared on background, personal draft unchanged
+PASS no dialogue body in export or adoption
+PASS collapsed disclosure
+PASS calendar change-only
+PASS date confirmation
+PASS start from insight, two personal views without parent bodies, stop
+PASS mixed group, explicit prior note, no send after cancellation
+PASS update keeps personal text separate from reading

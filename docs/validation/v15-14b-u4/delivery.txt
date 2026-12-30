@@ -1,0 +1,6 @@
+LifeOS-Core-0.4.7-vc26-14B-U4-Update-ARM64-be4d5a21.apk
+53350192 bytes
+bfd79ad66f7a4e719a4f30e21a4ff64fc47e94a072c3a858eeb86d4fe8147dc5 SHA-256
+PASS Google Drive readback. One new file, application/vnd.android.package-archive, name, checksum and size verified.
+PASS Life OS APK folder, original vc25 and new vc26 shared=false, one user owner each. No ACL changes.
+PASS 67 prior IDs preserved, 68 after upload. Original vc25 53279868 bytes SHA-256 600187b278251e4590e864b749ff679e02887980ee5009612078b45e79fae191 before and after.

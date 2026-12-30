@@ -1,0 +1,133 @@
+Pre-fix host. U4 expectations on vc25. Exit 101.
+
+running 2 tests
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u4_reply_failures_are_distinct_without_retry_or_retention ... FAILED
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u4_three_moments_wire_and_clarification ... FAILED
+
+failures:
+
+---- schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u4_reply_failures_are_distinct_without_retry_or_retention stdout ----
+
+thread 'schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u4_reply_failures_are_distinct_without_retry_or_retention' (15274) panicked at src/full_compare_tests.rs:1353:9:
+assertion `left == right` failed
+  left: "core_comparison_reply_invalid"
+ right: "core_dialogue_format"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u4_three_moments_wire_and_clarification stdout ----
+
+thread 'schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u4_three_moments_wire_and_clarification' (15303) panicked at src/full_compare_tests.rs:1317:9:
+assertion `left == right` failed
+  left: Null
+ right: Array [String("insufficient")]
+
+
+failures:
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u4_reply_failures_are_distinct_without_retry_or_retention
+    schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u4_three_moments_wire_and_clarification
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 340 filtered out; finished in 2.93s
+
+Intermediate test issues (exit 101, before fixture corrections).
+/workspace/full/u27/green-test.log:assertion failed: !doc.to_string().contains("private")
+/workspace/full/u27/reopen.log:assertion failed: before.to_string().contains("core.single.zh-Hant.1")
+Final product, isolated test binary SHA-256 and pinned vc25 binary.
+382d2a60aef6e967cda6d88e878e8523e6e3327b3a00860242d95a520c5524f3  /dev/shm/u27/product
+89c64a132b9b86cab34eae04a905925f58d4c52ea447e5115a9975a9df6ef5fa  /dev/shm/u26/final
+Cargo.lock: OK
+   Compiling life-os v0.3.0 (/dev/shm/p4host)
+    Finished `test` profile [unoptimized] target(s) in 3m 09s
+  Executable unittests src/lib.rs (target/debug/deps/life_os-eda51ba2c16b161c)
+
+running 61 tests
+test schema_v5_migration::a_f1_host::compare::comparison_deadline_requires_both_clocks ... ok
+test schema_v5_migration::a_f1_host::compare::comparison_exact_bounds_and_forbidden_claims ... ok
+test schema_v5_migration::a_f1_host::compare::exchange::gemini_metadata_exchange ... ok
+test schema_v5_migration::a_f1_host::compare::period::comparison_period_checks_dates_parentage_and_counterexamples ... ok
+test schema_v5_migration::a_f1_host::compare::exchange::comparison_transport_envelope_and_limits ... ok
+test schema_v5_migration::a_f1_host::compare::review_tests::comparison_review_all_generated_reading_fields ... ok
+test schema_v5_migration::a_f1_host::compare::review_tests::comparison_review_preserves_user_quotes_and_neutral_content ... ok
+test schema_v5_migration::a_f1_host::compare::review_tests::comparison_review_question_and_draft_cannot_smuggle_claims ... ok
+test schema_v5_migration::a_f1_host::full_disclosure::checks::only_disclosed_six_fields_leave_the_local_projection ... ok
+test schema_v5_migration::a_f1_host::compare::review_tests::comparison_review_requires_a_real_alternative_and_tentative_language ... ok
+test schema_v5_migration::a_f1_host::full_disclosure::checks::preview_rejection_and_late_results_are_terminal ... ok
+test schema_v5_migration::a_f1_host::full_disclosure::checks::refuse_mismatched_parents_destination_and_accept_large_input ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::feedback_rejections_distinguish_structure_and_exact_sources ... ok
+test schema_v5_migration::a_f1_host::full_disclosure::checks::only_exact_authored_quotes_and_closed_response_shape ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::gemini_metadata_reflection ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::provider_contract_refuses_unverified_model_and_shape ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::question_offers_optional_directions_in_the_same_request ... ok
+test schema_v5_migration::a_f1_host::reflection::examples::question_directions_are_ephemeral_and_not_evidence ... ok
+test schema_v5_migration::a_f1_host::reflection::u3_service_capacity_messages ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_batch_rollback_audit_and_restart ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_accept_edit_reopen_invalidate_remove ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_cleanup_exact_terminal_only ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_cleanup_pending_rollback_and_ack_loss ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_disconnect_unknown_reopen_no_replay ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_eligibility_one_shot_and_rejection ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_draft_select_undo_exact_create_revise_and_remove has been running for over 60 seconds
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_orphan_expires_without_rejection_or_replay ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_draft_select_undo_exact_create_revise_and_remove ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_perspective_is_not_an_event_and_does_not_fetch_parents ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_rejects_spliced_citations_events_and_archive ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_purge_one_revision_delete_source_and_keep_last_text ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_review_no_candidate_or_adoption_after_prohibited_output ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_review_user_edits_are_not_generated_claims ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_source_changes_block_send_and_accept ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_known_failure_and_interruption_are_distinct ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_preference_change_before_dispatch ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_timeline_consent_relevance_and_answer_invalidation has been running for over 60 seconds
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_rejects_wrong_role_and_late_source_change ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_timeline_consent_relevance_and_answer_invalidation ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_status_allowlist ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::comparison_transport_revocation_and_supersession ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u3_capacity_exact_large_sources_views_and_export has been running for over 60 seconds
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u3_two_events_then_explicit_clarifications_only ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u3_views_mixed_explicit_carry_and_drift ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u4_reply_failures_are_distinct_without_retry_or_retention ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u4_three_moments_wire_and_clarification ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_decisions_distinguish_explicit_actions_and_scrub_on_parent_delete ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_feedback_rejection_keeps_one_saved_pair_and_no_observation ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_local_filter_unknown_ack_reconciles_without_replay_and_delete_removes_terms ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_local_filters_intersect_reverse_cas_clear_and_purge ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::comparison_tests::u3_capacity_exact_large_sources_views_and_export ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_malformed_event_history_and_changed_content_fail_closed ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_named_revision_reminder_and_skip_scrub ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_offline_adoption_undo_retention_and_delete ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_real_database_identity_generation_cas_and_reopen ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_offline_reflection_consumption_and_scrub ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_rejects_mixed_15001_through_15003_files_without_mutation ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_refuses_detached_cycles_wrong_model_and_extra_inputs ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_update_never_initializes_a_missing_or_empty_profile ... ok
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_update_reopens_vc22_without_rewriting_or_rebinding ... ignored, requires the verified vc22 host fixture
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_update_reopens_vc23_without_rewriting_or_rebinding ... ignored, requires the verified vc23 host fixture
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_update_reopens_vc24_without_rewriting_or_rebinding ... ignored, requires the verified vc24 host fixture
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_update_reopens_vc25_without_rewriting_or_rebinding ... ignored, requires the verified vc25 host fixture
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_reviewed_answer_revision_preview_drift_and_purge ... ok
+
+test result: ok. 57 passed; 0 failed; 4 ignored; 0 measured; 282 filtered out; finished in 484.59s
+
+
+running 1 test
+test schema_v5_migration::a_f1_host::tests::application::full_local_tests::core_update_reopens_vc25_without_rewriting_or_rebinding ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 342 filtered out; finished in 48.68s
+
+IPC schema checks, mixed language requests and identical export. Exit 0.
+PASS 3 sources 0 clarifications, exact counts and complete fields
+PASS 3 sources 1 clarifications, exact counts and complete fields
+PASS 3 sources 2 clarifications, exact counts and complete fields
+PASS 2 sources 0 clarifications, exact counts and complete fields
+PASS 2 sources 1 clarifications, exact counts and complete fields
+PASS 2 sources 2 clarifications, exact counts and complete fields
+PASS 5 sources 0 clarifications, exact counts and complete fields
+PASS 5 sources 1 clarifications, exact counts and complete fields
+PASS 5 sources 2 clarifications, exact counts and complete fields
+PASS zh 2 88968 UTF-8 bytes, exact full ordered bodies and pins
+PASS en 2 84168 UTF-8 bytes, exact full ordered bodies and pins
+PASS ja 2 103368 UTF-8 bytes, exact full ordered bodies and pins
+PASS mixed 2 184968 UTF-8 bytes, exact full ordered bodies and pins
+PASS all moments 8 454778 UTF-8 bytes, exact full ordered bodies and pins
+PASS views only 4 70650 UTF-8 bytes, exact full ordered bodies and pins
+PASS mixed roles 12 523045 UTF-8 bytes, exact full ordered bodies and pins
+PASS all saved originals present in export, seven cancellations, zero attempts
