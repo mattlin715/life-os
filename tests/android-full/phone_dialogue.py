@@ -108,6 +108,8 @@ def check_dialogue(page, tap, press, ready, document, snapshot):
     original = '  合成補充甲？合成補充甲？\n同じ  same 🌱  '
     dialog.locator('textarea').fill(original)
     press('查看下一輪分享內容')
+    # The IPC preview opens asynchronously. Wait for the node, then compare raw text.
+    expect(dialog.locator('p[data-dialogue-note]')).to_have_count(1)
     assert dialog.locator('p[data-dialogue-note]').all_text_contents() == [original]
     expect(dialog).not_to_contain_text('哪一個細節值得再確認')
     expect(dialog).to_contain_text('第 2 輪')

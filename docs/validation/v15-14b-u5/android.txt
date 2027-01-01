@@ -1,0 +1,54 @@
+# env-dep:LIFE_OS_FOUNDER_U5=vc27
+PASS U5 build flag and source checks, native dependencies exclude both host test modules, web rebuild identical.
+PASS installation, issuer, expiry, rollback, restart, 48 reservations, 49th refused, 62 negative checks. Ephemeral test issuer only.
+PASS vc27 with vc26 state and original vc22 sealed payload format, pending, restart, original clock and 2..48 continuity, 350 refusals. Disposable test identity only.
+pnpm exec tsc --noEmit exit 0
+ ✓ src/android-v15-full/dialogueErrors.test.ts (3 tests) 47ms
+
+ Test Files  5 passed (5)
+      Tests  39 passed (39)
+   Start at  21:27:42
+   Duration  25.20s (transform 3.20s, setup 0ms, collect 4.80s, tests 6.07s, environment 2ms, prepare 3.88s)
+
+../../dev/shm/u28/rebuilt/assets/index-Dh4BttUl.js                                               143.96 kB │ gzip: 46.55 kB
+../../dev/shm/u28/rebuilt/assets/activity-CRBKBlZo.js                                            172.24 kB │ gzip: 69.76 kB
+✓ built in 19.82s
+warning: `life-os` (lib) generated 122 warnings
+    Finished `dev` profile [unoptimized] target(s) in 1m 35s
+BUILD SUCCESSFUL in 7m 2s
+89 actionable tasks: 89 executed
+androidx.emoji2/emoji2-views-helper/1.2.0 7ffa4d464d9db259fca0cdb50fbd4ab63d6872bcda59468b9f7555504c7d5ac4 module digest verified
+androidx.emoji2/emoji2/1.2.0 f31a06c150ecb03073f55a6f7b0b74a240a6a8d727c14ce76726d020570dfa8c module digest verified
+androidx.lifecycle/lifecycle-process/2.4.1 db649b3efa24e31052145310b002db91da346b3f89c093ec38c3046db45e794e module digest verified
+androidx.concurrent/concurrent-futures/1.0.0 5595a40e278a7b39fa78a09490e3d7f3faa95c7b01447148bd38b5ade0605c35 Gradle cache content address verified
+vc26 verified by Drive digest and pinned signer report. No fresh binary inspection.
+PASS pinned vc26 APK evidence. Generated vc27 sources only, no vc27 package verified.
+Trial APK: ZIP integrity, ARM64 only, distinct credential and trial stores, issuer and signer pins, native gates and model endpoint present
+SO SHA-256 e3dcf0852726fe1a2c1adea280517a18cb17259aa13ee9bfdad7d37c6a3f8790
+vc26 verified by Drive digest and pinned signer report. No fresh binary inspection.
+PASS signed vc27 vs vc26 delivery evidence and regenerated sources. Same signer, package, ABI, permissions, storage, backup rules, trial and credential backends.
+Chromium dialogue first run exit 1 before waiting for async preview
+  File "/workspace/core/tests/android-full/phone_dialogue.py", line 111, in check_dialogue
+    assert dialog.locator('p[data-dialogue-note]').all_text_contents() == [original]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Rerun waiting for preview element with original raw comparison. Both Chromium checks exit 0.
+57f7a73d9a7aa95481949a83d0c17569284ef33ad9832a4cd3f58bcb90c2d1b4  tests/android-full/phone_dialogue.py
+PASS no consent, no attempt
+PASS core_dialogue_format specific notice and unchanged selection, no retry
+PASS core_dialogue_sources specific notice and unchanged selection, no retry
+PASS core_dialogue_quote specific notice and unchanged selection, no retry
+PASS core_output_capacity specific notice and unchanged selection, no retry
+PASS reject without retaining observation
+PASS capacity failure retains picks and note without resend
+PASS second preview omits prior AI and waits for consent
+PASS second reading shows exact personal note without model echo
+PASS unselected earlier note omitted, no fourth round
+PASS writing reference cleared on background, personal draft unchanged
+PASS no dialogue body in export or adoption
+PASS collapsed disclosure
+PASS calendar change-only
+PASS date confirmation
+PASS start from insight, two personal views without parent bodies, stop
+PASS mixed group, explicit prior note, no send after cancellation
+PASS update keeps personal text separate from reading

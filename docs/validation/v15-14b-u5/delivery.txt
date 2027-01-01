@@ -1,0 +1,4 @@
+LifeOS-Core-0.4.8-vc27-14B-U5-Update-ARM64-b2415c84.apk
+53373996 bytes
+8270ca47845d9e0d25cc6c2e9bbc7d4cbd5330f294cb6c578e65b399131356f2 SHA-256
+PASS Drive metadata readback. Single owner only, shared false on folder, vc26 and vc27. One new file in original restricted folder. 68 existing IDs retained, 69 after. Original vc26 53350192 bytes SHA-256 bfd79ad66f7a4e719a4f30e21a4ff64fc47e94a072c3a858eeb86d4fe8147dc5 before and after.
