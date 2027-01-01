@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
-  "state_revision": 104,
-  "last_event_id": "v15-android-core-experience:0104",
-  "last_event_hash": "f065d382650d85a67e75345f9a8de352d00398b5e90db7283a15f3557fff4b50",
+  "state_revision": 105,
+  "last_event_id": "v15-android-core-experience:0105",
+  "last_event_hash": "e53a17ad27f41500bb8a911efe9b129cf7fe95efcaa089dac9ee0157efed8a92",
   "sprint_id": "v15-android-core-experience",
   "mission_title": "Life OS v15 Android — Core Experience",
   "status": "implementation",
@@ -27,7 +27,7 @@
   "next_action": "Verify bounded U3 observations, follow-ups and local budget before any restricted update",
   "base_branch": "develop",
   "working_branch": "codex/v15-android-full-experience",
-  "repository_head": "40335db788ea6ef3958975c3a1bb093fe82f9fbe",
+  "repository_head": "2ec98bc1eaa7faaf3fb9b7b5ca4cf58e740caa19",
   "working_tree_digest": "26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e",
   "artifacts": {
     "current_mission": "ready",
@@ -55,5 +55,5 @@
     }
   },
   "created_at": "2026-12-19T21:16:04.784Z",
-  "updated_at": "2026-12-30T20:15:29.717Z"
+  "updated_at": "2027-01-01T12:48:06.501Z"
 }

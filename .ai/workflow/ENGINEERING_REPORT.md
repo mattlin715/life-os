@@ -5,10 +5,10 @@ Status: in_progress
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: senior_product_engineer
-- Repository HEAD implemented: 40335db788ea6ef3958975c3a1bb093fe82f9fbe
+- Repository HEAD implemented: 2ec98bc1eaa7faaf3fb9b7b5ca4cf58e740caa19
 - Working-tree digest implemented: 26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e
 - Created at: 2026-12-19T21:39:32.179177+00:00
-- Updated at: 2026-12-30T20:15:29.611Z
+- Updated at: 2027-01-01T12:48:06.370Z
 
 ## Implementation Summary
 
@@ -28,6 +28,8 @@ U2 工程查核處理本人提出的三個操作問題。僅實作來源與驗�
 
 本人核定 V15-FULL-14B-TRIAL-U4 A，原文與範圍見 docs/validation/v15-14b-u4/FOUNDER_DECISION.md。限定 vc25 到 vc26 一次受限更新。修正多來源 Gemini 回覆契約與失敗提示。
 
+依本人核定 V15-FULL-14B-TRIAL-U5 A，僅追加一次 vc26 到 vc27 原地查核更新。授權原文見 docs/validation/v15-14b-u5/FOUNDER_DECISION.md。多輪對話的補充由 Life OS 取自當輪已確認內容。
+
 ## Existing System Areas Inspected
 
 核對 sequence 80、原始 11B 與 14B 受限提案、本人核定、單一 writer、App 及建置身分、原生授權、前景生命週期、外送與出處、Gradle 與簽章及受限資料夾權限。
@@ -35,6 +37,8 @@ U2 工程查核處理本人提出的三個操作問題。僅實作來源與驗�
 已核對 U3 A、11B、原封存摘要、傳送門檻、vc24 安裝、交易與 15004 固定身分。
 
 vc25 同意、對話請求、原生驗證、傳送紀錄、前景補充、狀態查核、安裝和額度。
+
+vc26 對話請求、傳送與收回票據、引用、補充顯示、失敗復原、舊版紀錄及查核授權。
 
 ## Files Added
 
@@ -51,6 +55,8 @@ U2 發放新增 tests/android-full/trial_u2.py 與 docs/validation/v15-14b-u2。
 新增 docs/validation/v15-14b-u3-capacity 內的本人決策摘錄、後繼 DDL 合成驗證及證據。
 
 U4 決策、傳輸格式與升版測試、錯誤提示測試和驗證證據見 docs/validation/v15-14b-u4。
+
+U5 核定、驗證證據與操作說明見 docs/validation/v15-14b-u5。新增 tests/android-full/u5_schema.py、trial_u5.py。
 
 ## Files Modified
 
@@ -69,6 +75,8 @@ vc24 的身分檢查、設定、匯出版本、原生跨版測試與 APK 驗證�
 本次相對 ed70fc61318c5027237e52400e04b11adb29c805 的清單及摘要見 docs/validation/v15-14b-u3-capacity/PRODUCT.sha256。
 
 原生對話、傳送、稽核、顯示與版本設定等檔案詳見 docs/validation/v15-14b-u4/PRODUCT.sha256。
+
+對話、核對畫面、錯誤提示、查核更新及測試的檔案和雜湊見 docs/validation/v15-14b-u5/PRODUCT.sha256。
 
 ## Files Deleted
 
@@ -92,6 +100,8 @@ vc23 拒絕建立新合成庫或新啟用。沿用既有授權與安裝，待核
 
 分析與資訊不足分開，當輪對應引文數量固定為選取與補充的實際數量。區分輸出不完整、服務限制、格式、來源、補充與語意。HTTP 400 不推測輸入長度。
 
+取消 Gemini 複述補充的要求。本人可核對原文及明選上次補充。回覆可用半形或全形問號、不同的暫時語氣。核對來源後恢復本人順序。
+
 ## Data Model Impact
 
 15004 SQL 未變，新增隔離的原生查核授權與用量紀錄，使用獨立 Keystore alias 及 no-backup 加密檔，無正文、不進資料庫或匯出。
@@ -101,6 +111,8 @@ vc23 拒絕建立新合成庫或新啟用。沿用既有授權與安裝，待核
 vc25 沿用 15004。新對話不建立永久 AI 封存。原版接受交易及既有摘要仍受原格式保護。另以全新記憶體資料庫驗證 15005，不放入 APK。
 
 既有 15004 欄位記錄新版對話協議 3，保留 1、2 的合法讀取，不改 DDL。
+
+沿用 15004，對話協議 4，保留原協議 2 和 3 的傳送紀錄，其他用途仍用 1。不新增個人補充保存欄位。
 
 ## Migration Impact
 
@@ -116,6 +128,8 @@ U1 A 例外只限本人在已綁定的 vc22 上安裝同簽章 vc23，無 DDL、
 
 無遷移。舊裝置更新需由本人核對。
 
+無資料遷移。以固定 vc26 測試程式建立合成資料，再由 vc27 開啟。
+
 ## Provenance Impact
 
 保留既有單筆來源、作者、引文、版本、交易和保存決定。匯出標示與應用版本一致。
@@ -130,11 +144,15 @@ U1 A 例外只限本人在已綁定的 vc22 上安裝同簽章 vc23，無 DDL、
 
 不自動重綁，不採用無法核對或部分結果。未留存被拒回覆或服務原始訊息。
 
+補充只取已核對的本人原文。模型不能代填或偽造。片刻和理解仍逐項核對來源、類型、版本與唯一引文。
+
 ## Historical Context Impact
 
 沒有增加可送出的歷史來源、未選內容或回送模型舊回答的用途。
 
 沿用 U3 本人明選及每輪明示範圍。
+
+沿用原對話至多三輪的範圍，不自動加入其他記錄、上輪補充或 AI 回覆。
 
 ## Consent Impact
 
@@ -152,6 +170,8 @@ U1 A 例外只限本人在已綁定的 vc22 上安裝同簽章 vc23，無 DDL、
 
 維持單次授權、待核對、48 次合計、原截止、零額外費用，不自動重送。
 
+每輪重新預覽與同意。僅限原裝置、原合成 15004、原截止、總計 48 次及零額外費用，無自動重送。
+
 ## Provider Transmission Impact
 
 只限 gemini-3.1-flash-lite，7 天共最多 48 次，台灣時間 2027-01-03 23:33 截止。未使用真實憑證、未呼叫模型、未新增費用。跨片刻輸入上限尚未證實，仍關閉外送。
@@ -163,6 +183,8 @@ Android 跨來源仍關閉。沒有外部 token 計數、模型呼叫、裝置�
 僅原安裝專屬 vc25 具 U3 實際 Gemini 接線。未傳本人資料，工程驗證沒有呼叫服務或使用本人額度。正式 14B 仍關閉。
 
 原裝置 U4 才有試驗接線。沒有真實 Gemini 呼叫或使用本人金鑰。
+
+僅當次勾選和已確認的內容可外送。移除回覆格式中對本人補充引文的要求。工程測試沒有呼叫 Gemini。
 
 ## Tests Added
 
@@ -182,6 +204,8 @@ U2 新增 vc23 固定合成問答重開、原授權下的已用 2 到 48 次及�
 
 三來源三輪、結構與錯誤分類、無重送、跨版原資料保全、手機提示與更新身分。
 
+三組各三輪的請求與回覆格式、重複字句與空白保真、錯配與偽造拒收、原版資料重開、安裝簽章及額度續用。
+
 ## Tests Executed
 
 實際執行型別、Vitest、Vite、原生篩選、JVM、獨立測試簽發、Chromium、鎖定 ARM64 Cargo、Gradle、lintVital、apksigner、aapt、嵌入資產、Drive 權限與摘要前後驗。
@@ -199,6 +223,8 @@ U2 身分測試先紅後綠，JVM、鎖定 host、跨版、TypeScript、Vitest�
 詳見 docs/validation/v15-14b-u3-capacity/README.md，包含首輪失敗、修正及最終證據。
 
 見 docs/validation/v15-14b-u4/README.md，保留前置失敗與檢查限制。
+
+見 docs/validation/v15-14b-u5/README.md 的項目、結果與限制。
 
 ## Verification Results
 
@@ -218,9 +244,11 @@ U3 容量修訂的原生選集 54 通過、3 忽略，另執行 vc24 重開 1 �
 
 U4 工程來源與交付見 docs/validation/v15-14b-u4。原生 57 通過，4 項忽略中另跑原 vc25 1 項通過。多來源三輪共 9 組、長文 7 組、前端 39 項、隔離瀏覽器 17 個檢查點、JVM、Android、17 項資產、簽章與 Drive 回讀通過。先前 exit 101 與瀏覽器逾時 exit 1 均收錄。0.4.7 vc26 53,350,192 bytes SHA-256 bfd79ad66f7a4e719a4f30e21a4ff64fc47e94a072c3a858eeb86d4fe8147dc5。原 vc25 保留，僅 owner。
 
+U5 原生選跑 57 通過，0 失敗，5 項舊版依賴預設略過，另跑 vc26 重開 1 項通過。9 輪合成傳輸與 7 組容量查核、Vitest 39 項、TypeScript、JVM、Chromium 12 加 6 項和 ARM64 APK 驗證通過。第一次畫面測試在非同步預覽未等候時失敗，加入元素等候並保留逐字斷言後通過。交付 0.4.8 vc27，53373996 bytes，SHA-256 8270ca47845d9e0d25cc6c2e9bbc7d4cbd5330f294cb6c578e65b399131356f2。Drive 擁有者限定及新舊檔案回讀通過。結果、限制及失敗見 docs/validation/v15-14b-u5/README.md。
+
 ## Manual Verification Required
 
-原 vc25 本人依 docs/validation/v15-14b-u4/README.md 核對更新、原用量及實機結果。僅合成資料。不得移除、清除或假定可降版。
+由本人依 docs/validation/v15-14b-u5/README.md 在原 vc26 裝置檢查更新、原期限與用量。僅限合成資料。若安裝要求移除原程式請停止。
 
 ## Documentation Updates
 
@@ -240,6 +268,8 @@ U3 決策、工程驗證範圍及後續門檻見 docs/validation/v15-14b-u3。
 
 U4 授權摘要、技術邊界、測試與實機步驟見 docs/validation/v15-14b-u4。
 
+U5 決策、原文使用及查核步驟見 docs/validation/v15-14b-u5。
+
 ## ADR Impact
 
 未改 ADR、架構或 Book Zero。保留 11B、14B 正式啟用、15B、16B、ADR-0013、R3 和 M2-D／036 限制。
@@ -250,6 +280,8 @@ U4 授權摘要、技術邊界、測試與實機步驟見 docs/validation/v15-14
 
 同一用途及資料邊界，不改 ADR 或既定啟用門檻。
 
+未變更 ADR、使用目的、資料信任根或啟用門檻。
+
 ## Deviations From Plan
 
 唯一提前發放例外為正式登記的 V15-FULL-14B-TRIAL A，受限本人查核檔案不代表完成候選。
@@ -259,6 +291,8 @@ U4 授權摘要、技術邊界、測試與實機步驟見 docs/validation/v15-14
 依本人新授權取消本機分詞及固定輸入上限，不再以分詞器阻擋試驗。
 
 核定 U4 A 僅追加一次 vc25 至 vc26 的本人查核更新。
+
+新增 U5 A 單次受限原地更新，未開放新裝置或延長試驗。
 
 ## Known Limitations
 
@@ -274,6 +308,8 @@ Drive vc23 檔案串流下載代理回覆 403。核對原固定簽章、父資�
 
 未重現本人歷史回覆，未以真實服務驗證，未執行裝置更新或本版 Windows canonical。
 
+未重播本人歷史外送或取得原始回覆。舊 APK 本次無法重新下載，以固定簽章證據及 Drive 雜湊對照。未做實機、真實 Gemini 或 Windows canonical 查核。
+
 ## Remaining Risks
 
 實際帳單與專案資格須本人核對。時鐘及授權依賴正常裝置、原生 Keystore 和本次唯一簽發環境。到期或無法確認即停止。本人仍須驗證實際服務行為。
@@ -281,6 +317,8 @@ Drive vc23 檔案串流下載代理回覆 403。核對原固定簽章、父資�
 模型可能拒絕較大請求、引文不唯一或角色不符，仍可能用掉一次。原截止與剩餘用量以本人裝置為準。
 
 實際模型可能無法完成、服務拒絕或回覆不符。實機須由本人逐次確認，失敗仍計入嘗試。
+
+服務仍可能拒絕、未完成或回傳不符資料來源的內容，須由本人確認實際體驗。
 
 ## Git State
 
@@ -300,6 +338,8 @@ U3 工程來源 113f1edfcbf13dca82d248194fbcf3d51113d3c6，工程證據 523c67a8
 
 U4 產品 be4d5a21a262f693ec0c9edc8ab29d7d8e199083，證據 40335db788ea6ef3958975c3a1bb093fe82f9fbe。
 
+U5 產品 b2415c8427f5e35e0312c18cb806d2b654d87aa3，證據 2ec98bc1eaa7faaf3fb9b7b5ca4cf58e740caa19。
+
 ## Engineer Completion Status
 
-implementation 持續中，受限更新待本人實機查核。正式 14B 未開啟。未宣告接受、完成、封存、合併或發版。
+implementation 持續中，U5 待本人實機查核。正式 14B 保留。未宣告接受、完成、封存、合併或發行。
