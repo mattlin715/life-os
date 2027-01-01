@@ -481,7 +481,7 @@ export function disclose(
             dialogue.notes.length && dialogue.notes.length+" 則本人補充"
           ].filter(Boolean).join("、")}。內容越多，可能消耗越多 AI 服務額度。</p>
           <small>每輪單獨確認。補充只用來釐清。送出後無法撤回。</small>
-          {dialogue.notes.map((note,i)=><article key={i} className="review-item"><strong>本人這次的補充</strong><p>{note}</p></article>)}
+          {dialogue.notes.map((note,i)=><article key={i} className="review-item"><strong>本人這次的補充</strong><p data-dialogue-note="" dir="auto">{note}</p></article>)}
         </>}
         <small>
           {packet.offline ? t.offline : "Google Gemini"} · {packet.model}
@@ -511,7 +511,7 @@ export function disclose(
             <small>
               {t.versions}{" "}
               {packet.sources.map((s) => s.pin.revision).join("、")} ·{" "}
-              {packet.purpose} · {dialogue ? 2 : 1}
+              {packet.purpose} · {dialogue ? packet.protocol : 1}
             </small>
           </div>
         </details>

@@ -1302,7 +1302,7 @@ async fn u3_capacity_exact_large_sources_views_and_export() {
 }
 
 #[tokio::test]
-async fn u4_three_moments_wire_and_clarification() {
+async fn u5_three_moments_wire_and_clarification() {
     let (_t, _p, owner) = fixture().await;
     let api = Api::new(owner);
     let mut picks = pins(&api).await;
@@ -1310,6 +1310,7 @@ async fn u4_three_moments_wire_and_clarification() {
     picks.push(json!({"id":m["result_id"],"revision":m["revision"]}));
     let mut p = action(&api,json!({"action":"dialogue","pins":picks,"independent":false})).await.unwrap();
     for n in 0..=2 {
+        assert_eq!(p["protocol"],4);
         let wire:Value = serde_json::from_str(p["body"].as_str().unwrap()).unwrap();
         let cfg = &wire["generationConfig"];
         assert!(cfg.get("maxOutputTokens").is_none());
@@ -1320,25 +1321,28 @@ async fn u4_three_moments_wire_and_clarification() {
         assert_eq!(schema["required"].as_array().unwrap().len(),props.as_object().unwrap().len());
         for bound in ["minItems","maxItems"] {
             assert_eq!(props["citations"][bound],3);
-            if n>0 { assert_eq!(props["note_quotes"][bound],n); }
-            else { assert!(props.get("note_quotes").is_none()); }
         }
-        // Exercise the same extraction and provenance checks as Android, including
-        // the first-turn omission of note_quotes. No model or network required.
+        assert!(props.get("note_quotes").is_none());
+        // Exercise the actual reply decoder with no model echo, shuffled source
+        // citations, a half-width question mark and two distinct tentative readings.
+        let first_alias = p["sources"][0]["alias"].clone();
         let answer = api.comparison.exchange(&api.owner,p["token"].as_str().unwrap(),"offline-lease",lease,|body|async move {
             let wire:Value=serde_json::from_str(&body).unwrap();
             let data:Value=serde_json::from_str(wire["contents"][0]["parts"][0]["text"].as_str().unwrap().rsplit_once('\n').unwrap().1).unwrap();
-            let citations:Vec<_>=data["sources"].as_array().unwrap().iter().map(|s|
+            assert_eq!(data["dialogue"]["notes"].as_array().unwrap().len(), n);
+            let citations:Vec<_>=data["sources"].as_array().unwrap().iter().rev().map(|s|
                 json!({"alias":s["alias"],"kind":s["kind"],"quote":s["text"]})).collect();
-            let mut reply=json!({"result":"dialogue","observation":"原文寫了不同場合。","hypothesis":"可能與場合有關。",
-                "alternative":"可能與當時的時間有關。","basis":"只依選取文字。","unknown":"仍缺當時的背景。",
-                "question":"當時有什麼不同？","citations":citations});
-            if n>0 { reply["note_quotes"]=data["dialogue"]["notes"].clone(); }
+            let reply=json!({"result":"dialogue","observation":"原文寫了不同場合。","hypothesis":"也許與場合有關。",
+                "alternative":"或許與當時的時間有關。","basis":"只依選取文字。","unknown":"仍缺當時的背景。",
+                "question":"當時有什麼不同?  ","citations":citations});
             let mut envelope=service_envelope();
             envelope["candidates"][0]["content"]["parts"][0]["text"]=json!(reply.to_string());
             Ok(envelope.to_string().into_bytes())
         }).await.unwrap();
         assert_eq!(answer["citations"].as_array().unwrap().len(),3);
+        assert_eq!(answer["citations"][0]["alias"],first_alias);
+        assert!(answer.get("note_quotes").is_none());
+        assert!(answer.get("notes").is_none());
         if n<2 {
             p=action(&api,json!({"action":"clarify","token":p["token"],"note":format!("第 {n} 次補充"),"include_previous":n>0})).await.unwrap();
         }
@@ -1370,7 +1374,7 @@ async fn u4_reply_failures_are_distinct_without_retry_or_retention() {
     let doc=api.snapshot(None).await.unwrap();
     for row in doc["comparisonAttempts"].as_array().unwrap() {
         for key in ["harness","prompt","evaluator","output_version"] {
-            assert_eq!(row[key],3);
+            assert_eq!(row[key],4);
         }
     }
     assert_eq!(doc["comparisonAttempts"].as_array().unwrap().len(),4);

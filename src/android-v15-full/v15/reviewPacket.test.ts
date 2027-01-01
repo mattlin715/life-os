@@ -122,7 +122,7 @@ it("binds the exact dialogue round, authorship, role and chosen notes to the dis
         purpose:"tension_review", sources:items.slice(0,2),range:undefined,
         dialogue:{...turn, author:"user",role:"clarification",...change}
       }),
-      ...turn,
+      ...turn, protocol:4,
       purpose:"tension_review", sources:sources.slice(0,2),
       ...metadata
     };
@@ -136,6 +136,7 @@ it("binds the exact dialogue round, authorship, role and chosen notes to the dis
   ]) expect(check(mismatch)).toBe(false);
   expect(check({}, {notes:["替換"]})).toBe(false);
   expect(check({}, {round:2})).toBe(false);
+  expect(check({}, {protocol:3})).toBe(false);
 });
 
 it.each(["長段中文。", "Long English passage. ", "日本語の原文。", "中文\nEnglish 日本語 🐈"])(
@@ -168,7 +169,7 @@ it.each(["長段中文。", "Long English passage. ", "日本語の原文。", "
         sources: rows,
         dialogue: { ...turn, author: "user", role: "clarification" },
       });
-      const shown = { ...request, ...turn, purpose, sources: visible, offline: false };
+      const shown = { ...request, ...turn, protocol:4, purpose, sources: visible, offline: false };
       return matchesDisclosure(shown, selected, purpose, undefined, turn);
     }
     expect(verify()).toBe(true);

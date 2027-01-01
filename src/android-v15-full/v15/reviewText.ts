@@ -367,19 +367,14 @@ const labels = {
     "Gemini の分析に不足項目または形式の誤りがあります。",
   ),
   core_dialogue_sources: unused(
-    "Gemini 列出的出處數量、順序或類型與這次選取不符。",
-    "The source list did not match the selected items, order or types.",
-    "出典の件数、順番または種類が今回の選択と一致しません。",
+    "Gemini 列出的出處數量、來源或類型與這次選取不符。",
+    "The source list did not match the selected items or their types.",
+    "出典の件数、内容または種類が今回の選択と一致しません。",
   ),
   core_dialogue_quote: unused(
     "Gemini 的引文無法在對應的片刻或理解中逐字找到唯一出處。",
     "A quotation could not be matched exactly and uniquely to its source.",
     "引用箇所を元の記録内で一意に照合できませんでした。",
-  ),
-  core_dialogue_notes: unused(
-    "Gemini 的引文與這次分享的補充無法逐一核對。",
-    "Quotations did not match the shared clarifications.",
-    "今回共有した補足と引用を照合できませんでした。",
   ),
   core_dialogue_question: unused(
     "Gemini 沒有依格式提出一個完整的問題。",

@@ -13,6 +13,7 @@ type Source = {
   parent?: string;
 };
 type Packet = {
+  protocol?: number;
   round?: number;
   notes?: string[];
   token: string;
@@ -67,7 +68,7 @@ export function matchesDisclosure(
       const turn=payload.dialogue;
       if (!turn || range || Object.keys(turn).length!==4 ||
           turn.role!=="clarification" || turn.author!=="user" ||
-          turn.round!==dialogue.round || p.round!==dialogue.round ||
+          p.protocol!==4 || turn.round!==dialogue.round || p.round!==dialogue.round ||
           JSON.stringify(turn.notes)!==JSON.stringify(dialogue.notes) ||
           JSON.stringify(p.notes)!==JSON.stringify(dialogue.notes)) return false;
     } else if (payload.dialogue!==undefined || p.round!==undefined || p.notes!==undefined) return false;

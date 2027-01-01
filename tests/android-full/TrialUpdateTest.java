@@ -19,20 +19,21 @@ public final class TrialUpdateTest {
         long start = TrialPolicy.START;
         long updated = start + 5000;
         String pkg = "com.lifeos.review.v15.core";
-        TrialUpdate.requireUpdate(pkg,26,"0.4.7",start,updated,updated);
-        reject(() -> TrialUpdate.requireUpdate(pkg,26,"0.4.7",updated,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg,26,"0.4.7",start-1,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg,26,"0.4.7",start,updated,updated-1));
-        reject(() -> TrialUpdate.requireUpdate(pkg,25,"0.4.7",start,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg,26,"0.4.6",start,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg+".other",26,"0.4.7",start,updated,updated));
+        TrialUpdate.requireUpdate(pkg,27,"0.4.8",start,updated,updated);
+        reject(() -> TrialUpdate.requireUpdate(pkg,27,"0.4.8",updated,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,27,"0.4.8",start-1,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,27,"0.4.8",start,updated,updated-1));
+        reject(() -> TrialUpdate.requireUpdate(pkg,26,"0.4.8",start,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,27,"0.4.7",start,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg+".other",27,"0.4.8",start,updated,updated));
 
         reject(() -> TrialUpdate.requireUpdate(pkg,25,"0.4.6",start,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,26,"0.4.7",start,updated,updated));
         reject(() -> TrialUpdate.requireUpdate(pkg,23,"0.4.4",start,updated,updated));
         reject(() -> TrialUpdate.requireUpdate(pkg,22,"0.4.3",start,updated,updated));
         reject(() -> TrialUpdate.requireUpdate(pkg,24,"0.4.5",start,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg,27,"0.4.7",start,updated,updated));
-        reject(() -> TrialUpdate.requireUpdate(pkg,26,"0.4.7",start,TrialPolicy.END,TrialPolicy.END));
+        reject(() -> TrialUpdate.requireUpdate(pkg,28,"0.4.8",start,updated,updated));
+        reject(() -> TrialUpdate.requireUpdate(pkg,27,"0.4.8",start,TrialPolicy.END,TrialPolicy.END));
 
         String id = "a".repeat(32);
         var generator = KeyPairGenerator.getInstance("EC");
@@ -105,6 +106,6 @@ public final class TrialUpdateTest {
         reject(last::reserve);
         reject(() -> last.checkClock(TrialPolicy.END,8000,2));
         reject(() -> TrialUpdate.restore(prefix+"49|1"));
-        System.out.println("PASS vc26 with vc25 state and original vc22 sealed payload format, pending, restart, original clock and 2..48 continuity, "+refused+" refusals. Disposable test identity only.");
+        System.out.println("PASS vc27 with vc26 state and original vc22 sealed payload format, pending, restart, original clock and 2..48 continuity, "+refused+" refusals. Disposable test identity only.");
     }
 }

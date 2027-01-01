@@ -43,7 +43,7 @@ def check_dialogue(page, tap, press, ready, document, snapshot):
     # exactly one explicit button press and no real service call.
     for code, reason in [
         ('core_dialogue_format','分析欄位不完整'),
-        ('core_dialogue_sources','出處數量、順序或類型'),
+        ('core_dialogue_sources','出處數量、來源或類型'),
         ('core_dialogue_quote','逐字找到唯一出處'),
         ('core_output_capacity','生成回覆時達到輸出上限'),
     ]:
@@ -105,11 +105,19 @@ def check_dialogue(page, tap, press, ready, document, snapshot):
     start()
     expect(dialog).not_to_contain_text('合成容量測試草稿')
     send()
-    clarify('合成補充甲')
+    original = '  合成補充甲？合成補充甲？\n同じ  same 🌱  '
+    dialog.locator('textarea').fill(original)
+    press('查看下一輪分享內容')
+    assert dialog.locator('p[data-dialogue-note]').all_text_contents() == [original]
+    expect(dialog).not_to_contain_text('哪一個細節值得再確認')
     expect(dialog).to_contain_text('第 2 輪')
     assert len(document()['comparisonAttempts'])==3
     print('PASS second preview omits prior AI and waits for consent')
     send()
+    dialog.locator('summary').filter(has_text='核對原句與這次的補充').click()
+    assert dialog.locator('details p[data-dialogue-note]').all_text_contents() == [original]
+    expect(dialog).not_to_contain_text('引用原句')
+    print('PASS second reading shows exact personal note without model echo')
     expect(dialog.locator('input[type=checkbox]')).not_to_be_checked()
     clarify('合成補充乙')
     expect(dialog).to_contain_text('第 3 輪')
@@ -125,6 +133,8 @@ def check_dialogue(page, tap, press, ready, document, snapshot):
     ref=page.locator('[data-dialogue-reference]')
     ref.locator('summary').click()
     expect(ref).to_contain_text('合成補充乙')
+    expect(ref).not_to_contain_text('合成補充甲')
+    expect(ref).not_to_contain_text('引用原句')
     expect(ref).to_contain_text('哪一個細節值得再確認')
     editor.fill('自己寫的合成內容')
     snapshot('writing')

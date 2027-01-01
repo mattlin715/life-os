@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { reviewText } from "./v15/reviewText";
 
 const failures = [
-  "core_dialogue_sources", "core_dialogue_quote", "core_dialogue_notes",
+  "core_dialogue_sources", "core_dialogue_quote",
   "core_dialogue_question", "core_dialogue_hypotheses", "core_dialogue_prose",
   "core_dialogue_envelope", "core_dialogue_blocked", "core_dialogue_format",
   "core_output_capacity",

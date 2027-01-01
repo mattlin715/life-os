@@ -193,7 +193,7 @@ impl Packet {
         Ok(p)
     }
     fn protocol(&self) -> i64 {
-        if self.dialogue.is_some() { 3 } else { 1 }
+        if self.dialogue.is_some() { 4 } else { 1 }
     }
     fn validate(&self) -> Result<(), MigrationError> {
         if let Some(turn) = &self.dialogue {
@@ -381,9 +381,9 @@ impl Reply {
         }
     }
     fn parse(p: &Packet, raw: &str) -> Result<Self, MigrationError> {
-        let result: Self = serde_json::from_str(raw).map_err(|_| invalid())?;
+        let mut result: Self = serde_json::from_str(raw).map_err(|_| invalid())?;
         if p.dialogue.is_some() {
-            match &result {
+            match &mut result {
                 Self::Dialogue(reply) => reply.check(p)?,
                 Self::Insufficient {} => (),
                 _ => return Err(invalid()),
@@ -571,11 +571,11 @@ async fn commit_with_fault(
 }
 
 // 14B is closed. Neither a renderer flag nor a saved preference can open it.
-// Only the explicitly built vc26 library and the matching Android trial
+// Only the explicitly built vc27 library and the matching Android trial
 // bridge may present U3. The Java trial still checks identity before I/O.
 pub(super) fn dialogue_enabled() -> bool {
     cfg!(all(test,not(target_os="android"))) ||
-        (cfg!(target_os="android") && option_env!("LIFE_OS_FOUNDER_U4") == Some("vc26"))
+        (cfg!(target_os="android") && option_env!("LIFE_OS_FOUNDER_U5") == Some("vc27"))
 }
 pub(super) const ENABLED: bool = cfg!(all(test, not(target_os = "android")));
 #[derive(Deserialize)]
@@ -973,7 +973,7 @@ fn check_candidate(t: &Ticket, body: &str) -> Result<(), MigrationError> {
 
 #[cfg(all(test, not(target_os = "android")))]
 fn example_body(p: &Packet) -> String {
-    if let Some(turn) = &p.dialogue {return dialogue::example(p,turn);}
+    if p.dialogue.is_some() {return dialogue::example(p);}
     if p.window.is_some() {
         return period::example(p);
     }

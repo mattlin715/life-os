@@ -22,7 +22,11 @@ function Reading({ reply, packet, moments, ideas, done }) {
               <p>{quote}</p>
               <small>{packet.sources[i].body}</small>
             </article>)}
-          {packet.notes.map((n,i)=><article key={i}>我的補充 · {n}<p>引用原句「{reply.note_quotes[i]}」</p></article>)}
+          {packet.notes.map((note,i)=>
+            <article key={i} className="review-item">
+              <strong>我的補充</strong>
+              <p data-dialogue-note="" dir="auto">{note}</p>
+            </article>)}
         </details>
         <p>{reply.hypothesis}</p>
         <p>{reply.alternative}</p>
@@ -37,7 +41,7 @@ function Reading({ reply, packet, moments, ideas, done }) {
       </label>
       {packet.round === 2 && <label className="check">
         <input type="checkbox" checked={previous} onChange={e=>carry(e.target.checked)}/>
-        也附上上次的補充「{packet.notes[0]}」
+        也附上上次的補充「<span data-dialogue-note="" dir="auto">{packet.notes[0]}</span>」
       </label>}
       <button className="primary" disabled={!note.trim()}
         onClick={()=>done({note,previous})}>查看下一輪分享內容</button>
@@ -93,11 +97,11 @@ export async function dialogue(root,panel,moments,ideas,keepNote) {
         if(reply.result==="insufficient") return choice;
         const check=await comparison("read_dialogue",{token});
         if(!check.current || stopped || document.hidden) return;
-        return {...choice,reference:{reply,items,notes,until:opened+900000}};
+        return {...choice,reference:{reply,items,notes:packet.notes,until:opened+900000}};
       }
       if(!choice.note?.trim() || !reply.question || round===3) return;
       draft=choice.note;
-      notes=choice.previous ? [...notes,choice.note] : [choice.note];
+      notes=choice.previous ? [...packet.notes,choice.note] : [choice.note];
       command="clarify";
       data={token,note:choice.note,include_previous:choice.previous};
     }

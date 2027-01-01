@@ -644,8 +644,8 @@ async fn check_previous_profile(env_name: &str, version: &str, digest: &str) {
         assert_eq!(result["ok"], true, "{}", result["code"]);
         result["value"].clone()
     };
-    if version=="0.4.6" {
-        // Create a real protocol-2 receipt with the old binary. No DB patching.
+    if matches!(version, "0.4.6" | "0.4.7") {
+        // Create a real prior dialogue receipt with the old binary. No DB patching.
         let mut invoke = |request:Value| call("v15_core",json!({"request":request}));
         let mut pins = Vec::new();
         for content in ["合成排練時先確認順序","合成演出時先換了順序"] {
@@ -662,14 +662,14 @@ async fn check_previous_profile(env_name: &str, version: &str, digest: &str) {
         invoke(json!({"op":"comparison","request":{"action":"reject","token":token,"confirmed":true}}));
     }
     let mut before = call("fixture_full_export",json!({"confirmed":true}));
-    if version=="0.4.6" {
-        assert_eq!(before["comparisonAttempts"][0]["harness"],2);
+    if matches!(version, "0.4.6" | "0.4.7") {
+        assert_eq!(before["comparisonAttempts"][0]["harness"],if version=="0.4.7" {3} else {2});
         assert_eq!(before["comparisonAttempts"][0]["outcome"],"rejected");
     }
     assert_eq!(before["application"]["version"], version);
     assert_eq!(before["manifest"]["counts"]["attempts"], 2);
-    if matches!(version, "0.4.5" | "0.4.6") {
-        // The U2 and U3 fixtures generated both attempts after the question upgrade.
+    if matches!(version, "0.4.5" | "0.4.6" | "0.4.7") {
+        // The U2 through U4 fixtures generated both attempts after the question upgrade.
         let attempts = before["attempts"].as_array().unwrap();
         assert_eq!(attempts.len(), 2);
         for (purpose, prompt) in [("question","core.single.zh-Hant.3"), ("feedback","core.single.zh-Hant.2")] {
@@ -697,14 +697,14 @@ async fn check_previous_profile(env_name: &str, version: &str, digest: &str) {
     let files = snapshot(&profile,version);
     let api = Api::new(p0_restart_entry(&root).await.unwrap());
     let mut after = portability::bundle(&api.owner, before["exportedAt"].as_str().unwrap()).await.unwrap();
-    assert_eq!(after["application"]["version"], "0.4.7");
+    assert_eq!(after["application"]["version"], "0.4.8");
     for doc in [&mut before, &mut after] {
         doc["application"].as_object_mut().unwrap().remove("version");
         doc["manifest"].as_object_mut().unwrap().remove("bundleDigest");
     }
     assert!(before == after, "unexpected change in exported graph");
     drop(api);
-    assert_eq!(snapshot(&profile,"vc26"), files);
+    assert_eq!(snapshot(&profile,"vc27"), files);
 }
 
 #[tokio::test]
@@ -719,4 +719,11 @@ async fn core_update_reopens_vc24_without_rewriting_or_rebinding() {
 async fn core_update_reopens_vc25_without_rewriting_or_rebinding() {
     check_previous_profile("LIFE_OS_VC25_TEST_BINARY", "0.4.6",
         "89c64a132b9b86cab34eae04a905925f58d4c52ea447e5115a9975a9df6ef5fa").await;
+}
+
+#[tokio::test]
+#[ignore = "requires the verified vc26 host fixture"]
+async fn core_update_reopens_vc26_without_rewriting_or_rebinding() {
+    check_previous_profile("LIFE_OS_VC26_TEST_BINARY", "0.4.7",
+        "382d2a60aef6e967cda6d88e878e8523e6e3327b3a00860242d95a520c5524f3").await;
 }

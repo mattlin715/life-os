@@ -176,7 +176,12 @@
   overflow: auto;
   overflow-wrap: anywhere;
 }
-#life-os-v15 [data-writing-reference] p { white-space: pre-wrap; }
+#life-os-v15 [data-writing-reference] p,
+#life-os-v15 [data-dialogue-note],
+#life-os-v15 [data-dialogue-reference] p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 #life-os-v15 [data-ai-directions] [aria-pressed="true"] {
   background: var(--soft);
   border-color: var(--ink);
