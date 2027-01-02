@@ -5,10 +5,10 @@ Status: in_progress
 - Sprint ID: v15-android-core-experience
 - Artifact schema: 1.0
 - Authoring role: senior_product_engineer
-- Repository HEAD implemented: db775d76542b96d076b5e18539d4dcfefd623914
+- Repository HEAD implemented: 097d4c8f55d589236f887a19db67f23abfe6da39
 - Working-tree digest implemented: 26192cb490b4e07f11a113b9e218e7a6db110179666643bf9ef7598dc54b0a6e
 - Created at: 2026-12-19T21:39:32.179177+00:00
-- Updated at: 2027-01-02T11:03:30.000Z
+- Updated at: 2027-01-02T14:46:06.000Z
 
 ## Implementation Summary
 
@@ -32,6 +32,8 @@ U2 工程查核處理本人提出的三個操作問題。僅實作來源與驗�
 
 本人完成原裝置 0.4.8／vc27 實機查核（原地更新與 U5 第二輪修正 OK）後，核定 5 項體驗改進規格（含方案 5-A 與純口語外部討論文字），授權於 Antigravity 接續實作與離線工程驗證。決策原文與邊界見 docs/validation/v15-14b-ux-relief/FOUNDER_DECISION.md。未變更版號、簽章、試驗期限或額度。
 
+依本人核定脫離舊 Codex 簽署環境，新增完全隔離之獨立合成測試目標 Life OS Lab（com.lifeos.review.v15.lab，首版 0.5.0／vc1），採用專屬 Private 簽署 Repo（mattlin715/life-os-lab-signer）與 GitHub Actions Encrypted Secrets 進行長期非 production 簽署；原 Life OS Core（0.4.8／vc27）與舊 0.3.15／vc16 維持完全不動。決策原文與邊界見 docs/validation/v15-14b-lab/FOUNDER_DECISION.md。
+
 ## Existing System Areas Inspected
 
 核對 sequence 80、原始 11B 與 14B 受限提案、本人核定、單一 writer、App 及建置身分、原生授權、前景生命週期、外送與出處、Gradle 與簽章及受限資料夾權限。
@@ -43,6 +45,8 @@ vc25 同意、對話請求、原生驗證、傳送紀錄、前景補充、狀態
 vc26 對話請求、傳送與收回票據、引用、補充顯示、失敗復原、舊版紀錄及查核授權。
 
 vc27 實機回饋後之多輪上限、多來源手動起草、前景參考渲染、Android 敏感剪貼簿與 64 筆 a_operation_receipts 收據結案路徑。
+
+Life OS Lab 隔離需求涉及之 Cargo feature、a_f1_host 資料庫身分、full_mobile／full_compare／full_portability、prepare-android-a-gradle.py、PrivateTools／panels／activity UI 及 Private Repo 簽署工作流程邊界。
 
 ## Files Added
 
@@ -63,6 +67,8 @@ U4 決策、傳輸格式與升版測試、錯誤提示測試和驗證證據見 d
 U5 核定、驗證證據與操作說明見 docs/validation/v15-14b-u5。新增 tests/android-full/u5_schema.py、trial_u5.py。
 
 UX Relief 新增 src/android-v15-full/v15/externalChat.ts、externalChat.test.ts、src/android-v15-a/Results.test.tsx 及 docs/validation/v15-14b-ux-relief。
+
+Life OS Lab 新增 src-tauri/schema/schema_lab_15004.sql、capabilities/v15-lab.json、tauri.android-lab.conf.json、android-lab/{LabPolicy.java,NativeLab.java}、tests/android-full/{LabPolicyTest.java,manifest_lab.py,lab_apk.py} 及 docs/validation/v15-14b-lab/{FOUNDER_DECISION.md,PRODUCT.sha256,README.md,verification.txt}。
 
 ## Files Modified
 
@@ -85,6 +91,8 @@ vc24 的身分檢查、設定、匯出版本、原生跨版測試與 APK 驗證�
 對話、核對畫面、錯誤提示、查核更新及測試的檔案和雜湊見 docs/validation/v15-14b-u5/PRODUCT.sha256。
 
 UX Relief 修改 Rust 對話／比較／草稿／反思／IPC／外掛、v15 前端介面、Results 收據與測試，完整 28 檔與雜湊見 docs/validation/v15-14b-ux-relief/PRODUCT.sha256。
+
+Life OS Lab 修改 Cargo.toml、a_f1_host.rs、full_mobile.rs、full_compare.rs、full_portability.rs、full_local_tests.rs、scripts/prepare-android-a-gradle.py、PrivateTools.tsx、activity.mjs 與 panels.jsx，完整 19 檔清單與雜湊見 docs/validation/v15-14b-lab/PRODUCT.sha256。
 
 ## Files Deleted
 
@@ -112,6 +120,8 @@ vc23 拒絕建立新合成庫或新啟用。沿用既有授權與安裝，待核
 
 UX Relief 改採每滿 3 輪軟性停頓並支援「把我的補充記成新片刻」；新增純口語單向「整理成討論文字」（預設勾選「附上『陪我釐清、不下定論』的討論提醒」、敏感剪貼簿、生產 UI 零「鏡子／鏡像」）；寫理解頁維持空白並新增標題／內文提示、零 AI 帶入本人起筆、多來源手動起草與「這次先不留下理解」；前景參考區改為作者與輪次對照時間軸；驗證提交後自動結案收據並於 Results 提供 p4_* 中文名稱與批次清除已完成收據，同時完整保留 F1 未確認安全鎖。
 
+Life OS Lab（com.lifeos.review.v15.lab，0.5.0／vc1）支援以 fresh_entry::entry_with_hook 全新初始化並與舊 Core 並存；取消依賴舊環境私鑰的 7 天離線 ECDSA grant 與 48 次強制截止鎖，改採 LabPolicy／NativeLab 鎖定長期非 production 憑證 SHA-256、非除錯、禁備份、ARM64、崩潰安全 pending 待核對鎖與累計送出次數紀錄。Lab UI 顯示獨立合成測試文案；Core（0.4.8／vc27）行為與文案完全不變。
+
 ## Data Model Impact
 
 15004 SQL 未變，新增隔離的原生查核授權與用量紀錄，使用獨立 Keystore alias 及 no-backup 加密檔，無正文、不進資料庫或匯出。
@@ -125,6 +135,8 @@ vc25 沿用 15004。新對話不建立永久 AI 封存。原版接受交易及�
 沿用 15004，對話協議 4，保留原協議 2 和 3 的傳送紀錄，其他用途仍用 1。不新增個人補充保存欄位。
 
 沿用 15004 DDL（未改），對話協議升為 5 並保留既有 2、3、4 紀錄可讀；前景對話時間軸僅存 RAM，不新增持久化欄位或匯出欄位。
+
+Life OS Lab 新增獨立 src-tauri/schema/schema_lab_15004.sql（DDL SHA-256 9f46182b0fa3f46e0bb06601fd3189c6ff9c8d1094aee9881fe704d6f4268d04；OBJECT_HASH 03a744e68ef0d9b7ab2d7feac9a3becf31598818382bbae6ad41fe5f98ac31ef）、v15-lab-15004-synthetic.db／.v15-lab-15004.lock／LEAF=v15-lab、contract_id=life-os/android-v15-lab/schema-3 與獨立 Keystore 別名／加密檔（lifeos-v15-lab-api-wrap-v1／v15-lab-api-key-v1.enc、lifeos-v15-lab-usage-v1／v15-lab-usage-v1.enc）。schema_core_15004.sql（374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2）零更動。
 
 ## Migration Impact
 
@@ -144,6 +156,8 @@ U1 A 例外只限本人在已綁定的 vc22 上安裝同簽章 vc23，無 DDL、
 
 UX Relief 無 DDL 或資料遷移；以隔離測試驗證歷史協議 4 紀錄於協議 5 下可完整重開與讀取。
 
+Life OS Lab 為獨立 App ID 新安裝，不遷移、不讀取、不覆蓋舊 Core 0.4.8／vc27 或 0.3.15／vc16 資料。首啟以 fresh_entry::entry_with_hook 初始化；Core 維持 reopen_controlled_profile 拒絕空白目錄。
+
 ## Provenance Impact
 
 保留既有單筆來源、作者、引文、版本、交易和保存決定。匯出標示與應用版本一致。
@@ -162,6 +176,8 @@ UX Relief 無 DDL 或資料遷移；以隔離測試驗證歷史協議 4 紀錄�
 
 零 AI 帶入起筆維持純 user 署名；多來源手動起草維持 adopted_ai／assisted 誠實署名；前景時間軸不混入持久化證據；「把我的補充記成新片刻」零 AI 文本且須本人手動保存。
 
+Life OS Lab 沿用相同來源出處、逐字引文、簽名誠實與匯出隔離規則（匯出版本獨立取 LIFE_OS_LAB_VERSION 預設 0.5.0，Core 維持 0.4.8）。
+
 ## Historical Context Impact
 
 沒有增加可送出的歷史來源、未選內容或回送模型舊回答的用途。
@@ -171,6 +187,8 @@ UX Relief 無 DDL 或資料遷移；以隔離測試驗證歷史協議 4 紀錄�
 沿用原對話至多三輪的範圍，不自動加入其他記錄、上輪補充或 AI 回覆。
 
 解除 3 輪硬性封頂改採軟性停頓，仍不自動加入其他紀錄、未勾選之先前補充或任何先前 AI 回覆。
+
+Life OS Lab 與舊版 Core 完全隔離，不承接任何舊版紀錄或歷史回覆。
 
 ## Consent Impact
 
@@ -192,6 +210,8 @@ UX Relief 無 DDL 或資料遷移；以隔離測試驗證歷史協議 4 紀錄�
 
 第 4 輪以上及多來源手動起草均須每輪明示同意；外部「整理成討論文字」採明確隱私／模型訓練／剪貼簿風險揭露並由本人勾選項目、手動複製，無自動跳轉或外送。
 
+Life OS Lab 新安裝預設停用，程序重開後須本人重新開啟；無 7 天／48 次強制截止鎖，但維持本人 Gemini BYOK、每輪明示同意、合成測試限定、異常 pending 須人工核對及不自動重送。
+
 ## Provider Transmission Impact
 
 只限 gemini-3.1-flash-lite，7 天共最多 48 次，台灣時間 2027-01-03 23:33 截止。未使用真實憑證、未呼叫模型、未新增費用。跨片刻輸入上限尚未證實，仍關閉外送。
@@ -207,6 +227,8 @@ Android 跨來源仍關閉。沒有外部 token 計數、模型呼叫、裝置�
 僅當次勾選和已確認的內容可外送。移除回覆格式中對本人補充引文的要求。工程測試沒有呼叫 Gemini。
 
 對話協議 5 與多來源手動 view_draft 維持既定端點與模型，不回送先前 AI 回覆；外部討論文字僅為本機敏感剪貼簿整理，不連線外部服務；本輪工程驗證未呼叫真實 Gemini。
+
+Life OS Lab 仍關閉正式 14B，僅於 android-v15-lab 且編譯期綁定合法 64 位小寫 hex LIFE_OS_LAB_SIGNER_SHA256 時開放對話通道；本輪工程驗證未呼叫真實 Gemini。
 
 ## Tests Added
 
@@ -230,6 +252,8 @@ U2 新增 vc23 固定合成問答重開、原授權下的已用 2 到 48 次及�
 
 UX Relief 新增 externalChat.test.ts、Results.test.tsx、reviewPacket.test.ts 協議 5／第 4 與第 6 輪測試、Rust u5_soft_pause_receipt_cap_and_multi_source_draft（35 輪超過 64 筆收據自動結案＋多來源起草＋舊協議 4 相容）、u5_schema.py 4 輪驗證及 phone_dialogue.py 軟性停頓／外部討論文字／時間軸／零 AI 起筆／補充記成片刻／安全退出端對端測試。
 
+Life OS Lab 新增 LabPolicyTest.java（82 項負向檢查）、manifest_lab.py、lab_apk.py 及 full_local_tests.rs 之 cfg-gated Lab 身分與跨 App 隔離斷言。
+
 ## Tests Executed
 
 實際執行型別、Vitest、Vite、原生篩選、JVM、獨立測試簽發、Chromium、鎖定 ARM64 Cargo、Gradle、lintVital、apksigner、aapt、嵌入資產、Drive 權限與摘要前後驗。
@@ -251,6 +275,8 @@ U2 身分測試先紅後綠，JVM、鎖定 host、跨版、TypeScript、Vitest�
 見 docs/validation/v15-14b-u5/README.md 的項目、結果與限制。
 
 UX Relief 詳見 docs/validation/v15-14b-ux-relief/README.md 與 verification.txt。
+
+Life OS Lab 詳見 docs/validation/v15-14b-lab/README.md 與 verification.txt。
 
 ## Verification Results
 
@@ -274,11 +300,15 @@ U5 原生選跑 57 通過，0 失敗，5 項舊版依賴預設略過，另跑 vc
 
 UX Relief（Antigravity Linux VM 離線驗證）：TypeScript 0 錯誤、Vitest 12 檔 80 項通過、Vite 建置通過、JVM TrialPolicyTest／TrialUpdateTest 通過；隔離 Linux Native comparison_tests／full_local_tests／full_disclosure／reflection／p2／p4 全部通過（含 35 輪超過 64 筆收據自動結案、多來源起草與協議 4 重開相容）；u5_schema.py（12 組 4 輪）與 isolated_selection.py 通過；Chromium 5 項流程（dialogue／views／draft／thoughts／verify，使用 /tmp 複本指向 Playwright 官方沙盒 Chromium 且保留 chromium_sandbox=True）全部通過；非交付用 Android aarch64 cargo check、Gradle compileDebugJavaWithJavac（33 tasks，於 /tmp init script 使用 Google GCS 官方 Maven Central 鏡像快取）與 manifest.py（0.4.8 vc27）通過；schema_core_15004.sql SHA-256 一致、生產 UI 零「鏡子／鏡像」、verify_handoff.py 與 ai-workflow.mjs validate 通過。詳見 docs/validation/v15-14b-ux-relief/verification.txt。
 
+Life OS Lab（Antigravity Linux VM 離線驗證）：tsc 0 錯誤、Vitest 12 檔 80 項通過、Vite 建置通過（131 modules）；JVM TrialPolicyTest（62）、TrialUpdateTest（350）與 LabPolicyTest（82）全數通過；隔離 Linux Native Rust Core（android-v15-full）4/4 與 Lab（android-v15-lab）4/4 通過；Lab 0.5.0／vc1 aarch64 cargo check、prepare-android-a-gradle.py --lab（isMinifyEnabled = false、usesCleartextTraffic = "false"）、Gradle compileReleaseJavaWithJavac（33 tasks，/tmp GCS 官方 Maven Central 鏡像快取）與 manifest_lab.py 通過；Core 0.4.8／vc27 aarch64 cargo check、--full、processDebugManifest（8 tasks）與 manifest.py 通過；核心不變量與零「鏡子／鏡像」掃描通過。詳見 docs/validation/v15-14b-lab/verification.txt。
+
 ## Manual Verification Required
 
 由本人依 docs/validation/v15-14b-u5/README.md 在原 vc26 裝置檢查更新、原期限與用量。僅限合成資料。若安裝要求移除原程式請停止。
 
 vc27 原地更新與 U5 第二輪修正已由本人於原裝置確認 OK。本輪 UX Relief 尚未簽署交付新版 APK；待本人先核定下一版實機驗證 APK 簽章路徑（原簽署環境原地更新 vc27 → vc28 或獨立 App ID 長期非 production 簽署備援）與版本放行條件後，再進行實機手動查核。
+
+Life OS Lab 後續手動操作：由本人於本機電腦產生長期非 production keystore（lifeos-v15-lab.jks），將 5 項 Secrets 填入專屬 Private 簽署 Repo mattlin715/life-os-lab-signer，手動觸發 workflow_dispatch 建置與下載 APK，並與未動之 Core 0.4.8／vc27 並存安裝完成首啟設定與實機查核。
 
 ## Documentation Updates
 
@@ -302,6 +332,8 @@ U5 決策、原文使用及查核步驟見 docs/validation/v15-14b-u5。
 
 UX Relief 決策原文、檔案雜湊清單與離線驗證紀錄見 docs/validation/v15-14b-ux-relief。
 
+Life OS Lab 決策原文、19 檔雜湊清單與雙模式離線驗證紀錄見 docs/validation/v15-14b-lab。
+
 ## ADR Impact
 
 未改 ADR、架構或 Book Zero。保留 11B、14B 正式啟用、15B、16B、ADR-0013、R3 和 M2-D／036 限制。
@@ -316,6 +348,8 @@ UX Relief 決策原文、檔案雜湊清單與離線驗證紀錄見 docs/validat
 
 UX Relief 未變更 ADR、Constitution、Book Zero、15004 DDL 或正式 14B／15B／16B 門檻。
 
+Life OS Lab 未變更 ADR、Constitution、Book Zero、schema_core_15004.sql 或正式 14B／15B／16B 門檻；獨立簽署與隔離目標係依 ANDROID_SIGNING.md 備援路徑與本人核定辦理。
+
 ## Deviations From Plan
 
 唯一提前發放例外為正式登記的 V15-FULL-14B-TRIAL A，受限本人查核檔案不代表完成候選。
@@ -329,6 +363,8 @@ UX Relief 未變更 ADR、Constitution、Book Zero、15004 DDL 或正式 14B／1
 新增 U5 A 單次受限原地更新，未開放新裝置或延長試驗。
 
 UX Relief 僅完成核定 5 項體驗改進之原始碼實作與離線工程驗證，未建置或簽署交付 APK，未延長試驗或變更簽章身分。
+
+Life OS Lab 依本人決策停止依賴舊 Codex 簽署端，改由專屬 Private Repo mattlin715/life-os-lab-signer 之 GitHub Actions Encrypted Secrets 執行長期非 production 簽署；本 VM 未產生或接觸私鑰、未簽署交付 APK。release buildType 維持 isMinifyEnabled = false 以符合已驗證之 Core 非混淆執行期行為並保留 DEX 檢查標記。
 
 ## Known Limitations
 
@@ -348,6 +384,8 @@ Drive vc23 檔案串流下載代理回覆 403。核對原固定簽章、父資�
 
 UX Relief 未呼叫真實 Gemini、未接實機、未簽署交付 APK、未執行 Windows canonical 或需外部主機夾具之 core_update_reopens_vc22..vc26；Android 敏感剪貼簿視覺遮罩與既有 64 筆收據實機清除體感待實機驗證；本 Antigravity VM 不持有原 APK 簽署私鑰。
 
+Life OS Lab 尚未執行真實 Gemini 呼叫、實機安裝、已簽 Release APK 產出（待本人填入 Secrets 後執行首次 workflow_dispatch）、Windows canonical scripts/verify.ps1 或需外部主機夾具之 core_update_reopens_vc22..vc26；VM 直連 Maven Central 遭遇 HTTP 429，暫用 Google GCS 官方鏡像於 /tmp init script（未提交至 repo）。
+
 ## Remaining Risks
 
 實際帳單與專案資格須本人核對。時鐘及授權依賴正常裝置、原生 Keystore 和本次唯一簽發環境。到期或無法確認即停止。本人仍須驗證實際服務行為。
@@ -359,6 +397,8 @@ UX Relief 未呼叫真實 Gemini、未接實機、未簽署交付 APK、未執�
 服務仍可能拒絕、未完成或回傳不符資料來源的內容，須由本人確認實際體驗。
 
 原試驗期限將於台灣時間 2027-01-03 23:33 到期，且原簽署環境長期可用性尚未定案；下一版實機交付須由本人明確擇定原簽署端原地更新或獨立 App ID 備援方案。
+
+Life OS Lab 長期 keystore 私鑰保管與備份責任由本人承擔（若遺失 keystore，未來將無法原地更新 com.lifeos.review.v15.lab）；解除 7 天／48 次強制截止後，須由本人自行留意 Google AI Studio 免費額度與帳單設定。
 
 ## Git State
 
@@ -380,8 +420,10 @@ U4 產品 be4d5a21a262f693ec0c9edc8ab29d7d8e199083，證據 40335db788ea6ef39589
 
 U5 產品 b2415c8427f5e35e0312c18cb806d2b654d87aa3，證據 2ec98bc1eaa7faaf3fb9b7b5ca4cf58e740caa19。
 
-Antigravity 接手交接 d962410d2029caaae7bc264a84bacaf7062924bb；UX Relief 產品 a995efc4f2f80b5024eba923413201167f93c279，離線證據 db775d76542b96d076b5e18539d4dcfefd623914。
+Antigravity 接手交接 d962410d2029caaae7bc264a84bacaf7062924bb；UX Relief 產品 a995efc4f2f80b5024eba923413201167f93c279，離線證據 db775d76542b96d076b5e18539d4dcfefd623914，序列 106 登記 731f8124b1cb16d6acd86502716efb32b126301f。
+
+Life OS Lab 產品 8778c25a6e55f32018a07a4f211482bab73022c6，離線證據 097d4c8f55d589236f887a19db67f23abfe6da39。
 
 ## Engineer Completion Status
 
-implementation 持續中，UX Relief 原始碼與離線驗證已就緒並推進正式紀錄，待本人核定下一版實機驗證 APK 簽章路徑與放行條件。正式 14B 保留。未宣告接受、完成、封存、合併或發行。
+implementation 持續中，Life OS Lab（com.lifeos.review.v15.lab，0.5.0／vc1）原始碼、隔離契約與離線雙模式驗證已完成並推進正式紀錄，待本人於本機建立長期 keystore、填入專屬 Private 簽署 Repo mattlin715/life-os-lab-signer 之 Secrets 並觸發首次已簽 APK 建置。正式 14B 保留。未宣告接受、完成、封存、合併或發行。
