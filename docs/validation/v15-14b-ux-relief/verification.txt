@@ -1,0 +1,50 @@
+V15-14B-UX-RELIEF Offline Engineering Verification Log
+Date (UTC): 2027-01-02
+Branch: codex/v15-android-full-experience
+Product Commit: a995efc4f2f80b5024eba923413201167f93c279
+Base Handoff Commit: d962410d2029caaae7bc264a84bacaf7062924bb
+Toolchain: Node v24.24.0, pnpm 11.10.0, Rust 1.96.1 (+ aarch64-linux-android), JDK 21.0.13, Python 3.12.16, Playwright 1.65.2, jsonschema 4.26.0, Android SDK 36, Build Tools 36.0.0, NDK 30.0.16248370, Gradle 8.14.3
+
+1. TypeScript, Vitest, Vite Build, Pure JVM Trial Tests
+   - pnpm exec tsc --noEmit -> exit 0 (0 errors)
+   - pnpm exec vitest run src/android-v15-full src/android-v15-a --maxWorkers=1 --minWorkers=1 -> exit 0 (12 files, 80 tests passed)
+   - pnpm exec vite build --mode android-v15-full --outDir <tmp>/dist-full -> exit 0 (131 modules transformed)
+   - TrialPolicyTest -> PASS (62 negative checks, ephemeral test issuer only)
+   - TrialUpdateTest -> PASS (vc27 with vc26 state & vc22 sealed format, 350 refusals, disposable test identity only)
+
+2. Isolated Linux Native Rust & Schema / Selection Checks
+   - tests/android-full/host.sh extraction: Cargo.lock SHA-256 e6145add05f98275418855333189b9501387a8ed842295cde24822031892e880 OK
+   - comparison_tests::* (incl. u3_*, u4_*, u5_three_moments_wire_and_clarification, u5_soft_pause_receipt_cap_and_multi_source_draft): ALL PASS
+     * Verified 35 consecutive dialogue rounds (70 p4_consume/p4_settle commits > 64-row receipt cap) with 0 unacknowledged p4_consume/p4_settle rows remaining
+     * Verified multi-source manual view_draft end-to-end save and auto-acknowledgment
+     * Verified historical protocol-4 (harness=4) p4_attempt row coexists cleanly with protocol-5 rows across reopen
+   - full_local_tests::*, full_disclosure::*, reflection::*, p2_*, p4_*: ALL PASS
+   - python3 tests/android-full/u5_schema.py <native-bin> -> PASS (3 source sets x 4 rounds = 12 runs, protocol 5, harness 5, no note_quotes)
+   - python3 tests/android-full/isolated_selection.py <native-bin> -> PASS
+
+3. Chromium Headless Walkthroughs (5/5 PASS)
+   - Environment note: Ubuntu 24.04 has no /usr/bin/chromium deb package; repo tests/android-full/review_station.py was left unmodified and an isolated /tmp copy pointed only executable_path to Playwright's official Chromium (/opt/ms-playwright/chromium-1255/chrome-linux64/chrome) with chromium_sandbox=True preserved.
+   - --dialogue -> PASS (soft pause at round 3, round 4 continuation, plain-language external discussion modal with zero 鏡子/鏡像, structured author/round timeline, zero-AI insert-own-words, placeholders, draft-example/skip-meaning visibility, background clear, 0 dialogue body in export)
+   - --views -> PASS (views-only & mixed dialogue, save personal clarification into compose without AI text or auto-save, update view, skip-meaning unsaved draft confirmation)
+   - --draft -> PASS (7/7 multi-source draft adoption/undo/back-invalidation/save checks)
+   - --thoughts -> PASS (all single-moment Q&A, structured writingReference, followup, retention, error, trial-status checks)
+   - --verify -> PASS (phone_native.py: 40 export sections, 5 terminal reply losses / F1 lost-ack recovery, repeated discard, terms, 3 languages, 320px/24px accessibility)
+
+4. Non-Deliverable Android Compile & Manifest Check (LIFE_OS_FOUNDER_U5 unset)
+   - cargo check --offline --locked -j 2 --manifest-path src-tauri/Cargo.toml --target aarch64-linux-android --no-default-features --features android-v15-full --lib -> exit 0
+   - ./gradlew --offline --no-daemon --max-workers=2 -I <tmp>/gcs-mirror.init.gradle -Pkotlin.compiler.execution.strategy=in-process :app:compileDebugJavaWithJavac -> BUILD SUCCESSFUL (33 tasks, including CorePlugin.java copySensitive)
+     * Environment note: Direct Maven Central returned Cloudflare HTTP 429 from this GCE VM; Gradle offline cache was populated via Google's official GCS Maven Central mirror using a temporary /tmp init script (nothing committed to repo).
+   - tests/android-full/manifest.py -> PASS (Core 0.4.8 vc27, debugging disabled, no new permissions, backup disabled, local WebView ACL verified)
+
+5. Governance & Invariant Checks
+   - schema_core_15004.sql SHA-256: 374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2 (OK, unchanged)
+   - Production Android UI scan (src/android-v15-full/, src/android-v15-a/, excluding *.test.*): 0 occurrences of 鏡子/鏡像
+   - Protected files unchanged: schema_core_15004.sql, tauri.android-full.conf.json, TrialPolicy.java, TrialUpdate.java, NativeTrial.java
+   - python3 docs/handoffs/v15-antigravity/verify_handoff.py -> PASS (vc22-vc27, 129 hashes)
+   - node scripts/ai-workflow.mjs validate -> PASS
+
+6. Explicitly Not Run / Outside Scope
+   - No real Gemini API calls, no real device operations, no deliverable APK build/signing, no private key access/export/transfer.
+   - No Windows canonical scripts/verify.ps1 run on this Linux VM.
+   - No external-fixture core_update_reopens_vc22..vc26 tests.
+   - 4 unrelated filesystem_safety/init_repair tests in the broad 345-test lib run failed under Linux VM filesystem semantics (unrelated to these edits).
