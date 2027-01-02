@@ -5,17 +5,16 @@ use super::*;
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Turn {
-    pub(super) round: u8,
+    pub(super) round: u16,
     pub(super) notes: Vec<String>,
 }
 
 impl Turn {
     pub(super) fn check(&self, p: &Packet) -> Result<(), MigrationError> {
         let valid_notes = match self.round {
+            0 => false,
             1 => self.notes.is_empty(),
-            2 => self.notes.len() == 1,
-            3 => matches!(self.notes.len(), 1 | 2),
-            _ => false,
+            r => !self.notes.is_empty() && self.notes.len() <= usize::from(r - 1),
         };
         if !valid_notes
             || self.notes.iter().any(|n| !text(n))
@@ -220,7 +219,7 @@ impl Session {
                 let last = prior.p.dialogue.as_ref().ok_or_else(stale)?;
                 if !prior.consumed
                     || prior.raw.is_none()
-                    || last.round >= 3
+                    || last.round == u16::MAX
                     || (include_previous && last.notes.is_empty())
                 {
                     return Err(stale());

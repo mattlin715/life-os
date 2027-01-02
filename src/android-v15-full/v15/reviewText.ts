@@ -291,7 +291,7 @@ const labels = {
   ],
   purgeYes: ["確認清除", "Confirm clearing", "消去を確定"],
   removeYes: ["確認刪除", "Confirm deletion", "削除を確定"],
-  draftHelp: ["試試 AI 協助起草", "Try an AI draft", "AI で下書きする"],
+  draftHelp: ["請 AI 協助起草一份初稿", "Try an AI draft", "AI で下書きする"],
   draftHeading: ["AI 起草的寫法", "AI draft", "AI の下書き"],
   dismissDraft: ["先不用這個寫法", "Dismiss this draft", "この下書きを閉じる"],
   noEdit: [

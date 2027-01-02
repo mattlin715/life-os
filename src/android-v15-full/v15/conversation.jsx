@@ -24,9 +24,15 @@ export function conversation(root, phone, records) {
     reading = {...value, id:e.id};
     expiry = setTimeout(forget, Math.max(0, value.until-performance.now()));
   }
+  function ownNotes(e) {
+    if (!reading || e?.id !== reading.id || document.hidden || performance.now() >= reading.until) {
+      return [];
+    }
+    return reading.userNotes?.length ? [...reading.userNotes] : [...(reading.notes || [])];
+  }
   function showReference(st,screen,e) {
     if (!reading) return;
-    const {items,reply,notes,id,until}=reading;
+    const {items,reply,notes,turns,id,until}=reading;
     const data=records();
     if (st.page!=="meaning" || e?.id!==id || document.hidden || performance.now()>=until ||
       items.some(pin=>![...data.moments,...data.insights].some(row=>
@@ -34,25 +40,109 @@ export function conversation(root, phone, records) {
       forget();
       return;
     }
+    const turnList = turns?.length
+      ? turns
+      : [{ round: 1, newNote: null, sentNotes: notes || [], reply }];
     const box=document.createElement("details");
     box.dataset.dialogueReference="";
     const head=document.createElement("summary");
-    head.textContent="參考這次的原文與 AI 觀察";
+    head.textContent=`參考這次的原文與對話脈絡（共 ${turnList.length} 輪）`;
     box.append(head);
-    for(const line of [...items.map(item=>item.text),...notes.map(n=>"我的補充 · "+n),
-      "AI 的暫時觀察",reply.observation,reply.hypothesis,reply.alternative,reply.basis,reply.unknown,reply.question]){
+
+    const body=document.createElement("div");
+    body.className="stack";
+
+    // Section 1: Collapsible selected sources with explicit kind badges
+    const srcFold=document.createElement("details");
+    srcFold.className="ref-sources";
+    const srcHead=document.createElement("summary");
+    srcHead.textContent=`本次選取的原文（${items.length} 筆）`;
+    srcFold.append(srcHead);
+    const srcStack=document.createElement("div");
+    srcStack.className="stack";
+    items.forEach((item, idx) => {
+      const card=document.createElement("article");
+      card.className="ref-card ref-user";
+      card.dataset.refAuthor="user";
+      const badge=document.createElement("div");
+      badge.className="ref-badge";
+      const isView = item.id?.startsWith("u_");
+      badge.textContent=`本人 · ${isView ? "當時的理解" : "片刻"} ${idx + 1}${item.title ? " · " + item.title : ""}`;
       const p=document.createElement("p");
-      p.textContent=line;
-      box.append(p);
+      p.dir="auto";
+      p.textContent=item.text;
+      card.append(badge, p);
+      srcStack.append(card);
+    });
+    srcFold.append(srcStack);
+    body.append(srcFold);
+
+    // Section 2: Chronological round-by-round timeline separating User vs AI
+    const timeline=document.createElement("div");
+    timeline.className="ref-timeline";
+    const addField=(parent, label, value)=>{
+      if (!value) return;
+      const lbl=document.createElement("div");
+      lbl.className="ref-section-label";
+      lbl.textContent=label;
+      const p=document.createElement("p");
+      p.dir="auto";
+      p.textContent=value;
+      parent.append(lbl, p);
+    };
+    let noteCount = 0;
+    for (const turn of turnList) {
+      const userNote = turn.newNote ?? (turn.round === 1 && turn.sentNotes?.length ? turn.sentNotes[0] : null);
+      if (userNote) {
+        noteCount += 1;
+        const uCard=document.createElement("article");
+        uCard.className="ref-card ref-user";
+        uCard.dataset.refAuthor="user";
+        uCard.dataset.refRound=String(turn.round);
+        const uBadge=document.createElement("div");
+        uBadge.className="ref-badge";
+        uBadge.textContent=`本人 · 第 ${noteCount} 次補充（帶入第 ${turn.round} 輪）`;
+        const up=document.createElement("p");
+        up.dataset.dialogueNote="";
+        up.dir="auto";
+        up.textContent=userNote;
+        uCard.append(uBadge, up);
+        if (turn.sentNotes?.length > 1) {
+          const carryNote=document.createElement("small");
+          carryNote.textContent=`本輪同時附帶先前 ${turn.sentNotes.length - 1} 則補充。`;
+          uCard.append(carryNote);
+        }
+        timeline.append(uCard);
+      }
+      const aCard=document.createElement("article");
+      aCard.className="ref-card ref-ai";
+      aCard.dataset.refAuthor="ai";
+      aCard.dataset.refRound=String(turn.round);
+      const aBadge=document.createElement("div");
+      aBadge.className="ref-badge";
+      aBadge.textContent=`AI 暫時觀察 · 第 ${turn.round} 輪`;
+      aCard.append(aBadge);
+      if (turn.reply?.result === "dialogue") {
+        addField(aCard, "觀察", turn.reply.observation);
+        addField(aCard, "可能讀法一", turn.reply.hypothesis);
+        addField(aCard, "可能讀法二", turn.reply.alternative);
+        addField(aCard, "依據與不確定", [turn.reply.basis, turn.reply.unknown].filter(Boolean).join(" "));
+        addField(aCard, "AI 想問你的問題", turn.reply.question);
+      } else {
+        const p=document.createElement("p");
+        p.textContent="這些內容還不足以支持觀察。";
+        aCard.append(p);
+      }
+      timeline.append(aCard);
     }
+    body.append(timeline);
+    box.append(body);
     screen.querySelector("#v15-meaning-text")?.before(box);
   }
   function active(e) {
     return !!current && current.id === e?.id;
   }
-  function clear(e) {
-    if (!e || reading?.id===e.id) forget();
-    if (e && !active(e)) return;
+  function clearSessionOnly() {
     epoch++;
     clearTimeout(timer);
     const previous = current;
@@ -81,6 +171,11 @@ export function conversation(root, phone, records) {
       }
       void call("ai_cancel", { token: previous.token }).catch(() => {});
     }
+  }
+  function clear(e) {
+    if (!e || reading?.id===e.id) forget();
+    if (e && !active(e)) return;
+    clearSessionOnly();
   }
   function leave() {
     if (!document.hidden) return;
@@ -186,7 +281,7 @@ export function conversation(root, phone, records) {
     }
   }
   async function offerDraft(e) {
-    clear();
+    clearSessionOnly();
     const n = epoch,
       opened = performance.now();
     const pins = [...e.sources, ...e.bases].map(({ id, revision }) => ({
@@ -219,7 +314,8 @@ export function conversation(root, phone, records) {
         document.hidden ||
         n !== epoch
       ) {
-        clear();
+        if (document.hidden) clear();
+        else clearSessionOnly();
         return;
       }
       const result = await draftStep(() =>
@@ -234,21 +330,23 @@ export function conversation(root, phone, records) {
           ).noDraft;
           phone().render();
         }
-        clear();
+        if (document.hidden) clear();
+        else clearSessionOnly();
         return;
       }
       clearTimeout(timer);
       current.result = result;
       timer = setTimeout(
         () => {
-          clear();
+          clearSessionOnly();
           phone().render();
         },
         Math.max(0, 86400000 - (performance.now() - opened)),
       );
       return result;
     } catch (error) {
-      clear();
+      if (document.hidden) clear();
+      else clearSessionOnly();
       throw error;
     }
   }
@@ -486,7 +584,7 @@ export function conversation(root, phone, records) {
     if (act === "draft-example") {
       if (e.adoption) return;
       if (e.type === "review") {
-        if (!records().local.comparisonEnabled || active(e)) return;
+        if ((!records().local.comparisonEnabled && !records().local.dialogueEnabled) || active(e)) return;
         const draft = await offerDraft(e);
         if (draft) {
           e.previewDraft = draft.text;
@@ -525,7 +623,7 @@ export function conversation(root, phone, records) {
           return;
         await comparison("reject", { token: current.token, confirmed: true });
       }
-      clear(e);
+      clearSessionOnly();
       e.previewDraft = "";
       api.render();
       return;
@@ -562,7 +660,7 @@ export function conversation(root, phone, records) {
         e.meaningDraft = e.beforeAiDraft.text;
         e.assisted = e.beforeAiDraft.assisted;
         e.beforeAiDraft = null;
-        clear(e);
+        clearSessionOnly();
       }
       e.adoption = selected;
       e.previewDraft = "";
@@ -577,7 +675,9 @@ export function conversation(root, phone, records) {
     act,
     decorate,
     reference,
+    ownNotes,
     clear,
+    clearSessionOnly,
     destroy,
     retain,
     invalidate,

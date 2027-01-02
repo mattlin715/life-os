@@ -67,6 +67,11 @@ pub(crate) enum Command {
         confirmed: bool,
     },
     #[cfg(target_os = "android")]
+    CopySensitive {
+        text: String,
+        confirmed: bool,
+    },
+    #[cfg(target_os = "android")]
     Credential {
         action: crate::full_mobile::Action,
     },

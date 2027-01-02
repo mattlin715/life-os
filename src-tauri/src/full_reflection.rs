@@ -607,6 +607,7 @@ async fn commit(owner: &Owner, token: &str, action: Action) -> Result<(), Migrat
     if receipt.state != "committed_current" {
         return Err(fail("core_reflection_unconfirmed"));
     }
+    let _ = owner.acknowledge(&receipt.op_id, true).await;
     Ok(())
 }
 impl Session {

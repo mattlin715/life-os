@@ -44,6 +44,7 @@ enum State {
     Stored,
     Empty,
     Written,
+    Copied,
     Cancelled,
 }
 
@@ -59,6 +60,9 @@ pub(crate) fn credential(app: &tauri::AppHandle, action: Action) -> Result<Value
 }
 pub(crate) fn document(app: &tauri::AppHandle, doc: Value) -> Result<Value, String> {
     call(app, "document", json!({"document":doc.to_string()}))
+}
+pub(crate) fn copy_sensitive(app: &tauri::AppHandle, text: &str) -> Result<Value, String> {
+    call(app, "copySensitive", json!({"text":text}))
 }
 
 // Never returned from a renderer invoke. Native-only plugin has no ACL grant.

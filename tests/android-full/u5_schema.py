@@ -32,13 +32,13 @@ def save(request):
     assert receipt["state"] == "committed_current"
     return {"id":receipt["result_id"], "revision":receipt["revision"]}
 
-NOTES = ["  排練？排練？\n一樣  一樣 🐈  ", "  也許？\nTwice? もう一度？  "]
+NOTES = ["  排練？排練？\n一樣  一樣 🐈  ", "  也許？\nTwice? もう一度？  ", "  第四輪再補充一次。  "]
 
 def scenario(picks):
     packet = invoke("comparison",request=dict(action="dialogue",pins=picks,independent=False))
-    for notes in range(3):
+    for notes in range(4):
         assert packet["offline"] and packet["round"] == notes+1
-        assert packet["protocol"] == 4
+        assert packet["protocol"] == 5
         wire=json.loads(packet["body"])
         data=json.loads(wire["contents"][0]["parts"][0]["text"].rsplit("\n",1)[1])
         assert data["dialogue"]["notes"] == packet["notes"] == NOTES[:notes]
@@ -61,7 +61,7 @@ def scenario(picks):
                 assert not rules.is_valid(dict(reply, **{key:items[:-1]}))
         assert not rules.is_valid(dict(reply,unexpected="多餘"))
         print("PASS",len(picks),"sources",notes,"clarifications, exact counts and complete fields",flush=True)
-        if notes<2:
+        if notes<3:
             packet = invoke("comparison",request=dict(action="clarify",token=token,
                 note=NOTES[notes],include_previous=notes>0))
     invoke("comparison",request=dict(action="reject",token=token,confirmed=True))
@@ -79,7 +79,7 @@ try:
         scenario(picks)
     doc=invoke("inspect")
     attempts=doc["comparisonAttempts"]
-    assert len(attempts)==9 and all(a["harness"]==4 for a in attempts)
+    assert len(attempts)==12 and all(a["harness"]==5 for a in attempts)
     assert not doc["comparisonArchives"]
     assert all(json.dumps(n,ensure_ascii=False) not in json.dumps(doc,ensure_ascii=False) for n in NOTES)
 finally:

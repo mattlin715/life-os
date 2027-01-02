@@ -122,7 +122,7 @@ it("binds the exact dialogue round, authorship, role and chosen notes to the dis
         purpose:"tension_review", sources:items.slice(0,2),range:undefined,
         dialogue:{...turn, author:"user",role:"clarification",...change}
       }),
-      ...turn, protocol:4,
+      ...turn, protocol:5,
       purpose:"tension_review", sources:sources.slice(0,2),
       ...metadata
     };
@@ -136,7 +136,39 @@ it("binds the exact dialogue round, authorship, role and chosen notes to the dis
   ]) expect(check(mismatch)).toBe(false);
   expect(check({}, {notes:["替換"]})).toBe(false);
   expect(check({}, {round:2})).toBe(false);
+  expect(check({}, {protocol:4})).toBe(false);
   expect(check({}, {protocol:3})).toBe(false);
+
+  for (const round of [4, 6]) {
+    const later = { round, notes: ["較早補充", "最新補充"] };
+    const p = {
+      ...packet({
+        purpose: "tension_review",
+        sources: items.slice(0, 2),
+        range: undefined,
+        dialogue: { ...later, author: "user", role: "clarification" },
+      }),
+      ...later,
+      protocol: 5,
+      purpose: "tension_review",
+      sources: sources.slice(0, 2),
+    };
+    expect(matchesDisclosure(p, selected, p.purpose, undefined, later)).toBe(true);
+  }
+  const zero = { round: 0, notes: [] as string[] };
+  const pZero = {
+    ...packet({
+      purpose: "tension_review",
+      sources: items.slice(0, 2),
+      range: undefined,
+      dialogue: { ...zero, author: "user", role: "clarification" },
+    }),
+    ...zero,
+    protocol: 5,
+    purpose: "tension_review",
+    sources: sources.slice(0, 2),
+  };
+  expect(matchesDisclosure(pZero, selected, pZero.purpose, undefined, zero)).toBe(false);
 });
 
 it.each(["長段中文。", "Long English passage. ", "日本語の原文。", "中文\nEnglish 日本語 🐈"])(
@@ -169,7 +201,7 @@ it.each(["長段中文。", "Long English passage. ", "日本語の原文。", "
         sources: rows,
         dialogue: { ...turn, author: "user", role: "clarification" },
       });
-      const shown = { ...request, ...turn, protocol:4, purpose, sources: visible, offline: false };
+      const shown = { ...request, ...turn, protocol:5, purpose, sources: visible, offline: false };
       return matchesDisclosure(shown, selected, purpose, undefined, turn);
     }
     expect(verify()).toBe(true);

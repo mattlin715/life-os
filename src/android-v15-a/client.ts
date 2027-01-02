@@ -110,7 +110,14 @@ export type Operation = {
     | "ai_consume"
     | "ai_settle"
     | "ai_cleanup"
-    | "record_save";
+    | "record_save"
+    | "p4_consume"
+    | "p4_settle"
+    | "p4_accept"
+    | "p4_revise"
+    | "p4_remove"
+    | "p4_purge"
+    | "p4_cleanup";
   prepared_at: string;
   settled_at: string | null;
 };

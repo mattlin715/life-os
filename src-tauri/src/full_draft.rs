@@ -190,6 +190,9 @@ impl Session {
         let r = owner
             .submit(&handle, req, &api::clock()?, Fault::None)
             .await?;
+        if r.state == "committed_current" {
+            let _ = owner.acknowledge(&r.op_id, true).await;
+        }
         Ok(json!({"state":r.state,"op_id":r.op_id,"result_id":r.result_id,"revision":r.revision}))
     }
 }

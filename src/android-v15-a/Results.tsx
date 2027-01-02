@@ -36,6 +36,13 @@ const kinds: Record<Operation["kind"], string> = {
   moment_create_linked: "記下後來的事",
   moment_correct: "更正片刻",
   moment_delete: "刪除片刻",
+  p4_consume: "登記一次一起回看送出",
+  p4_settle: "記錄一起回看結果",
+  p4_accept: "接受這份觀察假設",
+  p4_revise: "修訂已接受的觀察",
+  p4_remove: "移除已接受的觀察",
+  p4_purge: "清除舊版觀察文字",
+  p4_cleanup: "清理到期的回看紀錄",
 };
 export function Results({
   operations,
@@ -50,35 +57,76 @@ export function Results({
   run: (f: () => Promise<unknown>) => void;
   busy: boolean;
 }) {
+  const pendingOps = operations.filter((o) => !terminal(o.view));
+  const terminalOps = operations.filter((o) => terminal(o.view));
   return (
     <fieldset disabled={busy}>
       <h1>確認保存結果</h1>
       <p>
-        確認只會移除這筆操作紀錄，已存的內容不會改變。查不到紀錄也不代表沒有保存。
+        確認只會移除操作收據，已存的片刻與理解不會改變。查不到紀錄也不代表沒有保存。
       </p>
-      {Array.from(flow.closures.entries())
-        .reverse()
-        .map(([op, state]) => (
-          <div className="panel" key={op} role="status">
-            {state === "closed"
-              ? "這次確認已完成，原保存結果不變。"
-              : state === "not_found"
-                ? "已查不到這筆確認紀錄，不能據此判定原內容未保存，也不會重建或重送。"
-                : state === "receipt_present"
-                  ? "紀錄仍在，請重新核對保存結果。"
-                  : "結案待確認。"}
-            {state !== "closed" && state !== "not_found" && (
-              <button onClick={() => run(() => flow.checkClosure(op))}>
-                查回結案狀態
-              </button>
+      {pendingOps.length > 0 ? (
+        <p role="note">
+          目前有 {pendingOps.length} 筆尚未確認的保存操作（可能是先前中斷）。請先核對標示「保存結果待確認」的項目，再繼續流程。
+        </p>
+      ) : terminalOps.length > 0 ? (
+        <p role="note">
+          這些是已完成保存的操作收據（共 {terminalOps.length} 筆，上限 64 筆）。收據滿了會暫時擋住新操作，你可以一次清除已完成的收據。
+        </p>
+      ) : null}
+      {terminalOps.length > 0 && (
+        <button
+          className="primary"
+          data-act="acknowledge-all-terminal"
+          onClick={() =>
+            run(async () => {
+              for (const op of terminalOps) {
+                await flow.closeReceipt(op.view);
+              }
+            })
+          }
+        >
+          全部已核對，一次清除已完成的紀錄（{terminalOps.length} 筆）
+        </button>
+      )}
+      {(() => {
+        const entries = Array.from(flow.closures.entries()).reverse();
+        const closedCount = entries.filter(([, s]) => s === "closed").length;
+        const otherEntries = entries.filter(([, s]) => s !== "closed");
+        return (
+          <>
+            {closedCount === 1 && (
+              <div className="panel" role="status">
+                這次確認已完成，原保存結果不變。
+              </div>
             )}
-          </div>
-        ))}
+            {closedCount > 1 && (
+              <div className="panel" role="status">
+                已完成確認並清除 {closedCount} 筆收據，原保存結果不變。
+              </div>
+            )}
+            {otherEntries.map(([op, state]) => (
+              <div className="panel" key={op} role="status">
+                {state === "not_found"
+                  ? "已查不到這筆確認紀錄，不能據此判定原內容未保存，也不會重建或重送。"
+                  : state === "receipt_present"
+                    ? "紀錄仍在，請重新核對保存結果。"
+                    : "結案待確認。"}
+                {state !== "not_found" && (
+                  <button onClick={() => run(() => flow.checkClosure(op))}>
+                    查回結案狀態
+                  </button>
+                )}
+              </div>
+            ))}
+          </>
+        );
+      })()}
       {!operations.length && <p>目前沒有待確認的操作紀錄。</p>}
       {operations.map((o) => (
         <section className="panel" key={o.view.op_id}>
           <small>
-            {date(o.prepared_at)} · {kinds[o.kind]}
+            {date(o.prepared_at)} · {kinds[o.kind] ?? "本機操作紀錄"}
           </small>
           <h2>{labels[o.view.state]}</h2>
           {o.view.result_id && (

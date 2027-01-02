@@ -262,6 +262,7 @@ export async function start(root) {
       block(req);
       return null;
     }
+    await client.acknowledge(r.op_id).catch(() => {});
     return r;
   }
   const local = (change) => commit({ kind: "local", change });
@@ -493,7 +494,7 @@ export async function start(root) {
       }
       const multi =
         e.type === "review" &&
-        records.local.comparisonEnabled &&
+        (records.local.comparisonEnabled || records.local.dialogueEnabled) &&
         e.sources.length > 0 &&
         e.sources.length + e.bases.length >= 2 &&
         e.sources.length + e.bases.length <= 32 &&
@@ -528,7 +529,7 @@ export async function start(root) {
         screen.querySelector('[data-act="draft-example"]')?.remove();
       if (
         e.type === "review" &&
-        records.local.comparisonEnabled &&
+        (records.local.comparisonEnabled || records.local.dialogueEnabled) &&
         prefs.locale !== "zh-TW"
       ) {
         const t = reviewText(prefs.locale);
@@ -602,7 +603,7 @@ export async function start(root) {
     ai.decorate(s, screen, e);
     if (locked()) {
       for (const node of screen.querySelectorAll(
-        "textarea,input,select,[data-act^=save-],[data-act^=discard-],[data-act^=confirm-],[data-act^=delete-],[data-act^=toggle-],[data-act^=angle-],[data-act^=try-],[data-act=unlink],[data-act=sources],[data-act=undo-discard],[data-act=draft-example],[data-act=reject-draft],[data-act=dismiss-draft],[data-act=apply-draft],[data-act=undo-draft],[data-act=terms]",
+        "textarea,input,select,[data-act^=save-],[data-act^=discard-],[data-act^=confirm-],[data-act^=delete-],[data-act^=toggle-],[data-act^=angle-],[data-act^=try-],[data-act=unlink],[data-act=sources],[data-act=undo-discard],[data-act=draft-example],[data-act=reject-draft],[data-act=dismiss-draft],[data-act=apply-draft],[data-act=undo-draft],[data-act=insert-own-words],[data-act=skip-meaning],[data-act=terms]",
       ))
         node.disabled = true;
       screen.prepend(button(screen, "receipts", "保存結果待確認"));
@@ -1171,11 +1172,25 @@ export async function start(root) {
         return;
       }
       case "start-review":
-        if (
-          records.local.preferences?.last_review_day !== day(new Date()) &&
-          !(await savePrefs({}, day(new Date())))
-        )
-          return;
+        if (records.local.preferences?.last_review_day !== day(new Date())) {
+          try {
+            if (!(await savePrefs({}, day(new Date())))) return;
+          } catch (err) {
+            if (!String(err).includes("a_receipt_capacity")) throw err;
+            notice(
+              "先前的操作收據已達 64 筆上限。請點「全部已核對，一次清除已完成的紀錄」清出空間，已存內容不會改變。",
+            );
+            await results();
+            if (locked()) return;
+            try {
+              if (!(await savePrefs({}, day(new Date())))) return;
+            } catch (retryErr) {
+              if (!String(retryErr).includes("a_receipt_capacity"))
+                throw retryErr;
+              return;
+            }
+          }
+        }
         return api.startTimeReview();
       case "observe-selected": {
         // Only the native gate can offer a comparison. Local reading stays independent.
@@ -1219,6 +1234,10 @@ export async function start(root) {
           prefs.locale,
           canDialogue,
         );
+        if (choice?.externalChat) {
+          await panels.externalChat(root, moments, ideas, []);
+          return;
+        }
         if (choice?.dialogue && canDialogue) {
           choice = await dialogue(root,panels.panel,moments,ideas, note=>{
             if (!document.hidden && st.page==="review-select") {
@@ -1226,7 +1245,32 @@ export async function start(root) {
               api.render();
             }
           });
-          if (!choice?.write || document.hidden) return;
+          if (document.hidden) return;
+          if (choice?.saveMomentNote) {
+            const noteText = (choice.notes || [])
+              .map((n) => n.trim())
+              .filter(Boolean)
+              .join("\n\n");
+            if (!noteText) return;
+            if (
+              (st.composer.text.trim() || st.composer.title.trim()) &&
+              !(await panels.ask(
+                root,
+                "用剛才的補充取代目前的片刻草稿？",
+                "你原本有一份尚未保存的片刻草稿。只有你親自按「留下這個片刻」才會保存，不會包含 AI 回覆。",
+                "取代並前往編輯",
+              ))
+            )
+              return;
+            st.composer = { ...empty(), text: noteText };
+            st.reviewPending = false;
+            api.nav(
+              "compose",
+              "已帶入剛才你自己的補充，可先修改再手動保存；保存後可去「回看」換組合一起看。",
+            );
+            return;
+          }
+          if (!choice?.write) return;
         }
         if (
           (choice?.compare && canCompare) ||
@@ -1289,6 +1333,53 @@ export async function start(root) {
         if (choice.reference) ai.reference(x,choice.reference);
         api.nav("meaning");
         if (choice.target) api.changeSaveMode(choice.target);
+        return;
+      }
+      case "insert-own-words": {
+        if (!e || e.type === "edit") return;
+        const notes = ai.ownNotes(e);
+        const own = notes.length ? notes.join("\n\n") : e.answer?.trim() || "";
+        if (!own) return;
+        if (
+          e.meaningDraft.trim() &&
+          e.meaningDraft.trim() !== own &&
+          !(await panels.ask(
+            root,
+            "用你剛才寫的內容取代目前文字？",
+            "只會帶入你自己輸入過的文字，不會呼叫 AI，也不會標記為 AI 起草。",
+            "帶入起筆",
+          ))
+        )
+          return;
+        if (e.adoption || e.previewDraft) ai.clearSessionOnly();
+        e.meaningDraft = own;
+        e.assisted = false;
+        e.adoption = false;
+        e.previewDraft = "";
+        e.beforeAiDraft = null;
+        api.render();
+        notice("已帶入你自己剛才寫的內容，可直接修改再決定要不要留下。");
+        root.querySelector("#v15-meaning-text")?.focus();
+        return;
+      }
+      case "skip-meaning": {
+        if (!e || e.type === "edit") return;
+        if (
+          e.meaningDraft.trim() &&
+          !(await panels.ask(
+            root,
+            "放棄未保存的理解草稿？",
+            "離開後這段未保存的理解草稿不會保留，原有的片刻與紀錄都會完整保留。若想稍後再寫，請改按上方「先到這裡」。",
+            "確認放棄並離開",
+          ))
+        )
+          return;
+        ai.clear(e);
+        e.closed = true;
+        st.explorationId = null;
+        if (st.entryId && api.M(st.entryId))
+          api.nav("entry", "這次先不留下理解，原有的片刻與紀錄都完整保留。");
+        else api.nav("home", "這次先不留下理解，原有的片刻與紀錄都完整保留。");
         return;
       }
       case "single-start":
@@ -1413,6 +1504,13 @@ export async function start(root) {
           (status ? "這次沒有送出。" + status : trialError[reason]));
         return;
       }
+      if (msg.includes("a_receipt_capacity")) {
+        notice(
+          "先前的操作收據已達 64 筆上限。請點「全部已核對，一次清除已完成的紀錄」清出空間，已存內容不會改變。",
+        );
+        await results();
+        return;
+      }
       notice(
         msg.includes("core_no_credential")
           ? "請先到設定輸入合成測試專用的 Gemini 金鑰。這次沒有送出。"
@@ -1429,7 +1527,7 @@ export async function start(root) {
     }
   }
   function back() {
-    const d = root.querySelector("dialog");
+    const d = [...root.querySelectorAll("dialog")].at(-1);
     if (d) {
       d.close();
       return;
@@ -1482,5 +1580,6 @@ export async function start(root) {
       ),
     canRetain: ai.canRetain,
     writingReply: ai.writingReply,
+    ownNotes: ai.ownNotes,
   });
 }

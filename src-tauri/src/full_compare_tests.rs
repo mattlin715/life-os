@@ -1184,11 +1184,18 @@ async fn u3_two_events_then_explicit_clarifications_only() {
     assert_eq!(c["round"],3);
     assert!(!c["body"].as_str().unwrap().contains("只剩三分鐘"));
     send(&api,&c["token"]).await.unwrap();
-    assert!(action(&api,next(&c["token"],"第四次",true)).await.is_err());
-    action(&api,json!({"action":"reject","token":c["token"],"confirmed":true})).await.unwrap();
+    let d=action(&api,next(&c["token"],"第四次",true)).await.unwrap();
+    assert_eq!(d["round"],4);
+    assert_eq!(d["notes"],json!(["上次換了搭檔","第四次"]));
+    let d_wire=d["body"].as_str().unwrap();
+    assert!(d_wire.contains("上次換了搭檔") && d_wire.contains("第四次"));
+    assert!(!d_wire.contains("只剩三分鐘"));
+    assert!(!d_wire.contains(answer["question"].as_str().unwrap()));
+    send(&api,&d["token"]).await.unwrap();
+    action(&api,json!({"action":"reject","token":d["token"],"confirmed":true})).await.unwrap();
     let doc=api.snapshot(None).await.unwrap();
-    assert_eq!(doc["comparisonAttempts"].as_array().unwrap().len(),3);
-    for value in ["只剩三分鐘","上次換了搭檔",answer["question"].as_str().unwrap()] {
+    assert_eq!(doc["comparisonAttempts"].as_array().unwrap().len(),4);
+    for value in ["只剩三分鐘","上次換了搭檔","第四次",answer["question"].as_str().unwrap()] {
         assert!(!doc.to_string().contains(value));
     }
     assert_eq!(doc["comparisonArchives"],json!([]));
@@ -1309,8 +1316,8 @@ async fn u5_three_moments_wire_and_clarification() {
     let m = save(&api,json!({"kind":"named","title":null,"moment":{"kind":"moment_create","content":"合成第三件事"}})).await;
     picks.push(json!({"id":m["result_id"],"revision":m["revision"]}));
     let mut p = action(&api,json!({"action":"dialogue","pins":picks,"independent":false})).await.unwrap();
-    for n in 0..=2 {
-        assert_eq!(p["protocol"],4);
+    for n in 0..=3 {
+        assert_eq!(p["protocol"],5);
         let wire:Value = serde_json::from_str(p["body"].as_str().unwrap()).unwrap();
         let cfg = &wire["generationConfig"];
         assert!(cfg.get("maxOutputTokens").is_none());
@@ -1343,7 +1350,7 @@ async fn u5_three_moments_wire_and_clarification() {
         assert_eq!(answer["citations"][0]["alias"],first_alias);
         assert!(answer.get("note_quotes").is_none());
         assert!(answer.get("notes").is_none());
-        if n<2 {
+        if n<3 {
             p=action(&api,json!({"action":"clarify","token":p["token"],"note":format!("第 {n} 次補充"),"include_previous":n>0})).await.unwrap();
         }
     }
@@ -1374,10 +1381,91 @@ async fn u4_reply_failures_are_distinct_without_retry_or_retention() {
     let doc=api.snapshot(None).await.unwrap();
     for row in doc["comparisonAttempts"].as_array().unwrap() {
         for key in ["harness","prompt","evaluator","output_version"] {
-            assert_eq!(row[key],4);
+            assert_eq!(row[key],5);
         }
     }
     assert_eq!(doc["comparisonAttempts"].as_array().unwrap().len(),4);
     assert_eq!(doc["comparisonArchives"],json!([]));
     assert!(!doc.to_string().contains("discarded-U4-body-8371"));
+}
+
+#[tokio::test]
+async fn u5_soft_pause_receipt_cap_and_multi_source_draft() {
+    let (_tmp, profile, owner) = fixture().await;
+    let api = Api::new(owner);
+    let picks = pins(&api).await;
+    // Run 35 sequential dialogue rounds (70 p4_consume + p4_settle commits),
+    // verifying verified receipts are auto-acknowledged and never hit the 64-row cap.
+    let mut p = action(&api, json!({"action":"dialogue","pins":picks,"independent":true})).await.unwrap();
+    for round in 1..=35u16 {
+        assert_eq!(p["round"], round);
+        assert_eq!(p["protocol"], 5);
+        let reply = send(&api, &p["token"]).await.unwrap();
+        assert_eq!(reply["result"], "dialogue");
+        if round < 35 {
+            p = action(&api, json!({
+                "action":"clarify",
+                "token":p["token"],
+                "note":format!("第 {round} 輪後補充"),
+                "include_previous":false
+            })).await.unwrap();
+        }
+    }
+    let ops = api.owner.operations().await.unwrap();
+    assert_eq!(
+        ops.iter().filter(|o| o.kind == "p4_consume" || o.kind == "p4_settle").count(),
+        0
+    );
+    // Verify multi-source manual view_draft works end-to-end and auto-acknowledges.
+    let draft_pkt = action(&api, json!({"action":"draft","pins":picks,"target":null})).await.unwrap();
+    let draft_reply = send(&api, &draft_pkt["token"]).await.unwrap();
+    assert_eq!(draft_reply["result"], "draft");
+    action(&api, json!({"action":"select_draft","token":draft_pkt["token"],"confirmed":true})).await.unwrap();
+    let saved_draft = action(&api, json!({
+        "action":"save_draft",
+        "token":draft_pkt["token"],
+        "confirmed":true,
+        "value":{
+            "kind":"u_create",
+            "title":"手動採用起草",
+            "body":"這是自己修改過的起草內容",
+            "sources":[
+                {"action":"add","source":picks[0]["id"],"revision":picks[0]["revision"],"role":"start"},
+                {"action":"add","source":picks[1]["id"],"revision":picks[1]["revision"],"role":"later"}
+            ]
+        }
+    })).await.unwrap();
+    assert_eq!(saved_draft["state"], "committed_current");
+    let ops_after = api.owner.operations().await.unwrap();
+    assert!(!ops_after.iter().any(|o| o.view.op_id == saved_draft["op_id"].as_str().unwrap()));
+    // Verify historical protocol-4 rows in p4_attempt remain valid across re-open.
+    drop(api);
+    let mut c = open(&profile.root.join(DB), false).await.unwrap();
+    let now = time::OffsetDateTime::now_utc().unix_timestamp();
+    raw_sql("BEGIN; INSERT INTO v5_compatibility_write_guard VALUES('fixture','fixture')")
+        .execute(&mut *c)
+        .await
+        .unwrap();
+    sqlx::query("INSERT INTO p4_attempt(id,consent,packet,digest,purpose,provider,model,locale,packet_version,harness,prompt,evaluator,safety,output_version,prepared,consumed,outcome,expiry) VALUES(?,?,?,?, 'tension_review','gemini','gemini-3.1-flash-lite','zh-TW',1,4,4,4,1,4,?,?,'uncertain',?)")
+        .bind(random_id("").unwrap())
+        .bind(random_id("").unwrap())
+        .bind(random_id("").unwrap())
+        .bind(sha256_hex(b"vc27-protocol-4-fixture"))
+        .bind(now)
+        .bind(now)
+        .bind(now + 2_592_000)
+        .execute(&mut *c)
+        .await
+        .unwrap();
+    raw_sql("DELETE FROM v5_compatibility_write_guard; COMMIT")
+        .execute(&mut *c)
+        .await
+        .unwrap();
+    c.close().await.unwrap();
+    let reopened = Api::new(admit(&profile, Recovery::Preserve).await.unwrap());
+    let doc = reopened.snapshot(None).await.unwrap();
+    let attempts = doc["comparisonAttempts"].as_array().unwrap();
+    assert_eq!(attempts.len(), 37);
+    assert!(attempts.iter().any(|a| a["harness"] == 4));
+    assert!(attempts.iter().any(|a| a["harness"] == 5));
 }

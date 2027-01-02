@@ -11,6 +11,13 @@ import { Results } from "../../android-v15-a/Results";
 import { Companion } from "../Companion";
 import { SourceReview } from "../../android-v15-a/SourceReview";
 import { client } from "../../android-v15-a/client";
+import { call as coreCall } from "./records";
+import {
+  DISCUSSION_REMINDER_LABEL,
+  EXTERNAL_CHAT_CLIPBOARD_NOTICE,
+  EXTERNAL_CHAT_PRIVACY_NOTICE,
+  formatDiscussionText,
+} from "./externalChat";
 
 export function panel(root, content, cancel = "上一頁", locale = "zh-TW") {
   return new Promise((resolve, reject) => {
@@ -315,6 +322,149 @@ function ChooseSources({ rows, initial, prior, done }) {
   );
 }
 
+function ExternalChatExport({ moments, ideas, clarifications }) {
+  const initialItems = [
+    ...moments.map((m, i) => ({
+      key: `m-${m.id}-${i}`,
+      kind: "moment",
+      label: m.title || `片刻 ${i + 1}`,
+      date: m.date,
+      text: m.text || "",
+    })),
+    ...ideas.map((idea, i) => ({
+      key: `v-${idea.id}-${i}`,
+      kind: "view",
+      label: idea.title || `我當時的理解 ${i + 1}`,
+      text: idea.text || "",
+    })),
+    ...clarifications.map((note, i) => ({
+      key: `c-${i}`,
+      kind: "clarification",
+      label: `我的補充 ${i + 1}`,
+      text: note || "",
+    })),
+  ].filter((item) => item.text.trim());
+  const [selected, setSelected] = useState(() =>
+    Object.fromEntries(initialItems.map((item) => [item.key, true])),
+  );
+  const [includeReminder, setIncludeReminder] = useState(true);
+  const [status, setStatus] = useState("");
+  const previewRef = React.useRef(null);
+  const chosen = initialItems.filter((item) => selected[item.key]);
+  const text = formatDiscussionText(chosen, includeReminder);
+
+  async function copyText() {
+    if (!text.trim()) return;
+    setStatus("");
+    try {
+      await coreCall("copy_sensitive", { text, confirmed: true });
+      setStatus(
+        "已複製討論文字（已標記敏感剪貼簿）。切換到外部聊天工具貼上後，建議記得清除剪貼簿。",
+      );
+      return;
+    } catch {
+      // Non-Android / offline review station fallback below.
+    }
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else if (previewRef.current) {
+        previewRef.current.focus();
+        previewRef.current.select();
+        document.execCommand("copy");
+      }
+      setStatus(
+        "已複製討論文字。切換到外部聊天工具貼上後，建議記得清除剪貼簿。",
+      );
+    } catch {
+      if (previewRef.current) {
+        previewRef.current.focus();
+        previewRef.current.select();
+      }
+      setStatus("無法自動寫入剪貼簿，請直接從上方文字框全選複製。");
+    }
+  }
+
+  return (
+    <>
+      <h2>整理成討論文字</h2>
+      <p className="setting-note">
+        帶去 ChatGPT、Gemini、Grok、Claude 等工具繼續聊。這一步只在裝置本機整理，不會連線或自動開啟外部網站。
+      </p>
+      <section className="external-chat-notice" data-external-chat-notice="">
+        <p>{EXTERNAL_CHAT_PRIVACY_NOTICE}</p>
+        <small>{EXTERNAL_CHAT_CLIPBOARD_NOTICE}</small>
+      </section>
+      <fieldset className="stack">
+        <legend>選擇要帶出去的本人文字</legend>
+        {initialItems.map((item) => (
+          <label className="check" key={item.key}>
+            <input
+              type="checkbox"
+              checked={!!selected[item.key]}
+              onChange={(ev) =>
+                setSelected((prev) => ({
+                  ...prev,
+                  [item.key]: ev.currentTarget.checked,
+                }))
+              }
+            />
+            <span>
+              <strong>
+                {item.kind === "moment"
+                  ? "片刻"
+                  : item.kind === "view"
+                    ? "我當時的理解"
+                    : "我的補充"}
+                {" · "}
+                {item.label}
+              </strong>
+              {item.date ? <small> ({item.date})</small> : null}
+            </span>
+          </label>
+        ))}
+        <label className="check">
+          <input
+            type="checkbox"
+            data-external-chat-reminder=""
+            checked={includeReminder}
+            onChange={(ev) => setIncludeReminder(ev.currentTarget.checked)}
+          />
+          <span>{DISCUSSION_REMINDER_LABEL}</span>
+        </label>
+      </fieldset>
+      <label className="stack">
+        <span>將複製的完整內容預覽</span>
+        <textarea
+          ref={previewRef}
+          readOnly
+          rows={8}
+          data-external-chat-preview=""
+          value={text}
+        />
+      </label>
+      <button className="primary" disabled={!text.trim()} onClick={copyText}>
+        複製討論文字
+      </button>
+      {status && <p role="status">{status}</p>}
+    </>
+  );
+}
+
+export function externalChat(root, moments, ideas, clarifications = []) {
+  return panel(
+    root,
+    () => (
+      <ExternalChatExport
+        moments={moments}
+        ideas={ideas}
+        clarifications={clarifications}
+      />
+    ),
+    "關閉",
+  );
+}
+
 export function previewReview(
   root,
   moments,
@@ -334,7 +484,7 @@ export function previewReview(
       <>
         <h2>{t.selection}</h2>
         <p className="setting-note">
-          {canDialogue ? "可以先看 AI 的觀察，再補充兩次。每輪都由你決定要不要送出。" : single
+          {canDialogue ? "可以先看 AI 的觀察，並依需要補充多輪。每輪都由你決定要不要送出。" : single
             ? "只選了這個片刻。你可以自己寫，或先查看與 AI 分享的內容。"
             : canCompare
               ? t.compareHint
@@ -419,6 +569,11 @@ export function previewReview(
             {t.edit}「{i.title}」
           </button>
         ))}
+        {(moments.length > 0 || ideas.length > 0) && (
+          <button onClick={() => done({ externalChat: true })}>
+            整理成討論文字
+          </button>
+        )}
       </>
     ),
     t.back,

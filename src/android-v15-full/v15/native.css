@@ -192,3 +192,69 @@
   min-width: 0;
   line-break: anywhere;
 }
+#life-os-v15 .soft-pause,
+#life-os-v15 .external-chat-notice {
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--action);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+}
+#life-os-v15 .draft-assist-btn {
+  font-size: 13px;
+  padding: 7px 11px;
+  min-height: 36px;
+  background: var(--soft);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  color: var(--ink);
+}
+#life-os-v15 .meaning-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#life-os-v15 [data-dialogue-reference] > .stack,
+#life-os-v15 .ref-timeline {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+#life-os-v15 .ref-card {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 11px 13px;
+  display: grid;
+  gap: 6px;
+}
+#life-os-v15 .ref-card.ref-user {
+  background: var(--surface);
+  border-left: 3px solid var(--action);
+}
+#life-os-v15 .ref-card.ref-ai {
+  background: var(--soft);
+  border-left: 3px solid var(--thread);
+}
+#life-os-v15 .ref-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-ink);
+  letter-spacing: 0.02em;
+}
+#life-os-v15 .ref-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-ink);
+  margin-top: 4px;
+}
+#life-os-v15 .ref-sources {
+  background: var(--tint);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+#life-os-v15 .ref-sources > .stack {
+  margin-top: 8px;
+  gap: 8px;
+}

@@ -475,12 +475,12 @@ export function disclose(
         <h2>{t.sharing}</h2>
         <p>{description}</p>
         {dialogue && <>
-          <strong>第 {dialogue.round} 輪 · 最多三輪</strong>
+          <strong>第 {dialogue.round} 輪</strong>
           <p data-share-count>這次將分享 {[
             count && count+" 個片刻", views && views+" 份理解",
             dialogue.notes.length && dialogue.notes.length+" 則本人補充"
-          ].filter(Boolean).join("、")}。內容越多，可能消耗越多 AI 服務額度。</p>
-          <small>每輪單獨確認。補充只用來釐清。送出後無法撤回。</small>
+          ].filter(Boolean).join("、")}。內容越多、輪次越多，可能消耗越多 AI 服務額度。</p>
+          <small>每輪單獨確認。補充只用來釐清，不會回送先前的 AI 回覆。送出後無法撤回。</small>
           {dialogue.notes.map((note,i)=><article key={i} className="review-item"><strong>本人這次的補充</strong><p data-dialogue-note="" dir="auto">{note}</p></article>)}
         </>}
         <small>

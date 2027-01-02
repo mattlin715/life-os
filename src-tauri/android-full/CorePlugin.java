@@ -2,9 +2,14 @@ package com.lifeos.review.v15.core.credentials;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipDescription;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
+import android.os.PersistableBundle;
 import android.text.InputType;
 import android.view.View;
 import android.view.WindowManager;
@@ -185,5 +190,28 @@ public final class CorePlugin extends Plugin {
                 end(call,"written");
             } catch (Exception ignored) { end(call,null); }
         }).start();
+    }
+
+    @Command public void copySensitive(Invoke call) {
+        if (!acquire(call)) return;
+        host.runOnUiThread(() -> {
+            try {
+                if (!foreground || host.isFinishing() || host.isDestroyed()) throw new SecurityException();
+                String text = call.getArgs().getString("text");
+                if (text == null || text.trim().isEmpty()) throw new IllegalArgumentException();
+                ClipboardManager manager = (ClipboardManager) host.getSystemService(Context.CLIPBOARD_SERVICE);
+                if (manager == null) throw new IllegalStateException();
+                ClipData clip = ClipData.newPlainText("Life OS 討論文字", text);
+                PersistableBundle extras = new PersistableBundle();
+                if (Build.VERSION.SDK_INT >= 33) {
+                    extras.putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true);
+                } else {
+                    extras.putBoolean("android.content.extra.IS_SENSITIVE", true);
+                }
+                clip.getDescription().setExtras(extras);
+                manager.setPrimaryClip(clip);
+                end(call, "copied");
+            } catch (Exception ignored) { end(call, null); }
+        });
     }
 }

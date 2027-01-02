@@ -68,7 +68,8 @@ export function matchesDisclosure(
       const turn=payload.dialogue;
       if (!turn || range || Object.keys(turn).length!==4 ||
           turn.role!=="clarification" || turn.author!=="user" ||
-          p.protocol!==4 || turn.round!==dialogue.round || p.round!==dialogue.round ||
+          !Number.isInteger(dialogue.round) || dialogue.round<1 ||
+          p.protocol!==5 || turn.round!==dialogue.round || p.round!==dialogue.round ||
           JSON.stringify(turn.notes)!==JSON.stringify(dialogue.notes) ||
           JSON.stringify(p.notes)!==JSON.stringify(dialogue.notes)) return false;
     } else if (payload.dialogue!==undefined || p.round!==undefined || p.notes!==undefined) return false;

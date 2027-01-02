@@ -193,7 +193,7 @@ impl Packet {
         Ok(p)
     }
     fn protocol(&self) -> i64 {
-        if self.dialogue.is_some() { 4 } else { 1 }
+        if self.dialogue.is_some() { 5 } else { 1 }
     }
     fn validate(&self) -> Result<(), MigrationError> {
         if let Some(turn) = &self.dialogue {
@@ -567,6 +567,7 @@ async fn commit_with_fault(
     if receipt.state != "committed_current" {
         return Err(fail("core_comparison_unknown"));
     }
+    let _ = owner.acknowledge(&receipt.op_id, true).await;
     Ok(())
 }
 
@@ -808,7 +809,18 @@ impl Session {
             }
             choice @ (Command::Dialogue {..} | Command::Clarify {..}) if dialogue_enabled() =>
                 return self.dialogue(owner, choice, epoch).await,
-            _ if !ENABLED && !(dialogue_enabled() && matches!(&cmd, Command::Reject { .. })) => return Err(fail("core_comparison_disabled")),
+            _ if !ENABLED
+                && !(dialogue_enabled()
+                    && matches!(
+                        &cmd,
+                        Command::Reject { .. }
+                            | Command::Draft { .. }
+                            | Command::SelectDraft { .. }
+                            | Command::SaveDraft { .. }
+                    )) =>
+            {
+                return Err(fail("core_comparison_disabled"))
+            }
             Command::Edit {
                 id,
                 head,
@@ -918,7 +930,12 @@ impl Session {
         }
         // A failed authorization or uncertain commit burns only this ticket.
         let mut t = lock.take().ok_or_else(stale)?;
-        if (t.p.dialogue.is_some() && !dialogue_enabled()) || (t.p.dialogue.is_none() && !ENABLED) {
+        let allowed = if t.p.dialogue.is_some() || t.p.purpose == DRAFT {
+            dialogue_enabled() || ENABLED
+        } else {
+            ENABLED
+        };
+        if !allowed {
             return Err(fail("core_comparison_disabled"));
         }
         if !t.current(token, epoch) {

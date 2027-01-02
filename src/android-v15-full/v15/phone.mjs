@@ -224,8 +224,8 @@ export function mountPhone(root, state, preferences, host) {
     `<div class="stack"><p class="eyebrow">${label}</p><h1>${title}</h1></div>`;
   const D = (title, body, key = "") =>
     `<details ${key ? `data-fold="${escape(key)}"` : ""}><summary class="cursor-interaction">${title}</summary><div class="stack">${body}</div></details>`;
-  const field = (key, label, value, large = true) =>
-    `<div class="stack"><label for="v15-${key}">${label}</label>${large ? `<textarea id="v15-${key}">${escape(value)}</textarea>` : `<input id="v15-${key}" type="text" maxlength="90" value="${escape(value)}">`}</div>`;
+  const field = (key, label, value, large = true, placeholder = "") =>
+    `<div class="stack"><label for="v15-${key}">${label}</label>${large ? `<textarea id="v15-${key}"${placeholder ? ` placeholder="${escape(placeholder)}"` : ""}>${escape(value)}</textarea>` : `<input id="v15-${key}" type="text" maxlength="90" value="${escape(value)}"${placeholder ? ` placeholder="${escape(placeholder)}"` : ""}>`}</div>`;
   const flowPages = [
     "recorded",
     "observation",
@@ -954,6 +954,7 @@ export function mountPhone(root, state, preferences, host) {
         "給這份理解一個名字（可留白）",
         e.titleDraft,
         false,
+        "可留白，預設使用內文首句前 22 字",
       ) +
       `<p class="name-hint" id="v15-title-hint" aria-live="polite">${titleHint(e)}</p>`
     );
@@ -1015,25 +1016,49 @@ export function mountPhone(root, state, preferences, host) {
       e.answerSource?.revision === e.sources[0].revision;
     const panel = (label, content) =>
       `<details name="writing-reference"><summary class="cursor-interaction">${label}</summary><div class="stack" tabindex="0">${content}</div></details>`;
-    const sources = panel(pair ? "對照片刻與問答" : "查看這次的出處", currentPacket(e, pair));
-    const response = ai ? panel("對照 AI 的觀察與回應", [
+    const sourcesBody = pair
+      ? `<article class="ref-card ref-user" data-ref-author="user"><div class="ref-badge">本人 · 片刻</div>${Q(e.sources[0].text)}</article>` +
+        (e.question
+          ? `<article class="ref-card ref-ai" data-ref-author="ai"><div class="ref-badge">AI · 提問</div>${Q(e.question)}</article>`
+          : "") +
+        `<article class="ref-card ref-user" data-ref-author="user"><div class="ref-badge">本人 · 我的回答</div>${Q(e.answer)}</article>`
+      : currentPacket(e, pair);
+    const sources = panel(pair ? "對照片刻與問答" : "查看這次的出處", sourcesBody);
+    const response = ai ? panel("對照 AI 的觀察與回應", `<article class="ref-card ref-ai" data-ref-author="ai"><div class="ref-badge">AI · 觀察與回應</div>` + [
       Q(ai.text),
-      ai.interpretation ? "<h3>暫時解釋</h3>" + Q(ai.interpretation) : "",
-      "<h3>還不確定的地方</h3>", Q(ai.uncertainty),
+      ai.interpretation ? "<div class=\"ref-section-label\">暫時解釋</div>" + Q(ai.interpretation) : "",
+      "<div class=\"ref-section-label\">還不確定的地方</div>", Q(ai.uncertainty),
       ...ai.citations.map(({ field, quote }) =>
-        "<h3>引自" + ({moment:"片刻",answer:"我的回答",supplement:"我的補充"}[field] || "原文") + "</h3>" + Q(quote)),
-    ].join("")) : "";
+        "<div class=\"ref-section-label\">引自" + ({moment:"本人片刻",answer:"本人回答",supplement:"本人補充"}[field] || "原文") + "</div>" + Q(quote)),
+    ].join("") + `</article>`) : "";
     return `<div class="stack" data-writing-reference>${sources}${response}</div>`;
   }
   function meaningField(e) {
     const help =
       e.type === "edit"
         ? ""
-        : `<button type="button" data-act="draft-example" class="quiet cursor-interaction" aria-label="試試由 AI 協助起草一個理解">試試 AI 協助起草</button>`;
+        : `<button type="button" data-act="draft-example" class="draft-assist-btn cursor-interaction" aria-label="請 AI 協助起草一份初稿">請 AI 協助起草一份初稿</button>`;
+    const ownNotes = e.type === "edit" ? [] : (host.ownNotes?.(e) || []);
+    const ownLabel = e.type === "edit"
+      ? ""
+      : ownNotes.length
+        ? "帶入我剛才寫的補充當起筆"
+        : e.answer?.trim()
+          ? "帶入我剛才寫的回答當起筆"
+          : "";
+    const ownButton = ownLabel
+      ? `<button type="button" data-act="insert-own-words" class="draft-assist-btn cursor-interaction">${ownLabel}</button>`
+      : "";
+    const quickActions = help || ownButton
+      ? `<div class="meaning-quick-actions">${ownButton}${help}</div>`
+      : "";
     const preview = e.previewDraft
       ? `<section class="draft-preview" aria-label="AI 起草的寫法"><div class="reminder-heading"><p class="eyebrow">${escape(copy.draft)}</p><button type="button" data-act="dismiss-draft" class="quiet cursor-interaction" aria-label="先不用這個寫法">×</button></div>${Q(e.previewDraft)}<p class="setting-note">只是一個起點，還沒有改動你的文字。</p>${B("apply-draft", e.meaningDraft.trim() ? "用這個寫法取代，再修改" : "放入輸入欄，再修改")}</section>`
       : "";
-    return `<div class="stack"><div class="field-heading"><label for="v15-meaning-text">我目前的理解</label>${help}</div><textarea id="v15-meaning-text">${escape(e.meaningDraft)}</textarea><p class="muted">${e.assisted ? "AI 協助起草，由你修改與決定。" : "由你撰寫，之後仍可以改變。"}</p>${e.beforeAiDraft ? `<button type="button" data-act="undo-draft" class="quiet cursor-interaction">復原起草前的文字</button>` : ""}${preview}</div>`;
+    const authorNote = e.assisted
+      ? "AI 協助起草，由你修改與決定。"
+      : "由你撰寫，之後仍可以改變。寫短短一句或「還沒想清楚」都可以，這次不想寫也可以先離開。";
+    return `<div class="stack"><div class="field-heading"><label for="v15-meaning-text">我目前的理解</label></div>${quickActions}<textarea id="v15-meaning-text" placeholder="寫一句話，或記下「還沒想清楚」都可以，之後隨時能改。">${escape(e.meaningDraft)}</textarea><p class="muted">${authorNote}</p>${e.beforeAiDraft ? `<button type="button" data-act="undo-draft" class="quiet cursor-interaction">復原起草前的文字</button>` : ""}${preview}</div>`;
   }
   function settingsDays() {
     const s = S().settingsDraft;
@@ -1659,7 +1684,9 @@ export function mountPhone(root, state, preferences, host) {
             true,
             !e.meaningDraft.trim(),
           ) +
-          (e.type === "edit" ? B("cancel-edit", "取消修改") : "");
+          (e.type === "edit"
+            ? B("cancel-edit", "取消修改")
+            : B("skip-meaning", "這次先不留下理解"));
         break;
       }
       case "insights":
