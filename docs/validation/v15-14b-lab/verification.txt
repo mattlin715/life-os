@@ -1,0 +1,52 @@
+V15-14B-LAB Offline Engineering Verification Log
+Date (UTC): 2027-01-02
+Branch: codex/v15-android-full-experience
+Product Commit: 8778c25a6e55f32018a07a4f211482bab73022c6
+Base Workflow Commit: 731f8124b1cb16d6acd86502716efb32b126301f (sequence 106)
+Toolchain: Node v24.24.0, pnpm 11.10.0, Rust 1.96.1 (+ aarch64-linux-android), JDK 21.0.13, Python 3.12.16, Android SDK 36, Build Tools 36.0.0, NDK 30.0.16248370, Gradle 8.14.3
+
+1. TypeScript, Vitest, Vite Build, and Pure JVM Tests (Core + Lab)
+   - pnpm exec tsc --noEmit -> exit 0 (0 errors)
+   - pnpm exec vitest run src/android-v15-full src/android-v15-a --maxWorkers=1 --minWorkers=1 -> exit 0 (12 files, 80 tests passed)
+   - pnpm exec vite build --mode android-v15-full --outDir <tmp>/dist-full -> exit 0 (131 modules transformed)
+   - TrialPolicyTest -> PASS (62 negative checks, ephemeral test issuer only)
+   - TrialUpdateTest -> PASS (vc27 with vc26 state & vc22 sealed format, 350 refusals, disposable test identity only)
+   - LabPolicyTest -> PASS (fresh init, >48 sends, crash-safe pending/resume, signer SHA-256 validation, 82 negative checks)
+
+2. Isolated Linux Native Rust Tests (Core and Lab modes)
+   - tests/android-full/host.sh extraction: Cargo.lock SHA-256 e6145add05f98275418855333189b9501387a8ed842295cde24822031892e880 OK
+   - Core (--features android-v15-full): 4 passed, 0 failed
+     * core_real_database_identity_generation_cas_and_reopen
+     * core_update_never_initializes_a_missing_or_empty_profile
+     * u5_three_moments_wire_and_clarification
+     * full_portability_pins_revisions_across_reopen_and_excludes_retired_content
+   - Lab (--features android-v15-lab): 4 passed, 0 failed
+     * core_real_database_identity_generation_cas_and_reopen (Lab DDL/OBJECT hash, app_id, contract_id, cross-app isolation from Core)
+     * u5_three_moments_wire_and_clarification
+     * u5_soft_pause_receipt_cap_and_multi_source_draft (35 consecutive rounds > 64-row receipt cap, multi-source view_draft, protocol-4 reopen)
+     * full_portability_pins_revisions_across_reopen_and_excludes_retired_content
+
+3. Non-Deliverable Android Compile & Manifest Verification (Lab and Core)
+   - Lab (0.5.0 / vc1, test signer SHA-256 64 zeros, LIFE_OS_FOUNDER_U5 unset):
+     * cargo check --offline --locked -j 2 --target aarch64-linux-android --no-default-features --features android-v15-lab --lib -> exit 0 (122 pre-existing warnings)
+     * prepare-android-a-gradle.py --lab --lab-signer-sha256 <64 zeros> -> exit 0 (isMinifyEnabled = false, usesCleartextTraffic = "false" confirmed in both debug and release)
+     * ./gradlew --offline --no-daemon --max-workers=2 -I <tmp>/gcs-mirror.init.gradle -Pkotlin.compiler.execution.strategy=in-process :app:compileReleaseJavaWithJavac -> BUILD SUCCESSFUL (33 tasks, 1m 21s)
+     * tests/android-full/manifest_lab.py -> PASS (Lab 0.5.0 vc1 merged manifest, non-debuggable, no-backup, INTERNET-only + signature-level dynamic receiver perm, providers, exported components, zero WebView permissions)
+   - Core (0.4.8 / vc27, LIFE_OS_FOUNDER_U5 unset):
+     * cargo check --offline --locked -j 2 --target aarch64-linux-android --no-default-features --features android-v15-full --lib -> exit 0 (122 pre-existing warnings)
+     * prepare-android-a-gradle.py --full -> exit 0
+     * ./gradlew --offline --no-daemon --max-workers=2 -I <tmp>/gcs-mirror.init.gradle -Pkotlin.compiler.execution.strategy=in-process :app:processDebugManifest -> BUILD SUCCESSFUL (8 tasks, 17s)
+     * tests/android-full/manifest.py -> PASS (Core 0.4.8 vc27 merged manifest, debugging disabled, app permissions, backup and local WebView ACL verified)
+   - Environment note: Direct Maven Central returned Cloudflare HTTP 429 from this GCE VM; Gradle offline cache was populated via Google's official GCS Maven Central mirror using a temporary /tmp init script (nothing committed to repo).
+
+4. Governance & Invariant Checks
+   - schema_core_15004.sql SHA-256: 374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2 (OK, unchanged)
+   - schema_lab_15004.sql SHA-256: 9f46182b0fa3f46e0bb06601fd3189c6ff9c8d1094aee9881fe704d6f4268d04 (OK)
+   - Protected Core files unchanged: schema_core_15004.sql, tauri.android-full.conf.json, TrialPolicy.java, TrialUpdate.java, NativeTrial.java
+   - Production Android UI scan (src/android-v15-full/, src/android-v15-a/, excluding *.test.*): 0 occurrences of 鏡子/鏡像
+   - Temporary /tmp/lifeos-* build folders and __pycache__ cleaned up
+
+5. Explicitly Not Run / Outside Scope
+   - No real Gemini API calls, no real device operations, no deliverable APK build/signing on this VM, no private key generation/access/export/transfer.
+   - No Windows canonical scripts/verify.ps1 run on this Linux VM.
+   - No external-fixture core_update_reopens_vc22..vc26 tests.
