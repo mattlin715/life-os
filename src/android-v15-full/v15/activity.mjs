@@ -80,11 +80,16 @@ function revisionDraft(u, selected) {
 export async function start(root) {
   const flow = new AFlow(client);
   const ready = await client.ready();
+  const isCore =
+    ready.application_id === "com.lifeos.review.v15.core" &&
+    ready.contract_id === "life-os/android-v15-core/schema-3";
+  const isLab =
+    ready.application_id === "com.lifeos.review.v15.lab" &&
+    ready.contract_id === "life-os/android-v15-lab/schema-3";
   if (
     ready.schema_version !== 15004 ||
-    ready.application_id !== "com.lifeos.review.v15.core" ||
     !ready.synthetic_only ||
-    ready.contract_id !== "life-os/android-v15-core/schema-3"
+    (!isCore && !isLab)
   )
     throw Error("core_identity");
   // Direct writing has no durable answer link. Remember only the exact IDs
@@ -1003,7 +1008,7 @@ export async function start(root) {
   }
   async function settings(act) {
     if (act === "private") {
-      const next = await panels.settings(root, localPrefs(), expand());
+      const next = await panels.settings(root, localPrefs(), expand(), isLab);
       if (next === "receipts") return results();
       if (next) await savePrefs({}, undefined, next.expand);
       return;
@@ -1427,21 +1432,36 @@ export async function start(root) {
   async function trialStatus() {
     const {state} = await call("credential", {action:"readiness"}).catch(() => ({}));
     const pending = state === "pending";
-    const reasons = {
-      expired: "查核期限已到，不能再使用 AI。",
-      exhausted: "本次查核的 48 次額度已用完，請查看傳送紀錄與用量。",
-      denied: "無法驗證原裝置或查核資格。請先停止使用 AI。",
-      enabled: "查核仍已開啟。請重新查看這次要分享的內容。",
-      disabled: "本次查核尚未開啟。不必先重填金鑰。",
-      pending: "上次結果待核對。不必重設金鑰。先查看傳送紀錄與服務用量，再到「設定 → AI 服務與金鑰 → 查看剩餘額度與查核狀態」繼續查核。請勿重送上次請求。",
-    };
+    const reasons = isLab
+      ? {
+          expired: "測試已停用。",
+          exhausted: "已達安全上限，請查看傳送紀錄與用量。",
+          denied: "無法驗證此安裝的簽章或環境資格。請先停止使用 AI。",
+          enabled: "Life OS Lab 測試已開啟。請重新查看這次要分享的內容。",
+          disabled: "Life OS Lab 測試尚未開啟。不必先重填金鑰。",
+          pending: "上次結果待核對。不必重設金鑰。先查看傳送紀錄與 Google AI Studio 用量，再到「設定 → AI 服務與金鑰 → 查看測試狀態與累計送出次數」確認繼續。請勿重送上次請求。",
+        }
+      : {
+          expired: "查核期限已到，不能再使用 AI。",
+          exhausted: "本次查核的 48 次額度已用完，請查看傳送紀錄與用量。",
+          denied: "無法驗證原裝置或查核資格。請先停止使用 AI。",
+          enabled: "查核仍已開啟。請重新查看這次要分享的內容。",
+          disabled: "本次查核尚未開啟。不必先重填金鑰。",
+          pending: "上次結果待核對。不必重設金鑰。先查看傳送紀錄與服務用量，再到「設定 → AI 服務與金鑰 → 查看剩餘額度與查核狀態」繼續查核。請勿重送上次請求。",
+        };
     const reason = reasons[state];
     if (!pending && state !== "disabled") return reason;
     const open = await panels.ask(root,"這次沒有送出",reason,
-      pending ? "查看用量與查核狀態" : "確認資格並開啟查核","先到這裡");
+      isLab
+        ? (pending ? "查看測試狀態與累計送出次數" : "確認並開啟測試")
+        : (pending ? "查看用量與查核狀態" : "確認資格並開啟查核"),
+      "先到這裡");
     if (!open || document.hidden) return reason;
     const result = await call("credential",{action:"trial"}).catch(()=>({}));
-    if (result.state === "enabled") return "已開啟查核。請重新查看並確認要分享的內容，沒有自動重送。";
+    if (result.state === "enabled")
+      return isLab
+        ? "已開啟測試。請重新查看並確認要分享的內容，沒有自動重送。"
+        : "已開啟查核。請重新查看並確認要分享的內容，沒有自動重送。";
     return result.state === "denied" ? reasons.denied : reason;
   }
 
@@ -1490,7 +1510,9 @@ export async function start(root) {
         core_preview_unverified: "這次沒有送出。請重新查看片刻版本和已留的問答。",
         core_inactive: "這次查核已中斷。請先查看傳送紀錄與用量，請勿重送。",
         core_reply_inactive: "這次畫面已失效。請查看傳送紀錄與用量，請勿重送。",
-        core_trial_closed: "這次沒有送出。請到「設定 → AI 服務與金鑰 → 查看剩餘額度與查核狀態」。不必先重填金鑰。",
+        core_trial_closed: isLab
+          ? "這次沒有送出。請到「設定 → AI 服務與金鑰 → 查看測試狀態與累計送出次數」。不必先重填金鑰。"
+          : "這次沒有送出。請到「設定 → AI 服務與金鑰 → 查看剩餘額度與查核狀態」。不必先重填金鑰。",
         core_quota: "Gemini 額度或速率受限。請停止並查核用量，沒有自動重送。",
         core_access_refused: "Gemini 拒絕存取。請核對測試專案與金鑰，不要提供金鑰給他人。",
         core_service_unavailable: "服務無法完成這次請求。請先查看傳送紀錄。",

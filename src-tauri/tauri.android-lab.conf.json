@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Life OS Lab",
+  "version": "0.5.0",
+  "identifier": "com.lifeos.review.v15.lab",
+  "build": {
+    "devUrl": null, "beforeDevCommand": null,
+    "frontendDist": "../dist-full",
+    "beforeBuildCommand": "pnpm exec vite build --mode android-v15-full --outDir dist-full"
+  },
+  "app": {
+    "security": {
+      "capabilities": ["v15-lab"],
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'"
+    },
+    "windows": [{"label":"main","title":"Life OS Lab","devtools":false}]
+  },
+  "bundle": {"active":false,"android":{"versionCode":1},"icon":["icons/icon.png"]}
+}

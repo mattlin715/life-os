@@ -10,15 +10,31 @@ async fn core_real_database_identity_generation_cas_and_reopen() {
     let api = Api::new(owner);
     let ready = api.ready().await.unwrap();
     assert_eq!(ready["schema_version"], 15004);
-    assert_eq!(ready["application_id"], "com.lifeos.review.v15.core");
-    assert!(!native_identity_matches(
-        APP,
-        Path::new("/data/user/0/com.lifeos.review.v15.a")
-    ));
-    assert!(!native_identity_matches(
-        "com.lifeos.review.v15.a",
-        Path::new("/data/user/0/com.lifeos.review.v15.core")
-    ));
+    #[cfg(feature = "android-v15-lab")]
+    {
+        assert_eq!(ready["application_id"], "com.lifeos.review.v15.lab");
+        assert_eq!(ready["contract_id"], "life-os/android-v15-lab/schema-3");
+        assert!(!native_identity_matches(
+            "com.lifeos.review.v15.core",
+            Path::new("/data/user/0/com.lifeos.review.v15.lab")
+        ));
+        assert!(!native_identity_matches(
+            APP,
+            Path::new("/data/user/0/com.lifeos.review.v15.core")
+        ));
+    }
+    #[cfg(not(feature = "android-v15-lab"))]
+    {
+        assert_eq!(ready["application_id"], "com.lifeos.review.v15.core");
+        assert!(!native_identity_matches(
+            APP,
+            Path::new("/data/user/0/com.lifeos.review.v15.a")
+        ));
+        assert!(!native_identity_matches(
+            "com.lifeos.review.v15.a",
+            Path::new("/data/user/0/com.lifeos.review.v15.core")
+        ));
+    }
     let handle = api.begin(input(prefs(0))).await.unwrap();
     let mut bad = prefs(0);
     bad["change"]["days"] = json!(2);

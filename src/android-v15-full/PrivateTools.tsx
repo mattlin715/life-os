@@ -49,8 +49,10 @@ const statusText = {
 type Status = { state: keyof typeof statusText };
 export function PrivateTools({
   mode = "all",
+  isLab = false,
 }: {
   mode?: "all" | "credentials" | "versions";
+  isLab?: boolean;
 }) {
   const [lang, language] = useState<"zh-TW" | "en" | "ja">("zh-TW");
   const [category, selectCategory] = useState("all");
@@ -155,10 +157,14 @@ export function PrivateTools({
     <>
       {mode !== "versions" && (
         <section className="panel">
-          <h2>本人限定查核</h2>
-          <p>僅限原查核裝置的合成資料。更新前後合計最多 48 次，失敗也計入。跨片刻外送尚未開放。程序重開後須重新確認資格。</p>
+          <h2>{isLab ? "獨立合成測試（Life OS Lab）" : "本人限定查核"}</h2>
+          <p>
+            {isLab
+              ? "獨立合成測試版本（與舊版 Life OS Core 完全隔離）。無 7 天或 48 次強制截止鎖，請自行對照 Google AI Studio 免費額度。每次傳送仍須本人明示同意，程序重開後須重新開啟。"
+              : "僅限原查核裝置的合成資料。更新前後合計最多 48 次，失敗也計入。跨片刻外送尚未開放。程序重開後須重新確認資格。"}
+          </p>
           <button disabled={busy} onClick={() => key("trial")}>
-            查看剩餘額度與查核狀態
+            {isLab ? "查看測試狀態與累計送出次數" : "查看剩餘額度與查核狀態"}
           </button>
           <h2>Gemini 金鑰</h2>
           <p>

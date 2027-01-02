@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "v15-lab",
+  "description": "Founder Lab synthetic local WebView only. No path, SQL, remote URL, plugin or credential getter permission.",
+  "windows": ["main"],
+  "platforms": ["android"],
+  "permissions": []
+}

@@ -177,10 +177,10 @@ export async function receipts(root, flow, unknown) {
     </>
   ));
 }
-export function settings(root, prefs, expand) {
+export function settings(root, prefs, expand, isLab = false) {
   return panel(root, (done) => (
     <>
-      <PrivateTools mode="credentials" />
+      <PrivateTools mode="credentials" isLab={isLab} />
       <button onClick={() => done("receipts")}>確認保存結果</button>
       <label>
         <input

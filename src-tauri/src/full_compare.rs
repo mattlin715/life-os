@@ -575,8 +575,12 @@ async fn commit_with_fault(
 // Only the explicitly built vc27 library and the matching Android trial
 // bridge may present U3. The Java trial still checks identity before I/O.
 pub(super) fn dialogue_enabled() -> bool {
-    cfg!(all(test,not(target_os="android"))) ||
-        (cfg!(target_os="android") && option_env!("LIFE_OS_FOUNDER_U5") == Some("vc27"))
+    let lab_pinned = cfg!(all(target_os = "android", feature = "android-v15-lab"))
+        && option_env!("LIFE_OS_LAB_SIGNER_SHA256")
+            .is_some_and(|s| s.len() == 64 && s.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')));
+    cfg!(all(test, not(target_os = "android")))
+        || (cfg!(target_os = "android") && option_env!("LIFE_OS_FOUNDER_U5") == Some("vc27"))
+        || lab_pinned
 }
 pub(super) const ENABLED: bool = cfg!(all(test, not(target_os = "android")));
 #[derive(Deserialize)]

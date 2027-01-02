@@ -17,10 +17,13 @@ pub(crate) enum Action {
 }
 
 pub(crate) fn init() -> TauriPlugin<Wry> {
+    #[cfg(feature = "android-v15-lab")]
+    const PLUGIN_PKG: &str = "com.lifeos.review.v15.lab.credentials";
+    #[cfg(not(feature = "android-v15-lab"))]
+    const PLUGIN_PKG: &str = "com.lifeos.review.v15.core.credentials";
     Builder::new("core-local")
         .setup(|app, api| {
-            let handle = api
-                .register_android_plugin("com.lifeos.review.v15.core.credentials", "CorePlugin")?;
+            let handle = api.register_android_plugin(PLUGIN_PKG, "CorePlugin")?;
             app.manage(Bridge(handle));
             Ok(())
         })

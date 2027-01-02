@@ -84,7 +84,7 @@ pub(super) const LEAF:&str="v15-a";
 pub(super) const EXPORT:&str="disabled";
 pub(super) const EXTRA_TABLES:&[&str]=&[];
 }
-#[cfg(feature="android-v15-full")]
+#[cfg(all(feature="android-v15-full", not(feature="android-v15-lab")))]
 mod identity {
 pub(super) const DDL: &str = include_str!("../schema/schema_core_15004.sql");
 pub(super) const DDL_HASH: &str = "374e5018b2a40cf7e8d0c80b90b66a3f553a21b6f8b65207d616e47f01b465b2";
@@ -97,6 +97,22 @@ pub(super) const RECEIPT: &str = "v15-core-15004-fresh.receipt.json";
 pub(super) const LOCK: &str = ".v15-core-15004.lock";
 pub(super) const VERSION:i64=15004;
 pub(super) const LEAF:&str="v15-core";
+pub(super) const EXPORT:&str="enabled";
+pub(super) const EXTRA_TABLES:&[&str]=&["core_preferences", "core_titles", "core_moment_flags", "core_view_flags", "core_attempts", "core_records", "core_revisions", "core_record_text", "core_inputs", "core_view_links", "core_assistance","core_review_events","core_filter_sets","core_filter_terms","p4_attempt","p4_hypothesis","p4_revision","p4_text","p4_archive","p4_adoption","p4_input","p4_event"];
+}
+#[cfg(feature="android-v15-lab")]
+mod identity {
+pub(super) const DDL: &str = include_str!("../schema/schema_lab_15004.sql");
+pub(super) const DDL_HASH: &str = "9f46182b0fa3f46e0bb06601fd3189c6ff9c8d1094aee9881fe704d6f4268d04";
+pub(super) const OBJECT_HASH: &str = "03a744e68ef0d9b7ab2d7feac9a3becf31598818382bbae6ad41fe5f98ac31ef";
+pub(super) const CONTRACT: &str = "life-os/android-v15-lab/schema-3";
+pub(super) const APP: &str = "com.lifeos.review.v15.lab";
+pub(super) const FORMAT: &str = "life-os/android-v15-lab/direct-fresh-1";
+pub(super) const DB: &str = "v15-lab-15004-synthetic.db";
+pub(super) const RECEIPT: &str = "v15-lab-15004-fresh.receipt.json";
+pub(super) const LOCK: &str = ".v15-lab-15004.lock";
+pub(super) const VERSION:i64=15004;
+pub(super) const LEAF:&str="v15-lab";
 pub(super) const EXPORT:&str="enabled";
 pub(super) const EXTRA_TABLES:&[&str]=&["core_preferences", "core_titles", "core_moment_flags", "core_view_flags", "core_attempts", "core_records", "core_revisions", "core_record_text", "core_inputs", "core_view_links", "core_assistance","core_review_events","core_filter_sets","core_filter_terms","p4_attempt","p4_hypothesis","p4_revision","p4_text","p4_archive","p4_adoption","p4_input","p4_event"];
 }
@@ -263,16 +279,16 @@ impl ControlledSyntheticRoot {
     }
 }
 
-#[cfg(all(target_os = "android", any(feature = "android-v15-understanding-a",feature="android-v15-full")))]
+#[cfg(all(target_os = "android", any(feature = "android-v15-understanding-a", feature = "android-v15-full")))]
 async fn android_owner(app: &tauri::AppHandle) -> Result<Owner, MigrationError> {
-    let root=ControlledSyntheticRoot::from_app_read_only(app)?;
-    // U1 is an update of the existing synthetic 15004 installation only.
-    // Refuse even a vacant directory instead of creating or repairing a profile.
-    #[cfg(feature="android-v15-full")]
-    let profile=reopen_controlled_profile(&root)?;
-    #[cfg(not(feature="android-v15-full"))]
-    let profile=fresh_entry::entry_with_hook(&root,&api::clock()?,|_|Ok(())).await?;
-    admit(&profile,Recovery::TrustedR1).await.map_err(|e|fail(&e.code))
+    let root = ControlledSyntheticRoot::from_app_read_only(app)?;
+    // U1..U5 Core updates refuse even a vacant directory instead of creating or repairing a profile.
+    // Isolated Life OS Lab (com.lifeos.review.v15.lab) is a fresh-installable, in-place-updatable sibling app.
+    #[cfg(all(feature = "android-v15-full", not(feature = "android-v15-lab")))]
+    let profile = reopen_controlled_profile(&root)?;
+    #[cfg(any(not(feature = "android-v15-full"), feature = "android-v15-lab"))]
+    let profile = fresh_entry::entry_with_hook(&root, &api::clock()?, |_| Ok(())).await?;
+    admit(&profile, Recovery::TrustedR1).await.map_err(|e| fail(&e.code))
 }
 
 async fn bootstrap_controlled(root: &ControlledSyntheticRoot, at: &str) -> Result<SyntheticProfile, MigrationError> {
